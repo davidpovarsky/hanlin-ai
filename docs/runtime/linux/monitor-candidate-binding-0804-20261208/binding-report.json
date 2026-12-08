@@ -1,0 +1,186 @@
+{
+  "archive_uploads": 0,
+  "assets": [
+    {
+      "bytes": 24422555,
+      "component": "runtime-library",
+      "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwipterm.xcframework.zip"
+    },
+    {
+      "bytes": 30842714,
+      "component": "kernel-framework",
+      "sha256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwiptermKernel.xcframework.zip"
+    }
+  ],
+  "authenticated_release": {
+    "binaryTag": "binary.b5c4478e10b3",
+    "binaryTagRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "immutable": false,
+    "revision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "tag": "0.2.2026120804"
+  },
+  "automatic_promotion": false,
+  "base_commit": "08eb5e7c245fa31dfc2050c16def565f97a31599",
+  "candidate": {
+    "bytes": 5471,
+    "path": "Scripts/Runtime/UpstreamCandidates/swiptermkit.json",
+    "sha256": "ba4bc0d59dad4f4cfbcea162ba15b5d3982b6b393693fd5e026d84033dfe7ce3"
+  },
+  "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "distribution_allowed": false,
+  "full_inventory_runs": 0,
+  "gate_states": {
+    "guestBoundaries": "NOT_RUN",
+    "license": "BLOCKED",
+    "nativePOC": "EXECUTED_PASS",
+    "physicalDevice": "NOT_RUN",
+    "sourceToBinary": "IN_PROGRESS",
+    "updateRollback": "NOT_RUN"
+  },
+  "guest_runs": 0,
+  "license_admission": false,
+  "limitation": "The existing loader verifies bounded content and supported receipt declarations. This binding is not new engine execution, independent issuer authentication, complete source reconstruction, physical-device proof, either-consumer acceptance, security/legal clearance or distribution authorization.",
+  "loader_execution": {
+    "bytes": 1498,
+    "path": "docs/runtime/linux/monitor-candidate-binding-0804-20261208/loader-execution.json",
+    "sha256": "7b6bf5fedc09c4b2e09d8d4a7e84f64f457433fe04f5254b1e126dd272626435"
+  },
+  "loader_invocations": 1,
+  "metadata_status": "MONITOR_ONLY",
+  "native_acceptance_verified": false,
+  "native_builds": 0,
+  "native_receipt_binding": {
+    "assetChecks": [
+      {
+        "bytes": 24422555,
+        "component": "runtime-library",
+        "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+        "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwipterm.xcframework.zip"
+      },
+      {
+        "bytes": 30842714,
+        "component": "kernel-framework",
+        "sha256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+        "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwiptermKernel.xcframework.zip"
+      }
+    ],
+    "bytes": 6284,
+    "gate": "nativePOC",
+    "limitation": "Bounded content and supported receipt declarations only; no independent issuer, binary equivalence, physical-device or product admission is inferred.",
+    "path": "docs/runtime/linux/rollback-20261208/candidate-0804-poc-summary.json",
+    "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "receiptSchema": "candidate-native-poc-v1",
+    "releaseRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "result": "CONTENT_HASH_RELEASE_PRODUCER_AND_ASSETS_VERIFIED",
+    "sha256": "cdfdfbb083da172a4c1b927e59732f39ec031c4e5e8542f6d808a2e51270e554",
+    "validatedCheckCount": 12
+  },
+  "new_loader_or_schema": false,
+  "original_default_0801_poc_pin_unchanged": true,
+  "ota_code_updates": false,
+  "owner": "/root/mac2_inventory",
+  "physical_device_acceptance": false,
+  "previous_candidate": {
+    "bytes": 5007,
+    "path": "docs/runtime/linux/monitor-candidate-binding-0804-20261208/candidate-0802-before.json",
+    "sha256": "fd597ff2166b8caa257e4663176e43f2ed3671a4a043203bdb5d98a07142c20e"
+  },
+  "previous_registry": {
+    "bytes": 1833,
+    "path": "docs/runtime/linux/monitor-candidate-binding-0804-20261208/upstream-sources-before.json",
+    "sha256": "abf6dfa892fd2ab3abae4537447e8f6e3b2c73f0260f3326a64650e1f36feb25"
+  },
+  "product_acceptance": false,
+  "product_dependency": false,
+  "recorded_at_utc": "2026-12-08T14:11:57.011590+00:00",
+  "registry": {
+    "bytes": 1833,
+    "path": "Scripts/Runtime/upstream-sources.json",
+    "sha256": "4e5115bb40c7580e469f9f6349cc8a16dc3161636549c65f40f704d9967005bb"
+  },
+  "schema_version": 1,
+  "scope": "Original canonical metadata monitor update only; no product dependency, engine execution or acceptance promotion.",
+  "security_admission": false,
+  "source_evidence": [
+    {
+      "bytes": 15825,
+      "path": "Scripts/Runtime/upstream-source-monitor.mjs",
+      "sha256": "f330efd4acd61e8544f85dd63c26d369e64fd728b222114fb74f008051c37c9e"
+    },
+    {
+      "bytes": 563,
+      "path": "Scripts/Runtime/linux-poc/Package.swift",
+      "sha256": "b16bbd899f851f66e6cb7b94426b430828278cdb257af871a4a181119b99e450"
+    },
+    {
+      "bytes": 23308,
+      "path": "Scripts/Runtime/linux-poc/run_poc.py",
+      "sha256": "2147667099300264f9cdf9c2973deaf36c74323e918cc00311f2b14fff23c4fe"
+    },
+    {
+      "bytes": 6284,
+      "path": "docs/runtime/linux/rollback-20261208/candidate-0804-poc-summary.json",
+      "sha256": "cdfdfbb083da172a4c1b927e59732f39ec031c4e5e8542f6d808a2e51270e554"
+    },
+    {
+      "bytes": 6176,
+      "path": "docs/runtime/linux/upstream-refresh-0804-20261208/source-audit.json",
+      "sha256": "26fda2e88a91d4ed75767114091a4ce5dd51dd64eeb3bc51a17b313cf55d7eef"
+    },
+    {
+      "bytes": 354,
+      "path": "docs/runtime/linux/upstream-refresh-0804-20261208/raw/0804-SwiptermKit-main-ref.json",
+      "sha256": "ba3b0eef89cf922aceed6a62e748dc21a432506dd2c70f2cf81a4b0eb8302fa1"
+    },
+    {
+      "bytes": 1478,
+      "path": "docs/runtime/linux/upstream-refresh-0804-20261208/raw/0.2.2026120804-Package.swift",
+      "sha256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf"
+    },
+    {
+      "bytes": 6944,
+      "path": "docs/runtime/linux/rollback-20261208/raw/qualified-0804-assets/closed-assets.json",
+      "sha256": "7a3ba00d34c5f0f12ab663fa5e06186732ebb464736fae21fa54be7638ea34b2"
+    },
+    {
+      "bytes": 22828,
+      "path": "docs/runtime/linux/rollback-20261208/raw/phases/rehearsal-summary.json",
+      "sha256": "ef1459a7d7e6b48098d4039c9e8b4906a41a4f6f97b77a9c8f5b947446bb719a"
+    }
+  ],
+  "source_to_binary_admission": false,
+  "source_to_binary_campaign": {
+    "accepted": false,
+    "origin": "Current root-coordinated campaign state supplied for this update; no repeated CI query or source/native operation by this lane.",
+    "run_id": 48077466209,
+    "status_at_binding": "IN_PROGRESS"
+  },
+  "status": "EXISTING_MONITOR_CONTENT_BINDING_EXECUTED_PASS",
+  "test_suite_runs": 0,
+  "tracked_source_observation": {
+    "origin": "Previously retained official source-audit main-ref API bytes; no new lookup or later freshness assertion during this binding.",
+    "receipt": {
+      "bytes": 354,
+      "path": "docs/runtime/linux/upstream-refresh-0804-20261208/raw/0804-SwiptermKit-main-ref.json",
+      "sha256": "ba3b0eef89cf922aceed6a62e748dc21a432506dd2c70f2cf81a4b0eb8302fa1"
+    },
+    "ref": "main",
+    "revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca"
+  },
+  "update_rollback_scope": {
+    "canonical_gate_status": "NOT_RUN",
+    "either_consumer_update_rollback_admitted": false,
+    "fixture_rows": 19,
+    "fixture_status": "EXECUTED_PASS",
+    "full_application_data_migration_admitted": false,
+    "production_recovery_admitted": false,
+    "receipt": {
+      "bytes": 22828,
+      "path": "docs/runtime/linux/rollback-20261208/raw/phases/rehearsal-summary.json",
+      "sha256": "ef1459a7d7e6b48098d4039c9e8b4906a41a4f6f97b77a9c8f5b947446bb719a"
+    },
+    "sequence": "0801 -> 0804 -> 0801"
+  }
+}
