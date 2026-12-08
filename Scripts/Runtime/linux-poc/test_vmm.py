@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import signal
 import tempfile
+import itertools
 import unittest
 from unittest import mock
 
@@ -35,7 +36,8 @@ def synthetic_rows():
     set_workers(rows, workers)
     rows[5].update(count=8, indices=list(range(8)), all_ready_before_release=True)
     rows[6].update(output_row("HANLIN_ALLOWED_FIXTURE\nVMM_BOUNDARIES_OK\n"))
-    rows[7].update(output_row("VMM_LOOPBACK_OK\n"), host_forwarding_enabled=False, external_network_requested=False)
+    rows[7].update(output_row("VMM_LOOPBACK_OK\n"), fixture_port_forwarding_enabled=False, fixture_port=38465,
+                   fixture_port_transports=["tcp", "udp"], external_network_requested=False, network_confinement_proven=False)
     rows[8].update(termination_kind="signaled", signal=9, readiness_observed=True)
     rows[9].update(output_row("VMM_RESUMED_OK\n"))
     rows[-1].update({key: False for key in ("jit_enabled", "jit_prepared", "product_acceptance", "physical_device_acceptance",
@@ -120,6 +122,19 @@ class ReceiptControls(unittest.TestCase):
     def test_external_network_scope_rejected(self):
         self.assert_rejected(lambda rows: rows[7].update(external_network_requested=True))
 
+    def test_fixture_port_mismatch_rejected(self):
+        self.assert_rejected(lambda rows: rows[7].update(fixture_port=22))
+
+    def test_loopback_does_not_prove_network_confinement(self):
+        self.assert_rejected(lambda rows: rows[7].update(network_confinement_proven=True))
+
+    def test_nonfinite_worker_duration_rejected(self):
+        def mutate(rows):
+            workers = [json.loads(line) for line in base64.b64decode(rows[5]["workers_jsonl_base64"]).splitlines()]
+            workers[0]["seconds"] = float("nan")
+            set_workers(rows, workers)
+        self.assert_rejected(mutate)
+
     def test_physical_claim_rejected(self):
         self.assert_rejected(lambda rows: rows[-1].update(physical_device_acceptance=True))
 
@@ -172,6 +187,70 @@ class OwnershipControls(unittest.TestCase):
                     run_poc.invoke(["NOT_EXECUTED_UNIT_FIXTURE"], work, {}, 1, "fixture", on_start=reject)
                 killed.assert_called_once_with(123456, signal.SIGKILL)
                 child.wait.assert_called_once_with(timeout=5)
+
+
+class CleanupControls(unittest.TestCase):
+    def test_disappearing_leader_does_not_skip_cross_session_child(self):
+        owner = process(10, 1, 10)
+        child = process(11, 1, 11)
+        table = {11: child, 20: process(20, 1, 20)}
+        known = {11: process(11, 10, 11)}
+        launched = mock.Mock(pid=10)
+        launched.poll.return_value = None
+        signals = []
+        def kill(pid, number):
+            signals.append((pid, number))
+            if number == signal.SIGKILL:
+                table.pop(pid, None)
+        with mock.patch.object(vmm, "processes", side_effect=lambda **kwargs: dict(table)), \
+             mock.patch.object(vmm.os, "getpgid", side_effect=ProcessLookupError()), \
+             mock.patch.object(vmm.os, "kill", side_effect=kill), mock.patch.object(vmm.os, "killpg") as groups:
+            result = vmm.cleanup_owned(launched, owner, known)
+        self.assertTrue(result["complete"])
+        self.assertTrue(result["leader_disappeared"])
+        self.assertEqual(result["remaining"], [])
+        self.assertIn((11, signal.SIGSTOP), signals)
+        self.assertIn((11, signal.SIGKILL), signals)
+        self.assertFalse(any(pid == 20 for pid, _ in signals))
+        groups.assert_not_called()
+
+    def test_persistent_matching_child_never_claims_cleanup(self):
+        owner = process(10, 1, 10)
+        table = {11: process(11, 1, 11)}
+        launched = mock.Mock(pid=10)
+        launched.poll.return_value = 0
+        ticks = (number / 4 for number in itertools.count())
+        with mock.patch.object(vmm, "processes", side_effect=lambda **kwargs: dict(table)), \
+             mock.patch.object(vmm.os, "kill"), mock.patch.object(vmm.os, "killpg"), \
+             mock.patch.object(vmm.time, "monotonic", side_effect=lambda: next(ticks)), mock.patch.object(vmm.time, "sleep"):
+            result = vmm.cleanup_owned(launched, owner, {11: process(11, 10, 11)})
+        self.assertFalse(result["complete"])
+        self.assertEqual([row["pid"] for row in result["remaining"]], [11])
+        self.assertTrue(any("deadline" in error for error in result["errors"]))
+
+    def test_pid_reuse_never_signalled_during_cleanup(self):
+        owner = process(10, 1, 10)
+        table = {11: process(11, 1, 11, "different-owner")}
+        launched = mock.Mock(pid=10)
+        launched.poll.return_value = 0
+        with mock.patch.object(vmm, "processes", side_effect=lambda **kwargs: dict(table)), \
+             mock.patch.object(vmm.os, "kill") as killed, mock.patch.object(vmm.os, "killpg") as groups:
+            result = vmm.cleanup_owned(launched, owner, {11: process(11, 10, 11)})
+        self.assertTrue(result["complete"])
+        killed.assert_not_called()
+        groups.assert_not_called()
+
+    def test_caller_can_tighten_allocation_rss_caps(self):
+        limits = vmm.effective_limits({"maximum_owned_allocated_bytes": vmm.GiB, "maximum_owned_group_rss_bytes": 2 * vmm.GiB})
+        self.assertEqual(limits["maximum_owned_allocated_bytes"], vmm.GiB)
+        self.assertEqual(limits["maximum_owned_group_rss_bytes"], 2 * vmm.GiB)
+        self.assertEqual(limits["minimum_host_free_disk_bytes"], 6 * vmm.GiB)
+
+    def test_caller_cannot_loosen_default_limits(self):
+        with self.assertRaises(RuntimeError):
+            vmm.effective_limits({"maximum_owned_allocated_bytes": 3 * vmm.GiB})
+        with self.assertRaises(RuntimeError):
+            vmm.effective_limits({"minimum_host_free_disk_bytes": vmm.GiB})
 
 
 if __name__ == "__main__":

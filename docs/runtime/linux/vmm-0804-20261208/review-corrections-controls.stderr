@@ -1,0 +1,35 @@
+test_changed_exit_rejected (test_vmm.ReceiptControls) ... ok
+test_changed_imported_image_rejected (test_vmm.ReceiptControls) ... ok
+test_changed_raw_output_rejected (test_vmm.ReceiptControls) ... ok
+test_changed_rootfs_rejected (test_vmm.ReceiptControls) ... ok
+test_complete_synthetic_contract_only (test_vmm.ReceiptControls) ... ok
+test_different_kernel_rejected (test_vmm.ReceiptControls) ... ok
+test_duplicate_worker_rejected_even_with_recomputed_container_hash (test_vmm.ReceiptControls) ... ok
+test_external_network_scope_rejected (test_vmm.ReceiptControls) ... ok
+test_fabricated_metadata_scope_rejected (test_vmm.ReceiptControls) ... ok
+test_failed_check_rejected (test_vmm.ReceiptControls) ... ok
+test_file_payload_mismatch_rejected (test_vmm.ReceiptControls) ... ok
+test_fixture_port_mismatch_rejected (test_vmm.ReceiptControls) ... ok
+test_foreign_run_rejected (test_vmm.ReceiptControls) ... ok
+test_jit_enabled_rejected (test_vmm.ReceiptControls) ... ok
+test_loopback_does_not_prove_network_confinement (test_vmm.ReceiptControls) ... ok
+test_missing_cancellation_readiness_rejected (test_vmm.ReceiptControls) ... ok
+test_native_route_cannot_satisfy_vmm (test_vmm.ReceiptControls) ... ok
+test_negative_duration_rejected (test_vmm.ReceiptControls) ... ok
+test_no_barrier_readiness_rejected (test_vmm.ReceiptControls) ... ok
+test_nonfinite_duration_rejected (test_vmm.ReceiptControls) ... ok
+test_nonfinite_worker_duration_rejected (test_vmm.ReceiptControls) ... ok
+test_partial_checks_rejected (test_vmm.ReceiptControls) ... ok
+test_physical_claim_rejected (test_vmm.ReceiptControls) ... ok
+test_wrong_signal_rejected (test_vmm.ReceiptControls) ... ok
+test_wrong_worker_output_rejected_even_with_recomputed_hashes (test_vmm.ReceiptControls) ... ok
+test_caller_can_tighten_allocation_rss_caps (test_vmm.CleanupControls) ... ok
+test_caller_cannot_loosen_default_limits (test_vmm.CleanupControls) ... ok
+test_disappearing_leader_does_not_skip_cross_session_child (test_vmm.CleanupControls) ... ok
+test_persistent_matching_child_never_claims_cleanup (test_vmm.CleanupControls) ... ok
+test_pid_reuse_never_signalled_during_cleanup (test_vmm.CleanupControls) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.006s
+
+OK
