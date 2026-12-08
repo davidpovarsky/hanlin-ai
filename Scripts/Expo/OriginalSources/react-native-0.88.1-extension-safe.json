@@ -96,7 +96,90 @@
       "build"
     ],
     "codegenReceiptSHA256": "28f89ee2bcbee16fa8da0d7dd8354100d94496fdddeec11450029e86dab1ccfb",
-    "toolPrerequisiteStatus": "PASS_ORIGINAL_CODEGEN_BUILD_AND_CLI_HELP_NOT_NATIVE"
+    "toolPrerequisiteStatus": "PASS_ORIGINAL_CODEGEN_BUILD_AND_CLI_HELP_NOT_NATIVE",
+    "nativeCliRuntimeClosure": {
+      "scope": "Original full native setup runtime dependencies required by react-native.config.js and generate-codegen-artifacts. This supplements the retained original yarn developer/codegen tool projection; it does not replace source or compiled codegen workspace owners.",
+      "originalReactNativePackageSHA256": "3f2bf69ed883e97a295b1de43f5a2d75d112ab45495153360c2fb521023c7f3f",
+      "authenticatedHostRepository": "https://github.com/davidpovarsky/SefariaMobile.git",
+      "authenticatedHostRevision": "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f",
+      "originalNpmLockSHA256": "aa6f5988b249f37ff94e053ee877d41ee6dd2d68fb374c5abf2c53661ebcb5cd",
+      "sourceGraphSHA256": "01c9b96ebf6cfcc728380772076b836b3258f6c852e294a109de4bd194e71bd3",
+      "lockedPackageCount": 484,
+      "transportPackageCount": 482,
+      "transportFileCount": 11185,
+      "transportRawBytes": 152760286,
+      "transportArchiveName": "react-native-0.88.1-native-cli-locked-closure.tar.gz",
+      "transportArchiveBytes": 46859482,
+      "transportArchiveSHA256": "cfe122da6017399dd2f519163056463106abfd117bd7b0cdcf0a56406d146887",
+      "transportFileInventorySHA256": "2ad8954e4142b894d02c9bb8bea555cb46333c33fdc491a36fe77887a6653ad1",
+      "originalSourceDependencyAliasesSHA256": "c6b35d495d11777bc890ff731931098a7f1b0635ca6090f7a7f3a40e929a4e12",
+      "transportReceiptSHA256": "863ee7279a3a09a49f104b5ec7be1f60b12ea882b04474aa7999624039719930",
+      "excludedOriginalSourceOwners": [
+        "react-native",
+        "@react-native/codegen"
+      ],
+      "installation": "Extract the existing authenticated package bytes into an isolated tool root and verify the complete inventory. Preserve the exact original RN and built original codegen workspaces and their retained tooling. Use the recorded dependency resolutions when adding only absent package-local links so nested versions are not silently replaced by top-level NODE_PATH fallback. Do not overwrite an existing owner or modify original package metadata.",
+      "sourceProbeStatus": "PASS_ORIGINAL_CONFIG_IMPORT_WITH_AUTHENTICATED_EXISTING_NPM_TREE; isolated destination setup and native acceptance remain required.",
+      "requiredResolutionErrors": [],
+      "optionalAbsences": [
+        {
+          "kind": "optionalPeer",
+          "name": "bufferutil",
+          "parent": "node_modules/@react-native/dev-middleware/node_modules/ws",
+          "range": "^4.0.1"
+        },
+        {
+          "kind": "optionalPeer",
+          "name": "utf-8-validate",
+          "parent": "node_modules/@react-native/dev-middleware/node_modules/ws",
+          "range": "^5.0.2"
+        },
+        {
+          "kind": "optionalPeer",
+          "name": "bufferutil",
+          "parent": "node_modules/metro/node_modules/ws",
+          "range": "^4.0.1"
+        },
+        {
+          "kind": "optionalPeer",
+          "name": "utf-8-validate",
+          "parent": "node_modules/metro/node_modules/ws",
+          "range": "^5.0.2"
+        },
+        {
+          "kind": "optionalPeer",
+          "name": "typescript",
+          "parent": "node_modules/cosmiconfig",
+          "range": ">=4.9.5"
+        },
+        {
+          "kind": "optionalPeer",
+          "name": "bufferutil",
+          "parent": "node_modules/react-devtools-core/node_modules/ws",
+          "range": "^4.0.1"
+        },
+        {
+          "kind": "optionalPeer",
+          "name": "utf-8-validate",
+          "parent": "node_modules/react-devtools-core/node_modules/ws",
+          "range": "^5.0.2"
+        },
+        {
+          "kind": "optionalPeer",
+          "name": "bufferutil",
+          "parent": "node_modules/react-native/node_modules/ws",
+          "range": "^4.0.1"
+        },
+        {
+          "kind": "optionalPeer",
+          "name": "utf-8-validate",
+          "parent": "node_modules/react-native/node_modules/ws",
+          "range": "^5.0.2"
+        }
+      ],
+      "newNpmInstallation": false,
+      "nativeExecution": false
+    }
   },
   "local_dependency_inputs": {
     "ReactNativeDependencies": {
