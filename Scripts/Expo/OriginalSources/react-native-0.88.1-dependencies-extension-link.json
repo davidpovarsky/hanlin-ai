@@ -1,0 +1,132 @@
+{
+  "schema": "hanlin.original-native-extension-phase/1",
+  "phase": "ReactNativeDependencies",
+  "original_source": {
+    "repository": "https://github.com/facebook/react-native.git",
+    "revision": "c30b7f86850d47422637a64c70508e7411dbd8ea",
+    "tag": "v0.88.1",
+    "tagObject": "bac6007a74eae72398623dd4e17de4647bf78b5a"
+  },
+  "original_entrypoint": {
+    "path": "scripts/releases/prepare-ios-prebuilds.js",
+    "sha256": "5216f1747833134ed34f5f21ff310bece189f49c73230c80dcd5c8761ae70590"
+  },
+  "source_transforms": [
+    {
+      "path": "scripts/releases/ios-prebuild/build.js",
+      "beforeSHA256": "f5d8d13e6d44f259fd9edc8ec32b67784d51e38ed4230c52eab081f9cc20f6d5",
+      "afterSHA256": "8e5a86ed686383a0a3eb407df0299e0b54a5dc4960256afddcf7bb34a6f46822",
+      "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-dependencies-extension-link.patch",
+      "patchSHA256": "692ba59b2723003455981e1492d3b0411053063273f5144d8b2692d6d3c63cf9",
+      "change": "Pass APPLICATION_EXTENSION_API_ONLY=YES through the original dependency SwiftPM compiler command; no implementation, dependency list, optimization, platform, interface, export or signature change."
+    },
+    {
+      "path": "scripts/releases/ios-prebuild/swift-package.js",
+      "beforeSHA256": "582b48fe35a61c8348a8a3b30000221c536ec2066b159c5263369852b6ab930f",
+      "afterSHA256": "9a2b54ead57fe901f0a5c50a1e186a5cb985af2493c812b0de0f46d11063af58",
+      "patch": "Scripts/Expo/OriginalSources/react-native-0.88.1-dependencies-extension-link.patch",
+      "patchSHA256": "692ba59b2723003455981e1492d3b0411053063273f5144d8b2692d6d3c63cf9",
+      "change": "Propagate the extension-safe linker setting through all original generated dependency targets to their synthetic dynamic product. Retain all existing linked libraries, linker flags, compiler flags, dependencies and source/resource declarations."
+    }
+  ],
+  "original_source_inputs": {
+    "scripts/releases/ios-prebuild/configuration.js": "b52a9850a992df25283f05c4449aae8c07361450d325eae694fac22f843148a9",
+    "scripts/releases/ios-prebuild/setupDependencies.js": "037b32814af3f3bc578141562abe824463508fb7ff90c67f3cba8d8514d863b8",
+    "scripts/releases/ios-prebuild/compose-framework.js": "b8b8a21e0741c8845e3e8f728a7f7e63daccfbf244ec2b2878384459e16e8655",
+    "scripts/releases/ios-prebuild/cli.js": "2580fc05cf98ae55ae86f5dfed9e5b42f49a44464f713c965705225d62cf1e83",
+    "scripts/shared/babelRegister.js": "a2853720b4f1efee443571b90da26cf41bc5f576c1e224f2a4dc6d1c9cec3725"
+  },
+  "command": [
+    "node",
+    "scripts/releases/prepare-ios-prebuilds.js",
+    "--platforms",
+    "ios",
+    "ios-simulator",
+    "--configuration",
+    "Release"
+  ],
+  "working_directory": "isolated transformed original React Native source root",
+  "node_resolution": {
+    "mechanism": "Frozen projection of the original RN source developer-tool dependencies; NODE_PATH points to that isolated tool installation.",
+    "originalPackageManager": "yarn@1.22.22",
+    "originalYarnLockSHA256": "3b8b7682b69055c9bdeef06c5dcd0828992918af63e625fd374c74c6659e043e",
+    "declaredDependencies": {
+      "metro-babel-register": {
+        "requirement": "^0.87.1",
+        "authority": "root package.json devDependencies"
+      },
+      "tinyglobby": {
+        "requirement": "^0.2.15",
+        "authority": "root package.json devDependencies"
+      },
+      "yargs": {
+        "requirement": "^17.6.2",
+        "authority": "packages/react-native/package.json dependencies"
+      }
+    },
+    "installCommand": [
+      "corepack",
+      "yarn",
+      "install",
+      "--frozen-lockfile",
+      "--ignore-scripts",
+      "--non-interactive"
+    ],
+    "unchangedOriginalLockRequired": true,
+    "fbsouce_environment": "FBSOURCE_ENV must not be1; this is the original public OSS route."
+  },
+  "expected_outputs": [
+    {
+      "path": "packages/react-native/third-party/ReactNativeDependencies.xcframework",
+      "type": "original dynamic aggregate",
+      "requiredPlatforms": [
+        "ios device arm64",
+        "ios simulator arm64"
+      ],
+      "requiredMachOFlag": "MH_APP_EXTENSION_SAFE"
+    },
+    {
+      "path": "packages/react-native/third-party/ReactNativeDependenciesHeaders.xcframework",
+      "type": "original header-only sidecar"
+    }
+  ],
+  "evidence_required": [
+    "Actual original setup source inventory and generated Package.swift hash.",
+    "Actual Xcode/SDK/architecture, native command and exit, logs and original composed output.",
+    "All emitted Mach-O images and dependency edges, device/simulator slice identities and extension-safe flag.",
+    "All original selected dependency versions, implementations, header layout and export checks remain; flag alone is not runtime or distribution acceptance."
+  ],
+  "custody": "Use a new reviewed producer source or truthful same-source retained compiler boundary with original build/compose-only entrypoints. Preserve the first native outputs and failure review. Do not rerun original setup over retained source/output custody.",
+  "acceptance": "PREPARED_ONLY_NOT_NATIVE_QUALIFIED",
+  "prior_native_boundary": {
+    "status": "COMPILER_AND_EXPORT_PASSED_EXTENSION_LINK_FLAG_ABSENT",
+    "reviewSHA256": "91977737dde19557b3f93a1ba1e969d2ea58466c2b249e1952cd660f74ec4a1f",
+    "actualCompilerResponses": 21,
+    "actualCompileCTasks": 207,
+    "compilerExtensionChecking": "Observed -fapplication-extension in all21 response files; no additional compiler-setting change is needed.",
+    "remainingRepair": "Only original synthetic dynamic final linker invocation must receive -application_extension."
+  },
+  "incremental_invocation": {
+    "originalAPIs": [
+      "getCLIConfiguration",
+      "createSwiftPackageFile",
+      "buildDepenencies",
+      "createFramework"
+    ],
+    "workingDirectory": "the retained original RN source root after exact reviewed generator transform",
+    "cliArguments": [
+      "--platforms",
+      "ios",
+      "ios-simulator",
+      "--configuration",
+      "Release"
+    ],
+    "requiredCustody": [
+      "Before execution preserve the old generated Package.swift, composed ReactNativeDependencies.xcframework, ReactNativeDependenciesHeaders.xcframework and Symbols directory with immutable manifests.",
+      "Verify exact current source/profile hashes, all original dependency source inputs, prior actual compiler receipts, closed process ownership, and existing .build identity; retain .build and every valid compiler object.",
+      "Original CLI task selection and complete seven dependencies must remain identical; only omit destructive cleanFolder calls and already-completed setup.",
+      "After original build and compose, verify actual new final Ld flags and every emitted architecture, UUID, hash and extension-safe marker. No success from command-only controls."
+    ],
+    "javascript": "const path = require('node:path');\nconst root = process.cwd();\nconst base = path.join(root, 'scripts/releases/ios-prebuild');\nrequire(path.join(root, 'scripts/shared/babelRegister')).registerForScript();\nconst {getCLIConfiguration} = require(path.join(base, 'cli'));\nconst {createSwiftPackageFile} = require(path.join(base, 'swift-package'));\nconst {buildDepenencies} = require(path.join(base, 'build'));\nconst {createFramework} = require(path.join(base, 'compose-framework'));\n(async () => {\n  const cli = await getCLIConfiguration();\n  if (!cli || cli.configuration !== 'Release' ||\n      JSON.stringify(cli.destinations) !== JSON.stringify(['iOS', 'iOS Simulator']) ||\n      JSON.stringify(cli.dependencies.map(d => d.name)) !==\n        JSON.stringify(['glog','double-conversion','fmt','boost','fast_float','SocketRocket','folly'])) {\n    throw new Error('Original dependency CLI selection differs from the admitted cohort');\n  }\n  const rootFolder = path.resolve('packages/react-native/third-party');\n  const buildFolder = path.join(rootFolder, '.build');\n  await createSwiftPackageFile('ReactNativeDependencies', cli.dependencies, rootFolder);\n  await buildDepenencies('ReactNativeDependencies', cli.configuration, cli.dependencies,\n    cli.destinations, rootFolder, buildFolder);\n  await createFramework('ReactNativeDependencies', cli.configuration, cli.dependencies,\n    rootFolder, buildFolder, cli.identity);\n})().catch(error => { console.error(error); process.exitCode = 1; });\n"
+  }
+}

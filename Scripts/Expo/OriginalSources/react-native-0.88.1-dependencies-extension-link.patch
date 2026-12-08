@@ -1,0 +1,21 @@
+--- a/scripts/releases/ios-prebuild/build.js
++++ b/scripts/releases/ios-prebuild/build.js
+@@ -73,7 +73,7 @@
+     `xcodebuild -scheme "${scheme}" -destination "generic/platform=${destination}" ` +
+     `-derivedDataPath "${buildFolder}" ` +
+     `-configuration "${configuration}" ` +
+-    'SKIP_INSTALL=NO \
++    'SKIP_INSTALL=NO APPLICATION_EXTENSION_API_ONLY=YES \
+     BUILD_LIBRARY_FOR_DISTRIBUTION=YES \
+     DEBUG_INFORMATION_FORMAT=dwarf-with-dsym';
+   // Xcode defaults Release to -Os. Android builds these dependencies at -O2 in
+--- a/scripts/releases/ios-prebuild/swift-package.js
++++ b/scripts/releases/ios-prebuild/swift-package.js
+@@ -134,6 +134,7 @@
+                 ${defines}
+               ],
+               linkerSettings: [
++                .unsafeFlags(["-Xlinker", "-application_extension"]),
+                 ${linkedLibraries}
+                 ${linkerSettings}
+               ]
