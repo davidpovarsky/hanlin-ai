@@ -1,0 +1,27 @@
+{
+  "anonymousExpandedTarNamedResidue": [],
+  "argv": [
+    "/bin/ps",
+    "-p",
+    "32646",
+    "-o",
+    "pid=,ppid=,lstart=,comm="
+  ],
+  "dispatchTempEntries": [],
+  "exitCode": 1,
+  "observedUTC": "2026-12-08T20:58:44.965572+00:00",
+  "originalLeaderReapedByDispatcher": true,
+  "retainedOutputPaths": [
+    "apk-tools-v3.0.11.tar.gz",
+    "frozen-plan.json",
+    "members.jsonl",
+    "notice-text/0000.txt",
+    "one-request-marker.json",
+    "receipt.json",
+    "reference-bindings.json"
+  ],
+  "scope": "One own PID observation only; no other process inspection, signal or cleanup. Successful collector closes its anonymous temporary tar; raw archive and all receipts retained.",
+  "signalsSent": [],
+  "stderr": "",
+  "stdout": ""
+}

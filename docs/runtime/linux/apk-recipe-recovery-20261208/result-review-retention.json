@@ -1,0 +1,45 @@
+{
+  "disposition": "RETAINED_UNIT1_EXECUTION_EVIDENCE_CONSISTENT",
+  "files": [
+    {
+      "bytes": 83984,
+      "path": "result-review/apk-recipe-unit1-result-observations/additive-result-claims.json",
+      "sha256": "899099a2ead9a8887a92b558941cfc007c2219b5d4909f93ca6d6fa98b89aca0"
+    },
+    {
+      "bytes": 47898,
+      "path": "result-review/apk-recipe-unit1-result-observations/all-38-raw-identities-and-custody.json",
+      "sha256": "5e0e3438cb53fb2237d2643a4834b69fc2f466e428f522315002fbb71361d9a7"
+    },
+    {
+      "bytes": 759,
+      "path": "result-review/apk-recipe-unit1-result-observations/derived-closure-claims.json",
+      "sha256": "f14abf4002cf425fa2b6d4044a44c70ce8cb0d6e15e5a042643ff5b64f1704af"
+    },
+    {
+      "bytes": 72138,
+      "path": "result-review/apk-recipe-unit1-result-observations/summary-and-manifest.json",
+      "sha256": "7cf2e587580f224ab841fcd65a47df05e01b313bad6999a167b5855490847b83"
+    },
+    {
+      "bytes": 18179,
+      "path": "result-review/apk-recipe-unit1-result-observations/terminal-and-after-inputs.json",
+      "sha256": "eb1bb1e26e5789513afe60f55bdfcc81ea0d3bdc00cffd1698e1706823fef485"
+    },
+    {
+      "bytes": 1309,
+      "path": "result-review/closed/apk-recipe-unit1-result-review-manifest.json",
+      "sha256": "b80e760ddf52fd0986a2276587ce570a1c4a05b663c8267ef701d9c81b3d5ab9"
+    },
+    {
+      "bytes": 8371,
+      "path": "result-review/closed/apk-recipe-unit1-result-review.json",
+      "sha256": "9163cfb90bb79290fee6ff53ec8b55a84cd357fbd0a607d53644d4bca9c9caa1"
+    }
+  ],
+  "frozenResultCommit": "6b0f598ec8b8a2b5ba7d99acd9c844e605f91d48",
+  "historicalResultAndPendingReviewFieldUnchanged": true,
+  "networkOrRuntimeReplay": false,
+  "reviewSHA256": "9163cfb90bb79290fee6ff53ec8b55a84cd357fbd0a607d53644d4bca9c9caa1",
+  "schema": 1
+}

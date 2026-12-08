@@ -1,0 +1,14 @@
+{
+  "diffSHA256": "de9f3af28eaadb1d26ac1a8e6d1f2c833623d7f4259c6eddf8dc7bc7d38fffe2",
+  "historicalPreparation": "preparation.json remains byte-identical to initial596dea; this successor binds current source via plan.json and this correction.",
+  "nativeExecutions": 0,
+  "networkRequests": 0,
+  "newCollectorSHA256": "6e817f9b30604416f945ec2343fb94cc6a4d883e5054e7ad59b976f7cb7f5815",
+  "oldCollectorSHA256": "5df0f3ba32126a955a88d803470144d6e572767d2d39940f02d2eb1225c0aa14",
+  "originalFreezeCommit": "596dea0136837c6a08d590d72b03831da8cbfd65",
+  "preparedUTC": "2026-12-08T20:54:50.715598+00:00",
+  "reason": "Root source review: make exit status fail closed when cancellation arrives after ok=True but before leaving try.",
+  "schema": 1,
+  "sourceDelta": "Exactly one added line: ok = False in except BaseException. No other collector change.",
+  "tests": 0
+}

@@ -1,0 +1,127 @@
+{
+  "blockingFindings": [],
+  "checks": [
+    {
+      "area": "Scope and fixed identity",
+      "finding": "The exact specification is hash-bound to the collector, frozen proposal and previously reviewed 56-package projection. Its 38 groups cover the exact 51 APK identities lacking referenced recipes. All 45 candidate URLs have the official HTTPS host, exact immutable 40-hex aports ref and main/community origin/APKBUILD path. Seven groups have one listed alternate. BusyBox/apk-tools recovery units and all archives remain outside this operation.",
+      "sourceLines": "24-35,124-175"
+    },
+    {
+      "area": "HTTP and fallback",
+      "finding": "Sequential GET only. Environment proxy use is disabled; no authentication/cookie handlers, credential headers, retries or subprocesses are introduced. Redirect requests are refused and the final response URL must remain exact. All non-404 status, transport, identity, size and parsing errors escape the loop and stop remaining origins. Only an exact-URL 404 can advance to the predeclared second candidate. A final missing candidate remains a truthful missing recipe and prevents overall success.",
+      "sourceLines": "178-180,280-367,428-466"
+    },
+    {
+      "area": "API identity and ambiguity",
+      "finding": "Duplicate JSON keys/nonfinite values and duplicate captured security-relevant headers reject. Required file name/path, ref and commit_id must match the fixed request; encoding must be base64 and size an exact positive bounded integer. Only CR/LF wrapping is removed before strict base64 decoding. Decoded size, API content SHA256 and computed Git blob SHA1 must agree. last_commit_id is required to be a 40-hex identity, but is correctly not assumed equal to the requested ref. Optional returned identity headers must match the API fields. UTF-8 text and no NUL are required.",
+      "sourceLines": "75-92,237-277,310-327"
+    },
+    {
+      "area": "Finite time and bytes",
+      "finding": "Each request arms SIGALRM for at most 20 seconds or the remaining campaign, covering opening, reads, identity and lexical parsing. The 600-second campaign timer is active between requests; post-request and final deadline checks reject late completion. HTTP bodies are bounded to 512 KiB each and 24 MiB aggregate, decoded recipes to 256 KiB, selected header capture to 32 KiB and lexical observations to 512 KiB. Owned evidence is charged against 64 MiB with 2 MiB reserved for closeout. The requested outer 650-second supervisor remains required because receipt closure deliberately disarms the request timer. No child process is created.",
+      "sourceLines": "30-35,95-117,191-194,280-394,396-495"
+    },
+    {
+      "area": "First outcome and custody",
+      "finding": "The output root is exact, must be absent, and files are created exclusively. Full raw HTTP entity bodies or partial captures, selected safe headers, status/final URL, timings, body hash and errors are retained. Actual persisted bytes are re-read for receipt hashes. Failed attempts and not-started origins are explicit. The complete decoded recipe is retained before any success summary; source/spec and final per-file manifest are included. Closeout does not alter historical proposal or SBOM evidence.",
+      "sourceLines": "170-175,283-300,328-394,415-427,460-495"
+    },
+    {
+      "area": "Recipe interpretation and acceptance limits",
+      "finding": "Recipe text is never sourced/evaluated. Assignment observations are explicitly lexical; computed expressions, scope/order, URLs and source completeness are unresolved. Raw bytes remain authoritative. G0, legal, security, product and distribution acceptance remain false. This authenticates official API custody and consistent Git-blob identity, not a separately reconstructed signed Git tree or a binary rebuild.",
+      "sourceLines": "197-234,273-276,477-480"
+    }
+  ],
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "disposition": "NO_BLOCKING_FINDINGS_FOR_ONE_BOUNDED_RECIPE_CUSTODY_OPERATION",
+  "executionConditions": [
+    "Parent retains sole authorization for one operation from this frozen collector/spec; the source owner retains these exact review bytes before dispatch.",
+    "Use the documented existing Sentinel operation with a finite 650-second outer bound and a fresh exact output root; preserve the first terminal outcome without automatic retry.",
+    "Final source/spec/input and output-absence guards remain the execution owner responsibility; this review did not launch or pre-admit a network operation."
+  ],
+  "frozenIdentity": {
+    "collectorBytes": 28369,
+    "collectorPath": "docs/runtime/linux/apk-recipe-recovery-20261208/source/collect_recipes.py",
+    "collectorSHA256": "e6fe318eed7f86d8aacb52ae70175fa0d2184ccb30b605505e6939d770c04406",
+    "ownedOutputRoot": "/Users/m1/builds/hanlin-linux-apk-recipes-ff770f81",
+    "projectionSHA256": "ad786157f25cc2ee14245daa1e1b349b02361d8ae297cd5088ddb6913d1ce1b4",
+    "proposalCommit": "fe523a7b137c0f84faa3c6e42e0fc3b23a4220a4",
+    "proposalSHA256": "0e472eac23bc5784bab858ad645a8a2e23b1b28f18b1d57747ccf3cad14d9abb",
+    "repository": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+    "sourceCommit": "dfd99be7194045e9860fd141df7d7475a39597da",
+    "sourceManifestSHA256": "2b2a7b3e192dd87dcac1d43c1badd806a4ddc65ef019e8e57b28083744d681f6",
+    "specificationBytes": 57753,
+    "specificationPath": "docs/runtime/linux/apk-recipe-recovery-20261208/source/specification.json",
+    "specificationSHA256": "ce799b2f248404b1609cde8771d5c9fe0871d96e8f3365410b0fd416e12d31b8"
+  },
+  "observations": [
+    {
+      "bytes": 1493,
+      "path": "apk-source-recovery-read-observations/frozen-proposal.json",
+      "sha256": "80ac545644bbe01b86d76d20b72ba8d16a624de9f269efbb7da28c4efc0f5f1a"
+    },
+    {
+      "bytes": 1012,
+      "path": "apk-source-recovery-read-observations/proposal-inventory.json",
+      "sha256": "1bf37e74a471260e70ba930bd95205a77c3802f126ee87197db7b22fa7ab6e97"
+    },
+    {
+      "bytes": 79359,
+      "path": "apk-source-recovery-read-observations/proposal-body.json",
+      "sha256": "f0f387f8b676de8aaaa0ef15595d5006b67be377ffb1c334d10fda528587cbce"
+    },
+    {
+      "bytes": 24859,
+      "path": "apk-source-recovery-read-observations/proposal-source-and-custody.json",
+      "sha256": "9d2642b8981eddc539170879f38e6fba1bbf99aded26ff242c60c8a9594b16a9"
+    },
+    {
+      "bytes": 13948,
+      "path": "apk-source-recovery-read-observations/proposal-derived-binding.json",
+      "sha256": "e01a0b2f7ff7ebd74b2c528b6738632de666e46e255931bc666b99be3d9039ab"
+    },
+    {
+      "bytes": 31887,
+      "path": "apk-source-recovery-read-observations/frozen-collector-source.json",
+      "sha256": "82ca96e9432ae18a2e677f7c0d237e5aca836fdba79487b91b6eefa8240ce660"
+    },
+    {
+      "bytes": 56391,
+      "path": "apk-source-recovery-read-observations/frozen-collector-spec-and-custody.json",
+      "sha256": "06f55991ffdb6dbaa287a0a65a22dcbe5ce6e5e9c8ff0cdab32cd176131819c9"
+    },
+    {
+      "bytes": 953,
+      "path": "apk-source-recovery-read-observations/collector-derived-bindings.json",
+      "sha256": "630918dd18e0320316a7a3af53bcecc83e23095ffa296756b03b0ff3f4819820"
+    }
+  ],
+  "owner": "/root/upstream_gate",
+  "preservedReaderLimitations": [
+    {
+      "classification": "REVIEWER_READ_AGGREGATE_CAP_EXCEEDED_BEFORE_BUNDLE_OUTPUT",
+      "disposition": "Original failed read retained; subsequent bounded inventory/body/source reads succeeded. No collector or retrieval execution occurred.",
+      "observation": "apk-source-recovery-read-observations/frozen-proposal.json"
+    }
+  ],
+  "reviewActions": {
+    "binaryPayloadsRehashed": false,
+    "collectorImportedOrExecuted": false,
+    "externalRequestsToGitLabByReviewer": 0,
+    "localBoundedTextAndGitObservationComparisons": true,
+    "remoteReadOnlySourceSnapshots": 2,
+    "runtimeBuildPackageArchiveSignatureOrFullIndexOperations": 0,
+    "testSuitesOrFixturesExecuted": false
+  },
+  "reviewedAtUTC": "2026-12-08T20:50:09.648119+00:00",
+  "reviewer": "/root/quality_upstream",
+  "schema": "hanlin.independent-source-review/1",
+  "scope": "Independent read-only review of frozen unit-1 proposal, collector and specification. This is source qualification, not an execution, retrieval result, signature verification, corresponding-source completeness decision or legal/security/product clearance.",
+  "scopeLimits": [
+    "Source review cannot establish future network success or source completeness.",
+    "Selected safe response headers and HTTP entity bodies are retained; this is not a wire/TLS capture.",
+    "Only explicit missing 404 recipes may leave gaps while the remaining fixed independent origins continue. All other failures stop.",
+    "The corresponding-source/build-recipe obligations for the broader 56-package runtime remain open; no legal, security or distribution clearance follows.",
+    "The stopped vulnerability-reproduction lane is excluded."
+  ]
+}

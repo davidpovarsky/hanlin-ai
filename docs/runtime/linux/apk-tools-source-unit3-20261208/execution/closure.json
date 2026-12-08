@@ -1,0 +1,63 @@
+{
+  "archivePAXCommitVerified": true,
+  "archivePublishedToGit": false,
+  "cleanup": {
+    "expandedTarResidue": false,
+    "laterOwnPIDAbsent": true,
+    "ownedLeaderReaped": true,
+    "rawArchiveAndReceiptsRetainedReadOnly": true,
+    "signalsSent": 0
+  },
+  "collectorElapsedSeconds": 0.930789,
+  "directoryMembers": 26,
+  "distributionAllowed": false,
+  "executedController": "06b029c46b85ee8beb28ff09cbd7e830a134c157",
+  "expandedBytesIncludingHeadersAndPadding": 1832960,
+  "httpStatus": 200,
+  "jobID": "job_9ce2631ddddc",
+  "licenseClearance": false,
+  "linksRecordedWithoutFollowing": 1,
+  "logicalMembers": 472,
+  "noticeRetention": {
+    "byteEqualExistingCanonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/LICENSE",
+    "bytes": 17622,
+    "canonicalCommit": "fe523a7b137c0f84faa3c6e42e0fc3b23a4220a4",
+    "extraPublicCopyCreated": false,
+    "privatePath": "/Users/m1/builds/hanlin-linux-apk-tools-source-ff770f81-r1/notice-text/0000.txt",
+    "sha256": "b3c87315aae4c9f276c37168f2655dd8bd990544d7a0bbfb929664155c7ab257"
+  },
+  "originalRecipeSHA512Verified": true,
+  "outerElapsedSeconds": 1.146937333,
+  "peakStageAllocatedBytes": 2392064,
+  "physicalHeadersIncludingMetadata": 473,
+  "privateCustodyManifestSHA256": "551dd00d50883d14f7293c3987420144bb091ad16d9537600a9e3884a900ae14",
+  "productAcceptance": false,
+  "qualifiedArchive": {
+    "bytes": 406958,
+    "filename": "apk-tools-v3.0.11.tar.gz",
+    "privatePath": "/Users/m1/builds/hanlin-linux-apk-tools-source-ff770f81-r1/apk-tools-v3.0.11.tar.gz",
+    "sha256": "6098fed5888a392bf5337a728a78ce1707a28cf9ec2650f078e29f21e9bc926f",
+    "sha512": "2da8d8057f88363665732ec8091bb76fc4d6f032a1b9d8931e9c9cb18ea447da5ae9be88dfc2be1654639c897b3d5578d4eabdcf4e26baf72f3146798786b99b"
+  },
+  "rawReceiptSHA256": "6a6e2e691b648139a0da9d3e9af0703f9d55390cfdf3b23c8347b63e87cc4948",
+  "redirects": 0,
+  "regularMembersHashed": 445,
+  "requestCount": 1,
+  "retainedOriginalMemberMatches": 21,
+  "retainedPrivateFileBytesBeforeCustodyManifest": 563533,
+  "retries": 0,
+  "rootOwnsArchivalAndPublication": true,
+  "schema": 1,
+  "scopeLimits": [
+    "Only complete original apk-tools archive custody is closed; no complete Alpine source/toolchain or all40-origin closure is claimed.",
+    "Recipe checksum/tag API/source-member/PAX bindings do not constitute a newly verified detached or Git tag signature.",
+    "No source/build/runtime/package/device/test operation and no modified package-manager or lock.",
+    "Existing vendor patch and original LICENSE references are reused, not reapplied or reexecuted.",
+    "This ordinary source unit excludes the stopped AWK lane."
+  ],
+  "securityClearance": false,
+  "sourceRevision": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+  "sourceWorktreeStillFrozenUntilThisDocsOnlyCommit": true,
+  "status": "ORIGINAL_APK_TOOLS_ARCHIVE_SOURCE_CUSTODY_CLOSED",
+  "substitutions": 0
+}

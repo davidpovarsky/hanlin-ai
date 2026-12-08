@@ -1,0 +1,37 @@
+{
+  "actualArchive": {
+    "bytes": 406958,
+    "filename": "apk-tools-v3.0.11.tar.gz",
+    "privatePath": "/Users/m1/builds/hanlin-linux-apk-tools-source-ff770f81-r1/apk-tools-v3.0.11.tar.gz",
+    "sha256": "6098fed5888a392bf5337a728a78ce1707a28cf9ec2650f078e29f21e9bc926f",
+    "sha512": "2da8d8057f88363665732ec8091bb76fc4d6f032a1b9d8931e9c9cb18ea447da5ae9be88dfc2be1654639c897b3d5578d4eabdcf4e26baf72f3146798786b99b"
+  },
+  "actualHTTPStatus": 200,
+  "actualJob": "job_9ce2631ddddc",
+  "actualRequests": 1,
+  "checks": [
+    "Exact source/plan/rootreview/dispatch/rawstdout/file-receipt and hub terminal bindings",
+    "All472 member records and21 prior exact source identities",
+    "Cleanup ownPID absence and anonymous tar closure",
+    "Allpublicretention manifest lengths/SHA/Git blobs"
+  ],
+  "directories": 26,
+  "distributionAllowed": false,
+  "findings": [],
+  "legalAcceptance": false,
+  "originalRecipeSHA512Matched": true,
+  "productAcceptance": false,
+  "regularMembers": 445,
+  "requestOrRuntimeRepeatedByReviewer": false,
+  "resultCommit": "c52c009b06054fd5d34d179ea4596640458256b5",
+  "retainedMemberIdentitiesCompared": 21,
+  "reviewedAtUTC": "2026-12-08T21:08:51.790087+00:00",
+  "reviewer": "/root",
+  "schema": 1,
+  "scope": "Consistency review of actual original execution records; no independent second archive parsing/hash, signature, build or product acceptance. Separate copy operation rehashes only for transfer custody.",
+  "securityAcceptance": false,
+  "sourceCommit": "06b029c46b85ee8beb28ff09cbd7e830a134c157",
+  "status": "RETAINED_UNIT3_EXECUTION_RECORDS_CONSISTENT",
+  "unfollowedLinks": 1,
+  "wholeArchiveRehashByReviewer": false
+}

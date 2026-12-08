@@ -12,7 +12,7 @@
     {
       "id": "G0",
       "status": "BLOCKED",
-      "reason": "No documented accepted combined-work distribution model or alternate rightsholder license. Root24 and four additional exact source-version text inventories retained. The exact56 installed APK projection and independent review now bind22 verbatim license expressions,137 dependency declarations and16rootfs/40wholeAPK provenance. Exact referenced recipes cover2origins/5binaries;38groups/51binaries and full corresponding source, notices, build/toolchain, archive redistribution and Apple acceptance remain open. A bounded exact-revision recipe recovery is authorized, not yet observed executed.",
+      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Exact56 installed APK projection and independent review retain22 verbatim license expressions and137 dependency declarations. Newly authenticated38 recipes plus prior2 now establish recipe custody for40 origin groups/all56 APK identities. Complete original apk-tools3.0.11 source archive is now checksum/PAX/21prior-member bound and privately replicated. Other full archives/support inputs/notices/build/toolchains, combined source obligations and Apple acceptance remain open; no legal or distribution clearance.",
       "tasks": [
         "1221274730156742"
       ]
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T20:49:44.612479+00:00",
+  "observedAtUTC": "2026-12-08T21:08:51.819187+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -381,10 +381,10 @@
       "latestPostReadinessSummarySHA256": "7b817b4443c31a6b1f07a74385e7c50d37f8a1d611b5e1e52cc04418b9b9769e",
       "latestLocalRetentionCloseoutSHA256": "337912967fb2d42900da8ce89089952c15762f76ce748c8261a3da435b073e34",
       "readinessListingProvesWriteCapacity": false,
-      "pendingVerifiedReplicaBytes": 2292984535,
+      "pendingVerifiedReplicaBytes": 2293391493,
       "benchmark0804CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_ARCHIVE_ATTEMPT_WHILE_WRITE_BLOCKED",
       "benchmarkReplicaReport": "archive-benchmark-replica-20261208/README.md",
-      "pendingVerifiedReplicaObjects": 15,
+      "pendingVerifiedReplicaObjects": 16,
       "compatibilityR1CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
       "compatibilityR1ReplicaReport": "archive-compatibility-r1-replica-20261208/README.md",
       "compatibilityR1ReplicaSHA256": "1d5e4a77ae808dee80d93084e6ee1c62d174ad9cdd8b1cf0ec19911563e4aaa7",
@@ -405,7 +405,10 @@
       "compatibilityR6ReplicaSHA256": "8cbf7df88d244b1613d62e8d5cc709058af4fb34612e1bcf48e6ee7cb642d82e",
       "hostedCI183CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
       "hostedCI183ReplicaReport": "archive-ci183-replica-20261208/README.md",
-      "hostedCI183ReplicaSHA256": "db4f9892edc55b9682e1b81f8530879e0af57a3c1e79acc45274089dac859d53"
+      "hostedCI183ReplicaSHA256": "db4f9892edc55b9682e1b81f8530879e0af57a3c1e79acc45274089dac859d53",
+      "apkToolsSourceCurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
+      "apkToolsSourceReplicaReport": "archive-apk-tools-source-replica-20261208/README.md",
+      "apkToolsSourceReplicaSHA256": "91ada704ee90450b14eaa8daefcb81c922a25e15f5ff48d4ba7ec1275d9a0fed"
     },
     "thirdSourceCI": {
       "runID": 48054994062,
@@ -1363,6 +1366,49 @@
       "changedBytes": 12249305,
       "report": "publication-2048-20261208/README.md",
       "extraRuntimeOrCIExecutions": 0
+    },
+    "apkExactRecipeRecovery": {
+      "status": "ACTUAL38_REQUEST_PASS_INDEPENDENT_REVIEW_CLOSED",
+      "sourceCommit": "dfd99be7194045e9860fd141df7d7475a39597da",
+      "resultCommit": "6b0f598ec8b8a2b5ba7d99acd9c844e605f91d48",
+      "reviewRetentionCommit": "77c4309f3e8bbe4a1fbacfae8bc8e05d84759a49",
+      "jobID": "job_5308c2a4e176",
+      "actualRequests": 38,
+      "fallbacks": 0,
+      "retries": 0,
+      "rawResponseBytes": 235345,
+      "decodedRecipeBytes": 164195,
+      "outerSeconds": 5.78,
+      "newExactRecipeOrigins": 38,
+      "combinedExactRecipeOrigins": 40,
+      "combinedInstalledPackagesCovered": 56,
+      "historicalProjectionChanged": false,
+      "independentReviewSHA256": "9163cfb90bb79290fee6ff53ec8b55a84cd357fbd0a607d53644d4bca9c9caa1",
+      "report": "apk-recipe-recovery-20261208/result/README.md",
+      "completeCorrespondingSourceAccepted": false,
+      "distributionAllowed": false
+    },
+    "apkToolsOriginalSourceArchive": {
+      "status": "ORIGINAL_SOURCE_ARCHIVE_CUSTODY_CLOSED_ROOT_RECORD_REVIEW_PASS",
+      "sourceCommit": "06b029c46b85ee8beb28ff09cbd7e830a134c157",
+      "resultCommit": "c52c009b06054fd5d34d179ea4596640458256b5",
+      "jobID": "job_9ce2631ddddc",
+      "archiveBytes": 406958,
+      "archiveSHA256": "6098fed5888a392bf5337a728a78ce1707a28cf9ec2650f078e29f21e9bc926f",
+      "originalRecipeSHA512Verified": true,
+      "rawReceiptSHA256": "6a6e2e691b648139a0da9d3e9af0703f9d55390cfdf3b23c8347b63e87cc4948",
+      "rootResultReviewSHA256": "5516b35be15284148ea2b2b7e7a91a8efae47977b441bccc0ce5a45e6e45b20a",
+      "originalSourceRevision": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+      "expandedBytes": 1832960,
+      "logicalMembers": 472,
+      "regularMembers": 445,
+      "originalMembersMatched": 21,
+      "requests": 1,
+      "retries": 0,
+      "report": "apk-tools-source-unit3-20261208/execution/README.md",
+      "privateSecondHostCopy": "VERIFIED",
+      "replicaReceiptSHA256": "91ada704ee90450b14eaa8daefcb81c922a25e15f5ff48d4ba7ec1275d9a0fed",
+      "distributionAllowed": false
     }
   }
 }
