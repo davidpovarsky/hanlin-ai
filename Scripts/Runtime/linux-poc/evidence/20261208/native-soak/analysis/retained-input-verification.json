@@ -1,0 +1,191 @@
+{
+  "all_native_sampled_resources": {
+    "count": 1182,
+    "maximum_rss_bytes": 249118720,
+    "peak_rows": [
+      [
+        "soak_cycle_start",
+        516,
+        249118720
+      ],
+      [
+        "soak_cycle",
+        516,
+        249118720
+      ]
+    ]
+  },
+  "at": "2026-12-08T12:22:13.428839+00:00",
+  "dependency_checkout": {
+    "head": "3ddefa0506f162e45c7191497f959726c9530334",
+    "head_exit": 0,
+    "head_stderr": "",
+    "path": "/Users/m1/builds/hanlin-linux-soak-ff770f81/native/build/checkouts/SwiptermKit",
+    "status": "",
+    "status_exit": 0,
+    "status_stderr": ""
+  },
+  "launch_files": [
+    {
+      "bytes": 146,
+      "name": ".storage-pin"
+    },
+    {
+      "bytes": 489,
+      "name": "dispatch-result.json",
+      "top_level_keys": [
+        "started_at",
+        "finished_at",
+        "seconds",
+        "exit",
+        "outer_timed_out",
+        "source_commit",
+        "source_hashes_unchanged",
+        "free_bytes_after",
+        "stdout_sha256",
+        "stderr_sha256"
+      ]
+    },
+    {
+      "bytes": 563,
+      "name": "dispatch.json",
+      "top_level_keys": [
+        "command",
+        "started_at",
+        "runner_pid",
+        "source_commit"
+      ]
+    },
+    {
+      "bytes": 2707,
+      "name": "preflight-final.json",
+      "top_level_keys": [
+        "observed_at",
+        "owner",
+        "conversation_id",
+        "source_commit",
+        "workspace",
+        "launch_directory",
+        "rootfs_source",
+        "free_bytes",
+        "load",
+        "memory_pressure",
+        "free_memory_percentage",
+        "active_native_processes",
+        "storage_plan",
+        "native_duration_seconds",
+        "compiler_jobs",
+        "new_root",
+        "single_original_native_runtime",
+        "physical_device_acceptance",
+        "preflight_passed",
+        "native_workspace",
+        "amended_at"
+      ]
+    },
+    {
+      "bytes": 1585,
+      "name": "preflight.json",
+      "top_level_keys": [
+        "observed_at",
+        "owner",
+        "conversation_id",
+        "source_commit",
+        "workspace",
+        "launch_directory",
+        "rootfs_source",
+        "free_bytes",
+        "load",
+        "memory_pressure",
+        "free_memory_percentage",
+        "active_native_processes",
+        "storage_plan",
+        "native_duration_seconds",
+        "compiler_jobs",
+        "new_root",
+        "single_original_native_runtime",
+        "physical_device_acceptance",
+        "preflight_passed"
+      ]
+    },
+    {
+      "bytes": 0,
+      "name": "runner.stderr.log"
+    },
+    {
+      "bytes": 210,
+      "name": "runner.stdout.log"
+    },
+    {
+      "bytes": 4115,
+      "name": "source-controls.json",
+      "top_level_keys": [
+        "source_controls",
+        "canonical_helpers_all_prepare_benchmark_unchanged",
+        "canonical_runner_execution_tail_unchanged",
+        "swift_sha256",
+        "runner_sha256"
+      ]
+    },
+    {
+      "bytes": 2465,
+      "name": "source-freeze.json",
+      "top_level_keys": [
+        "source_commit",
+        "source_files_sha256",
+        "frozen_at",
+        "positive_dry_run",
+        "source_edits_during_measured_run",
+        "workspace",
+        "outer_timeout_seconds",
+        "native_watchdog_timeout_seconds"
+      ]
+    },
+    {
+      "bytes": 883,
+      "name": "storage-plan-corrected.json",
+      "top_level_keys": [
+        "observed_at",
+        "command",
+        "exit",
+        "stdout",
+        "stderr",
+        "native_workspace",
+        "native_workspace_must_be_new",
+        "plan_scope",
+        "prior_failure"
+      ]
+    },
+    {
+      "bytes": 1412,
+      "name": "storage-plan-final.json",
+      "top_level_keys": [
+        "observed_at",
+        "command",
+        "exit",
+        "stdout",
+        "stderr",
+        "native_workspace",
+        "native_workspace_must_be_new",
+        "manifest_sha256",
+        "plan_scope",
+        "prior_setup_constraints_preserved"
+      ]
+    }
+  ],
+  "package_resolved": {
+    "originHash": "b16bbd899f851f66e6cb7b94426b430828278cdb257af871a4a181119b99e450",
+    "pins": [
+      {
+        "identity": "swiptermkit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/swipt-automation/SwiptermKit.git",
+        "state": {
+          "revision": "3ddefa0506f162e45c7191497f959726c9530334"
+        }
+      }
+    ],
+    "version": 3
+  },
+  "package_resolved_sha256": "e4efde54fd7708f3fe94de73338ea973e640b7cedc54c9119b94d8fdf6ffaf41"
+}
