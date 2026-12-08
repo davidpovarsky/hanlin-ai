@@ -1,0 +1,40 @@
+{
+  "url": "https://proxy.golang.org/golang.org/x/tools/@v/v0.36.0.zip",
+  "method": "GET",
+  "started_at": "2026-12-08T12:37:14.484416+00:00",
+  "request_headers": {
+    "Accept-Encoding": "identity"
+  },
+  "timeout_seconds": 20,
+  "max_body_bytes": 8388608,
+  "TLS": "system certificate verification enabled",
+  "http_status": 200,
+  "final_url_without_query": "https://proxy.golang.org/golang.org/x/tools/@v/v0.36.0.zip",
+  "redirect_query_present": false,
+  "headers": {
+    "Accept-Ranges": "bytes",
+    "Access-Control-Allow-Headers": "Range",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Expose-Headers": "Content-Range, Content-Length",
+    "Content-Security-Policy-Report-Only": "script-src 'none'; form-action 'none'; frame-src 'none'; report-uri https://csp.withgoogle.com/csp/goa-fa2dfb7c_2",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Xss-Protection": "0",
+    "Date": "Tue, 08 Dec 2026 10:21:59 GMT",
+    "Expires": "Tue, 08 Dec 2026 13:21:59 GMT",
+    "Cache-Control": "public, max-age=10800",
+    "Age": "8115",
+    "Last-Modified": "Thu, 07 Aug 2025 21:39:15 GMT",
+    "ETag": "\"85b486030e995cd5b4d56dea92f247b32bf4e0ae2fe6816b29d4514b5a43fec8\"",
+    "Content-Type": "application/zip",
+    "Content-Length": "3553586",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close"
+  },
+  "body_path": "downloads/3.zip",
+  "body_bytes": 3553586,
+  "body_sha256": "85b486030e995cd5b4d56dea92f247b32bf4e0ae2fe6816b29d4514b5a43fec8",
+  "status": "FETCHED",
+  "finished_at": "2026-12-08T12:37:14.554245+00:00"
+}
