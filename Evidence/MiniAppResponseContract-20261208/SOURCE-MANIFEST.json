@@ -1,0 +1,66 @@
+{
+  "sourceBase": "95c90952ba69ecacea5617266016484dbbdc0613",
+  "status": "SOURCE_CANDIDATE_NATIVE_NOT_RUN",
+  "files": [
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 341932,
+      "sha256": "d1ee5f751bd85aeb074d11c066bd767d56a5bbfbef57f1944042d458927199ce"
+    },
+    {
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "bytes": 22956,
+      "sha256": "79abe6b19e8e14ebc2f211bcd4d3fe3df343da3917daf7dcde0e6008c00a9b1c"
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "bytes": 198237,
+      "sha256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1"
+    },
+    {
+      "path": "Docs/SDK/MiniAppShortcutsSurfaces.md",
+      "bytes": 10775,
+      "sha256": "11fc0e9beda5a152891488c663b88e719b094c5dab86b7d079c20f71f4a64893"
+    },
+    {
+      "path": "Package.swift",
+      "bytes": 105829,
+      "sha256": "e5d132dc6ab40525eca10c75d8f65a3ec7502cf8a6d74acafad55d0535ff90db"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "bytes": 9597,
+      "sha256": "8accb3b52b709278286efd50c1b21de363d0968ec76cefb289cbc210eae7d004"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 745955,
+      "sha256": "9e0f0462912f240de4b456fa2d09207155e540205dd00fb2e18d46508f594300"
+    },
+    {
+      "path": "Scripts/SDK/application_products.json",
+      "bytes": 4850,
+      "sha256": "4c3c2fc46b489b6c79996e75edf3cbd1be7d18920509f14b4fc375fe8ef17fcd"
+    },
+    {
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "bytes": 5720,
+      "sha256": "04a7f72a9844979c4e9057b85697cfe97f108613bbe3633e458579ba0b7a9ee7"
+    },
+    {
+      "path": "Scripts/SDK/update_project.py",
+      "bytes": 57398,
+      "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b"
+    },
+    {
+      "path": "docs/agent-sdk/unified-package-manifest.json",
+      "bytes": 7409,
+      "sha256": "4c7810a4d5146589a30dbd7433e02a1bd92fd279869174d6b0b3778c824c06c1"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "bytes": 9564,
+      "sha256": "cf6a208bf2534f9c2bf6309d807ecc97731c1ae2e69bfec533fe061861c92858"
+    }
+  ]
+}

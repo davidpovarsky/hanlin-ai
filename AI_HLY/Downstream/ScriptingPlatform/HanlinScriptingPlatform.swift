@@ -1701,7 +1701,8 @@ final class HanlinScriptingPlatform {
         action: HanlinActionID,
         capability: HanlinCapabilityID,
         payload: HanlinValue,
-        invocationID: UUID? = nil
+        invocationID: UUID? = nil,
+        expectedAction: HanlinActionDescriptor? = nil
     ) async throws -> HanlinValue {
         guard !isTransferringProductData else { throw HanlinProductTransferError.busy }
         activeStoreOperations += 1
@@ -1722,6 +1723,14 @@ final class HanlinScriptingPlatform {
               declaredAction.capabilities.contains(capability),
               let handlerPath = declaredAction.handler else {
             throw HanlinMiniAppRequestError.routeNotFound
+        }
+        if let expectedAction {
+            // The broker's output plan belongs to this exact published action.
+            // Check before any launch or runtime suspension can start its handler.
+            guard declaredAction == expectedAction,
+                  descriptor.actions.filter({ $0.id == action }).count == 1 else {
+                throw HanlinMiniAppRequestError.routeNotFound
+            }
         }
 
         if let appEntry = package.entrypoints.first(where: { $0.kind == .app && $0.runtimeProfile == .hanlinExpo }) {

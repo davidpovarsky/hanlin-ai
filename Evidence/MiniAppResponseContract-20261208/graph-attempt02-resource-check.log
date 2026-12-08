@@ -1,0 +1,15 @@
+ORIGINAL_RESOURCE_CHECK 1  Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3/Scripts/SDK/generate_app_intents_resources.py", line 154, in <module>
+    main()
+  File "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3/Scripts/SDK/generate_app_intents_resources.py", line 144, in main
+    expected = render()
+               ^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3/Scripts/SDK/generate_app_intents_resources.py", line 128, in render
+    entry = catalog["strings"][key]
+            ~~~~~~~~~~~~~~~~~~^^^^^
+KeyError: "This MiniApp's result requirements could not be checked."
+Traceback (most recent call last):
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_41312d95544b4296acacbf069f123d50/script.py", line 13, in <module>
+    r=subprocess.run(['/usr/bin/python3',str(g),'--check'],capture_output=True,text=True,timeout=10);print('ORIGINAL_RESOURCE_CHECK',r.returncode,r.stdout,r.stderr);assert r.returncode==0
+                                                                                                                                                                            ^^^^^^^^^^^^^^^
+AssertionError

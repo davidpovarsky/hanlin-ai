@@ -1,0 +1,75 @@
+{
+  "scope": "Actual source/graph evidence; native product tests NOT_RUN",
+  "files": [
+    {
+      "path": "APP-GRAPH-PEER-REVIEW.json",
+      "bytes": 2388,
+      "sha256": "950b9042115f90a2eb44b2b89d487a31d5200f14954f36d2e04f0984a21a67f7"
+    },
+    {
+      "path": "BROKER-PEER-REVIEW.json",
+      "bytes": 5604,
+      "sha256": "cfcc9ce7eff98b11e15a0cfe9711236e15fc6f964fb5d0d885ab50edacb87eaf"
+    },
+    {
+      "path": "GRAPH-GENERATION.json",
+      "bytes": 9562,
+      "sha256": "7cd46fe3a3fbdc58ad253baa2df351b2b8fa30afd9e619f8c14bf341734fa9c9"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5746,
+      "sha256": "a8445775fa3b3a3a43279531559604fe88a44558a79db0e0b748c0496e08d0cd"
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "bytes": 2375,
+      "sha256": "3c382f0c34f5b127e30524f9e9834558a967b8e4b1d2f79bb1adf4582dce80a6"
+    },
+    {
+      "path": "graph-attempt01.log",
+      "bytes": 680,
+      "sha256": "6887c99c72a2653cd68aab168128e2ced2bb984251e8d223db178311abb84e79"
+    },
+    {
+      "path": "graph-attempt02-resource-check.log",
+      "bytes": 1280,
+      "sha256": "3652e8e12505f99d5ee5d1d39802c3ac97a0ed4362261357bda954c39f6b4ca0"
+    },
+    {
+      "path": "graph-attempt03-prefix.diff",
+      "bytes": 45056,
+      "sha256": "0dbcb5cc3d69bf8a7a028a58442692d24fc5695e2e61171cf0d0f4c78d6b3bcf"
+    },
+    {
+      "path": "graph-attempt03-prefix.json",
+      "bytes": 478,
+      "sha256": "e106952a8e506ab037d2419a65e1b2dca2862a84814396afd92e3e75a04588b2"
+    },
+    {
+      "path": "graph-attempt03.log",
+      "bytes": 726,
+      "sha256": "68c7667df2b3b20e613aee4edf7613a10ddcb4b84cfec3415a63c4f554171703"
+    },
+    {
+      "path": "graph-attempt04.log",
+      "bytes": 2468,
+      "sha256": "65721ad16fb0bc83a14edcfcac88b78d9d70388049c04201c4624b12d5b3279c"
+    },
+    {
+      "path": "graph-reproducibility.log",
+      "bytes": 2468,
+      "sha256": "d8b42a1e3b72d355e07b8d69cff57db50fadde8b1447da899de69e86b31af2c3"
+    },
+    {
+      "path": "original-resource-check.log",
+      "bytes": 107,
+      "sha256": "1cc736ee5ded1f80d4afd0ac028c3fd05635ef43820339b4bfc5552ac4078899"
+    },
+    {
+      "path": "regenerate_graph.py",
+      "bytes": 6547,
+      "sha256": "c3bcb9c63b54116189478a42516876d82828ec9212356bbb38bec8a16ce95aac"
+    }
+  ]
+}

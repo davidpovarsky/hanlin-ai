@@ -1,0 +1,32 @@
+{
+  "owner": "/root/miniapps_share",
+  "agentID": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "baseCommit": "95c90952ba69ecacea5617266016484dbbdc0613",
+  "status": "FOCUSED_SOURCE_AND_GENERATED_OUTPUT_REVIEW_COMPLETE",
+  "previousFinding": "R3 from cfcc9ce7 resolved in source and actual generated output; native remains pending",
+  "assessment": [
+    "The only application-products addition is the original HanlinSchemaValidation product for AI_Hanlin. No leaf package or MiniAppCore schema dependency was added.",
+    "The original PBX generator reserves previously unused product65/build66 and includes the existing schema product in MiniApps. The actual final output changes exactly those new objects and the original MiniApps target/framework arrays; other project objects and root fields are unchanged.",
+    "The final root Package is byte-identical to its base after reversing the single direct AI_Hanlin dependency addition. The original generator remains 2fe5defc; all 27 reused native leaf source bindings and every generated receipt file were verified.",
+    "The canonical localization addition comprises exactly two entries already present in the unchanged original host projection85b976. All 1443 prior canonical entries, all82 host entries, en/he/zh-Hans and host bytes are preserved. No translation rewrite or extra locale runtime result is claimed.",
+    "The source replay helper c33b uses verified original native inputs and exact recorded nativeSourceRoot relocation. Native c5a is reused only for existing reachability/C++ imports. It does not claim fresh native evaluation of the new direct edge."
+  ],
+  "helper": {
+    "path": "Evidence/MiniAppResponseContract-20261208/regenerate_graph.py",
+    "sha256": "c33b323e81c865d6062120fe19b4939b9fd2327be79a94f1c43bc6467625ac59",
+    "bytes": 6610
+  },
+  "checks": {
+    "readOnly": true,
+    "rootProductionMutationsByReviewer": 0,
+    "generatorExecutionsByReviewer": 0,
+    "nativeCompilerOrDeviceAction": false
+  },
+  "remaining": [
+    "Original-target native compilation and new root native evaluation NOT_RUN.",
+    "The 13 broker cases and actual Host schema adapter runtime remain NOT_RUN.",
+    "No Apple Share/Shortcuts end-to-end acceptance is inherited from this source review."
+  ],
+  "receiptCreatedUTC": "2026-12-08T04:07:23.016641+00:00"
+}

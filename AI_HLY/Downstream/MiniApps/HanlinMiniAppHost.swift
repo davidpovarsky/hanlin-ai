@@ -4,6 +4,7 @@ import HanlinMiniAppCore
 import HanlinParityMiniApp
 import HanlinPlatformContracts
 import HanlinScriptStore
+import HanlinSchemaValidation
 import HanlinProductSplit
 import Observation
 import SwiftUI
@@ -107,17 +108,32 @@ final class HanlinMiniAppHost {
 
             for action in item.descriptor.actions {
                 guard action.handler != nil else { continue }
+                let prepareResponseValidation: HanlinMiniAppRequestBroker.ResponseValidatorFactory?
+                if let schema = action.outputSchema {
+                    prepareResponseValidation = {
+                        let plan = try HanlinSchemaValidation(schemaJSON: schema.canonicalJSONData())
+                        return { output in
+                            // Plain JSON preserves native Int64 values. Tagged persistence
+                            // encoding is not the action's declared JSON Schema contract.
+                            try plan.validate(argumentsJSON: output.jsonValue().canonicalJSONData(limits: .canonical))
+                        }
+                    }
+                } else {
+                    prepareResponseValidation = nil
+                }
                 for cap in action.capabilities {
                     guard capabilities.contains(cap) else { continue }
                     let actionID = action.id
-                    await broker.register(target: targetID, action: actionID, capability: cap) { request in
+                    await broker.register(target: targetID, action: actionID, capability: cap,
+                                          prepareResponseValidation: prepareResponseValidation) { request in
                         return try await HanlinScriptingPlatform.platform(forInvocationID: request.id).executeHeadlessAction(
                             caller: request.caller,
                             targetAppID: targetID,
                             action: actionID,
                             capability: cap,
                             payload: request.payload,
-                            invocationID: request.id
+                            invocationID: request.id,
+                            expectedAction: action
                         )
                     }
                 }

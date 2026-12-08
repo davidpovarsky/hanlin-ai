@@ -1,0 +1,43 @@
+# MiniApp broker response contracts
+
+## Change and ownership
+
+The existing HanlinMiniAppRequestBroker can prepare one response validator after authorization and before invoking a handler. It captures that validator with the admitted route, applies the original response-size limit first, checks cancellation around preparation and validation, and records success only after validation succeeds. The original register(target:action:capability:handler:) declaration remains present; an explicit additional overload accepts prepareResponseValidation. Core keeps its original PlatformContracts dependency.
+
+HanlinMiniAppHost binds the original installed action's outputSchema to the existing standalone HanlinSchemaValidation product. It validates ordinary native JSON from HanlinValue.jsonValue(), preserving the existing Int64 representation. Tagged persistence encoding is not used as the declared JSON result. No renderer, schema engine, catalog, cache, result store or execution queue is added.
+
+HanlinScriptingPlatform compares the captured action descriptor and uniqueness before its first handler-launch suspension. This prevents an already-replaced declaration from running under the earlier output contract. The original later cold NativeScript generation check stays intact. This change does not establish every later Expo/live-NativeScript generation-race guarantee.
+
+## Scope
+
+The original dispatcher routes prepared Expo and NativeScript actions through this broker. The standalone host's existing fallback routes also use it, covering their existing Expo session, live NativeScript, cold/native factory and legacy headless returns. The separate compiled-provider performIntent route and direct legacy JavaScript resume path do not pass through this broker and are not claimed as newly validated here. Existing native Snippet and Share confirmation validation retains its separate source and acceptance record.
+
+The 13 new expanded broker cases cover legacy method-reference compatibility, validated identity, rejected preparation, rejected output, response size, authorization, cancellation, a cancelled request followed by a valid request, and contract isolation during route replacement. The concurrency test drains its first task before rethrowing a second-request failure.
+
+## Original graph and localization fixes
+
+The canonical application product definition now declares HanlinSchemaValidation directly. The original Xcode project updater adds the matching MiniApps product and framework edge. Generation reuses 27 source-identical real native package evaluations; the original manifest generator remains byte-identical at 2fe5defc. The generated root changes only the direct AI_Hanlin dependency, and the Xcode project changes exactly four objects. Counts remain 60 products, 133 targets and 761 application source paths.
+
+The original AppIntents resource check exposed two pre-existing result-error strings in the generated host table that were absent from its canonical localization source and key selection. Their exact existing English, Hebrew and Chinese entries are now in HanlinLocalization and selected by the original resource generator. All 82 host-table entries remain byte-for-byte unchanged at SHA256 85b97653ade061d87e1a962bfd6ae250fc4a28bd75678675f96565665747d54f.
+
+regenerate_graph.py loads only the unchanged verification/input-loading prefix of the earlier replay; its historical output writes are excluded. It invokes the original generator and updater, checks exact graph deltas and idempotence, and records the source hashes. The prior native root dump is reused only for unchanged reachability and C++ import settings, with its exact recorded source-root prefix relocated. A fresh native evaluation of the new root remains required.
+
+## Actual verification
+
+- Source diff whitespace check: passed.
+- Original AppIntents generator --check: passed, 82 unchanged host entries.
+- Original graph generation, exact change scope and repeated generation checks: passed.
+- Focused peer source review: the missing original register signature and task-cleanup findings were corrected. The exact review receipt is retained here.
+- New broker tests: NOT_RUN.
+- Proposed focused native set: 13 new broker cases, one existing broker case, three original request-lifetime cases and eight original schema cases; execution owner must reconcile the exact selection before running.
+- New root native manifest evaluation, product compilation, full app integration and Apple Shortcuts UI: NOT_RUN.
+- Existing native8/native17, RC51 and earlier graph results retain their original scope and are not assigned to this candidate.
+- No main merge, signing, archive, export, TestFlight or physical-device acceptance is claimed.
+
+## Preserved preparation failures
+
+graph-attempt01.log records the original resource-projection guard refusing the stale source definition. graph-attempt02-resource-check.log records the missing canonical translation entries. Neither failure was converted to a pass or bypassed; the original source definition was corrected.
+
+graph-attempt03.log and its prefix diff/receipt preserve the rejected generated project with unrelocated historical Mac source-root flags. The eight unrelated build-setting changes were rejected. Only that task-owned generated file was restored to its exact original bytes, then the exact native source-root prefix was relocated using the original verified replay helper. graph-attempt04.log records the successful original generation with exactly four intended project objects and no changed compiler settings.
+
+The proposed native work remains subject to fresh host, ownership, source, resource and result-identity checks. No simulated test output is used as native evidence.

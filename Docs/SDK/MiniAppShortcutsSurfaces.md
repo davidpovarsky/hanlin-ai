@@ -94,6 +94,32 @@ for every generic Run MiniApp Action runtime. The new source and pending regress
 recorded in [Native output-schema evidence](../../Evidence/NativeOutputSchema-20261208/README.md).
 An authored test or source review is not an Apple surface acceptance result.
 
+## Generic broker action outputs
+
+The original MiniApp request broker also supports an optional response-validation factory.
+Its original `register(target:action:capability:handler:)` declaration is retained. Hosts opt
+in through the additional overload with an explicit `prepareResponseValidation` argument;
+the standalone Core module still has no schema-engine dependency.
+
+HanlinMiniAppHost resolves the original installed action's `outputSchema` and supplies the
+existing `HanlinSchemaValidation` implementation. Preparation happens after authorization
+and before the handler runs. The admitted route's plan stays with that request even if the
+route is replaced during an asynchronous handler. The original response-size check runs
+before validation, and success is recorded only after validation and cancellation checks.
+Actions without an output schema retain their previous behavior.
+
+The host validates plain native JSON, including the original Int64 representation. It also
+checks that the action declaration captured during registration still matches the declaration
+selected before handler launch. The original cold NativeScript generation check remains in
+place; this change does not prove all later generation races in live runtimes.
+
+This applies to existing routes that use the broker, including the original prepared Expo
+and NativeScript dispatcher branches. The separate compiled-provider `performIntent` and
+direct legacy JavaScript resume paths remain outside this change. The new 13-case broker
+suite, app dependency wiring and explicit acceptance boundaries are recorded in
+[broker response-contract evidence](../../Evidence/MiniAppResponseContract-20261208/README.md).
+An authored test or source review does not establish native execution or Apple UI acceptance.
+
 ## Admission and ordinary sharing
 
 The request has format hanlin-miniapp-share, schema version 1 and the original

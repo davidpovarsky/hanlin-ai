@@ -114,6 +114,13 @@ KEYS += (
     "Alarm ID",
 )
 
+# Native result validation uses the original shared contract-error translations.
+KEYS += (
+    "This MiniApp's result requirements could not be checked.",
+    "Some values do not meet this MiniApp's requirements. Update them and try again.",
+)
+
+
 def render():
     catalog = json.loads(SOURCE.read_text())
     selected = {}

@@ -1,0 +1,11 @@
+DRIVER_SHA efb1a2e3e0d55773363d79d08d239502c37fbeb55db1c5a62e035f89f1486d7e
+
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3/Evidence/MiniAppResponseContract-20261208/regenerate_graph.py", line 50, in <module>
+    new_pbx = update_project.update(package=native)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3/Scripts/SDK/update_project.py", line 856, in update
+    raise ValueError("Run Scripts/SDK/generate_app_intents_resources.py first")
+ValueError: Run Scripts/SDK/generate_app_intents_resources.py first
+
+EXIT 1

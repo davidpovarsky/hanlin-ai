@@ -80,6 +80,10 @@ public struct HanlinMiniAppRequestAuditEvent: Codable, Hashable, Sendable {
 public actor HanlinMiniAppRequestBroker {
     public typealias Handler = @Sendable (HanlinMiniAppRequest) async throws -> HanlinValue
     public typealias Authorizer = @Sendable (HanlinMiniAppRequest) async -> Bool
+    public typealias ResponseValidator = @Sendable (HanlinValue) throws -> Void
+    /// Prepare one validation plan after authorization and before this request's handler.
+    /// Hosts bind their existing contract; the broker owns no schema engine or catalog.
+    public typealias ResponseValidatorFactory = @Sendable () throws -> ResponseValidator?
 
     public struct Limits: Hashable, Sendable {
         public let maximumPayloadBytes: Int
@@ -106,6 +110,7 @@ public actor HanlinMiniAppRequestBroker {
 
     private struct RouteRegistration {
         let capability: HanlinCapabilityID
+        let prepareResponseValidation: ResponseValidatorFactory?
         let handler: Handler
     }
 
@@ -130,8 +135,20 @@ public actor HanlinMiniAppRequestBroker {
         capability: HanlinCapabilityID,
         handler: @escaping Handler
     ) {
+        register(target: target, action: action, capability: capability,
+                 prepareResponseValidation: nil, handler: handler)
+    }
+
+    public func register(
+        target: HanlinAppID,
+        action: HanlinActionID,
+        capability: HanlinCapabilityID,
+        prepareResponseValidation: ResponseValidatorFactory?,
+        handler: @escaping Handler
+    ) {
         routes[RouteKey(target: target, action: action)] = RouteRegistration(
             capability: capability,
+            prepareResponseValidation: prepareResponseValidation,
             handler: handler
         )
     }
@@ -165,6 +182,11 @@ public actor HanlinMiniAppRequestBroker {
 
         let handler = registration.handler
         do {
+            // Capture the admitted route's plan once. A concurrent registration
+            // change must not validate an in-flight result against a newer schema.
+            try Task.checkCancellation()
+            let validateResponse = try registration.prepareResponseValidation?()
+            try Task.checkCancellation()
             let responseValue: HanlinValue
             if let timeout = limits.timeout {
                 responseValue = try await withThrowingTaskGroup(of: HanlinValue.self) { group in
@@ -187,6 +209,9 @@ public actor HanlinMiniAppRequestBroker {
                 recordAudit(request: request, allowed: true, outcome: "response_too_large", bytes: payloadBytes)
                 throw HanlinMiniAppRequestError.responseTooLarge
             }
+            try Task.checkCancellation()
+            try validateResponse?(responseValue)
+            try Task.checkCancellation()
             recordAudit(request: request, allowed: true, outcome: "success", bytes: payloadBytes)
             return HanlinMiniAppResponse(requestID: request.id, value: responseValue)
         } catch is CancellationError {
