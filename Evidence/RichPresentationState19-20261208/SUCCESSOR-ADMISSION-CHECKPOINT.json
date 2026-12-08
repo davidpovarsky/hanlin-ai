@@ -1,0 +1,33 @@
+{
+  "utc": "2026-12-08T01:48:45.176061+00:00",
+  "status": "PREPARE_ADMISSION_REFUSED_BEFORE_CHILD",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "nativeTestsExecuted": 0,
+  "guardiansCreated": 0,
+  "preparerChildrenCreated": 0,
+  "nativeCompilerInvocations": 0,
+  "simulatorActions": 0,
+  "rawPressureAtRefusal": "NOT_CAPTURED; original predicate proves only !=1",
+  "files": [
+    {
+      "path": "SUCCESSOR-STAGING.json",
+      "bytes": 2608,
+      "sha256": "ad66c744935771886bdad4b05227817723c2cd28f60a261ec909632e77437b98"
+    },
+    {
+      "path": "SUCCESSOR-PREDISPATCH-CAPACITY02.json",
+      "bytes": 4744,
+      "sha256": "1210ac0fa52d77077638128750156da0e7f3402d1f19548a2fffbd06d36b71a5"
+    },
+    {
+      "path": "SUCCESSOR-PREPARE-ADMISSION-FAILURE01.json",
+      "bytes": 1436,
+      "sha256": "46b0365769ac79d6e6074f3dbc5b0545867ef48177aade8eed875876e10cd3af"
+    },
+    {
+      "path": "APP-LIFECYCLE-PROPOSAL.md",
+      "bytes": 9338,
+      "sha256": "8b44511ed8516c7e94de21bf36a510bb592195c90b6ca6ce600187b20ddc84e8"
+    }
+  ]
+}

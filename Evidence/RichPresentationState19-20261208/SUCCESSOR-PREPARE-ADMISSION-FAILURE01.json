@@ -1,0 +1,39 @@
+{
+  "recordedAtUTC": "2026-12-08T01:40:24.752400+00:00",
+  "status": "ADMISSION_REFUSED_BEFORE_GUARDIAN_OR_PREPARER",
+  "job": {
+    "id": "job_40c937abc7c3",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796693883.726505,
+    "started_at": "2026-12-08T01:38:03.799698+00:00",
+    "finished_at": "2026-12-08T01:38:05.208904+00:00",
+    "duration_s": 1.41,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 110,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller/run_phase.py\", line 47, in <module>\n    assert pre[\"pressure\"]==1,\"Measured memory pressure is not normal\"\nAssertionError: Measured memory pressure is not normal"
+  },
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "guardiansCreated": 0,
+  "preparerChildrenCreated": 0,
+  "nativeCompilerInvocations": 0,
+  "simulatorActions": 0,
+  "phaseDirectoryWasEmpty": true,
+  "inputsDirectoryExists": false,
+  "preparedReceiptExists": false,
+  "freshOwnControllerMatches": [],
+  "freshOwnCompilerMatches": [],
+  "historicalPhaseAndSourcePreserved": true
+}
