@@ -54,9 +54,12 @@ public indirect enum HanlinWorkflowValue: Codable, Hashable, Sendable {
     }
     public static func lookup(_ pointer: String, in root: HanlinJSONValue) throws -> HanlinJSONValue {
         if pointer.isEmpty { return root }
-        guard pointer.hasPrefix("/") else { throw HanlinHostError.invalidArguments }
+        let pointerScalars = pointer.unicodeScalars
+        guard pointerScalars.first == "/" else { throw HanlinHostError.invalidArguments }
         var value = root
-        for encoded in pointer.dropFirst().split(separator: "/", omittingEmptySubsequences: false) {
+        // Pointer separators are Unicode scalars, even beside combining marks.
+        for token in pointerScalars.dropFirst().split(separator: "/", omittingEmptySubsequences: false) {
+            let encoded = String(token)
             // RFC 6901 permits only ~0 and ~1 escapes, including in existing member names.
             var scalars = encoded.unicodeScalars.makeIterator()
             while let scalar = scalars.next() {
