@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "reviewer": "/root",
+  "at": "2026-12-08T09:20:28.487866+00:00",
+  "filesVerified": 184,
+  "transportOverlaysVerified": 11,
+  "fixtureFilesVerified": 175,
+  "payloadBytes": 1803882,
+  "changedConfigOnly": [
+    "controller-runtime-packaging03/RUN_CONFIG.json"
+  ],
+  "readyExact": true,
+  "testResult": {
+    "schema": 1,
+    "scope": "GCP source-only execution of actual extracted guard AST; no probe/guardian/native loop",
+    "runnerSHA256": "535a22ccfd9b03c359e8186e070bbfd3f2238447a1fb5a963a5f78e1972e9f0c",
+    "testSourceSHA256": "59dff90e80fd10d79c5521773000c6be09289e790c85e89411069bc7df8c6d23",
+    "baseRunnerSHA256": "4946d472eef15ca04d18695a914e7c83b9cb759bd650ed51d919aefc08d1b28e",
+    "methods": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "success": true,
+    "actualCallSites": [
+      "second admission",
+      "monitor",
+      "postflight"
+    ],
+    "nativeActions": 0,
+    "runtimeCasesExecuted": 0
+  },
+  "testRaw": "test_absolute_cap_still_rejects_when_phase_growth_is_small (__main__.GenerationBudgetTests.test_absolute_cap_still_rejects_when_phase_growth_is_small) ... ok\ntest_build_retains_original_full_remaining_envelope (__main__.GenerationBudgetTests.test_build_retains_original_full_remaining_envelope) ... ok\ntest_exact_cap_passes_admission_monitor_and_postflight (__main__.GenerationBudgetTests.test_exact_cap_passes_admission_monitor_and_postflight) ... ok\ntest_one_byte_above_cap_rejected_at_each_actual_call_site (__main__.GenerationBudgetTests.test_one_byte_above_cap_rejected_at_each_actual_call_site) ... ok\ntest_reclaimed_bytes_do_not_expand_phase_budget (__main__.GenerationBudgetTests.test_reclaimed_bytes_do_not_expand_phase_budget) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nOK\n",
+  "peerSHA": "5baabf8deb7ac3c763213242ad66a7b2d58c7a599171ed6c98626db6ead60ca1",
+  "peer": {
+    "schema": 1,
+    "at": "2026-12-08T09:19:34.185379+00:00",
+    "reviewer": "/root/shortcuts_source",
+    "conversation": "conv-3be487f363704f81bcec61339386b15f",
+    "scope": "Source-only peer review of generation-specific16MiB policy delta; no native/monitor/probe or test rerun",
+    "decision": "NO_BLOCKING_FINDING_IN_REVIEWED_DELTA",
+    "source": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging03-generation-budget-source01",
+    "inputs": [
+      {
+        "path": "controller/run_phase.py",
+        "bytes": 25595,
+        "sha256": "535a22ccfd9b03c359e8186e070bbfd3f2238447a1fb5a963a5f78e1972e9f0c"
+      },
+      {
+        "path": "controller/RUN_CONFIG.json",
+        "bytes": 4364,
+        "sha256": "e2d7db98a0dca788f7873fdcfc71d3d40ad31bef2767ada6b63514375726e13b"
+      },
+      {
+        "path": "GENERATION-BUDGET.patch",
+        "bytes": 12706,
+        "sha256": "1edefb157f6767f939e95b38e093bc95af1a3c77141359ffa21334f6fe1538c0"
+      },
+      {
+        "path": "PLAN.json",
+        "bytes": 2310,
+        "sha256": "dc7dfda58e9d8b219471a23e6ddb44aba7f90e1be8ff6bfa1540bd5fe190fa06"
+      },
+      {
+        "path": "BUDGET-TEST-RESULT.json",
+        "bytes": 603,
+        "sha256": "482bb9485f235eca2df871c342fdc415326517fbcd74cdd19da7a552fa230cb0"
+      }
+    ],
+    "independentReverse": {
+      "operations": 10,
+      "exactOriginalRunnerSHA256": "4946d472eef15ca04d18695a914e7c83b9cb759bd650ed51d919aefc08d1b28e",
+      "passed": true
+    },
+    "unchangedHelpers": [
+      {
+        "path": "LOOKUP_EXPECTED.json",
+        "bytes": 18886,
+        "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+      },
+      {
+        "path": "phase_guard.py",
+        "bytes": 7287,
+        "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b"
+      },
+      {
+        "path": "owned_workers.py",
+        "bytes": 8541,
+        "sha256": "d7b2f93502727abb9f223b7aaf516c843d12105e2304bbffac45f1dbbae8e516"
+      },
+      {
+        "path": "prepare_native.py",
+        "bytes": 3089,
+        "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+      },
+      {
+        "path": "resource_probe.py",
+        "bytes": 4643,
+        "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+      }
+    ],
+    "findingsClosed": [
+      "Policy reads loaded cfg and applies only to generate, with a literal16MiB assertion.",
+      "The first measured own allocation is retained as generation baseline; the second sample, every original monitor sample and final postflight enforce delta and remaining disk reserve.",
+      "Absoluteown2GiB,OS4GiB,RAM2.5GiB,RSS2GiB,swap64MiB,pressure and original30s/180s deadlines retained.",
+      "Build uses original own_cap-current allocation reservation and does not inherit the metadata16MiB ceiling.",
+      "Actual generation3file result binding, before/after inventory and strict guardian/native/worker ESRCH, unchanged source and protected original product acceptance retained.",
+      "Both phase authorization flags remain false in this source cut."
+    ],
+    "limits": [
+      "Sampled net allocated growth and postflight acceptance are not a filesystem quota; transient inter-sample peaks are not proved bounded.",
+      "The existing5source AST guard checks were read, not rerun; they are not native or runtime acceptance.",
+      "Future actualXcode support-library copying, embedded framework signing and hosted XCTest runtime remain separate unexecuted gates."
+    ],
+    "nativeActions": 0,
+    "testReruns": 0,
+    "peerAction": "No changes to owner source or controller"
+  },
+  "acceptance": {
+    "schema": 1,
+    "utc": "2026-12-08T09:03:44.311811+00:00",
+    "owner": "/root/presentation_sdk",
+    "status": "SOURCE_ONLY_5_FOCUSED_GUARD_METHODS_PASS_NATIVE_NOT_RUN",
+    "basePublishedCommit": "f64a7930060695150d4f2d241dc2bcdf8394b41a",
+    "files": {
+      "controller/run_phase.py": "535a22ccfd9b03c359e8186e070bbfd3f2238447a1fb5a963a5f78e1972e9f0c",
+      "controller/RUN_CONFIG.json": "e2d7db98a0dca788f7873fdcfc71d3d40ad31bef2767ada6b63514375726e13b",
+      "generation_budget_tests.py": "59dff90e80fd10d79c5521773000c6be09289e790c85e89411069bc7df8c6d23",
+      "BUDGET-TEST-RAW.log": "951f55a1cce6848218572396a533d460468c82fdf786e250555de6ec482cd0ed",
+      "BUDGET-TEST-RESULT.json": "482bb9485f235eca2df871c342fdc415326517fbcd74cdd19da7a552fa230cb0"
+    },
+    "patchSHA256": "1edefb157f6767f939e95b38e093bc95af1a3c77141359ffa21334f6fe1538c0",
+    "reverseReviewSHA256": "de9c9b0da48dbcf4f06fd4e9bf2455c50272897231457e692bb436c88e42c081",
+    "oldReverseReviewStatusPreserved": "SOURCE_ONLY_REVERSE_VERIFIED_TESTS_PENDING",
+    "actualChecks": [
+      "Exact16MiB passes the existing second-admission, monitor and postflight guard blocks",
+      "16MiB+1 is rejected by the exact phase-growth assertion at each of those three actual guard call sites",
+      "Build's original full remaining own-envelope boundary passes/fails identically before and after the source delta",
+      "Reclaimed own bytes cannot increase the16MiB generation budget; measured77,824B decreases it",
+      "Original absolute2GiB own guard still rejects even if incremental generation growth is below16MiB"
+    ],
+    "limits": [
+      "Tests extract and execute the actual two functions and actual guard AST from this immutable runner",
+      "No controller top-level, resource probe, guardian, process observer, native generation, build, simulator or XCTest was executed",
+      "Five Python methods are not the original15Swift methods/19expanded runtime cases",
+      "The former6generation-admission and14observer suites were not replayed"
+    ],
+    "fixtureBindingUnchanged": {
+      "fixture": "15e25d4f4b1aff33ba1ba6df3072cc9b723e43b2b4caca5e7753cc0637677741",
+      "binding": "f51184c9124445c1a7c0e0ec7efb109726af44936e869e9eae633b506479a2eb"
+    },
+    "nativeGenerationAuthorized": false,
+    "nativeBuildAuthorized": false,
+    "nativeActions": 0,
+    "runtimeCasesExecuted": 0
+  },
+  "reverse": {
+    "schema": 1,
+    "utc": "2026-12-08T08:57:36.476768+00:00",
+    "status": "SOURCE_ONLY_REVERSE_VERIFIED_TESTS_PENDING",
+    "owner": "/root/presentation_sdk",
+    "baseRunnerSHA256": "4946d472eef15ca04d18695a914e7c83b9cb759bd650ed51d919aefc08d1b28e",
+    "runnerSHA256": "535a22ccfd9b03c359e8186e070bbfd3f2238447a1fb5a963a5f78e1972e9f0c",
+    "configSHA256": "e2d7db98a0dca788f7873fdcfc71d3d40ad31bef2767ada6b63514375726e13b",
+    "baseConfigSHA256": "d68e38eac1999aedfd96501c58f4666f94785840e4a4f59ae057a296c28d7947",
+    "exactReverse": true,
+    "transformations": 10,
+    "shareSourcePath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-consumer-framework02-control-source02/controller-consumer02/run_phase.py",
+    "shareSourceSHA256": "d86ddce5c8ac09c1ee622deb4159bb5cfa48db12d5735a4cadca4ab34770345c",
+    "shareGenerationArithmeticAndGrowthLinesExact": true,
+    "unchangedHelpers": {
+      "LOOKUP_EXPECTED.json": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed",
+      "phase_guard.py": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b",
+      "owned_workers.py": "d7b2f93502727abb9f223b7aaf516c843d12105e2304bbffac45f1dbbae8e516",
+      "prepare_native.py": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74",
+      "resource_probe.py": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+    },
+    "fixtureSHA256": "15e25d4f4b1aff33ba1ba6df3072cc9b723e43b2b4caca5e7753cc0637677741",
+    "bindingSHA256": "f51184c9124445c1a7c0e0ec7efb109726af44936e869e9eae633b506479a2eb",
+    "nativeGenerationAuthorized": false,
+    "nativeBuildAuthorized": false,
+    "old03SourceUntouched": true,
+    "nativeActions": 0
+  },
+  "decision": "SOURCE_VERIFIED_NATIVE_NOT_RUN",
+  "stagePredecessor": "44b5d70294a886fc8c94c10d3f5a612f8637b189cdd76756e11bd7df1d0d0263",
+  "stagePredecessorNotDispatched": true,
+  "stagePredecessorLimit": "At09:17 full remaining own cap requires7,626,080,256B while measured free7,188,459,520B. Explicit metadata stage successor pending independent review.",
+  "reviewerDiagnostic": "Earlier read-only packet decoder guessed base64 rather than actual data field; the corrected schema-aware read independently verified184files and11overlays. No native operation was performed by either read."
+}
