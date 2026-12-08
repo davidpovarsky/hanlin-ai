@@ -20,7 +20,7 @@
     {
       "id": "G1",
       "status": "IN_PROGRESS",
-      "reason": "Published0804 canonical12 checks PASS and original API fixture19 rows PASS with exact assets/source identities. Reviewed original0804 source CI48077466209 dispatched once; guest job SUCCESS, kernel pending at14:08:21UTC. Earlier0801 source proofs retain their original scope; localXcode27 comparison LIMITED. Licensing/security/fullCPython/product/physical acceptance remains open.",
+      "reason": "Published0804 canonical12 checks and original datafixture19 rows PASS. Same-run0804 Linux producers BUILT; hosted Apple0steps/runner0 capacityfailure preserved, one reviewed localcontinuation preparing. Original pairing12groups82subtestsPASS with direct six-module consumed-source proof, raw offlineverifierfailures retained. License/security/fullCPython/products/physical gates remain open.",
       "tasks": [
         "1221274730156742",
         "1220546608369952"
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T14:13:00.686988+00:00",
+  "observedAtUTC": "2026-12-08T14:45:06.339084+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -90,15 +90,25 @@
       "workflowSource": "08eb5e7c245fa31dfc2050c16def565f97a31599",
       "profile": "original-0804",
       "nativeExecutor": "hosted",
-      "status": "IN_PROGRESS_OBSERVED",
-      "observedAtUTC": "2026-12-08T14:08:21Z",
+      "status": "FAILED_HOSTED_RUNNER_NOT_ACQUIRED",
+      "observedAtUTC": "2026-12-08T14:37:48.385491Z",
       "guestJobID": 147516155180,
       "guestJobStatus": "SUCCESS",
       "kernelJobID": 147516154482,
-      "kernelJobStatus": "IN_PROGRESS",
-      "nativeJobStatus": "NOT_YET_PRESENT_WAITING_DEPENDENCIES",
+      "kernelJobStatus": "SUCCESS",
+      "nativeJobStatus": "CANCELLED_BEFORE_RUNNER_ASSIGNMENT",
       "fullSourceAcceptance": false,
-      "dispatchReceipt": "source-0804-20261208/dispatch.json"
+      "dispatchReceipt": "source-0804-20261208/dispatch.json",
+      "guestStage": "BUILT",
+      "kernelStage": "BUILT",
+      "nativeJobID": 147525048601,
+      "nativeExecutedSteps": 0,
+      "runnerID": 0,
+      "terminalAtUTC": "2026-12-08T14:34:06Z",
+      "terminalSummaryPaths": [
+        "docs/runtime/linux/ci-0804-20261208/terminal-summary.json"
+      ],
+      "localContinuationStatus": "PREPARING_PENDING_INDEPENDENT_REVIEW"
     },
     "pairedHostReference": {
       "actualInvocations": 70,
@@ -361,6 +371,41 @@
       "crashRecoveryAccepted": false,
       "report": "rollback-20261208/README.md",
       "archiveSHA256": "7b27794c30330318b7c6a35963712b467aaa73f85fa23f7d1a33552542559e2a"
+    },
+    "originalPairingInspector0804": {
+      "status": "BEHAVIOR_AND_CONSUMED_SOURCE_VERIFIED",
+      "topLevelGroups": 12,
+      "subtests": 82,
+      "testRunEvents": 94,
+      "compilerExecutions": 1,
+      "behavioralExecutions": 1,
+      "testReplaysDuringCloseout": 0,
+      "originalOuterStatus": "FAILED",
+      "offlineModuleVerifierAttempts": 2,
+      "offlineModuleVerifierStatus": "FAILED_RETAINED",
+      "consumedModulesVerified": 6,
+      "allStagedZIPsRehashed": 24,
+      "expandedConsumedSourceBytesCompared": 21961197,
+      "handlerPortWiringVerified": false,
+      "swiftOptionPropagationVerified": false,
+      "networkDeviceOperationsRequested": 0,
+      "networkSyscallsInstrumented": false,
+      "securityAcceptance": false,
+      "report": "inspector-0804-20261208/README.md",
+      "closeoutSHA256": "500863831a22686d68314a9c72434b7ddd8bac715a03b569e65c201c22b1bb65"
+    },
+    "supplementalOtherOwnerQA": {
+      "ownerConversation": "conv-b80134302b114f8ba4e67e686ceba4be",
+      "reportedRows": 186,
+      "reportedPassedRows": 174,
+      "retainedFailedWasmRows": 12,
+      "rawFilesHashMatched": 18,
+      "physical": false,
+      "nativeWholeAppSourceKnown": false,
+      "consumedFrameworkMembersQualifiedByThisLane": false,
+      "acceptance": "NOT_ACCEPTED",
+      "workloadsReexecutedByThisLane": 0,
+      "report": "freshness-ownership-20261208/README.md"
     }
   }
 }
