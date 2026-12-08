@@ -1,0 +1,184 @@
+{
+  "aportsRevision": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+  "conditionalRecipeScopeEvaluated": false,
+  "exactRecipe": {
+    "bytes": 7092,
+    "gitBlob": "797dcb613e7adfcb0536edf7c5f84585f8bf0d81",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/APKBUILD",
+    "sha256": "51df115a8622098ea4123f83bed5738ca62254e149acedb8f1a1095599ccdc06"
+  },
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT",
+      "name": "musl",
+      "version": "1.2.6-r7"
+    },
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT AND BSD-2-Clause AND GPL-2.0-or-later",
+      "name": "musl-utils",
+      "version": "1.2.6-r7"
+    }
+  ],
+  "limits": [
+    "The base upstream archive has not been downloaded in this preparation.",
+    "Alpine package revision r7 additionally declares nine patches and five support inputs; none are fetched, applied or evaluated by this unit.",
+    "BOOTSTRAP, cross-compilation flags and subpackage selections remain unevaluated.",
+    "The installed musl-utils license expression includes additional terms; one upstream archive does not close that combined source/notice scope.",
+    "No installed-library reproduction, complete notice inventory, build-toolchain closure, security or distribution approval is established."
+  ],
+  "networkRequests": 0,
+  "originPackage": "musl",
+  "otherSupportFilenameHints": 5,
+  "patchFilenameHints": 9,
+  "rawControlFlowHints": [
+    {
+      "line": 17,
+      "raw": "case \"$BOOTSTRAP\" in"
+    },
+    {
+      "line": 75,
+      "raw": "\tif [ \"$BOOTSTRAP\" != \"nolibc\" ]; then"
+    },
+    {
+      "line": 78,
+      "raw": "\t\tfor i in getconf getent iconv ; do"
+    },
+    {
+      "line": 107,
+      "raw": "\tcase \"$CARCH\" in"
+    },
+    {
+      "line": 121,
+      "raw": "\tif [ \"$BOOTSTRAP\" = \"nocc\" ]; then"
+    }
+  ],
+  "rawSourceDeclaration": {
+    "endLine": 38,
+    "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+    "literalValueIfUnambiguous": null,
+    "name": "source",
+    "rawAssignmentOrFirstLine": "source=\"https://musl.libc.org/releases/musl-$pkgver.tar.gz\n\thandle-aux-at_base.patch\n\t0001-add-stub-for-pthread_mutexattr_setprioceiling.patch\n\t0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch\n\tfix-loongarch64-zero-len-extcontext.patch\n\tCVE-2026-6042.patch\n\tCVE-2026-40200.patch\n\tfstatat-null.patch\n\tadjust-paths.patch\n\tCVE-2026-107891.patch\n\n\tldconfig\n\t__stack_chk_fail_local.c\n\tgetconf.c\n\tgetent.c\n\ticonv.c\n\t\"",
+    "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+    "simpleLexicalCaptureComplete": true,
+    "startLine": 22
+  },
+  "remainingLocalInputCount": 14,
+  "remainingRecipeInputsNotFetched": [
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 182,
+      "declaredSHA512": "a76f79b801497ad994746cf82bb6eaf86f9e1ae646e6819fbae8532a7f4eee53a96ac1d4e789ec8f66aea2a68027b0597f7a579b3369e01258da8accfce41370",
+      "filename": "handle-aux-at_base.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 182,
+      "declaredSHA512": "83ec0f774dbb5d4f4d4b917d149ea0ef609d028d18ae7624e90fedda6e3174c91ade93751bfd376adfa2848155110fc4dd02b6790363b98e5395c4787e8731e8",
+      "filename": "0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 182,
+      "declaredSHA512": "9ef51d5ac37fb24cdd0a86952d88c9f0dcbb318a71762ac0cee44db8c35b5197fd14d5b61059a476d46da79389f002ba29ab5ab2773c4fe256efb1ea6616b448",
+      "filename": "0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 182,
+      "declaredSHA512": "6eae45aa82db69bc96386aedf3d1bfe83dfa0a7b4b824326c1c7e1bab31100d635ed0e8930c26a1694697fad59167a42e2b5f3a2ac51b07e36d85f047e268cff",
+      "filename": "fix-loongarch64-zero-len-extcontext.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 182,
+      "declaredSHA512": "f7849abeab0e4eab992a80464afa07b9c8aae5cee76040523b9dbc0931435f28ea8f5792b8a4a0cd6d608ac2f37e3225e89afcb3171a0a6df44450ed57cee83b",
+      "filename": "CVE-2026-6042.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 182,
+      "declaredSHA512": "a64ab7688d1a85e560b5687783df482d2467a79a74400da5a1601382847d6b4e6a79b7529a8dc80c46ddda8dc2a812f2261557fc8ee98dc3bdf7322761bd6d9c",
+      "filename": "CVE-2026-40200.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 182,
+      "declaredSHA512": "f30b0c54150d71ef3250d9683c33447777a1853d61e32f2bff8bb506a11f74c2afab46f17f977de216197f5268dd931c722447e086d6c8967113fab6be18fe75",
+      "filename": "fstatat-null.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 182,
+      "declaredSHA512": "639bc8d43e063460e0f7316e3e8239453ceaec5ad1d3f72c997c351c32aedffa16026f7e1d8ce692ebc3df96f3b53dee40ed36f8db2231f4843bb1099fbbe949",
+      "filename": "adjust-paths.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 182,
+      "declaredSHA512": "df73a35b9da531021ad5b1a6aad12b9d8d69de2bed7fc91b1156d9727476ab25c0d3c2341d60488152ee8ccbddb83786e91fff950cdb177b9b04673da98fdc4e",
+      "filename": "CVE-2026-107891.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 182,
+      "declaredSHA512": "29da5e89358103846a42987c2a5ff26ec131e29a6a7a714cd0e2941baf1f1e5cd9b1ee66f488c8e222135031bf2de507d7d05b037ab65c30482147dba63d2e52",
+      "filename": "ldconfig",
+      "filenameHintOnly": "other_support_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 182,
+      "declaredSHA512": "062bb49fa54839010acd4af113e20f7263dde1c8a2ca359b5fb2661ef9ed9d84a0f7c3bc10c25dcfa10bb3c5a4874588dff636ac43d5dbb3d748d75400756d0b",
+      "filename": "__stack_chk_fail_local.c",
+      "filenameHintOnly": "other_support_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 182,
+      "declaredSHA512": "0d80f37b34a35e3d14b012257c50862dfeb9d2c81139ea2dfa101d981d093b009b9fa450ba27a708ac59377a48626971dfc58e20a3799084a65777a0c32cbc7d",
+      "filename": "getconf.c",
+      "filenameHintOnly": "other_support_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 182,
+      "declaredSHA512": "48732b0a4eac10446321f285767e1d9a1ae8ff71b934333408f12c7347e3c4640956dacaf7c018134659f68e2431283b900cc89481d8cd7fb1a8dfdccea35811",
+      "filename": "getent.c",
+      "filenameHintOnly": "other_support_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 182,
+      "declaredSHA512": "9d42d66fb1facce2b85dad919be5be819ee290bd26ca2db00982b2f8e055a0196290a008711cbe2b18ec9eee8d2270e3b3a4692c5a1b807013baa5c2b70a2bbf",
+      "filename": "iconv.c",
+      "filenameHintOnly": "other_support_filename_hint"
+    }
+  ],
+  "schema": 1,
+  "sourceExecuted": false,
+  "sourceVersionExpansion": {
+    "literalPkgver": "1.2.6",
+    "literalResultURL": "https://musl.libc.org/releases/musl-1.2.6.tar.gz",
+    "shellEvaluation": false
+  },
+  "testsExecuted": 0,
+  "upstreamArchiveDeclaration": {
+    "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+    "declarationStartLine": 182,
+    "declaredSHA512": "1adad96eddb3a2eb0cacb3e363b0046568925fcdd75cf8b0503f2139df1f693d64730779ca0ce8131b7624ab2d37f4247bb1d3393c523de6e30d2b1d7732555c",
+    "filename": "musl-1.2.6.tar.gz",
+    "filenameHintOnly": "archive_filename_hint"
+  }
+}
