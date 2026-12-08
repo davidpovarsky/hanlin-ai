@@ -20,7 +20,7 @@
     {
       "id": "G1",
       "status": "IN_PROGRESS",
-      "reason": "0801 native/Simulator/CI2 and explicit local source-continuation12checks PASS; source/Arm/bootstrap/binary retention closed. LocalXcode27 comparison LIMITED with non-DWARF differences.0802 native/Nodecoexistence PASS. New0804 separately qualifying, no inheritedpasses. Licensing/security/fullCPython/product/physical gates remain open.",
+      "reason": "Published0804 canonical12 checks PASS and original API fixture19 rows PASS with exact assets/source identities. Reviewed original0804 source CI48077466209 dispatched once; guest job SUCCESS, kernel pending at14:08:21UTC. Earlier0801 source proofs retain their original scope; localXcode27 comparison LIMITED. Licensing/security/fullCPython/product/physical acceptance remains open.",
       "tasks": [
         "1221274730156742",
         "1220546608369952"
@@ -55,7 +55,7 @@
     {
       "id": "G5",
       "status": "IN_PROGRESS",
-      "reason": "Original monitor120controls/current0802proof bound; immutable evidence protected from originalRenovate updates with actual matcher proof. Sourcecontinuation0801PASS. Latest0804profile/source/data-rehearsal qualification underway before native execution. Finalinventory/protected credentials/full product-data-rollback acceptance remain open.",
+      "reason": "Original updater now has reviewed immutable0804 source profile and narrow frozen-evidence Renovate protection. Actual0801→0804→0801 fixture19 rows PASS,4 total boots,no replay,prior snapshot independently restored offline. Full product update PR/migration/crash recovery,protected credentials and final inventory remain open; monitor0804 binding closing separately.",
       "tasks": [
         "1221274717712143",
         "1220546608370437"
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T13:45:03.425921+00:00",
+  "observedAtUTC": "2026-12-08T14:13:00.686988+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -85,18 +85,20 @@
       "nativeStage": "SKIPPED"
     },
     "currentSourceCI": {
-      "runID": 48054994062,
-      "workflowSource": "8b216ed048007724a4cb7e9acf5a9ac0a92b2c70",
-      "status": "FAILED_HOSTED_RUNNER_NOT_ACQUIRED",
-      "observedAtUTC": "2026-12-08T13:10:35.952446+00:00",
-      "baselineRelease": "0.2.2026120801",
-      "guestStage": "BUILT",
-      "kernelStage": "BUILT",
-      "nativeStage": "CANCELLED_BEFORE_RUNNER_ASSIGNMENT",
-      "nativeExecutedSteps": 0,
-      "runnerID": 0,
-      "nativeJobID": 147445640205,
-      "terminalAtUTC": "2026-12-08T12:27:04Z"
+      "runID": 48077466209,
+      "attempt": 1,
+      "workflowSource": "08eb5e7c245fa31dfc2050c16def565f97a31599",
+      "profile": "original-0804",
+      "nativeExecutor": "hosted",
+      "status": "IN_PROGRESS_OBSERVED",
+      "observedAtUTC": "2026-12-08T14:08:21Z",
+      "guestJobID": 147516155180,
+      "guestJobStatus": "SUCCESS",
+      "kernelJobID": 147516154482,
+      "kernelJobStatus": "IN_PROGRESS",
+      "nativeJobStatus": "NOT_YET_PRESENT_WAITING_DEPENDENCIES",
+      "fullSourceAcceptance": false,
+      "dispatchReceipt": "source-0804-20261208/dispatch.json"
     },
     "pairedHostReference": {
       "actualInvocations": 70,
@@ -183,7 +185,11 @@
       "actual0802BinaryAdvisoryIDs": 16,
       "actual0802FunctionSymbolIDs": 11,
       "candidateScanReport": "security-candidate-0802-20261208/README.md",
-      "sameBinaryScanRepeated": false
+      "sameBinaryScanRepeated": false,
+      "actual0804BinaryAdvisoryIDs": 16,
+      "actual0804FunctionSymbolIDs": 11,
+      "latestCandidateScanReport": "security-candidate-0804-20261208/README.md",
+      "actual0804BinarySHA256": "31a00e9df8a1fee8b842acebdd2709930d4d3d0b10420211f7b750560470f75b"
     },
     "newUpstreamRelease": {
       "tag": "0.2.2026120802",
@@ -285,12 +291,27 @@
       "soakPutAttempts": 2,
       "soakPutStatus": "FAILED_DRIVE_QUOTA_403",
       "candidateAndCoexistence": "CLOSED_PINNED_NO_UPLOAD_CLAIM",
-      "coordinatedAttempt": "PENDING_SOURCE_CONTINUATION_CLOSE",
+      "coordinatedAttempt": "FIVE_OBJECT_SEQUENTIAL_ATTEMPT_STARTED_1413",
       "sourceNative": "CLOSED_PINNED_596110475_BYTES",
       "backendDiagnosis": "Shared OAuth project per-minute API request quota403 RATE_LIMIT_EXCEEDED",
-      "availableStorageKnown": false
+      "availableStorageKnown": false,
+      "published0804AndRollback": "CLOSED_PINNED_157302379_BYTES"
     },
-    "latestUnqualifiedRelease": {
+    "thirdSourceCI": {
+      "runID": 48054994062,
+      "workflowSource": "8b216ed048007724a4cb7e9acf5a9ac0a92b2c70",
+      "status": "FAILED_HOSTED_RUNNER_NOT_ACQUIRED",
+      "observedAtUTC": "2026-12-08T13:10:35.952446+00:00",
+      "baselineRelease": "0.2.2026120801",
+      "guestStage": "BUILT",
+      "kernelStage": "BUILT",
+      "nativeStage": "CANCELLED_BEFORE_RUNNER_ASSIGNMENT",
+      "nativeExecutedSteps": 0,
+      "runnerID": 0,
+      "nativeJobID": 147445640205,
+      "terminalAtUTC": "2026-12-08T12:27:04Z"
+    },
+    "historicalUnqualified0804Checkpoint": {
       "tag": "0.2.2026120804",
       "revision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
       "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
@@ -299,6 +320,36 @@
       "status": "ARTIFACT_AND_SOURCE_DELTA_QUALIFICATION_IN_PROGRESS",
       "nativeRuns": 0,
       "oldReceiptReuseAllowed": false
+    },
+    "latestPublishedCandidate": {
+      "tag": "0.2.2026120804",
+      "revision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "binaryTag": "binary.b5c4478e10b3",
+      "status": "AUTHENTICATED_PUBLISHED_CANDIDATE_NOT_ADMITTED",
+      "canonicalNativeStatus": "EXECUTED_PASS",
+      "canonicalChecks": 12,
+      "canonicalSummarySHA256": "cdfdfbb083da172a4c1b927e59732f39ec031c4e5e8542f6d808a2e51270e554",
+      "oldReceiptReuseAllowed": false,
+      "sourceBuildAccepted": false,
+      "productAcceptance": false,
+      "distributionAllowed": false
+    },
+    "originalUpdateRollbackFixture": {
+      "status": "EXECUTED_PASS",
+      "path": "0801→0804→0801",
+      "fixtureRows": 19,
+      "canonicalBoots": 1,
+      "rehearsalBoots": 3,
+      "offlinePriorRestoreBoots": 0,
+      "actualRetries": 0,
+      "effectReplayCount": 0,
+      "oldEngineReadsUpdatedData": true,
+      "priorSnapshotRestoredOffline": true,
+      "arbitraryAppDataMigrationAccepted": false,
+      "crashRecoveryAccepted": false,
+      "report": "rollback-20261208/README.md",
+      "archiveSHA256": "7b27794c30330318b7c6a35963712b467aaa73f85fa23f7d1a33552542559e2a"
     }
   }
 }
