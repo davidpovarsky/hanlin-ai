@@ -1,0 +1,230 @@
+{
+  "utc": "2026-12-08T00:06:02.116618+00:00",
+  "sourceCommit": "c3e137f61a54b46e0cdb7160d8c9e9d2c33c58d8",
+  "fixtureManifestSHA256": "740f3787ea4a1064cd0144807b6e5b267221b8ecf3e8bc6b0c9ddb80337d68ba",
+  "files": [
+    {
+      "path": "PREPARED_INPUTS.json",
+      "bytes": 99885,
+      "sha256": "459d7df9bc5f5fcd1ab40cffb1937677f1b9556831fce16190c82ede6e90eadb",
+      "mode": 420
+    },
+    {
+      "path": "PRE_BUILD02_PROCESS_HEADROOM.json",
+      "bytes": 410,
+      "sha256": "c53b142602a01d9f0aa2758eb50174cde39fb5a6bc1778fa248f7e8c1d098da3",
+      "mode": 420
+    },
+    {
+      "path": "PRE_BUILD_CAPACITY02.json",
+      "bytes": 98455,
+      "sha256": "7b5b11ff51f9bf98e627948a66970554b17ad5260cf590517a65ebfd3738fdfc",
+      "mode": 420
+    },
+    {
+      "path": "PRE_BUILD_PROCESS_HEADROOM03.json",
+      "bytes": 338,
+      "sha256": "f97ab0baec2f3a7dde7edd9ca3151eccd5e7a1c94871acc18c25a3b5d991d27c",
+      "mode": 420
+    },
+    {
+      "path": "PRE_NATIVE_HEADROOM.json",
+      "bytes": 1993,
+      "sha256": "58104d2162f80290b40b32e37b13e050277ea71a82f47cc2e8ee4291463b25cc",
+      "mode": 420
+    },
+    {
+      "path": "build01-diagnosis/ARCHITECTURE_DIAGNOSIS.json",
+      "bytes": 16346,
+      "sha256": "ae9638a5d0e4ab38987e9f678b1653b7b50e67c2a1ae9b6f297a1f9a1d06503e",
+      "mode": 420
+    },
+    {
+      "path": "controller-arm64-v4/ARCHITECTURE-CORRECTION.patch",
+      "bytes": 2557,
+      "sha256": "ae00600b40b18a46dbf5ec202ac302e59c54c71bf8e198eee1f773e5261433b3",
+      "mode": 420
+    },
+    {
+      "path": "controller-arm64-v4/REVIEW.json",
+      "bytes": 1749,
+      "sha256": "41a64ce429e122d708b560bc90092759801c319e2c3c657606f5974ef274062e",
+      "mode": 420
+    },
+    {
+      "path": "controller-arm64-v4/RUN_CONFIG.json",
+      "bytes": 825,
+      "sha256": "5e454192120c9f29f9231a2b2079a88e0ea21bb7794c8fc0f8fdb0e18281488a",
+      "mode": 420
+    },
+    {
+      "path": "controller-arm64-v4/phase_guard.py",
+      "bytes": 5519,
+      "sha256": "dab4e11832d1f93c4f0768667204a84940a205ad2ebe6de31f9c3f4004819ebe",
+      "mode": 420
+    },
+    {
+      "path": "controller-arm64-v4/prepare_native.py",
+      "bytes": 4188,
+      "sha256": "8d3a1e0c3077b6b720e60c5d80464e6dc778c62f08546e726cb946527f096824",
+      "mode": 420
+    },
+    {
+      "path": "controller-arm64-v4/resource_probe.py",
+      "bytes": 1330,
+      "sha256": "cd49110e43d2c98b9b4b324266e9d07bd1dba3a3beb11d47fe7801b56fdfac49",
+      "mode": 420
+    },
+    {
+      "path": "controller-arm64-v4/run_native.py",
+      "bytes": 9339,
+      "sha256": "689ca5d35bcd1dcf053c32cab241691e128b3cb027452d8d3d3778d850a4576a",
+      "mode": 420
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "bytes": 825,
+      "sha256": "8a682b58b3fb02f14b92701e9e8dbe9c5c841e77af0bcf801a2549aeeab6e26b",
+      "mode": 420
+    },
+    {
+      "path": "controller/phase_guard.py",
+      "bytes": 5519,
+      "sha256": "dab4e11832d1f93c4f0768667204a84940a205ad2ebe6de31f9c3f4004819ebe",
+      "mode": 420
+    },
+    {
+      "path": "controller/prepare_native.py",
+      "bytes": 4188,
+      "sha256": "8d3a1e0c3077b6b720e60c5d80464e6dc778c62f08546e726cb946527f096824",
+      "mode": 420
+    },
+    {
+      "path": "controller/resource_probe.py",
+      "bytes": 1330,
+      "sha256": "cd49110e43d2c98b9b4b324266e9d07bd1dba3a3beb11d47fe7801b56fdfac49",
+      "mode": 420
+    },
+    {
+      "path": "controller/run_native.py",
+      "bytes": 9281,
+      "sha256": "435b119d1b556e6bbd6e4e1d664ebc7393ddc7c02f38e1cc6a8b386693f536dc",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/Build.xcresult/Data/data.0~4oILvwmwsBDPfzjOHTadUf90DYHkF8BgKME3fhawF50IatIZhsgY9n47ZZ2vjkwDZh7mjpPgKnN4-JzZqlxSEA==",
+      "bytes": 101232,
+      "sha256": "f1e77c628fe1c62e0a21ffa81da7f2f87407680b4851f9e88791cca837f2047c",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/Build.xcresult/Data/data.0~BnwoWhZbNs8LyThxId7ORNN6U6ho0LJCP87tTQnQZ-c1Xd28ORi5Fxwhf90f_hZbZI65w2HmxqqYafFJjBchqQ==",
+      "bytes": 2087,
+      "sha256": "4ea24d5aa776d378248118c5e3483a755c10d18fa105d92ef34e5d45b8d9eda2",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/Build.xcresult/Data/data.0~jteyv1bFYx1C8dsArC_Z19BjMCmCAaXqgi2ddtaNimxnNdQrtTENOxhxprCCQqrkJ22xADjW6KbcO9UYf2sa9w==",
+      "bytes": 333,
+      "sha256": "7a34bf5a37b9f60628d17c03a0762c5acc816c8acdffbdae3f5f40d48bacb4d8",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/Build.xcresult/Data/refs.0~4oILvwmwsBDPfzjOHTadUf90DYHkF8BgKME3fhawF50IatIZhsgY9n47ZZ2vjkwDZh7mjpPgKnN4-JzZqlxSEA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/Build.xcresult/Data/refs.0~BnwoWhZbNs8LyThxId7ORNN6U6ho0LJCP87tTQnQZ-c1Xd28ORi5Fxwhf90f_hZbZI65w2HmxqqYafFJjBchqQ==",
+      "bytes": 133,
+      "sha256": "9c120a784b591b928931c94a255ffe04db18cf859448d065e70517c7887b34c1",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/Build.xcresult/Data/refs.0~jteyv1bFYx1C8dsArC_Z19BjMCmCAaXqgi2ddtaNimxnNdQrtTENOxhxprCCQqrkJ22xADjW6KbcO9UYf2sa9w==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/Build.xcresult/Info.plist",
+      "bytes": 776,
+      "sha256": "1e7ee5336e6ea0a28c4627e356ac68082f332a950147e9ae6d714e003af0edf1",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/PREFLIGHT.json",
+      "bytes": 3383,
+      "sha256": "530eaffe4ad6730badb315cdbdd54328149b1c2b4c8541b3c2641abd68aae1e3",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/RESULT.json",
+      "bytes": 40504,
+      "sha256": "5e6276dc96d82b987c368a56bbb9c01a29169885a051f304a2395253ca58090e",
+      "mode": 420
+    },
+    {
+      "path": "execution-build01/native.log",
+      "bytes": 1262502,
+      "sha256": "5787a12068a9b735f4a3c6f58bbc2a3f55134d11bd17ae50df17ff73ef781a33",
+      "mode": 420
+    },
+    {
+      "path": "execution-build02/PREFLIGHT.json",
+      "bytes": 3385,
+      "sha256": "7ee6eea27b72add5ed51f1b7764801c6e6671aac740ed6313fafa3a433e808e4",
+      "mode": 420
+    },
+    {
+      "path": "execution-build02/RESULT.json",
+      "bytes": 14620,
+      "sha256": "39c12673fa0a4e028e16999542820afe422d05eba2bcccf573fba7029efbdd08",
+      "mode": 420
+    },
+    {
+      "path": "execution-build02/native.log",
+      "bytes": 49630,
+      "sha256": "cab6da0f25ac76c8593d90dd96b9464988fcc1c86bbe164ded655c5ce49a145a",
+      "mode": 420
+    },
+    {
+      "path": "execution-generate01/PREFLIGHT.json",
+      "bytes": 3385,
+      "sha256": "dc9cc9266ae422b0d67bdaea913e58db594911c8f0d24c7045187002e9ab936f",
+      "mode": 420
+    },
+    {
+      "path": "execution-generate01/RESULT.json",
+      "bytes": 5438,
+      "sha256": "f9ba04d747a90924e03776486b9cb3e50d22326a321e291e36b7345385177f0c",
+      "mode": 420
+    },
+    {
+      "path": "execution-generate01/native.log",
+      "bytes": 218,
+      "sha256": "f18d2c41cb67c9376fc06c51d4d5e579038b7abad82acd0134a05f958e317d7b",
+      "mode": 420
+    },
+    {
+      "path": "execution-prepare01/PREFLIGHT.json",
+      "bytes": 3381,
+      "sha256": "6a5a0f62786ef23649172c54e05979f61614d9abf0553c06645bb8b9c334c4ea",
+      "mode": 420
+    },
+    {
+      "path": "execution-prepare01/RESULT.json",
+      "bytes": 6976,
+      "sha256": "287d0294532e82e1583da90f01d11c7b1b72d26f8aa59b920b6d5939f6d3e338",
+      "mode": 420
+    },
+    {
+      "path": "execution-prepare01/native.log",
+      "bytes": 722,
+      "sha256": "dfaf834235c81d597b11f4c5825a2e49ff713081aa834a2a2207c323dbf44e1e",
+      "mode": 420
+    }
+  ],
+  "nativeTestsExecuted": 0
+}
