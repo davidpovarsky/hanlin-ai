@@ -122,7 +122,9 @@ def validate_source(spec_path, controller, work):
             "simulator_allocated_bytes": 2 * GiB, "owned_group_rss_bytes": 4 * GiB,
             "host_free_disk_bytes": 6 * GiB}, "fixed operation limits changed")
     env = minimal_env(work)
-    require(not git_read(REPO, ["status", "--porcelain", "--untracked-files=no"], env).strip(), "tracked source is dirty")
+    status_lines = git_read(REPO, ["status", "--porcelain", "--untracked-files=all"], env).decode().splitlines()
+    require(status_lines in ([], ["?? .storage-pin"]),
+            "source is dirty or contains an unexpected untracked module/input")
     inputs = spec.get("sourceFiles")
     require(isinstance(inputs, dict) and len(inputs) == 9 and
             "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py" in inputs,
@@ -147,6 +149,7 @@ def validate_source(spec_path, controller, work):
             digest(HERE.parent / "Package.resolved") == base["baselineResolvedSHA256"], "historical0801 manifest/lock changed")
     return spec, base, {"controller_revision": controller,
                         "observed_head": git_read(REPO, ["rev-parse", "HEAD"], env).decode().strip(),
+                        "full_status_lines": status_lines, "allowed_untracked_ownership_marker": ".storage-pin",
                         "specification_sha256": digest(spec_path), "source_files": observed}
 
 
@@ -504,6 +507,15 @@ class Operation:
                     after = self.select_own(self.list_devices("cleanup-owned-device-after", cleanup=True))
                     require(after.get("state") == "Shutdown", "owned Simulator shutdown not verified")
                     report["final_owned_device_state"] = "Shutdown"
+                    own_path = Path(os.environ["HOME"]) / "Library/Developer/CoreSimulator/Devices" / self.udid
+                    require(own_path.is_dir() and not own_path.is_symlink(), "final owned device path unavailable")
+                    _, allocation, _ = self.command(["/usr/bin/du", "-sk", str(own_path)],
+                                                  "cleanup-owned-device-storage", 3, cleanup=True)
+                    require(re.match(rb"^\d+\s", allocation), "final owned Simulator allocation unavailable")
+                    allocated = int(allocation.split()[0]) * 1024
+                    report["final_owned_device_allocated_bytes"] = allocated
+                    require(allocated <= self.spec["limits"]["simulator_allocated_bytes"],
+                            "final owned Simulator storage limit exceeded")
             else:
                 report["device_creation_attempted"] = False
             table = self.guard.processes(timeout=3)
@@ -578,13 +590,18 @@ class Operation:
                 self.state["input_closeout_error"] = type(input_error).__name__ + ": " + str(input_error)
         finally:
             self.cleanup()
-            for number, handler in previous.items(): signal.signal(number, handler)
             self.state.update(finished_at=utc(), duration_seconds=time.monotonic() - self.started,
                               workspace_allocated_bytes=self.guard.allocated_bytes(self.work),
                               free_disk_bytes=shutil.disk_usage(self.work).free)
             if self.state["workspace_allocated_bytes"] > 2 * GiB or self.state["free_disk_bytes"] < 6 * GiB:
                 self.state.update(status="FAILED", final_storage_reserve_exceeded=True)
+            # A cancellation received during final hashing or device/process
+            # cleanup cannot be turned into a successful operation. Do not
+            # raise here: the cleanup and its retained outcome must survive.
+            if self.cancel is not None:
+                self.state.update(status="FAILED", final_cancellation_received=self.cancel)
             save(self.work / "receipts/summary.json", self.state)
+            for number, handler in previous.items(): signal.signal(number, handler)
         print(json.dumps({key: self.state[key] for key in ("status", "started_at", "finished_at", "duration_seconds")}, indent=2))
         return 0 if self.state["status"] == "EXECUTED_PASS" else 1
 

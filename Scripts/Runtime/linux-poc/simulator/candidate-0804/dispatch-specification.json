@@ -58,6 +58,11 @@
   "purpose": "root-owned-original-simulator-0804-dispatch",
   "resolverProfileSHA256": "64bebbbd52bbee4aa7a1db38390e9512804c2dbd140d863c97526d0f9e457a65",
   "resourceReadmeSHA256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7",
+  "reviewCorrections": [
+    "Reject tracked changes and all untracked files except exact .storage-pin before importing shared modules; retain the full status.",
+    "After hashing and cleanup, record any received cancellation as FAILED without throwing through cleanup.",
+    "After exact owned-device shutdown, retain a bounded allocated-storage read and reject over-budget/unavailable results."
+  ],
   "rootCommandTemplate": [
     "python3",
     "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
@@ -77,7 +82,7 @@
     "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d",
     "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/Resources/README.md": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7",
     "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673",
-    "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py": "eb18785d0e5646032329ec795a4534390b2822edc04497ff1651cc469df71187",
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py": "2ceeae831875cba217a9eff9559520ed1ea104d6cdc1bec738f8e551e1806f07",
     "Scripts/Runtime/linux-poc/simulator/candidate-0804/resolver-network-denied.sb": "64bebbbd52bbee4aa7a1db38390e9512804c2dbd140d863c97526d0f9e457a65",
     "Scripts/Runtime/linux-poc/vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
   },
