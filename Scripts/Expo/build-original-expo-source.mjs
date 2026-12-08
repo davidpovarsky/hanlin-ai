@@ -125,7 +125,9 @@ export async function buildOriginalExpoSource({root=path.resolve(here,'../..'),n
     pending.push(item);
   }
   if(!pending.length)return;
-  const staging=path.join(root,'build/miniapp-upstreams/expo-native-source');
+  // The original CocoaPods local-source cache keys include archive URLs.
+  // Bind those URLs to the qualified input identity as well as file contents.
+  const staging=path.join(root,'build/miniapp-upstreams/expo-native-source',...(cohort?[input]:[]));
   await rm(staging,{recursive:true,force:true});await mkdir(staging,{recursive:true});
   const dependencies={};
   const manifest=await readJSON(path.join(tooling,'package.json'));
