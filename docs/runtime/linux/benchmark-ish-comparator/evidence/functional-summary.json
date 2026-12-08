@@ -1,0 +1,24 @@
+{
+  "scope": "Original iSH ARM64 CLI on macOS27; JIT disabled; isolated feasibility only",
+  "sourceSHA": "0fd17a135e78b7a0cf08a4f5831217bbb76ed22f",
+  "rootfsSHA256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+  "pass": 7,
+  "fail": 1,
+  "countsIncludeRootfsImport": true,
+  "expectedChecks": 8,
+  "status": "INCOMPLETE_OR_FAILED",
+  "physicalAcceptance": "NOT_RUN",
+  "HanlinIntegration": "NOT_RUN",
+  "performanceComparison": "NOT_ESTABLISHED",
+  "eligibleToChangeRouting": false,
+  "results": [
+    "rootfs-import",
+    "guest-identity",
+    "guest-unicode-pipes-files",
+    "guest-persistence-fresh-process",
+    "guest-shell-arithmetic-process",
+    "guest-exit-error",
+    "guest-host-loopback-http",
+    "guest-host-process-cancel"
+  ]
+}

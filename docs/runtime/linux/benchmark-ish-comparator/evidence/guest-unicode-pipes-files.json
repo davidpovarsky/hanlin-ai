@@ -1,0 +1,39 @@
+{
+  "name": "guest-unicode-pipes-files",
+  "argv": [
+    "/usr/bin/time",
+    "-l",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+    "-f",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+    "/bin/sh",
+    "-c",
+    "set -e; printf '\u05e9\u05dc\u05d5\u05dd Hanlin\\n' > /tmp/hanlin-utf8.txt; cat /tmp/hanlin-utf8.txt; printf 'a\\nb\\n' | wc -l; cp /tmp/hanlin-utf8.txt /tmp/hanlin-copy.txt; cmp /tmp/hanlin-utf8.txt /tmp/hanlin-copy.txt; printf 'FILE_PIPE_OK\\n'"
+  ],
+  "startedAt": "2026-12-08T10:42:39.819925+00:00",
+  "durationSeconds": 0.04741162499999996,
+  "exitCode": 0,
+  "expectedExitCode": 0,
+  "timedOut": false,
+  "assertions": {
+    "exitCode": true,
+    "completedBeforeTimeout": true,
+    "stdoutContains:\u05e9\u05dc\u05d5\u05dd Hanlin\n": true,
+    "stdoutContains:2\n": true,
+    "stdoutContains:FILE_PIPE_OK\n": true
+  },
+  "status": "PASS",
+  "stdout": {
+    "path": "evidence/guest-unicode-pipes-files.stdout.log",
+    "bytes": 31,
+    "sha256": "bc05b7b520b7125c05c25e09979dab3aa8e8e4ce1d8b9aee4d611bb7c390a849"
+  },
+  "stderr": {
+    "path": "evidence/guest-unicode-pipes-files.stderr.log",
+    "bytes": 777,
+    "sha256": "cc5eb644e07e65123aefcb4048da7d385c86e2599e864f1cf095ee810fa32ee0"
+  },
+  "normalizedStdoutSHA256": "bc05b7b520b7125c05c25e09979dab3aa8e8e4ce1d8b9aee4d611bb7c390a849",
+  "normalization": "CRLF to LF only for textual assertions; raw streams retained",
+  "measurementScope": "One host CLI invocation including process startup; not repeated or device benchmark evidence"
+}

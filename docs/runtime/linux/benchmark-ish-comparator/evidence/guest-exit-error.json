@@ -1,0 +1,37 @@
+{
+  "name": "guest-exit-error",
+  "argv": [
+    "/usr/bin/time",
+    "-l",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+    "-f",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+    "/bin/sh",
+    "-c",
+    "printf 'EXPECTED_GUEST_ERROR\\n' >&2; exit 7"
+  ],
+  "startedAt": "2026-12-08T10:42:40.118798+00:00",
+  "durationSeconds": 0.023145417000000057,
+  "exitCode": 0,
+  "expectedExitCode": 7,
+  "timedOut": false,
+  "assertions": {
+    "exitCode": false,
+    "completedBeforeTimeout": true,
+    "stderrContainsExpectedError": true
+  },
+  "status": "FAIL",
+  "stdout": {
+    "path": "evidence/guest-exit-error.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "evidence/guest-exit-error.stderr.log",
+    "bytes": 798,
+    "sha256": "3de3300bec8c30774e6ce2679f3126246b59b049b0dd835982caf98254cdaed3"
+  },
+  "normalizedStdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "normalization": "CRLF to LF only for textual assertions; raw streams retained",
+  "measurementScope": "One host CLI invocation including process startup; not repeated or device benchmark evidence"
+}

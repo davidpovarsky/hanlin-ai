@@ -1,0 +1,301 @@
+[
+  {
+    "name": "rootfs-import",
+    "argv": [
+      "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/tools/fakefsify",
+      "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/downloads/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+      "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0"
+    ],
+    "startedAt": "2026-12-08T10:42:39.081788+00:00",
+    "durationSeconds": 0.53396275,
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "timedOut": false,
+    "assertions": {
+      "exitCode": true,
+      "completedBeforeTimeout": true
+    },
+    "status": "PASS",
+    "stdout": {
+      "path": "evidence/rootfs-import.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "evidence/rootfs-import.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normalizedStdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalization": "CRLF to LF only for textual assertions; raw streams retained",
+    "measurementScope": "One host CLI invocation including process startup; not repeated or device benchmark evidence"
+  },
+  {
+    "name": "guest-identity",
+    "argv": [
+      "/usr/bin/time",
+      "-l",
+      "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+      "-f",
+      "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+      "/bin/sh",
+      "-c",
+      "printf 'HANLIN_ISH_READY\\n'; uname -m; cat /etc/alpine-release"
+    ],
+    "startedAt": "2026-12-08T10:42:39.619070+00:00",
+    "durationSeconds": 0.199369833,
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "timedOut": false,
+    "assertions": {
+      "exitCode": true,
+      "completedBeforeTimeout": true,
+      "stdoutContains:HANLIN_ISH_READY\n": true,
+      "stdoutContains:aarch64\n": true,
+      "stdoutContains:3.25.0\n": true
+    },
+    "status": "PASS",
+    "stdout": {
+      "path": "evidence/guest-identity.stdout.log",
+      "bytes": 32,
+      "sha256": "e11e9e811cbd9090f0771a7361c268b7e64650151b5b0929ef760772231cff0f"
+    },
+    "stderr": {
+      "path": "evidence/guest-identity.stderr.log",
+      "bytes": 777,
+      "sha256": "917774012d0d4a89869b21d4a3ef60398b4f33eebd3681241e00d27183d03b40"
+    },
+    "normalizedStdoutSHA256": "e11e9e811cbd9090f0771a7361c268b7e64650151b5b0929ef760772231cff0f",
+    "normalization": "CRLF to LF only for textual assertions; raw streams retained",
+    "measurementScope": "One host CLI invocation including process startup; not repeated or device benchmark evidence"
+  },
+  {
+    "name": "guest-unicode-pipes-files",
+    "argv": [
+      "/usr/bin/time",
+      "-l",
+      "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+      "-f",
+      "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+      "/bin/sh",
+      "-c",
+      "set -e; printf '\u05e9\u05dc\u05d5\u05dd Hanlin\\n' > /tmp/hanlin-utf8.txt; cat /tmp/hanlin-utf8.txt; printf 'a\\nb\\n' | wc -l; cp /tmp/hanlin-utf8.txt /tmp/hanlin-copy.txt; cmp /tmp/hanlin-utf8.txt /tmp/hanlin-copy.txt; printf 'FILE_PIPE_OK\\n'"
+    ],
+    "startedAt": "2026-12-08T10:42:39.819925+00:00",
+    "durationSeconds": 0.04741162499999996,
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "timedOut": false,
+    "assertions": {
+      "exitCode": true,
+      "completedBeforeTimeout": true,
+      "stdoutContains:\u05e9\u05dc\u05d5\u05dd Hanlin\n": true,
+      "stdoutContains:2\n": true,
+      "stdoutContains:FILE_PIPE_OK\n": true
+    },
+    "status": "PASS",
+    "stdout": {
+      "path": "evidence/guest-unicode-pipes-files.stdout.log",
+      "bytes": 31,
+      "sha256": "bc05b7b520b7125c05c25e09979dab3aa8e8e4ce1d8b9aee4d611bb7c390a849"
+    },
+    "stderr": {
+      "path": "evidence/guest-unicode-pipes-files.stderr.log",
+      "bytes": 777,
+      "sha256": "cc5eb644e07e65123aefcb4048da7d385c86e2599e864f1cf095ee810fa32ee0"
+    },
+    "normalizedStdoutSHA256": "bc05b7b520b7125c05c25e09979dab3aa8e8e4ce1d8b9aee4d611bb7c390a849",
+    "normalization": "CRLF to LF only for textual assertions; raw streams retained",
+    "measurementScope": "One host CLI invocation including process startup; not repeated or device benchmark evidence"
+  },
+  {
+    "name": "guest-persistence-fresh-process",
+    "argv": [
+      "/usr/bin/time",
+      "-l",
+      "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+      "-f",
+      "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+      "/bin/sh",
+      "-c",
+      "set -e; cat /tmp/hanlin-copy.txt; test -s /tmp/hanlin-utf8.txt"
+    ],
+    "startedAt": "2026-12-08T10:42:39.867995+00:00",
+    "durationSeconds": 0.021817333999999966,
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "timedOut": false,
+    "assertions": {
+      "exitCode": true,
+      "completedBeforeTimeout": true,
+      "stdoutContains:\u05e9\u05dc\u05d5\u05dd Hanlin\n": true
+    },
+    "status": "PASS",
+    "stdout": {
+      "path": "evidence/guest-persistence-fresh-process.stdout.log",
+      "bytes": 16,
+      "sha256": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9"
+    },
+    "stderr": {
+      "path": "evidence/guest-persistence-fresh-process.stderr.log",
+      "bytes": 777,
+      "sha256": "a31fd85b577e55595f8d3e73569bf1d82b1ed99955be4a6d5acc43941c078f33"
+    },
+    "normalizedStdoutSHA256": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9",
+    "normalization": "CRLF to LF only for textual assertions; raw streams retained",
+    "measurementScope": "One host CLI invocation including process startup; not repeated or device benchmark evidence"
+  },
+  {
+    "name": "guest-shell-arithmetic-process",
+    "argv": [
+      "/usr/bin/time",
+      "-l",
+      "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+      "-f",
+      "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+      "/bin/sh",
+      "-c",
+      "sum=0; i=0; while [ \"$i\" -lt 1000 ]; do sum=$((sum+i)); i=$((i+1)); done; printf \"SUM=%s\\n\" \"$sum\"; (printf \"CHILD_OK\\n\") & wait"
+    ],
+    "startedAt": "2026-12-08T10:42:39.891031+00:00",
+    "durationSeconds": 0.2270776670000001,
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "timedOut": false,
+    "assertions": {
+      "exitCode": true,
+      "completedBeforeTimeout": true,
+      "stdoutContains:SUM=499500\n": true,
+      "stdoutContains:CHILD_OK\n": true
+    },
+    "status": "PASS",
+    "stdout": {
+      "path": "evidence/guest-shell-arithmetic-process.stdout.log",
+      "bytes": 20,
+      "sha256": "a92f880ad101f2129d0f197f0c0fa50c32fba9accc2f85d48f7acbfea868fdef"
+    },
+    "stderr": {
+      "path": "evidence/guest-shell-arithmetic-process.stderr.log",
+      "bytes": 777,
+      "sha256": "1973d317cc24e216808f8fac8ce29e9daf107aad045199fa2efbe8e9ae509526"
+    },
+    "normalizedStdoutSHA256": "a92f880ad101f2129d0f197f0c0fa50c32fba9accc2f85d48f7acbfea868fdef",
+    "normalization": "CRLF to LF only for textual assertions; raw streams retained",
+    "measurementScope": "One host CLI invocation including process startup; not repeated or device benchmark evidence"
+  },
+  {
+    "name": "guest-exit-error",
+    "argv": [
+      "/usr/bin/time",
+      "-l",
+      "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+      "-f",
+      "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+      "/bin/sh",
+      "-c",
+      "printf 'EXPECTED_GUEST_ERROR\\n' >&2; exit 7"
+    ],
+    "startedAt": "2026-12-08T10:42:40.118798+00:00",
+    "durationSeconds": 0.023145417000000057,
+    "exitCode": 0,
+    "expectedExitCode": 7,
+    "timedOut": false,
+    "assertions": {
+      "exitCode": false,
+      "completedBeforeTimeout": true,
+      "stderrContainsExpectedError": true
+    },
+    "status": "FAIL",
+    "stdout": {
+      "path": "evidence/guest-exit-error.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "evidence/guest-exit-error.stderr.log",
+      "bytes": 798,
+      "sha256": "3de3300bec8c30774e6ce2679f3126246b59b049b0dd835982caf98254cdaed3"
+    },
+    "normalizedStdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "normalization": "CRLF to LF only for textual assertions; raw streams retained",
+    "measurementScope": "One host CLI invocation including process startup; not repeated or device benchmark evidence"
+  },
+  {
+    "name": "guest-host-loopback-http",
+    "argv": [
+      "/usr/bin/time",
+      "-l",
+      "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+      "-f",
+      "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+      "/bin/busybox",
+      "wget",
+      "-q",
+      "-O",
+      "-",
+      "http://127.0.0.1:64884/fixture"
+    ],
+    "startedAt": "2026-12-08T10:42:40.162984+00:00",
+    "durationSeconds": 0.030878749999999844,
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "timedOut": false,
+    "assertions": {
+      "exitCode": true,
+      "completedBeforeTimeout": true,
+      "stdoutContains:HANLIN_ISH_LOOPBACK_OK\n": true
+    },
+    "status": "PASS",
+    "stdout": {
+      "path": "evidence/guest-host-loopback-http.stdout.log",
+      "bytes": 23,
+      "sha256": "14b630517dd2173da9a36b8e5cb00e7d2fc75f903ac997fa88f5bc6f937df384"
+    },
+    "stderr": {
+      "path": "evidence/guest-host-loopback-http.stderr.log",
+      "bytes": 777,
+      "sha256": "4b71808cf95fccd149d3078c78a6ff4c7dbf9f3579f423538d11f00e36606a22"
+    },
+    "normalizedStdoutSHA256": "14b630517dd2173da9a36b8e5cb00e7d2fc75f903ac997fa88f5bc6f937df384",
+    "normalization": "CRLF to LF only for textual assertions; raw streams retained",
+    "measurementScope": "One host CLI invocation including process startup; not repeated or device benchmark evidence"
+  },
+  {
+    "name": "guest-host-process-cancel",
+    "argv": [
+      "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+      "-f",
+      "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+      "/bin/sh",
+      "-c",
+      "printf 'HANLIN_CANCEL_READY\\n'; sleep 30; printf 'HANLIN_AFTER_CANCEL\\n'"
+    ],
+    "startedAt": "2026-12-08T10:42:40.678371+00:00",
+    "durationSeconds": 0.1640607919999999,
+    "exitCode": -15,
+    "expectedExitCode": 0,
+    "timedOut": false,
+    "assertions": {
+      "observedGuestReady": true,
+      "processTerminated": true,
+      "noAfterCancelMarker": true,
+      "terminationUnderThreeSeconds": true
+    },
+    "status": "PASS",
+    "stdout": {
+      "path": "evidence/guest-host-process-cancel.stdout.log",
+      "bytes": 20,
+      "sha256": "51bf32a80f99ad5376d2984aba8f31c9570fea18007f8547c0d9612f1a47252d"
+    },
+    "stderr": {
+      "path": "evidence/guest-host-process-cancel.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normalizedStdoutSHA256": "51bf32a80f99ad5376d2984aba8f31c9570fea18007f8547c0d9612f1a47252d",
+    "normalization": "CRLF to LF only for textual assertions; raw streams retained",
+    "measurementScope": "One host CLI invocation including process startup; not repeated or device benchmark evidence",
+    "cancelSeconds": 0.009697791000000011,
+    "cancellationScope": "Host SIGTERM to this isolated CLI process group; no Hanlin broker or physical-device acceptance"
+  }
+]

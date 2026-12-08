@@ -1,0 +1,18 @@
+{
+  "name": "libarchive-build",
+  "argv": [
+    "/usr/bin/make",
+    "-j2"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tool-src/libarchive-3.8.11",
+  "startedAt": "2026-12-08T10:40:16.541154+00:00",
+  "durationSeconds": 12.707973791000008,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "libarchive-build.stdout.log",
+  "stderr": "libarchive-build.stderr.log",
+  "stdoutSHA256": "142b6aa3ae67b2a649fc75a09f8c0ea120fd68e8bbfca44525c7a10aa1feaf0c",
+  "stdoutBytes": 6886,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrBytes": 0
+}

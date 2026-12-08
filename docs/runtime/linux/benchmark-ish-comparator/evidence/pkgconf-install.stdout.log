@@ -1,0 +1,35 @@
+ mkdir -p '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/lib'
+ /bin/sh ./libtool   --mode=install /usr/bin/install -c   libpkgconf.la '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/lib'
+libtool: install: /usr/bin/install -c .libs/libpkgconf.lai /Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/lib/libpkgconf.la
+libtool: install: /usr/bin/install -c .libs/libpkgconf.a /Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/lib/libpkgconf.a
+libtool: install: chmod 644 /Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/lib/libpkgconf.a
+libtool: install: ranlib /Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/lib/libpkgconf.a
+ mkdir -p '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/bin'
+  /bin/sh ./libtool   --mode=install /usr/bin/install -c pkgconf bomtool spdxtool pccritic '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/bin'
+libtool: install: /usr/bin/install -c pkgconf /Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/bin/pkgconf
+libtool: install: /usr/bin/install -c bomtool /Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/bin/bomtool
+libtool: install: /usr/bin/install -c spdxtool /Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/bin/spdxtool
+libtool: install: /usr/bin/install -c pccritic /Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/bin/pccritic
+/Applications/Xcode.app/Contents/Developer/usr/bin/make  install-exec-hook
+
+============================================================================
+WARNING: Autotools support is deprecated and will be removed in pkgconf 3.1.
+Please migrate to Meson or Muon.
+See README.md for instructions on building with Meson.
+============================================================================
+
+ mkdir -p '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/share/doc/pkgconf'
+ /usr/bin/install -c -m 644 CONTRIBUTING.md DCO README.md AUTHORS COPYING '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/share/doc/pkgconf'
+ mkdir -p '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/share/aclocal'
+ /usr/bin/install -c -m 644 pkg.m4 '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/share/aclocal'
+ mkdir -p '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/share/man/man1'
+ /usr/bin/install -c -m 644 man/bomtool.1 man/pkgconf.1 man/spdxtool.1 man/pccritic.1 '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/share/man/man1'
+ mkdir -p '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/share/man/man5'
+ /usr/bin/install -c -m 644 man/pc.5 man/pkgconf-personality.5 '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/share/man/man5'
+ mkdir -p '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/share/man/man7'
+ /usr/bin/install -c -m 644 man/pkg.m4.7 '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/share/man/man7'
+ mkdir -p '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/include/pkgconf'
+ mkdir -p '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/include/pkgconf/libpkgconf'
+ /usr/bin/install -c -m 644  libpkgconf/bsdstubs.h libpkgconf/iter.h libpkgconf/libpkgconf.h libpkgconf/stdinc.h libpkgconf/libpkgconf-api.h '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/include/pkgconf/libpkgconf'
+ mkdir -p '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/lib/pkgconfig'
+ /usr/bin/install -c -m 644 libpkgconf.pc '/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/lib/pkgconfig'

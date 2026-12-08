@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+    "-f",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+    "/bin/uname",
+    "-a"
+  ],
+  "exitCode": 0,
+  "stdout": "Linux b9c3396a-d75c-4700-870e-9cb7387c97ae 4.20.69-ish SUPER AWESOME Dec  8 2026 11:40:34 aarch64 Linux\n",
+  "stderr": "",
+  "interpretation": "iSH emulated Linux syscall kernel identity, not an independently booted Linux kernel image"
+}

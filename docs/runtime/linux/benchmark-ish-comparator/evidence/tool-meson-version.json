@@ -1,0 +1,20 @@
+{
+  "name": "tool-meson-version",
+  "argv": [
+    "/usr/bin/python3",
+    "-m",
+    "mesonbuild.mesonmain",
+    "--version"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81",
+  "startedAt": "2026-12-08T10:39:24.428580+00:00",
+  "durationSeconds": 0.7377446249999999,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "tool-meson-version.stdout.log",
+  "stderr": "tool-meson-version.stderr.log",
+  "stdoutSHA256": "e6b7255e251fae180891178dc54e93117e0e522c67cd10145600f71c36216ee9",
+  "stdoutBytes": 6,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrBytes": 0
+}
