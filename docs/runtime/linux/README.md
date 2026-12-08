@@ -215,3 +215,5 @@ The [18:51 source refresh](freshness-1851-20261208/README.md) confirms official 
 The [fresh19:02 device listings](device-readiness-1902-20261208/README.md) observed12/25 devices on the two Macs, all explicitly simulated and zero physical or unknown-reality entries. No physical connected/trusted/unlocked execution availability was observed; raw device identifiers remain private.
 
 The [pre-R6 source refresh](freshness-before-r6-20261208/README.md) observed MiniApps at3da0e66a and original Kit0804 still latest. All eight inspected original contracts and current App160 are unchanged; the newer MiniApps paths have no overlap with this lane.
+
+The [19:44 repository-name check](upstream-activation-readiness-current-20261208/README.md) confirms that the two original upstream activation credential names remain absent from the complete14-name repository inventory. This does not inspect organization/environment inheritance or alter credentials.

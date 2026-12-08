@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/opt/homebrew/bin/gh",
+    "api",
+    "repos/davidpovarsky/hanlin-ai/actions/secrets?per_page=100"
+  ],
+  "finishedAtUTC": "2026-12-08T19:44:55.371809+00:00",
+  "inventoryComplete": true,
+  "mutation": false,
+  "reportedTotal": 14,
+  "requiredNames": {
+    "HANLIN_UPSTREAM_PROTECTION_READ_TOKEN": false,
+    "RENOVATE_TOKEN": false
+  },
+  "returncode": 0,
+  "returnedNames": 14,
+  "schema": 1,
+  "scope": "Repository secret names only; no secret values, organization/environment inheritance or future effective token permissions inspected",
+  "startedAtUTC": "2026-12-08T19:44:54.861490+00:00",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 1579,
+  "stdoutSHA256": "1d01c97c958a3255e64bb8acf6e77224c33fdbad0a1d61a32bbe8bbe7185f1b0"
+}

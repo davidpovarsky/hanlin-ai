@@ -1151,6 +1151,18 @@
       "otherOwnerChangedPaths": 24,
       "otherOwnerOverlapPaths": 0,
       "existingReleaseBranchesMutated": false
+    },
+    "currentUpstreamActivationReadiness": {
+      "report": "upstream-activation-readiness-current-20261208/README.md",
+      "readinessSHA256": "88c8e4c2dc6a2f2cb5b17ebf4e0c457ad3fab67b44edd2dfb92e2cc9e01b8e54",
+      "observedAtUTC": "2026-12-08T19:44:55.371809+00:00",
+      "repositorySecretNamesReturned": 14,
+      "reportedTotal": 14,
+      "protectionReadTokenPresent": false,
+      "renovateTokenPresent": false,
+      "secretValuesRead": false,
+      "credentialMutation": false,
+      "scope": "Repository secret-name inventory only"
     }
   }
 }
