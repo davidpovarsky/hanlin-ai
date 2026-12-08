@@ -1,0 +1,349 @@
+{
+  "owner": "/root/shortcuts_source",
+  "sourceCommit": "197b0611266c4055b002ff21013776ab07cb773a",
+  "sourceManifestSHA256": "deb029c47994c7975684b9cea1d539b7826773f0a93c5e913a44b5472ba22578",
+  "nativeSourceRoot": "/Users/m1/builds/shortcuts-root-manifest-197b0611-3be487f3/source",
+  "nativePackagePath": "/Users/m1/builds/shortcuts-root-manifest-197b0611-3be487f3/source",
+  "sourceFiles": [
+    {
+      "path": "Package.swift",
+      "bytes": 105803,
+      "sha256": "06c1ac430ed7f8e40377004249fb1794ef949dfc6f96fae9af5599b0b3fd0d5d",
+      "gitBlob": "78c190ab264b84a07aa962ffc93ca02af01bb19c"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Package.swift",
+      "bytes": 3867,
+      "sha256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71",
+      "gitBlob": "d3f37de44ec166d13d8cd687b92177c47f2a18d1"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Package.swift",
+      "bytes": 4335,
+      "sha256": "91ce8ff3a2fdb1edc409b0cb2c2c75fec716db6af59a8508dd1dad6a080f37c9",
+      "gitBlob": "088e256101f1f5f330e20ba5c915cd5e188ba11f"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "bytes": 4961,
+      "sha256": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8",
+      "gitBlob": "03e529d957542fc2952e69765d73a092a43a52dc"
+    },
+    {
+      "path": "Packages/HanlinCoreAI/Package.swift",
+      "bytes": 1327,
+      "sha256": "4e0cc4c752aae8d7accfc17d3ea668c8abdd2244dcad97c84eff359d2980af61",
+      "gitBlob": "300a78ef228fc28d187bc82d07a7f99d2ff4c6be"
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Artifacts/Package.swift",
+      "bytes": 316,
+      "sha256": "fbecda25b56a15e366ea3743fc7d59c8bf9fa52b2614735ed99e988a7fcdbca4",
+      "gitBlob": "5b34d004d29c07bb5e54e274d5ac6e950a92d26e"
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Package.swift",
+      "bytes": 1018,
+      "sha256": "0bc33cff1bb8c3bb532926e90b718cd7655500ba4acffce125307f361dbade3c",
+      "gitBlob": "208c283a036b8ae6312089a7946416f78de0c5c9"
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift",
+      "bytes": 6428,
+      "sha256": "e8b1e3ffb8098f08dd99298df5c548caaef5e6e69ce92ae53d1e0f8c62370b02",
+      "gitBlob": "36b77ae20959666bf2b714a08284e9fa3ce35a31"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift",
+      "bytes": 10403,
+      "sha256": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
+      "gitBlob": "1c9df26718e8430f70f337569f381da515032f49"
+    },
+    {
+      "path": "Packages/HanlinExpoWidgetSubset/Package.swift",
+      "bytes": 381,
+      "sha256": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41",
+      "gitBlob": "05204c9073a8055af74e591fc1ecfa59f3e822af"
+    },
+    {
+      "path": "Packages/HanlinExternalBridge/Package.swift",
+      "bytes": 1203,
+      "sha256": "32b0070968a3bac9a501152401a545736f9f77e7730bbfbdb1e0a3b1be9330be",
+      "gitBlob": "2b6ac9028c44cbf46e91f3207115b3fbedd1e7ab"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Package.swift",
+      "bytes": 711,
+      "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+      "gitBlob": "927b2801029268b21f42b663452ee4a9f6f2876b"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+      "bytes": 1217,
+      "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+      "gitBlob": "7f20d5e4b9d025814ccc4ba7b6bad3559a154335"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
+      "bytes": 1439,
+      "sha256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936",
+      "gitBlob": "35bd6eb631b8c634faa3fead828b721082b6ba64"
+    },
+    {
+      "path": "Packages/HanlinParityMiniApp/Package.swift",
+      "bytes": 865,
+      "sha256": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b",
+      "gitBlob": "f386bbb65ce30d87148590515b3f089b9b72480c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "bytes": 6947,
+      "sha256": "ca35031cbb4e956f2580637bd049d1d7ebb0db914d6b4cf87008c43e836565f4",
+      "gitBlob": "8dbd35cf93623221118a5eec411b9c059bc28637"
+    },
+    {
+      "path": "Packages/HanlinProductSplit/Package.swift",
+      "bytes": 1161,
+      "sha256": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
+      "gitBlob": "7370c6ac9985a9d742f3480ba625e1bc357114a1"
+    },
+    {
+      "path": "Packages/HanlinQuickJS/Package.swift",
+      "bytes": 624,
+      "sha256": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e",
+      "gitBlob": "6a990d95667d48623345b71c2d264ce134cb565f"
+    },
+    {
+      "path": "Packages/HanlinSefariaMiniApp/Package.swift",
+      "bytes": 794,
+      "sha256": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c",
+      "gitBlob": "a5f480efe99f6391169adc2143d37d15d02ae3ee"
+    },
+    {
+      "path": "Packages/HanlinSkillFormat/Package.swift",
+      "bytes": 662,
+      "sha256": "3878f654329884843943a463a901537c45f894b198a4bc9b9b9169410dc66741",
+      "gitBlob": "3d27a293e5864b3f13cb9b4d21503433a19bf5d7"
+    },
+    {
+      "path": "Packages/HanlinSwiftUIBridgeGenerator/Package.swift",
+      "bytes": 1163,
+      "sha256": "e11b7f704d956a7ef293b8ed309c3f715b2797daada2a14d4a0cdadf4dcbc378",
+      "gitBlob": "88665373c85b2642c42f5218608ede9b37084c16"
+    },
+    {
+      "path": "Packages/HanlinTextStudioMiniApp/Package.swift",
+      "bytes": 812,
+      "sha256": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d",
+      "gitBlob": "daea340da811a55e1562077f0da7be130a09b231"
+    },
+    {
+      "path": "Packages/HanlinTorahTools/Package.swift",
+      "bytes": 1727,
+      "sha256": "3dbd7dc864bf80458a480742f87912385981cdd2a5136b362d7af8ca50cd113a",
+      "gitBlob": "1388ecd98e8bf29d26543b1a85b8d8d60074197c"
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Package.swift",
+      "bytes": 1591,
+      "sha256": "e904096c9681b865223482549521137854e5da1c9a69cb0e7100760a592f1658",
+      "gitBlob": "97b9cd8dfbfa28525ed03a6970ecea1eafd7b77b"
+    },
+    {
+      "path": "Packages/HanlinWikipediaMiniApp/Package.swift",
+      "bytes": 806,
+      "sha256": "01b8cc014f8a5e853b644947fd6684df56b65b37feb08ef23f410fb56c902d8e",
+      "gitBlob": "4fccbd0f6bc6bd8b799f9753eaf9338246c68fe1"
+    },
+    {
+      "path": "Packages/IOSSystemLite/Package.swift",
+      "bytes": 2350,
+      "sha256": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab",
+      "gitBlob": "892476c3903394cc69a26d7c2e088cd5757a8125"
+    },
+    {
+      "path": "Packages/TorahLibraryKit/Package.swift",
+      "bytes": 654,
+      "sha256": "4423074f870fe146b8914dc275db77aedef4cc1b6c0b856dfad844b65c3a21d6",
+      "gitBlob": "87c22b244c378b1ad2583875f1e86a9ba7ad2412"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Package.swift",
+      "bytes": 882,
+      "sha256": "ec559b80d6970b3c9487a7171c752d0c9184efae1dfc0c7b2181c7a23a185e8f",
+      "gitBlob": "ec5dbc65e9628a2b34e060d76cb4359157f2f185"
+    }
+  ],
+  "phase": "root",
+  "runUUID": "34deb559-cef5-4980-a129-390641992aba",
+  "argv": [
+    "/usr/bin/time",
+    "-l",
+    "/usr/bin/xcrun",
+    "swift",
+    "package",
+    "--package-path",
+    "/Users/m1/builds/shortcuts-root-manifest-197b0611-3be487f3/source",
+    "--scratch-path",
+    "/Users/m1/builds/shortcuts-root-manifest-197b0611-3be487f3/scratch/HanlinSDK",
+    "--cache-path",
+    "/Users/m1/builds/shortcuts-root-manifest-197b0611-3be487f3/cache",
+    "--config-path",
+    "/Users/m1/builds/shortcuts-root-manifest-197b0611-3be487f3/config",
+    "--security-path",
+    "/Users/m1/builds/shortcuts-root-manifest-197b0611-3be487f3/security",
+    "dump-package"
+  ],
+  "taskLocalEnvironment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "SWIFTC_MAXIMUM_DETERMINISM": "1",
+    "NSUnbufferedIO": "YES"
+  },
+  "startedClock": 1181676.456156,
+  "finishedAtUTC": "2026-12-08T02:44:29.254544+00:00",
+  "elapsedSeconds": 1.635503999888897,
+  "guardianExit": 0,
+  "guardianResult": {
+    "owner": "/root/shortcuts_source",
+    "sourceCommit": "197b0611266c4055b002ff21013776ab07cb773a",
+    "phase": "root",
+    "runUUID": "34deb559-cef5-4980-a129-390641992aba",
+    "guardianPID": 93078,
+    "parentPID": 93068,
+    "uid": 501,
+    "euid": 501,
+    "deadlineClock": 1181706.456156,
+    "startClock": 1181676.456156,
+    "signals": [],
+    "closureObservations": [
+      {
+        "state": "PRESENT",
+        "clock": 1181676.485633,
+        "childReturnCode": null
+      },
+      {
+        "state": "ABSENT_ESRCH",
+        "clock": 1181678.040325,
+        "childReturnCode": 0
+      }
+    ],
+    "status": "CHILD_FINISHED_GROUP_ABSENT",
+    "targetPID": 93079,
+    "targetPGID": 93079,
+    "childReturnCode": 0,
+    "groupState": "ABSENT_ESRCH",
+    "terminationReason": null,
+    "finalGroupState": "ABSENT_ESRCH",
+    "finishedAtUTC": "2026-12-08T02:44:29.203475+00:00",
+    "elapsedSeconds": 1.5842839998658746
+  },
+  "ownGroupObserved": "ABSENT_ESRCH",
+  "events": [
+    {
+      "event": "WATCHDOG_ARMED",
+      "runUUID": "34deb559-cef5-4980-a129-390641992aba",
+      "atUTC": "2026-12-08T02:44:27.645598+00:00",
+      "clock": 1181676.482691,
+      "deadlineClock": 1181706.456156,
+      "guardianPID": 93078
+    },
+    {
+      "event": "OWN_CHILD_STARTED",
+      "runUUID": "34deb559-cef5-4980-a129-390641992aba",
+      "atUTC": "2026-12-08T02:44:27.648617+00:00",
+      "clock": 1181676.485574,
+      "pid": 93079,
+      "pgid": 93079
+    },
+    {
+      "event": "GUARDIAN_RESULT",
+      "runUUID": "34deb559-cef5-4980-a129-390641992aba",
+      "atUTC": "2026-12-08T02:44:29.203499+00:00",
+      "clock": 1181678.040446,
+      "report": {
+        "owner": "/root/shortcuts_source",
+        "sourceCommit": "197b0611266c4055b002ff21013776ab07cb773a",
+        "phase": "root",
+        "runUUID": "34deb559-cef5-4980-a129-390641992aba",
+        "guardianPID": 93078,
+        "parentPID": 93068,
+        "uid": 501,
+        "euid": 501,
+        "deadlineClock": 1181706.456156,
+        "startClock": 1181676.456156,
+        "signals": [],
+        "closureObservations": [
+          {
+            "state": "PRESENT",
+            "clock": 1181676.485633,
+            "childReturnCode": null
+          },
+          {
+            "state": "ABSENT_ESRCH",
+            "clock": 1181678.040325,
+            "childReturnCode": 0
+          }
+        ],
+        "status": "CHILD_FINISHED_GROUP_ABSENT",
+        "targetPID": 93079,
+        "targetPGID": 93079,
+        "childReturnCode": 0,
+        "groupState": "ABSENT_ESRCH",
+        "terminationReason": null,
+        "finalGroupState": "ABSENT_ESRCH",
+        "finishedAtUTC": "2026-12-08T02:44:29.203475+00:00",
+        "elapsedSeconds": 1.5842839998658746
+      }
+    }
+  ],
+  "resourceSamples": [
+    {
+      "utc": "2026-12-08T02:44:27.678745+00:00",
+      "ownAllocatedBytes": 479232,
+      "ownFiles": 91,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 54391033856,
+      "pressure": 1,
+      "swap": "total = 2048.00M  used = 1208.62M  free = 839.38M  (encrypted)",
+      "swapouts": 51074441,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   282225.\nPages active:                                 160612.\nPages inactive:                               229448.\nPages speculative:                             13107.\nPages throttled:                                   0.\nPages wired down:                             185205.\nPages purgeable:                                 442.\n\"Translation faults\":                    52948786923.\nPages copy-on-write:                      1544569557.\nPages zero filled:                       22355073375.\nPages reactivated:                        3156891153.\nPages purged:                              179553130.\nFile-backed pages:                            305917.\nAnonymous pages:                               97250.\nPages stored in compressor:                   493080.\nPages occupied by compressor:                 144451.\nDecompressions:                           2880115784.\nCompressions:                             4199290795.\nPageins:                                  2585063176.\nPageouts:                                   10851333.\nSwapins:                                    42401664.\nSwapouts:                                   51074441.\n",
+      "availablePageEstimateBytes": 8597995520
+    },
+    {
+      "utc": "2026-12-08T02:44:29.250642+00:00",
+      "ownAllocatedBytes": 1609728,
+      "ownFiles": 114,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 54389915648,
+      "pressure": 1,
+      "swap": "total = 2048.00M  used = 1208.62M  free = 839.38M  (encrypted)",
+      "swapouts": 51074441,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   282639.\nPages active:                                 160088.\nPages inactive:                               229637.\nPages speculative:                             13122.\nPages throttled:                                   0.\nPages wired down:                             185142.\nPages purgeable:                                 441.\n\"Translation faults\":                    52948828500.\nPages copy-on-write:                      1544571924.\nPages zero filled:                       22355088749.\nPages reactivated:                        3156891155.\nPages purged:                              179553130.\nFile-backed pages:                            306097.\nAnonymous pages:                               96750.\nPages stored in compressor:                   493043.\nPages occupied by compressor:                 144420.\nDecompressions:                           2880115821.\nCompressions:                             4199290795.\nPageins:                                  2585064032.\nPageouts:                                   10851333.\nSwapins:                                    42401664.\nSwapouts:                                   51074441.\n",
+      "availablePageEstimateBytes": 8608120832
+    }
+  ],
+  "errors": [],
+  "originalSourceUnchanged": true,
+  "nativeProductBuild": false,
+  "nativeTestsExecuted": 0,
+  "resolve": false,
+  "simulator": false,
+  "dump": {
+    "sha256": "c5a0f4723cbc5027c3d0db5c307f122029f9acfb9d827a08132b86d41a3dcf96",
+    "bytes": 194970,
+    "name": "HanlinSDK",
+    "targets": 133,
+    "products": 60,
+    "dependencies": 28
+  },
+  "guardianGroupObserved": "ABSENT_ESRCH",
+  "status": "NATIVE_MANIFEST_DUMP_COMPLETED_REQUIRES_SCOPE_REVIEW"
+}

@@ -1,0 +1,89 @@
+{
+  "atUTC": "2026-12-08T03:02:43.396150+00:00",
+  "sourceCommit": "197b0611266c4055b002ff21013776ab07cb773a",
+  "rootManifestSHA256": "06c1ac430ed7f8e40377004249fb1794ef949dfc6f96fae9af5599b0b3fd0d5d",
+  "publishedFullProof": {
+    "repository": "davidpovarsky/iTorahShortcutsKit",
+    "commit": "e46088712b5c6ae51eb0bab294d0211f739a354b",
+    "path": "Evidence/HanlinRootManifest-197b0611-20261208"
+  },
+  "files": [
+    {
+      "path": "dump-package.json",
+      "bytes": 194970,
+      "sha256": "c5a0f4723cbc5027c3d0db5c307f122029f9acfb9d827a08132b86d41a3dcf96"
+    },
+    {
+      "path": "dump-package.stderr.log",
+      "bytes": 777,
+      "sha256": "b791b6ff50a881feef86a138327d7c39879f6c016ff2aca66f28db3756cf5f97"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 14961,
+      "sha256": "e5185a976992badc4175099ec4f01471e6fe9e4dc1b8b6ee39f98a8f61fae2fd"
+    },
+    {
+      "path": "PREFLIGHT.json",
+      "bytes": 3466,
+      "sha256": "a8fa67344a641ce7f0a18647991ed8db03624bb802622e0d1a06d651b81dafc2"
+    },
+    {
+      "path": "TOOLCHAIN.json",
+      "bytes": 311,
+      "sha256": "b699a25b03324b99d908f59ac3dee0eebcb2208951d81811513b2a65b12449e5"
+    },
+    {
+      "path": "CLOSURE-READBACK.json",
+      "bytes": 5808,
+      "sha256": "4e863009dad85911df1a0186ffb8fab3d2c3c4c56f924bcb1adeee0cb6ac0b72"
+    },
+    {
+      "path": "TRANSFER.json",
+      "bytes": 2731,
+      "sha256": "d7ed644e0fa786fea7e24c221a249dd35c0e35b9ddc8ea3ab106b67ca96db486"
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "bytes": 7060,
+      "sha256": "deb029c47994c7975684b9cea1d539b7826773f0a93c5e913a44b5472ba22578"
+    },
+    {
+      "path": "ROOT01-LAUNCH.json",
+      "bytes": 1193,
+      "sha256": "ed04d6bc4c985fd3d73e27dbcb7d94fb314deec84d10df99b12974872a2982e1"
+    }
+  ],
+  "verifiedOriginalTransferFiles": 12,
+  "currentCanonicalSourceFilesMatched": 29,
+  "sourceGraphUnchanged": true,
+  "actualPhase": {
+    "finishedUTC": "2026-12-08T02:44:29.254544+00:00",
+    "elapsedSeconds": 1.635503999888897,
+    "targets": 133,
+    "products": 60,
+    "dependencies": 28,
+    "runUUID": "34deb559-cef5-4980-a129-390641992aba"
+  },
+  "rootIndependentMacObservation": {
+    "pids": [
+      93068,
+      93078,
+      93079
+    ],
+    "states": "ABSENT_ESRCH",
+    "actualSourceFilesVerified": 29
+  },
+  "acceptance": "ORIGINAL_ROOT_NATIVE_MANIFEST_EVALUATION_PASSED_ONLY",
+  "notRun": [
+    "resolve",
+    "product compilation",
+    "new product tests",
+    "full consumer",
+    "simulator",
+    "physical device",
+    "signing",
+    "distribution"
+  ],
+  "historicalControls": "Original historical numerical process gates preserved in immutable evidence; owner AGENTS406b/6267 requires diagnostics-only in future controllers."
+}

@@ -1,0 +1,29 @@
+{
+  "atUTC": "2026-12-08T02:44:26.205118+00:00",
+  "owner": "/root/shortcuts_source",
+  "phase": "root01",
+  "sourceCommit": "197b0611266c4055b002ff21013776ab07cb773a",
+  "argv": [
+    "/usr/bin/python3",
+    "/Users/m1/builds/shortcuts-root-manifest-197b0611-3be487f3/controller/run_native.py",
+    "--phase",
+    "root",
+    "--peer-reserve-bytes",
+    "15032385536"
+  ],
+  "controllerSHA256": "e078c36c04200ce7da82b5b971cc2b85c4830d07dee8d3801c85f2d61537b370",
+  "authorization": "Root must explicitly admit this one root01 after exact source/control review; no other phase is included.",
+  "nativeProductBuild": false,
+  "resolve": false,
+  "simulator": false,
+  "status": "TERMINAL_REQUIRES_RECEIPT_REVIEW",
+  "controllerPID": 93068,
+  "controllerPGID": 93068,
+  "controllerExit": 0,
+  "controllerGroupState": "ABSENT_ESRCH",
+  "finishedAtUTC": "2026-12-08T02:44:29.454043+00:00",
+  "elapsedSeconds": 3.248892000177875,
+  "resultPath": "/Users/m1/builds/shortcuts-root-manifest-197b0611-3be487f3/execution-root01/RESULT.json",
+  "resultSHA256": "e5185a976992badc4175099ec4f01471e6fe9e4dc1b8b6ee39f98a8f61fae2fd",
+  "resultStatus": "NATIVE_MANIFEST_DUMP_COMPLETED_REQUIRES_SCOPE_REVIEW"
+}

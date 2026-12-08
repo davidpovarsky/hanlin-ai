@@ -1,0 +1,84 @@
+{
+  "atUTC": "2026-12-08T02:53:13.301369+00:00",
+  "status": "ALL12_NATIVE_PROOF_FILES_BYTE_HASH_MODE_EXACT",
+  "sourceRoot": "/Users/m1/builds/shortcuts-root-manifest-197b0611-3be487f3",
+  "destinationRoot": "/mnt/development/projects/shortcuts-lab-native-3be487f3/root-manifest-197b0611",
+  "sourceCommit": "197b0611266c4055b002ff21013776ab07cb773a",
+  "archiveSHA256": "a0650d7c976ab2afe70685352455d47873563ba956b8ea9995a5df315dbcbdba",
+  "archiveBytes": 44986,
+  "files": [
+    {
+      "path": "execution-root01/CLOSURE-READBACK.json",
+      "bytes": 5808,
+      "sha256": "4e863009dad85911df1a0186ffb8fab3d2c3c4c56f924bcb1adeee0cb6ac0b72",
+      "mode": 420
+    },
+    {
+      "path": "execution-root01/PREFLIGHT.json",
+      "bytes": 3466,
+      "sha256": "a8fa67344a641ce7f0a18647991ed8db03624bb802622e0d1a06d651b81dafc2",
+      "mode": 420
+    },
+    {
+      "path": "execution-root01/RESULT.json",
+      "bytes": 14961,
+      "sha256": "e5185a976992badc4175099ec4f01471e6fe9e4dc1b8b6ee39f98a8f61fae2fd",
+      "mode": 420
+    },
+    {
+      "path": "execution-root01/TOOLCHAIN.json",
+      "bytes": 311,
+      "sha256": "b699a25b03324b99d908f59ac3dee0eebcb2208951d81811513b2a65b12449e5",
+      "mode": 420
+    },
+    {
+      "path": "execution-root01/dump-package.json",
+      "bytes": 194970,
+      "sha256": "c5a0f4723cbc5027c3d0db5c307f122029f9acfb9d827a08132b86d41a3dcf96",
+      "mode": 420
+    },
+    {
+      "path": "execution-root01/dump-package.stderr.log",
+      "bytes": 777,
+      "sha256": "b791b6ff50a881feef86a138327d7c39879f6c016ff2aca66f28db3756cf5f97",
+      "mode": 420
+    },
+    {
+      "path": "ROOT01-LAUNCH.json",
+      "bytes": 1193,
+      "sha256": "ed04d6bc4c985fd3d73e27dbcb7d94fb314deec84d10df99b12974872a2982e1",
+      "mode": 420
+    },
+    {
+      "path": "ROOT01-PROCESS-ADMISSION.json",
+      "bytes": 2523,
+      "sha256": "b6f41ff64026409e562bfff29e4e77b3d3e58fe5c802c68c10567dea4aea70e8",
+      "mode": 420
+    },
+    {
+      "path": "STAGING.json",
+      "bytes": 8884,
+      "sha256": "c376bb9756c920e4acc30773e1769eb45cfd409a35095a68f88a5a1f61a67e04",
+      "mode": 420
+    },
+    {
+      "path": "root01-controller.stdout.log",
+      "bytes": 1073,
+      "sha256": "0bc8a2a5c29c409fb4e292f50b198344e6d81352c7ecd98a0bb552a5b50b079c",
+      "mode": 420
+    },
+    {
+      "path": "root01-controller.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "outer-root01/READ-HELPERS.json",
+      "bytes": 1560,
+      "sha256": "b1ba062b7a2170ba6e342ccb8491f6bcf3300da03d0cd42285eb7dd909fd7e34",
+      "mode": 420
+    }
+  ],
+  "environmentPrivateSpecificationTransferred": false
+}
