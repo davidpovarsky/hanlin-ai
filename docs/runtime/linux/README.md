@@ -140,6 +140,8 @@ versus feature-off and feature-on candidates.
 
 ## Live upstream activation limits
 
+The original Renovate matcher initially selected four frozen manifests from this tranche. The two new Linux evidence prefixes are now excluded from update proposals, while active consumers and the source registry retain their original selection. This is verified using the actual pinned matcher; it does not change the complete source inventory. [Exact before/after evidence](maintenance-immutable-evidence-20261208/README.md).
+
 A read of repository-secret names on 2026-12-08 confirmed that
 `HANLIN_UPSTREAM_PROTECTION_READ_TOKEN` and `RENOVATE_TOKEN` were absent.
 No secret values were read. The repository has auto-merge disabled. These
