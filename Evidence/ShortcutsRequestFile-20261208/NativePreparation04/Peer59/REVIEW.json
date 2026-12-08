@@ -1,0 +1,52 @@
+{
+  "atUTC": "2026-12-08T06:17:53.711541+00:00",
+  "currentFixtureManifestSHA256": "a1e848c288bb9c34d19b9739e0b72e7416300fafbbb384dd49026314ba566c4f",
+  "currentSourceManifestSHA256": "cb9b63be180bd351ac8cd3caa03789f1c799b91a4c2c03e26c38dedaa772de53",
+  "expectedExpandedCases": 59,
+  "finding": {
+    "allSevenResourcePayloadMapsUnchanged": true,
+    "correctedResourcesSHA256": "9e1ce97620a6877bdf909c7ecfa8dba10ec66f613abccdd075be580fd9e49bef",
+    "oldConsumerResourcePrefixes": 3,
+    "originalResourcesSHA256": "87ae2c127c04fb1edc1c9be75e8dcb2c564091aec29eefee6f3506bd57fdd204",
+    "reversePrefixReplacementByteExact": true,
+    "status": "CLOSED_AT_SOURCE_ONLY"
+  },
+  "fixtureEntriesVerified": 190,
+  "macActions": 0,
+  "originalFixtureManifestSHA256": "16c35984a487eb81a9c97c9299ac15f9ea2e444fd62a6fc092f111cfb0a961bb",
+  "originalGitFilesVerified": 173,
+  "preparedSourceSHA256": "a766d52ff6257086a1659ba168281ee207cf2228ae587ff84a8cfe0ed3250d1d",
+  "remainingNativeGates": [
+    "Fresh producer/destination bytes,modes,80headers and complete framework/import availability must be observed by the actual original prepare/controller; this read-only GCP review is not that observation.",
+    "Actual112 archive generation, module import/full target compilation, one-image linkmap/runtime type-image validation and signing/test-host launch remain NOT_RUN.",
+    "The eventual original test command must explicitly select quota27 plus NativeSnippetConfirmation32; wholeSharedRequest24 is fixture support and not part of59 claimed expected cases.",
+    "No adapter8, af43711, Core25, lower19, systemShare/Shortcuts or physical acceptance is inferred."
+  ],
+  "reviewedHostProjectSHA256": "27ecbf4f0290f726dff8f454eb82ad8db2b0b177289863cc497bd30eddcac9d8",
+  "reviewedNativeHostPackageSHA256": "baa6254692c4a27112e3f002f4c47cbce4b967830c6b51c36ef0255490673d8f",
+  "reviewedPackageSHA256": "9f5c82047d156e15178147832844c1024f1b6ae50f6210440d438a85a6e48bb3",
+  "reviewer": "/root/miniapps_share",
+  "sourceAndDependencyReview": [
+    "Whole original Core10, ScriptStore6 and ScriptExtensions88 match exact e16 Git blobs, including tracked resources. All three entire test files remain unchanged.",
+    "Core differs from the old compiled producer; it is fresh, along with its original direct ScriptStore consumer. Four other whole source trees remain exact; the initial reviewer Legacy path typo is preserved and corrected in a separate receipt.",
+    "Original HanlinPlatform package identity and Swift6 policy are retained. Fresh edges Core→Store→Extensions are declared; original cached dependencies are explicit real module/object inputs, not fake targets.",
+    "Private dynamic NativeHost alone links the four reused whole target objects and planned112-member original archive. App and test bundle both consume that same image.",
+    "Prepare a766 verifies old113 archive, removes only original Core.o into a new owned112 copy, checks every remaining member hash and rechecks the original113 hash. It filters freshCore from copied cached modules and excludes allfresh/reused framework module shadows across recorded -F roots. Actual112 archive has not been created.",
+    "Current resource config uses new consumer-root copies for exactly3 original bundles; four original cached e355 bundle paths and all payload hashes stay unchanged.",
+    "Platform and privateNativeHost compiler lookup arrays are byte-equivalent JSON arrays; no new global language features or manual package-name override was introduced."
+  ],
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "sourceSwiftCounts": {
+    "retainedWhole53": 53,
+    "totalOriginal160": 160,
+    "wholeFresh104": 104,
+    "wholeTests3": 3
+  },
+  "status": "SOURCE_REVIEW_NO_REMAINING_BLOCKER_IN_REVIEWED_SCOPE",
+  "testAnnotationsByWholeFile": {
+    "HanlinNativeSnippetConfirmationTests": 20,
+    "HanlinPreparedRequestStorageBudgetTests": 14
+  },
+  "testsActuallyExecuted": 0,
+  "writesToPeerWorkspace": 0
+}

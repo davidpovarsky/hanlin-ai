@@ -1,0 +1,194 @@
+{
+  "owner": "/root/miniapps_share",
+  "scope": "SIX_SOURCE_FILES_ONLY_NO_PREPARE_OR_NATIVE",
+  "startedAtUTC": "2026-12-08T06:14:06.114596+00:00",
+  "controllerPID": 52799,
+  "rootReviewSHA256": "2baaa949817e366dcf87234212a9c24c2034b830c47a00881803a2dc7c4ea261",
+  "priorRefusalSHA256": "843ca9f939b6c1a89141690c016f45c095bc4062a8f4789c86490df711a17b68",
+  "diagnosticSHA256": "f4d8815c1cb0371b4c4c13faaaa6a884c7f50aaa85779a7da394995e5b9d4d1f",
+  "peerReserveBytes": 7516192768,
+  "currentPeerEvidence": [
+    "msg-6ca06bce827c4044aee5b74924fe64fd:Today2 plus proposedCherri1.5",
+    "msg-8a5a93f89c7b4db8912312f4aa688c32:VReader1",
+    "msg-0952315751d1491da27dcd070572f358:Lower2closed"
+  ],
+  "sourceCopies": [
+    {
+      "name": "RUN_CONFIG.json",
+      "sha256": "1ddeac92095eee974b62bb3ce1aec9b195108bb99ab092a974fd1b64b15e8f0d",
+      "bytes": 4521,
+      "mode": 420
+    },
+    {
+      "name": "owned_workers.py",
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "bytes": 7948,
+      "mode": 420
+    },
+    {
+      "name": "phase_guard.py",
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca",
+      "bytes": 7290,
+      "mode": 420
+    },
+    {
+      "name": "prepare_native.py",
+      "sha256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237",
+      "bytes": 8579,
+      "mode": 420
+    },
+    {
+      "name": "resource_probe.py",
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194",
+      "bytes": 2912,
+      "mode": 420
+    },
+    {
+      "name": "run_phase.py",
+      "sha256": "1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa",
+      "bytes": 26193,
+      "mode": 420
+    }
+  ],
+  "prepare04Started": false,
+  "originalInstalledController": [
+    {
+      "name": "RUN_CONFIG.json",
+      "sha256": "054a17b97636545293ead904231e161180df52e7bd2a4a4a0666f63cc3ae2e35",
+      "mode": 420
+    },
+    {
+      "name": "owned_workers.py",
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "mode": 420
+    },
+    {
+      "name": "phase_guard.py",
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca",
+      "mode": 420
+    },
+    {
+      "name": "prepare_native.py",
+      "sha256": "27d3f03669be9c0d22745b59ffafacdd9e4c95070937e5cafa9556f4c2433be3",
+      "mode": 420
+    },
+    {
+      "name": "resource_probe.py",
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194",
+      "mode": 420
+    },
+    {
+      "name": "run_phase.py",
+      "sha256": "82587812cf08ec5464e4dd970a1dddd8bde7d6ae3d766ae1d4d4f230cb3648f6",
+      "mode": 420
+    }
+  ],
+  "priorKnown17334": {
+    "pid": "ABSENT_ESRCH",
+    "pgid": "ABSENT_ESRCH"
+  },
+  "reusedFilesVerified": 353,
+  "reusedBytesVerified": 102045596,
+  "externalHeadersVerified": 80,
+  "rawProbeResults": [
+    {
+      "code": 0,
+      "stdout": "{\"utc\": \"2026-12-08T06:14:06.582892+00:00\", \"ownAllocatedBytes\": 106278912, \"ownFiles\": 780, \"concurrentDisappearedEntries\": 0, \"freeBytes\": 12377366528, \"pressure\": 1, \"swap\": \"total = 6144.00M  used = 5046.75M  free = 1097.25M  (encrypted)\", \"swapouts\": 23851128, \"pageSize\": 16384, \"vmStat\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                     3942.\\nPages active:                                 280088.\\nPages inactive:                               273301.\\nPages speculative:                               817.\\nPages throttled:                                   0.\\nPages wired down:                             287226.\\nPages purgeable:                                7419.\\n\\\"Translation faults\\\":                    24719589260.\\nPages copy-on-write:                       584270115.\\nPages zero filled:                       14980646186.\\nPages reactivated:                         962542051.\\nPages purged:                               63314279.\\nFile-backed pages:                            235338.\\nAnonymous pages:                              318868.\\nPages stored in compressor:                   511262.\\nPages occupied by compressor:                 169674.\\nDecompressions:                           1004852429.\\nCompressions:                             1411370727.\\nPageins:                                   792025810.\\nPageouts:                                    3095107.\\nSwapins:                                    19581321.\\nSwapouts:                                   23851128.\\n\", \"uid\": 501, \"uidProcesses\": 1849, \"uidProcessLimit\": 2666, \"uidProcessHeadroom\": 817, \"ownGroupID\": null, \"ownGroupRSSBytes\": 0, \"ownGroupPIDs\": [], \"availablePagesEstimateBytes\": 4542349312, \"globalProcesses\": 2048, \"globalProcessLimit\": 4000, \"globalProcessHeadroom\": 1952, \"observedOwnCompilerPIDs\": [], \"observedOwnCompilerAndGroupRSSBytes\": 0, \"groupRSSScope\": \"Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.\"}\n",
+      "stderr": ""
+    },
+    {
+      "code": 0,
+      "stdout": "{\"utc\": \"2026-12-08T06:14:07.762568+00:00\", \"ownAllocatedBytes\": 106278912, \"ownFiles\": 780, \"concurrentDisappearedEntries\": 0, \"freeBytes\": 12377341952, \"pressure\": 1, \"swap\": \"total = 6144.00M  used = 5046.75M  free = 1097.25M  (encrypted)\", \"swapouts\": 23851128, \"pageSize\": 16384, \"vmStat\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                     4600.\\nPages active:                                 277409.\\nPages inactive:                               275837.\\nPages speculative:                               819.\\nPages throttled:                                   0.\\nPages wired down:                             287123.\\nPages purgeable:                                7419.\\n\\\"Translation faults\\\":                    24719613164.\\nPages copy-on-write:                       584271735.\\nPages zero filled:                       14980652267.\\nPages reactivated:                         962542051.\\nPages purged:                               63314279.\\nFile-backed pages:                            234953.\\nAnonymous pages:                              319112.\\nPages stored in compressor:                   510952.\\nPages occupied by compressor:                 169260.\\nDecompressions:                           1004852737.\\nCompressions:                             1411370727.\\nPageins:                                   792025836.\\nPageouts:                                    3095107.\\nSwapins:                                    19581321.\\nSwapouts:                                   23851128.\\n\", \"uid\": 501, \"uidProcesses\": 1847, \"uidProcessLimit\": 2666, \"uidProcessHeadroom\": 819, \"ownGroupID\": null, \"ownGroupRSSBytes\": 0, \"ownGroupPIDs\": [], \"availablePagesEstimateBytes\": 4594679808, \"globalProcesses\": 2046, \"globalProcessLimit\": 4000, \"globalProcessHeadroom\": 1954, \"observedOwnCompilerPIDs\": [], \"observedOwnCompilerAndGroupRSSBytes\": 0, \"groupRSSScope\": \"Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.\"}\n",
+      "stderr": ""
+    },
+    {
+      "code": 0,
+      "stdout": "{\"utc\": \"2026-12-08T06:14:07.863858+00:00\", \"ownAllocatedBytes\": 106348544, \"ownFiles\": 787, \"concurrentDisappearedEntries\": 0, \"freeBytes\": 12377243648, \"pressure\": 1, \"swap\": \"total = 6144.00M  used = 5046.75M  free = 1097.25M  (encrypted)\", \"swapouts\": 23851128, \"pageSize\": 16384, \"vmStat\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                     4594.\\nPages active:                                 277367.\\nPages inactive:                               275884.\\nPages speculative:                               819.\\nPages throttled:                                   0.\\nPages wired down:                             287124.\\nPages purgeable:                                7419.\\n\\\"Translation faults\\\":                    24719620307.\\nPages copy-on-write:                       584272851.\\nPages zero filled:                       14980655609.\\nPages reactivated:                         962542051.\\nPages purged:                               63314279.\\nFile-backed pages:                            234960.\\nAnonymous pages:                              319110.\\nPages stored in compressor:                   510951.\\nPages occupied by compressor:                 169260.\\nDecompressions:                           1004852738.\\nCompressions:                             1411370727.\\nPageins:                                   792025859.\\nPageouts:                                    3095107.\\nSwapins:                                    19581321.\\nSwapouts:                                   23851128.\\n\", \"uid\": 501, \"uidProcesses\": 1847, \"uidProcessLimit\": 2666, \"uidProcessHeadroom\": 819, \"ownGroupID\": null, \"ownGroupRSSBytes\": 0, \"ownGroupPIDs\": [], \"availablePagesEstimateBytes\": 4595351552, \"globalProcesses\": 2046, \"globalProcessLimit\": 4000, \"globalProcessHeadroom\": 1954, \"observedOwnCompilerPIDs\": [], \"observedOwnCompilerAndGroupRSSBytes\": 0, \"groupRSSScope\": \"Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.\"}\n",
+      "stderr": ""
+    }
+  ],
+  "first": {
+    "utc": "2026-12-08T06:14:06.582892+00:00",
+    "ownAllocatedBytes": 106278912,
+    "ownFiles": 780,
+    "concurrentDisappearedEntries": 0,
+    "freeBytes": 12377366528,
+    "pressure": 1,
+    "swap": "total = 6144.00M  used = 5046.75M  free = 1097.25M  (encrypted)",
+    "swapouts": 23851128,
+    "pageSize": 16384,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     3942.\nPages active:                                 280088.\nPages inactive:                               273301.\nPages speculative:                               817.\nPages throttled:                                   0.\nPages wired down:                             287226.\nPages purgeable:                                7419.\n\"Translation faults\":                    24719589260.\nPages copy-on-write:                       584270115.\nPages zero filled:                       14980646186.\nPages reactivated:                         962542051.\nPages purged:                               63314279.\nFile-backed pages:                            235338.\nAnonymous pages:                              318868.\nPages stored in compressor:                   511262.\nPages occupied by compressor:                 169674.\nDecompressions:                           1004852429.\nCompressions:                             1411370727.\nPageins:                                   792025810.\nPageouts:                                    3095107.\nSwapins:                                    19581321.\nSwapouts:                                   23851128.\n",
+    "uid": 501,
+    "uidProcesses": 1849,
+    "uidProcessLimit": 2666,
+    "uidProcessHeadroom": 817,
+    "ownGroupID": null,
+    "ownGroupRSSBytes": 0,
+    "ownGroupPIDs": [],
+    "availablePagesEstimateBytes": 4542349312,
+    "globalProcesses": 2048,
+    "globalProcessLimit": 4000,
+    "globalProcessHeadroom": 1952,
+    "observedOwnCompilerPIDs": [],
+    "observedOwnCompilerAndGroupRSSBytes": 0,
+    "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained."
+  },
+  "second": {
+    "utc": "2026-12-08T06:14:07.762568+00:00",
+    "ownAllocatedBytes": 106278912,
+    "ownFiles": 780,
+    "concurrentDisappearedEntries": 0,
+    "freeBytes": 12377341952,
+    "pressure": 1,
+    "swap": "total = 6144.00M  used = 5046.75M  free = 1097.25M  (encrypted)",
+    "swapouts": 23851128,
+    "pageSize": 16384,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4600.\nPages active:                                 277409.\nPages inactive:                               275837.\nPages speculative:                               819.\nPages throttled:                                   0.\nPages wired down:                             287123.\nPages purgeable:                                7419.\n\"Translation faults\":                    24719613164.\nPages copy-on-write:                       584271735.\nPages zero filled:                       14980652267.\nPages reactivated:                         962542051.\nPages purged:                               63314279.\nFile-backed pages:                            234953.\nAnonymous pages:                              319112.\nPages stored in compressor:                   510952.\nPages occupied by compressor:                 169260.\nDecompressions:                           1004852737.\nCompressions:                             1411370727.\nPageins:                                   792025836.\nPageouts:                                    3095107.\nSwapins:                                    19581321.\nSwapouts:                                   23851128.\n",
+    "uid": 501,
+    "uidProcesses": 1847,
+    "uidProcessLimit": 2666,
+    "uidProcessHeadroom": 819,
+    "ownGroupID": null,
+    "ownGroupRSSBytes": 0,
+    "ownGroupPIDs": [],
+    "availablePagesEstimateBytes": 4594679808,
+    "globalProcesses": 2046,
+    "globalProcessLimit": 4000,
+    "globalProcessHeadroom": 1954,
+    "observedOwnCompilerPIDs": [],
+    "observedOwnCompilerAndGroupRSSBytes": 0,
+    "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained."
+  },
+  "post": {
+    "utc": "2026-12-08T06:14:07.863858+00:00",
+    "ownAllocatedBytes": 106348544,
+    "ownFiles": 787,
+    "concurrentDisappearedEntries": 0,
+    "freeBytes": 12377243648,
+    "pressure": 1,
+    "swap": "total = 6144.00M  used = 5046.75M  free = 1097.25M  (encrypted)",
+    "swapouts": 23851128,
+    "pageSize": 16384,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4594.\nPages active:                                 277367.\nPages inactive:                               275884.\nPages speculative:                               819.\nPages throttled:                                   0.\nPages wired down:                             287124.\nPages purgeable:                                7419.\n\"Translation faults\":                    24719620307.\nPages copy-on-write:                       584272851.\nPages zero filled:                       14980655609.\nPages reactivated:                         962542051.\nPages purged:                               63314279.\nFile-backed pages:                            234960.\nAnonymous pages:                              319110.\nPages stored in compressor:                   510951.\nPages occupied by compressor:                 169260.\nDecompressions:                           1004852738.\nCompressions:                             1411370727.\nPageins:                                   792025859.\nPageouts:                                    3095107.\nSwapins:                                    19581321.\nSwapouts:                                   23851128.\n",
+    "uid": 501,
+    "uidProcesses": 1847,
+    "uidProcessLimit": 2666,
+    "uidProcessHeadroom": 819,
+    "ownGroupID": null,
+    "ownGroupRSSBytes": 0,
+    "ownGroupPIDs": [],
+    "availablePagesEstimateBytes": 4595351552,
+    "globalProcesses": 2046,
+    "globalProcessLimit": 4000,
+    "globalProcessHeadroom": 1954,
+    "observedOwnCompilerPIDs": [],
+    "observedOwnCompilerAndGroupRSSBytes": 0,
+    "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained."
+  },
+  "status": "SIX_CONTROLLER_SOURCES_STAGED_VERIFIED",
+  "oldControllerByteModeUnchanged": true,
+  "finishedAtUTC": "2026-12-08T06:14:07.915265+00:00",
+  "elapsedSeconds": 1.8006987909999999,
+  "newControllerExists": true,
+  "prepare04Exists": false
+}

@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_4d7f9ecc8d19",
+    "type": "job_result",
+    "source": "exec@host_a7a5c99a2800101b",
+    "severity": "info",
+    "tool": "exec",
+    "host": "host_a7a5c99a2800101b",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796710470.851084,
+    "started_at": "2026-12-08T06:14:30.897225+00:00",
+    "finished_at": "2026-12-08T06:14:33.614245+00:00",
+    "duration_s": 2.72,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 120,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"phase\": \"prepare\", \"status\": \"PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW\", \"resultPath\": \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/execution-prepare04/RESULT.json\", \"resultSHA256\": \"f307424877c7735dffa7ef9c6a8cc9e8236096c43177abcc152ce4611425d714\", \"guardianResult\": {\"owner\": \"/root/miniapps_share\", \"sourceCommit\": \"af437518b474f38bacec7325d0fc888d1b79483c\", \"phase\": \"prepare\", \"runUUID\": \"ef2e9b03-e1c2-43fc-bbbf-ab3fa0369658\", \"guardianPID\": 52926, \"parentPID\": 52902, \"uid\": 501, \"euid\": 501, \"deadlineClock\": 397350.385099, \"startClock\": 397260.385099, \"signals\": [], \"closureObservations\": [{\"state\": \"PRESENT\", \"clock\": 397260.415032, \"childReturnCode\": null}, {\"state\": \"ABSENT_ESRCH\", \"clock\": 397261.07955, \"childReturnCode\": 0}], \"status\": \"CHILD_FINISHED_GROUP_ABSENT\", \"targetPID\": 52927, \"targetPGID\": 52927, \"childReturnCode\": 0, \"groupState\": \"ABSENT_ESRCH\", \"terminationReason\": null, \"finalGroupState\": \"ABSENT_ESRCH\", \"finishedAtUTC\": \"2026-12-08T06:14:33.172011+00:00\", \"elapsedSeconds\": 0.6945200000191107}, \"errors\": []}"
+  }
+}

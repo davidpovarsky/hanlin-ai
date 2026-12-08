@@ -1,0 +1,41 @@
+{
+  "configSHA256": "1ddeac92095eee974b62bb3ce1aec9b195108bb99ab092a974fd1b64b15e8f0d",
+  "controllerFileCopies": 0,
+  "failure": "Original observer4004 metadata ps inventory exceeded original one-second shared observation budget. No automatic retry.",
+  "nativePrepareStarted": false,
+  "newControllerDirectoryNotCreated": true,
+  "originalControllerPreserved": true,
+  "owner": "/root/miniapps_share",
+  "packetSHA256": "e2b682d8f2ec2ef73ca1993d1552fa1366ad9c4c8837ffa1f7fd75d6fd6f074e",
+  "prepare04Started": false,
+  "pressureInference": null,
+  "priorChecksReachedByControlFlow": {
+    "knownPrior17334PIDandPGIDESRCH": true,
+    "newControllerAndPhase04AndPreparedInputsAbsent": true,
+    "old825and054Hash": true,
+    "original353SourceAndDestinationBytesModes": true,
+    "original80Headers": true
+  },
+  "productFileCopies": 0,
+  "raw": {
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_4bfdd287fb534c6aa5984d113dc53897/script.py"
+    ],
+    "cwd": null,
+    "duration": 9.48,
+    "hub_request_id": "hreq_ed1d5e203e8a42fe",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_4bfdd287fb534c6aa5984d113dc53897/script.py\", line 45, in <module>\n    assert p.returncode==0,p.stderr\nAssertionError: Traceback (most recent call last):\n  File \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller/resource_probe.py\", line 28, in <module>\n    process_rows=read_rows()\n  File \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller/owned_workers.py\", line 29, in read_rows\n    inventory=subprocess.run([\"/bin/ps\",\"-axo\",\"uid=,pid=,ppid=,pgid=,rss=,lstart=,ucomm=\"],\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 507, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1134, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1980, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 1178, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['/bin/ps', '-axo', 'uid=,pid=,ppid=,pgid=,rss=,lstart=,ucomm=']' timed out after 0.9999909999896772 seconds",
+    "returncode": 1,
+    "sudo": false
+  },
+  "recordedAtUTC": "2026-12-08T06:11:03.507385+00:00",
+  "runnerSHA256": "1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa",
+  "scope": "Uploaded packet only; root controller directory/phase04 remained absent by pre-mutation path. Completed sentinel script return1 is not evidence of host idleness.",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "status": "READ_ONLY_PRE_STAGE_REFUSED_NO_RESOURCE_SAMPLE",
+  "validResourceSample": false
+}

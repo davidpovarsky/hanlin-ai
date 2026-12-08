@@ -1,0 +1,37 @@
+{
+  "owner": "/root/miniapps_share",
+  "scope": "ONE_ORIGINAL_RESOURCE_PROBE_DIAGNOSTIC_NO_ADMISSION",
+  "startedAtUTC": "2026-12-08T06:12:06.775021+00:00",
+  "finishedAtUTC": "2026-12-08T06:12:06.908127+00:00",
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller/resource_probe.py",
+    "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01"
+  ],
+  "pid": 51494,
+  "pgid": 51494,
+  "elapsedSeconds": 0.132643167,
+  "monotonicClockImplementation": "mach_absolute_time()",
+  "timeoutSeconds": 4,
+  "timedOut": false,
+  "returncode": 0,
+  "signals": [],
+  "stdout": "{\"utc\": \"2026-12-08T06:12:06.842346+00:00\", \"ownAllocatedBytes\": 106274816, \"ownFiles\": 778, \"concurrentDisappearedEntries\": 0, \"freeBytes\": 12733296640, \"pressure\": 1, \"swap\": \"total = 6144.00M  used = 5070.75M  free = 1073.25M  (encrypted)\", \"swapouts\": 23851128, \"pageSize\": 16384, \"vmStat\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                     4044.\\nPages active:                                 246238.\\nPages inactive:                               241859.\\nPages speculative:                              3378.\\nPages throttled:                                   0.\\nPages wired down:                             306256.\\nPages purgeable:                                7380.\\n\\\"Translation faults\\\":                    24716506932.\\nPages copy-on-write:                       584062664.\\nPages zero filled:                       14979740147.\\nPages reactivated:                         962419664.\\nPages purged:                               63296880.\\nFile-backed pages:                            162642.\\nAnonymous pages:                              328833.\\nPages stored in compressor:                   637920.\\nPages occupied by compressor:                 213268.\\nDecompressions:                           1004648198.\\nCompressions:                             1411034758.\\nPageins:                                   791717978.\\nPageouts:                                    3094756.\\nSwapins:                                    19580529.\\nSwapouts:                                   23851128.\\n\", \"uid\": 501, \"uidProcesses\": 2074, \"uidProcessLimit\": 2666, \"uidProcessHeadroom\": 592, \"ownGroupID\": null, \"ownGroupRSSBytes\": 0, \"ownGroupPIDs\": [], \"availablePagesEstimateBytes\": 4028874752, \"globalProcesses\": 2278, \"globalProcessLimit\": 4000, \"globalProcessHeadroom\": 1722, \"observedOwnCompilerPIDs\": [], \"observedOwnCompilerAndGroupRSSBytes\": 0, \"groupRSSScope\": \"Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.\"}\n",
+  "stderr": "",
+  "partialStdoutOnTimeout": "",
+  "partialStderrOnTimeout": "",
+  "sourceBefore": {
+    "resource_probe.py": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194",
+    "owned_workers.py": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+  },
+  "sourceAfter": {
+    "resource_probe.py": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194",
+    "owned_workers.py": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+  },
+  "sourceUnchanged": true,
+  "processState": "ABSENT_ESRCH",
+  "groupState": "ABSENT_ESRCH",
+  "prepare04Exists": false,
+  "newControllerExists": false,
+  "nativeStarted": false
+}

@@ -1,0 +1,38 @@
+{
+  "utc": "2026-12-08T06:16:17.132868+00:00",
+  "owner": "/root/miniapps_share",
+  "scope": "POST_PREPARE04_KNOWN_OWN_CLOSURE_READ_ONLY",
+  "known": [
+    {
+      "pid": 52799,
+      "processState": "ABSENT_ESRCH",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 52902,
+      "processState": "ABSENT_ESRCH",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 52926,
+      "processState": "ABSENT_ESRCH",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 52927,
+      "processState": "ABSENT_ESRCH",
+      "groupState": "ABSENT_ESRCH"
+    }
+  ],
+  "allAbsent": true,
+  "resultSHA256": "f307424877c7735dffa7ef9c6a8cc9e8236096c43177abcc152ce4611425d714",
+  "preparedSHA256": "09eee21552b9a2dbf0cef0887fd9ea0de657ea2ed4854206cff1fa99290d96cb",
+  "oldRunSHA256": "82587812cf08ec5464e4dd970a1dddd8bde7d6ae3d766ae1d4d4f230cb3648f6",
+  "oldConfigSHA256": "054a17b97636545293ead904231e161180df52e7bd2a4a4a0666f63cc3ae2e35",
+  "newRunSHA256": "1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa",
+  "newConfigSHA256": "1ddeac92095eee974b62bb3ce1aec9b195108bb99ab092a974fd1b64b15e8f0d",
+  "newPrepareSHA256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237",
+  "nativeBuildAuthorized": false,
+  "generatedProjectExists": false,
+  "nativeOrDeviceStarted": false
+}

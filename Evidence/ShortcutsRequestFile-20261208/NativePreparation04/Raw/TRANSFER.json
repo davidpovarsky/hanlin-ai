@@ -1,0 +1,71 @@
+{
+  "all353ActionsReused": true,
+  "allBytesModesVerified": true,
+  "archiveSHA256": "4a83f5a64e39a3e8147a9b2ed6083967da0daa4aa522f4da4b9c19a799e43899",
+  "files": [
+    {
+      "bytes": 2503,
+      "mode": 420,
+      "path": "execution-prepare04/ADMISSION-FIRST.json",
+      "sha256": "535dfb80a7196f72a762acd40e36f80708f7955226e8c47a0703eb5215f1ffad"
+    },
+    {
+      "bytes": 2503,
+      "mode": 420,
+      "path": "execution-prepare04/ADMISSION-SECOND.json",
+      "sha256": "d9b961129c2f59ed33493e7681c0f4b700c9bc4e8bcb828654de72a250bcfe7a"
+    },
+    {
+      "bytes": 4900,
+      "mode": 420,
+      "path": "execution-prepare04/PREFLIGHT.json",
+      "sha256": "97930eb80201613a6f3081a7f0416b388175f0757941f9ccc7f17708fd8413f7"
+    },
+    {
+      "bytes": 9096,
+      "mode": 420,
+      "path": "execution-prepare04/RESULT.json",
+      "sha256": "f307424877c7735dffa7ef9c6a8cc9e8236096c43177abcc152ce4611425d714"
+    },
+    {
+      "bytes": 119812,
+      "mode": 420,
+      "path": "execution-prepare04/native.log",
+      "sha256": "d6412ae7b1fb459334949194648e2a1913665b6f838c0b129c28fbe2910e82f7"
+    },
+    {
+      "bytes": 265431,
+      "mode": 420,
+      "path": "PREPARED_INPUTS.json",
+      "sha256": "09eee21552b9a2dbf0cef0887fd9ea0de657ea2ed4854206cff1fa99290d96cb"
+    },
+    {
+      "bytes": 1319,
+      "mode": 420,
+      "path": "PREPARE04-TERMINAL-READ01.json",
+      "sha256": "9e2a51ae53da5823fee1982d92a73f61ad2bfcab25a39bedf383d5965c1ef7ab"
+    },
+    {
+      "bytes": 16516,
+      "mode": 420,
+      "path": "CONTROL02-STAGE02.json",
+      "sha256": "0ee9620f2194063e8b077fdb049a842856fe699648315e0cdc7095d36d68ea15"
+    },
+    {
+      "bytes": 3569,
+      "mode": 420,
+      "path": "control02-resource-probe-diagnostic01/RESULT.json",
+      "sha256": "f4d8815c1cb0371b4c4c13faaaa6a884c7f50aaa85779a7da394995e5b9d4d1f"
+    }
+  ],
+  "generatedProjectClaim": false,
+  "nativeTestsExecuted": 0,
+  "newCopyBytes": 0,
+  "owner": "/root/miniapps_share",
+  "preparedSHA256": "09eee21552b9a2dbf0cef0887fd9ea0de657ea2ed4854206cff1fa99290d96cb",
+  "receivedAtUTC": "2026-12-08T06:17:53.486453+00:00",
+  "resultSHA256": "f307424877c7735dffa7ef9c6a8cc9e8236096c43177abcc152ce4611425d714",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "sourceRoot": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+  "strictPreparationReceiptPassed": true
+}

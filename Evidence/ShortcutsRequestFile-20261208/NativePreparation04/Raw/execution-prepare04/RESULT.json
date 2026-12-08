@@ -1,0 +1,190 @@
+{
+  "attempt": "04",
+  "externalLookupIdentitySHA256": "dc7461387e59534b5a7af5abc5296ca17b38dee669f70811cb1a43495b78f5bd",
+  "sourceManifestSHA256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+  "cachedInputsUnchanged": true,
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "fixtureManifestSHA256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+  "phase": "prepare",
+  "runUUID": "ef2e9b03-e1c2-43fc-bbbf-ab3fa0369658",
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/controller-metadata04-generation01/prepare_native.py"
+  ],
+  "taskLocalEnvironment": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "SWIFTC_MAXIMUM_DETERMINISM": "1",
+    "NSUnbufferedIO": "YES"
+  },
+  "startedClock": 397260.385099,
+  "finishedAtUTC": "2026-12-08T06:14:33.609044+00:00",
+  "elapsedSeconds": 1.1315469999681227,
+  "guardianExit": 0,
+  "guardianResult": {
+    "owner": "/root/miniapps_share",
+    "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+    "phase": "prepare",
+    "runUUID": "ef2e9b03-e1c2-43fc-bbbf-ab3fa0369658",
+    "guardianPID": 52926,
+    "parentPID": 52902,
+    "uid": 501,
+    "euid": 501,
+    "deadlineClock": 397350.385099,
+    "startClock": 397260.385099,
+    "signals": [],
+    "closureObservations": [
+      {
+        "state": "PRESENT",
+        "clock": 397260.415032,
+        "childReturnCode": null
+      },
+      {
+        "state": "ABSENT_ESRCH",
+        "clock": 397261.07955,
+        "childReturnCode": 0
+      }
+    ],
+    "status": "CHILD_FINISHED_GROUP_ABSENT",
+    "targetPID": 52927,
+    "targetPGID": 52927,
+    "childReturnCode": 0,
+    "groupState": "ABSENT_ESRCH",
+    "terminationReason": null,
+    "finalGroupState": "ABSENT_ESRCH",
+    "finishedAtUTC": "2026-12-08T06:14:33.172011+00:00",
+    "elapsedSeconds": 0.6945200000191107
+  },
+  "ownGroupObserved": "ABSENT_ESRCH",
+  "guardianGroupObserved": "ABSENT_ESRCH",
+  "privateSpecRemoved": true,
+  "metadataOnlyPreparation": true,
+  "metadataBaselineBytes": 106369024,
+  "metadataIncrementCapBytes": 16777216,
+  "metadataPostflightPassed": true,
+  "metadataPreparedInputsSHA256": "09eee21552b9a2dbf0cef0887fd9ea0de657ea2ed4854206cff1fa99290d96cb",
+  "metadataReusedCopyCount": 353,
+  "projectOnlyGeneration": false,
+  "generationBaselineBytes": null,
+  "generationIncrementCapBytes": null,
+  "generationPreparationResultSHA256": null,
+  "generationPreparedInputsSHA256": null,
+  "generationPostflightPassed": true,
+  "generatedProjectFiles": null,
+  "events": [
+    {
+      "event": "WATCHDOG_ARMED",
+      "runUUID": "ef2e9b03-e1c2-43fc-bbbf-ab3fa0369658",
+      "atUTC": "2026-12-08T06:14:32.505822+00:00",
+      "clock": 397260.413543,
+      "deadlineClock": 397350.385099,
+      "guardianPID": 52926
+    },
+    {
+      "event": "OWN_CHILD_STARTED",
+      "runUUID": "ef2e9b03-e1c2-43fc-bbbf-ab3fa0369658",
+      "atUTC": "2026-12-08T06:14:32.507358+00:00",
+      "clock": 397260.414967,
+      "pid": 52927,
+      "pgid": 52927
+    },
+    {
+      "event": "GUARDIAN_RESULT",
+      "runUUID": "ef2e9b03-e1c2-43fc-bbbf-ab3fa0369658",
+      "atUTC": "2026-12-08T06:14:33.172030+00:00",
+      "clock": 397261.079624,
+      "report": {
+        "owner": "/root/miniapps_share",
+        "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+        "phase": "prepare",
+        "runUUID": "ef2e9b03-e1c2-43fc-bbbf-ab3fa0369658",
+        "guardianPID": 52926,
+        "parentPID": 52902,
+        "uid": 501,
+        "euid": 501,
+        "deadlineClock": 397350.385099,
+        "startClock": 397260.385099,
+        "signals": [],
+        "closureObservations": [
+          {
+            "state": "PRESENT",
+            "clock": 397260.415032,
+            "childReturnCode": null
+          },
+          {
+            "state": "ABSENT_ESRCH",
+            "clock": 397261.07955,
+            "childReturnCode": 0
+          }
+        ],
+        "status": "CHILD_FINISHED_GROUP_ABSENT",
+        "targetPID": 52927,
+        "targetPGID": 52927,
+        "childReturnCode": 0,
+        "groupState": "ABSENT_ESRCH",
+        "terminationReason": null,
+        "finalGroupState": "ABSENT_ESRCH",
+        "finishedAtUTC": "2026-12-08T06:14:33.172011+00:00",
+        "elapsedSeconds": 0.6945200000191107
+      }
+    }
+  ],
+  "resourceSamples": [
+    {
+      "utc": "2026-12-08T06:14:32.553928+00:00",
+      "ownAllocatedBytes": 106389504,
+      "ownFiles": 794,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 12374962176,
+      "pressure": 1,
+      "swap": "total = 6144.00M  used = 5046.75M  free = 1097.25M  (encrypted)",
+      "swapouts": 23851128,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4288.\nPages active:                                 278281.\nPages inactive:                               276112.\nPages speculative:                              1922.\nPages throttled:                                   0.\nPages wired down:                             287403.\nPages purgeable:                                3925.\n\"Translation faults\":                    24720059226.\nPages copy-on-write:                       584291549.\nPages zero filled:                       14980763030.\nPages reactivated:                         962542444.\nPages purged:                               63318095.\nFile-backed pages:                            222836.\nAnonymous pages:                              333479.\nPages stored in compressor:                   502738.\nPages occupied by compressor:                 167042.\nDecompressions:                           1004861273.\nCompressions:                             1411370892.\nPageins:                                   792029746.\nPageouts:                                    3095108.\nSwapins:                                    19581369.\nSwapouts:                                   23851128.\n",
+      "uid": 501,
+      "uidProcesses": 1849,
+      "uidProcessLimit": 2666,
+      "uidProcessHeadroom": 817,
+      "ownGroupID": null,
+      "ownGroupRSSBytes": 0,
+      "ownGroupPIDs": [],
+      "availablePagesEstimateBytes": 4594073600,
+      "globalProcesses": 2045,
+      "globalProcessLimit": 4000,
+      "globalProcessHeadroom": 1955,
+      "observedOwnCompilerPIDs": [],
+      "observedOwnCompilerAndGroupRSSBytes": 0,
+      "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained."
+    },
+    {
+      "utc": "2026-12-08T06:14:33.546124+00:00",
+      "ownAllocatedBytes": 106774528,
+      "ownFiles": 795,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 12374577152,
+      "pressure": 1,
+      "swap": "total = 6144.00M  used = 5046.75M  free = 1097.25M  (encrypted)",
+      "swapouts": 23851128,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4594.\nPages active:                                 269974.\nPages inactive:                               284133.\nPages speculative:                              1936.\nPages throttled:                                   0.\nPages wired down:                             287364.\nPages purgeable:                                3927.\n\"Translation faults\":                    24720082384.\nPages copy-on-write:                       584293137.\nPages zero filled:                       14980770328.\nPages reactivated:                         962542925.\nPages purged:                               63318099.\nFile-backed pages:                            222953.\nAnonymous pages:                              333090.\nPages stored in compressor:                   502691.\nPages occupied by compressor:                 167047.\nDecompressions:                           1004861453.\nCompressions:                             1411371025.\nPageins:                                   792045065.\nPageouts:                                    3095117.\nSwapins:                                    19581369.\nSwapouts:                                   23851128.\n",
+      "uid": 501,
+      "uidProcesses": 1847,
+      "uidProcessLimit": 2666,
+      "uidProcessHeadroom": 819,
+      "ownGroupID": 52927,
+      "ownGroupRSSBytes": 0,
+      "ownGroupPIDs": [],
+      "availablePagesEstimateBytes": 4730503168,
+      "globalProcesses": 2043,
+      "globalProcessLimit": 4000,
+      "globalProcessHeadroom": 1957,
+      "observedOwnCompilerPIDs": [],
+      "observedOwnCompilerAndGroupRSSBytes": 0,
+      "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained."
+    }
+  ],
+  "errors": [],
+  "originalSourceUnchanged": true,
+  "nativeTestsExecuted": 0,
+  "status": "PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW"
+}
