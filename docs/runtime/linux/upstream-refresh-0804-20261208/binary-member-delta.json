@@ -1,0 +1,114 @@
+[
+  {
+    "archive": "LibSwipterm.xcframework.zip",
+    "before0802ArchiveSHA256": "1dae450aa51a29b36ae74c08282f45301d38ac8bce53854c262cec42ab9b9f19",
+    "after0804ArchiveSHA256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+    "afterInventorySHA256": "4570ab2c68eac53e57c2ca0a5ce9202e9b32ab3179e997d20afbd381f4051360",
+    "beforeMembers": 43,
+    "afterMembers": 43,
+    "changedMemberPayloads": [
+      {
+        "name": "LibSwipterm.xcframework/Info.plist",
+        "before0802": {
+          "sha256": "d61c2ed0b8b1570c850f2a5708afbf955f6f416336c26291a0b07e938229dfa7",
+          "bytes": 1559
+        },
+        "after0804": {
+          "sha256": "f3d96d1cfeb11845227dbd203d6e66db317a7942682b627c829ee8c0ad172b56",
+          "bytes": 1559
+        }
+      },
+      {
+        "name": "LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm",
+        "before0802": {
+          "sha256": "101a9b6d51caba456c2e1f3e3ecc21ae54d468e12109bf53be8d3d5c64c53114",
+          "bytes": 18825496
+        },
+        "after0804": {
+          "sha256": "8949e8c4797adebacb27978f0454aba21a1af0f360a24acbd0e11db44dbb4d33",
+          "bytes": 18825496
+        }
+      },
+      {
+        "name": "LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/LibSwipterm",
+        "before0802": {
+          "sha256": "041ca4316b1026220351ef5beadea3efc592f804ddeab10e8d9024052137ba4f",
+          "bytes": 18800648
+        },
+        "after0804": {
+          "sha256": "70e96034cec4d0914027237e381281c01c27139d37a2684d0506d43619576157",
+          "bytes": 18800648
+        }
+      },
+      {
+        "name": "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/LibSwipterm",
+        "before0802": {
+          "sha256": "3edc20e61254d26033c0c8781343e0a8cc741b699a0241ae21d052d2392d1fcf",
+          "bytes": 18807192
+        },
+        "after0804": {
+          "sha256": "b441bd1141d684cc90005e92b0bd112ef51896102307af96ce704e6965a1c1fe",
+          "bytes": 18807192
+        }
+      }
+    ],
+    "equalMemberPayloads": 39,
+    "comparisonScope": "Decompressed ZIP member payload bytes only; no Mach-O section, semantic equivalence or runtime claim."
+  },
+  {
+    "archive": "LibSwiptermKernel.xcframework.zip",
+    "before0802ArchiveSHA256": "bc50f0f0b4aa5dd27713a70a975c5ba9ceb1c677d41cf0abd039ebd0d4411896",
+    "after0804ArchiveSHA256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+    "afterInventorySHA256": "ea79e978a66599df6467cb61267d63c1379ade69a544a7dc1f23e696892b67d1",
+    "beforeMembers": 34,
+    "afterMembers": 34,
+    "changedMemberPayloads": [
+      {
+        "name": "LibSwiptermKernel.xcframework/Info.plist",
+        "before0802": {
+          "sha256": "12f31630444013d39c24aed3c4ebddcaa9cb4236fa9b67d2234cdec8a573c019",
+          "bytes": 1613
+        },
+        "after0804": {
+          "sha256": "8a304c524a81875589fe92b8da0cdc725caa832225125db21122d529b019f4db",
+          "bytes": 1613
+        }
+      },
+      {
+        "name": "LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel",
+        "before0802": {
+          "sha256": "f8b94779021a79e24d5ff947c2ba3027206da1e52700c7040ebd0aa2f7e4a246",
+          "bytes": 22662576
+        },
+        "after0804": {
+          "sha256": "7002eaf20280187de9eff5a54d7c78e0c98f098cc516f27f9a0209d3226ef037",
+          "bytes": 22662576
+        }
+      },
+      {
+        "name": "LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework/LibSwiptermKernel",
+        "before0802": {
+          "sha256": "56d58862b767fb6ea8d8dca44230829fc2c1fef1205546d2e2a0bb69d782f36a",
+          "bytes": 22662360
+        },
+        "after0804": {
+          "sha256": "86ed30cddc26cf1b4d6413e5f85380bcb02d9d2d7e25db12bb5da25996e11a54",
+          "bytes": 22662360
+        }
+      },
+      {
+        "name": "LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/Versions/A/LibSwiptermKernel",
+        "before0802": {
+          "sha256": "3593cb223341371b0705001ba3f83e68013d88fc1c0a16187c05ac028149cafc",
+          "bytes": 22662312
+        },
+        "after0804": {
+          "sha256": "6ec3818bddc8e692ba7e4264375b3eea301c3fcabbe9cec1173f8538bd142eb1",
+          "bytes": 22662312
+        }
+      }
+    ],
+    "equalMemberPayloads": 30,
+    "comparisonScope": "Decompressed ZIP member payload bytes only; no Mach-O section, semantic equivalence or runtime claim."
+  }
+]

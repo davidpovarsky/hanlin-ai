@@ -1,0 +1,89 @@
+diff --git a/internal/netstack/device_pairing.go b/internal/netstack/device_pairing.go
+index 341c1fe..bbde562 100644
+--- a/internal/netstack/device_pairing.go
++++ b/internal/netstack/device_pairing.go
+@@ -4,21 +4,26 @@ import "github.com/sagernet/sing-tun"
+ 
+ // Every RPPairing frame starts with a magic (idevice 49e9584,
+ // idevice/src/remote_pairing/mod.rs:43; idevice/src/remote_pairing/socket.rs:73-74),
+-// and lockdownd answers with a big-endian length followed by an XML or binary
+-// property list (libimobiledevice 0d84d1c, src/property_list_service.c:210, 238-248).
+-var (
+-	remotePairingSignatures = []string{"RPPairing"}
+-	lockdownReplySignatures = []string{"<?xml", "bplist00"}
++// and lockdownd answers with a big-endian length followed by an XML property
++// list (libimobiledevice 0d84d1c, src/property_list_service.c:210, 240), which
++// CoreFoundation opens with a fixed prolog (CF dc54c6b, CFPropertyList.c:677-678).
++const (
++	remotePairingSignature = "RPPairing"
++	lockdownReplySignature = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist"
++	lockdownLengthSize     = 4
+ )
+ 
+-const lockdownLengthSize = 4
++// remotepairingd listens on a port iOS assigns from 49152 upward (siboot
++// 585b32a, minis/README.md:220-225), and lockdownd on 62078 (libimobiledevice
++// 0d84d1c, src/lockdown.c:621).
++const devicePairingMinPort = 49152
+ 
+ type streamSignature struct {
+-	offset     int
+-	signatures []string
+-	head       [12]byte
+-	length     int
+-	excluded   bool
++	offset    int
++	signature string
++	head      [lockdownLengthSize + len(lockdownReplySignature)]byte
++	length    int
++	excluded  bool
+ }
+ 
+ func (s *streamSignature) matches(data []byte) bool {
+@@ -30,19 +35,9 @@ func (s *streamSignature) matches(data []byte) bool {
+ 		return false
+ 	}
+ 	head := s.head[s.offset:s.length]
+-	possible := false
+-	for _, signature := range s.signatures {
+-		length := min(len(head), len(signature))
+-		if string(head[:length]) != signature[:length] {
+-			continue
+-		}
+-		if length == len(signature) {
+-			return true
+-		}
+-		possible = true
+-	}
+-	s.excluded = !possible
+-	return false
++	length := min(len(head), len(s.signature))
++	s.excluded = string(head[:length]) != s.signature[:length]
++	return !s.excluded && length == len(s.signature)
+ }
+ 
+ type devicePairingInspector struct {
+@@ -52,8 +47,8 @@ type devicePairingInspector struct {
+ 
+ func newDevicePairingInspector() tun.Inspector {
+ 	return &devicePairingInspector{
+-		forward: streamSignature{signatures: remotePairingSignatures},
+-		reverse: streamSignature{offset: lockdownLengthSize, signatures: lockdownReplySignatures},
++		forward: streamSignature{signature: remotePairingSignature},
++		reverse: streamSignature{offset: lockdownLengthSize, signature: lockdownReplySignature},
+ 	}
+ }
+ 
+diff --git a/internal/netstack/handler.go b/internal/netstack/handler.go
+index 7cf4f49..9e65270 100644
+--- a/internal/netstack/handler.go
++++ b/internal/netstack/handler.go
+@@ -23,7 +23,7 @@ func (s *Stack) JudgeFlow(network uint8, source netip.AddrPort, destination neti
+ 	}
+ 	tcp := network == uint8(header.TCPProtocolNumber)
+ 	accept := tun.FlowVerdict{Action: tun.ActionAccept}
+-	if s.blockDevicePairing && tcp {
++	if s.blockDevicePairing && tcp && destination.Port() >= devicePairingMinPort {
+ 		accept.NewInspector = newDevicePairingInspector
+ 	}
+ 	if !virtual {
