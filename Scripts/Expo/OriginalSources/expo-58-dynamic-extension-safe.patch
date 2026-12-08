@@ -91,7 +91,7 @@
 @@ -1,4 +1,6 @@
  // Copyright 2025-present 650 Industries. All rights reserved.
 +
-+import React
++internal import React
  
  internal final class ConstantsProvider: EXConstantsInterface {
    nonisolated(unsafe) static let shared = ConstantsProvider()
@@ -110,7 +110,7 @@
  #if os(iOS) || os(tvOS)
  
  import UIKit
-+import React
++internal import React
  
  /**
   Geometry lookups that start from the view asking the question, because iOS 27 makes iPhone apps
