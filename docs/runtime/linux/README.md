@@ -113,6 +113,8 @@ At17:00–17:03, both Macs still had zero physical devices. The release owner's 
 
 The separate supplemental0804 artifact analysis now compared all340 archive members across six slices without parser limitations. All six whole archives differ, and non-DWARF code, data, Objective-C/LLVM metadata and raw relocation differences remain explicit. COMPLETE describes comparison coverage only; no causal, binary/semantic-equivalence or reproducibility claim is made. The original LIMITED report and executed producer are unchanged. [Full supplemental result and retained raw report](source-comparison-0804-20261208/RESULT.md).
 
+A subsequent bounded inspection read compiler metadata from exactly three macOS object pairs. The two C pairs record Apple Clang build2100.1.1.101 with SDK26.5 in the published artifacts and build2100.3.34.2 with SDK27.0 locally. The third pair has no producer attribute in the selected query; its literal LLVM command line separately records the same SDK-version difference. These object-specific observations do not establish the cause of any code differences or equivalence. [Exact six inspections and unchanged-input evidence](source-comparison-0804-20261208/object-provenance/RESULT.md). The [17:31:50 official metadata refresh](freshness-1735-20261208/README.md) still reports SwiptermKit0804 as latest; the release is not marked immutable.
+
 ## Reuse the existing execution contracts
 
 | Need | Authoritative existing implementation | Admission consequence |

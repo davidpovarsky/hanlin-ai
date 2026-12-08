@@ -55,7 +55,7 @@
     {
       "id": "G5",
       "status": "IN_PROGRESS",
-      "reason": "Original updater now has reviewed immutable0804 source profile and narrow frozen-evidence Renovate protection. Actual0801\u21920804\u21920801 fixture19 rows PASS,4 total boots,no replay,prior snapshot independently restored offline. Full product update PR/migration/crash recovery,protected credentials and final inventory remain open; canonical0804 monitor binding verified once through the existing loader, with historical0802 manifest preserved.",
+      "reason": "Original updater now has reviewed immutable0804 source profile and narrow frozen-evidence Renovate protection. Actual0801→0804→0801 fixture19 rows PASS,4 total boots,no replay,prior snapshot independently restored offline. Full product update PR/migration/crash recovery,protected credentials and final inventory remain open; canonical0804 monitor binding verified once through the existing loader, with historical0802 manifest preserved.",
       "tasks": [
         "1221274717712143",
         "1220546608370437"
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T17:24:26.701644+00:00",
+  "observedAtUTC": "2026-12-08T17:36:11.879748+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -407,7 +407,7 @@
     },
     "originalUpdateRollbackFixture": {
       "status": "EXECUTED_PASS",
-      "path": "0801\u21920804\u21920801",
+      "path": "0801→0804→0801",
       "fixtureRows": 19,
       "canonicalBoots": 1,
       "rehearsalBoots": 3,
@@ -779,6 +779,30 @@
       "report": "source-comparison-0804-20261208/RESULT.md",
       "executions": 1,
       "newEngineExecution": false
+    },
+    "objectCompilerMetadata0804": {
+      "status": "LIMITED_PRODUCER_NOT_PRESENT_IN_SELECTED_QUERY",
+      "actualObjectInspections": 6,
+      "selectedMacOSPairs": 3,
+      "producerAttributeObjects": 4,
+      "publishedCProducer": "Apple clang21.0.0 (clang-2100.1.1.101)",
+      "localCProducer": "Apple clang21.0.0 (clang-2100.3.34.2)",
+      "publishedSDK": "MacOSX26.5",
+      "localSDK": "MacOSX27.0",
+      "compilerCauseEstablished": false,
+      "semanticEquivalenceVerified": false,
+      "byteReproducibilityVerified": false,
+      "resultSHA256": "7426c722b055bb3c6a0b0d3b980e583a8cf0dacb7750ddaaefde283aef48b33e",
+      "report": "source-comparison-0804-20261208/object-provenance/RESULT.md"
+    },
+    "latestOfficialMetadataRefresh": {
+      "observedAtUTC": "2026-12-08T17:31:50.185334+00:00",
+      "swiptermKitLatest": "0.2.2026120804",
+      "officialReleaseImmutable": false,
+      "publishedPR48Head": "acf2bfb8577b0da4037b71f0abfa55d11babd58d",
+      "prDraft": true,
+      "report": "freshness-1735-20261208/README.md",
+      "ciAcceptance": false
     }
   }
 }
