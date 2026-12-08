@@ -67,6 +67,8 @@ INPUTS = (
     # Exact original source and bounded producer overlays for this native cohort.
     "Scripts/Expo/OriginalSources/expo-58-dynamic-extension-safe.json",
     "Scripts/Expo/OriginalSources/expo-58-dynamic-extension-safe.patch",
+    "Scripts/Expo/OriginalSources/expo-ui-58.0.29-extension-safe.json",
+    "Scripts/Expo/OriginalSources/expo-ui-58.0.29-extension-safe.patch",
     "Scripts/Expo/OriginalSources/expo-modules-jsi-58.0.23-extension-safe.json",
     "Scripts/Expo/OriginalSources/expo-modules-jsi-58.0.23-extension-safe.patch",
     "Scripts/Expo/OriginalSources/hermes-260318099.0.5-extension-safe.json",

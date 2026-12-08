@@ -1,0 +1,104 @@
+--- a/ios/SecureFieldView.swift
++++ b/ios/SecureFieldView.swift
+@@ -1,5 +1,8 @@
+ import SwiftUI
+ import ExpoModulesCore
++#if !os(macOS)
++internal import React
++#endif
+ 
+ final class SecureFieldProps: UIBaseViewProps {
+   @Field var text: ObservableState = ObservableState(value: "")
+@@ -41,7 +44,11 @@
+ #if os(macOS)
+       NSApplication.shared.keyWindow?.makeFirstResponder(nil)
+ #else
+-      UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
++      if let hostingView = textManager.hostingViewReference?.view {
++        hostingView.endEditing(true)
++      } else {
++        RCTSharedApplication()?.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
++      }
+ #endif
+     }
+ 
+@@ -72,6 +79,7 @@
+   @ObservedObject var props: SecureFieldProps
+   @ObservedObject var textManager: TextFieldManager
+   @FocusState.Binding var isFocused: Bool
++  @Environment(\.expoHostingView) private var hostingViewReference
+   let promptText: Text?
+ 
+   // See `StatefulTextField.userMutatingState` in TextFieldView.swift.
+@@ -97,6 +105,7 @@
+     )
+       .focused($isFocused)
+       .onAppear {
++        textManager.hostingViewReference = hostingViewReference
+         if props.autoFocus {
+           isFocused = true
+         }
+--- a/ios/TextFieldView.swift
++++ b/ios/TextFieldView.swift
+@@ -1,5 +1,8 @@
+ import SwiftUI
+ import ExpoModulesCore
++#if !os(macOS)
++internal import React
++#endif
+ 
+ enum TextFieldAxis: String, Enumerable {
+   case horizontal
+@@ -22,6 +25,7 @@
+ class TextFieldManager: ObservableObject {
+   @Published var text: String
+   @Published var isFocused: Bool
++  weak var hostingViewReference: HostingViewReference?
+ 
+   init(initialText: String = "") {
+     self.text = initialText
+@@ -59,7 +63,11 @@
+ #if os(macOS)
+       NSApplication.shared.keyWindow?.makeFirstResponder(nil)
+ #else
+-      UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
++      if let hostingView = textManager.hostingViewReference?.view {
++        hostingView.endEditing(true)
++      } else {
++        RCTSharedApplication()?.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
++      }
+ #endif
+     }
+ 
+@@ -125,6 +133,7 @@
+   @ObservedObject var props: TextFieldProps
+   @ObservedObject var textManager: TextFieldManager
+   @FocusState.Binding var isFocused: Bool
++  @Environment(\.expoHostingView) private var hostingViewReference
+   let promptText: Text?
+ 
+   // True only while the current `state.value` change came from the user typing.
+@@ -169,6 +178,7 @@
+   var body: some View {
+     textField
+       .onAppear {
++        textManager.hostingViewReference = hostingViewReference
+         if props.autoFocus {
+           isFocused = true
+         }
+@@ -201,6 +211,7 @@
+   @ObservedObject var props: TextFieldProps
+   @ObservedObject var textManager: TextFieldManager
+   @FocusState.Binding var isFocused: Bool
++  @Environment(\.expoHostingView) private var hostingViewReference
+   let promptText: Text?
+ 
+   @State private var localSelection: SwiftUI.TextSelection?
+@@ -255,6 +266,7 @@
+     )
+     .focused($isFocused)
+     .onAppear {
++        textManager.hostingViewReference = hostingViewReference
+       if props.autoFocus {
+         isFocused = true
+       }

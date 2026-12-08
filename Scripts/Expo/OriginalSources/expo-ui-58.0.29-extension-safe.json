@@ -1,0 +1,48 @@
+{
+  "schema": "hanlin.original-native-extension-phase/1",
+  "phase": "Original ExpoUI58 extension-safe real field responder handoff",
+  "original_source": {
+    "package": "@expo/ui",
+    "version": "58.0.29",
+    "tarball": "https://registry.npmjs.org/@expo/ui/-/ui-58.0.29.tgz",
+    "sha256": "559c84d9d72234fb5df033794e94dfb04cd6f99989f14685c3abbb397dc3f37c",
+    "packageIntegrity": "sha512-+zeaoDU1zS1rKe1afVsH8sh7+b+HNZyq93ZL0BRJ03RtrxZyYxKljqOcl78Q9NkX1oOO8CdQxzhFa8Dl6o52ug=="
+  },
+  "patch": "Scripts/Expo/OriginalSources/expo-ui-58.0.29-extension-safe.patch",
+  "patchSHA256": "e473720741dedd15c4cdd301624abf1358148a0dc9769e48afa441b68def8177",
+  "source_transforms": [
+    {
+      "path": "ios/SecureFieldView.swift",
+      "beforeSHA256": "df65e6b67b115ba5c9a9eb715e5f70fdee7ce5bd0e9ba66d133bcba61e27d9ff",
+      "afterSHA256": "c8a7168a006711c8a2a8f7892fb89b40b3aba619779b6150fd0eb468c645a4b2",
+      "change": "Retain the original mounted Host reference in the existing TextFieldManager. Resign the actual UIKit Host subtree synchronously via endEditing(true), preserve the normal application responder-chain fallback through RCTSharedApplication, and retain both original focus-state resets and all text/selection/events."
+    },
+    {
+      "path": "ios/TextFieldView.swift",
+      "beforeSHA256": "38489d3129dd69c37c9bff8dfbda4e586a64f9aa1c25e382dcd24fa5c933e867",
+      "afterSHA256": "76cf0b8ea1fa21f99230976d024bd0665b0ebcb99f7b8e459cfbb3dbf16fa1d8",
+      "change": "Retain the original mounted Host reference in the existing TextFieldManager. Resign the actual UIKit Host subtree synchronously via endEditing(true), preserve the normal application responder-chain fallback through RCTSharedApplication, and retain both original focus-state resets and all text/selection/events."
+    }
+  ],
+  "original_source_inputs": {
+    "@expo/ui/package.json": "5332dd3b83612fcc7e30f50cb2e137f1e0051b6b2032b0d006f5840a13cf5281",
+    "@expo/ui/ios/ExpoUI.podspec": "fed89123aed28e50b67ca1ef1c1f2a861a0c29cc680ca3f143f06649f8d22646",
+    "@expo/ui/ios/HostView.swift": "8694ad224b490533622be5137429a5267d4d7f985cafee4f6fdc745600bb4fa8",
+    "@expo/ui/ios/UIBaseView.swift": "654fcc032fd3fa219ddb21ad2789659076571b256f699f9371bafd128de95b0a",
+    "expo-modules-core/ios/Core/Views/SwiftUI/SwiftUIHostingView.swift": "c7a5ef38d036186e83ead076dff53f1d94a4ef84ae032d986f2315961de8f9cf",
+    "expo-modules-core/ios/Core/Views/SwiftUI/SwiftUIVirtualView.swift": "b3467a932c999cd5cf3c0d8affbcaec37f31b2c3d0b8d9c946d2c7b265da947e"
+  },
+  "observed_failure": {
+    "resultSHA256": "5906f633d60500e83309081629e8edbefbf74c50ab373f312a57760125d3d5e8",
+    "diagnostic": "UIApplication.shared is unavailable in application extensions for iOS in SecureFieldView.swift:44 and TextFieldView.swift:62",
+    "native_build_reached": true
+  },
+  "responder_path": {
+    "originalHostAssignment": "SwiftUIHostingView sets (props as? HostingViewAware)?.hostingView = self; HostViewProps retains the original weak native view in HostingViewReference.",
+    "fieldAttachment": "Original HostView.environment(expoHostingView) reaches all three actual Stateful field bodies. Their existing onAppear records that same weak reference in the existing shared TextFieldManager before autoFocus.",
+    "synchronousResign": "forceResignFirstResponder calls the actual Host UIView.endEditing(true) while attached, before the original textManager and FocusState resets. No extension UIApplication singleton or responder imitation.",
+    "normalApplicationFallback": "If no original Host reference exists, React original RCTSharedApplication retains the application-wide responder-chain behavior; its extension-safe nil behavior does not replace the direct actual Host path.",
+    "runtime_keyboard_validation": "Not yet performed in the complete application; source attachment chain and native compilation are the acceptance scope here."
+  },
+  "native_acceptance": "PENDING_ORIGINAL_UI_NATIVE_CONTINUATION"
+}

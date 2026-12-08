@@ -71,6 +71,28 @@ async function verifyOriginalNativeCohort(input,tooling,packageLock) {
   const identity={schemaVersion:1,artifacts,jsiInventorySHA256:inventorySHA256,nativeQualificationSHA256:qualificationSHA256,jsiOriginalPodspecSHA256:sha(await readFile(originalPodspec)),jsiHelperSHA256:sha(await readFile(helper)),hermesCompiler:{sha256:compilerSHA256,version:compilerPackage.version,integrity:compilerPackage.integrity},extensionChecks:{clang:'-fapplication-extension',swift:'-application-extension',swiftClangImport:['-Xcc','-fapplication-extension']}};
   return {input,identity,originalPodspec,helper,expectedInventory};
 }
+async function applyOriginalUIExtensionSources(root,tooling) {
+  const profileFile=path.join(tooling,'OriginalSources/expo-ui-58.0.29-extension-safe.json');
+  const profile=await readJSON(profileFile),patch=path.join(root,profile.patch);
+  if(sha(await readFile(patch))!==profile.patchSHA256)throw new Error('Original ExpoUI overlay patch differs');
+  const packageRoot=path.join(tooling,'node_modules/@expo/ui');
+  const packageJSON=await readJSON(path.join(packageRoot,'package.json'));
+  if(packageJSON.name!==profile.original_source.package||packageJSON.version!==profile.original_source.version)throw new Error('Original ExpoUI source package differs');
+  for(const [relative,hash] of Object.entries(profile.original_source_inputs))
+    if(sha(await readFile(path.join(tooling,'node_modules',relative)))!==hash)throw new Error('Original UI responder input differs: '+relative);
+  const current=await Promise.all(profile.source_transforms.map(async item=>sha(await readFile(path.join(packageRoot,item.path)))));
+  const before=profile.source_transforms.every((item,index)=>current[index]===item.beforeSHA256);
+  const after=profile.source_transforms.every((item,index)=>current[index]===item.afterSHA256);
+  if(!before&&!after)throw new Error('Original ExpoUI source is neither the exact original nor the admitted overlay');
+  if(before) {
+    const directory=path.relative(root,packageRoot);
+    run('git',['apply','--check','--directory='+directory,patch],{cwd:root});
+    run('git',['apply','--directory='+directory,patch],{cwd:root});
+  }
+  for(const item of profile.source_transforms)
+    if(sha(await readFile(path.join(packageRoot,item.path)))!==item.afterSHA256)throw new Error('Original ExpoUI overlay postimage differs: '+item.path);
+  return {profileSHA256:sha(await readFile(profileFile)),patchSHA256:profile.patchSHA256,sourceFiles:Object.fromEntries(profile.source_transforms.map(item=>[item.path,item.afterSHA256]))};
+}
 async function prepareOriginalNativePodInputs(cohort,staging) {
   const input=cohort.input,root=path.join(staging,'native-inputs');
   await mkdir(path.join(root,'hermes'),{recursive:true});
@@ -109,6 +131,7 @@ export async function buildOriginalExpoSource({root=path.resolve(here,'../..'),n
   const packageLockBytes=await readFile(path.join(tooling,'package-lock.json'));
   const packageLock=JSON.parse(packageLockBytes);
   const cohort=await verifyOriginalNativeCohort(nativeCohort,tooling,packageLock);
+  if(cohort)cohort.identity.sourceOverlays={ExpoUI:await applyOriginalUIExtensionSources(root,tooling)};
   const input=sourceBuildIdentity(lock,packageLockBytes,xcode,await readFile(fileURLToPath(import.meta.url)),cohort?.identity);
   const pending=[];
   for(const item of selected) {
