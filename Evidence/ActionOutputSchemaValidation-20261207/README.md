@@ -1,6 +1,6 @@
 # Rich MiniApp output-schema validation
 
-Status: **source implementation; fifteen new native cases NOT_RUN**. No previous test count qualifies this new feature.
+Status: **eight lean-plan cases passed on native macOS; twelve new state/consumer/UI cases remain NOT_RUN**. The five new authority cases are included in those twelve. This is not full-package, publisher or application acceptance. Original evidence in SOURCE-REVIEW.json retains its historical pre-execution status.
 
 ## Original authorities and dependency boundary
 
@@ -12,7 +12,7 @@ HanlinMiniAppShareUI consumes this lean product. HanlinPlatform continues to own
 
 ## Result and state behavior
 
-The installed rich descriptor optionally carries the exact canonical action's outputSchema. The original publisher matches action ID, exported symbol and prepared-action handler; it reuses the same registered action set. Presentation-only entries and omitted schemas retain their original optional behavior.
+The installed rich descriptor optionally carries the exact canonical action's outputSchema. The original publisher reuses the registered action set and first distinguishes a truly absent declaration from one excluded by exported-symbol or prepared-handler authority. A declared mismatch or duplicate fails with the original invalidAction error; it cannot become an unrestricted nil-schema presentation. Genuine presentation-only entries and authorized actions that omit a schema retain their original optional behavior. AUTHORITY-FOLLOWUP.json binds the correction and its independent source review to exact files.
 
 The original content binding now includes the digest of revalidated canonical schema bytes. A caller-supplied contentHash is never that authority. Schema content changes invalidate old renderer state even if program bytes and installed generation do not change. Metadata-only claimed-hash changes do not replace the real digest. Absent schemas keep the previous optional encoding and legacy behavior.
 
@@ -23,11 +23,14 @@ Two new user messages use the original HanlinAppIntents host resource, in Englis
 ## Meaningful pending verification
 
 - Five lean-plan methods expand to eight cases: exact numeric assertions, invalid result shapes, offline unsupported schemas, original byte limits and cancellation.
-- Three original state methods expand to four cases: required validator, rejected-but-correctable draft and durable winner, and canonical schema content versus a forged claimed hash.
+- Three terminal-state methods expand to four cases: required validator, rejected-but-correctable draft and durable winner, and canonical schema content versus a forged claimed hash.
+- Two action-authority methods expand to five cases: schema-present/omitted crossed with symbol/handler mismatch, plus matched schema, truly undeclared legacy, a valid omitted schema and ambiguous declarations.
 - Two actual Share adapter cases exercise the original semantic engine and unsupported-schema failure.
 - One mounted native-input case types an invalid result, invokes the real Share Done path, verifies preserved typing and active state, edits the field and confirms the corrected result.
 - The original Core compatibility methods named in SOURCE-REVIEW.json still need execution against their real closure; lean-plan tests alone cannot establish original Core error identity.
 
-These additions are source-only until raw native evidence is recorded. The existing c3e137f6 forty-seven-case presentation fixture remains separately frozen. Its results cannot be relabeled as results for these changes.
+The lean gate ran once against 35ebb151 on Mac1 and completed at 2026-12-08 00:09:28 UTC: 37.923 seconds for the phase, five authored methods / eight actual expanded executions, zero failures or skips, and normal exit with the owned process group absent. Root independently read the XML, raw case records and controller result. The remaining twelve new state/consumer/UI cases and original Core compatibility methods have not run. The existing c3e137f6 forty-seven-case presentation fixture remains separately frozen; neither of its two native builds completed and its cases are still NOT_RUN.
+
+The lean run preserved its original 125 source/fixture inputs and met the resource predicates throughout. Actual peak RSS was 1,257,570,304 bytes, above the 1 GiB compiler estimate. Although jobs=1 and task-local determinism were requested, the installed Xcode backend printed SwiftDriver -j10 without an override diagnostic; effective single-frontend concurrency is therefore NOT_PROVEN. These observations are retained and are not hidden by a rerun. Full raw compact proof and toolchain/product reconciliation are being published by the native-gate owner.
 
 All 63 source/resource/test/manifest bytes used by the already executed f3d9e159 registration gate remain exact. REGISTRATION-INPUT-EQUIVALENCE.json establishes only that prior focused gate's unchanged input identity; its seventeen cases were not rerun and do not qualify new terminal validation. Full app build, actual Shortcuts Share/Snippet roundtrip, physical-device checks and distribution remain separate acceptance gates.

@@ -1,0 +1,60 @@
+{
+  "baseCommit": "35ebb1519fa9725f8309d0f1187827710654fd07",
+  "reviewedAtUTC": "2026-12-08T00:13:37.540442+00:00",
+  "owner": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "peerReviewer": "agent-ba2fd4f17e2148db9585aa5634288be4",
+  "finding": "A declared action excluded by exportedSymbol or prepared-handler authority must not be published with a nil output schema.",
+  "resolution": "Find the original declaration by action ID before authority filtering. Reject duplicate or mismatched declarations with original invalidAction; retain nil only for genuinely undeclared presentation-only entries or an authorized action that actually omits its output schema.",
+  "originalAuthority": "HanlinActionDescriptor from the existing package.appDescriptor().actions. No new catalog, handler, store or rendering engine.",
+  "changedSources": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "beforeSHA256": "368c6a085bac4862b3869f76f348e1ef7740abf3da8f8d9f032ca38061b1746f",
+      "afterSHA256": "4dd886f639601dc5f353778dae2086e2586e508f1c7c83326526ec470acc0044"
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "beforeSHA256": "a216ce62e31753b704df8ae5a10f5bea8ee09fb661a5a7816f2c7218ba74da59",
+      "afterSHA256": "a3f641de8be0bea3dc0dfa204c17c9ab41ee36604ecd0d00fcd88c823d74c72f"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+      "beforeSHA256": "46aaf592dc0a858f105834a7c8b2e185cbc0d2894683b7500adaf22f72b96818",
+      "afterSHA256": "49ed0fca33a98b6caf7c6d48a00f03edcb23eb8c1bff9180be5fc019dad25760"
+    }
+  ],
+  "sourceChecks": {
+    "originalStateTestsAndFixtureUnchanged": true,
+    "registeredInputFilesStillExact": 63,
+    "AgentSDKTreeUnchangedFromLeanNativeSource": true,
+    "publisherExistingHostHandlerSelectionUnchanged": true
+  },
+  "newRegressionMethods": 2,
+  "newExpandedCases": 5,
+  "newCasesStatus": "NOT_RUN",
+  "nativeConsumerAndFullPublisherStatus": "NOT_RUN",
+  "peerReviewScope": "Independent exact-source review; no compiler/native acceptance claimed.",
+  "leanSchemaGate": {
+    "sourceCommit": "35ebb1519fa9725f8309d0f1187827710654fd07",
+    "actualCompletedUTC": "2026-12-08T00:09:28.479645Z",
+    "phaseSeconds": 37.92309899977408,
+    "nativeResultSHA256": "d8300eea39d583fa71b741cbe6341de6c5268550393c3ac7dfeab7754fa787cb",
+    "rawLogSHA256": "bc7a4d2c0a17757f40dff55f95e90f4e834fbf2e3baeaceed98e5fdde39884a0",
+    "xmlSHA256": "56aab1b091037883b276775fc7cdd586f06f0cd968d245a9f86404bb9c3d71fb",
+    "authoredMethods": 5,
+    "expandedCases": 8,
+    "failures": 0,
+    "skipped": 0,
+    "originalInputsUnchanged": true,
+    "strictGuardianExit": 0,
+    "nativeExit": 0,
+    "observedGroupState": "ABSENT_ESRCH",
+    "requestedJobs": 1,
+    "effectiveFrontendConcurrencyOne": "NOT_PROVEN: actual builtin SwiftDriver argv contained -j10 without a recorded determinism override",
+    "maximumRSSBytes": 1257570304,
+    "estimatedCompilerRSSBytes": 1073741824,
+    "resourcePredicateFailures": 0,
+    "rawProofPublication": "Child owner completing source/product reconciliation; raw original files retained on Mac1.",
+    "scope": "Original four-module focused HanlinAgentSDK package; not original Core wrapper, consumer, full package or UI qualification."
+  }
+}

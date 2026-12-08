@@ -245,6 +245,52 @@ struct HanlinRichPresentationStateTests {
         }
     }
 
+    @Test(arguments: [false, true], [false, true])
+    func declaredActionAuthorityMismatchCannotRemoveItsSchema(hasOutputSchema: Bool,
+                                                               handlerMismatch: Bool) throws {
+        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            Data(#"{"type":"string","minLength":5}"#.utf8), defaultDialect: .draft2020_12)
+        let action = try declaredAction(outputSchema: hasOutputSchema ? schema : nil)
+        try withFixture { _, _, descriptor in
+            #expect(throws: HanlinNativePresentationError.invalidAction) {
+                try descriptor.bindingActionOutputSchema(actionID: "edit",
+                    exportedSymbol: handlerMismatch ? "edit" : "different.action",
+                    requiredHandler: handlerMismatch ? "actions/different.json" : "actions/edit.json",
+                    declaredActions: [action])
+            }
+        }
+    }
+
+    @Test func exactActionSchemaAndGenuineLegacyPresentationRemainDistinct() throws {
+        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            Data(#"{"const":"approved"}"#.utf8), defaultDialect: .draft2020_12)
+        let action = try declaredAction(outputSchema: schema)
+        let withoutSchema = try declaredAction(outputSchema: nil)
+        try withFixture(outputSchema: schema) { _, _, descriptor in
+            let matched = try descriptor.bindingActionOutputSchema(actionID: "edit",
+                exportedSymbol: "edit", requiredHandler: "actions/edit.json", declaredActions: [action])
+            #expect(try matched.outputSchema?.canonicalJSONData() == schema.canonicalJSONData())
+            let legacy = try descriptor.bindingActionOutputSchema(actionID: "presentationOnly",
+                exportedSymbol: "presentationOnly", requiredHandler: nil, declaredActions: [action])
+            #expect(legacy.outputSchema == nil)
+            let omitted = try descriptor.bindingActionOutputSchema(actionID: "edit",
+                exportedSymbol: nil, requiredHandler: nil, declaredActions: [withoutSchema])
+            #expect(omitted.outputSchema == nil)
+            #expect(throws: HanlinNativePresentationError.invalidAction) {
+                try descriptor.bindingActionOutputSchema(actionID: "edit",
+                    exportedSymbol: "edit", requiredHandler: "actions/edit.json",
+                    declaredActions: [action, withoutSchema])
+            }
+        }
+    }
+
+    private func declaredAction(outputSchema: HanlinJSONSchemaDocument?) throws -> HanlinActionDescriptor {
+        try HanlinActionDescriptor(id: .init(validating: "edit"),
+            title: .init(["en": "Edit", "he": "עריכה"]),
+            inputSchema: .init(dialect: .draft2020_12, root: .object([:])),
+            outputSchema: outputSchema, handler: "actions/edit.json", risk: .write)
+    }
+
     private func withFixture(resultKey: String = "$result", outputSchema: HanlinJSONSchemaDocument? = nil,
         _ body: (HanlinScriptExtensionStore, HanlinNativePresentationRequest,
                  HanlinRichPresentationDescriptor) throws -> Void) throws {

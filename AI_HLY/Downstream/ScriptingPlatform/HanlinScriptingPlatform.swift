@@ -2301,14 +2301,11 @@ final class HanlinScriptingPlatform {
                     let richActions = try richPresentation.map { _ in try package.appDescriptor().actions }
                     func richPresentationForAction(_ actionID: String) throws -> HanlinRichPresentationDescriptor? {
                         guard let richPresentation else { return nil }
-                        let matching = (richActions ?? []).filter {
-                            $0.id.rawValue == actionID &&
-                                (entrypoint.exportedSymbol == nil || entrypoint.exportedSymbol == $0.id.rawValue) &&
-                                (entrypoint.runtimePolicyID != "prepared-foreground-action-v1" ||
-                                    $0.handler == entrypoint.sourcePath)
-                        }
-                        guard matching.count <= 1 else { throw HanlinNativePresentationError.invalidAction }
-                        return try richPresentation.bindingOutputSchema(matching.first?.outputSchema)
+                        return try richPresentation.bindingActionOutputSchema(actionID: actionID,
+                            exportedSymbol: entrypoint.exportedSymbol,
+                            requiredHandler: entrypoint.runtimePolicyID == "prepared-foreground-action-v1"
+                                ? entrypoint.sourcePath : nil,
+                            declaredActions: richActions ?? [])
                     }
                     if entrypoint.runtimePolicyID == "native-presentation-v1",
                        nativePresentation != nil || richPresentation != nil {

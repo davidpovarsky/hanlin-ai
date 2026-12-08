@@ -35,6 +35,21 @@ public struct HanlinRichPresentationDescriptor: Codable, Hashable, Sendable {
         return bound
     }
 
+    /// A declared action must satisfy its original entrypoint authority before its schema can bind.
+    /// Only a genuinely undeclared presentation-only action may keep the legacy nil schema.
+    public func bindingActionOutputSchema(actionID: String, exportedSymbol: String?,
+                                         requiredHandler: String?,
+                                         declaredActions: [HanlinActionDescriptor]) throws -> Self {
+        let declared = declaredActions.filter { $0.id.rawValue == actionID }
+        guard !declared.isEmpty else { return try bindingOutputSchema(nil) }
+        guard declared.count == 1,
+              exportedSymbol == nil || exportedSymbol == actionID,
+              requiredHandler == nil || declared[0].handler == requiredHandler else {
+            throw HanlinNativePresentationError.invalidAction
+        }
+        return try bindingOutputSchema(declared[0].outputSchema)
+    }
+
     // Reapply the original structural contract after synthesized Codable decoding.
     // A caller-provided contentHash is metadata, never the content-binding authority.
     func validatedOutputSchema() throws -> HanlinJSONSchemaDocument? {
