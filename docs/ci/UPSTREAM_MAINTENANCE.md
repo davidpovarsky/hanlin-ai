@@ -132,3 +132,60 @@ Native binary replacement, guest data migration/rollback, source reproducibility
 both app regressions, device measurements and the original protected CI
 demonstration remain separate open gates under HANLIN-LINUX-01/07/08. The
 original PRO-03 protection-read credential prerequisite remains with its owner.
+
+## Isolated original SwiptermKit source producer (manual operation)
+
+The existing `check-runtime-dependency-updates.yml` workflow accepts the optional
+`linux-source-poc` operation on a reviewed non-main branch. It uses two isolated
+GitHub-hosted `ubuntu-24.04-arm` matrix jobs for the original guest and kernel
+commands, followed by the original native producer on hosted `macos-26`. Each job
+has a 60-minute timeout. This operation is excluded from the main dispatcher,
+existing upstream acceptance, SwiftPM and RuntimeCore candidate paths. It never
+uses the shared `xcode-27` machines. Existing operations retain their routing.
+
+The official producer is pinned to
+`swipt-automation/SwiptermKit@05619decd1b7af167232d589cbd9081931d2ad51`, the
+source behind `binary.2efe5362f42b`. This is intentionally distinct from the later
+package-manifest commit and newer monitored main commit. Go is exactly 1.26.8;
+Go module and build caches, GOPATH and the upstream Linux cache directory are
+isolated per job/run/attempt. Dependency download and `go mod verify` precede the
+unchanged original producer commands. Existing checkout/upload/download action
+versions are retained; setup-go@v5 follows the official upstream release recipe
+because this Hanlin workflow had no previous Go setup action.
+
+Before the guest producer runs, the wrapper seeds its original cache with the
+original e2fsprogs 1.47.4 archive: 7,337,236 bytes and SHA-256
+`fd5bf388cbdbe006a3d3b318d983b2948382440acc85a87f1e7d108653e8db0b`.
+This pin comes from an independently verified developer signature anchored to
+primary key `3AB057B7E78D945C8C5591FBD36F769BC11804F0`. The workflow checks the
+archive hash; it does not claim to repeat that GPG signature verification.
+
+The native job accepts exactly these four same-run, same-attempt, same-workflow
+and same-source outputs: `build/initramfs.cpio.gz`, `build/vmlinux`,
+`build/asm/host.h` and `build/modules.cpio`. It checks each file's size and SHA-256
+before staging any input. Missing, failed, altered, symbolic or cross-run inputs
+stop the job before the original native command; the upstream producer's
+missing-file release-download fallback is not used. No existing input is replaced.
+
+The original Go commands produce the archives. The receipt wrapper only records
+identity, bounds and hashes, copies evidence, and preserves corresponding source.
+Artifacts retain raw logs, actual toolchain/package versions, the exact original
+Kit source archive and notices, the guest dependency archive, the pinned kernel
+source archive and GPL notices, and native Go dependency source ZIPs with their
+module checksums. Intermediate artifacts are required for the dependent native
+job. Artifacts expire after 14 days and must be preserved by the execution owner
+before acceptance evidence is considered durable. No release, tag, app package,
+RuntimeDependencies lock, credential, permission policy or product pin is written.
+
+A successful producer receipt means `BUILT` from the pinned source with recorded
+inputs; it keeps `distributionAllowed`, `productAcceptance` and
+`physicalDeviceAcceptance` false. The output ZIP hashes are compared with the
+published ZIP hashes without claiming byte reproducibility in advance. Linux
+package versions and the hosted Xcode image may differ from the upstream release.
+This does not pass licensing, guest boundary, rootfs, physical-device, both-consumer,
+update/rollback, performance or production-distribution acceptance.
+
+The execution owner publishes the reviewed workflow branch, verifies its exact
+head, and dispatches this existing workflow with operation `linux-source-poc`
+and a unique `dispatch_token`. That actual Actions run and its receipts are the
+native-source evidence. The portable receipt/routing tests are separate evidence.

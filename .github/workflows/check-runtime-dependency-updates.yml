@@ -35,7 +35,7 @@ on:
       operation:
         description: Scoped upstream operation; no merge or distribution
         type: choice
-        options: [audit, renovate, candidate, failure-demo, swiftpm-candidate, swiftpm-pin-only, native-candidate]
+        options: [audit, renovate, candidate, failure-demo, swiftpm-candidate, swiftpm-pin-only, native-candidate, linux-source-poc]
         default: audit
       base_branch:
         description: Original maintained branch or isolated acceptance base
@@ -56,12 +56,12 @@ permissions:
   actions: write
 
 concurrency:
-  group: ${{ github.ref_name == 'main' && 'upstream-default-dispatcher' || format('runtime-core-update-check-{0}', github.ref) }}
+  group: ${{ inputs.operation == 'linux-source-poc' && format('linux-source-poc-{0}', github.ref) || (github.ref_name == 'main' && 'upstream-default-dispatcher' || format('runtime-core-update-check-{0}', github.ref)) }}
   cancel-in-progress: false
 
 jobs:
   dispatch:
-    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name == 'main'
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name == 'main' && inputs.operation != 'linux-source-poc'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -406,7 +406,7 @@ jobs:
       contents: write
       pull-requests: write
     name: Hanlin upstream acceptance
-    if: github.ref_name != 'main' && (inputs.operation != 'native-candidate' && inputs.operation != 'swiftpm-candidate' && inputs.operation != 'swiftpm-pin-only')
+    if: github.ref_name != 'main' && (inputs.operation != 'native-candidate' && inputs.operation != 'swiftpm-candidate' && inputs.operation != 'swiftpm-pin-only' && inputs.operation != 'linux-source-poc')
     runs-on: xcode-27
     timeout-minutes: 30
     env:
@@ -442,6 +442,8 @@ jobs:
       - name: Test updater, drift and merge policy
         run: |
           node --test Scripts/Runtime/Tests/dependency-updates.test.mjs
+          node --test Scripts/Runtime/Tests/upstream-source-monitor.test.mjs
+          python3 Scripts/Runtime/Tests/test_linux_source_poc.py
           node --test Scripts/Runtime/Tests/upstream-host-accounting.test.mjs
           node --test Scripts/Runtime/Tests/upstream-run-consumer.test.mjs Scripts/Runtime/Tests/upstream-check-lineage.test.mjs Scripts/Runtime/Tests/upstream-dispatch-synchronization.test.mjs Scripts/Runtime/Tests/upstream-protection-reader.test.mjs Scripts/Runtime/Tests/upstream-protection-access.test.mjs Scripts/Runtime/Tests/upstream-proof-handoff.test.mjs
           python3 Scripts/Runtime/Tests/test_upstream_proof_reader.py
@@ -568,3 +570,180 @@ jobs:
           path: build/upstream-updates
           if-no-files-found: error
           retention-days: 14
+
+  linux-source:
+    name: Original SwiptermKit ${{ matrix.stage }} source producer
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name != 'main' && github.event_name == 'workflow_dispatch' && inputs.operation == 'linux-source-poc'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [guest, kernel]
+    env:
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+      GOPATH: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.stage }}/go
+      GOMODCACHE: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.stage }}/modules
+      GOCACHE: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.stage }}/go-build
+      XDG_CACHE_HOME: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.stage }}/cache
+      CCACHE_DIR: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.stage }}/cache/ccache
+      SOURCE_STAGE: ${{ matrix.stage }}
+    steps:
+      - name: Checkout reviewed Hanlin evidence controls
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: hanlin
+          sparse-checkout: Scripts/Runtime
+          persist-credentials: false
+      - name: Checkout the exact official binary producer source
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: swipt-automation/SwiptermKit
+          ref: 05619decd1b7af167232d589cbd9081931d2ad51
+          path: swipterm-source
+          persist-credentials: false
+      - name: Set up the original exact Go toolchain
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.8'
+          cache: false
+      - name: Install original Linux producer prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "evidence/$SOURCE_STAGE"
+          sudo apt-get update 2>&1 | tee "evidence/$SOURCE_STAGE/apt-update.log"
+          sudo apt-get install -y --no-install-recommends bc bison ca-certificates ccache clang curl flex gcc git kmod libc6-dev lld llvm make perl python3 rsync xz-utils 2>&1 | tee "evidence/$SOURCE_STAGE/apt-install.log"
+          echo '/usr/lib/ccache' >> "$GITHUB_PATH"
+          { uname -a; go version; clang --version; gcc --version; dpkg-query -W; df -h .; } > "evidence/$SOURCE_STAGE/toolchain.log"
+      - name: Validate immutable source and retain original source notices
+        id: prepared
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py prepare --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" 2>&1 | tee "evidence/$SOURCE_STAGE/preflight.log"
+      - name: Authenticate the original Go dependency graph
+        working-directory: swipterm-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          go mod download -json > "../evidence/$SOURCE_STAGE/go-modules.json"
+          go mod verify 2>&1 | tee "../evidence/$SOURCE_STAGE/go-mod-verify.log"
+          git diff --exit-code -- go.mod go.sum
+      - name: Run the original guest or kernel producer
+        id: producer
+        working-directory: swipterm-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          go run "./internal/cmd/build_$SOURCE_STAGE" 2>&1 | tee "../evidence/$SOURCE_STAGE/producer.log"
+      - name: Hash stage outputs and retain corresponding source
+        if: always() && steps.prepared.outcome == 'success'
+        env:
+          PRODUCER_OUTCOME: ${{ steps.producer.outcome }}
+        shell: bash
+        run: |
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py record --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --outcome "$PRODUCER_OUTCOME"
+      - name: Retain raw producer evidence and exact intermediate inputs
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: linux-source-${{ matrix.stage }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/${{ matrix.stage }}
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+  linux-source-native:
+    name: Original SwiptermKit hosted Apple source producer
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name != 'main' && github.event_name == 'workflow_dispatch' && inputs.operation == 'linux-source-poc'
+    needs: linux-source
+    permissions:
+      contents: read
+      actions: read
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+      GOPATH: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-native/go
+      GOMODCACHE: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-native/modules
+      GOCACHE: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-native/go-build
+      XDG_CACHE_HOME: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-native/cache
+    steps:
+      - name: Checkout reviewed Hanlin evidence controls
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: hanlin
+          sparse-checkout: Scripts/Runtime
+          persist-credentials: false
+      - name: Checkout the exact official binary producer source
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: swipt-automation/SwiptermKit
+          ref: 05619decd1b7af167232d589cbd9081931d2ad51
+          path: swipterm-source
+          persist-credentials: false
+      - name: Set up the original exact Go toolchain
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.8'
+          cache: false
+      - name: Capture actual hosted Apple toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/native
+          { sw_vers; uname -m; go version; xcodebuild -version; xcrun clang --version; xcodebuild -showsdks; df -h .; } > evidence/native/toolchain.log
+      - name: Validate immutable source and retain original source notices
+        id: prepared
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py prepare --stage native --source swipterm-source --output evidence/native 2>&1 | tee evidence/native/preflight.log
+      - name: Download same-run original guest output
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: linux-source-guest-${{ github.run_id }}-${{ github.run_attempt }}
+          path: incoming/guest
+      - name: Download same-run original kernel outputs
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: linux-source-kernel-${{ github.run_id }}-${{ github.run_attempt }}
+          path: incoming/kernel
+      - name: Authenticate and stage all four inputs before native execution
+        run: python3 hanlin/Scripts/Runtime/swipterm-source-poc.py verify-inputs --stage native --source swipterm-source --incoming incoming --output evidence/native
+      - name: Authenticate the original Go dependency graph
+        working-directory: swipterm-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          go mod download -json > ../evidence/native/go-modules.json
+          go mod verify 2>&1 | tee ../evidence/native/go-mod-verify.log
+          git diff --exit-code -- go.mod go.sum
+      - name: Run the original native producer with staged inputs
+        id: producer
+        working-directory: swipterm-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          go run ./internal/cmd/build_libswipterm 2>&1 | tee ../evidence/native/producer.log
+      - name: Retain rebuilt archives, exact sources and comparison hashes
+        if: always() && steps.prepared.outcome == 'success'
+        env:
+          PRODUCER_OUTCOME: ${{ steps.producer.outcome }}
+        run: python3 hanlin/Scripts/Runtime/swipterm-source-poc.py record --stage native --source swipterm-source --output evidence/native --outcome "$PRODUCER_OUTCOME"
+      - name: Retain raw source build evidence without publishing a release
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: linux-source-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/native
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

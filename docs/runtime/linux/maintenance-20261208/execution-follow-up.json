@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "originalBotSourceSHA": "aff20d91fa0506e545150ac749d973a1503a54d2",
+  "originalBotExtractExitCode": 0,
+  "sourceManager": {
+    "file": "Scripts/Runtime/upstream-sources.json",
+    "sourceCount": 5,
+    "swipterm": {
+      "depName": "https://github.com/swipt-automation/SwiptermKit",
+      "currentValue": "main",
+      "currentDigest": "fa890771f27f9d64760afdaa8b8926522be621ea",
+      "datasource": "git-refs",
+      "versioning": "git",
+      "replaceString": "\"repository\": \"https://github.com/swipt-automation/SwiptermKit\",\n      \"ref\": \"main\",\n      \"revision\": \"fa890771f27f9d64760afdaa8b8926522be621ea\"",
+      "packageName": "https://github.com/swipt-automation/SwiptermKit",
+      "updates": [],
+      "warnings": []
+    }
+  },
+  "originalInventoryFixtureAssertions": 6,
+  "sourcePOCControlTests": {
+    "newReceiptAndRouting": 15,
+    "originalDispatcherRegression": 15,
+    "nativeProducerExecution": "NOT_RUN"
+  },
+  "distributionAllowed": false,
+  "nativeAcceptanceVerified": false,
+  "upstreamContinuousAcceptance": false,
+  "evidence": [
+    {
+      "path": "docs/runtime/linux/maintenance-20261208/tooling-install.json",
+      "sizeBytes": 415,
+      "sha256": "6738142ef67eddaf9a66dcefe57e81207e790af1a470b66d3e3088543dd699bf"
+    },
+    {
+      "path": "docs/runtime/linux/maintenance-20261208/tooling-install.log",
+      "sizeBytes": 1338,
+      "sha256": "65d1fc5df668d448fce6a5390b11220bf924d03ea9cf870d9781d83982bbccd6"
+    },
+    {
+      "path": "docs/runtime/linux/maintenance-20261208/original-bot-extract.json",
+      "sizeBytes": 844,
+      "sha256": "89526dccee1319a166b60c905f0e7555931ffe274bba979fc21b44657ac9920e"
+    },
+    {
+      "path": "docs/runtime/linux/maintenance-20261208/original-bot-extract.stdout",
+      "sizeBytes": 1952,
+      "sha256": "df05eecd8c76a8b6a66a745957929e2dfd4f852861dcbc5dc5011e8975b85aec"
+    },
+    {
+      "path": "docs/runtime/linux/maintenance-20261208/original-bot-extract.stderr",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/runtime/linux/maintenance-20261208/original-inventory-fixture.json",
+      "sizeBytes": 253179,
+      "sha256": "759692bd034a3db8680368d387f1fede7efebef72b03b60f20568e311b04a399"
+    },
+    {
+      "path": "docs/runtime/linux/maintenance-20261208/original-inventory-fixture-receipt.json",
+      "sizeBytes": 1520,
+      "sha256": "5d3a976d7314fa5733e4018fc385026b3cb5f025118ec9b71f5d0587296883d3"
+    },
+    {
+      "path": "docs/runtime/linux/maintenance-20261208/source-poc-control-0.log",
+      "sizeBytes": 1431,
+      "sha256": "81eadf83ba387be8a55a2da4eef685382ae93e41aeb014adf3b93e9507280fa5"
+    },
+    {
+      "path": "docs/runtime/linux/maintenance-20261208/source-poc-control-1.log",
+      "sizeBytes": 1343,
+      "sha256": "a62e5e9b0a8457f8f91b2f2359352f2461b003d2fba3c9c0ac81c186b0baf024"
+    },
+    {
+      "path": "docs/runtime/linux/maintenance-20261208/extract-renovate.log",
+      "sizeBytes": 826535,
+      "sha256": "ae187c2cfa12c0d2cb8eb3edf74ad3aec1be41f49b191fe383c25504ada7fff3"
+    },
+    {
+      "path": "docs/runtime/linux/maintenance-20261208/extract-renovate-run.json",
+      "sizeBytes": 2537,
+      "sha256": "763a369881f59193877319574157275c857defe5f4b43163acb6c0e115eed3ab"
+    },
+    {
+      "path": "docs/runtime/linux/maintenance-20261208/extract-source-monitoring.json",
+      "sizeBytes": 2135,
+      "sha256": "f3df4e2933058ead8aba640fd2452724176efa0b55e91088fc844a812afbbffa"
+    }
+  ],
+  "sourcePOCControlInputs": {
+    ".github/workflows/check-runtime-dependency-updates.yml": "985561949a321648153eaaa08745d4a1431d9c9a474d4971583aedb5e96fbcb6",
+    "Scripts/Runtime/swipterm-source-poc.py": "93da62f0c6996829e5d6c8c63f9a22f7e73b1954f9044aea4ccc78edd5908948",
+    "Scripts/Runtime/Tests/test_linux_source_poc.py": "9f916ef4458a688b22a384db3827ff7a4e82c6a530969995bf26700dc63a98fe"
+  }
+}
