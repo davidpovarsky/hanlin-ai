@@ -1,4 +1,5 @@
 import Foundation
+import Darwin
 import CryptoKit
 import SwiptermKit
 import SwiptermKernel
@@ -59,6 +60,7 @@ private func command(_ runtime: LinuxRuntime, _ script: String) async throws -> 
         let args = CommandLine.arguments
         if args.count > 1 && args[1] == "prepare" { try await prepareBenchmark(args); return }
         if args.count > 1 && args[1] == "benchmark" { try await benchmark(args); return }
+        if args.count > 1 && args[1] == "soak" { try await soak(args); return }
         guard args.count == 4 || args.count == 5 else { throw ProbeError.failed("expected ROOTFS_ARCHIVE ROOT_DIRECTORY HOST_FIXTURE_DIRECTORY") }
         let phase = args.count == 5 ? args[4] : "all"
         try require(["all", "network_and_lifecycle", "network_only", "concurrency_only"].contains(phase), "unknown probe phase")
@@ -288,6 +290,241 @@ private func command(_ runtime: LinuxRuntime, _ script: String) async throws -> 
         }
         emit("benchmark", passed ? "passed" : "failed", values)
         try require(passed, "benchmark command status, complete expected output, or JIT invariant failed")
+    }
+
+
+    private struct SoakResources {
+        let rssBytes: UInt64
+        let userSeconds: Double
+        let systemSeconds: Double
+        var cpuSeconds: Double { userSeconds + systemSeconds }
+        var values: [String: Any] {
+            ["process_rss_bytes": rssBytes, "process_user_seconds": userSeconds,
+             "process_system_seconds": systemSeconds, "process_cpu_seconds": cpuSeconds]
+        }
+    }
+
+    private struct SoakWorker: Sendable {
+        let id: String
+        let index: Int
+        let expectedExit: Int32
+        let scriptHash: String
+        let expected: String
+        let termination: LinuxProcess.Termination
+        let text: String
+        let elapsed: Double
+        var normalized: String { text.replacingOccurrences(of: "\r\n", with: "\n") }
+        var passed: Bool { termination == .exited(expectedExit) && normalized == expected }
+    }
+
+    private static func soakHash(_ data: Data) -> String {
+        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+
+    private static func soakResources() throws -> SoakResources {
+        var info = mach_task_basic_info()
+        var count = mach_msg_type_number_t(MemoryLayout<mach_task_basic_info>.size / MemoryLayout<integer_t>.size)
+        let capacity = Int(count)
+        let status = withUnsafeMutablePointer(to: &info) { pointer in
+            pointer.withMemoryRebound(to: integer_t.self, capacity: capacity) {
+                task_info(mach_task_self_, task_flavor_t(MACH_TASK_BASIC_INFO), $0, &count)
+            }
+        }
+        var usage = rusage()
+        try require(status == KERN_SUCCESS && getrusage(RUSAGE_SELF, &usage) == 0, "soak process resource sampling failed")
+        let user = Double(usage.ru_utime.tv_sec) + Double(usage.ru_utime.tv_usec) / 1e6
+        let system = Double(usage.ru_stime.tv_sec) + Double(usage.ru_stime.tv_usec) / 1e6
+        return SoakResources(rssBytes: UInt64(info.resident_size), userSeconds: user, systemSeconds: system)
+    }
+
+    static func soak(_ args: [String]) async throws {
+        try require(args.count == 5, "soak requires ROOTFS_ARCHIVE NEW_ROOT_DIRECTORY SECONDS")
+        guard let requested = Int(args[4]), (1800...3600).contains(requested) else {
+            throw ProbeError.failed("acceptance soak duration must be 1800 through 3600 seconds")
+        }
+        let archive = URL(fileURLWithPath: args[2])
+        let root = URL(fileURLWithPath: args[3], isDirectory: true)
+        try require(!FileManager.default.fileExists(atPath: root.path), "soak root must be a fresh directory")
+        let rootfsHash = soakHash(try Data(contentsOf: archive))
+        try require(rootfsHash == "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672", "soak rootfs hash mismatch")
+        LinuxRuntime.isJITEnabled = false
+        try require(!LinuxRuntime.isJITPrepared && !LinuxRuntime.isJITEnabled, "soak JIT must be disabled and unprepared")
+        let builder = try LinuxRootImageBuilder(root: root)
+        try await builder.add(.archive(at: archive)) { _ in }
+        try await builder.finish()
+        try require(LinuxRootImage.isInstalled(at: root), "soak root installation failed")
+        emit("soak_rootfs", "passed", ["rootfs_sha256": rootfsHash, "fresh_root": true])
+
+        let bootStarted = ContinuousClock.now
+        let runtime = try await LinuxRuntime.boot(.init(
+            root: root, initMode: .managed, kernel: .native(.swipterm),
+            hostname: "hanlin-linux-soak",
+            forwarding: [LinuxPort(.tcp, 38465): false, LinuxPort(.udp, 38465): false]
+        )) { _ in }
+        let bootSeconds = seconds(bootStarted)
+        var shutDown = false
+        defer { if !shutDown { runtime.shutdown() } }
+        let started = ContinuousClock.now
+        let runID = UUID().uuidString
+        let maxRSS: UInt64 = 768 * 1024 * 1024
+        let initial = try soakResources()
+        try require(initial.rssBytes <= maxRSS, "soak initial RSS exceeds fixture safety threshold")
+        emit("soak_start", "passed", [
+            "run_id": runID, "host_pid": ProcessInfo.processInfo.processIdentifier,
+            "requested_runtime_seconds": requested, "boot_seconds": bootSeconds,
+            "device_kind": "macOS_host_not_iOS", "kernel_mode": "native",
+            "upstream_revision": "3ddefa0506f162e45c7191497f959726c9530334",
+            "rootfs_sha256": rootfsHash, "concurrency_sequence": [1, 2, 4],
+            "sampled_process_rss_limit_bytes": maxRSS, "cycle_wall_limit_seconds": 30,
+            "cycle_cpu_limit_seconds": 20, "cooldown_seconds": 2,
+            "functional_command_drain_delay_seconds": 0.1,
+            "single_long_lived_runtime": true, "guest_pid": "not_exposed_by_upstream_API",
+            "jit_enabled": false, "jit_prepared": false, "resources": initial.values
+        ])
+
+        var cycle = 0
+        var workersCompleted = 0
+        var cancellationsCompleted = 0
+        var levels = Set<Int>()
+        while seconds(started) < Double(requested) {
+            try require(cycle < 2000, "soak cycle bound exceeded")
+            let concurrency = [1, 2, 4][cycle % 3]
+            levels.insert(concurrency)
+            let cycleID = "\(runID)-C\(cycle)"
+            let guestDirectory = "/tmp/hanlin-soak-\(cycleID)"
+            try await runtime.fileSystem.createDirectory(guestDirectory, withIntermediateDirectories: true)
+            let cycleStarted = ContinuousClock.now
+            let before = try soakResources()
+            emit("soak_cycle_start", "passed", [
+                "run_id": runID, "cycle_id": cycleID, "cycle": cycle, "concurrency": concurrency,
+                "runtime_live_seconds": seconds(started), "resources": before.values
+            ])
+            let groupResult = try await withThrowingTaskGroup(of: SoakWorker.self) { group -> ([SoakWorker], Bool) in
+                for index in 0..<concurrency {
+                    let workerID = "\(cycleID)-W\(index)"
+                    let expectedExit: Int32 = index % 2 == 0 ? 7 : 0
+                    let expected = "\(workerID)_SUM=50005000_KERNEL=6.12.120-swipterm\n"
+                    let script = """
+                    set -eu
+                    printf 'ready' > \(guestDirectory)/ready-\(index)
+                    attempts=0
+                    while [ ! -f \(guestDirectory)/release ]; do
+                        attempts=$((attempts + 1))
+                        if [ "$attempts" -gt 500 ]; then exit 94; fi
+                        sleep 0.01
+                    done
+                    i=1
+                    total=0
+                    while [ "$i" -le 10000 ]; do
+                        total=$((total + i))
+                        i=$((i + 1))
+                    done
+                    kernel=$(uname -r)
+                    printf '\(workerID)_SUM=%s_KERNEL=%s\\n' "$total" "$kernel"
+                    exit \(expectedExit)
+                    """
+                    group.addTask {
+                        let result = try await command(runtime, script)
+                        return SoakWorker(id: workerID, index: index, expectedExit: expectedExit,
+                                          scriptHash: soakHash(Data(script.utf8)), expected: expected,
+                                          termination: result.0, text: result.1, elapsed: result.2)
+                    }
+                }
+                var ready = 0
+                let barrierStarted = ContinuousClock.now
+                while seconds(barrierStarted) < 5 {
+                    ready = 0
+                    for index in 0..<concurrency {
+                        if (try? await runtime.fileSystem.contents(of: guestDirectory + "/ready-\(index)")) == Data("ready".utf8) { ready += 1 }
+                    }
+                    if ready == concurrency { break }
+                    try await Task.sleep(for: .milliseconds(10))
+                }
+                // Release all started workers even if the readiness gate failed, then retain their results.
+                try await runtime.fileSystem.writeFile(guestDirectory + "/release", contents: Data("release".utf8))
+                var results: [SoakWorker] = []
+                for try await result in group { results.append(result) }
+                return (results.sorted { $0.index < $1.index }, ready == concurrency)
+            }
+            for worker in groupResult.0 {
+                emit("soak_worker", worker.passed ? "passed" : "failed", [
+                    "run_id": runID, "cycle_id": cycleID, "cycle": cycle, "worker_id": worker.id,
+                    "worker_index": worker.index, "concurrency": concurrency,
+                    "expected_exit_status": Int(worker.expectedExit),
+                    "termination": String(describing: worker.termination), "script_sha256": worker.scriptHash,
+                    "expected_output_sha256": soakHash(Data(worker.expected.utf8)),
+                    "output_text": worker.text, "output_normalized_lf": worker.normalized,
+                    "output_text_utf8_sha256": soakHash(Data(worker.text.utf8)),
+                    "output_normalized_sha256": soakHash(Data(worker.normalized.utf8)),
+                    "output_conversion": "original helper UTF-8 decoding; CRLF to LF only for comparison",
+                    "command_and_drain_seconds": worker.elapsed, "fixed_output_drain_seconds": 0.1
+                ])
+            }
+            try require(groupResult.1 && groupResult.0.count == concurrency && groupResult.0.allSatisfy(\.passed),
+                        "soak readiness, full output, kernel identity, or expected exit check failed in \(cycleID)")
+            workersCompleted += groupResult.0.count
+
+            let cancelID = "\(cycleID)-CANCEL"
+            let cancelReady = guestDirectory + "/cancel-ready"
+            let sleeper = try await runtime.spawn(.init(
+                executablePath: "/bin/sh",
+                arguments: ["-c", "printf 'ready' > \(cancelReady); exec /bin/sleep 30"],
+                environment: ["PATH": "/bin"]
+            ))
+            let readyStarted = ContinuousClock.now
+            var readyToCancel = false
+            while seconds(readyStarted) < 2 {
+                if (try? await runtime.fileSystem.contents(of: cancelReady)) == Data("ready".utf8) {
+                    readyToCancel = true; break
+                }
+                try await Task.sleep(for: .milliseconds(10))
+            }
+            let cancelStarted = ContinuousClock.now
+            try sleeper.send(.kill)
+            let cancellation = await sleeper.termination
+            let cancelPassed = readyToCancel && cancellation == .signaled(.kill)
+            emit("soak_cancellation", cancelPassed ? "passed" : "failed", [
+                "run_id": runID, "cycle_id": cycleID, "cycle": cycle, "operation_id": cancelID,
+                "ready_before_kill": readyToCancel, "termination": String(describing: cancellation),
+                "seconds": seconds(cancelStarted), "mechanism": "upstream_process_SIGKILL"
+            ])
+            try require(cancelPassed, "soak cancellation check failed in \(cycleID)")
+            cancellationsCompleted += 1
+            let after = try soakResources()
+            let cycleSeconds = seconds(cycleStarted)
+            let cpuSeconds = after.cpuSeconds - before.cpuSeconds
+            let passed = after.rssBytes <= maxRSS && cycleSeconds <= 30 && cpuSeconds <= 20 &&
+                         !LinuxRuntime.isJITEnabled && !LinuxRuntime.isJITPrepared
+            emit("soak_cycle", passed ? "passed" : "failed", [
+                "run_id": runID, "cycle_id": cycleID, "cycle": cycle, "concurrency": concurrency,
+                "all_ready_before_release": groupResult.1, "worker_count": groupResult.0.count,
+                "runtime_live_seconds": seconds(started), "cycle_seconds": cycleSeconds,
+                "process_cpu_seconds_in_cycle": cpuSeconds, "resources": after.values,
+                "jit_enabled": LinuxRuntime.isJITEnabled, "jit_prepared": LinuxRuntime.isJITPrepared
+            ])
+            try require(passed, "soak sampled resource threshold, cycle deadline, or JIT invariant failed")
+            cycle += 1
+            let remaining = Double(requested) - seconds(started)
+            if remaining > 0 { try await Task.sleep(for: .seconds(min(2, remaining))) }
+        }
+        let liveSeconds = seconds(started)
+        try require(liveSeconds >= Double(requested) && levels == Set([1, 2, 4]) && cycle >= 3,
+                    "soak duration or concurrency coverage incomplete")
+        let finalResources = try soakResources()
+        let shutdownStarted = ContinuousClock.now
+        runtime.shutdown()
+        shutDown = true
+        try require(!LinuxRuntime.isJITPrepared && !LinuxRuntime.isJITEnabled, "soak JIT state changed at shutdown")
+        emit("soak_finish", "passed", [
+            "run_id": runID, "runtime_live_seconds": liveSeconds,
+            "requested_runtime_seconds": requested, "cycles_completed": cycle,
+            "workers_completed": workersCompleted, "cancellations_completed": cancellationsCompleted,
+            "concurrency_levels_observed": levels.sorted(), "shutdown_seconds": seconds(shutdownStarted),
+            "resources": finalResources.values, "single_long_lived_runtime": true,
+            "jit_enabled": LinuxRuntime.isJITEnabled, "jit_prepared": LinuxRuntime.isJITPrepared,
+            "physical_device_acceptance": false, "production_integration": false,
+            "performance_comparison": false, "g0_accepted": false, "g1_accepted": false
+        ])
     }
 
 }
