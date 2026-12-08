@@ -629,7 +629,7 @@ jobs:
           sudo apt-get update 2>&1 | tee "evidence/$SOURCE_STAGE/apt-update.log"
           sudo apt-get install -y --no-install-recommends bc bison ca-certificates ccache clang curl flex gcc git kmod libc6-dev lld llvm make perl python3 rsync xz-utils 2>&1 | tee "evidence/$SOURCE_STAGE/apt-install.log"
           echo '/usr/lib/ccache' >> "$GITHUB_PATH"
-          { uname -a; go version; clang --version; gcc --version; dpkg-query -W; df -h .; } > "evidence/$SOURCE_STAGE/toolchain.log"
+          { printf 'Hosted image: %s %s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"; uname -a; go version; python3 --version; clang --version; gcc --version; ld.lld --version; llvm-config --version; make --version; xz --version; dpkg-query -W; df -h .; } > "evidence/$SOURCE_STAGE/toolchain.log"
       - name: Validate immutable source and retain original source notices
         id: prepared
         shell: bash
@@ -644,6 +644,12 @@ jobs:
           go mod download -json > "../evidence/$SOURCE_STAGE/go-modules.json"
           go mod verify 2>&1 | tee "../evidence/$SOURCE_STAGE/go-mod-verify.log"
           git diff --exit-code -- go.mod go.sum
+      - name: Retain authenticated original Go sources before execution
+        if: always() && steps.prepared.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py retain-modules --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" 2>&1 | tee "evidence/$SOURCE_STAGE/module-retention.log"
       - name: Run the original guest or kernel producer
         id: producer
         working-directory: swipterm-source
@@ -694,6 +700,7 @@ jobs:
             printf 'GOCACHE=%s/go-build\n' "$swipterm_job_root"
             printf 'XDG_CACHE_HOME=%s/cache\n' "$swipterm_job_root"
             printf 'CCACHE_DIR=%s/cache/ccache\n' "$swipterm_job_root"
+            printf 'AARCHMRS_DIR=%s/aarchmrs\n' "$swipterm_job_root"
           } >> "$GITHUB_ENV"
       - name: Checkout reviewed Hanlin evidence controls
         uses: actions/checkout@v7.0.1
@@ -719,7 +726,19 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p evidence/native
-          { sw_vers; uname -m; go version; xcodebuild -version; xcrun clang --version; xcodebuild -showsdks; df -h .; } > evidence/native/toolchain.log
+          {
+            printf 'Hosted image: %s %s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
+            sw_vers; uname -m; go version; python3 --version
+            xcode-select -p; xcodebuild -version; xcrun clang --version; xcrun swift --version
+            xcodebuild -showsdks
+            for sdk in macosx iphoneos iphonesimulator; do
+              printf 'Selected SDK: %s\n' "$sdk"
+              xcrun --sdk "$sdk" --show-sdk-path
+              xcrun --sdk "$sdk" --show-sdk-version
+              xcrun --sdk "$sdk" --show-sdk-build-version
+            done
+            df -h .
+          } > evidence/native/toolchain.log
       - name: Validate immutable source and retain original source notices
         id: prepared
         shell: bash
@@ -746,6 +765,12 @@ jobs:
           go mod download -json > ../evidence/native/go-modules.json
           go mod verify 2>&1 | tee ../evidence/native/go-mod-verify.log
           git diff --exit-code -- go.mod go.sum
+      - name: Retain authenticated original Go sources before execution
+        if: always() && steps.prepared.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py retain-modules --stage native --source swipterm-source --output evidence/native 2>&1 | tee evidence/native/module-retention.log
       - name: Run the original native producer with staged inputs
         id: producer
         working-directory: swipterm-source

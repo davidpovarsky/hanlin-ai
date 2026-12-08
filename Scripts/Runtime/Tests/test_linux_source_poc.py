@@ -1,13 +1,18 @@
 """Finite receipt/routing tests; these do not claim native producer execution."""
 
 import importlib.util
+import base64
+import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import re
 import tempfile
+import tarfile
 from types import SimpleNamespace
 import unittest
+import zipfile
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -254,6 +259,350 @@ class WorkflowRoutingTests(unittest.TestCase):
         self.assertIn('needs: linux-source', native)
         self.assertLess(native.index('verify-inputs --stage native'), native.index('go run ./internal/cmd/build_libswipterm'))
         self.assertIn('node --test Scripts/Runtime/Tests/upstream-source-monitor.test.mjs', job_body(source, 'upstream'))
+
+    def test_private_aarchmrs_override_and_preproducer_retention_are_wired(self):
+        source = WORKFLOW.read_text()
+        for name in ('linux-source', 'linux-source-native'):
+            job = job_body(source, name)
+            self.assertLess(job.index('go mod download -json'), job.index(' retain-modules --stage'))
+            self.assertLess(job.index(' retain-modules --stage'), job.index('go run '))
+            self.assertIn("if: always() && steps.prepared.outcome == 'success'", job)
+            self.assertIn('git diff --exit-code -- go.mod go.sum', job)
+            self.assertIn('ImageVersion', job)
+        native = job_body(source, 'linux-source-native')
+        self.assertIn("printf 'AARCHMRS_DIR=%s/aarchmrs\\n'", native)
+        self.assertIn('--show-sdk-build-version', native)
+        self.assertNotIn('gomobile init', native)
+
+
+class AarchmrsInputTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='hanlin-aarchmrs-test-')
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.archive = self.root / 'source.tar.gz'
+        self.destination = self.root / 'aarchmrs'
+        self.members = [(name, ('fixture ' + name).encode(), tarfile.REGTYPE)
+                        for name in ('Instructions.json', 'Registers.json', 'README.md', 'docs/notice.html')]
+        self.members += [('docs', b'', tarfile.DIRTYPE), ('unused.json', b'not a generator input', tarfile.REGTYPE)]
+        self.expected = {name: {'sizeBytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+                         for name, data, kind in self.members[:4]}
+        for context in (patch.dict(os.environ, {**EXECUTION, 'XDG_CACHE_HOME': str(self.root / 'cache'),
+                                               'AARCHMRS_DIR': str(self.destination)}),
+                        patch.object(poc, 'AARCHMRS_SELECTED', self.expected),
+                        patch.object(poc, 'AARCHMRS_MEMBERS', len(self.members)),
+                        patch.object(poc, 'AARCHMRS_EXPANDED', sum(len(row[1]) for row in self.members))):
+            context.start()
+            self.addCleanup(context.stop)
+        self.write_archive()
+
+    def write_archive(self, members=None):
+        with tarfile.open(self.archive, 'w:gz') as archive:
+            for name, data, kind in members or self.members:
+                entry = tarfile.TarInfo(name)
+                entry.type, entry.size = kind, len(data)
+                if kind == tarfile.SYMTYPE:
+                    entry.linkname = str(self.root / 'outside')
+                archive.addfile(entry, io.BytesIO(data) if kind == tarfile.REGTYPE else None)
+        for name, value in [('AARCHMRS_SHA', poc.digest(self.archive)['sha256']),
+                            ('AARCHMRS_BYTES', self.archive.stat().st_size)]:
+            context = patch.object(poc, name, value)
+            context.start()
+            self.addCleanup(context.stop)
+
+    def test_exact_selected_inputs_stream_to_private_directory(self):
+        self.assertEqual(poc.extract_aarchmrs(self.archive, self.destination), self.expected)
+        self.assertEqual(sorted(str(p.relative_to(self.destination)) for p in self.destination.rglob('*') if p.is_file()),
+                         sorted(self.expected))
+        self.assertFalse((self.destination / 'unused.json').exists())
+
+    def test_archive_hash_mismatch_writes_nothing(self):
+        with patch.object(poc, 'AARCHMRS_SHA', '0' * 64):
+            with self.assertRaisesRegex(poc.EvidenceError, 'official producer pin'):
+                poc.extract_aarchmrs(self.archive, self.destination)
+        self.assertFalse(self.destination.exists())
+
+    def test_existing_input_directory_is_never_trusted_or_replaced(self):
+        self.destination.mkdir()
+        (self.destination / 'Instructions.json').write_bytes(b'independent existing input')
+        with self.assertRaises(FileExistsError):
+            poc.extract_aarchmrs(self.archive, self.destination)
+        self.assertEqual((self.destination / 'Instructions.json').read_bytes(), b'independent existing input')
+
+    def test_traversal_symlinks_and_duplicate_archive_entries_fail_closed(self):
+        for bad in ('../outside', '/outside', 'duplicate', 'symlink'):
+            with self.subTest(bad=bad):
+                members = list(self.members)
+                if bad == 'duplicate':
+                    members[-1] = members[0]
+                elif bad == 'symlink':
+                    members[-1] = ('escape', b'', tarfile.SYMTYPE)
+                else:
+                    members[-1] = (bad, b'x', tarfile.REGTYPE)
+                self.write_archive(members)
+                with self.assertRaises(poc.EvidenceError):
+                    poc.extract_aarchmrs(self.archive, self.root / ('bad-' + str(len(bad))))
+        self.assertFalse((self.root / 'outside').exists())
+
+    def test_member_count_and_expanded_bounds_are_enforced(self):
+        for key, value in [('AARCHMRS_MEMBERS', 3), ('AARCHMRS_EXPANDED', 1)]:
+            with self.subTest(key=key), patch.object(poc, key, value):
+                with self.assertRaises(poc.EvidenceError):
+                    poc.extract_aarchmrs(self.archive, self.root / key)
+
+    def test_missing_real_notice_or_changed_member_hash_is_rejected(self):
+        self.write_archive([row for row in self.members if row[0] != 'docs/notice.html'])
+        with self.assertRaisesRegex(poc.EvidenceError, 'incomplete'):
+            poc.extract_aarchmrs(self.archive, self.destination)
+        self.write_archive()
+        with patch.dict(self.expected['Instructions.json'], {'sha256': '1' * 64}):
+            with self.assertRaisesRegex(poc.EvidenceError, 'hash mismatch'):
+                poc.extract_aarchmrs(self.archive, self.root / 'changed')
+
+    def test_shared_darwin_cache_or_symlink_override_cannot_be_used(self):
+        with patch.dict(os.environ, {'AARCHMRS_DIR': str(self.root / 'Library/Caches/swipterm-aarchmrs')}):
+            with self.assertRaisesRegex(poc.EvidenceError, 'isolated job'):
+                poc.aarchmrs_directory()
+        self.destination.symlink_to(self.root / 'shared', target_is_directory=True)
+        with self.assertRaises(poc.EvidenceError):
+            poc.aarchmrs_directory()
+
+    def prepare_receipt(self):
+        source, output = self.root / 'producer', self.root / 'evidence'
+        generator = source / 'Tools/gen_a64/generate.py'
+        generator.parent.mkdir(parents=True)
+        generator.write_bytes(b'original generator fixture; never executed')
+        def download(argv, **kwargs):
+            target = Path(argv[argv.index('--output') + 1])
+            target.write_bytes(self.archive.read_bytes())
+            self.assertIn('--max-time', argv)
+            self.assertIn('--max-filesize', argv)
+            self.assertIn('--proto-redir', argv)
+        with patch.object(poc, 'AARCHMRS_GENERATOR', poc.digest(generator)['sha256']), patch.object(poc.subprocess, 'run', side_effect=download):
+            receipt = poc.prepare_aarchmrs(source, output)
+        self.assertEqual(receipt['status'], 'PREPARED')
+        self.assertTrue((output / 'source/aarchmrs' / poc.AARCHMRS_NAME).is_file())
+        self.assertTrue((output / 'source/aarchmrs/docs/notice.html').is_file())
+        return source, output
+
+    def test_input_sources_survive_missing_generated_tables_without_fake_pass(self):
+        source, output = self.prepare_receipt()
+        result = poc.record_aarchmrs(source, output, require_generated=False)
+        self.assertEqual(result['status'], 'NOT_RUN')
+        with self.assertRaisesRegex(poc.EvidenceError, 'all six'):
+            poc.record_aarchmrs(source, output, require_generated=True)
+        self.assertEqual(poc.read_json(output / 'source/aarchmrs/generated.json')['status'], 'NOT_RUN')
+        self.assertTrue((output / 'source/aarchmrs' / poc.AARCHMRS_NAME).exists())
+
+    def test_all_actual_tables_and_unchanged_inputs_are_required(self):
+        source, output = self.prepare_receipt()
+        (source / 'build/generated').mkdir(parents=True)
+        for name in poc.AARCHMRS_TABLES:
+            (source / 'build/generated' / name).write_bytes(('fixture ' + name).encode())
+        result = poc.record_aarchmrs(source, output, require_generated=True)
+        self.assertEqual(result['status'], 'RECORDED')
+        self.assertEqual(len(result['generated']), 6)
+        (self.destination / 'Instructions.json').write_bytes(b'changed')
+        with self.assertRaisesRegex(poc.EvidenceError, 'input changed'):
+            poc.record_aarchmrs(source, output, require_generated=True)
+
+
+class GoInputRetentionTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='hanlin-go-input-test-')
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.source, self.output, self.cache = self.root / 'source', self.root / 'evidence', self.root / 'modules'
+        self.source.mkdir()
+        self.output.mkdir()
+        self.environment = patch.dict(os.environ, {**EXECUTION, 'GOMODCACHE': str(self.cache), 'GOPATH': str(self.root / 'go')})
+        self.environment.start()
+        self.addCleanup(self.environment.stop)
+        self.git = patch.object(poc, 'run', return_value='')
+        self.git.start()
+        self.addCleanup(self.git.stop)
+        self.items = [self.module(name, version) for name, version in poc.BOOTSTRAP_REQUIREMENTS.items()]
+        bootstrap_sum = '\n'.join(self.sum_lines(item) for item in self.items) + '\n'
+        module, version = poc.BOOTSTRAP_MODULE
+        manifest = 'module ' + module + '\n\ngo 1.23.0\n\nrequire (\n' + ''.join('\t' + p + ' ' + v + '\n' for p, v in poc.BOOTSTRAP_REQUIREMENTS.items()) + ')\n'
+        self.original = self.module(module, version, manifest, {'go.sum': bootstrap_sum.encode()})
+        (self.source / 'go.mod').write_text('module upstream-fixture\ngo 1.26.8\nrequire ' + module + ' ' + version + '\n')
+        (self.source / 'go.sum').write_text(self.sum_lines(self.original) + '\n')
+        poc.write_json(self.output / 'preflight.json', {'execution': EXECUTION, 'sourceRevision': poc.SOURCE,
+                       'stage': 'native', 'distributionAllowed': False,
+                       'goMod': poc.digest(self.source / 'go.mod'), 'goSum': poc.digest(self.source / 'go.sum')})
+        (self.output / 'go-modules.json').write_text(json.dumps(self.original))
+
+    @staticmethod
+    def checksum(files):
+        # Independent fixture construction from input bytes, not the ZIP reader under test.
+        lines = ''.join(hashlib.sha256(data).hexdigest() + '  ' + name + '\n' for name, data in sorted(files.items()))
+        return 'h1:' + base64.b64encode(hashlib.sha256(lines.encode()).digest()).decode()
+
+    def module(self, name, version, manifest=None, extras=None):
+        manifest = (manifest or 'module ' + name + '\ngo 1.23.0\n').encode()
+        prefix = name + '@' + version + '/'
+        files = {'go.mod': manifest, 'LICENSE': b'license fixture only', 'source.go': b'package fixture\n', **(extras or {})}
+        path = self.cache / poc.module_cache_path(name, version)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        archive = Path(str(path) + '.zip')
+        with zipfile.ZipFile(archive, 'w') as output:
+            for relative, data in reversed(list(files.items())):
+                output.writestr(prefix + relative, data)
+        Path(str(path) + '.mod').write_bytes(manifest)
+        return {'Path': name, 'Version': version, 'Zip': str(archive),
+                'Sum': self.checksum({prefix + relative: data for relative, data in files.items()}),
+                'GoModSum': self.checksum({'go.mod': manifest})}
+
+    @staticmethod
+    def sum_lines(item):
+        return item['Path'] + ' ' + item['Version'] + ' ' + item['Sum'] + '\n' + item['Path'] + ' ' + item['Version'] + '/go.mod ' + item['GoModSum']
+
+    def tool_info(self, tool):
+        rows = [str(self.root / 'go/bin' / tool) + ': ' + poc.GO,
+                '\tpath\t' + poc.BOOTSTRAP_MODULE[0] + '/cmd/' + tool,
+                '\tmod\t' + self.original['Path'] + '\t' + self.original['Version'] + '\t' + self.original['Sum']]
+        rows += ['\tdep\t' + item['Path'] + '\t' + item['Version'] + '\t' + item['Sum'] for item in self.items]
+        return '\n'.join(rows) + '\n'
+
+    def install_tool_fixtures(self):
+        directory = self.root / 'go/bin'
+        directory.mkdir(parents=True)
+        for tool in ('gomobile', 'gobind'):
+            (directory / tool).write_bytes(('opaque binary fixture ' + tool).encode())
+        def inspect(argv, **kwargs):
+            self.assertEqual(argv[:3], ['go', 'version', '-m'])
+            kwargs['stdout'].write(self.tool_info(Path(argv[-1]).name).encode())
+        return patch.object(poc.subprocess, 'run', side_effect=inspect)
+
+    def test_root_sources_are_authenticated_and_retained_before_any_producer(self):
+        count = poc.retain_modules(self.source, self.output)
+        self.assertEqual(count, 1)
+        receipt = poc.read_json(self.output / 'source/go-modules-retention.json')
+        self.assertEqual(receipt['status'], 'COMPLETE')
+        item = poc.read_json(self.output / 'source/go-modules.json')[0]
+        self.assertTrue(item['contentH1Verified'])
+        self.assertEqual(poc.digest(self.output / item['archive'])['sha256'], item['sha256'])
+
+    def test_partial_download_retains_valid_source_but_never_reports_complete(self):
+        with (self.output / 'go-modules.json').open('a') as stream:
+            stream.write('\n' + json.dumps({'Path': 'missing.example/module', 'Version': 'v1.0.0', 'Error': 'download failed'}))
+        with self.assertRaisesRegex(poc.EvidenceError, 'incomplete'):
+            poc.retain_modules(self.source, self.output)
+        self.assertEqual(poc.read_json(self.output / 'source/go-modules-retention.json')['status'], 'PARTIAL')
+        self.assertEqual(len(poc.read_json(self.output / 'source/go-modules.json')), 1)
+
+    def test_truncated_complete_json_cannot_hide_an_unretained_declared_requirement(self):
+        (self.source / 'go.mod').write_text((self.source / 'go.mod').read_text() + 'require golang.org/x/mod v0.27.0\n')
+        prepared = poc.read_json(self.output / 'preflight.json')
+        prepared['goMod'] = poc.digest(self.source / 'go.mod')
+        poc.write_json(self.output / 'preflight.json', prepared)
+        with self.assertRaisesRegex(poc.EvidenceError, 'exact original declared module graph'):
+            poc.retain_modules(self.source, self.output)
+        self.assertEqual(poc.read_json(self.output / 'source/go-modules-retention.json')['status'], 'PARTIAL')
+
+    def test_malformed_module_identity_preserves_explicit_unavailable_receipt(self):
+        (self.output / 'go-modules.json').write_text(json.dumps({'Path': ['invalid'], 'Version': 'v1.0.0'}))
+        with self.assertRaisesRegex(poc.EvidenceError, 'Malformed Go module'):
+            poc.retain_modules(self.source, self.output)
+        self.assertEqual(poc.read_json(self.output / 'source/go-modules-retention.json')['status'], 'UNAVAILABLE')
+
+    def test_cache_zip_tampering_is_detected_even_when_metadata_and_ziphash_appear_valid(self):
+        with zipfile.ZipFile(self.original['Zip'], 'a') as archive:
+            archive.writestr(self.original['Path'] + '@' + self.original['Version'] + '/injected.go', b'changed input')
+        with self.assertRaisesRegex(poc.EvidenceError, 'ZIP h1'):
+            poc.retain_modules(self.source, self.output)
+        self.assertEqual(poc.read_json(self.output / 'source/go-modules-retention.json')['status'], 'UNAVAILABLE')
+
+    def test_changed_module_manifest_or_source_pins_fail_closed(self):
+        manifest = Path(self.original['Zip']).with_suffix('.mod')
+        manifest.write_bytes(b'module tampered.example/input\n')
+        with self.assertRaisesRegex(poc.EvidenceError, 'manifest h1'):
+            poc.retain_modules(self.source, self.output)
+        (self.source / 'go.sum').write_text('altered original pin')
+        with self.assertRaisesRegex(poc.EvidenceError, 'pins changed'):
+            poc.retain_modules(self.source, self.output)
+
+    def test_cache_path_symlink_and_unexpected_path_cannot_supply_sources(self):
+        archive = Path(self.original['Zip'])
+        outside = self.root / 'outside.zip'
+        archive.replace(outside)
+        archive.symlink_to(outside)
+        with self.assertRaisesRegex(poc.EvidenceError, 'symlink or escape'):
+            poc.retain_modules(self.source, self.output)
+
+    def test_bootstrap_graph_captures_older_requirements_and_actual_tool_identities_offline(self):
+        with self.install_tool_fixtures() as inspect:
+            result = poc.retain_bootstrap_tools(self.source, self.output)
+        self.assertEqual(result['status'], 'COMPLETE')
+        self.assertEqual(inspect.call_count, 2)
+        self.assertEqual({(m['path'], m['version']) for m in result['modules']},
+                         {poc.BOOTSTRAP_MODULE, *poc.BOOTSTRAP_REQUIREMENTS.items()})
+        self.assertEqual({item['status'] for item in result['tools'].values()}, {'VERIFIED'})
+        self.assertFalse(result['distributionAllowed'])
+
+    def test_missing_bootstrap_cache_is_partial_without_network_fallback(self):
+        Path(self.items[0]['Zip']).unlink()
+        with self.install_tool_fixtures() as inspect:
+            result = poc.retain_bootstrap_tools(self.source, self.output)
+        self.assertEqual(result['status'], 'PARTIAL')
+        self.assertEqual(len(result['modules']), 3)
+        self.assertEqual(inspect.call_count, 2)
+
+    def test_binary_wrong_go_version_changed_checksum_or_replacement_is_rejected(self):
+        pins = poc.sum_pins((self.source / 'go.sum').read_text() + '\n'.join(self.sum_lines(item) for item in self.items))
+        text = self.tool_info('gomobile')
+        for invalid in (text.replace(poc.GO, 'go1.26.7'),
+                        text.replace(self.items[0]['Sum'], 'h1:' + 'A' * 43 + '='),
+                        text + '\t=>\t/tmp/unversioned\t(devel)\n'):
+            with self.subTest(invalid=invalid[-50:]):
+                with self.assertRaises(poc.EvidenceError):
+                    poc.parse_tool_build_info(invalid, 'gomobile', pins)
+
+    def test_zip_expansion_limit_precedes_member_read(self):
+        with patch.object(poc, 'MAX_FILE', 1), patch.object(zipfile.ZipFile, 'open', side_effect=AssertionError('unbounded inflation')):
+            with self.assertRaisesRegex(poc.EvidenceError, 'expanded bytes'):
+                poc.module_zip_h1(Path(self.original['Zip']), *poc.BOOTSTRAP_MODULE)
+
+    def test_native_failure_still_attempts_bootstrap_retention_and_remains_failed(self):
+        poc.retain_modules(self.source, self.output)
+        with patch.object(poc, 'record_aarchmrs', return_value={'status': 'NOT_RUN'}), self.install_tool_fixtures():
+            with self.assertRaisesRegex(poc.EvidenceError, 'did not succeed'):
+                poc.record('native', self.source, self.output, 'failure')
+        receipt = poc.read_json(self.output / 'receipt.json')
+        self.assertEqual(receipt['status'], 'FAILED')
+        self.assertEqual(receipt['bootstrapTools']['status'], 'COMPLETE')
+        self.assertEqual(receipt['outputs'], {})
+        self.assertEqual(receipt['goModuleSourceCount'], 1)
+
+
+class ExecutedBinaryRetentionTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='hanlin-executed-binary-test-')
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.binary = self.root / 'functional-binary'
+        self.binary.write_bytes(b'opaque executed binary fixture')
+        self.output = self.root / 'retained'
+
+    def test_retained_bytes_match_the_pre_execution_fingerprint(self):
+        expected = poc.digest(self.binary)
+        result = poc.retain_executed_binary(self.binary, self.output, expected)
+        self.assertEqual(poc.digest(self.output / result['path']), expected)
+        self.assertEqual(result['sha256'], expected['sha256'])
+
+    def test_changed_executable_cannot_be_labeled_as_successfully_executed(self):
+        expected = poc.digest(self.binary)
+        self.binary.write_bytes(b'different binary after execution')
+        with self.assertRaisesRegex(poc.EvidenceError, 'changed since'):
+            poc.retain_executed_binary(self.binary, self.output, expected)
+
+    def test_oversized_executable_is_rejected_before_reading_or_copying(self):
+        with self.binary.open('wb') as stream:
+            stream.truncate(128 * 1024 * 1024 + 1)
+        with patch.object(poc.shutil, 'copyfile', side_effect=AssertionError('unbounded copy')):
+            with self.assertRaisesRegex(poc.EvidenceError, 'bounded regular file'):
+                poc.retain_executed_binary(self.binary, self.output, {})
 
 
 if __name__ == '__main__':
