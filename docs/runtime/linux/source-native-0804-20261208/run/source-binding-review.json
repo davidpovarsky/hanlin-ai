@@ -1,0 +1,15 @@
+{
+  "status": "SYNTAX_AND_PROVEN_WATCHDOG_SOURCE_IDENTITY_CHECKED",
+  "originalLauncherSHA256": "b4b7c1bae899de8340b7fdff4a77ec44cd5d152ade9b9a3dee75e7401d67fc75",
+  "launcherSHA256": "8156b19fb239c578e7f4c7122e7e22985a4f39a458c9ae9e0be034d79824a8d2",
+  "capacityPlanSHA256": "79bd5405d7433a5ac866b2926be5dfced611254e0d3eae968e39796274a857c0",
+  "unchangedOwnershipFunctions": [
+    "process_snapshot",
+    "owned_processes",
+    "terminate_owned",
+    "observe",
+    "execute except own progress filename",
+    "interrupted"
+  ],
+  "testsOrNativeExecuted": false
+}
