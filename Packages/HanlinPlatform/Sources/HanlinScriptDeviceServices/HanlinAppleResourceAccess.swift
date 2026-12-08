@@ -138,7 +138,9 @@ enum HanlinAppleResourceAccess {
     #if canImport(Darwin)
     /// Hard-bounded copying stays inside the original file coordinator. The
     /// opened source descriptor, not cached URL metadata, controls admission.
-    private static func copyBoundedFile(_ source: URL, to destination: URL,
+    // Internal so failure tests can use an owned destination without scanning
+    // the shared temporary directory for snapshot()'s random filename.
+    static func copyBoundedFile(_ source: URL, to destination: URL,
         maximumByteCount: Int, checkCancellation: () throws -> Void) throws {
         let sourceFD = source.withUnsafeFileSystemRepresentation { path -> Int32 in
             guard let path else { errno = EINVAL; return -1 }
@@ -164,10 +166,34 @@ enum HanlinAppleResourceAccess {
         }
         guard destinationFD >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
         let writer = FileHandle(fileDescriptor: destinationFD, closeOnDealloc: true)
+        // Keep the exclusive file open through cleanup even if the final
+        // FileHandle.close() throws after releasing its descriptor.
+        let retainedFD = fcntl(destinationFD, F_DUPFD_CLOEXEC, 0)
+        let retainedError = errno
         var completed = false
         defer {
+            if !completed {
+                let ownedFD = retainedFD >= 0 ? retainedFD : destinationFD
+                var original = stat()
+                if fstat(ownedFD, &original) == 0 {
+                    destination.withUnsafeFileSystemRepresentation { path in
+                        var current = stat()
+                        guard let path, lstat(path, &current) == 0,
+                              (current.st_mode & S_IFMT) == S_IFREG,
+                              current.st_dev == original.st_dev,
+                              current.st_ino == original.st_ino else { return }
+                        // Preserve observed replacements without recursively
+                        // deleting a directory. A concurrent rename after this
+                        // identity check still cannot be made atomic with unlink.
+                        _ = unlink(path)
+                    }
+                }
+            }
+            if retainedFD >= 0 { _ = close(retainedFD) }
             try? writer.close()
-            if !completed { try? FileManager.default.removeItem(at: destination) }
+        }
+        guard retainedFD >= 0 else {
+            throw POSIXError(POSIXErrorCode(rawValue: retainedError) ?? .EIO)
         }
         var copied = 0
         while true {
