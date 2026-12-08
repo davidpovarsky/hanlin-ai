@@ -1,0 +1,21 @@
+{
+  "kind": "read-only-review-tool-observation",
+  "storeKey": "compatR3QuerySemanticsRead",
+  "toolResult": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3",
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ea6bb55a401c4b43886bec1af406a116/script.py"
+    ],
+    "output": "{\"apiBlobMatchesComputed\": true, \"apiCommit\": \"06d2fcf249ff45257f695d422c00aca108c4fb23\", \"apiRef\": \"06d2fcf249ff45257f695d422c00aca108c4fb23\", \"headerAPIContentMatchesRetainedHeader\": true, \"headerContentHashMatchesAPI\": true}\n{\"allNewRecordsOmitStatus\": true, \"catalogSHA256\": \"fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d\", \"exitStillNonzero\": true, \"kind\": \"read-only-actual-query-output-observation-not-an-admission\", \"knownInstalledCount\": 16, \"metadataFieldDifferences\": [], \"namesEqualCatalog\": true, \"newRecordCount\": 40, \"numericZeroOmissions\": [{\"expectedValue\": 0, \"field\": \"installed-size\", \"name\": \"pyc\"}, {\"expectedValue\": 0, \"field\": \"installed-size\", \"name\": \"python3-pyc\"}], \"querySHA256\": \"e13d367b41bef5145484140c6e42b80f2f1bb297eccd901b66ce39c9f4b64cb8\", \"records\": 56, \"recordsWithInstalledStatus\": [{\"name\": \"alpine-baselayout\", \"status\": [\"installed\"]}, {\"name\": \"alpine-baselayout-data\", \"status\": [\"installed\"]}, {\"name\": \"alpine-keys\", \"status\": [\"installed\"]}, {\"name\": \"alpine-release\", \"status\": [\"installed\"]}, {\"name\": \"apk-tools\", \"status\": [\"installed\"]}, {\"name\": \"busybox\", \"status\": [\"installed\"]}, {\"name\": \"busybox-binsh\", \"status\": [\"installed\"]}, {\"name\": \"ca-certificates-bundle\", \"status\": [\"installed\"]}, {\"name\": \"libapk\", \"status\": [\"installed\"]}, {\"name\": \"libcrypto3\", \"status\": [\"installed\"]}, {\"name\": \"libssl3\", \"status\": [\"installed\"]}, {\"name\": \"musl\", \"status\": [\"installed\"]}, {\"name\": \"musl-utils\", \"status\": [\"installed\"]}, {\"name\": \"scanelf\", \"status\": [\"installed\"]}, {\"name\": \"ssl_client\", \"status\": [\"installed\"]}, {\"name\": \"zlib\", \"status\": [\"installed\"]}], \"strictSimulationExecuted\": false, \"uniqueNames\": 56}\n{\"end\": 1028, \"source\": \"query.c\", \"start\": 999, \"text\": \"\\tstruct apk_query_spec *qs = &ac->query;\\n\\tstruct apk_out *out = &ac->out;\\n\\tint r;\\n\\n\\tser = apk_serializer_init_alloca(ac, qs->ser, apk_ostream_to_fd(STDOUT_FILENO));\\n\\tif (IS_ERR(ser)) return PTR_ERR(ser);\\n\\n\\tr = apk_query_run(ac, qs, args, ser);\\n\\tif (r < 0) apk_err(out, \\\"query failed: %s\\\", apk_error_str(r));\\n\\tapk_serializer_cleanup(ser);\\n\\treturn r;\\n}\"}\n{\"bytes\": 4649, \"dispatchWrapperPath\": \"/Users/m1/builds/hanlin-linux-compatibility-dispatch-ff770f81-r3/dispatch-wrapper.py\", \"sha256\": \"8a2a38805364f3b80d2855ce65e657ac92519a475df616b67565a63f15145ca3\"}",
+    "duration": 0.09,
+    "returncode": 0
+  }
+}
+
