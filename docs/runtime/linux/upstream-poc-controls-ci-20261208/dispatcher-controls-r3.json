@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/Scripts/Runtime/Tests/test_updater_dispatcher.py",
+    "ControlJobTests"
+  ],
+  "baseCommit": "3249fce8570743688401efe39b93789e90bd996c",
+  "configuredDedicatedSuiteMinimums": {
+    "compatibility": 31,
+    "dispatcher": 24,
+    "framework-identity": 24,
+    "poc": 91
+  },
+  "durationSeconds": 0.16367083299999996,
+  "embeddedControllerSHA256": "240c7c176179e6cc7fd9073c573495bf32049d388167a0e01c9256d754bd976c",
+  "exit": 0,
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "prerequisiteInventorySHA256": "301ffa1cce5e60c6d6f58af0ebf19db15e4926a423c9e45c29c065af426389b3",
+  "previouslyPassing19MethodASTsUnchanged": true,
+  "pythonVersion": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "requiredFileCount": 38,
+  "schema": 1,
+  "scope": "Five synthetic receipt-controller controls only after mandatory compatibility31 source/suite wiring; no child91POC/24comparator/31compatibility suite or hosted/native execution",
+  "startedAt": "2026-12-08T17:40:43.224202+00:00",
+  "stderrSHA256": "d4ff8764ebb39a865a7ef7e581c9991be5edb31d4c380a6adb1d7c443ce7daa7",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "testSHA256": "187ee77addf0e3815c2eacb861f364c007b494e1c79d62e045bc13e9ebfb274b",
+  "workflowSHA256": "9f8162803f338ff1b50cad5a23c82d73b05b7e05b761f7148e4194191a08057c"
+}

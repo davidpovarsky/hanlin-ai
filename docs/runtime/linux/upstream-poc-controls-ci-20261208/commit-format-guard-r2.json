@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--check",
+    "--",
+    ".github/workflows/check-runtime-dependency-updates.yml",
+    "Scripts/Runtime/Tests/test_updater_dispatcher.py"
+  ],
+  "exit": 0,
+  "schema": 1,
+  "scope": "Changed active workflow/test source only; immutable historical source snapshots retain original bytes",
+  "stderr": "",
+  "stdout": ""
+}

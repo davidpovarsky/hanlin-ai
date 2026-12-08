@@ -1,0 +1,10 @@
+test_changed_source_head_cannot_enter_controls (__main__.ControlJobTests) ... ok
+test_exact_read_only_job_captures_source_run_and_raw_suite_evidence (__main__.ControlJobTests) ... ok
+test_failed_suite_retains_raw_failure_and_does_not_run_later_suites (__main__.ControlJobTests) ... ok
+test_missing_required_control_is_a_recorded_failure_without_execution (__main__.ControlJobTests) ... ok
+test_zero_exit_with_skipped_controls_is_not_accepted (__main__.ControlJobTests) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.078s
+
+OK
