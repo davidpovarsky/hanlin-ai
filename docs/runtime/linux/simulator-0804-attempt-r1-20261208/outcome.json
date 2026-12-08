@@ -1,0 +1,92 @@
+{
+  "absentUnreachedPaths": [
+    "Package.resolved",
+    "SourcePackages/workspace-state.json",
+    "receipts/consumed-before-test.json",
+    "receipts/owned-device-intent.json",
+    "receipts/owned-device.json",
+    "receipts/simulator-readiness.json",
+    "receipts/original-xctest.json",
+    "receipts/xcresult-summary.json",
+    "receipts/attachments/manifest.json",
+    "receipts/consumed-after-test.json",
+    "receipts/fixed-staged-after.json",
+    "receipts/inputs-after.json",
+    "Simulator0804.xcresult"
+  ],
+  "acceptance": {
+    "G0": false,
+    "G1": false,
+    "current0804Simulator": false,
+    "distribution": false,
+    "physicalDevice": false,
+    "product": false,
+    "security": false
+  },
+  "actualStages": {
+    "XCTest": "NOT_RUN",
+    "deviceBoot": "NOT_RUN",
+    "deviceCreation": "NOT_RUN",
+    "generatedLockAndConsumedIdentity": "NOT_PRODUCED",
+    "originalPackageManifestCompilation": "ATTEMPTED_swift_driver_and_swift_frontend_observed",
+    "originalXcodeResolver": "EXECUTED_EXIT74",
+    "postTestCodeSignChecks": "NOT_RUN",
+    "testTargetOrEngineBuild": "NOT_RUN"
+  },
+  "classification": "ORIGINAL_PACKAGE_RESOLUTION_REPORTED_SANDBOX_APPLICATION_REFUSAL",
+  "cleanup": {
+    "actualReceiptSHA256": "8da4e98bdfccaf4a645f6fe4ee226669d5ef615d6fb4496d3d6e5a51aaefc838",
+    "complete": true,
+    "deviceCreationAttempted": false,
+    "independentLiveProcessProbeDuringThisClosure": false,
+    "matchingIdentitiesRemaining": 0,
+    "observedOwnedPIDStartIdentities": 3,
+    "outerControllerLeaderReaped": true,
+    "signalsSentByOuter": []
+  },
+  "diagnosisScope": "Refusal reported through the original Xcode package resolver under the additional outer Seatbelt wrapper. No internal tracing establishes the exact nested sandbox callsite; no Swipterm engine, kernel or Simulator compatibility failure is inferred.",
+  "durationSeconds": 5.520982624999999,
+  "exactError": "sandbox-exec: sandbox_apply: Operation not permitted",
+  "finishedAtUTC": "2026-12-08T21:41:21.342176+00:00",
+  "immutablePlanNote": "Copied network_scope.profileStatus SOURCE_PREPARED_NOT_APPLIED remains historical plan text; it is not interpreted as the actual post-run phase.",
+  "incidentalPaths": {
+    "errorResultPathInStderr": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/ResultBundle_2026-08-12_22-41-0021.xcresult",
+    "manifestDiagnosticArgument": "/Users/m1/Library/Caches/org.swift.swiftpm/manifests/ManifestLoading/hanlin-linux-sim-0804-ff770f81.dia",
+    "scope": "Observed argv/log paths only; no claim all incidental caches were private. These external paths were not read, copied, erased or otherwise mutated by closeout.",
+    "temporaryObjectArgument": "/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.tXf2fG/Package-1.o"
+  },
+  "independentOutcomeReview": "PENDING",
+  "inputCustody": {
+    "afterFailureSHA256": "5b5e76f4a0dfe97df252b237233319ca0be7ab7e48121f3f028dedb39edff013",
+    "beforeAndAfterFailureRecordsEqual": true,
+    "beforeSHA256": "6f4654be15e1f118b10c41787ff86f5418ee4698fed5963bc7042af043d2e00f",
+    "binaryOrArchiveRehashDuringThisTextClosure": false,
+    "copiedInputRecords": 31,
+    "historicalSuccessPathInputsAfter": "ABSENT_NOT_SYNTHESIZED"
+  },
+  "jobID": "job_68c1578666be",
+  "layers": {
+    "actualResolverExit": 74,
+    "meaning": "The wrapper completed and reported child failure; its own completion is not native/Simulator success.",
+    "outerRecordedControllerExit": 1,
+    "retainedSentinelReceipt": "outer/sentinel-job.json",
+    "sentinelOuterToolExitReportedByRoot": 0,
+    "sentinelReceiptSHA256": "fa010e168f7d94fb5f349724dd112079b6c6759c36dc91cabde6bf8c2393a99a"
+  },
+  "resourceObservations": {
+    "finalFreeDiskBytes": 41856442368,
+    "finalWorkspaceAllocatedBytes": 123678720,
+    "maxOwnedGroupRSSBytes": 467042304,
+    "maxSampledWorkspaceAllocatedBytes": 112500736,
+    "minimumSampledFreeDiskBytes": 41867837440,
+    "samples": 4,
+    "scope": "Short controller/resolver/manifest-compilation observations only; no engine benchmark or device measurement."
+  },
+  "schema": 1,
+  "sourceController": "24d4708717a3a6f716d652be77e4e032f4b646ca",
+  "sourceHeadAtDispatch": "4b01c077339bf528c58e54cda75847e4d8c79f97",
+  "startedAtUTC": "2026-12-08T21:41:15.821213+00:00",
+  "status": "FIRST_FAILURE_RETAINED",
+  "summarySHA256": "c89d0c74f78ccb2a1481f06fc7541f8ba20d0153c3495eff4d3b9fe2417d1229",
+  "upstreamPackageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6"
+}

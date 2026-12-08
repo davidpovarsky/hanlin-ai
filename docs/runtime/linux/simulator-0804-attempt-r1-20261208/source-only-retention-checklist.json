@@ -1,0 +1,115 @@
+{
+  "attachments": {
+    "manifest": "receipts/attachments/manifest.json",
+    "payload": "The exact UUID.json named by the current original xcresult export; no previous attachment substitution."
+  },
+  "createdAtUTC": "2026-12-08T21:43:12.255938+00:00",
+  "dispatcherSHA256": "2ceeae831875cba217a9eff9559520ed1ea104d6cdc1bec738f8e551e1806f07",
+  "jobIDProvidedByRoot": "job_68c1578666be",
+  "metadataCommandReceipts": {
+    "prefix": "receipts/",
+    "stems": [
+      "cleanup-owned-device-after",
+      "cleanup-owned-device-before",
+      "cleanup-owned-device-shutdown",
+      "cleanup-owned-device-storage",
+      "preflight-load-observation",
+      "preflight-simulator-sdk",
+      "preflight-swap",
+      "preflight-swift-version",
+      "preflight-vm-stat",
+      "preflight-xcode-version",
+      "simulator-availability",
+      "simulator-create",
+      "simulator-created-identity",
+      "simulator-ready-identity",
+      "test-platform",
+      "test-signature-display",
+      "test-signature-verify",
+      "xcresult-attachments",
+      "xcresult-summary"
+    ],
+    "suffixes": [
+      ".json",
+      ".stdout.log",
+      ".stderr.log"
+    ]
+  },
+  "outerRootEvidence": {
+    "actualPaths": "Await exact root-provided closed terminal/dispatch/preflight/cleanup paths; do not invent names or retrieve the job.",
+    "preflightSHA256PrefixProvidedByRoot": "40dde96c",
+    "terminal": "Retain actual structured response serialization once if supplied, with its exact output string and the serialization scope.",
+    "workspace": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81"
+  },
+  "ownership": {
+    "liveWorkspaceReads": "NOT_PERFORMED",
+    "nativeOrCleanupActions": "NOT_PERFORMED",
+    "replicationOrArchive": "root",
+    "scope": "Source-only checklist from already retained local frozen code. No live operation inspection.",
+    "terminalRetrieval": "root"
+  },
+  "retentionRules": [
+    "No writes or reads in the live inner/outer workspace while the root-owned operation is active.",
+    "After terminal handoff, preserve every actually existing reached-stage raw record unchanged; record missing/unreached files explicitly rather than synthesizing success-path receipts.",
+    "Bind actual source/controller/spec and original current0804 consumed identity to the new run. Historical0801 results remain separate.",
+    "Preserve generated dependency manifests under their genuine names; do not manufacture Package.resolved or originHash.",
+    "Do not rerun the dispatcher, resolver, test, code-sign command, signature, package command or source/binary input hash checks merely to reproduce existing receipts.",
+    "Raw native/framework/rootfs/cache/xcresult payloads stay in the private closure coordinated by root; this checklist only names text and existing metadata.",
+    "Retain the exact first failed phase and actual command exit/resource reason. Do not infer product, engine, kernel or network defects without evidence.",
+    "A pass requires the actual one current XCTest and11 current rows on the new owned UDID, plus actual input/cleanup evidence; source review and prior0801 success do not fill missing evidence.",
+    "Root retains the actual cleanup decision and archive/replica ownership; no autonomous cleanup or transfer is implied."
+  ],
+  "schema": 1,
+  "scopeFlags": {
+    "G0Accepted": false,
+    "G1Accepted": false,
+    "distributionAllowed": false,
+    "physicalDeviceAccepted": false,
+    "productAccepted": false,
+    "securityClearance": false
+  },
+  "sharedGuardReceipts": {
+    "prefix": "receipts/",
+    "stems": [
+      "original-resolver",
+      "original-xctest",
+      "simulator-readiness"
+    ],
+    "suffixes": [
+      ".json",
+      "-running.json",
+      ".stdout.log",
+      ".stderr.log",
+      "-resources.jsonl",
+      "-resource-summary.json"
+    ]
+  },
+  "sourceController": "24d4708717a3a6f716d652be77e4e032f4b646ca",
+  "specificationSHA256": "6d8eeca65095d90092dde7413367dd1801f10ba1e12fbb5ea753bce42700a3cd",
+  "status": "SOURCE_SCHEMA_CHECKLIST_ONLY_NOT_ACTUAL_RUN_OBSERVATION",
+  "textPathsConditionalOnReachedStage": [
+    "receipts/source-identity.json",
+    "receipts/dispatch-plan.json",
+    "receipts/preflight-memory.json",
+    "receipts/minimal-environment.json",
+    "receipts/inherited-candidate-consumed-identity.json",
+    "receipts/inherited-closed-assets.json",
+    "receipts/inputs-before.json",
+    "receipts/consumed-before-test.json",
+    "receipts/owned-device-intent.json",
+    "receipts/owned-device.json",
+    "receipts/owned-device-resources.jsonl",
+    "receipts/consumed-after-test.json",
+    "receipts/fixed-staged-after.json",
+    "receipts/inputs-after.json",
+    "receipts/inputs-after-failure.json",
+    "receipts/cleanup.json",
+    "receipts/summary.json",
+    "Package.swift",
+    "Package.resolved",
+    "SourcePackages/workspace-state.json",
+    "resolver-network-denied.sb",
+    "Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift",
+    "Tests/SwiptermSimulatorTests/Resources/README.md"
+  ]
+}

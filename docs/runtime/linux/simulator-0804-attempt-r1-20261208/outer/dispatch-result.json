@@ -1,0 +1,62 @@
+{
+  "automaticRetry": false,
+  "elapsedSeconds": 5.595564875,
+  "exitCode": 1,
+  "finishedUTC": "2026-12-08T21:41:21.376964+00:00",
+  "innerOutcome": {
+    "cleanup": {
+      "complete": true,
+      "delete_erase_or_restart_requested": false,
+      "device_creation_attempted": false,
+      "errors": [],
+      "finished_at": "2026-12-08T21:41:21.341823+00:00",
+      "observed_owned_identities": [
+        {
+          "command": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -scheme HanlinLinuxSimulatorPOC-Package -clonedSourcePackagesDirPath /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/SourcePackages -packageCachePath /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/PackageCache -skipPackageUpdates -derivedDataPath /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/DerivedData",
+          "pgid": 67080,
+          "pid": 67080,
+          "ppid": 67056,
+          "rss_bytes": 9355264,
+          "started": "Tue Dec 8 22:41:16 2026"
+        },
+        {
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -vfsoverlay /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/tmp/TemporaryDirectory.pqSJBu/vfs.yaml -L /Applications/Xcode.app/Contents/SharedFrameworks/SwiftPM.framework/SharedSupport/ManifestAPI -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/SharedFrameworks/SwiftPM.framework/SharedSupport/ManifestAPI -target arm64-apple-macos14.0 -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -swift-version 6 -I /Applications/Xcode.app/Contents/SharedFrameworks/SwiftPM.framework/SharedSupport/ManifestAPI -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -package-description-version 6.2.0 -module-cache-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/swift-cache -Xfrontend -serialize-diagnostics-path -Xfrontend /Users/m1/Library/Caches/org.swift.swiftpm/manifests/ManifestLoading/hanlin-linux-sim-0804-ff770f81.dia /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/Package.swift -o /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/tmp/TemporaryDirectory.oyKm21/hanlin-linux-sim-0804-ff770f81-manifest",
+          "pgid": 67084,
+          "pid": 67084,
+          "ppid": 67080,
+          "rss_bytes": 7323648,
+          "started": "Tue Dec 8 22:41:17 2026"
+        },
+        {
+          "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/Package.swift -target arm64-apple-macos14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -I /Applications/Xcode.app/Contents/SharedFrameworks/SwiftPM.framework/SharedSupport/ManifestAPI -vfsoverlay /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/tmp/TemporaryDirectory.pqSJBu/vfs.yaml -module-cache-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/swift-cache -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.2.0 -new-driver-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -serialize-diagnostics-path /Users/m1/Library/Caches/org.swift.swiftpm/manifests/ManifestLoading/hanlin-linux-sim-0804-ff770f81.dia -empty-abi-descriptor -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.0 -target-sdk-name macosx27.0 -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -external-plugin-path /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.tXf2fG/Package-1.o",
+          "pgid": 67088,
+          "pid": 67088,
+          "ppid": 67084,
+          "rss_bytes": 248889344,
+          "started": "Tue Dec 8 22:41:17 2026"
+        }
+      ],
+      "other_devices_targeted": false,
+      "owned_udid": null,
+      "remaining_matching_identities": [],
+      "started_at": "2026-12-08T21:41:21.303266+00:00"
+    },
+    "duration_seconds": 5.520982624999999,
+    "error": "RuntimeError: original-resolver failed: exit=74, timed_out=False; see /Users/m1/builds/hanlin-linux-sim-0804-ff770f81/receipts",
+    "executed_test": null,
+    "failed_phase": "network-denied-original-resolver",
+    "owned_device": null,
+    "status": "FAILED"
+  },
+  "innerSummarySHA256": "c89d0c74f78ccb2a1481f06fc7541f8ba20d0153c3495eff4d3b9fe2417d1229",
+  "outerTimedOut": false,
+  "ownedLeaderReaped": true,
+  "ownedPID": 67056,
+  "schema": 1,
+  "signalsSent": [],
+  "sourceSHA256After": "2ceeae831875cba217a9eff9559520ed1ea104d6cdc1bec738f8e551e1806f07",
+  "specSHA256After": "6d8eeca65095d90092dde7413367dd1801f10ba1e12fbb5ea753bce42700a3cd",
+  "startedUTC": "2026-12-08T21:41:15.781247+00:00",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutSHA256": "f5503ab9ff83f8d13fc405afb296bba63c4b1ea7ce77d56e57c7fe5fba2fc086"
+}
