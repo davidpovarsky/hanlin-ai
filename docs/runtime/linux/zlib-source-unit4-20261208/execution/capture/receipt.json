@@ -1,0 +1,148 @@
+{
+  "archiveGitRevisionAsserted": false,
+  "archiveGlobalPAXCommentObserved": null,
+  "archiveMembersExtracted": 0,
+  "controllerCommit": "06b49894a03d2e3c9d6c217abd531963bb96a702",
+  "controllerSHA256": "5c864cc069743013c236289a466452d7e0c1bc855bbf057adfa74faf931a08c5",
+  "distributionAllowed": false,
+  "elapsedSeconds": 1.610221917,
+  "expandedBytesIncludingHeadersAndPadding": 3840000,
+  "finalStorageObservation": {
+    "allocatedBytes": 1708032,
+    "logicalBytes": 1690557
+  },
+  "finishedUTC": "2026-12-08T21:38:22.007746+00:00",
+  "freeDiskBytesBefore": 42018258944,
+  "gzipStreamCRCAndLengthChecked": true,
+  "http": {
+    "entityBytesOnlyNotHTTPFraming": true,
+    "omittedHeaderNames": [
+      "Accept-Ranges",
+      "Connection",
+      "Server",
+      "Strict-Transport-Security",
+      "X-Content-Type-Options",
+      "X-Frame-Options"
+    ],
+    "reason": "OK",
+    "redirectsFollowed": 0,
+    "safeHeaders": [
+      [
+        "Date",
+        "Tue, 08 Dec 2026 21:38:21 GMT"
+      ],
+      [
+        "Last-Modified",
+        "Thu, 05 Nov 2026 04:32:10 GMT"
+      ],
+      [
+        "ETag",
+        "\"4401fb6-16ff44-65f7ffa97c680\""
+      ],
+      [
+        "Content-Length",
+        "1507140"
+      ],
+      [
+        "Content-Type",
+        "application/x-gzip"
+      ]
+    ],
+    "status": 200
+  },
+  "inventoryBytes": 60067,
+  "linksRecordedWithoutFollowing": 0,
+  "logicalMemberCount": 302,
+  "maximumRequests": 1,
+  "nativeExecutions": 0,
+  "noticeBytes": 114679,
+  "noticeFiles": [
+    {
+      "archivePath": "zlib-1.4/LICENSE",
+      "bytes": 1002,
+      "retainedPath": "notice-text/0000.txt",
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+    },
+    {
+      "archivePath": "zlib-1.4/contrib/minizip/LICENSE.Info-Zip",
+      "bytes": 3509,
+      "retainedPath": "notice-text/0001.txt",
+      "sha256": "fc686023047ce5ce3a18a9b8a777156f0e475929d3de06bac279f3c025d2b2ca"
+    },
+    {
+      "archivePath": "zlib-1.4/README",
+      "bytes": 5287,
+      "retainedPath": "notice-text/0002.txt",
+      "sha256": "5ba0fa00469b780503932c2967d34b857a15ba2354f4f86d6c747bc6646acb65"
+    },
+    {
+      "archivePath": "zlib-1.4/zlib.h",
+      "bytes": 104881,
+      "retainedPath": "notice-text/0003.txt",
+      "sha256": "2c404dcaa08709c2a129aea18f3dad4fb5acc5cb52ef12b6223bf8e78c195801"
+    }
+  ],
+  "noticeInventoryComplete": false,
+  "noticeSelectionScope": "LICENSE/COPYING/NOTICE/COPYRIGHT basenames and root README/zlib.h; candidate text, not legal clearance",
+  "opensslVersion": "LibreSSL 2.8.3",
+  "outputCreatedByThisInvocation": true,
+  "packageInstallations": 0,
+  "peakStageStorageObservation": {
+    "allocatedBytes": 5550080,
+    "logicalBytes": 5530557
+  },
+  "physicalTar": {
+    "extensionHeaderCount": 0,
+    "physicalHeaderCountIncludingExtensions": 302
+  },
+  "planSHA256": "dd700bfe62745adc7576aa5a69636cb648f645950ce084763d5afabc4870a75f",
+  "preexistingMemberComparisons": 0,
+  "productAcceptance": false,
+  "pythonVersion": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "qualifiedArchive": {
+    "bytes": 1507140,
+    "filename": "zlib-1.4.tar.gz",
+    "privatePath": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/zlib-1.4.tar.gz",
+    "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+    "sha512": "13f02285da85956ff722d814695b96807aff7a511ebf4b6d98cf708c353920666093cc18b6653cd7992c8e75c103f7b4baf2de3a105c2db9dcd62bab2c940859"
+  },
+  "receivedBodyIdentity": {
+    "bytes": 1507140,
+    "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+    "sha512": "13f02285da85956ff722d814695b96807aff7a511ebf4b6d98cf708c353920666093cc18b6653cd7992c8e75c103f7b4baf2de3a105c2db9dcd62bab2c940859"
+  },
+  "recipeArchiveSHA512Verified": true,
+  "referenceAuthentication": {
+    "aportsRevision": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+    "exactRecipeSHA256": "f03e134596ecd53717a25715fd7b7616a0ad42a151246ee9c2a06242370ec51b",
+    "literalSubstitution": {
+      "pkgver": "1.4",
+      "resultURL": "https://zlib.net/fossils/zlib-1.4.tar.gz"
+    },
+    "officialRecipeResponseSHA256": "8128e1956f1a2c3904a8a10c52609455fb7dbbb1de9e7d51b53b803ceeac50e6",
+    "recipeGitBlobID": "0a564069962027b16ec48ec2efd4747623be2642",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "1.4"
+  },
+  "requestCount": 1,
+  "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+  "requestFinishedUTC": "2026-12-08T21:38:21.959654+00:00",
+  "requestStartedUTC": "2026-12-08T21:38:20.632482+00:00",
+  "responseBodyComplete": true,
+  "retries": 0,
+  "schema": 1,
+  "signatureVerified": false,
+  "sourceCustodyQualified": true,
+  "sourceGitRevision": null,
+  "sourceVersion": "1.4",
+  "startedUTC": "2026-12-08T21:38:20.397538+00:00",
+  "status": "ORIGINAL_ZLIB_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+  "substitutions": 0,
+  "unit": "UNIT4_ZLIB_ORIGINAL_SOURCE",
+  "url": "https://zlib.net/fossils/zlib-1.4.tar.gz",
+  "workElapsedSeconds": 1.609905834,
+  "workFinishedUTC": "2026-12-08T21:38:22.007428+00:00"
+}

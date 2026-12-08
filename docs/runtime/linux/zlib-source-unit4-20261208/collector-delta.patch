@@ -1,0 +1,245 @@
+--- reviewed-unit3/collect_apk_tools_source.py
++++ proposed-unit4/collect_zlib_source.py
+@@ -21,25 +21,27 @@
+ 
+ 
+ REPO = Path('/Users/m1/builds/hanlin-linux-ci-controls-ff770f81')
+-PREFIX = 'docs/runtime/linux/apk-tools-source-unit3-20261208'
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-apk-tools-source-ff770f81-r1')
+-REFERENCE = 'fe523a7b137c0f84faa3c6e42e0fc3b23a4220a4'
+-REF_PREFIX = 'docs/runtime/linux/functional-compatibility-source-20261208/cli-references/'
+-URL = 'https://gitlab.alpinelinux.org/alpine/apk-tools/-/archive/v3.0.11/apk-tools-v3.0.11.tar.gz'
+-HTTP_PATH = '/alpine/apk-tools/-/archive/v3.0.11/apk-tools-v3.0.11.tar.gz'
+-ARCHIVE_NAME = 'apk-tools-v3.0.11.tar.gz'
+-ROOT_NAME = 'apk-tools-v3.0.11'
+-ORIGINAL_REVISION = '06d2fcf249ff45257f695d422c00aca108c4fb23'
+-APORTS_REVISION = '2352a603e541c6c9f08c6099c8c101178779fb7d'
+-EXPECTED_SHA512 = '2da8d8057f88363665732ec8091bb76fc4d6f032a1b9d8931e9c9cb18ea447da5ae9be88dfc2be1654639c897b3d5578d4eabdcf4e26baf72f3146798786b99b'
++PREFIX = 'docs/runtime/linux/zlib-source-unit4-20261208'
++OUTPUT = Path('/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1')
++REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
++PROPOSAL_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
++REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/37-zlib-main/'
++PROPOSAL_PATH = 'docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/next-unit-proposal.json'
++URL = 'https://zlib.net/fossils/zlib-1.4.tar.gz'
++HTTP_PATH = '/fossils/zlib-1.4.tar.gz'
++ARCHIVE_NAME = 'zlib-1.4.tar.gz'
++ROOT_NAME = 'zlib-1.4'
++ORIGINAL_VERSION = '1.4'
++APORTS_REVISION = 'b2950bb0ed4be3c96c018350a4d1848316bf211c'
++EXPECTED_SHA512 = '13f02285da85956ff722d814695b96807aff7a511ebf4b6d98cf708c353920666093cc18b6653cd7992c8e75c103f7b4baf2de3a105c2db9dcd62bab2c940859'
+ MIB = 1024 * 1024
+-COMPRESSED_CAP = 32 * MIB
+-EXPANDED_CAP = 128 * MIB
+-STORAGE_CAP = 192 * MIB
++COMPRESSED_CAP = 8 * MIB
++EXPANDED_CAP = 64 * MIB
++STORAGE_CAP = 96 * MIB
+ METADATA_CAP = 8 * MIB
+ NOTICE_CAP = 4 * MIB
+ NOTICE_FILE_CAP = 256 * 1024
+-MAX_MEMBERS = 20000
++MAX_MEMBERS = 10000
+ MAX_NOTICE_FILES = 32
+ TOTAL_SECONDS = 600
+ WORK_SECONDS = 570
+@@ -183,13 +185,11 @@
+     return {'physicalHeaderCountIncludingExtensions': count, 'extensionHeaderCount': special}
+ 
+ 
+-def inspect_archive(archive, expected_members, receipt):
+-    expected = {r['memberPath']: r for r in expected_members}
+-    require(len(expected) == len(expected_members) == 21, 'reference member set changed')
+-    names, links, matched, notices = set(), set(), set(), []
++def inspect_archive(archive, receipt):
++    names, links, notices = set(), set(), []
+     notice_total, inventory_bytes, logical_count = 0, 0, 0
+     # The only expanded file is anonymous/temporary tar storage; no member is extracted.
+-    with tempfile.TemporaryFile(prefix='.unit3-expanded-', dir=OUTPUT) as expanded:
++    with tempfile.TemporaryFile(prefix='.unit4-expanded-', dir=OUTPUT) as expanded:
+         count = 0
+         with archive.open('rb') as raw, gzip.GzipFile(fileobj=raw, mode='rb') as zipped:
+             while True:
+@@ -224,8 +224,9 @@
+                     if member.isfile():
+                         h, consumed = hashlib.sha256(), 0
+                         basename = PurePosixPath(name).name.upper()
+-                        is_notice = any(basename == p or basename.startswith(p + '.')
+-                                        for p in ('LICENSE', 'COPYING', 'NOTICE'))
++                        is_notice = (any(basename == p or basename.startswith(p + '.')
++                                         for p in ('LICENSE', 'COPYING', 'NOTICE', 'COPYRIGHT'))
++                                     or name in (ROOT_NAME + '/README', ROOT_NAME + '/zlib.h'))
+                         require(not is_notice or member.size <= NOTICE_FILE_CAP, 'notice per-file cap exceeded')
+                         notice = bytearray() if is_notice else None
+                         with tar.extractfile(member) as payload:
+@@ -240,12 +241,6 @@
+                                     notice.extend(block)
+                         require(consumed == member.size, 'member payload length mismatch')
+                         row['sha256'] = h.hexdigest()
+-                        if name in expected:
+-                            required = expected[name]
+-                            require(consumed == required['bytes'] and row['sha256'] == required['sha256'],
+-                                    'retained exact-revision source mismatch: ' + name)
+-                            matched.add(name)
+-                            row['matchesRetainedOriginalSource'] = True
+                         if notice is not None:
+                             require(len(notices) < MAX_NOTICE_FILES and notice_total + len(notice) <= NOTICE_CAP,
+                                     'aggregate notice retention cap exceeded')
+@@ -270,52 +265,81 @@
+                     require(inventory_bytes + len(line) <= METADATA_CAP, 'inventory output cap exceeded')
+                     inventory.write(line)
+                     inventory_bytes += len(line)
+-                comment = tar.pax_headers.get('comment')
+-                require(comment is None or comment == ORIGINAL_REVISION, 'archive Git revision comment mismatch')
+-                receipt['archiveGlobalPAXCommitComment'] = comment
++                receipt['archiveGlobalPAXCommentObserved'] = tar.pax_headers.get('comment')
++                receipt['archiveGitRevisionAsserted'] = False
+         for name in names:
+             require(not any(str(parent) in links for parent in PurePosixPath(name).parents),
+                     'archive path is nested below a link')
+-        require(matched == set(expected), 'retained original reference members missing from archive')
+-        receipt.update({'logicalMemberCount': logical_count, 'retainedOriginalMembersMatched': len(matched),
++        require(notices, 'no original notice/header candidates found in qualified release archive')
++        receipt.update({'logicalMemberCount': logical_count, 'preexistingMemberComparisons': 0,
++                        'noticeInventoryComplete': False,
++                        'noticeSelectionScope': 'LICENSE/COPYING/NOTICE/COPYRIGHT basenames and root README/zlib.h; candidate text, not legal clearance',
+                         'linksRecordedWithoutFollowing': len(links), 'noticeFiles': notices,
+                         'noticeBytes': notice_total, 'inventoryBytes': inventory_bytes,
+                         'peakStageStorageObservation': storage_observation(expanded)})
+ 
+ 
+ def authenticate_references(bindings):
+-    docs = {r['path']: read_blob(REFERENCE, r['path'], r) for r in bindings['documents']}
+-    proposal = json.loads(docs['docs/runtime/linux/apk-source-recovery-proposal-20261208/proposal.json'])
+-    unit = proposal['thirdKnownArchiveCandidate']
+-    require(unit['url'] == URL and unit['expectedSHA512FromExactRecipe'] == EXPECTED_SHA512
+-            and unit['alreadyRetainedOriginalSourceRevision'] == ORIGINAL_REVISION,
+-            'frozen proposal UNIT3 identity mismatch')
+-    recipe = docs[REF_PREFIX + 'apk-tools.APKBUILD']
+-    api = json.loads(docs[REF_PREFIX + 'apk-tools.APKBUILD.api.json'])
+-    api_receipt = json.loads(docs[REF_PREFIX + 'apk-tools-aports-reference.json'])
++    expected_paths = {REF_PREFIX + name for name in
++                      ('APKBUILD', 'response.body', 'response-receipt.json',
++                       'request.json', 'authenticated-source.json', 'lexical-declarations.json')}
++    expected_paths.add(PROPOSAL_PATH)
++    require(len(bindings['documents']) == len(expected_paths) and
++            {row['path'] for row in bindings['documents']} == expected_paths,
++            'fixed original reference document set mismatch')
++    docs = {}
++    for row in bindings['documents']:
++        revision = PROPOSAL_REFERENCE if row['path'] == PROPOSAL_PATH else REFERENCE
++        require(row['gitCommit'] == revision, 'fixed reference commit mismatch')
++        docs[row['path']] = read_blob(revision, row['path'], row)
++    proposal = json.loads(docs[PROPOSAL_PATH])
++    require(proposal['url'] == URL and proposal['declaredSHA512'] == EXPECTED_SHA512
++            and proposal['aportsCommit'] == APORTS_REVISION
++            and proposal['literalExpansion']['pkgver'] == ORIGINAL_VERSION,
++            'frozen original zlib proposal identity mismatch')
++    recipe = docs[REF_PREFIX + 'APKBUILD']
++    api_bytes = docs[REF_PREFIX + 'response.body']
++    api = json.loads(api_bytes)
++    response = json.loads(docs[REF_PREFIX + 'response-receipt.json'])
++    request = json.loads(docs[REF_PREFIX + 'request.json'])
++    auth = json.loads(docs[REF_PREFIX + 'authenticated-source.json'])
++    lexical = json.loads(docs[REF_PREFIX + 'lexical-declarations.json'])
+     require(api['ref'] == api['commit_id'] == APORTS_REVISION, 'aports API revision mismatch')
+-    require(api['file_path'] == 'main/apk-tools/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')
++    require(api['file_path'] == 'main/zlib/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')
+     require(base64.b64decode(api['content'], validate=True) == recipe, 'recipe API bytes mismatch')
+     require(api['content_sha256'] == sha(recipe) and api['blob_id'] == git_blob(recipe)
+             and api['size'] == len(recipe), 'recipe API content identity mismatch')
+-    require(api_receipt['httpStatus'] == 200 and api_receipt['sourceRevision'] == APORTS_REVISION
+-            and api_receipt['sha256'] == sha(recipe), 'retained recipe receipt mismatch')
++    require(response['httpStatus'] == 200 and response['responseBodyComplete'] is True
++            and response['status'] == 'AUTHENTICATED_EXACT_RECIPE_CONTENT'
++            and response['responseBodySHA256'] == sha(api_bytes)
++            and response['decodedRecipeSHA256'] == sha(recipe)
++            and response['decodedRecipeBytes'] == len(recipe), 'retained response binding mismatch')
++    require(request['expectedAportsCommit'] == APORTS_REVISION
++            and request['expectedPath'] == 'main/zlib/APKBUILD'
++            and request['url'] == response['responseURL'], 'original request binding mismatch')
++    require(auth['ref'] == auth['commit_id'] == APORTS_REVISION
++            and auth['computedGitBlob'] == git_blob(recipe)
++            and auth['decodedSHA256'] == sha(recipe), 'original authenticated source receipt mismatch')
+     text = recipe.decode('utf-8')
+-    require('\npkgver=3.0.11\n' in text, 'recipe version mismatch')
+-    require('source="https://gitlab.alpinelinux.org/alpine/apk-tools/-/archive/v$pkgver/apk-tools-v$pkgver.tar.gz\n' in text,
+-            'exact recipe archive URL expression missing')
+-    require(EXPECTED_SHA512 + '  ' + ARCHIVE_NAME in text, 'exact recipe archive SHA512 missing')
+-    tag_bytes = docs[REF_PREFIX + 'tag.body']
+-    tag = json.loads(tag_bytes)
+-    tag_receipt = json.loads(docs[REF_PREFIX + 'tag-receipt.json'])
+-    require(tag['name'] == 'v3.0.11' and tag['commit']['id'] == ORIGINAL_REVISION, 'retained source tag mismatch')
+-    require(tag_receipt['status'] == 200 and tag_receipt['sha256'] == sha(tag_bytes)
+-            and tag_receipt['json'] == tag, 'retained tag receipt mismatch')
+-    for row in bindings['members']:
+-        read_blob(REFERENCE, row['canonicalPath'], row)
++    require(text.splitlines().count('pkgver=1.4') == 1
++            and text.splitlines().count('source="https://zlib.net/fossils/zlib-$pkgver.tar.gz"') == 1,
++            'exact sole literal version/source statements missing')
++    declarations = lexical['declarations']
++    require([d['literalValueIfUnambiguous'] for d in declarations if d['name'] == 'pkgver'] == ['1.4'],
++            'ambiguous version declaration')
++    source = [d for d in declarations if d['name'] == 'source']
++    require(len(source) == 1 and source[0]['rawAssignmentOrFirstLine'] ==
++            'source="https://zlib.net/fossils/zlib-$pkgver.tar.gz"', 'ambiguous source declaration')
++    sums = [d['literalValueIfUnambiguous'] for d in declarations if d['name'] == 'sha512sums']
++    require(len(sums) == 1 and sums[0].strip() == EXPECTED_SHA512 + '  ' + ARCHIVE_NAME
++            and EXPECTED_SHA512 + '  ' + ARCHIVE_NAME in text, 'exact sole archive checksum mismatch')
++    require(proposal['exactRecipe']['sha256'] == sha(recipe)
++            and proposal['exactRecipe']['gitBlob'] == git_blob(recipe), 'proposal recipe identity mismatch')
+     return {'exactRecipeSHA256': sha(recipe), 'recipeGitBlobID': git_blob(recipe),
+-            'aportsRevision': APORTS_REVISION, 'originalRevision': ORIGINAL_REVISION,
+-            'retainedTagBodySHA256': sha(tag_bytes), 'referenceMembers': len(bindings['members']),
++            'aportsRevision': APORTS_REVISION, 'sourceVersion': ORIGINAL_VERSION,
++            'officialRecipeResponseSHA256': sha(api_bytes), 'referenceDocuments': len(docs),
++            'literalSubstitution': {'pkgver': ORIGINAL_VERSION, 'resultURL': URL},
++            'shellEvaluated': False, 'sourceGitRevisionAsserted': False,
+             'signatureVerificationPerformed': False}
+ 
+ 
+@@ -333,7 +357,7 @@
+     write_json(OUTPUT / 'reference-bindings.json', bindings)
+     receipt['freeDiskBytesBefore'] = free
+     raw = OUTPUT / 'response-body.bin'
+-    connection = http.client.HTTPSConnection('gitlab.alpinelinux.org', timeout=REQUEST_SECONDS,
++    connection = http.client.HTTPSConnection('zlib.net', timeout=REQUEST_SECONDS,
+                                             context=ssl.create_default_context())
+     request_deadline = min(deadline, time.monotonic() + REQUEST_SECONDS)
+     signal.setitimer(signal.ITIMER_REAL, max(0.001, request_deadline - time.monotonic()))
+@@ -387,9 +411,9 @@
+     raw.rename(archive)
+     receipt['qualifiedArchive'] = dict(identity, filename=ARCHIVE_NAME, privatePath=str(archive))
+     receipt['recipeArchiveSHA512Verified'] = True
+-    inspect_archive(archive, bindings['members'], receipt)
++    inspect_archive(archive, receipt)
+     receipt['sourceCustodyQualified'] = True
+-    receipt['status'] = 'ORIGINAL_ARCHIVE_RECIPE_SHA512_AND_RETAINED_SOURCE_VERIFIED'
++    receipt['status'] = 'ORIGINAL_ZLIB_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
+ 
+ 
+ def main():
+@@ -401,9 +425,10 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT3_APK_TOOLS_ORIGINAL_SOURCE', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT4_ZLIB_ORIGINAL_SOURCE', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+-               'sourceCustodyQualified': False, 'sourceRevision': ORIGINAL_REVISION,
++               'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
++               'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,
+                'productAcceptance': False, 'distributionAllowed': False, 'signatureVerified': False,
+                'packageInstallations': 0, 'nativeExecutions': 0, 'archiveMembersExtracted': 0,
+                'url': URL, 'maximumRequests': 1, 'retries': 0, 'substitutions': 0,
+@@ -420,8 +445,8 @@
+                 'controller HEAD mismatch')
+         require(not git('status', '--porcelain').strip(), 'controller worktree is not clean')
+         script = Path(__file__).resolve()
+-        require(script == REPO / PREFIX / 'collect_apk_tools_source.py', 'unexpected controller path')
+-        for name in ('collect_apk_tools_source.py', 'plan.json', 'reference-bindings.json'):
++        require(script == REPO / PREFIX / 'collect_zlib_source.py', 'unexpected controller path')
++        for name in ('collect_zlib_source.py', 'plan.json', 'reference-bindings.json'):
+             actual = (script.parent / name).read_bytes()
+             committed = git('cat-file', 'blob', args.expected_commit + ':' + PREFIX + '/' + name)
+             require(actual == committed, 'frozen controller input changed: ' + name)
