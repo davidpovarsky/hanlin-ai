@@ -1,0 +1,22 @@
+{
+  "scope": "One public installed xcodebuild -help metadata query only",
+  "argv": [
+    "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+    "-help"
+  ],
+  "uid": 501,
+  "startedUTC": "2026-12-08T14:20:47.037388+00:00",
+  "seconds": 0.645357917,
+  "pid": 18026,
+  "returncode": 0,
+  "groupState": "ABSENT_ESRCH",
+  "signals": [],
+  "failure": null,
+  "stdoutBytes": 0,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrBytes": 24922,
+  "stderrSHA256": "064a5601e8bcf52832de994a2e0e7764208f6bb5ecb03b4139724d8a505366da",
+  "resolve": false,
+  "productBuild": false,
+  "tests": false
+}

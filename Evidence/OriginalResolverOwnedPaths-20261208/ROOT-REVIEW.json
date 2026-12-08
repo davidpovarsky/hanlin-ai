@@ -1,0 +1,25 @@
+{
+  "owner": "/root",
+  "utc": "2026-12-08T14:46:41.030198+00:00",
+  "status": "EXACT_ORIGINAL_RESOLVER_OPTIN_SOURCE_ACCEPTED",
+  "baseCommit": "b5b0d4a754c5fd633e9fd640382f403cb41e226e",
+  "productionPath": "Scripts/CI/IntegrationValidation/resolve_skill_format_app.sh",
+  "originalSHA256": "52eeb197b29c8ea6af5fd83b8fcb33b1a60cc1c94738be72c0a79a2b5a452561",
+  "candidateSHA256": "160d1b468b170196b663466a34316fa8578730339b6f839bc5cb2480b9946568",
+  "preservedProductionGitMode": "100644",
+  "rootIndependentSingleInsertionReverse": true,
+  "originalTryTimeoutValidationCleanupASTUnchanged": true,
+  "sourceTestsRead": 7,
+  "testsRerunByRoot": 0,
+  "originalResultSHA256": "fea1e953ee2fd83b1dd9afa334cd7eb05110b7fd4b6cba9d497405116d9ea268",
+  "peerSHA256": "87ae58ff52a69b7829afa3629fa8033b65b01ed5a3213fddee57938ef79b11d7",
+  "scope": "Original script opt-in only; no native source advancement/resolve/cache mutation or complete filesystem/process isolation claim.",
+  "remainingGate": "Native cache placement and Git helper ownership/lifecycle must be qualified before actual resolver acceptance.",
+  "rawProducerWhitespaceDiagnostic": {
+    "fullCachedDiffCheckReturncode": 2,
+    "fullCachedDiffCheckStdout": "Evidence/OriginalResolverOwnedPaths-20261208/primary-cache/xcodebuild-help.stderr:215: new blank line at EOF.\n",
+    "productionAndAuthoredDocumentsDiffCheckReturncode": 0,
+    "rawOutputSHA256": "064a5601e8bcf52832de994a2e0e7764208f6bb5ecb03b4139724d8a505366da",
+    "decision": "Preserve the exact installed Xcode help including its final blank line. No source test, input or producer output was altered to suppress this whitespace diagnostic. Full cached whitespace check is not claimed PASS."
+  }
+}

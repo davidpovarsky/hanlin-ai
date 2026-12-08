@@ -1,0 +1,12 @@
+test_exact_original_remainder_preflight_timeout_and_assertions (test_original_resolver_optin.OriginalResolverOwnedPathsTests.test_exact_original_remainder_preflight_timeout_and_assertions) ... ok
+test_explicit_zero_keeps_original_command_and_environment (test_original_resolver_optin.OriginalResolverOwnedPathsTests.test_explicit_zero_keeps_original_command_and_environment) ... ok
+test_invalid_flags_raise_before_execution_nodes (test_original_resolver_optin.OriginalResolverOwnedPathsTests.test_invalid_flags_raise_before_execution_nodes) ... ok
+test_only_opt_in_replaces_two_task_local_environment_values (test_original_resolver_optin.OriginalResolverOwnedPathsTests.test_only_opt_in_replaces_two_task_local_environment_values) ... ok
+test_opt_in_adds_exact_public_pairs_with_space_preserved (test_original_resolver_optin.OriginalResolverOwnedPathsTests.test_opt_in_adds_exact_public_pairs_with_space_preserved) ... ok
+test_relative_temp_is_rejected_only_when_opted_in (test_original_resolver_optin.OriginalResolverOwnedPathsTests.test_relative_temp_is_rejected_only_when_opted_in) ... ok
+test_unset_opt_in_keeps_original_command_and_environment (test_original_resolver_optin.OriginalResolverOwnedPathsTests.test_unset_opt_in_keeps_original_command_and_environment) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.029s
+
+OK

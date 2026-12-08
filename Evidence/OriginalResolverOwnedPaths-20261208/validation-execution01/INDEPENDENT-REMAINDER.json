@@ -1,0 +1,18 @@
+{
+  "scope": "Independent patch utility reverses source delta on a new private copy; no resolver or Mac action",
+  "argv": [
+    "/usr/bin/patch",
+    "--batch",
+    "--reverse",
+    "-p1",
+    "-i",
+    "/workspace/scratch/b920b214c89e/shortcuts_resolver_cache_optin_source02/ORIGINAL-TO02.patch"
+  ],
+  "returncode": 0,
+  "seconds": 0.0025470530017628334,
+  "restoredSHA256": "52eeb197b29c8ea6af5fd83b8fcb33b1a60cc1c94738be72c0a79a2b5a452561",
+  "originalSHA256": "52eeb197b29c8ea6af5fd83b8fcb33b1a60cc1c94738be72c0a79a2b5a452561",
+  "byteIdentical": true,
+  "originalCandidateUnchangedSHA256": "160d1b468b170196b663466a34316fa8578730339b6f839bc5cb2480b9946568",
+  "nativeRun": false
+}

@@ -1,0 +1,59 @@
+{
+  "status": "SOURCE_ONLY_CANDIDATE_AND_VALIDATION_PLAN_NOT_RUN",
+  "owner": "/root/shortcuts_source",
+  "baseCommit": "85f65dcc13da3810dc8bd59d1b9fc8ecc9afd005",
+  "originalSHA256": "52eeb197b29c8ea6af5fd83b8fcb33b1a60cc1c94738be72c0a79a2b5a452561",
+  "candidateSHA256": "160d1b468b170196b663466a34316fa8578730339b6f839bc5cb2480b9946568",
+  "modifiedProductPaths": [
+    "Scripts/CI/IntegrationValidation/resolve_skill_format_app.sh"
+  ],
+  "behavior": {
+    "optIn": "HANLIN_RESOLVE_OWNED_PATHS=1",
+    "default": "Unset or0 retains the original argv and environment; original preflight branch unchanged",
+    "invalidFlag": "Reject values other than0/1 before resolver child",
+    "absoluteRoot": "Requires absolute existing task-owned RUNNER_TEMP provided by already-reviewed control",
+    "publicFlags": [
+      "-packageCachePath RUNNER_TEMP/skill-format-app-package-cache",
+      "-derivedDataPath RUNNER_TEMP/skill-format-app-derived-data"
+    ],
+    "documentedSourceHooks": [
+      "SWIFTPM_MODULECACHE_OVERRIDE=RUNNER_TEMP/skill-format-app-module-cache",
+      "TMPDIR=RUNNER_TEMP"
+    ],
+    "innerTimeoutSeconds": 900,
+    "originalResolutionAndPinValidationBodyUnchanged": true,
+    "HOMEChanged": false,
+    "resolverWrapperOrEngineAdded": false
+  },
+  "evidence": {
+    "actualXcode27_2Help": "primary-cache/xcodebuild-help.stderr",
+    "helpSHA256": "064a5601e8bcf52832de994a2e0e7764208f6bb5ecb03b4139724d8a505366da",
+    "actualHelpReceipt": "primary-cache/INSTALLED-HELP.json",
+    "moduleHook": "https://github.com/swiftlang/swift-package-manager/blob/3954ab30a083fa557eb604dc844dcff7c189b07f/Sources/PackageLoading/ManifestLoader.swift",
+    "tmpHook": "https://github.com/swiftlang/swift-tools-support-core/blob/838255cf5392012305171dc5a8826b00fe708419/Sources/TSCBasic/FileSystem.swift",
+    "sharedCacheScope": "https://github.com/swiftlang/swift-package-manager/blob/3954ab30a083fa557eb604dc844dcff7c189b07f/Sources/Workspace/Workspace+Configuration.swift",
+    "ApplePerUserCache": "https://developer.apple.com/documentation/xcode-release-notes/xcode-12_5-release-notes"
+  },
+  "focusedValidationPlan": {
+    "sourceOnly": true,
+    "noXcodeBuildOrResolve": true,
+    "method": "Execute only the actual original/candidate inline AST configuration block with controlled environment dictionaries; do not copy resolver logic or invoke child commands. Compare remaining original inline AST and shell preflight byte-for-byte.",
+    "cases": [
+      "Unset opt-in produces identical original argv and leaves all environment entries unchanged.",
+      "Explicit0 produces identical original argv and environment.",
+      "Explicit1 with absolute temporary root including a space adds exactly two public option/value pairs and the two source-documented task-local env paths.",
+      "Pre-existing module-cache/TMPDIR overrides are replaced only in opt-in1; HOME and unrelated variables unchanged.",
+      "Invalid flag fails before a resolver invocation can be constructed for execution.",
+      "Relative RUNNER_TEMP fails on opt-in1.",
+      "Original preflight prefix, actual subprocess.run900, pin validation and cleanup blocks remain unchanged."
+    ],
+    "status": "NOT_RUN_PENDING_ROOT_SOURCE_REVIEW"
+  },
+  "acceptanceLimits": [
+    "Actual27.2 help establishes CLI availability, not observed applied cache paths for the full graph.",
+    "SwiftPM source version is not asserted to equal the installed Xcode implementation.",
+    "Future original resolver run must retain actual argv/cache locations; no complete OS-filesystem isolation claim.",
+    "Existing4004 compiler observer does not establish escaped Git helper closure; independent source trace is still an admission blocker.",
+    "Frozen85/S1/S2 remain immutable. No new commit, source checkout update, Mac copy, cache creation or resolve has been authorized."
+  ]
+}
