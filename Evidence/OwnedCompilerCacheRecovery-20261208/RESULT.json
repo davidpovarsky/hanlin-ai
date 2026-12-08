@@ -1,0 +1,70 @@
+{
+  "atUTC": "2026-12-08T05:55:41.609364+00:00",
+  "status": "COMPLETED_EXACT_OWN_REGENERABLE_CACHE_RETIREMENT",
+  "owner": "/root",
+  "planSHA256": "3727fe2f22934da0d5fe08f13b4659b2a139aa4b948baf52ae325ff8d0dcbc0e",
+  "removed": [
+    {
+      "path": "/Users/m1/builds/hanlin-shortcuts-presentation-3be487f3/native-runtime-attempt01/build/out/SDKExplicitPrecompiledModules",
+      "allocatedBytes": 89911296,
+      "absent": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-shortcuts-presentation-3be487f3/native-runtime-attempt01/build/out/ModuleCache.noindex",
+      "allocatedBytes": 17920000,
+      "absent": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-shortcuts-presentation-3be487f3/native-runtime-attempt01/xcode-derived/SDKExplicitPrecompiledModules",
+      "allocatedBytes": 89915392,
+      "absent": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-shortcuts-presentation-3be487f3/native-runtime-attempt01/xcode-derived/ModuleCache.noindex",
+      "allocatedBytes": 17920000,
+      "absent": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-shortcuts-presentation-3be487f3/native-module-attempt02/build/out/SDKExplicitPrecompiledModules",
+      "allocatedBytes": 89911296,
+      "absent": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-shortcuts-presentation-3be487f3/native-module-attempt02/build/out/ModuleCache.noindex",
+      "allocatedBytes": 17879040,
+      "absent": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-shortcuts-presentation-3be487f3/native-module-attempt04/build/out/SDKExplicitPrecompiledModules",
+      "allocatedBytes": 89911296,
+      "absent": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-shortcuts-presentation-3be487f3/native-module-attempt04/build/out/ModuleCache.noindex",
+      "allocatedBytes": 17903616,
+      "absent": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-shortcuts-presentation-3be487f3/native-runtime-attempt03/xcode-derived/SDKExplicitPrecompiledModules",
+      "allocatedBytes": 110895104,
+      "absent": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-shortcuts-presentation-3be487f3/native-runtime-attempt03/xcode-derived/ModuleCache.noindex",
+      "allocatedBytes": 28217344,
+      "absent": true
+    }
+  ],
+  "retiredAllocatedBytes": 570384384,
+  "freeBeforeBytes": 14868058112,
+  "freeAfterBytes": 15438241792,
+  "observedGlobalFreeDeltaBytes": 570183680,
+  "freeDeltaBoundary": "Global before/after includes concurrent peer and OS changes; retired allocation is exact scoped measurement.",
+  "all21347RetainedEntriesByteModeVerified": true,
+  "retainedRegularBytes": 1872883384,
+  "consumerBindingsUnchanged": true,
+  "allPinnedScopesUnchanged": true,
+  "foreignPathsTouched": false,
+  "productSourceEvidenceOrIntermediatesDeleted": false,
+  "seconds": 8.435520875
+}
