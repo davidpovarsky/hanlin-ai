@@ -53,15 +53,32 @@ enum HanlinAppleResourceAccess {
         case .data(let data):
             let url = FileManager.default.temporaryDirectory
                 .appendingPathComponent("hanlin-apple-snapshot-" + UUID().uuidString)
-            do {
-                try checkCancellation()
-                try data.write(to: url, options: .atomic)
-                try checkCancellation()
-                return .init(temporaryURL: url)
-            } catch {
-                try? FileManager.default.removeItem(at: url)
-                throw error
-            }
+            return try dataFileSnapshot(data, to: url, checkCancellation: checkCancellation)
+        }
+    }
+
+    /// Internal so failure tests can use an owned destination without searching
+    /// the shared temporary directory for fileSnapshot()'s random filename.
+    static func dataFileSnapshot(_ data: Data, to url: URL,
+                                 checkCancellation: () throws -> Void) throws -> HanlinAppleResourceSnapshot {
+        let value: HanlinAppleResourceSnapshot
+        do {
+            try checkCancellation()
+            try data.write(to: url, options: .atomic)
+            // Capture the successfully written file before caller cancellation
+            // can move or replace its path. Reuse the original cleanup lifetime.
+            value = .init(temporaryURL: url)
+        } catch {
+            // Preserve the original pre-write and write-failure behavior.
+            try? FileManager.default.removeItem(at: url)
+            throw error
+        }
+        do {
+            try checkCancellation()
+            return value
+        } catch {
+            value.cleanup()
+            throw error
         }
     }
 
