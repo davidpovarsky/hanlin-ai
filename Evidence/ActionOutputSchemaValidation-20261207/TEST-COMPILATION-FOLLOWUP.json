@@ -1,0 +1,27 @@
+{
+  "atUTC": "2026-12-08T01:04:19.183314+00:00",
+  "owner": "/root",
+  "base": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "sourceFile": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+  "oldSHA256": "49ed0fca33a98b6caf7c6d48a00f03edcb23eb8c1bff9180be5fc019dad25760",
+  "newSHA256": "dcdf4ed6e2bac722e691d53e6f41c29661c461b92223c600693f975fb35932c6",
+  "actualFailure": {
+    "nativeResultSHA256": "9fadb1d3803f2788641359e50362f36ef3e43f1088df69f0184945fded327ee9",
+    "nativeLogSHA256": "fb6c75a18322d7630ca5c9ec23bb4064e8a671ca86b8f2d169155ab336908665",
+    "finishedAtUTC": "2026-12-08T00:58:43.338509+00:00",
+    "childExit": 65,
+    "guardianExit": 125,
+    "line": 205,
+    "diagnostic": "macro expansion #expect: errors thrown from here are not handled",
+    "nativeTestsExecuted": 0,
+    "sourceAndCachedInputsUnchanged": true,
+    "resourceOrDeadlineAbort": false
+  },
+  "correction": "Evaluate the same received and expected canonical JSON bytes with direct throwing let bindings in the same successful validator closure; compare their exact bytes with the same #expect. The existing approved-value assertion, rejected-output closure and every method/case remain unchanged.",
+  "productionChanged": false,
+  "authoredMethods": 15,
+  "expandedCases": 19,
+  "correctedNativeAcceptance": "NOT_RUN",
+  "failedFrozenFixture": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01",
+  "oldFixtureMutated": false
+}
