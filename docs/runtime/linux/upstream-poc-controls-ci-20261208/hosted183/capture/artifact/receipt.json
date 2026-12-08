@@ -1,0 +1,222 @@
+{
+  "architecture": "x86_64",
+  "distributionAllowed": false,
+  "executedSuites": [
+    {
+      "argv": [
+        "/usr/bin/python",
+        "Scripts/Runtime/Tests/test_updater_dispatcher.py"
+      ],
+      "cwd": ".",
+      "durationSeconds": 0.4146685340000147,
+      "exitCode": 0,
+      "id": "dispatcher",
+      "minimumTests": 24,
+      "raw": {
+        "stderr": {
+          "bytes": 3517,
+          "path": "dispatcher.stderr.log",
+          "sha256": "d234772a7857e881087756eb203b97b49a69b809137ba205475f0c7006b0423d"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "dispatcher.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "reportedTestCount": 24,
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "/usr/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_vmm",
+        "test_vmm_benchmark",
+        "test_pairing"
+      ],
+      "cwd": "Scripts/Runtime/linux-poc",
+      "durationSeconds": 0.46480432699999596,
+      "exitCode": 0,
+      "id": "poc",
+      "minimumTests": 91,
+      "raw": {
+        "stderr": {
+          "bytes": 12144,
+          "path": "poc.stderr.log",
+          "sha256": "081f1ff2a8e7c179d6b62d93dedcea092cc879efe4bde960968aeb1d95d6de5f"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "poc.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "reportedTestCount": 91,
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "/usr/bin/python",
+        "Scripts/Runtime/Tests/test_framework_artifact_sections.py"
+      ],
+      "cwd": ".",
+      "durationSeconds": 0.06409322499999348,
+      "exitCode": 0,
+      "id": "framework-identity",
+      "minimumTests": 24,
+      "raw": {
+        "stderr": {
+          "bytes": 123,
+          "path": "framework-identity.stderr.log",
+          "sha256": "35ca44b72f2036f11f388272afcc96c8b05cd32d318e135feb1ba51c7a7c65be"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "framework-identity.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "reportedTestCount": 24,
+      "status": "PASS"
+    },
+    {
+      "argv": [
+        "/usr/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility"
+      ],
+      "cwd": "Scripts/Runtime/linux-poc",
+      "durationSeconds": 0.26437049000000457,
+      "exitCode": 0,
+      "id": "compatibility",
+      "minimumTests": 44,
+      "raw": {
+        "stderr": {
+          "bytes": 7415,
+          "path": "compatibility.stderr.log",
+          "sha256": "fbcad4e228b20e5831b799e18750dffd3062d0a907ec444efd924df2721f73a5"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "compatibility.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "reportedTestCount": 44,
+      "status": "PASS"
+    }
+  ],
+  "finishedAt": "2026-12-08T20:10:06.041793+00:00",
+  "operation": "linux-poc-controls",
+  "physicalDeviceAcceptance": false,
+  "plannedSuites": [
+    {
+      "argv": [
+        "/usr/bin/python",
+        "Scripts/Runtime/Tests/test_updater_dispatcher.py"
+      ],
+      "cwd": ".",
+      "id": "dispatcher",
+      "minimumTests": 24
+    },
+    {
+      "argv": [
+        "/usr/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_vmm",
+        "test_vmm_benchmark",
+        "test_pairing"
+      ],
+      "cwd": "Scripts/Runtime/linux-poc",
+      "id": "poc",
+      "minimumTests": 91
+    },
+    {
+      "argv": [
+        "/usr/bin/python",
+        "Scripts/Runtime/Tests/test_framework_artifact_sections.py"
+      ],
+      "cwd": ".",
+      "id": "framework-identity",
+      "minimumTests": 24
+    },
+    {
+      "argv": [
+        "/usr/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility"
+      ],
+      "cwd": "Scripts/Runtime/linux-poc",
+      "id": "compatibility",
+      "minimumTests": 44
+    }
+  ],
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "pythonExecutable": "/usr/bin/python",
+  "pythonVersion": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "ref": "refs/heads/hanlin/linux-admission-20261208-ff770f81",
+  "runAttempt": "1",
+  "runID": "48150539677",
+  "runtimeAcceptance": false,
+  "schema": 1,
+  "scope": "Pure controls only; no producer/guest/simulator command is configured",
+  "sourceFilesSHA256": {
+    ".github/workflows/check-runtime-dependency-updates.yml": "fdd22ed0dbb40a8b894c5cdcbed4e31de2da3443016fcfc45aac340fc04aa28b",
+    "Scripts/CI/analyze_performance_results.py": "0540477d27d9ee0c2259f2e2a2180c88cee586a5e2e8c43761c98ec59cb54b91",
+    "Scripts/Runtime/Tests/test_framework_artifact_sections.py": "305195d3d8b5fa081da143f2b1275588555af9ff9f7594d6b838ce87046f5924",
+    "Scripts/Runtime/Tests/test_updater_dispatcher.py": "2b424e5fd697726ec346cdd30269653f13e4babdfcb1472ee2cb1fc39f6e39c7",
+    "Scripts/Runtime/compare_framework_artifact_sections.py": "414816fe5fd57e2ccf3e2391c5ac42c1d670cd9b62106afc06dc7490031b85b5",
+    "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift": "4b800f1f7921b6704e15d0a8a4b7a9d05a8a8b283530ee91c502e2d5037f42f0",
+    "Scripts/Runtime/linux-poc/candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+    "Scripts/Runtime/linux-poc/compatibility/author_fixtures.py": "ab8d5c96d12fb27597f4265a0e8e8e7320e53dad24e4c254115ace5d6c55f793",
+    "Scripts/Runtime/linux-poc/compatibility/catalog.json": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+    "Scripts/Runtime/linux-poc/compatibility/fetch-name-bindings.json": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures.json": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/bash.sh": "54bdebcf9ebed7980c5847a4c7bd5429a7fbd4a2744100fe81e2580583dfb33b",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/git.sh": "7904cea878a31818ab8dcd3c19d7cc876b1e9c8edb2b3ece07f88d9471e12059",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/hanlin_compat_fixture-1.0.0-py3-none-any.whl": "f9731e460f4157613ef6187857e5b0db2d7131ea0517929fb00b53831f50d416",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/hello.txt": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/node.js": "8a8eefc39f6e5b7b2253b746bff22fcac2cda8cc9169a7a1ba7a8802a3f18491",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/index.js": "799baeedcabc69993d4b0ddd77fdab972ddca4b9636f3538dfa36796c7d1d09f",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/package.json": "a7f7faa37ec2dca709a5c74332635d153215e4412db5c13a3ca251ddcd59ddba",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm.sh": "a2cac71342896cb7acbc45655803f2ebdd5741039365fd3401294750f4cd5c3a",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/pip.sh": "80a03ab167ced8bd85cd305e95e5d001f796fa151ee4a41bcb506a312273a179",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/python.py": "c4f957af53c53ee2fd07f9e7d0bc49974045f1b292d096b690b802a38bd1c405",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/sh.sh": "2cdb628d9e44ac493ee815427c239fee63d3972ec0f3eb233e00205d27104fc0",
+    "Scripts/Runtime/linux-poc/compatibility/installed-rootfs.db": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+    "Scripts/Runtime/linux-poc/compatibility_contract.py": "01c5b31085a1cd61aa692e9388507e44bf2e8739c1de7e193ed8b40cbc6ef4f9",
+    "Scripts/Runtime/linux-poc/compatibility_driver.py": "00433f31ec9939450d5f7456c60f2779ef8a6b10ba02174244108187238f3eb2",
+    "Scripts/Runtime/linux-poc/pairing_driver.py": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+    "Scripts/Runtime/linux-poc/rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "Scripts/Runtime/linux-poc/run_poc.py": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "Scripts/Runtime/linux-poc/test_compatibility.py": "b110827b28eb9ba48cadd96919f173fb5b1909a4c62ffdde17ff6596bdc73599",
+    "Scripts/Runtime/linux-poc/test_pairing.py": "82e0b57c18a562cb52029a22c83b18b47ca8e4a98c94c61453d11afce9063db2",
+    "Scripts/Runtime/linux-poc/test_vmm.py": "dacd1c0ca0e5767279d7604758219801f3284a66f9655f28e52d85dd4bb56cac",
+    "Scripts/Runtime/linux-poc/test_vmm_benchmark.py": "b01cb73dde9f26f2914d8de92abe77d65a026cf9c7be80252a236814a33e7606",
+    "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/candidate-spec.json": "c12b9974f6ab706321b3c56d3888067dfb9f84664643f9cbe2870d8d697a19c6",
+    "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/consumed.json": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2",
+    "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/main.swift": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c",
+    "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/resolved.json": "ab35c9530ae29dee6ab4def3261f846e79456ab851d67d5c1d0cde9ad7b2799b",
+    "Scripts/Runtime/linux-poc/vmm_benchmark_driver.py": "917f7b69e3a7bbf4fe23b7d738712033209f9b5a54056c43b7f5519cef549dcb",
+    "Scripts/Runtime/linux-poc/vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "Scripts/Runtime/runtime_benchmark_evidence.py": "25c26b84d364882c36ed06b125852a99907902013fd36482d10917df0ef7aa51"
+  },
+  "sourceSHA": "d5a4d78471cb4c4f7ab1e4e213a7ddc6222832d8",
+  "sourceTreeObjects": {
+    ".github/workflows/check-runtime-dependency-updates.yml": "ae68606b9f7de2172281195c5a9da0ed3f386f53",
+    "Scripts/CI": "9c4fc291bfbe3a9db67410b29263fbc428435cb8",
+    "Scripts/Runtime": "6324020542e25cfa09b97b2fddc8953bef52ca23"
+  },
+  "startedAt": "2026-12-08T20:10:04.713356+00:00",
+  "status": "PASS",
+  "workflowRef": "davidpovarsky/hanlin-ai/.github/workflows/check-runtime-dependency-updates.yml@refs/heads/hanlin/linux-admission-20261208-ff770f81"
+}
