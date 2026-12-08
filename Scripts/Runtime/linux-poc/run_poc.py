@@ -245,7 +245,13 @@ def main():
     parser.add_argument("--vmm-spec", type=Path, help="One explicit internal original VMM probe; separate kernel package and SwiptermKit-only consumer")
     parser.add_argument("--pairing-spec", type=Path, help="Explicit original local0804 loopback TCP fixture; no canonical-suite replay")
     parser.add_argument("--rehearsal-spec", type=Path, help="Explicit internal 0801-to-0804-to-0801 fixture export/import rehearsal; no product update")
+    parser.add_argument("--compatibility-spec", type=Path, help="Explicit ordinary original-apk and seven-tool fixture in one fresh local0804 guest")
     args = parser.parse_args()
+    if args.compatibility_spec is not None:
+        if args.phase != "all" or args.candidate_spec is not None or args.soak_seconds is not None or args.rehearsal_spec is not None or args.vmm_spec is not None or args.pairing_spec is not None:
+            parser.error("compatibility cannot be combined with candidate, soak, rehearsal, VMM, pairing or other POC phases")
+        import compatibility_driver
+        return compatibility_driver.run(args, Path(__file__).resolve().parent)
     if args.pairing_spec is not None:
         if args.phase != "all" or args.candidate_spec is not None or args.soak_seconds is not None or args.rehearsal_spec is not None or args.vmm_spec is not None:
             parser.error("pairing cannot be combined with candidate, soak, rehearsal, VMM or other POC phases")

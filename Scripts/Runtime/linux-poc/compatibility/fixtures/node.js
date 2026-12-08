@@ -1,0 +1,14 @@
+const fs = require('node:fs');
+const crypto = require('node:crypto');
+const base = '/work/hanlin-compat';
+const data = fs.readFileSync(base + '/fixtures/hello.txt');
+if (data.toString('utf8') !== 'שלום Hanlin\n') throw new Error('UTF-8 mismatch');
+let sum = 0;
+for (let i = 1; i <= 100; i++) sum += i;
+if (sum !== 5050) throw new Error('arithmetic mismatch');
+const result = {input_sha256: crypto.createHash('sha256').update(data).digest('hex'), sum, text: data.toString('utf8')};
+const encoded = Buffer.from(JSON.stringify(result) + '\n');
+fs.writeFileSync(base + '/out/node.txt', encoded);
+if (!fs.readFileSync(base + '/out/node.txt').equals(encoded)) throw new Error('file mismatch');
+console.log(process.version);
+console.log('HANLIN_RESULT_node=' + crypto.createHash('sha256').update(encoded).digest('hex'));
