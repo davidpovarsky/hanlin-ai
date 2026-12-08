@@ -259,7 +259,15 @@ def resolve(work):
     print(json.dumps({'status': 'RESOLVED_EXACT_ORIGINAL_INPUTS', 'revision': revision}))
 
 
-def run_test(work):
+def run_test(work, attempt):
+    # Each explicitly requested attempt retains its own receipts and result bundle.
+    # This is not an automatic retry or a resubmission of any execution ID.
+    prefix = '' if attempt == 1 else 'attempt' + str(attempt) + '-'
+    inputs_name = 'inputs.json' if attempt == 1 else 'inputs-attempt' + str(attempt) + '.json'
+    inputs = json.loads((work / 'receipts' / inputs_name).read_text())
+    harness = work / 'package/Tests/CoexistenceTests/OriginalEngineCoexistenceTests.swift'
+    if sha(harness) != inputs['originalSources']['Tests/CoexistenceTests/OriginalEngineCoexistenceTests.swift']['sha256']:
+        raise ValueError('Executed harness differs from its immutable source receipt')
     if not (work / 'receipts/consumed-upstream.json').is_file():
         raise ValueError('Exact input consumption must be qualified before creating a Simulator')
     runtimes = json.loads((work / 'receipts/runtimes.stdout').read_text())['runtimes']
@@ -267,24 +275,24 @@ def run_test(work):
     device_types = json.loads((work / 'receipts/device-types.stdout').read_text())['devicetypes']
     device_type = next(d for d in device_types if d['name'] == 'iPhone 17 Pro')
     name = 'Hanlin-Coexistence-' + uuid.uuid4().hex[:10]
-    udid = invoke(work, 'create-owned-simulator', ['xcrun', 'simctl', 'create', name, device_type['identifier'], runtime['identifier']], 30).strip()
+    udid = invoke(work, prefix + 'create-owned-simulator', ['xcrun', 'simctl', 'create', name, device_type['identifier'], runtime['identifier']], 30).strip()
     uuid.UUID(udid)
-    save(work / 'receipts/simulator-owner.json', {'name': name, 'udid': udid, 'runtime': runtime,
+    save(work / 'receipts' / (prefix + 'simulator-owner.json'), {'name': name, 'udid': udid, 'runtime': runtime,
         'deviceType': device_type, 'owner': '/root/quality_upstream', 'createdAt': utc()})
     try:
-        invoke(work, 'test', ['xcodebuild', 'test', '-scheme', SCHEME,
+        invoke(work, prefix + 'test', ['xcodebuild', 'test', '-scheme', SCHEME,
             '-destination', 'platform=iOS Simulator,id=' + udid, '-destination-timeout', '120',
             '-derivedDataPath', str(work / 'DerivedData'), '-clonedSourcePackagesDirPath', str(work / 'SourcePackages'),
             '-packageCachePath', str(work / 'PackageCache'), '-disableAutomaticPackageResolution', '-jobs', '2',
             '-parallel-testing-enabled', 'NO', '-maximum-concurrent-test-simulator-destinations', '1',
             '-only-testing:CoexistenceTests/OriginalEngineCoexistenceTests/testOriginalNodeAndSwiptermSameProcess',
             '-test-timeouts-enabled', 'YES', '-default-test-execution-time-allowance', '120',
-            '-maximum-test-execution-time-allowance', '120', '-resultBundlePath', str(work / 'Coexistence.xcresult')],
+            '-maximum-test-execution-time-allowance', '120', '-resultBundlePath', str(work / (prefix + 'Coexistence.xcresult'))],
             600, cwd=work / 'package')
     finally:
         # Only the Simulator created by this invocation is shut down; no erase/delete.
-        invoke(work, 'shutdown-owned-simulator', ['xcrun', 'simctl', 'shutdown', udid], 30, required=False)
-    log = (work / 'receipts/test.stdout').read_text()
+        invoke(work, prefix + 'shutdown-owned-simulator', ['xcrun', 'simctl', 'shutdown', udid], 30, required=False)
+    log = (work / 'receipts' / (prefix + 'test.stdout')).read_text()
     rows = []
     for line in log.splitlines():
         if 'HANLIN_COEXISTENCE ' in line:
@@ -295,13 +303,13 @@ def run_test(work):
     pids = {r['host_pid'] for r in rows}
     if len(pids) != 1:
         raise ValueError('Evidence crosses host processes')
-    save(work / 'receipts/functional-rows.json', rows)
-    save(work / 'receipts/summary.json', {'status': 'EXECUTED_PASS', 'upstreamRevision': REVISION,
-        'hostPID': next(iter(pids)), 'checks': len(rows), 'sourceCommit': json.loads((work / 'receipts/inputs.json').read_text())['sourceCommit'],
+    save(work / 'receipts' / (prefix + 'functional-rows.json'), rows)
+    save(work / 'receipts' / (prefix + 'summary.json'), {'status': 'EXECUTED_PASS', 'upstreamRevision': REVISION,
+        'hostPID': next(iter(pids)), 'checks': len(rows), 'sourceCommit': inputs['sourceCommit'], 'attempt': attempt,
         'scope': 'Original NodeMobile plus Swipterm same-process iOS Simulator native feasibility only',
         'cpythonExecuted': False, 'runtimeCoreAcceptance': False, 'brokerAcceptance': False,
         'physicalDeviceAcceptance': False, 'productAcceptance': False, 'distributionAllowed': False})
-    print((work / 'receipts/summary.json').read_text())
+    print((work / 'receipts' / (prefix + 'summary.json')).read_text())
 
 
 def main():
@@ -314,6 +322,7 @@ def main():
     p.add_argument('--host-archive')
     p.add_argument('--rootfs')
     p.add_argument('--swipterm-archives')
+    p.add_argument('--attempt', type=int, choices=range(1, 100), default=1)
     args = p.parse_args()
     work = Path(args.workspace).resolve()
     try:
@@ -324,10 +333,11 @@ def main():
         elif args.phase == 'resolve':
             resolve(work)
         else:
-            run_test(work)
+            run_test(work, args.attempt)
     except BaseException as error:
         if work.exists():
-            path = work / 'receipts' / (args.phase + '-failure.json')
+            prefix = '' if args.attempt == 1 else 'attempt' + str(args.attempt) + '-'
+            path = work / 'receipts' / (prefix + args.phase + '-failure.json')
             if not path.exists():
                 save(path, {'status': 'FAILED', 'phase': args.phase, 'at': utc(),
                             'errorType': type(error).__name__, 'error': str(error),
