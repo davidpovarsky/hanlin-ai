@@ -1,0 +1,41 @@
+{
+  "at": 1796688165.3477077,
+  "reviewer": "/root/miniapps_share",
+  "review": "READ_ONLY source/API/state-oracle review; no native execution or source edits",
+  "sourceCommit": "35ebb1519fa9725f8309d0f1187827710654fd07",
+  "fileSHA256": {
+    "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift": "a216ce62e31753b704df8ae5a10f5bea8ee09fb661a5a7816f2c7218ba74da59",
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift": "32e8545b88d6683d83940055a972013489df63415dc0e6b572cc8ad92e810643",
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift": "368c6a085bac4862b3869f76f348e1ef7740abf3da8f8d9f032ca38061b1746f",
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift": "46aaf592dc0a858f105834a7c8b2e185cbc0d2894683b7500adaf22f72b96818",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift": "ee6f3c6f8837ba7df32ea3ce8c1adafcf9a0b3a8428b7751c0dfe22af2ce7333",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOutputSchemaValidation.swift": "e416414903f2f2206b211a060b48214edc3e69b176e1cdb54c9ef37d985c41ea",
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift": "06be8f9826bb7b3a856aa2f9c3d19309fb9e86d96fb3f7c3088145b3ec58850e",
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift": "8fedf00eaed827bfab811425d210d4bdd080f51857236fc75731d2a4b4c2bc38",
+    "Packages/HanlinAgentSDK/Sources/HanlinSchemaValidation/HanlinSchemaValidation.swift": "78f1c889e0ba2052c66872f5739fe2620907921eddab207a5ba9cb2a66753293"
+  },
+  "finding": {
+    "severity": "source correctness blocker for publisher",
+    "location": "HanlinScriptingPlatform.swift richPresentationForAction around2304\u20132311 and raw intentJSON action insertion2327\u20132330",
+    "case": "entrypoint exportedSymbol A, raw intentJSON action B, registered B outputSchema; entrypoint filters reject B but publisher binds nilschema instead of rejecting rich association",
+    "reason": "No declaration and declared ID excluded by authority are conflated. That lets an existing restricted action appear as unconstrained presentation-only entry.",
+    "requestedFix": "Reject/skip rich association for declaredID excluded by exportedSymbol or preparedhandler. Preserve nilschema only for genuinely undeclared presentation-onlylegacy.",
+    "rootAcknowledged": true,
+    "rootFixStatus": "separate followup underway;35ebb retained"
+  },
+  "reviewedInvariants": [
+    "confirm validates exactselectedoutput inside original lock before terminal/fsync; cancellation check before and after boundedhostvalidator",
+    "schema rejection preserves staged draft/currentrevision; unchangedfinal stageRich is idempotent, originalmounted owner can correctinput",
+    "richschema binding hashes actualcanonical rootbytes, not claimedcontentHash; omittednil preserves synthesizedlegacy bindingfield absence",
+    "completed winner retry can return without validator, cancellationdoesnotreplace committedsuccess",
+    "ShareSession uses thin originalofflineboundedplan, no competingcatalog/store/renderer; newproducttargetdoesnotdepend on AgentCore",
+    "newlower4expanded tests cover unavailablevalidator/rejection-correction/contentbinding;2adapter tests useactualoriginalengine;1mountednativeinput test retains originalWKACK/correctedinput path"
+  ],
+  "limits": [
+    "All newterminalschema tests remain NOT_RUN in this review",
+    "canonicalvalues preserve original Int64+binary64 contracts, not arbitrary lexicaldecimals",
+    "existingstructuralcodec finalpayload bound doesnotprove newpreallocationmemorybound",
+    "original47frozencomponentfixture unchanged; its genericx86 failure and laterpressureabort are separate"
+  ],
+  "remaining": "Read root publisher followup and meaningful exactbinding cases; preserve pending actual47 and newterminalsemantic native gates"
+}
