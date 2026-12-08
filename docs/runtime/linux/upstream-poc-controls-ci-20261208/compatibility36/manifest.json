@@ -1,0 +1,53 @@
+{
+  "baseCommit": "a11aadb3e6356efe4efa471b5035cdb4a21c647c",
+  "compatibilityCommit": "055baeaadf88b07f3c7df575d9128b74872630d2",
+  "files": [
+    {
+      "bytes": 1978,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility36/README.md",
+      "sha256": "dd0c1fa4ec7ea0f5264100ce86d752a5fb530dc28c9e019aee1544f44818bc8e"
+    },
+    {
+      "bytes": 2291,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility36/controls.json",
+      "sha256": "0b54a181f05f2d8b98a21610781295a0c398a3242a0e30f9b005ae85527206cd"
+    },
+    {
+      "bytes": 303,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility36/controls.stderr",
+      "sha256": "9c580b25460008571b6603b32015f6a05b991775563851c132521d93919dd3d0"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility36/controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1931,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility36/delta.patch",
+      "sha256": "ab0f31f7477edeed9fff39e22978e185ff464f628e31ea04ab622cb57be80736"
+    },
+    {
+      "bytes": 12230,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility36/source-binding.json",
+      "sha256": "8b8f61e0dc963cf71f7a160456fd6d8ae6fccbb8d707dea1cff3c5c93beee8e3"
+    },
+    {
+      "bytes": 5140,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility36/staging-observation.json",
+      "sha256": "7e6b7b25e9fec0a13236191209ac50d4f1ee6960763591a29fd1e7bb79738a39"
+    }
+  ],
+  "schema": 1,
+  "scope": "Focused existing CI minimum175 and retained raw synthetic receipt-controller controls; no hosted or native run",
+  "sourceFiles": {
+    ".github/workflows/check-runtime-dependency-updates.yml": {
+      "bytes": 53715,
+      "sha256": "156618b2690d5f47f8fde06dbc27a8200613eb2e42142e6da8924346ee191b43"
+    },
+    "Scripts/Runtime/Tests/test_updater_dispatcher.py": {
+      "bytes": 22439,
+      "sha256": "e58e13142b85450fecbdca59dad65c7ba09800d1cf406104ada5517b018d3998"
+    }
+  }
+}

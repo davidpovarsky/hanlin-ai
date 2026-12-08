@@ -214,7 +214,7 @@ class ControlJobHarness:
             elif argv[-1] == 'Scripts/Runtime/Tests/test_framework_artifact_sections.py':
                 name, count = 'framework-identity', 24
             elif argv[1:] == ['-m', 'unittest', '-v', 'test_compatibility']:
-                name, count = 'compatibility', 33 if self.mode == 'compatibility-undercount' else 34
+                name, count = 'compatibility', 35 if self.mode == 'compatibility-undercount' else 36
             else:
                 raise AssertionError('Unexpected configured child: ' + repr(argv))
             assert kwargs['timeout'] == 120 and kwargs['check'] is False
@@ -270,8 +270,8 @@ class ControlJobTests(unittest.TestCase):
         h = ControlJobHarness(); h.execute()
         self.assertEqual(h.calls, ['dispatcher', 'poc', 'framework-identity', 'compatibility'])
         self.assertEqual(h.receipt['status'], 'PASS')
-        self.assertEqual(h.receipt['executedSuites'][-1]['reportedTestCount'], 34)
-        self.assertEqual(h.receipt['executedSuites'][-1]['minimumTests'], 34)
+        self.assertEqual(h.receipt['executedSuites'][-1]['reportedTestCount'], 36)
+        self.assertEqual(h.receipt['executedSuites'][-1]['minimumTests'], 36)
         self.assertEqual(h.receipt['sourceSHA'], HEAD)
         self.assertEqual((h.receipt['runID'], h.receipt['runAttempt']), ('54321', '2'))
         self.assertIs(h.receipt['runtimeAcceptance'], False)
@@ -321,9 +321,9 @@ class ControlJobTests(unittest.TestCase):
         self.assertEqual(h.calls, ['dispatcher', 'poc', 'framework-identity', 'compatibility'])
         self.assertEqual(h.receipt['status'], 'FAILED')
         row = h.receipt['executedSuites'][-1]
-        self.assertEqual((row['exitCode'], row['reportedTestCount'], row['minimumTests']), (0, 33, 34))
+        self.assertEqual((row['exitCode'], row['reportedTestCount'], row['minimumTests']), (0, 35, 36))
         self.assertEqual(row['status'], 'FAILED')
-        self.assertIn(b'Ran 33 tests', h.raw['compatibility.stderr.log'])
+        self.assertIn(b'Ran 35 tests', h.raw['compatibility.stderr.log'])
 
 
 class DispatcherTests(unittest.TestCase):

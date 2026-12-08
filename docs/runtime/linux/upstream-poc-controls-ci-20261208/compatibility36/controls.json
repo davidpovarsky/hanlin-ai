@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "baseCommit": "a11aadb3e6356efe4efa471b5035cdb4a21c647c",
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "Scripts/Runtime/Tests/test_updater_dispatcher.py",
+    "ControlJobTests.test_exact_read_only_job_captures_source_run_and_raw_suite_evidence",
+    "ControlJobTests.test_zero_exit_with_skipped_or_insufficient_controls_is_not_accepted"
+  ],
+  "startedAt": "2026-12-08T18:41:06.231857+00:00",
+  "durationSeconds": 0.13582025,
+  "exitCode": 0,
+  "pythonVersion": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "workflowSHA256": "156618b2690d5f47f8fde06dbc27a8200613eb2e42142e6da8924346ee191b43",
+  "testSHA256": "e58e13142b85450fecbdca59dad65c7ba09800d1cf406104ada5517b018d3998",
+  "dispatcherMethodCount": 24,
+  "changedTestMethods": [
+    "ControlJobTests.test_exact_read_only_job_captures_source_run_and_raw_suite_evidence",
+    "ControlJobTests.test_zero_exit_with_skipped_or_insufficient_controls_is_not_accepted"
+  ],
+  "unchangedOtherTestMethodASTs": 22,
+  "workflowDiffExactlyOneMinimumInteger": true,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "9c580b25460008571b6603b32015f6a05b991775563851c132521d93919dd3d0",
+  "runtimeAcceptance": false,
+  "hostedCIExecuted": false,
+  "scope": "Exactly two affected receipt-controller methods with synthetic suite processes:36 accepted,35 with exit-zero OK rejected, skipped controls rejected. No compatibility/POC/comparator suite or hosted/native execution.",
+  "compatibilitySource": {
+    "commit": "055baeaadf88b07f3c7df575d9128b74872630d2",
+    "path": "Scripts/Runtime/linux-poc/test_compatibility.py",
+    "sha256": "55c3384c754c18f3eb376db196af0c2cd1f2fe5ffb43239b51886ae7a81fd86a",
+    "gitBlobID": "63c74746d07e15dbaadaca72c5ed8aee0353ca2e",
+    "testMethodCount": 36,
+    "executedByThisLane": false
+  },
+  "requiredMinimums": {
+    "dispatcher": 24,
+    "poc": 91,
+    "frameworkIdentity": 24,
+    "compatibility": 36
+  },
+  "totalMinimum": 175,
+  "requiredInputCount": 38,
+  "suiteCount": 4,
+  "unchangedCompatibilityRequiredPathCount": 15,
+  "unchangedFixtureFileCount": 11,
+  "physicalDeviceAcceptance": false,
+  "distributionAllowed": false,
+  "actualExecutedTestMethods": 2
+}
