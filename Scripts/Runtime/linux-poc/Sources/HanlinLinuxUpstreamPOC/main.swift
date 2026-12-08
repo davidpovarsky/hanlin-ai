@@ -1209,6 +1209,7 @@ extension HanlinLinuxUpstreamPOC {
         _ = try await compatibilityGate("cli", values: ["files": initial], plan: plan, work: work, phaseHash: phaseHash)
         try await runCommand("apk-update", runtime: runtime)
         _ = try await compatibilityGate("indexes", values: ["indexes": try await compatibilityIndexes(runtime, stage: "update", work: work)], plan: plan, work: work, phaseHash: phaseHash)
+        try await runCommand("apk-installed-before", runtime: runtime)
         try await runCommand("apk-query", runtime: runtime)
         try await runCommand("apk-simulate", runtime: runtime)
         let simulatedDB = try await compatibilityCopy(runtime, guest: "/lib/apk/db/installed", label: "simulated-db", work: work, maximum: 65536)

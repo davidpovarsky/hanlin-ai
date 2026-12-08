@@ -184,13 +184,15 @@ class Admission:
             self.records(['apk-update'])
             c.qualify_indexes(request['indexes'],self.work)
         elif stage == 'fetch':
-            records = self.records(['apk-query','apk-simulate'])
+            records = self.records(['apk-installed-before','apk-query','apk-simulate'])
             c.qualify_indexes(request['indexes'],self.work)
             c.require(c.sha(self.file(request,'simulated-db','/lib/apk/db/installed',65536)) == c.INITIAL_DB_SHA and
                       self.file(request,'simulated-world','/etc/apk/world',65536) == c.INITIAL_WORLD,
                       'original simulation changed database or world')
             c.require(request.get('payload_files_before_fetch') == [], 'payloads appeared before solver admission')
+            c.qualify_installed_query(records['apk-installed-before'][0],self.catalog,{'packages':[]})
             self.selection = c.qualify_solver(records['apk-query'][0],self.catalog)
+            self.selection['initial_installed_status_stdout_sha256'] = c.sha(records['apk-installed-before'][0])
             save(self.work/'receipts/original-solver-admission.json',self.selection)
             pins = [p['name']+'='+p['version'] for p in self.selection['packages']]
             paths = [c.GUEST+'/payload/'+p['name']+'-'+p['version']+'.apk' for p in self.selection['packages']]
