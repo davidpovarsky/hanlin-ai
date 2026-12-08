@@ -2,16 +2,18 @@
 """Receipts for the original upstream producers; never promotes a product dependency."""
 
 import argparse
+import base64
 import hashlib
 import importlib.util
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import platform
 import re
 import shutil
 import stat
 import subprocess
+import tarfile
 import zipfile
 
 SOURCE = "05619decd1b7af167232d589cbd9081931d2ad51"
@@ -21,6 +23,23 @@ E2FS_NAME = "e2fsprogs-1.47.4.tar.xz"
 E2FS_URL = "https://cdn.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v1.47.4/" + E2FS_NAME
 E2FS_SHA = "fd5bf388cbdbe006a3d3b318d983b2948382440acc85a87f1e7d108653e8db0b"
 E2FS_BYTES = 7337236
+AARCHMRS_NAME = "AARCHMRS_OPENSOURCE_A_profile_FAT-2025-12.tar.gz"
+AARCHMRS_URL = "https://developer.arm.com/-/cdn-downloads/permalink/Exploration-Tools-OS-Machine-Readable-Data/AARCHMRS_BSD/" + AARCHMRS_NAME
+AARCHMRS_SHA = "4dc5da62a5c856d7b1086b895075f54807f821ea21a333049cb0f40f9479cecc"
+AARCHMRS_BYTES = 5371270
+AARCHMRS_MEMBERS = 374
+AARCHMRS_EXPANDED = 212545729
+AARCHMRS_GENERATOR = "be58d641c9c053075a08f484babc4af4542a063745e979b0a790bd9f77be4833"
+AARCHMRS_SELECTED = {
+    "Instructions.json": {"sizeBytes": 115312065, "sha256": "bedf5f8fc142d6232f15caaa170b9fab996a732db0b04bf4604e91fb10c3244b"},
+    "Registers.json": {"sizeBytes": 93461804, "sha256": "fe5d92734031cb61af4c00f63b63d29c6934dbf0091730c03e9c43cdfc7c4baf"},
+    "README.md": {"sizeBytes": 1242, "sha256": "514e17170d5f0065386051553bc46d3f246d4616aa9db7e5a63af0d2045b55d1"},
+    "docs/notice.html": {"sizeBytes": 3666, "sha256": "226329bc6900d775b5fa9f1a2256354c9aab38f95f551d65a13dfb8360277291"},
+}
+AARCHMRS_TABLES = ("a64_decode.inc", "a64_passthrough.inc", "a64_passthrough_code.inc",
+                   "a64_passthrough_offsets.inc", "a64_sysreg_gen.inc", "a64_leaves.inc")
+BOOTSTRAP_MODULE = ("github.com/sagernet/gomobile", "v0.1.13")
+BOOTSTRAP_REQUIREMENTS = {"golang.org/x/mod": "v0.27.0", "golang.org/x/sync": "v0.16.0", "golang.org/x/tools": "v0.36.0"}
 MAX_FILE = 512 * 1024 * 1024
 MAX_JSON = 4 * 1024 * 1024
 OUTPUTS = {
@@ -107,6 +126,110 @@ def source_archive(source, output):
     return digest(archive)
 
 
+def aarchmrs_directory():
+    expected = Path(os.environ["XDG_CACHE_HOME"]).resolve().parent / "aarchmrs"
+    actual = Path(os.environ.get("AARCHMRS_DIR", ""))
+    # Darwin /var is an OS alias of /private/var. Canonicalize the owned job
+    # parent while still rejecting a redirected input directory itself.
+    if not actual.is_absolute() or actual.is_symlink() or actual.resolve() != expected:
+        raise EvidenceError("AARCHMRS_DIR must name the isolated job input directory, without symlinks")
+    return expected
+
+
+def extract_aarchmrs(archive, destination):
+    if digest(archive, AARCHMRS_BYTES) != {"sizeBytes": AARCHMRS_BYTES, "sha256": AARCHMRS_SHA}:
+        raise EvidenceError("AARCHMRS archive differs from the official producer pin")
+    # Never trust the generator's persistent Darwin cache or extract arbitrary tar paths.
+    destination.mkdir(parents=True, exist_ok=False)
+    seen, selected, total = set(), {}, 0
+    with tarfile.open(archive, "r|gz") as bundle:
+        for member in bundle:
+            name = member.name
+            path = PurePosixPath(name)
+            if (name in seen or len(seen) >= AARCHMRS_MEMBERS or path.is_absolute() or
+                    ".." in path.parts or str(path) != name.rstrip("/") or
+                    not (member.isfile() or member.isdir())):
+                raise EvidenceError("Invalid, duplicate or excessive AARCHMRS archive member")
+            seen.add(name)
+            total += member.size if member.isfile() else 0
+            if total > AARCHMRS_EXPANDED:
+                raise EvidenceError("AARCHMRS expanded input exceeds its audited bound")
+            if name not in AARCHMRS_SELECTED:
+                continue
+            expected = AARCHMRS_SELECTED[name]
+            if not member.isfile() or member.size != expected["sizeBytes"]:
+                raise EvidenceError("AARCHMRS selected member type or size mismatch: " + name)
+            target = safe_file(destination, name)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with bundle.extractfile(member) as incoming, target.open("xb") as outgoing:
+                remaining = member.size
+                while remaining:
+                    chunk = incoming.read(min(1024 * 1024, remaining))
+                    if not chunk:
+                        raise EvidenceError("Truncated AARCHMRS member: " + name)
+                    outgoing.write(chunk)
+                    remaining -= len(chunk)
+            selected[name] = digest(target, expected["sizeBytes"])
+            if selected[name] != expected:
+                raise EvidenceError("AARCHMRS selected member hash mismatch: " + name)
+    if len(seen) != AARCHMRS_MEMBERS or total != AARCHMRS_EXPANDED or set(selected) != set(AARCHMRS_SELECTED):
+        raise EvidenceError("AARCHMRS member inventory is incomplete")
+    return selected
+
+
+def prepare_aarchmrs(source, output):
+    destination = aarchmrs_directory()
+    retained = output / "source/aarchmrs"
+    retained.mkdir(parents=True, exist_ok=True)
+    generator = digest(source / "Tools/gen_a64/generate.py", MAX_JSON)
+    if generator["sha256"] != AARCHMRS_GENERATOR:
+        raise EvidenceError("Original AARCHMRS generator identity mismatch")
+    archive = retained / AARCHMRS_NAME
+    subprocess.run(["curl", "--fail", "--location", "--proto", "=https", "--proto-redir", "=https",
+                    "--tlsv1.2", "--max-time", "120", "--max-filesize", str(AARCHMRS_BYTES),
+                    "--output", str(archive), AARCHMRS_URL], check=True, timeout=130)
+    selected = extract_aarchmrs(archive, destination)
+    for name in ("README.md", "docs/notice.html"):
+        copy_file(safe_file(destination, name), retained / name, MAX_JSON)
+    receipt = {"status": "PREPARED", "url": AARCHMRS_URL, "archive": digest(archive, AARCHMRS_BYTES),
+               "generator": generator, "selected": selected, "memberCount": AARCHMRS_MEMBERS,
+               "expandedBytes": AARCHMRS_EXPANDED, "override": str(destination),
+               "licenseNotice": "docs/notice.html (Arm BSD 3-clause); no file named LICENSE",
+               "distributionAllowed": False, "execution": identity()}
+    write_json(retained / "preseed.json", receipt)
+    return receipt
+
+
+def record_aarchmrs(source, output, require_generated):
+    retained = output / "source/aarchmrs"
+    prepared = read_json(retained / "preseed.json")
+    if prepared.get("execution") != identity() or prepared.get("status") != "PREPARED":
+        raise EvidenceError("AARCHMRS preseed identity mismatch")
+    if digest(retained / AARCHMRS_NAME, AARCHMRS_BYTES) != {"sizeBytes": AARCHMRS_BYTES, "sha256": AARCHMRS_SHA}:
+        raise EvidenceError("Retained AARCHMRS source archive changed")
+    for name, expected in AARCHMRS_SELECTED.items():
+        if digest(safe_file(aarchmrs_directory(), name), expected["sizeBytes"]) != expected:
+            raise EvidenceError("AARCHMRS producer input changed: " + name)
+    if digest(source / "Tools/gen_a64/generate.py", MAX_JSON) != prepared["generator"]:
+        raise EvidenceError("AARCHMRS producer generator changed")
+    receipt = {"status": "NOT_RUN", "generated": {}, "preseed": digest(retained / "preseed.json", MAX_JSON),
+               "sourceRevision": SOURCE, "execution": identity(), "distributionAllowed": False}
+    try:
+        for name in AARCHMRS_TABLES:
+            path = source / "build/generated" / name
+            if path.exists():
+                receipt["generated"][name] = digest(path, 64 * 1024 * 1024)
+        if len(receipt["generated"]) == len(AARCHMRS_TABLES):
+            receipt["status"] = "RECORDED"
+        elif receipt["generated"]:
+            receipt["status"] = "PARTIAL"
+        if require_generated and receipt["status"] != "RECORDED":
+            raise EvidenceError("Original generator did not produce all six AARCHMRS tables")
+    finally:
+        write_json(retained / "generated.json", receipt)
+    return receipt
+
+
 def prepare(stage, source, output):
     output.mkdir(parents=True, exist_ok=True)
     execution = identity()
@@ -130,6 +253,9 @@ def prepare(stage, source, output):
         "distributionAllowed": False, "productAcceptance": False,
         "physicalDeviceAcceptance": False, "rootfsAdmission": "NOT_RUN",
         "byteReproducibility": "NOT_ESTABLISHED",
+        "hostedImage": {key: os.environ.get(key) for key in ("ImageOS", "ImageVersion", "RUNNER_ARCH", "RUNNER_OS")},
+        "toolchainReceipt": digest(output / "toolchain.log", MAX_JSON),
+        "toolchainLimitation": "Hosted image, apt repositories, compiler and SDK selection are mutable. Actual versions are retained; no hermetic or byte-reproducible build is claimed.",
     }
     for name in ("LICENSE", "VMM/deps/zstd/LICENSE", "VMM/deps/xz/COPYING"):
         copy_file(source / name, output / "source" / "notices" / name)
@@ -148,6 +274,8 @@ def prepare(stage, source, output):
             "verification": "SHA256 matched independently signature-verified archive pin; CI does not claim a new GPG verification",
             "signerPrimaryFingerprint": "3AB057B7E78D945C8C5591FBD36F769BC11804F0",
         }
+    elif stage == "native":
+        receipt["aarchmrs"] = prepare_aarchmrs(source, output)
     write_json(output / "preflight.json", receipt)
     return receipt
 
@@ -185,35 +313,233 @@ def verify_inputs(source, incoming, output):
     return verified
 
 
+def sum_pins(text):
+    pins = {}
+    for line in text.splitlines():
+        fields = line.split()
+        if len(fields) != 3 or not re.fullmatch(r"h1:[A-Za-z0-9+/]{43}=", fields[2]):
+            raise EvidenceError("Malformed original Go checksum entry")
+        key = tuple(fields[:2])
+        if key in pins and pins[key] != fields[2]:
+            raise EvidenceError("Conflicting original Go checksums")
+        pins[key] = fields[2]
+    return pins
+
+
+def module_requirements(text):
+    if re.search(r"^\s*(replace|exclude)\b", text, re.MULTILINE):
+        raise EvidenceError("Unexpected replacement or exclusion in original module graph")
+    entries = re.findall(r"^\s*(?:require\s+)?([^\s()]+)\s+(v[^\s]+)(?:\s*//[^\n]*)?$", text, re.MULTILINE)
+    if not entries or len(dict(entries)) != len(entries):
+        raise EvidenceError("Missing or duplicate original module requirements")
+    return dict(entries)
+
+
+def h1_line(name, content):
+    return hashlib.sha256(content).hexdigest().encode() + b"  " + name.encode() + b"\n"
+
+
+def module_zip_h1(path, module, version):
+    # Go 1.26.8 cmd/vendor/golang.org/x/mod/sumdb/dirhash.HashZip/Hash1.
+    # Recompute from actual retained bytes, not a possibly stale .ziphash cache.
+    result, seen, expanded = hashlib.sha256(), set(), 0
+    with zipfile.ZipFile(path) as archive:
+        entries = archive.infolist()
+        if not entries or len(entries) > 50000:
+            raise EvidenceError("Go module archive has an invalid member count")
+        for entry in sorted(entries, key=lambda item: item.filename):
+            name = entry.filename
+            if (name in seen or "\n" in name or "\\" in name or
+                    not name.startswith(module + "@" + version + "/") or
+                    ".." in PurePosixPath(name).parts or entry.flag_bits & 1 or
+                    stat.S_ISLNK(entry.external_attr >> 16)):
+                raise EvidenceError("Unsafe or duplicate Go source archive member")
+            seen.add(name)
+            expanded += entry.file_size
+            if expanded > MAX_FILE:
+                raise EvidenceError("Go source archive expanded bytes exceed the bounded budget")
+            value, size = hashlib.sha256(), 0
+            with archive.open(entry) as stream:
+                while chunk := stream.read(1024 * 1024):
+                    size += len(chunk)
+                    if size > entry.file_size:
+                        raise EvidenceError("Go source member exceeded its declared size")
+                    value.update(chunk)
+            if size != entry.file_size:
+                raise EvidenceError("Truncated Go source member")
+            result.update(value.hexdigest().encode() + b"  " + name.encode() + b"\n")
+    return "h1:" + base64.b64encode(result.digest()).decode()
+
+
+def module_cache_path(module, version):
+    if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._~/-]{0,255}", module) or
+            any(part in ("", ".", "..") for part in module.split("/")) or
+            not re.fullmatch(r"v[0-9][A-Za-z0-9.+-]{0,127}", version)):
+        raise EvidenceError("Invalid pinned Go module identity")
+    escape = lambda value: "".join("!" + c.lower() if c.isupper() else c for c in value)
+    return "cache/download/" + escape(module) + "/@v/" + escape(version)
+
+
+def retain_cached_module(module, version, pins, output, directory, index):
+    expected, expected_mod = pins[(module, version)], pins[(module, version + "/go.mod")]
+    cache = Path(os.environ["GOMODCACHE"])
+    prefix = module_cache_path(module, version)
+    archive, manifest = safe_file(cache, prefix + ".zip"), safe_file(cache, prefix + ".mod")
+    observed, mod_digest = digest(archive), digest(manifest, MAX_JSON)
+    if module_zip_h1(archive, module, version) != expected:
+        raise EvidenceError("Go source ZIP h1 does not match the authenticated original checksum: " + module)
+    mod_sum = "h1:" + base64.b64encode(hashlib.sha256(h1_line("go.mod", manifest.read_bytes())).digest()).decode()
+    if mod_sum != expected_mod:
+        raise EvidenceError("Go source manifest h1 mismatch: " + module)
+    target = output / "source" / directory / (str(index) + "-" + observed["sha256"] + ".zip")
+    copy_file(archive, target)
+    copy_file(manifest, target.with_suffix(".mod"), MAX_JSON)
+    return {"path": module, "version": version, "goSum": expected, "goModSum": expected_mod,
+            "archive": str(target.relative_to(output)), "manifest": str(target.with_suffix(".mod").relative_to(output)),
+            "manifestDigest": mod_digest, "contentH1Verified": True, **observed}
+
+
+def assert_module_pins_unchanged(source, output):
+    prepared = read_json(output / "preflight.json")
+    if (prepared.get("execution") != identity() or digest(source / "go.mod") != prepared.get("goMod") or
+            digest(source / "go.sum") != prepared.get("goSum") or
+            run(["git", "diff", "--", "go.mod", "go.sum"], source)):
+        raise EvidenceError("Original Go dependency pins changed during execution")
+
+
 def retain_modules(source, output):
-    path = output / "go-modules.json"
-    digest(path, MAX_JSON)
-    raw = path.read_text()
-    decoder = json.JSONDecoder()
-    modules = []
-    total = 0
-    cache = Path(os.environ["GOMODCACHE"]).resolve()
-    while raw.strip():
-        record, end = decoder.raw_decode(raw.lstrip())
-        raw = raw.lstrip()[end:]
-        if not isinstance(record, dict) or record.get("Error") or len(modules) >= 128:
-            raise EvidenceError("Incomplete or excessive Go module source inventory")
-        archive = Path(record["Zip"])
-        if not archive.resolve().is_relative_to(cache):
-            raise EvidenceError("Go source archive is outside the isolated module cache")
-        observed = digest(archive)
-        total += observed["sizeBytes"]
-        if total > 1024 * 1024 * 1024:
-            raise EvidenceError("Go source archives exceed the bounded evidence budget")
-        target = output / "source/go-modules" / (str(len(modules)) + "-" + observed["sha256"] + ".zip")
-        copy_file(archive, target)
-        modules.append({"path": record["Path"], "version": record["Version"],
-                        "goSum": record.get("Sum"), "goModSum": record.get("GoModSum"),
-                        "archive": str(target.relative_to(output)), **observed})
-    if not modules or run(["git", "diff", "--", "go.mod", "go.sum"], source):
-        raise EvidenceError("Original Go dependency pins were changed or source inventory is empty")
+    modules, errors, seen, total = [], [], set(), 0
+    receipt = {"status": "UNAVAILABLE", "execution": identity(), "sourceRevision": SOURCE,
+               "distributionAllowed": False, "errors": errors}
+    try:
+        assert_module_pins_unchanged(source, output)
+        digest(source / "go.sum", MAX_JSON)
+        pins = sum_pins((source / "go.sum").read_text())
+        expected_modules = set(module_requirements((source / "go.mod").read_text()).items())
+        path = output / "go-modules.json"
+        digest(path, MAX_JSON)
+        raw, decoder = path.read_text(), json.JSONDecoder()
+        while raw.strip():
+            item, end = decoder.raw_decode(raw.lstrip())
+            raw = raw.lstrip()[end:]
+            if not isinstance(item, dict) or len(seen) >= 128:
+                raise EvidenceError("Incomplete or excessive Go module source inventory")
+            key = (item.get("Path"), item.get("Version"))
+            if not all(isinstance(value, str) for value in key) or not isinstance(item.get("Zip", ""), str):
+                raise EvidenceError("Malformed Go module source identity or archive path")
+            if key in seen:
+                raise EvidenceError("Duplicate Go module source inventory")
+            seen.add(key)
+            try:
+                if item.get("Error") or item.get("Sum") != pins[key] or item.get("GoModSum") != pins[(key[0], key[1] + "/go.mod")]:
+                    raise EvidenceError("Download did not authenticate the original Go checksum: " + str(key))
+                expected_path = safe_file(Path(os.environ["GOMODCACHE"]), module_cache_path(*key) + ".zip")
+                if Path(item["Zip"]).resolve() != expected_path:
+                    raise EvidenceError("Go source ZIP is not the exact isolated cached module")
+                total += digest(expected_path)["sizeBytes"]
+                if total > 1024 * 1024 * 1024:
+                    raise EvidenceError("Go source archives exceed the bounded evidence budget")
+                modules.append(retain_cached_module(*key, pins, output, "go-modules", len(modules)))
+            except (OSError, KeyError, ValueError, zipfile.BadZipFile) as error:
+                errors.append(str(error))
+        if not modules:
+            errors.append("No authenticated original Go source module was retained")
+        if seen != expected_modules:
+            errors.append("Go source inventory does not cover the exact original declared module graph")
+    except (OSError, KeyError, ValueError, subprocess.SubprocessError) as error:
+        errors.append(str(error))
     write_json(output / "source/go-modules.json", modules)
+    receipt.update(status="COMPLETE" if modules and not errors else ("PARTIAL" if modules else "UNAVAILABLE"),
+                   retainedCount=len(modules), inventory=digest(output / "source/go-modules.json", MAX_JSON))
+    write_json(output / "source/go-modules-retention.json", receipt)
+    if receipt["status"] != "COMPLETE":
+        raise EvidenceError("Go source retention incomplete: " + "; ".join(errors))
     return len(modules)
+
+
+def parse_tool_build_info(text, tool, pins):
+    lines, selected, command, main_seen = text.splitlines(), {}, None, False
+    if not lines or not lines[0].endswith(": " + GO):
+        raise EvidenceError("Bootstrap tool was not built with the exact original Go toolchain")
+    for line in lines[1:]:
+        fields = line.split()
+        if not fields:
+            continue
+        if fields[0] == "path" and len(fields) == 2:
+            if command is not None:
+                raise EvidenceError("Duplicate bootstrap command identity")
+            command = fields[1]
+        elif fields[0] in ("mod", "dep") and len(fields) == 4:
+            key = tuple(fields[1:3])
+            if key in selected or pins.get(key) != fields[3]:
+                raise EvidenceError("Bootstrap binary dependency identity or checksum mismatch")
+            if fields[0] == "mod" and key != BOOTSTRAP_MODULE:
+                raise EvidenceError("Unexpected bootstrap tool main module")
+            if fields[0] == "mod":
+                main_seen = True
+            selected[key] = fields[3]
+        elif fields[0] != "build":
+            raise EvidenceError("Unversioned, replaced or unknown bootstrap build metadata")
+    allowed = {BOOTSTRAP_MODULE, *BOOTSTRAP_REQUIREMENTS.items()}
+    if command != BOOTSTRAP_MODULE[0] + "/cmd/" + tool or not main_seen or not set(selected) <= allowed:
+        raise EvidenceError("Bootstrap tool package or selected dependency graph mismatch")
+    return [{"path": key[0], "version": key[1], "goSum": value} for key, value in sorted(selected.items())]
+
+
+def retain_bootstrap_tools(source, output):
+    receipt = {"status": "UNAVAILABLE", "execution": identity(), "sourceRevision": SOURCE,
+               "tools": {}, "modules": [], "errors": [], "distributionAllowed": False,
+               "scope": "Actual installed tool build metadata and its original declared module graph; not a target linked-package or license-clearance claim"}
+    pins = {}
+    try:
+        assert_module_pins_unchanged(source, output)
+        pins = sum_pins((source / "go.sum").read_text())
+        original = retain_cached_module(*BOOTSTRAP_MODULE, pins, output, "go-bootstrap-modules", 0)
+        receipt["modules"].append(original)
+        prefix = BOOTSTRAP_MODULE[0] + "@" + BOOTSTRAP_MODULE[1] + "/"
+        with zipfile.ZipFile(output / original["archive"]) as archive:
+            info = archive.getinfo(prefix + "go.sum")
+            if info.file_size > MAX_JSON:
+                raise EvidenceError("Bootstrap source checksum manifest exceeds the bounded budget")
+            bootstrap_pins = sum_pins(archive.read(info).decode())
+        # The module ZIP has already matched the original source's go.sum.
+        # Its own go.sum, not the engine's newer selected graph, anchors these pins.
+        manifest = (output / original["manifest"]).read_text()
+        requirements = module_requirements(manifest)
+        if requirements != BOOTSTRAP_REQUIREMENTS:
+            raise EvidenceError("Pinned bootstrap module requirements drifted")
+        pins = {key: value for key, value in pins.items() if key[0] == BOOTSTRAP_MODULE[0]}
+        pins.update(bootstrap_pins)
+        for module, version in BOOTSTRAP_REQUIREMENTS.items():
+            try:
+                receipt["modules"].append(retain_cached_module(module, version, pins, output, "go-bootstrap-modules", len(receipt["modules"])))
+            except (OSError, KeyError, ValueError, zipfile.BadZipFile) as error:
+                receipt["errors"].append(str(error))
+    except (OSError, KeyError, ValueError, subprocess.SubprocessError, zipfile.BadZipFile) as error:
+        receipt["errors"].append(str(error))
+    for tool in ("gomobile", "gobind"):
+        try:
+            binary = safe_file(Path(os.environ["GOPATH"].split(os.pathsep)[0]), "bin/" + tool)
+            observed = digest(binary)
+            log = output / "source" / (tool + "-build-info.log")
+            log.parent.mkdir(parents=True, exist_ok=True)
+            with log.open("wb") as stream:
+                subprocess.run(["go", "version", "-m", str(binary)], stdout=stream, stderr=subprocess.STDOUT, check=True, timeout=30)
+            raw = digest(log, MAX_JSON)
+            item = {"binary": observed, "buildInfo": str(log.relative_to(output)), "buildInfoDigest": raw, "status": "UNVERIFIED"}
+            receipt["tools"][tool] = item
+            item["selectedModules"] = parse_tool_build_info(log.read_text(), tool, pins)
+            if digest(binary) != observed:
+                raise EvidenceError("Bootstrap tool changed while reading its build metadata")
+            item["status"] = "VERIFIED"
+        except (OSError, KeyError, ValueError, subprocess.SubprocessError) as error:
+            receipt["errors"].append(tool + ": " + str(error))
+    if not receipt["errors"] and len(receipt["tools"]) == 2 and len(receipt["modules"]) == 4:
+        receipt["status"] = "COMPLETE"
+    elif receipt["tools"] or receipt["modules"]:
+        receipt["status"] = "PARTIAL"
+    write_json(output / "source/go-bootstrap-tools.json", receipt)
+    return receipt
 
 
 def record(stage, source, output, outcome):
@@ -224,12 +550,45 @@ def record(stage, source, output, outcome):
         if (receipt.get("execution") != identity() or receipt.get("sourceRevision") != SOURCE or
                 receipt.get("stage") != stage):
             raise EvidenceError("Preflight source identity drift")
-        if outcome != "success":
-            raise EvidenceError("Original producer did not succeed: " + outcome)
         # Retain actual outputs even when later source/notice admission fails.
         # A FAILED receipt remains ineligible for verify_inputs regardless of payloads.
-        for name in OUTPUTS[stage]:
-            receipt["outputs"][name] = copy_file(source / name, output / "payload" / name)
+        output_errors = []
+        if outcome == "success":
+            for name in OUTPUTS[stage]:
+                try:
+                    receipt["outputs"][name] = copy_file(source / name, output / "payload" / name)
+                except (OSError, ValueError) as error:
+                    output_errors.append(str(error))
+        # Source input retention must survive a later producer failure. The root
+        # graph was retained before execution; bootstrap inputs may be partial.
+        input_errors = []
+        if stage == "native":
+            for label, retain in (
+                    ("aarchmrsGenerated", lambda: record_aarchmrs(source, output, outcome == "success")),
+                    ("bootstrapTools", lambda: retain_bootstrap_tools(source, output))):
+                try:
+                    receipt[label] = retain()
+                    if label == "bootstrapTools" and receipt[label]["status"] != "COMPLETE":
+                        input_errors.append("Bootstrap tool sources or build metadata are incomplete")
+                except (OSError, KeyError, ValueError, subprocess.SubprocessError) as error:
+                    input_errors.append(label + ": " + str(error))
+            try:
+                assert_module_pins_unchanged(source, output)
+                modules = read_json(output / "source/go-modules-retention.json")
+                if modules.get("status") != "COMPLETE" or modules.get("execution") != identity():
+                    raise EvidenceError("Root module input retention was not completed before producer execution")
+                if digest(output / "source/go-modules.json", MAX_JSON) != modules.get("inventory"):
+                    raise EvidenceError("Root module source inventory changed after retention")
+                receipt["goModuleSourceCount"] = modules["retainedCount"]
+                receipt["goModuleRetention"] = digest(output / "source/go-modules-retention.json", MAX_JSON)
+            except (OSError, KeyError, ValueError, subprocess.SubprocessError) as error:
+                input_errors.append(str(error))
+        if output_errors or input_errors:
+            receipt.update(outputRetentionErrors=output_errors, inputRetentionErrors=input_errors)
+        if outcome != "success":
+            raise EvidenceError("Original producer did not succeed: " + outcome)
+        if output_errors or input_errors:
+            raise EvidenceError("Source build evidence incomplete: " + "; ".join(output_errors + input_errors))
         if stage == "kernel":
             cache = Path(os.environ["XDG_CACHE_HOME"]) / "swipterm-kernel"
             if run(["git", "rev-parse", KERNEL], cache / "linux.git") != KERNEL:
@@ -258,7 +617,6 @@ def record(stage, source, output, outcome):
             for name, expected in inputs["inputs"].items():
                 if digest(source / name) != expected:
                     raise EvidenceError("Native producer input changed: " + name)
-            receipt["goModuleSourceCount"] = retain_modules(source, output)
         if stage == "native":
             receipt["publishedArchiveEquality"] = {
                 name: {"publishedSHA256": expected, "identical": receipt["outputs"][name]["sha256"] == expected}
@@ -351,6 +709,14 @@ def load_canonical_runner(canonical):
     return runner
 
 
+def retain_executed_binary(binary, retained, expected):
+    target = retained / "HanlinLinuxUpstreamPOC"
+    observed = copy_file(binary, target, maximum=128 * 1024 * 1024)
+    if observed != expected:
+        raise EvidenceError("Functional executable changed since its pre-execution fingerprint")
+    return {"path": target.name, **observed}
+
+
 def functional_smoke(source, output, canonical, workspace):
     retained = output / "functional"
     retained.mkdir(parents=True, exist_ok=True)
@@ -434,6 +800,7 @@ def functional_smoke(source, output, canonical, workspace):
         digest(log, MAX_JSON)
         rows = [json.loads(line) for line in log.read_text().splitlines() if line.strip()]
         checks = validate_functional_checks(rows)
+        summary["executedBinary"] = retain_executed_binary(binary, retained, summary["linkedBinary"])
         summary.update(status="PASS", observedJitEnabled=False, checks=rows,
                        canonicalG0=checks["poc"].get("g0"), canonicalG1=checks["poc"].get("g1"),
                        limitation="The canonical generic G1 wording is retained raw. Source build and functional execution are separate receipts; licensing, physical-device and both-consumer acceptance remain incomplete.")
@@ -456,7 +823,7 @@ def functional_smoke(source, output, canonical, workspace):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("prepare", "verify-inputs", "record", "smoke"))
+    parser.add_argument("operation", choices=("prepare", "retain-modules", "verify-inputs", "record", "smoke"))
     parser.add_argument("--stage", choices=tuple(OUTPUTS), required=True)
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -469,6 +836,8 @@ def main():
     try:
         if args.operation == "prepare":
             prepare(args.stage, source, output)
+        elif args.operation == "retain-modules":
+            retain_modules(source, output)
         elif args.operation == "verify-inputs":
             if args.stage != "native" or args.incoming is None:
                 raise EvidenceError("Input staging requires the native stage and explicit incoming directory")

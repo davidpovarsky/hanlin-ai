@@ -1,0 +1,2305 @@
+{
+  "captured_at": "2026-12-08T11:29:58.257551+00:00",
+  "url": "https://developer.arm.com/-/cdn-downloads/permalink/Exploration-Tools-OS-Machine-Readable-Data/AARCHMRS_BSD/AARCHMRS_OPENSOURCE_A_profile_FAT-2025-12.tar.gz",
+  "expected_sha256": "4dc5da62a5c856d7b1086b895075f54807f821ea21a333049cb0f40f9479cecc",
+  "producer_revision": "05619decd1b7af167232d589cbd9081931d2ad51",
+  "producer_file": "Tools/gen_a64/generate.py",
+  "scope": "source input fetch, hash and archive member/license inspection only; no code generation or build",
+  "http_status": 200,
+  "final_url": "https://developer.arm.com/-/cdn-downloads/permalink/Exploration-Tools-OS-Machine-Readable-Data/AARCHMRS_BSD/AARCHMRS_OPENSOURCE_A_profile_FAT-2025-12.tar.gz",
+  "headers": {
+    "Content-Length": "5371270",
+    "Content-Type": "application/x-gzip,application/octet-stream",
+    "ETag": "\"89828523b3ec54597d23a1bd1cf483e7:1765807558.973749\"",
+    "Last-Modified": "Mon, 15 Dec 2025 14:05:58 GMT"
+  },
+  "sha256": "4dc5da62a5c856d7b1086b895075f54807f821ea21a333049cb0f40f9479cecc",
+  "compressed_bytes": 5371270,
+  "hash_verified": true,
+  "producer_script_sha256": "be58d641c9c053075a08f484babc4af4542a063745e979b0a790bd9f77be4833",
+  "producer_contains_exact_url": true,
+  "producer_contains_exact_sha256": true,
+  "members": [
+    {
+      "name": "Features.json",
+      "bytes": 1187831,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "Instructions.json",
+      "bytes": 115312065,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "README.md",
+      "bytes": 1242,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "Registers.json",
+      "bytes": 93461804,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Description_schema.html",
+      "bytes": 9503,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/notice.html",
+      "bytes": 3666,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Index_schema.html",
+      "bytes": 7041,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Values",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Values/EquationValue_schema.html",
+      "bytes": 10025,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Values/Link_schema.html",
+      "bytes": 16625,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Values/NamedValue_schema.html",
+      "bytes": 9428,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Values/index.html",
+      "bytes": 2649,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Values/Group_schema.html",
+      "bytes": 11986,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Values/ValueRange_schema.html",
+      "bytes": 9419,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Values/ImplementationDefined_schema.html",
+      "bytes": 10074,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Values/Value_schema.html",
+      "bytes": 9633,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Values/ConditionalValue_schema.html",
+      "bytes": 10041,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/aml.html",
+      "bytes": 9463,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/AST/ForLoop_schema.html",
+      "bytes": 15200,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/Slice_schema.html",
+      "bytes": 8314,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/StatementBlock_schema.html",
+      "bytes": 9340,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/UnaryOp_schema.html",
+      "bytes": 9314,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/Bool_schema.html",
+      "bytes": 6501,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/DotAtom_schema.html",
+      "bytes": 9418,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/Type_schema.html",
+      "bytes": 8775,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/Function_schema.html",
+      "bytes": 11686,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/VariableDeclaration_schema.html",
+      "bytes": 8080,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/index.html",
+      "bytes": 4611,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/Identifier_schema.html",
+      "bytes": 8953,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/Tuple_schema.html",
+      "bytes": 8084,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/Real_schema.html",
+      "bytes": 6435,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/BinaryOp_schema.html",
+      "bytes": 29104,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/Set_schema.html",
+      "bytes": 8271,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/ArrayAccessOp_schema.html",
+      "bytes": 8812,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/TypeAnnotation_schema.html",
+      "bytes": 9723,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/SquareOp_schema.html",
+      "bytes": 10458,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/Concat_schema.html",
+      "bytes": 12460,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/If_schema.html",
+      "bytes": 15936,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/Return_schema.html",
+      "bytes": 7915,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/Assignment_schema.html",
+      "bytes": 10809,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/AST/Integer_schema.html",
+      "bytes": 6446,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Resets",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Resets/Unknown_schema.html",
+      "bytes": 5891,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Resets/ConditionalReset_schema.html",
+      "bytes": 9843,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Resets/InstanceReset_schema.html",
+      "bytes": 7950,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Resets/ImplementationDefined_schema.html",
+      "bytes": 8506,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Resets/ArchitecturallyUnknown_schema.html",
+      "bytes": 6147,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/img",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/img/glyphicons-halflings.png",
+      "bytes": 12799,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/img/glyphicons-halflings-white.png",
+      "bytes": 8777,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/img/arm.svg",
+      "bytes": 1031,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/img/mstile-144x144.png",
+      "bytes": 1096,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/img/favicon.ico",
+      "bytes": 15086,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/StructureReference_schema.html",
+      "bytes": 8291,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/ExpressionRange_schema.html",
+      "bytes": 6885,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Text_schema.html",
+      "bytes": 11718,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/userguide",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/userguide/isa-top-level.html",
+      "bytes": 3219,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/userguide/features.html",
+      "bytes": 10100,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/userguide/registers.html",
+      "bytes": 45317,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/References",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/References/References_schema.html",
+      "bytes": 7806,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/References/Reference_schema.html",
+      "bytes": 8935,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Enums",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Enums/ReadAccess_schema.html",
+      "bytes": 4424,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Enums/WriteAccess_schema.html",
+      "bytes": 5422,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Enums/ReservedTypes_schema.html",
+      "bytes": 3318,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Traits",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Traits/HasConstraints_schema.html",
+      "bytes": 14659,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Traits/HasFieldAccess_schema.html",
+      "bytes": 11012,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Traits/HasDescription_schema.html",
+      "bytes": 6636,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Traits/index.html",
+      "bytes": 2694,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Traits/HasIndexes_schema.html",
+      "bytes": 6150,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Traits/HasCondition_schema.html",
+      "bytes": 9036,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Fieldset_schema.html",
+      "bytes": 17455,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/css",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/css/schema.css",
+      "bytes": 3769,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/css/hljs-github.css",
+      "bytes": 1148,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/css/bootstrap.min.css",
+      "bytes": 106006,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Features_schema.html",
+      "bytes": 13664,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Valuesets",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Valuesets/ValuesetAbstract_schema.html",
+      "bytes": 8698,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Valuesets/Values_schema.html",
+      "bytes": 10431,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Valuesets/ImplementationDefined_schema.html",
+      "bytes": 8148,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Parameters",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Parameters/ParameterAbstract_schema.html",
+      "bytes": 10080,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Parameters/String_schema.html",
+      "bytes": 13390,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Parameters/index.html",
+      "bytes": 2983,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Parameters/Boolean_schema.html",
+      "bytes": 14801,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Parameters/Group_schema.html",
+      "bytes": 12116,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Parameters/Integer_schema.html",
+      "bytes": 14825,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Mapset_schema.html",
+      "bytes": 4712,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Meta_schema.html",
+      "bytes": 3965,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/RegisterReset_schema.html",
+      "bytes": 8575,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Rangeset_schema.html",
+      "bytes": 6862,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/js",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/js/highlight",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/js/highlight/highlight.js",
+      "bytes": 84702,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/js/highlight/languages",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/js/highlight/languages/json.min.js",
+      "bytes": 496,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/js/highlight/languages/isa.js",
+      "bytes": 595,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/js/highlight/languages/django.min.js",
+      "bytes": 1864,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/js/highlight/languages/yaml.min.js",
+      "bytes": 1810,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/RegisterArray_schema.html",
+      "bytes": 20407,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/schema_specification.html",
+      "bytes": 4433,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Register_schema.html",
+      "bytes": 30329,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/index.html",
+      "bytes": 14414,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Accessors/MemoryMapped_schema.html",
+      "bytes": 14043,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/ReadOffsetAccessor_schema.html",
+      "bytes": 11519,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/Permission",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Accessors/Permission/FieldHardwareSoftwareAccess_schema.html",
+      "bytes": 14847,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/Permission/MemoryAccess_schema.html",
+      "bytes": 11456,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/Permission/AccessTypes",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Accessors/Permission/AccessTypes/Memory",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Accessors/Permission/AccessTypes/Memory/ImplementationDefined_schema.html",
+      "bytes": 7842,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/Permission/AccessTypes/Memory/ReadWriteAccess_schema.html",
+      "bytes": 8772,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/Permission/AccessTypes/Field",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Accessors/Permission/AccessTypes/Field/ImplementationDefined_schema.html",
+      "bytes": 7837,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/Permission/AccessTypes/Field/ReadWriteAccess_schema.html",
+      "bytes": 9275,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/Permission/FieldAccess_schema.html",
+      "bytes": 12359,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/Permission/FieldGetterSetter_schema.html",
+      "bytes": 13124,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/Permission/SystemAccess_schema.html",
+      "bytes": 12706,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/Permission/InstanceAccess_schema.html",
+      "bytes": 8557,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/WriteFunction_schema.html",
+      "bytes": 8331,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/Setter_schema.html",
+      "bytes": 8300,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/Getter_schema.html",
+      "bytes": 8298,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/CodeAbstract_schema.html",
+      "bytes": 6584,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/WriteOffsetAccessor_schema.html",
+      "bytes": 8823,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/ImplementationDefinedOffsetAccessor_schema.html",
+      "bytes": 11226,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/ReadOffsetAccessorArray_schema.html",
+      "bytes": 10829,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/SystemAccessorArray_schema.html",
+      "bytes": 11491,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/WriteOffsetAccessorArray_schema.html",
+      "bytes": 10840,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/BlockAccess_schema.html",
+      "bytes": 16413,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/ExternalDebug_schema.html",
+      "bytes": 13602,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/ReadFunction_schema.html",
+      "bytes": 8322,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/SystemAccessor_schema.html",
+      "bytes": 19942,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/ImplementationDefinedOffsetAccessorArray_schema.html",
+      "bytes": 13763,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Accessors/BlockAccessArray_schema.html",
+      "bytes": 10952,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Parameterset_schema.html",
+      "bytes": 8496,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Instruction/OperationAbstract_schema.html",
+      "bytes": 7286,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/Instructions_schema.html",
+      "bytes": 18286,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/Operation_schema.html",
+      "bytes": 13239,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/Rules",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Instruction/Rules/Choice_schema.html",
+      "bytes": 14991,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/Rules/index.html",
+      "bytes": 2546,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/Rules/Token_schema.html",
+      "bytes": 12563,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/Rules/Rule_schema.html",
+      "bytes": 24369,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/index.html",
+      "bytes": 38155,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/InstructionSet_schema.html",
+      "bytes": 25596,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/Instruction_schema.html",
+      "bytes": 53148,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/Assembly_schema.html",
+      "bytes": 11574,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/InstructionAlias_schema.html",
+      "bytes": 18573,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/Encodeset",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Instruction/Encodeset/FieldAbstract_schema.html",
+      "bytes": 7345,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/Encodeset/Bits_schema.html",
+      "bytes": 10638,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/Encodeset/ShouldBeBits_schema.html",
+      "bytes": 11073,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/Encodeset/Encodeset_schema.html",
+      "bytes": 12037,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/Encodeset/index.html",
+      "bytes": 3644,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/Encodeset/Field_schema.html",
+      "bytes": 11297,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/Symbols",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Instruction/Symbols/RuleReference_schema.html",
+      "bytes": 7732,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/Symbols/Literal_schema.html",
+      "bytes": 7650,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/InstructionInstance_schema.html",
+      "bytes": 18173,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/OperationAlias_schema.html",
+      "bytes": 11494,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instruction/InstructionGroup_schema.html",
+      "bytes": 16756,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/RegisterBlock_schema.html",
+      "bytes": 40376,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Fields",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Fields/Dynamic_schema.html",
+      "bytes": 12785,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Fields/Reserved_schema.html",
+      "bytes": 9055,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Fields/Vector_schema.html",
+      "bytes": 24456,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Fields/ConditionalField_schema.html",
+      "bytes": 34670,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Fields/Field_schema.html",
+      "bytes": 19261,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Fields/Array_schema.html",
+      "bytes": 21120,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Fields/ImplementationDefined_schema.html",
+      "bytes": 18361,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Fields/ReservedInternal_schema.html",
+      "bytes": 9860,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Fields/ConstantField_schema.html",
+      "bytes": 18015,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/FieldResets_schema.html",
+      "bytes": 13488,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/relnotes",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/relnotes/2.7.html",
+      "bytes": 6723,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/relnotes/2.6.html",
+      "bytes": 4131,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/relnotes/index.html",
+      "bytes": 2286,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instances",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Instances/Instanceset_schema.html",
+      "bytes": 6612,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Instances/Instance_schema.html",
+      "bytes": 8070,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Types",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Types/String_schema.html",
+      "bytes": 6673,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Types/Variable_schema.html",
+      "bytes": 13299,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Types/RegisterMultiFields_schema.html",
+      "bytes": 12520,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Types/index.html",
+      "bytes": 2745,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Types/PstateField_schema.html",
+      "bytes": 10433,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Types/Field_schema.html",
+      "bytes": 15061,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Types/RegisterType_schema.html",
+      "bytes": 19008,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Range_schema.html",
+      "bytes": 8449,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Registers_schema.html",
+      "bytes": 16046,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Mapping",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "docs/Mapping/RegisterBlockMapping_schema.html",
+      "bytes": 9715,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Mapping/MapArray_schema.html",
+      "bytes": 13722,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Mapping/RegisterMapping_schema.html",
+      "bytes": 26077,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Mapping/Map_schema.html",
+      "bytes": 10353,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "docs/Encoding_schema.html",
+      "bytes": 11056,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Values",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Values/EquationValue.json",
+      "bytes": 2363,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Values/Group.json",
+      "bytes": 3258,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Values/ImplementationDefined.json",
+      "bytes": 2176,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Values/NamedValue.json",
+      "bytes": 1846,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Values/ValueRange.json",
+      "bytes": 1920,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Values/Value.json",
+      "bytes": 1707,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Values/Link.json",
+      "bytes": 6724,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Values/index.md",
+      "bytes": 183,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Values/ConditionalValue.json",
+      "bytes": 2189,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Range.json",
+      "bytes": 1646,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/AST/Function.json",
+      "bytes": 3175,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/BinaryOp.json",
+      "bytes": 8353,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/ForLoop.json",
+      "bytes": 4654,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/TypeAnnotation.json",
+      "bytes": 2223,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/Tuple.json",
+      "bytes": 1877,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/Real.json",
+      "bytes": 903,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/Integer.json",
+      "bytes": 907,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/UnaryOp.json",
+      "bytes": 2055,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/Type.json",
+      "bytes": 1924,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/DotAtom.json",
+      "bytes": 2552,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/VariableDeclaration.json",
+      "bytes": 1405,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/ArrayAccessOp.json",
+      "bytes": 1710,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/Identifier.json",
+      "bytes": 1352,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/Return.json",
+      "bytes": 1410,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/Set.json",
+      "bytes": 1861,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/Assignment.json",
+      "bytes": 2005,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/Slice.json",
+      "bytes": 1468,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/If.json",
+      "bytes": 5363,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/Concat.json",
+      "bytes": 4522,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/StatementBlock.json",
+      "bytes": 2494,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/Bool.json",
+      "bytes": 925,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/SquareOp.json",
+      "bytes": 2688,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/AST/index.md",
+      "bytes": 912,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Resets",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Resets/ConditionalReset.json",
+      "bytes": 3422,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Resets/ArchitecturallyUnknown.json",
+      "bytes": 917,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Resets/InstanceReset.json",
+      "bytes": 1676,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Resets/ImplementationDefined.json",
+      "bytes": 2222,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Resets/Unknown.json",
+      "bytes": 807,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/References",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/References/References.json",
+      "bytes": 1533,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/References/Reference.json",
+      "bytes": 1615,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Parameterset.json",
+      "bytes": 2962,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Enums",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Enums/WriteAccess.json",
+      "bytes": 1807,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Enums/ReadAccess.json",
+      "bytes": 1231,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Enums/ReservedTypes.json",
+      "bytes": 658,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Traits",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Traits/HasConstraints.json",
+      "bytes": 6381,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Traits/HasFieldAccess.json",
+      "bytes": 3454,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Traits/HasIndexes.json",
+      "bytes": 1165,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Traits/HasDescription.json",
+      "bytes": 1834,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Traits/HasCondition.json",
+      "bytes": 3423,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Traits/index.md",
+      "bytes": 373,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Rangeset.json",
+      "bytes": 1995,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Valuesets",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Valuesets/ValuesetAbstract.json",
+      "bytes": 1414,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Valuesets/Values.json",
+      "bytes": 3192,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Valuesets/ImplementationDefined.json",
+      "bytes": 1825,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Parameters",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Parameters/Boolean.json",
+      "bytes": 3066,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Parameters/Integer.json",
+      "bytes": 3412,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Parameters/Group.json",
+      "bytes": 2034,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Parameters/String.json",
+      "bytes": 2194,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Parameters/ParameterAbstract.json",
+      "bytes": 1974,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Parameters/index.md",
+      "bytes": 526,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/RegisterArray.json",
+      "bytes": 3839,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Mapset.json",
+      "bytes": 834,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Registers.json",
+      "bytes": 7602,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Text.json",
+      "bytes": 5248,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Accessors/SystemAccessorArray.json",
+      "bytes": 1730,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/ImplementationDefinedOffsetAccessor.json",
+      "bytes": 2639,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/Permission",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Accessors/Permission/FieldGetterSetter.json",
+      "bytes": 3699,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/Permission/FieldHardwareSoftwareAccess.json",
+      "bytes": 3859,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/Permission/SystemAccess.json",
+      "bytes": 3476,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/Permission/MemoryAccess.json",
+      "bytes": 2948,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/Permission/AccessTypes",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Accessors/Permission/AccessTypes/Memory",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Accessors/Permission/AccessTypes/Memory/ReadWriteAccess.json",
+      "bytes": 2097,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/Permission/AccessTypes/Memory/ImplementationDefined.json",
+      "bytes": 1422,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/Permission/AccessTypes/Field",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Accessors/Permission/AccessTypes/Field/ReadWriteAccess.json",
+      "bytes": 2836,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/Permission/AccessTypes/Field/ImplementationDefined.json",
+      "bytes": 1420,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/Permission/FieldAccess.json",
+      "bytes": 3442,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/Permission/InstanceAccess.json",
+      "bytes": 1910,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/ReadFunction.json",
+      "bytes": 1134,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/ReadOffsetAccessor.json",
+      "bytes": 3081,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/WriteFunction.json",
+      "bytes": 1138,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/BlockAccessArray.json",
+      "bytes": 1446,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/BlockAccess.json",
+      "bytes": 5274,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/Getter.json",
+      "bytes": 1125,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/ReadOffsetAccessorArray.json",
+      "bytes": 1747,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/CodeAbstract.json",
+      "bytes": 1146,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/ExternalDebug.json",
+      "bytes": 2648,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/ImplementationDefinedOffsetAccessorArray.json",
+      "bytes": 3211,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/MemoryMapped.json",
+      "bytes": 2854,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/Setter.json",
+      "bytes": 1126,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/WriteOffsetAccessorArray.json",
+      "bytes": 1750,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/SystemAccessor.json",
+      "bytes": 8606,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Accessors/WriteOffsetAccessor.json",
+      "bytes": 1563,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Index.json",
+      "bytes": 1064,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/StructureReference.json",
+      "bytes": 1645,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/ExpressionRange.json",
+      "bytes": 1157,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Instruction/Operation.json",
+      "bytes": 3177,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/InstructionGroup.json",
+      "bytes": 4605,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/Instruction.json",
+      "bytes": 22134,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/Assembly.json",
+      "bytes": 3151,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/OperationAbstract.json",
+      "bytes": 1593,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/Rules",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Instruction/Rules/Choice.json",
+      "bytes": 4736,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/Rules/Token.json",
+      "bytes": 3321,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/Rules/index.md",
+      "bytes": 399,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/Rules/Rule.json",
+      "bytes": 8555,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/InstructionSet.json",
+      "bytes": 9906,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/Instructions.json",
+      "bytes": 7040,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/Encodeset",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Instruction/Encodeset/FieldAbstract.json",
+      "bytes": 1409,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/Encodeset/ShouldBeBits.json",
+      "bytes": 2394,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/Encodeset/Bits.json",
+      "bytes": 2248,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/Encodeset/Encodeset.json",
+      "bytes": 3711,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/Encodeset/Field.json",
+      "bytes": 2177,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/Encodeset/index.md",
+      "bytes": 979,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/Symbols",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Instruction/Symbols/RuleReference.json",
+      "bytes": 1328,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/Symbols/Literal.json",
+      "bytes": 1419,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/OperationAlias.json",
+      "bytes": 2202,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/InstructionAlias.json",
+      "bytes": 5413,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/InstructionInstance.json",
+      "bytes": 6286,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instruction/index.md",
+      "bytes": 12254,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Meta.json",
+      "bytes": 790,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Encoding.json",
+      "bytes": 3182,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/FieldResets.json",
+      "bytes": 3138,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/RegisterBlock.json",
+      "bytes": 17434,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Fields",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Fields/Vector.json",
+      "bytes": 7089,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Fields/ConstantField.json",
+      "bytes": 5517,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Fields/ConditionalField.json",
+      "bytes": 16980,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Fields/ReservedInternal.json",
+      "bytes": 1962,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Fields/Reserved.json",
+      "bytes": 1565,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Fields/ImplementationDefined.json",
+      "bytes": 5343,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Fields/Array.json",
+      "bytes": 5495,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Fields/Dynamic.json",
+      "bytes": 2237,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Fields/Field.json",
+      "bytes": 5727,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Description.json",
+      "bytes": 2104,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Features.json",
+      "bytes": 5001,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instances",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Instances/Instance.json",
+      "bytes": 1328,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Instances/Instanceset.json",
+      "bytes": 1058,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Types",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Types/PstateField.json",
+      "bytes": 1820,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Types/RegisterType.json",
+      "bytes": 4620,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Types/RegisterMultiFields.json",
+      "bytes": 2041,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Types/String.json",
+      "bytes": 984,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Types/Variable.json",
+      "bytes": 2724,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Types/Field.json",
+      "bytes": 3443,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Types/index.md",
+      "bytes": 250,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Register.json",
+      "bytes": 8738,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Mapping",
+      "bytes": 0,
+      "type": "5",
+      "is_regular_file": false
+    },
+    {
+      "name": "schema/Mapping/RegisterMapping.json",
+      "bytes": 9056,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Mapping/Map.json",
+      "bytes": 2238,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Mapping/RegisterBlockMapping.json",
+      "bytes": 2262,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Mapping/MapArray.json",
+      "bytes": 3836,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/Fieldset.json",
+      "bytes": 5556,
+      "type": "0",
+      "is_regular_file": true
+    },
+    {
+      "name": "schema/RegisterReset.json",
+      "bytes": 1490,
+      "type": "0",
+      "is_regular_file": true
+    }
+  ],
+  "member_count": 374,
+  "total_regular_uncompressed_bytes": 212545729,
+  "selected_producer_inputs": [
+    {
+      "name": "Instructions.json",
+      "bytes": 115312065,
+      "type": "0",
+      "is_regular_file": true,
+      "sha256": "bedf5f8fc142d6232f15caaa170b9fab996a732db0b04bf4604e91fb10c3244b"
+    },
+    {
+      "name": "Registers.json",
+      "bytes": 93461804,
+      "type": "0",
+      "is_regular_file": true,
+      "sha256": "fe5d92734031cb61af4c00f63b63d29c6934dbf0091730c03e9c43cdfc7c4baf"
+    }
+  ],
+  "license_notice_members": [
+    {
+      "name": "README.md",
+      "bytes": 1242,
+      "type": "0",
+      "is_regular_file": true,
+      "sha256": "514e17170d5f0065386051553bc46d3f246d4616aa9db7e5a63af0d2045b55d1",
+      "saved_as": "notice-README.md"
+    },
+    {
+      "name": "docs/notice.html",
+      "bytes": 3666,
+      "type": "0",
+      "is_regular_file": true,
+      "sha256": "226329bc6900d775b5fa9f1a2256354c9aab38f95f551d65a13dfb8360277291",
+      "saved_as": "notice-docs__notice.html"
+    }
+  ],
+  "download_and_audit_seconds": 5.532505247996596
+}
