@@ -1,0 +1,21 @@
+--- 29db5444/run_native.py
++++ peer-admitted/run_native.py
+@@ -31,13 +31,17 @@
+ assert pre["availablePageEstimateBytes"]>=2*1024**3,"Insufficient measured RAM for estimated 1GiB compiler plus 1GiB margin"
+ time.sleep(1)
+ fresh=probe();swap_growth=(fresh["swapouts"]-pre["swapouts"])*fresh["pageSize"]
++assert fresh["ownAllocatedBytes"]<own_cap
++assert fresh["freeBytes"] >= (own_cap-fresh["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
++assert fresh["pressure"]==1,"Fresh measured memory pressure is not normal"
++assert fresh["availablePageEstimateBytes"]>=2*1024**3,"Fresh measured RAM no longer admits estimated compiler plus margin"
+ assert swap_growth==0,"Fresh shared swap-out activity blocks this small compiler admission"
+ (phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin},indent=2)+"\n")
+ swift="/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift"
+ argv=["/usr/bin/time","-l",swift,"test","-v","--package-path",str(fixture),
+       "--scratch-path",str(root/"swift-build"),"--cache-path",str(root/"swift-cache"),
+       "--config-path",str(root/"swift-config"),"--security-path",str(root/"swift-security"),
+-      "--disable-sandbox","--disable-automatic-resolution","--skip-update","--jobs","1",
++      "--disable-automatic-resolution","--skip-update","--jobs","1",
+       "--filter","HanlinSchemaValidationTests","--xunit-output",str(phase/"tests.xml")]
+ cwd=fixture;budget=180
+ env=dict(os.environ);env["DEVELOPER_DIR"]="/Applications/Xcode.app/Contents/Developer";env["SWIFTC_MAXIMUM_DETERMINISM"]="1";env["NSUnbufferedIO"]="YES"

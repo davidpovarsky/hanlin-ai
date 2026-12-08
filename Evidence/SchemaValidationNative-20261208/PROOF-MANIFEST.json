@@ -1,0 +1,223 @@
+{
+  "sourceCommit": "35ebb1519fa9725f8309d0f1187827710654fd07",
+  "files": [
+    {
+      "path": "ACCEPTANCE.json",
+      "bytes": 1760,
+      "sha256": "df885b053f7a8b2f1aae61a5d44effcb57f747eaf9c95de988c8808a58bcbe36",
+      "mode": "0o644"
+    },
+    {
+      "path": "ACTUAL-RESULT-REVIEW.json",
+      "bytes": 7687,
+      "sha256": "37b5eea9db01a2bc3229d11aaeb6df64badb0cf72b1059b26df302cd02b818bf",
+      "mode": "0o644"
+    },
+    {
+      "path": "COMPILED-SOURCE-AND-PRODUCT.json",
+      "bytes": 100241,
+      "sha256": "a2859bf981626cb12f132e3a8d5ec363d431676556736f1469965191eab268a1",
+      "mode": "0o644"
+    },
+    {
+      "path": "CONTROLLER-DIFF.patch",
+      "bytes": 11281,
+      "sha256": "8e5110cd91eea2d55cf0e5f0737a3d31d798e620c0563cb471ebe654cce53b35",
+      "mode": "0o664"
+    },
+    {
+      "path": "CORE-COMPATIBILITY-PLAN.json",
+      "bytes": 1501,
+      "sha256": "58651c69ba74c607a8691127c3cfd44d984fb06119b660bce12e0ea316afd7e4",
+      "mode": "0o664"
+    },
+    {
+      "path": "FIXTURE_COMPLETE_MANIFEST.json",
+      "bytes": 28063,
+      "sha256": "bea7379355b5c717538fcd099d6977ddca4642f90783a73324d2de0593f39511",
+      "mode": "0o664"
+    },
+    {
+      "path": "FocusedPackage.swift",
+      "bytes": 1198,
+      "sha256": "ecb91ab8a5d6c5808e9c04898dd5f87e13e9359ef8eabd361dfa683590588224",
+      "mode": "0o664"
+    },
+    {
+      "path": "LAUNCH-TERMINAL.json",
+      "bytes": 239,
+      "sha256": "3b9803b04d948482a6502f5e1ea2912ef44cdb8fc05f24aa6b64326ddf0eb67d",
+      "mode": "0o644"
+    },
+    {
+      "path": "LAUNCH.json",
+      "bytes": 543,
+      "sha256": "906b1f9c6514894903648ca0820e7c318fa39a6602d70f7a3bcccd06e4e22a6c",
+      "mode": "0o644"
+    },
+    {
+      "path": "OriginalPackage.swift",
+      "bytes": 3867,
+      "sha256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71",
+      "mode": "0o664"
+    },
+    {
+      "path": "PEER-ADMISSION-CORRECTION.patch",
+      "bytes": 1742,
+      "sha256": "f057d85501d8e844b57762b71e64a5dbc286e10fddd2c5804bf5786813b98cc2",
+      "mode": "0o664"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 3701,
+      "sha256": "4a39249eb4345b84703ef859646b5ffd51765e5b22f806653342a3bdf024bd1b",
+      "mode": "0o664"
+    },
+    {
+      "path": "PROCESS-ADMISSION.json",
+      "bytes": 320,
+      "sha256": "997becd3d75cf9ccc05cb488c94d219c14431fcf9fe32e11eb888925ba12a350",
+      "mode": "0o644"
+    },
+    {
+      "path": "RECONCILED-SCOPE.json",
+      "bytes": 6633,
+      "sha256": "c52edbf99a8401b438262d90d916bf0cd7489de7b839ad08d0ddb616b8cf5ac3",
+      "mode": "0o644"
+    },
+    {
+      "path": "SOURCE-FENCE-CORRECTION.patch",
+      "bytes": 2781,
+      "sha256": "bb2443d59f684dedce4b7ccefa9dd845747ec317c8aa8b2f8f48ec901d0887e8",
+      "mode": "0o664"
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "bytes": 51616,
+      "sha256": "2dc738b046b3066c7044bf1f16aa4b94fedd1b0b0f2e12f7a245469e33c75818",
+      "mode": "0o664"
+    },
+    {
+      "path": "TRANSFER.json",
+      "bytes": 33210,
+      "sha256": "1900c05504aa4d107449d07f01a02e812a41743f94402f07f715cff9e06964ea",
+      "mode": "0o644"
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "bytes": 1009,
+      "sha256": "5db8f7fc4a9dfc096ea7078e35eff0f1fd07ba23d22a24d15c1e495f02ec41ac",
+      "mode": "0o664"
+    },
+    {
+      "path": "controller/phase_guard.py",
+      "bytes": 5439,
+      "sha256": "b6131d294f4221d5ae6a27deb1fab5a3f24001b13667d3213d2edb4a0f335d18",
+      "mode": "0o664"
+    },
+    {
+      "path": "controller/resource_probe.py",
+      "bytes": 1488,
+      "sha256": "664a80a600f5164f7f1ded840ffbfee9ca62e0288006a266e435421804dfb152",
+      "mode": "0o664"
+    },
+    {
+      "path": "controller/run_native.py",
+      "bytes": 9042,
+      "sha256": "ce56ba21fbd4a4f2ac914c45920388bfc13f3f71b7764a8618c98cab4a685e47",
+      "mode": "0o664"
+    },
+    {
+      "path": "controller-output.log",
+      "bytes": 1049,
+      "sha256": "49bd8227194113c9b842298d7eaff535ee1483408461ddc71ef7e04eaaa77709",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-inputs/HanlinExactJSONSchema.SwiftFileList",
+      "bytes": 6022,
+      "sha256": "f5ec6a657608f7a695ea945398d4ca350e25453c713ca8ac7f95b71218dbf5e7",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-inputs/HanlinSchemaValidation.SwiftFileList",
+      "bytes": 136,
+      "sha256": "e6b2264db829ffb47ea11304a0c5627e341eb13943f22075003f3841162ee3fb",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-inputs/HanlinSchemaValidationTests.SwiftFileList",
+      "bytes": 337,
+      "sha256": "540bfde1fe0c4fc84864f1e315a785bc6dea649ce89026215bed89a6c42a4aa1",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-inputs/JSON.SwiftFileList",
+      "bytes": 7398,
+      "sha256": "de475ba16632ccb15306ee8c913b4b2026e61ba54f4fe395066899a550680896",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-inputs/JSONRegexRuntime.SwiftFileList",
+      "bytes": 828,
+      "sha256": "b82ff68a8ff8fbe5e019d8782a78e3c77f4cfe9375f32ff46ec37b677516069c",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-inputs/resource_bundle_accessor.swift",
+      "bytes": 1748,
+      "sha256": "89273afe224c92e0b2d7bdd6ed23fc74be4634f7e5032424915ca8e1475790aa",
+      "mode": "0o644"
+    },
+    {
+      "path": "derived-inputs/test_entry_point.swift",
+      "bytes": 17932,
+      "sha256": "7eba94b97a5454ac6bad83d7354eeef272610d96830aa07a06b607adf191af51",
+      "mode": "0o644"
+    },
+    {
+      "path": "native/PREFLIGHT.json",
+      "bytes": 3472,
+      "sha256": "ffa9b9c13db4a6ae60e5119f80bd144e929e40d8ace19ca502700fe23979405d",
+      "mode": "0o644"
+    },
+    {
+      "path": "native/RESULT.json",
+      "bytes": 34830,
+      "sha256": "d8300eea39d583fa71b741cbe6341de6c5268550393c3ac7dfeab7754fa787cb",
+      "mode": "0o644"
+    },
+    {
+      "path": "native/native.log",
+      "bytes": 159800,
+      "sha256": "bc7a4d2c0a17757f40dff55f95e90f4e834fbf2e3baeaceed98e5fdde39884a0",
+      "mode": "0o644"
+    },
+    {
+      "path": "native/tests-swift-testing.xml",
+      "bytes": 982,
+      "sha256": "56aab1b091037883b276775fc7cdd586f06f0cd968d245a9f86404bb9c3d71fb",
+      "mode": "0o644"
+    },
+    {
+      "path": "original-source/HanlinSchemaValidation.swift",
+      "bytes": 1823,
+      "sha256": "78f1c889e0ba2052c66872f5739fe2620907921eddab207a5ba9cb2a66753293",
+      "mode": "0o664"
+    },
+    {
+      "path": "original-source/HanlinSchemaValidationTests.swift",
+      "bytes": 2933,
+      "sha256": "218dddb0bb69c9b440d17d81e17fe6f0fee1c62631cf4d545326deb29d0f7cdf",
+      "mode": "0o664"
+    },
+    {
+      "path": "workspace-state.json",
+      "bytes": 125,
+      "sha256": "ec16aca52867cd83a5331c6d05a2cc3d930ab25179f77469715c144773e9d5c6",
+      "mode": "0o644"
+    }
+  ],
+  "count": 36,
+  "bytes": 512776
+}

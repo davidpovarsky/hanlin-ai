@@ -1,0 +1,59 @@
+{
+  "owner": "/root/shortcuts_source",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "sourceCommit": "35ebb1519fa9725f8309d0f1187827710654fd07",
+  "scope": "One original HanlinSchemaValidationTests native run; 100 production Swift, one whole original test file, original Draft2020-12 resources. No API/product edits.",
+  "sourceManifestSHA256": "2dc738b046b3066c7044bf1f16aa4b94fedd1b0b0f2e12f7a245469e33c75818",
+  "fixtureManifestSHA256": "bea7379355b5c717538fcd099d6977ddca4642f90783a73324d2de0593f39511",
+  "controllerFiles": [
+    {
+      "path": "phase_guard.py",
+      "sha256": "b6131d294f4221d5ae6a27deb1fab5a3f24001b13667d3213d2edb4a0f335d18",
+      "bytes": 5439
+    },
+    {
+      "path": "resource_probe.py",
+      "sha256": "664a80a600f5164f7f1ded840ffbfee9ca62e0288006a266e435421804dfb152",
+      "bytes": 1488
+    },
+    {
+      "path": "run_native.py",
+      "sha256": "ce56ba21fbd4a4f2ac914c45920388bfc13f3f71b7764a8618c98cab4a685e47",
+      "bytes": 9042
+    }
+  ],
+  "identity": "HanlinAgentSDK package and original four target names; original Swift6 / macOS26 deployment; focused nonshipping manifest only omits unrelated Core/AI products and external dependencies.",
+  "operation": "swift test -v --jobs1 --disable-automatic-resolution --skip-update --filter HanlinSchemaValidationTests --xunit-output tests.xml through direct-parent guardian",
+  "limits": {
+    "nativeSeconds": 180,
+    "independentSoftDeadlineSeconds": 177,
+    "postDeadlineDrainSeconds": 2,
+    "allocatedTotalOwnCapBytes": 536870912,
+    "OSMarginBytes": 4294967296,
+    "peerGrowthForecastBytes": 15032385536,
+    "compilerEstimatedRSSBytes": 1073741824,
+    "availablePageEstimateBeforeBytes": 2147483648,
+    "memoryPressureRequired": 1,
+    "freshPreflightSwapoutGrowthBytes": 0,
+    "duringOperationMaxAdditionalSwapoutBytes": 67108864
+  },
+  "peerForecastBasis": "Root handoff: GSD Flow263 BFT job6e5661c2808a own8GiB + LorvexAppleCore anticipated6GiB, no host exclusivity; refresh actual RAM/process/swap/disk before native admission.",
+  "controllerReuse": "Presentation controller-v3 source guardian dab4e118; direct parent creates/reaps own child, arms before launch, absolute CLOCK_MONOTONIC. EPERM/unknown never absence and no signals to unknown group.",
+  "acceptance": [
+    "All 124 original files unchanged, focused manifest and controllers unchanged",
+    "actual compiler exit0 plus strict guardian exit0, finalESRCH, no signals/reason/error and independent parent observedESRCH",
+    "Actual authored/parameter invocations reconciled from Swift Testing records plus XML. Expected8 is source count until observed.",
+    "Resource cap and OS/peer margins hold, no assertions/schema/test slicing",
+    "Apple toolchain and argv/version evidence captured; no full Core/package/consumer qualification claim"
+  ],
+  "notRun": [
+    "two original Core wrapper methods until real dependency closure prepared",
+    "all notification runtime/cold8/physical/Shortcuts UI gates",
+    "full Hanlin graph/app/release"
+  ],
+  "archive": "No new upload while GSD paced transfer active. Preserve local raw and compact evidence; root coordinates later custody.",
+  "status": "PREPARED_NOT_LAUNCHED_PENDING_ROOT_REVIEW_AND_LIVE_ADMISSION",
+  "preflightSourceFence": "All125 fixture files before and after plus original package/source manifest exact bytes; peer14GiB minimum enforced in controller",
+  "sandbox": "SwiftPM default sandbox retained; no --disable-sandbox or security/privilege changes",
+  "freshAdmission": "Both sequential samples must meet own allocated cap, OS+14GiB peer forecast, pressure1, 2GiB available-page estimate; second sample must also show zero new swapouts."
+}

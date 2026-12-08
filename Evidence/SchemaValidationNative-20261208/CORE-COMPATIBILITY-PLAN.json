@@ -1,0 +1,28 @@
+{
+  "atUTC": "2026-12-08T00:03:37.532404+00:00",
+  "sourceCommit": "35ebb1519fa9725f8309d0f1187827710654fd07",
+  "originalCoreCompatibility": "NOT_RUN",
+  "coreClosure": [
+    "HanlinAgentCore21files",
+    "HanlinHostContracts18files",
+    "HanlinSDKTestFixtures2files",
+    "HanlinPersistenceAdapters+CSQLite",
+    "HanlinPlatformContracts",
+    "HanlinChatCore",
+    "originalSwiftAISDKabf0921+AIDSKProvider/AISDKProviderUtils/providers",
+    "originalOpenTelemetryApi+Sdk"
+  ],
+  "originalWholeCoreTestFileSHA256": "27694c938bf92807231de5417b2223ab6180d946a8eaf8402ddf8e9ca4fd2f11",
+  "selectedOriginalMethods": [
+    "requiredTypeAndAdditionalAssertionsAdmitHebrewAndEmoji",
+    "finiteInputDepthAndCancellationFailWithoutVerdict"
+  ],
+  "existingProductEvidence": "/Users/m1/evidence/hanlin-native-agents-7dd89/native-package-products-6fd-manifest.json",
+  "existingCacheConfiguration": "Debug-iphonesimulator/arm64-apple-ios-simulator, source6fd6fe5dc8b1ef6bcd413a0b448aea3cbe58881f; no macOS or currentCore acceptance claim",
+  "candidateManagedCacheKeys": [
+    "52eee89db880bae4d5cf2ef6",
+    "78481529d0f9fe886b02cf38"
+  ],
+  "existingOwnerPin": "conv-7dd89e4f532d4df8a1ca4ee52f8a329d; no takeover/mutation",
+  "nextCorePlan": "Verify original macOS external source/product closure and owner handoff; build original whole Core plus all original fixtures/test file then filter the two exact methods, or keep NOT_RUN. Do not extract only adapter/test functions or use iOS modules in macOS."
+}

@@ -1,0 +1,26 @@
+--- a08198c2/run_native.py
++++ source-fenced/run_native.py
+@@ -10,7 +10,9 @@
+ ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["test"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True)
+ args=ap.parse_args()
+ assert cfg["sourceCommit"]=="35ebb1519fa9725f8309d0f1187827710654fd07" and cfg["owner"]=="/root/shortcuts_source"
+-assert args.peer_reserve_bytes>=0
++assert args.peer_reserve_bytes>=14*1024**3
++assert sha(root/"SOURCE-MANIFEST.json")==cfg["sourceManifestSHA256"]
++assert sha(root/"OriginalPackage.swift")==cfg["originalPackageSHA256"]
+ for row in cfg["controllerFiles"]:
+  assert sha(controller/row["path"])==row["sha256"],row["path"]
+ assert sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
+@@ -103,9 +105,9 @@
+   if observed!="ABSENT_ESRCH":errors.append("Owned group not proven absent: "+str(observed))
+  try:specpath.unlink()
+  except BaseException as exc:errors.append("Private environment spec cleanup: "+str(exc))
+- source_ok=sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
+- for row in json.loads((root/"SOURCE-MANIFEST.json").read_text())["sourceFiles"]:
+-  p=fixture/row["fixturePath"];source_ok=source_ok and sha(p)==row["sha256"]
++ source_ok=sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"] and sha(root/"SOURCE-MANIFEST.json")==cfg["sourceManifestSHA256"] and sha(root/"OriginalPackage.swift")==cfg["originalPackageSHA256"]
++ for row in json.loads((fixture/"FIXTURE_COMPLETE_MANIFEST.json").read_text())["files"]:
++  p=fixture/row["path"];source_ok=source_ok and sha(p)==row["sha256"] and p.stat().st_size==row["bytes"]
+  final={"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED"}
+  final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and observed=="ABSENT_ESRCH" and source_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
+  (phase/"RESULT.json").write_text(json.dumps(final,indent=2)+"\n")

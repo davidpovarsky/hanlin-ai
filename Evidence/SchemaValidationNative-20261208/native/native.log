@@ -1,0 +1,1166 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+info: using 'Package.resolved' file as lock file
+warning: 'hanlinagentsdk': /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.Z5XcWa/vfs.yaml -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swiftpm-module-cache -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.2.0 -new-driver-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.0 -target-sdk-name macosx27.0 -external-plugin-path '/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server' -external-plugin-path '/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server' -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.nzHRlv/Package-1.o
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.nzHRlv/Package-1.o -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks --sysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk --target=arm64-apple-macosx14.0 -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/swift -rpath /usr/lib/swift -L /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -L /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -lPackageDescription -Xlinker -rpath -Xlinker /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.SKLstJ/hanlinagentsdk-manifest
+Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+Target: arm64-apple-macosx14.0
+info: using 'Package.resolved' file as lock file
+Building for debugging...
+Planning build
+Compute target dependency graph
+info: Building targets in dependency order
+info: Target dependency graph (8 targets)
+info: Target 'AllIncludingTests' in project 'Aggregate'
+info: ➜ Explicit dependency on target 'HanlinSchemaValidationTests-product' in project 'HanlinAgentSDK'
+info: ➜ Dependency on target 'HanlinSchemaValidationTests-product' in project 'HanlinAgentSDK' via transitive dependency through 'HanlinSchemaValidationTests-test-runner'
+info: ➜ Explicit dependency on target 'HanlinSchemaValidation-product' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'HanlinSchemaValidation' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'JSONRegexRuntime' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'JSON' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'HanlinExactJSONSchema' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'HanlinAgentSDK_HanlinExactJSONSchema' in project 'HanlinAgentSDK'
+info: Target 'HanlinSchemaValidation-product' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'HanlinSchemaValidation' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'JSON' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'JSONRegexRuntime' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'HanlinExactJSONSchema' in project 'HanlinAgentSDK'
+info: Target 'HanlinSchemaValidationTests-product' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'JSON' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'JSONRegexRuntime' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'HanlinExactJSONSchema' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'HanlinSchemaValidation' in project 'HanlinAgentSDK'
+info: Target 'HanlinSchemaValidation' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'JSON' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'JSONRegexRuntime' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'HanlinExactJSONSchema' in project 'HanlinAgentSDK'
+info: Target 'HanlinExactJSONSchema' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'HanlinAgentSDK_HanlinExactJSONSchema' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'JSON' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'JSONRegexRuntime' in project 'HanlinAgentSDK'
+info: Target 'HanlinAgentSDK_HanlinExactJSONSchema' in project 'HanlinAgentSDK' (no dependencies)
+info: Target 'JSONRegexRuntime' in project 'HanlinAgentSDK'
+info: ➜ Explicit dependency on target 'JSON' in project 'HanlinAgentSDK'
+info: Target 'JSON' in project 'HanlinAgentSDK' (no dependencies)
+Gather provisioning inputs
+Planning complete
+[Pre-planning 1 / 211]
+Discovering version info for clang
+Discovering version info for swiftc
+Discovering version info for libtool
+Discovering version info for ld
+[Planning deferred tasks]
+Create build description
+Build description signature: 345d8c2f343e7ba0e80ccddb2d32a64a
+Build description path: /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/XCBuildData/345d8c2f343e7ba0e80ccddb2d32a64a.xcbuilddata
+Create build directory $(DERIVED_DATA_DIR)/SDKExplicitPrecompiledModules
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-create-build-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules
+
+Create build directory $(TARGET_BUILD_DIR)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-create-build-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products
+
+Create build directory $(DERIVED_DATA_DIR)/PCH
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-create-build-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/PCH
+
+Create build directory $(TARGET_BUILD_DIR)/Debug
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-create-build-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug
+
+Create build directory $(DERIVED_DATA_DIR)/ModuleCache.noindex
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-create-build-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex
+
+Create build directory $(TARGET_BUILD_DIR)/Debug/PackageFrameworks
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-create-build-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks
+
+Create build directory $(OBJROOT)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-create-build-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex
+
+Create build directory $(DERIVED_DATA_DIR)/CompilationCache.noindex
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-create-build-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/CompilationCache.noindex
+
+Create build directory $(OBJROOT)/SwiftExplicitPrecompiledModules
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-create-build-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+Create build directory $(OBJROOT)/ExplicitPrecompiledModules
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-create-build-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/ExplicitPrecompiledModules
+
+Create build directory $(OBJROOT)/EagerLinkingTBDs/Debug
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-create-build-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/EagerLinkingTBDs/Debug
+
+Build stat cache for /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -o /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache
+
+[12 / 109]
+Write JSONRegexRuntime_const_extract_protocols.json (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime_const_extract_protocols.json
+
+Write JSONRegexRuntime.SwiftFileList (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.SwiftFileList
+
+Write JSONRegexRuntime.LinkFileList (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.LinkFileList
+
+Write JSONRegexRuntime-OutputFileMap.json (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime-OutputFileMap.json
+
+Write JSONRegexRuntime.modulemap
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/JSONRegexRuntime.modulemap
+
+Write JSON_const_extract_protocols.json (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON_const_extract_protocols.json
+
+Copy JSONRegexRuntime.modulemap
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/JSONRegexRuntime.modulemap /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/GeneratedModuleMaps
+
+Write JSON.SwiftFileList (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.SwiftFileList
+
+Write JSON.LinkFileList (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.LinkFileList
+
+Write JSON-OutputFileMap.json (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON-OutputFileMap.json
+
+Write JSON.modulemap
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/JSON.modulemap
+
+Copy JSON.modulemap
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/JSON.modulemap /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/GeneratedModuleMaps
+
+Write empty-HanlinSchemaValidationTests.plist
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/empty-HanlinSchemaValidationTests.plist
+
+Write HanlinSchemaValidationTests_const_extract_protocols.json (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests_const_extract_protocols.json
+
+Write HanlinSchemaValidationTests.SwiftFileList (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.SwiftFileList
+
+Write HanlinSchemaValidationTests.LinkFileList (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.LinkFileList
+
+Write HanlinSchemaValidationTests-OutputFileMap.json (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests-OutputFileMap.json
+
+Write Entitlements.plist
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/DerivedSources/Entitlements.plist
+
+Write HanlinSchemaValidation.LinkFileList (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-product-p.build/Objects-normal/arm64/HanlinSchemaValidation.LinkFileList
+
+Write HanlinSchemaValidation_const_extract_protocols.json (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation_const_extract_protocols.json
+
+Write HanlinSchemaValidation.SwiftFileList (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.SwiftFileList
+
+Write HanlinSchemaValidation.LinkFileList (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.LinkFileList
+
+Write HanlinSchemaValidation-OutputFileMap.json (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation-OutputFileMap.json
+
+Write HanlinSchemaValidation.modulemap
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/HanlinSchemaValidation.modulemap
+
+Create directory Resources
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    /bin/mkdir -p /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Resources
+
+Copy HanlinSchemaValidation.modulemap
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/HanlinSchemaValidation.modulemap /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/GeneratedModuleMaps
+
+Create directory MacOS
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    /bin/mkdir -p /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/MacOS
+
+Create directory Contents
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    /bin/mkdir -p /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents
+
+Create directory HanlinSchemaValidationTests.xctest
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    /bin/mkdir -p /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest
+
+Write HanlinExactJSONSchema_const_extract_protocols.json (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema_const_extract_protocols.json
+
+Write HanlinExactJSONSchema.SwiftFileList (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.SwiftFileList
+
+Write HanlinExactJSONSchema.LinkFileList (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.LinkFileList
+
+Write HanlinExactJSONSchema-OutputFileMap.json (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema-OutputFileMap.json
+
+Write HanlinExactJSONSchema.modulemap
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/HanlinExactJSONSchema.modulemap
+
+Write resource_bundle_accessor.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/DerivedSources/resource_bundle_accessor.swift
+
+Copy HanlinExactJSONSchema.modulemap
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/HanlinExactJSONSchema.modulemap /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/GeneratedModuleMaps
+
+Write empty-HanlinAgentSDK_HanlinExactJSONSchema.plist
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinAgentSDK_HanlinExactJSONSchema-b.build/empty-HanlinAgentSDK_HanlinExactJSONSchema.plist
+
+Write Entitlements.plist
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    write-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinAgentSDK_HanlinExactJSONSchema-b.build/DerivedSources/Entitlements.plist
+
+Create directory Resources
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    /bin/mkdir -p /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources
+
+Create directory Contents
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    /bin/mkdir -p /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents
+
+Create directory HanlinAgentSDK_HanlinExactJSONSchema.bundle
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    /bin/mkdir -p /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle
+
+Process product packaging
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    
+    Entitlements:
+    
+    {
+    "com.apple.security.get-task-allow" = 1;
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinAgentSDK_HanlinExactJSONSchema-b.build/HanlinAgentSDK_HanlinExactJSONSchema.bundle.xcent
+
+Generate DER entitlements
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    /usr/bin/derq query -f xml -i /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinAgentSDK_HanlinExactJSONSchema-b.build/HanlinAgentSDK_HanlinExactJSONSchema.bundle.xcent -o /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinAgentSDK_HanlinExactJSONSchema-b.build/HanlinAgentSDK_HanlinExactJSONSchema.bundle.xcent.der --raw
+
+Planning Swift module JSON (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name JSON -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON-Swift.h -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo
+
+[56 / 110]
+Compiling Clang module _AvailabilityInternal
+Compiling Clang module _SwiftConcurrencyShims
+Compiling Clang module _Builtin_stdbool
+[59 / 155]
+Compiling Clang module _Builtin_stdarg
+Compiling Clang module ptrcheck
+Compiling Clang module _Builtin_float
+[63 / 155]
+Compiling Clang module ptrauth
+Compiling Clang module _DarwinFoundation1
+Compiling Clang module _Builtin_stddef
+[65 / 155]
+Compiling Clang module _Builtin_limits
+Compiling Clang module _DarwinFoundation2
+[67 / 155]
+Compiling Clang module SwiftShims
+Compiling Clang module sys_types
+Compiling Clang module string_h
+[71 / 155]
+Compiling Clang module _Builtin_stdint
+Compiling Clang module _DarwinFoundation3
+[72 / 155]
+Compiling Clang module libDER
+Compiling Clang module _Builtin_inttypes
+Compiling Clang module Darwin
+[75 / 155]
+Process empty-HanlinAgentSDK_HanlinExactJSONSchema.plist
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-infoPlistUtility /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinAgentSDK_HanlinExactJSONSchema-b.build/empty-HanlinAgentSDK_HanlinExactJSONSchema.plist -producttype com.apple.product-type.bundle -expandbuildsettings -platform macosx -o /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Info.plist
+
+Compiling Clang module libkern
+Compiling Clang module MachO
+[78 / 155]
+Compiling Clang module launch
+Compiling Clang module ObjectiveC
+Copy Draft2020-12
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12 /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources
+
+[82 / 155]
+Compiling Clang module os_object
+Compiling Clang module os_workgroup
+Compiling Clang module Dispatch
+[84 / 155]
+Compiling Clang module CoreFoundation
+Compiling Clang module XPC
+[87 / 155]
+Compiling Clang module CFNetwork
+Compiling Clang module Security
+[88 / 155]
+Compiling Clang module IOKit
+[89 / 155]
+Compiling Clang module DiskArbitration
+Compiling Clang module CoreServices
+[91 / 155]
+Compiling Clang module Foundation
+[92 / 155]
+Compile
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    
+
+Emitting module for JSON
+[94 / 155] JSON
+Discovering Swift tasks after 'Emitting module for JSON'
+Compile JSONBase64.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONBase64.swift
+
+Compile JSONCodableBridge.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONCodableBridge.swift
+
+Compile JSONCodablePayload.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONCodablePayload.swift
+
+Compile JSONCodingStrategies.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONCodingStrategies.swift
+
+Compile JSONDecodingContainers.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONDecodingContainers.swift
+
+Compile JSONEncodingContainers.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONEncodingContainers.swift
+
+Compiling JSONBase64.swift, JSONCodableBridge.swift, JSONCodablePayload.swift, JSONCodingStrategies.swift, JSONDecodingContainers.swift, JSONEncodingContainers.swift
+Unblock downstream dependents of JSON (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name JSON -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON-Swift.h -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo
+
+Discovering Swift tasks after 'Compiling JSONBase64.swift, JSONCodableBridge.swift, JSONCodablePayload.swift, JSONCodingStrategies.swift, JSONDecodingContainers.swift, JSONEncodingContainers.swift'
+Compile JSONDocument.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONDocument.swift
+
+Compile JSONSourceMap.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSourceMap.swift
+
+Compile JSONAccessFailure.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONAccessFailure.swift
+
+Compile JSONFailure.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONFailure.swift
+
+Compile JSONResourceViolation.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONResourceViolation.swift
+
+Compiling JSONDocument.swift, JSONSourceMap.swift, JSONAccessFailure.swift, JSONFailure.swift, JSONResourceViolation.swift
+[97 / 155] JSON
+Merge Objective-C generated interface headers
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-swiftHeaderTool -arch arm64 /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON-Swift.h -o /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/GeneratedModuleMaps/JSON-Swift.h
+
+Copy JSON.swiftmodule (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.swiftmodule /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/JSON.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy JSON.swiftdoc (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.swiftdoc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/JSON.swiftmodule/arm64-apple-macos.swiftdoc
+
+Discovering Swift tasks after 'Compiling JSONDocument.swift, JSONSourceMap.swift, JSONAccessFailure.swift, JSONFailure.swift, JSONResourceViolation.swift'
+Copy JSON.abi.json (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.abi.json /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/JSON.swiftmodule/arm64-apple-macos.abi.json
+
+Copy JSON.swiftsourceinfo (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.swiftsourceinfo /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/JSON.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+Compile JSONHashMeter.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONHashMeter.swift
+
+Compile JSONSHA256Core.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSHA256Core.swift
+
+Compile JSONCompositionScope.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONCompositionScope.swift
+
+Compile JSONLimits.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONLimits.swift
+
+Compile JSONOperationContext.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONOperationContext.swift
+
+Compiling JSONHashMeter.swift, JSONSHA256Core.swift, JSONCompositionScope.swift, JSONLimits.swift, JSONOperationContext.swift
+[102 / 155] JSON
+Discovering Swift tasks after 'Compiling JSONHashMeter.swift, JSONSHA256Core.swift, JSONCompositionScope.swift, JSONLimits.swift, JSONOperationContext.swift'
+Compile JSONWorkMeter.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONWorkMeter.swift
+
+Compile DecimalComponents.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile DecimalComponents.swift
+
+Compile JSONNumber.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONNumber.swift
+
+Compile JSONNumberConversions.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONNumberConversions.swift
+
+Compile JSONEditing.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONEditing.swift
+
+Compiling JSONWorkMeter.swift, DecimalComponents.swift, JSONNumber.swift, JSONNumberConversions.swift, JSONEditing.swift
+[103 / 155] JSONRegexRuntime
+Discovering Swift tasks after 'Compiling JSONWorkMeter.swift, DecimalComponents.swift, JSONNumber.swift, JSONNumberConversions.swift, JSONEditing.swift'
+Compile JSONDiagnostic.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONDiagnostic.swift
+
+Compile JSONOperationReport.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONOperationReport.swift
+
+Compile JSONOperationStatistics.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONOperationStatistics.swift
+
+Compile JSONPreview.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONPreview.swift
+
+Compile JSONRedaction.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONRedaction.swift
+
+Compile JSONSourceLocation.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSourceLocation.swift
+
+Compiling JSONDiagnostic.swift, JSONOperationReport.swift, JSONOperationStatistics.swift, JSONPreview.swift, JSONRedaction.swift, JSONSourceLocation.swift
+[104 / 155] JSONRegexRuntime
+Discovering Swift tasks after 'Compiling JSONDiagnostic.swift, JSONOperationReport.swift, JSONOperationStatistics.swift, JSONPreview.swift, JSONRedaction.swift, JSONSourceLocation.swift'
+Compile JSONFingerprint.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONFingerprint.swift
+
+Compile JSONKey.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONKey.swift
+
+Compile JSONMember.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONMember.swift
+
+Compile JSONObject.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONObject.swift
+
+Compile JSONPresence.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONPresence.swift
+
+Compiling JSONFingerprint.swift, JSONKey.swift, JSONMember.swift, JSONObject.swift, JSONPresence.swift
+[106 / 155] JSON
+Discovering Swift tasks after 'Compiling JSONFingerprint.swift, JSONKey.swift, JSONMember.swift, JSONObject.swift, JSONPresence.swift'
+Compile JSONValueConveniences.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONValueConveniences.swift
+
+Compile JSONValueDecoder.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONValueDecoder.swift
+
+Compile JSONValueEncoder.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONValueEncoder.swift
+
+Compile JSONArrayAccumulator.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONArrayAccumulator.swift
+
+Compile JSONConstruction.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONConstruction.swift
+
+Compile JSONObjectAccumulator.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONObjectAccumulator.swift
+
+Compiling JSONValueConveniences.swift, JSONValueDecoder.swift, JSONValueEncoder.swift, JSONArrayAccumulator.swift, JSONConstruction.swift, JSONObjectAccumulator.swift
+[107 / 155] JSON
+Discovering Swift tasks after 'Compiling JSONValueConveniences.swift, JSONValueDecoder.swift, JSONValueEncoder.swift, JSONArrayAccumulator.swift, JSONConstruction.swift, JSONObjectAccumulator.swift'
+Compile JSONLocationComponent.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONLocationComponent.swift
+
+Compile JSONPointer.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONPointer.swift
+
+Compile JSONReadCursor.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONReadCursor.swift
+
+Compile JSONReadPreparation.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONReadPreparation.swift
+
+Compile JSONReadScope.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONReadScope.swift
+
+Compiling JSONLocationComponent.swift, JSONPointer.swift, JSONReadCursor.swift, JSONReadPreparation.swift, JSONReadScope.swift
+[108 / 155] JSON
+Discovering Swift tasks after 'Compiling JSONLocationComponent.swift, JSONPointer.swift, JSONReadCursor.swift, JSONReadPreparation.swift, JSONReadScope.swift'
+Compile JSONLexer.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONLexer.swift
+
+Compile JSONParser.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONParser.swift
+
+Compile JSONParsingOptions.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONParsingOptions.swift
+
+Compile JSONTokenMachine.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONTokenMachine.swift
+
+Compile JSONWriter.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONWriter.swift
+
+Compile JSONWritingOptions.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONWritingOptions.swift
+
+Compiling JSONLexer.swift, JSONParser.swift, JSONParsingOptions.swift, JSONTokenMachine.swift, JSONWriter.swift, JSONWritingOptions.swift
+[109 / 155] JSON
+Discovering Swift tasks after 'Compiling JSONLexer.swift, JSONParser.swift, JSONParsingOptions.swift, JSONTokenMachine.swift, JSONWriter.swift, JSONWritingOptions.swift'
+Compile JSON.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSON.swift
+
+Compile JSONAccessors.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONAccessors.swift
+
+Compile JSONComparison.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONComparison.swift
+
+Compile JSONEntryPoints.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONEntryPoints.swift
+
+Compile JSONExactKeyIndex.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONExactKeyIndex.swift
+
+Compiling JSON.swift, JSONAccessors.swift, JSONComparison.swift, JSONEntryPoints.swift, JSONExactKeyIndex.swift
+[109 / 155]
+Discovering Swift tasks after 'Compiling JSON.swift, JSONAccessors.swift, JSONComparison.swift, JSONEntryPoints.swift, JSONExactKeyIndex.swift'
+Compile JSON (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name JSON -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON-Swift.h -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo
+
+Link JSON.o (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos26.0 -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -O0 -Xlinker -no_warn_duplicate_libraries -F/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON_lto.o -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.swiftmodule -o /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/JSON.o
+
+Planning Swift module JSONRegexRuntime (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name JSONRegexRuntime -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime-Swift.h -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo
+
+[112 / 156]
+Compile RegexUnicodeTables.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile RegexUnicodeTables.swift
+
+Compiling RegexUnicodeTables.swift
+[114 / 163] JSONRegexRuntime
+Discovering Swift tasks after 'Compiling RegexUnicodeTables.swift'
+Compile
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    
+
+Emitting module for JSONRegexRuntime
+[115 / 163] JSONRegexRuntime
+Discovering Swift tasks after 'Emitting module for JSONRegexRuntime'
+Compile RegexCompiler.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile RegexCompiler.swift
+
+Compiling RegexCompiler.swift
+Unblock downstream dependents of JSONRegexRuntime (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name JSONRegexRuntime -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime-Swift.h -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo
+
+Discovering Swift tasks after 'Compiling RegexCompiler.swift'
+Compile RegexProgram.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile RegexProgram.swift
+
+Compiling RegexProgram.swift
+Merge Objective-C generated interface headers
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-swiftHeaderTool -arch arm64 /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime-Swift.h -o /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/GeneratedModuleMaps/JSONRegexRuntime-Swift.h
+
+Discovering Swift tasks after 'Compiling RegexProgram.swift'
+Copy JSONRegexRuntime.swiftmodule (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.swiftmodule /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/JSONRegexRuntime.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy JSONRegexRuntime.swiftdoc (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.swiftdoc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/JSONRegexRuntime.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy JSONRegexRuntime.abi.json (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.abi.json /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/JSONRegexRuntime.swiftmodule/arm64-apple-macos.abi.json
+
+Copy JSONRegexRuntime.swiftsourceinfo (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.swiftsourceinfo /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/JSONRegexRuntime.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+Compile RegexParser.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile RegexParser.swift
+
+Compiling RegexParser.swift
+[123 / 163] JSONRegexRuntime
+Discovering Swift tasks after 'Compiling RegexParser.swift'
+Compile RegexBudget.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile RegexBudget.swift
+
+Compiling RegexBudget.swift
+Discovering Swift tasks after 'Compiling RegexBudget.swift'
+Compile RegexVM.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile RegexVM.swift
+
+Compiling RegexVM.swift
+[125 / 163] HanlinExactJSONSchema
+Discovering Swift tasks after 'Compiling RegexVM.swift'
+Compile JSONRegexRuntime (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name JSONRegexRuntime -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime-Swift.h -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo
+
+Sign HanlinAgentSDK_HanlinExactJSONSchema.bundle
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    
+    Signing Identity:     "-"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinAgentSDK_HanlinExactJSONSchema-b.build/HanlinAgentSDK_HanlinExactJSONSchema.bundle.xcent --timestamp\=none --generate-entitlement-der /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle
+
+Register execution policy exception for HanlinAgentSDK_HanlinExactJSONSchema.bundle
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-RegisterExecutionPolicyException /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle
+
+Planning Swift module HanlinExactJSONSchema (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name HanlinExactJSONSchema -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema-Swift.h -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo
+
+[129 / 164] JSONRegexRuntime
+Touch HanlinAgentSDK_HanlinExactJSONSchema.bundle
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    /usr/bin/touch -c /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle
+
+Compile
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    
+
+Emitting module for HanlinExactJSONSchema
+[131 / 175] HanlinExactJSONSchema
+Discovering Swift tasks after 'Emitting module for HanlinExactJSONSchema'
+Link JSONRegexRuntime.o (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos26.0 -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -O0 -Xlinker -no_warn_duplicate_libraries -F/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime_lto.o -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.swiftmodule -o /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/JSONRegexRuntime.o
+
+Unblock downstream dependents of HanlinExactJSONSchema (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name HanlinExactJSONSchema -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema-Swift.h -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo
+
+Compile JSONSchemaPlan.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaPlan.swift
+
+Compile JSONSchemaQualifiedNode.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaQualifiedNode.swift
+
+Compile JSONSchemaShape.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaShape.swift
+
+Compile JSONSchemaVocabulary.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaVocabulary.swift
+
+Compiling JSONSchemaPlan.swift, JSONSchemaQualifiedNode.swift, JSONSchemaShape.swift, JSONSchemaVocabulary.swift
+[134 / 175] HanlinExactJSONSchema
+Merge Objective-C generated interface headers
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-swiftHeaderTool -arch arm64 /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema-Swift.h -o /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/GeneratedModuleMaps/HanlinExactJSONSchema-Swift.h
+
+Copy HanlinExactJSONSchema.swiftmodule (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.swiftmodule /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinExactJSONSchema.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy HanlinExactJSONSchema.swiftdoc (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.swiftdoc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinExactJSONSchema.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy HanlinExactJSONSchema.abi.json (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.abi.json /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinExactJSONSchema.swiftmodule/arm64-apple-macos.abi.json
+
+Copy HanlinExactJSONSchema.swiftsourceinfo (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.swiftsourceinfo /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinExactJSONSchema.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+Discovering Swift tasks after 'Compiling JSONSchemaPlan.swift, JSONSchemaQualifiedNode.swift, JSONSchemaShape.swift, JSONSchemaVocabulary.swift'
+Compile JSONSchemaBuilder.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaBuilder.swift
+
+Compile JSONCompositionScope+URI.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONCompositionScope+URI.swift
+
+Compile JSONSchemaBuiltins.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaBuiltins.swift
+
+Compile JSONSchemaDocument.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaDocument.swift
+
+Compiling JSONSchemaBuilder.swift, JSONCompositionScope+URI.swift, JSONSchemaBuiltins.swift, JSONSchemaDocument.swift
+[141 / 175] HanlinExactJSONSchema
+Discovering Swift tasks after 'Compiling JSONSchemaBuilder.swift, JSONCompositionScope+URI.swift, JSONSchemaBuiltins.swift, JSONSchemaDocument.swift'
+Compile JSONSchemaValidator.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaValidator.swift
+
+Compile JSONIDNA.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONIDNA.swift
+
+Compile JSONIDNAData.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONIDNAData.swift
+
+Compile JSONIDNAMapping.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONIDNAMapping.swift
+
+Compiling JSONSchemaValidator.swift, JSONIDNA.swift, JSONIDNAData.swift, JSONIDNAMapping.swift
+[142 / 175] HanlinExactJSONSchema
+Discovering Swift tasks after 'Compiling JSONSchemaValidator.swift, JSONIDNA.swift, JSONIDNAData.swift, JSONIDNAMapping.swift'
+Compile JSONSchemaOptions.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaOptions.swift
+
+Compile JSONValidationIssue.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONValidationIssue.swift
+
+Compile JSONValidationOutput.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONValidationOutput.swift
+
+Compile JSONValidationOutputAdapter.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONValidationOutputAdapter.swift
+
+Compiling JSONSchemaOptions.swift, JSONValidationIssue.swift, JSONValidationOutput.swift, JSONValidationOutputAdapter.swift
+[143 / 175] HanlinExactJSONSchema
+Discovering Swift tasks after 'Compiling JSONSchemaOptions.swift, JSONValidationIssue.swift, JSONValidationOutput.swift, JSONValidationOutputAdapter.swift'
+Compile JSONEvaluationFrame.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONEvaluationFrame.swift
+
+Compile JSONSchemaAssertions.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaAssertions.swift
+
+Compile JSONSchemaEvaluation.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaEvaluation.swift
+
+Compile JSONSchemaEvaluationFailure.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaEvaluationFailure.swift
+
+Compiling JSONEvaluationFrame.swift, JSONSchemaAssertions.swift, JSONSchemaEvaluation.swift, JSONSchemaEvaluationFailure.swift
+Discovering Swift tasks after 'Compiling JSONEvaluationFrame.swift, JSONSchemaAssertions.swift, JSONSchemaEvaluation.swift, JSONSchemaEvaluationFailure.swift'
+Compile JSONSchemaRegistry.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaRegistry.swift
+
+Compile JSONSchemaURI.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaURI.swift
+
+Compile JSONSchemaURINormalization.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaURINormalization.swift
+
+Compile JSONAnnotationState.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONAnnotationState.swift
+
+Compiling JSONSchemaRegistry.swift, JSONSchemaURI.swift, JSONSchemaURINormalization.swift, JSONAnnotationState.swift
+[144 / 175] HanlinSchemaValidation
+Discovering Swift tasks after 'Compiling JSONSchemaRegistry.swift, JSONSchemaURI.swift, JSONSchemaURINormalization.swift, JSONAnnotationState.swift'
+Compile JSONValidationResult.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONValidationResult.swift
+
+Compile JSONSchemaProviderInspection.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaProviderInspection.swift
+
+Compile JSONSchemaProviderProfile.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaProviderProfile.swift
+
+Compile OpenAIJSONSchemaBridge.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile OpenAIJSONSchemaBridge.swift
+
+Compiling JSONValidationResult.swift, JSONSchemaProviderInspection.swift, JSONSchemaProviderProfile.swift, OpenAIJSONSchemaBridge.swift
+[145 / 175] HanlinSchemaValidation
+Discovering Swift tasks after 'Compiling JSONValidationResult.swift, JSONSchemaProviderInspection.swift, JSONSchemaProviderProfile.swift, OpenAIJSONSchemaBridge.swift'
+Compile JSONIDNAUnicode.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONIDNAUnicode.swift
+
+Compile JSONPunycode.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONPunycode.swift
+
+Compile JSONSchemaFormats.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaFormats.swift
+
+Compile JSONSchemaIdentifierFormats.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaIdentifierFormats.swift
+
+Compiling JSONIDNAUnicode.swift, JSONPunycode.swift, JSONSchemaFormats.swift, JSONSchemaIdentifierFormats.swift
+[147 / 175] HanlinExactJSONSchema
+Discovering Swift tasks after 'Compiling JSONIDNAUnicode.swift, JSONPunycode.swift, JSONSchemaFormats.swift, JSONSchemaIdentifierFormats.swift'
+Compile resource_bundle_accessor.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile resource_bundle_accessor.swift
+
+Compile CompiledJSONSchema.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile CompiledJSONSchema.swift
+
+Compile JSONSchemaCompilationFailure.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaCompilationFailure.swift
+
+Compile JSONSchemaCompiler.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaCompiler.swift
+
+Compiling resource_bundle_accessor.swift, CompiledJSONSchema.swift, JSONSchemaCompilationFailure.swift, JSONSchemaCompiler.swift
+[148 / 175] HanlinExactJSONSchema
+Discovering Swift tasks after 'Compiling resource_bundle_accessor.swift, CompiledJSONSchema.swift, JSONSchemaCompilationFailure.swift, JSONSchemaCompiler.swift'
+Compile JSONSchemaMailboxFormats.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaMailboxFormats.swift
+
+Compile JSONDeclaredAnnotations.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONDeclaredAnnotations.swift
+
+Compile JSONSchemaNodeView.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaNodeView.swift
+
+Compile JSONSchemaReferenceTarget.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile JSONSchemaReferenceTarget.swift
+
+Compiling JSONSchemaMailboxFormats.swift, JSONDeclaredAnnotations.swift, JSONSchemaNodeView.swift, JSONSchemaReferenceTarget.swift
+[148 / 175]
+Discovering Swift tasks after 'Compiling JSONSchemaMailboxFormats.swift, JSONDeclaredAnnotations.swift, JSONSchemaNodeView.swift, JSONSchemaReferenceTarget.swift'
+Compile HanlinExactJSONSchema (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name HanlinExactJSONSchema -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema-Swift.h -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo
+
+Planning Swift module HanlinSchemaValidation (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name HanlinSchemaValidation -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation-Swift.h -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo
+
+[150 / 176]
+Compile
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    
+
+Emitting module for HanlinSchemaValidation
+Discovering Swift tasks after 'Emitting module for HanlinSchemaValidation'
+Compile HanlinSchemaValidation.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile HanlinSchemaValidation.swift
+
+Compiling HanlinSchemaValidation.swift
+[152 / 178] HanlinSchemaValidation
+Unblock downstream dependents of HanlinSchemaValidation (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name HanlinSchemaValidation -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation-Swift.h -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo
+
+Discovering Swift tasks after 'Compiling HanlinSchemaValidation.swift'
+Compile HanlinSchemaValidation (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name HanlinSchemaValidation -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation-Swift.h -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo
+
+Merge Objective-C generated interface headers
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-swiftHeaderTool -arch arm64 /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation-Swift.h -o /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/GeneratedModuleMaps/HanlinSchemaValidation-Swift.h
+
+Copy HanlinSchemaValidation.swiftmodule (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.swiftmodule /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidation.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy HanlinSchemaValidation.swiftdoc (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.swiftdoc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidation.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy HanlinSchemaValidation.abi.json (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.abi.json /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidation.swiftmodule/arm64-apple-macos.abi.json
+
+Copy HanlinSchemaValidation.swiftsourceinfo (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.swiftsourceinfo /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidation.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+Link HanlinExactJSONSchema.o (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos26.0 -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -O0 -Xlinker -no_warn_duplicate_libraries -F/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema_lto.o -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.swiftmodule -o /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinExactJSONSchema.o
+
+Process product packaging
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    
+    Entitlements:
+    
+    {
+    "com.apple.security.get-task-allow" = 1;
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/HanlinSchemaValidationTests.xctest.xcent
+
+Generate DER entitlements
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    /usr/bin/derq query -f xml -i /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/HanlinSchemaValidationTests.xctest.xcent -o /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/HanlinSchemaValidationTests.xctest.xcent.der --raw
+
+Link HanlinSchemaValidation.o (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos26.0 -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -O0 -Xlinker -no_warn_duplicate_libraries -F/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation_lto.o -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.swiftmodule -o /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidation.o
+
+Generate entry point for HanlinSchemaValidationTests
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-generateTestEntryPoint --output /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/DerivedSources/test_entry_point.swift
+
+Create static library libHanlinSchemaValidation.a (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/libtool -static -arch_only arm64 -D -syslibroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -L/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -L/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -filelist /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-product-p.build/Objects-normal/arm64/HanlinSchemaValidation.LinkFileList -no_warning_for_no_symbols -dependency_info /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-product-p.build/Objects-normal/arm64/HanlinSchemaValidation_libtool_dependency_info.dat -o /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/libHanlinSchemaValidation.a
+
+Copy HanlinAgentSDK_HanlinExactJSONSchema.bundle
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Resources
+
+Planning Swift module HanlinSchemaValidationTests (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name HanlinSchemaValidationTests -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo
+
+[167 / 179] HanlinSchemaValidationTests-product
+Process empty-HanlinSchemaValidationTests.plist
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-infoPlistUtility /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/empty-HanlinSchemaValidationTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -platform macosx -scanforprivacyfile /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle -o /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Info.plist
+
+Compiling Swift module Testing
+[169 / 184]
+Compiling Swift module _Testing_Foundation
+Compile
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    
+
+Emitting module for HanlinSchemaValidationTests
+[172 / 184] HanlinSchemaValidationTests-product
+Discovering Swift tasks after 'Emitting module for HanlinSchemaValidationTests'
+Compile HanlinSchemaValidationTests.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile HanlinSchemaValidationTests.swift
+
+Compiling HanlinSchemaValidationTests.swift
+Unblock downstream dependents of HanlinSchemaValidationTests (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name HanlinSchemaValidationTests -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo
+
+Discovering Swift tasks after 'Compiling HanlinSchemaValidationTests.swift'
+Compile test_entry_point.swift
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-SwiftPerFileCompile test_entry_point.swift
+
+Compiling test_entry_point.swift
+Discovering Swift tasks after 'Compiling test_entry_point.swift'
+Copy HanlinSchemaValidationTests.swiftmodule (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.swiftmodule /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy HanlinSchemaValidationTests.swiftdoc (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.swiftdoc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy HanlinSchemaValidationTests.abi.json (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.abi.json /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.swiftmodule/arm64-apple-macos.abi.json
+
+Copy HanlinSchemaValidationTests.swiftsourceinfo (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.swiftsourceinfo /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+Compile HanlinSchemaValidationTests (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name HanlinSchemaValidationTests -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo
+
+Link HanlinSchemaValidationTests (arm64)
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -Xlinker -reproducible -target arm64-apple-macos26.0 -Xlinker -bundle -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -Xlinker -no_warn_duplicate_libraries -L/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/EagerLinkingTBDs/Debug -L/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -L/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Fsystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.LinkFileList -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -Xlinker -rpath -Xlinker @loader_path/../../.. -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests_lto.o -Xclang-linker -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests_dependency_info.dat -link-objc-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.swiftmodule -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -Xlinker -no_adhoc_codesign -o /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/MacOS/HanlinSchemaValidationTests
+
+[180 / 184] AllIncludingTests
+Copy Swift standard libraries into HanlinSchemaValidationTests.xctest
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/MacOS/HanlinSchemaValidationTests --scan-folder /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Frameworks --scan-folder /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/PlugIns --scan-folder /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Library/SystemExtensions --scan-folder /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Extensions --platform macosx --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.F75u5j/Metal.xctoolchain --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+Sign HanlinSchemaValidationTests.xctest
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    
+    Signing Identity:     "-"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/HanlinSchemaValidationTests.xctest.xcent --timestamp\=none --generate-entitlement-der /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest
+
+Register execution policy exception for HanlinSchemaValidationTests.xctest
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    builtin-RegisterExecutionPolicyException /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest
+
+Touch HanlinSchemaValidationTests.xctest
+    cd /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK
+    /usr/bin/touch -c /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest
+
+Prune stale explicit modules at /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules
+Prune stale explicit modules at /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules
+Prune stale explicit modules at /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/ExplicitPrecompiledModules
+Build complete! (34,97 secs)
+◇ Test run started.
+↳ Swift Standard Library Version: 6.4
+↳ Swift Compiler Version: 6.4
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+↳ OS Version: 27.0 (26A428)
+◇ Suite "Original bounded schema plan without the agent runtime" (aka 'HanlinSchemaValidationTests') started.
+◇ Test exactNumbersAndOriginalAssertionsRemainExact() started.
+◇ Test originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) started.
+◇ Test cancellationCannotProduceAValidationVerdict() started.
+◇ Test originalByteLimitsRemainOnBothDocuments() started.
+◇ Test invalidResultsFailTheOriginalAssertions(json:) started.
+◇ Test case passing 1 argument json → "{"$ref":"https://unavailable.example/schema"}" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) started.
+◇ Test case passing 1 argument json → "{}" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) started.
+◇ Test case passing 1 argument json → "{"text":1}" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) started.
+◇ Test case passing 1 argument json → "{"text":"valid","extra":true}" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) started.
+◇ Test case passing 1 argument json → "{"$schema":"https://unavailable.example/dialect","$vocabulary":{"https://unavailable.example/vocab":true}}" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) started.
+✔ Test case passing 1 argument json → "{"$schema":"https://unavailable.example/dialect","$vocabulary":{"https://unavailable.example/vocab":true}}" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) passed after 0.101 seconds.
+✔ Test case passing 1 argument json → "{"$ref":"https://unavailable.example/schema"}" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) passed after 0.183 seconds.
+✔ Test originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) with 2 test cases passed after 0.183 seconds.
+✔ Test cancellationCannotProduceAValidationVerdict() passed after 0.596 seconds.
+✔ Test originalByteLimitsRemainOnBothDocuments() passed after 0.599 seconds.
+✔ Test case passing 1 argument json → "{"text":1}" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) passed after 0.611 seconds.
+✔ Test case passing 1 argument json → "{"text":"valid","extra":true}" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) passed after 0.615 seconds.
+✔ Test case passing 1 argument json → "{}" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) passed after 0.615 seconds.
+✔ Test invalidResultsFailTheOriginalAssertions(json:) with 3 test cases passed after 0.615 seconds.
+✔ Test exactNumbersAndOriginalAssertionsRemainExact() passed after 0.974 seconds.
+✔ Suite "Original bounded schema plan without the agent runtime" (aka 'HanlinSchemaValidationTests') passed after 0.974 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.974 seconds.
+       37.84 real        35.24 user         5.02 sys
+          1257570304  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              861383  page reclaims
+               16326  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               12264  voluntary context switches
+               66347  involuntary context switches
+         32467427638  instructions retired
+         12208984300  cycles elapsed
+           196166688  peak memory footprint

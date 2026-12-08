@@ -1,0 +1,47 @@
+{
+  "sourceCommit": "35ebb1519fa9725f8309d0f1187827710654fd07",
+  "productResult": "PASS_5_AUTHORED_8_ACTUAL_EXECUTIONS",
+  "counts": {
+    "authoredXMLTests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "actualParameterCaseStarts": 5,
+    "actualParameterCasePasses": 5,
+    "actualNonParameterPasses": 3,
+    "actualExecutions": 8
+  },
+  "controllerClosure": "PASS_OBSERVED_NORMAL_COMPLETION",
+  "nativeElapsedSeconds": 37.92309899977408,
+  "source125Unchanged": true,
+  "compiledOriginalSwiftFiles": 101,
+  "originalResourceCopyMatches": 20,
+  "effectiveCompilerConcurrencyOne": "NOT_PROVEN: Xcode backend driver argv -j10; no determinism override diagnostic",
+  "requestedJobs": 1,
+  "maxResidentSetBytes": 1257570304,
+  "estimatedCompilerRSSBytes": 1073741824,
+  "rssEstimateExceededBytes": 183828480,
+  "RSSLimitExceeded": false,
+  "RSSLimitNote": "1GiB was an estimate, not a hard RSS ceiling. Both admission samples and all runtime pressure/available-RAM/swap predicates held.",
+  "allocatedBeforeReviewBytes": 127115264,
+  "allocatedCapBytes": 536870912,
+  "groupClosure": [
+    "5711 ABSENT_ESRCH",
+    "5720 ABSENT_ESRCH",
+    "5721 ABSENT_ESRCH"
+  ],
+  "coreCompatibilityCases": "NOT_RUN; separate full original closure required",
+  "notificationColdGate": "Historical20PASS/8FAIL remains OPEN; this run is unrelated",
+  "nativeUI": "NOT_RUN",
+  "fullConsumer": "NOT_RUN",
+  "archiveRemote": "NOT_UPLOADED; paced GSD transfer coordination pending",
+  "actualDefaultManifestMode": "Swift6/macOS26; Xcode27.0/Swift6.4.0 on macOS27.0; actual MachO LC_BUILD_VERSION minos26.0 sdk26.0 retained",
+  "dependencyState": {
+    "object": {
+      "artifacts": [],
+      "dependencies": [],
+      "prebuilts": []
+    },
+    "version": 7
+  }
+}

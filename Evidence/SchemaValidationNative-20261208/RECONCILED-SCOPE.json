@@ -1,0 +1,139 @@
+{
+  "XML": [
+    {
+      "path": "execution-test01/tests-swift-testing.xml",
+      "bytes": 982,
+      "sha256": "56aab1b091037883b276775fc7cdd586f06f0cd968d245a9f86404bb9c3d71fb",
+      "content": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuites>\n  <testsuite name=\"TestResults\" errors=\"0\" tests=\"5\" failures=\"0\" skipped=\"0\" time=\"0.97467425\">\n    <testcase classname=\"HanlinSchemaValidationTests.HanlinSchemaValidationTests\" name=\"invalidResultsFailTheOriginalAssertions(json:)\" time=\"0.615894167\" />\n    <testcase classname=\"HanlinSchemaValidationTests.HanlinSchemaValidationTests\" name=\"exactNumbersAndOriginalAssertionsRemainExact()\" time=\"0.97423825\" />\n    <testcase classname=\"HanlinSchemaValidationTests.HanlinSchemaValidationTests\" name=\"originalByteLimitsRemainOnBothDocuments()\" time=\"0.59970875\" />\n    <testcase classname=\"HanlinSchemaValidationTests.HanlinSchemaValidationTests\" name=\"cancellationCannotProduceAValidationVerdict()\" time=\"0.596283709\" />\n    <testcase classname=\"HanlinSchemaValidationTests.HanlinSchemaValidationTests\" name=\"originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:)\" time=\"0.183440958\" />\n  </testsuite>\n</testsuites>\n",
+      "testcaseCount": 5,
+      "testcases": [
+        {
+          "name": "invalidResultsFailTheOriginalAssertions(json:)",
+          "classname": "HanlinSchemaValidationTests.HanlinSchemaValidationTests",
+          "failureCount": 0,
+          "errorCount": 0,
+          "skippedCount": 0
+        },
+        {
+          "name": "exactNumbersAndOriginalAssertionsRemainExact()",
+          "classname": "HanlinSchemaValidationTests.HanlinSchemaValidationTests",
+          "failureCount": 0,
+          "errorCount": 0,
+          "skippedCount": 0
+        },
+        {
+          "name": "originalByteLimitsRemainOnBothDocuments()",
+          "classname": "HanlinSchemaValidationTests.HanlinSchemaValidationTests",
+          "failureCount": 0,
+          "errorCount": 0,
+          "skippedCount": 0
+        },
+        {
+          "name": "cancellationCannotProduceAValidationVerdict()",
+          "classname": "HanlinSchemaValidationTests.HanlinSchemaValidationTests",
+          "failureCount": 0,
+          "errorCount": 0,
+          "skippedCount": 0
+        },
+        {
+          "name": "originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:)",
+          "classname": "HanlinSchemaValidationTests.HanlinSchemaValidationTests",
+          "failureCount": 0,
+          "errorCount": 0,
+          "skippedCount": 0
+        }
+      ]
+    }
+  ],
+  "moduleCompilations": {
+    "JSON": {
+      "swiftVersions": [
+        "6"
+      ],
+      "targets": [
+        "arm64-apple-macos26.0"
+      ],
+      "jobs": [
+        "10"
+      ],
+      "sourcePaths": []
+    },
+    "JSONRegexRuntime": {
+      "swiftVersions": [
+        "6"
+      ],
+      "targets": [
+        "arm64-apple-macos26.0"
+      ],
+      "jobs": [
+        "10"
+      ],
+      "sourcePaths": []
+    },
+    "HanlinExactJSONSchema": {
+      "swiftVersions": [
+        "6"
+      ],
+      "targets": [
+        "arm64-apple-macos26.0"
+      ],
+      "jobs": [
+        "10"
+      ],
+      "sourcePaths": []
+    },
+    "HanlinSchemaValidation": {
+      "swiftVersions": [
+        "6"
+      ],
+      "targets": [
+        "arm64-apple-macos26.0"
+      ],
+      "jobs": [
+        "10"
+      ],
+      "sourcePaths": []
+    },
+    "HanlinSchemaValidationTests": {
+      "swiftVersions": [
+        "6"
+      ],
+      "targets": [
+        "arm64-apple-macos26.0"
+      ],
+      "jobs": [
+        "10"
+      ],
+      "sourcePaths": []
+    }
+  },
+  "resources": [],
+  "defaultSandboxPresentInLog": false,
+  "parameterCaseStartedRecords": [
+    "\u25c7 Test case passing 1 argument json \u2192 \"{\"$ref\":\"https://unavailable.example/schema\"}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) started.",
+    "\u25c7 Test case passing 1 argument json \u2192 \"{}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) started.",
+    "\u25c7 Test case passing 1 argument json \u2192 \"{\"text\":1}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) started.",
+    "\u25c7 Test case passing 1 argument json \u2192 \"{\"text\":\"valid\",\"extra\":true}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) started.",
+    "\u25c7 Test case passing 1 argument json \u2192 \"{\"$schema\":\"https://unavailable.example/dialect\",\"$vocabulary\":{\"https://unavailable.example/vocab\":true}}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) started."
+  ],
+  "parameterCasePassedRecords": [
+    "\u2714 Test case passing 1 argument json \u2192 \"{\"$schema\":\"https://unavailable.example/dialect\",\"$vocabulary\":{\"https://unavailable.example/vocab\":true}}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) passed after 0.101 seconds.",
+    "\u2714 Test case passing 1 argument json \u2192 \"{\"$ref\":\"https://unavailable.example/schema\"}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) passed after 0.183 seconds.",
+    "\u2714 Test case passing 1 argument json \u2192 \"{\"text\":1}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) passed after 0.611 seconds.",
+    "\u2714 Test case passing 1 argument json \u2192 \"{\"text\":\"valid\",\"extra\":true}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) passed after 0.615 seconds.",
+    "\u2714 Test case passing 1 argument json \u2192 \"{}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) passed after 0.615 seconds."
+  ],
+  "nonParameterPassedRecords": [
+    "\u2714 Test cancellationCannotProduceAValidationVerdict() passed after 0.596 seconds.",
+    "\u2714 Test originalByteLimitsRemainOnBothDocuments() passed after 0.599 seconds.",
+    "\u2714 Test exactNumbersAndOriginalAssertionsRemainExact() passed after 0.974 seconds."
+  ],
+  "actualExecutionsFromRecords": 8,
+  "actualMethodsPassedRecords": [
+    "\u2714 Test originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) with 2 test cases passed after 0.183 seconds.",
+    "\u2714 Test cancellationCannotProduceAValidationVerdict() passed after 0.596 seconds.",
+    "\u2714 Test originalByteLimitsRemainOnBothDocuments() passed after 0.599 seconds.",
+    "\u2714 Test invalidResultsFailTheOriginalAssertions(json:) with 3 test cases passed after 0.615 seconds.",
+    "\u2714 Test exactNumbersAndOriginalAssertionsRemainExact() passed after 0.974 seconds."
+  ]
+}

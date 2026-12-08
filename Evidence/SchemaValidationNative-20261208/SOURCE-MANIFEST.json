@@ -1,0 +1,1011 @@
+{
+  "owner": "/root/shortcuts_source",
+  "sourceCommit": "35ebb1519fa9725f8309d0f1187827710654fd07",
+  "sourceBranch": "hanlin/shortcuts-output-schema-20261207-3be487f3",
+  "originalPackageSHA256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71",
+  "focusedPackageSHA256": "ecb91ab8a5d6c5808e9c04898dd5f87e13e9359ef8eabd361dfa683590588224",
+  "originalPackageIdentity": "HanlinAgentSDK",
+  "sourceFiles": [
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Sources/HanlinSchemaValidation/HanlinSchemaValidation.swift",
+      "fixturePath": "Sources/HanlinSchemaValidation/HanlinSchemaValidation.swift",
+      "bytes": 1823,
+      "sha256": "78f1c889e0ba2052c66872f5739fe2620907921eddab207a5ba9cb2a66753293",
+      "mode": "0o664",
+      "gitBlob": "584bb4d763449afdfccbadb2d089fa7a56edbf19"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Tests/HanlinSchemaValidationTests/HanlinSchemaValidationTests.swift",
+      "fixturePath": "Tests/HanlinSchemaValidationTests/HanlinSchemaValidationTests.swift",
+      "bytes": 2933,
+      "sha256": "218dddb0bb69c9b440d17d81e17fe6f0fee1c62631cf4d545326deb29d0f7cdf",
+      "mode": "0o664",
+      "gitBlob": "bde61912691bb184c729d19fa1ce860cd9a17299"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/LICENSE",
+      "fixturePath": "Vendor/Swift-JSON/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "mode": "0o664",
+      "gitBlob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/PROVENANCE.json",
+      "fixturePath": "Vendor/Swift-JSON/PROVENANCE.json",
+      "bytes": 33485,
+      "sha256": "8e316afb8eb29cd906693e040def2fea90b3c898237c1dc5a86f8d3c05703b8e",
+      "mode": "0o664",
+      "gitBlob": "1d1dd13944b23f750a6d9b00a5f31ceefc9fa0ab"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONLexer.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Codec/JSONLexer.swift",
+      "bytes": 8519,
+      "sha256": "0bfe86c1044068dfa5481b219ca85e9713e307494dd5818b056219b8f7157edf",
+      "mode": "0o664",
+      "gitBlob": "8e00322d6b0528fdc207bf4a115339fa89e3512a"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONParser.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Codec/JSONParser.swift",
+      "bytes": 3884,
+      "sha256": "9cf5f49d6902d4b837249415a8981f1d9da16f9c6f1dc56e8f68821e1788fee9",
+      "mode": "0o664",
+      "gitBlob": "0d91d64f3bbcb05547a021a6ac745cc2c544f495"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONParsingOptions.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Codec/JSONParsingOptions.swift",
+      "bytes": 515,
+      "sha256": "bc524c7443e1503235fed3344e67c74d74c9eeb804d4a45052944223c6313278",
+      "mode": "0o664",
+      "gitBlob": "50e9b0477f7778094e4f5378d72885d0334c4772"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONTokenMachine.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Codec/JSONTokenMachine.swift",
+      "bytes": 9952,
+      "sha256": "200a84cd2f4173ec42fb27a8b71d16f2e21c6f268c8ba851cdc78a5ca633ac71",
+      "mode": "0o664",
+      "gitBlob": "4702b135c5852a4669cfa9060bbf37e52fed97a8"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONWriter.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Codec/JSONWriter.swift",
+      "bytes": 11390,
+      "sha256": "aab11e0c955428baaa171550d8623d7fe431375c140821faea88d3c45548344d",
+      "mode": "0o664",
+      "gitBlob": "7ae458c387478328ad1ad7dea40be7735d8d9fa0"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONWritingOptions.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Codec/JSONWritingOptions.swift",
+      "bytes": 2901,
+      "sha256": "d343c1ae906502f0ac148f1ed97d9a0e4c81e159dee9607a4fa35db891e05462",
+      "mode": "0o664",
+      "gitBlob": "fe043c366b50e21257a232ac4c1b722f734a53bc"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONBase64.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Coding/JSONBase64.swift",
+      "bytes": 3482,
+      "sha256": "947073c8a5654111ef500adc5f8b18231850bbbfe788830efed07232270e497e",
+      "mode": "0o664",
+      "gitBlob": "63922b36b53d1f2358d7f1763c711334e4773d5e"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONCodableBridge.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Coding/JSONCodableBridge.swift",
+      "bytes": 10131,
+      "sha256": "d58ee2824d23c3089405f84eb368ee018b929d5bbde3a8d6ced5e501a5aec41e",
+      "mode": "0o664",
+      "gitBlob": "47c522b7007794ff15da1f67f684d20e5b24efbf"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONCodablePayload.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Coding/JSONCodablePayload.swift",
+      "bytes": 10112,
+      "sha256": "945f9e5d385f8b1900738b82b552fd14ef6045df37ecc7aad5576900a15a1719",
+      "mode": "0o664",
+      "gitBlob": "476a94b29fdb8569f3280cdd3e259f07285bee94"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONCodingStrategies.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Coding/JSONCodingStrategies.swift",
+      "bytes": 4976,
+      "sha256": "8012bebfdde427cfe15e5a97e9ce1b5521201fe237e2aec1ecfb16a21b9921b8",
+      "mode": "0o664",
+      "gitBlob": "17a4fd0c3d8dc974c3f4b3df265b0b0c236461fc"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONDecodingContainers.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Coding/JSONDecodingContainers.swift",
+      "bytes": 5303,
+      "sha256": "ee87c54be912f015724221c76507b5427f49dfefce68e2bc11bd9596d42826d1",
+      "mode": "0o664",
+      "gitBlob": "72bb62a89dabea50b048c7db3474472201ab0fd8"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONEncodingContainers.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Coding/JSONEncodingContainers.swift",
+      "bytes": 5181,
+      "sha256": "592aa275bc5b05aff66156f9aa69287c9c5d4c47ea9207923edfa78af5af976a",
+      "mode": "0o664",
+      "gitBlob": "0659879cf9b2e85004bae57932a4fb730307e22d"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONValueConveniences.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Coding/JSONValueConveniences.swift",
+      "bytes": 1714,
+      "sha256": "fb1b019e94cb42f0945e3b4fb8302e591f93276155c7d7a87706dbe993629d84",
+      "mode": "0o664",
+      "gitBlob": "56b66abb3b5459a3fc232dfd429f87c42eb9f07b"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONValueDecoder.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Coding/JSONValueDecoder.swift",
+      "bytes": 7560,
+      "sha256": "7412f92ae9e7fb1a9915fe6fa9fa707ebaa9943f02c2aac142d8b7fc08434a63",
+      "mode": "0o664",
+      "gitBlob": "323ff7411380123a627165da0617e1e3658cd5d8"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONValueEncoder.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Coding/JSONValueEncoder.swift",
+      "bytes": 10398,
+      "sha256": "6d055afca916c0fa1873213227dd54c03c949c07e0463bfe6abc47efd6a83923",
+      "mode": "0o664",
+      "gitBlob": "c215974c8277ca9987c52f33c93c9bae346a7898"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Construction/JSONArrayAccumulator.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Construction/JSONArrayAccumulator.swift",
+      "bytes": 2814,
+      "sha256": "c7e004cfaaba7c1a0809b47ff972999b6842cb6e8dee23d55ae997e78220a34e",
+      "mode": "0o664",
+      "gitBlob": "518b18ad6808ff52d99af3c5d44b952857323838"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Construction/JSONConstruction.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Construction/JSONConstruction.swift",
+      "bytes": 1634,
+      "sha256": "372f1fdff9bd352395e2a5bec414b6d362e0cc44247ebdfb6220c44317832c54",
+      "mode": "0o664",
+      "gitBlob": "678c3216db6c585510869bb17867021831631022"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Construction/JSONObjectAccumulator.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Construction/JSONObjectAccumulator.swift",
+      "bytes": 3624,
+      "sha256": "363f223a352faad908d67f36927fb0dd412d2ac87674a929c2a63ee8a578e7ea",
+      "mode": "0o664",
+      "gitBlob": "e4fdeb0914eb6c48e4f952333b6ad54c1947cdfd"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONDiagnostic.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONDiagnostic.swift",
+      "bytes": 1416,
+      "sha256": "f43e86ebd59a9c049b18e6e28fd83c2d6df18cf2c48b7a9a9bb5bd881f36c255",
+      "mode": "0o664",
+      "gitBlob": "38a5acf4e30fcc84541cec3658452a2341786673"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONOperationReport.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONOperationReport.swift",
+      "bytes": 974,
+      "sha256": "61a7d70e1b1671c5bfac654914a313facf11d0ad53e23009442ac88c0c3d4085",
+      "mode": "0o664",
+      "gitBlob": "6d13a0d8d83daad7f2495bfb87b81165cfa52394"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONOperationStatistics.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONOperationStatistics.swift",
+      "bytes": 1260,
+      "sha256": "46f40f622274ca68759542b55c77d4ff241906471948412f6eccd0ac62b4b73c",
+      "mode": "0o664",
+      "gitBlob": "d92ba7c0a77a2f6a24be62caa73bfb4e7d2e1e16"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONPreview.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONPreview.swift",
+      "bytes": 8991,
+      "sha256": "b531db0a64dc3410c56fac09ca35ff8b26a25c5247a0197526e57578c181a013",
+      "mode": "0o664",
+      "gitBlob": "d55d3a9d79224bd566b59424661e078520b39c52"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONRedaction.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONRedaction.swift",
+      "bytes": 899,
+      "sha256": "9b391a0ac214560ab908e869ff5e1b1262927ebc26fb6fadace0d10944c2c004",
+      "mode": "0o664",
+      "gitBlob": "129b59dc88ba35ea7cf6cd50e97b76b4592b8189"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONSourceLocation.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONSourceLocation.swift",
+      "bytes": 1165,
+      "sha256": "000e4c79f7c84fd1a487ed326b727d8e12e5e945a56f340fe48b65a89a9cd22b",
+      "mode": "0o664",
+      "gitBlob": "d9c2c0440a1389f102f2a88d15f54d9bb273e03b"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Document/JSONDocument.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Document/JSONDocument.swift",
+      "bytes": 3480,
+      "sha256": "a6d76885249dce45cc9a005b3c5ac0ae962e29593a806804c832a8f7df8542f3",
+      "mode": "0o664",
+      "gitBlob": "43d77074d73e48453c0f531d05c98315f48919c5"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Document/JSONSourceMap.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Document/JSONSourceMap.swift",
+      "bytes": 5568,
+      "sha256": "7cd79a933b77edc92856f95c769611fded22ec2ae1ed83a14253acbd309da020",
+      "mode": "0o664",
+      "gitBlob": "3df9aacda7936040a065824ed5c55b182e950ab6"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Documentation.docc/CommandLine.md",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Documentation.docc/CommandLine.md",
+      "bytes": 4339,
+      "sha256": "2f98ed79c784327c487e4129ac8b4d6628ad69bab6e92e636da55f7c40bef74a",
+      "mode": "0o664",
+      "gitBlob": "4de3d0165f601fa7fae73c1b735a5fe480eb74aa"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Documentation.docc/Composition.md",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Documentation.docc/Composition.md",
+      "bytes": 6392,
+      "sha256": "d9e9b33223170f241307ba75065951c4b014e822160dc44d429c95b913cba360",
+      "mode": "0o664",
+      "gitBlob": "e22d1879d0249fd4da1b4200b09247df009883d5"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Documentation.docc/ExactPersistence.md",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Documentation.docc/ExactPersistence.md",
+      "bytes": 2196,
+      "sha256": "1f100fa19e7b1b951c7eacf0bdbb6db7fb53d3589aae84f343d23992c010d837",
+      "mode": "0o664",
+      "gitBlob": "a62ccec6099da4b6354a1fa785bf97dbf1bca7fa"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Documentation.docc/ExactValuesAndCoding.md",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Documentation.docc/ExactValuesAndCoding.md",
+      "bytes": 3301,
+      "sha256": "d8f99b89d0e9562c1b4536e0a1e25945c6bfd012e87a0b3ef7630f21757388fb",
+      "mode": "0o664",
+      "gitBlob": "51ba895b08ba06f989bf754a905efa22e6025535"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Documentation.docc/JSON.md",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Documentation.docc/JSON.md",
+      "bytes": 4004,
+      "sha256": "e5b8666baa5b97bb1922d75857bc7867e0a392396352b00d1ee1e24d3c17d894",
+      "mode": "0o664",
+      "gitBlob": "249447be71ea2814b98ac7e19dad9434a4f51f1c"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Documentation.docc/QuickEntryPoints.md",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Documentation.docc/QuickEntryPoints.md",
+      "bytes": 2892,
+      "sha256": "a1134f57009a57ff742607a9fc6fcb6647bbffda76be0e29f555a47796ab27aa",
+      "mode": "0o664",
+      "gitBlob": "f384626efb013b362041c1f4fa787b6e1da720ef"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Documentation.docc/ScopedReads.md",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Documentation.docc/ScopedReads.md",
+      "bytes": 2026,
+      "sha256": "d88772ab57e40970d117affbd521521841cc6b731ec8c2d5d2fb6ffdb960e35d",
+      "mode": "0o664",
+      "gitBlob": "e0783e6b4b785c152dd767dc5287297cd5df4777"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Errors/JSONAccessFailure.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Errors/JSONAccessFailure.swift",
+      "bytes": 777,
+      "sha256": "8967165e53b28e012d474dc05649623127ab63db051effcd2256003f8b06263c",
+      "mode": "0o664",
+      "gitBlob": "b2ceed8f28244416f65af20f2366a86ec3942712"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Errors/JSONFailure.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Errors/JSONFailure.swift",
+      "bytes": 3773,
+      "sha256": "5937e7c9053734c3efe6e837df7b939a7b8840024370c8d85b9b2aca74ebdce3",
+      "mode": "0o664",
+      "gitBlob": "5602afd8a65909a95ba62491708dd42503014f96"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Errors/JSONResourceViolation.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Errors/JSONResourceViolation.swift",
+      "bytes": 1803,
+      "sha256": "21fda7d2a6739aecdc75ddc4890fdeab5d3a275d204e97c74caae0f56a44bfa6",
+      "mode": "0o664",
+      "gitBlob": "1c2c9ac31e9ca3a5006ec42607c7c5d907ae3314"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Integrity/JSONHashMeter.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Integrity/JSONHashMeter.swift",
+      "bytes": 787,
+      "sha256": "09be0dccc3baa72aab941f70b89a5b636296fe94cbc195907e86fd0f5844020d",
+      "mode": "0o664",
+      "gitBlob": "4b1cf63e322f62ff27eed0867422c792242c0656"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Integrity/JSONSHA256Core.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Integrity/JSONSHA256Core.swift",
+      "bytes": 6115,
+      "sha256": "836dbefe041866769d2075a253965221833fd8b8dc86280e3b588a9c6fd43ddd",
+      "mode": "0o664",
+      "gitBlob": "a25242ab66e13be5df8d2b59644328779d048400"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Limits/JSONCompositionScope.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Limits/JSONCompositionScope.swift",
+      "bytes": 10434,
+      "sha256": "8b037499876b06cceca68a580e58a836f1ae02da180adc4e27a24c04db1aa15f",
+      "mode": "0o664",
+      "gitBlob": "0e0eeee0872a50775d0a79f1eb8a69dbf8b94e85"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Limits/JSONLimits.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Limits/JSONLimits.swift",
+      "bytes": 13317,
+      "sha256": "4d1fbd123f0e36867ca5d61c2d9c56a7475e022ea2ca692353fbf127d8d90935",
+      "mode": "0o664",
+      "gitBlob": "476535779853f29167ab1389b03c283a786f8700"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Limits/JSONOperationContext.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Limits/JSONOperationContext.swift",
+      "bytes": 447,
+      "sha256": "2ebff5b890211a4e733b0355c42175cd48d16e0df693fb6d6b7eba93da1313b7",
+      "mode": "0o664",
+      "gitBlob": "7a16f9c2169cd10539973f036ea67acf8abd47ed"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Limits/JSONWorkMeter.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Limits/JSONWorkMeter.swift",
+      "bytes": 14710,
+      "sha256": "01eafd1d592f7d0de4770075366c6c49145c5617052ba86a368ba6503b974905",
+      "mode": "0o664",
+      "gitBlob": "73b19cd18e2ca88c561a7e5d06f27008472793da"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Number/DecimalComponents.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Number/DecimalComponents.swift",
+      "bytes": 3359,
+      "sha256": "218b42a151efc078af9bf19236b057ac1954ba945f96af789269cb66706935fb",
+      "mode": "0o664",
+      "gitBlob": "f8ae80b7414ef06e62f6b4c237f552135850bdb1"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Number/JSONNumber.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Number/JSONNumber.swift",
+      "bytes": 8015,
+      "sha256": "d981ecaaa6ca0e9db513020eb44521c53dc28662c51a173565c31fb6eca3d8f7",
+      "mode": "0o664",
+      "gitBlob": "64c5763b6c88f05f2effa0669dbf1af1de90683b"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Number/JSONNumberConversions.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Number/JSONNumberConversions.swift",
+      "bytes": 14631,
+      "sha256": "da3f8a64315704a9fd565a0b4de57c742a527dd9069fb03597e4aa2b29f53f33",
+      "mode": "0o664",
+      "gitBlob": "46e6a3eceaa34dd48589dd03406e5670f10e5e39"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Pointer/JSONEditing.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Pointer/JSONEditing.swift",
+      "bytes": 3920,
+      "sha256": "011fbef903aec7ca124f4aec4932c3ba7f800b3d7a541cded1e7ce953051259f",
+      "mode": "0o664",
+      "gitBlob": "e17e366e656d4dcfa451ab5197ca252dceb5e7d7"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Pointer/JSONLocationComponent.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Pointer/JSONLocationComponent.swift",
+      "bytes": 326,
+      "sha256": "84ca17f092fd3cdc982f3914d2f932273f8201b9a4d1700921a44e47172efdf8",
+      "mode": "0o664",
+      "gitBlob": "24ad93c45baf477b0997d91bf84430ad3ca63c10"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Pointer/JSONPointer.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Pointer/JSONPointer.swift",
+      "bytes": 14041,
+      "sha256": "b3280f6389cad8e603e43d84f8fabae08695f146f857b96e6f475071b8d7e604",
+      "mode": "0o664",
+      "gitBlob": "e1d3b376a2ed5e9b1d10343148d7d0e755380113"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Reading/JSONReadCursor.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Reading/JSONReadCursor.swift",
+      "bytes": 18030,
+      "sha256": "3fbb2d769b334f372059d185797b042d8cb331455d7491c1b6f27cb7c0242877",
+      "mode": "0o664",
+      "gitBlob": "b494f2f83a8fa6aa5107ada5c0d6050361bf0f77"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Reading/JSONReadPreparation.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Reading/JSONReadPreparation.swift",
+      "bytes": 1634,
+      "sha256": "c765d839d93160c043bcc24d3f6dd4f7bc520bf3e1a5e9aa2379e5e7bafcd39a",
+      "mode": "0o664",
+      "gitBlob": "1a46e358549017c5a9a0c75595d4d9f1e8dad956"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Reading/JSONReadScope.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Reading/JSONReadScope.swift",
+      "bytes": 12929,
+      "sha256": "350f8abc8256bb3a2a7bde336219bb8b949c75b4992903eb9707e59922f13d88",
+      "mode": "0o664",
+      "gitBlob": "430106b266044fa3d9d6b4e54d1747f99f638747"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSON.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Value/JSON.swift",
+      "bytes": 3715,
+      "sha256": "25ffc8de088d856c4024000c0f15a26ab83166d0fbd2c76eae6ff3ae7cddf85d",
+      "mode": "0o664",
+      "gitBlob": "5205ffd74ab63dac889bb557b0f55a6e2bb6245e"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONAccessors.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Value/JSONAccessors.swift",
+      "bytes": 2829,
+      "sha256": "0adb18990c6a33e99d5b079733a3a6f563662e19e0af61e57eab2b41f000d5aa",
+      "mode": "0o664",
+      "gitBlob": "e4f6c5d3fb69bbc8f519d36e278e95a20a81e4cc"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONComparison.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Value/JSONComparison.swift",
+      "bytes": 5999,
+      "sha256": "b7e2766ee075385b6d18e7bfeb4f0d9b5a9d7b8fc4b54e3f0cb1086064bdfa18",
+      "mode": "0o664",
+      "gitBlob": "22694cc59b11c07ccd386aa00a67013f00174e53"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONEntryPoints.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Value/JSONEntryPoints.swift",
+      "bytes": 4821,
+      "sha256": "90821dd5f292d7ee95bbdc78913eb342566e2eaf481d428392d3d6031ddf6c11",
+      "mode": "0o664",
+      "gitBlob": "a482b3d1a322eec595e0ff5a8d1ff15a4db234e4"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONExactKeyIndex.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Value/JSONExactKeyIndex.swift",
+      "bytes": 5591,
+      "sha256": "0c1d712ebdec398192cdd2200f4996aed132563b23eee8ba2a307796852dcfb2",
+      "mode": "0o664",
+      "gitBlob": "ab77da668ccf3d3ecb7bad9b2a2ef03acbd21f78"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONFingerprint.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Value/JSONFingerprint.swift",
+      "bytes": 3317,
+      "sha256": "afc4df472eaae6f6979a7b6caa113bc327e4f2213da359ff8cd9d8300ba03b3d",
+      "mode": "0o664",
+      "gitBlob": "33c7fd09395a5fa659bba1da1e8130d41f5f3c02"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONKey.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Value/JSONKey.swift",
+      "bytes": 3676,
+      "sha256": "2b3760d60ba265a975dcf4eb8277269a3fa069e25d4ef2105a7b94e64620b3ce",
+      "mode": "0o664",
+      "gitBlob": "9cd9dc066a3c52809d04ad136b002b322406a2b9"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONMember.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Value/JSONMember.swift",
+      "bytes": 1019,
+      "sha256": "f599ce06e6c73543e2485ce25d1774e6a0b7bb1666e4ab38986392f51415afa6",
+      "mode": "0o664",
+      "gitBlob": "af6d1695d17f208ebe990b23d517ec63cad28e18"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONObject.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Value/JSONObject.swift",
+      "bytes": 7506,
+      "sha256": "a418915f32a4c17cc1ebec6f21ae2e53c955e294e209cdfa130704dd4c14a9db",
+      "mode": "0o664",
+      "gitBlob": "818ba93f23f4fa86b5078a426a49db8f47a9843a"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONPresence.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSON/Value/JSONPresence.swift",
+      "bytes": 3098,
+      "sha256": "28ec8114c4be35f803031e6da081a948bf43b8d3606bcbe8035cbb663ffac3e3",
+      "mode": "0o664",
+      "gitBlob": "497980d83562fcd7a5aa5aea57f5264dd315f30e"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexBudget.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexBudget.swift",
+      "bytes": 509,
+      "sha256": "0383a74c7c34aea18ef1b930f51c80036191a96df0587182593ba653fcdb5276",
+      "mode": "0o664",
+      "gitBlob": "94cb4629776eb397ed6c3e3b619cf91c96800a5a"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexCompiler.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexCompiler.swift",
+      "bytes": 6001,
+      "sha256": "21029f841ca3116fdf1ccdcf9fb5d0bce6021ac480b3bd4f64d4a3597a024b11",
+      "mode": "0o664",
+      "gitBlob": "a89634ac1513cb7758e4ae83d3d6edfe6f064d46"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexParser.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexParser.swift",
+      "bytes": 19514,
+      "sha256": "222f05e55d16b4239bc73152150d14c5985151f2fab0971a59c4fa740f0a6e58",
+      "mode": "0o664",
+      "gitBlob": "d229c8527d8517b6a1754b6cda3286ac6ec59fe9"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexProgram.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexProgram.swift",
+      "bytes": 1512,
+      "sha256": "fbf639092c0dc2e1a2ff7fce3b65232cb7e2db5dde1294329fbc92561799c8de",
+      "mode": "0o664",
+      "gitBlob": "0ba991fa5a54a3e6594bf6eb0997dd775bf85592"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexUnicodeTables.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexUnicodeTables.swift",
+      "bytes": 354636,
+      "sha256": "7b3c4ebb5cdbc1823f8c3f33e3a9d47321282053b76f84460480ab75503d40d5",
+      "mode": "0o664",
+      "gitBlob": "b766042e9ac13937aa838816c1d3f685bfd3d867"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexVM.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexVM.swift",
+      "bytes": 13744,
+      "sha256": "f1115f97548180e6021a7e86cecdf234700b1290e9a0cbbf1961532679e4b7ca",
+      "mode": "0o664",
+      "gitBlob": "511e36aa8f926bca6709093843a40d8afbdb8fbe"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/CompiledJSONSchema.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Compilation/CompiledJSONSchema.swift",
+      "bytes": 4975,
+      "sha256": "2639c72c7b42cd4a0816dab710d0d7c6921cf009e91846eac933af8c83669fcd",
+      "mode": "0o664",
+      "gitBlob": "7b1419dd8cdf21acfa202a800dcfdf5558f59814"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaCompilationFailure.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaCompilationFailure.swift",
+      "bytes": 1688,
+      "sha256": "4b38701876847b4f9af0df4e497c02b860dda140bdb48b7562378ea614718ccf",
+      "mode": "0o664",
+      "gitBlob": "3a8d8c987b2d055a5c7175a632c3ad05443afb1f"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift",
+      "bytes": 30702,
+      "sha256": "35e778b77a0d19605720aaade9ebcbba50d19820bc71f5d24f977cfd7f4a6271",
+      "mode": "0o664",
+      "gitBlob": "b9487d83eb368d78cdfb96ce83b049da18316126"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaPlan.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaPlan.swift",
+      "bytes": 2635,
+      "sha256": "8750d589a612cedd08fe3e012992913a2b8bfc4a3c7c41f1ec134540e6dad38a",
+      "mode": "0o664",
+      "gitBlob": "cca928ac1bb5177ae5461d0c31c789e3d1646b74"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaQualifiedNode.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaQualifiedNode.swift",
+      "bytes": 2789,
+      "sha256": "5fd72da9bbf6bab51d2e236a4ac9e2f69ae0265ad297d6c914ec18cc3484886f",
+      "mode": "0o664",
+      "gitBlob": "3b841263ee21796749455c2be058039fa98e5896"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaShape.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaShape.swift",
+      "bytes": 4017,
+      "sha256": "f2995734eff28d4432ec56c5aa482ffeb99333e44fb25eb8bc7eb163ef9aca32",
+      "mode": "0o664",
+      "gitBlob": "7bac8997dad9f10e706edfdf77d0c266d87ebad6"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaVocabulary.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaVocabulary.swift",
+      "bytes": 1912,
+      "sha256": "de5c816b8bbcc0d75a13a04af738cda46292fa0aad57a0ffe75e393290d57cdb",
+      "mode": "0o664",
+      "gitBlob": "a0b3e0c621be88a6e02da052b64796a6a68c16ce"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Construction/JSONSchemaBuilder.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Construction/JSONSchemaBuilder.swift",
+      "bytes": 1925,
+      "sha256": "e8d335c494a4e6212b4ad3e9cf59c6693b74d327eaef1729b9a100be2c3fdce8",
+      "mode": "0o664",
+      "gitBlob": "26e3de68d2231ed3b122ff73d655046cfec5471f"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONCompositionScope+URI.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONCompositionScope+URI.swift",
+      "bytes": 1960,
+      "sha256": "8285ec82055ec0ad70a50d87d75026d96f50d7f5b02b7c45e0eadc490ed22628",
+      "mode": "0o664",
+      "gitBlob": "60a44ae2e06c2b87f3b9597b3fc7b906d3c30ca8"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaBuiltins.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaBuiltins.swift",
+      "bytes": 9029,
+      "sha256": "fd23708635df6a68605a8e215c170c01fc71e29b2e895ee13cea7faf5e330bfc",
+      "mode": "0o664",
+      "gitBlob": "4272f27fe96dfe1de806fe71711014ef6d4f0e52"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaDocument.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaDocument.swift",
+      "bytes": 2827,
+      "sha256": "0561cec5d6265ef3d6225f0d76944a40ddcfccfa1f8074e693c101653c2a072e",
+      "mode": "0o664",
+      "gitBlob": "ca8b0bcccb19ced461c93a4c6584ee1cd4fdce45"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaRegistry.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaRegistry.swift",
+      "bytes": 3648,
+      "sha256": "2e2fff0b67e6762c48a64a58ebc880562afbc1c6147ef65521e3a5fea226e8cc",
+      "mode": "0o664",
+      "gitBlob": "675730a8f823f816001737c21997373a288d30a3"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaURI.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaURI.swift",
+      "bytes": 5301,
+      "sha256": "bdddd1b45df09f7f9fe2e0841fabfdc848771b0170b8d1f9473207e9ab3555d2",
+      "mode": "0o664",
+      "gitBlob": "b833dd1ab09aa2308b3105a1f9085436368b444a"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaURINormalization.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaURINormalization.swift",
+      "bytes": 5027,
+      "sha256": "257c6d2627b416b63868493f96b965caf14bc2997eb7d0d4f5c49899deb068a1",
+      "mode": "0o664",
+      "gitBlob": "5e69f87422b54b6d2af4b4c4baf39fb44125dfa0"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Documentation.docc/CompiledPlanConvenience.md",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Documentation.docc/CompiledPlanConvenience.md",
+      "bytes": 1254,
+      "sha256": "2b133d5716cdde41fd6b19bdca2b1a4ef34a13bab215c178ac3e685dadca38a7",
+      "mode": "0o664",
+      "gitBlob": "772a2f995665bafc48b002bd93ecc0bf5f1a2a78"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Documentation.docc/JSONSchema.md",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Documentation.docc/JSONSchema.md",
+      "bytes": 4486,
+      "sha256": "7c9943ff2bcaf7a62245aa33fa7caaf001abb5612b2346e14c40975621e154d7",
+      "mode": "0o664",
+      "gitBlob": "d21ae01b4283503a57dc39fcbffc5bd3a63755f0"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Documentation.docc/OfflineValidation.md",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Documentation.docc/OfflineValidation.md",
+      "bytes": 3844,
+      "sha256": "302c23ee718f68e5815e3831b55efac7e2b00e7cf26dc76f64ed4b07906c58e7",
+      "mode": "0o664",
+      "gitBlob": "3901c4770b733348b507110437f0bc80b5547d82"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Documentation.docc/ProviderSchemas.md",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Documentation.docc/ProviderSchemas.md",
+      "bytes": 3475,
+      "sha256": "cf937e7c5b3960a50ee05218f51fa3d108899a3bd6a9883177097116ee76d868",
+      "mode": "0o664",
+      "gitBlob": "7f0e001eb1b1ae41ca6df9055ddaeba9ac64ce25"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONAnnotationState.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONAnnotationState.swift",
+      "bytes": 2009,
+      "sha256": "9ca85ad7f4b1152ca7d9934d7a49dd3d07efe97216923b505f727338bddca396",
+      "mode": "0o664",
+      "gitBlob": "7afa2d6de949db4288fe97b98231274315ff6e93"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONEvaluationFrame.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONEvaluationFrame.swift",
+      "bytes": 2069,
+      "sha256": "4dbee2a99f2aebc8ba222cd2a2c7a4a13faa23c8d1f514604d3d4b3bf3eb824f",
+      "mode": "0o664",
+      "gitBlob": "95190a70ce336ef4ed7512784c22060ed47e06f4"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaAssertions.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaAssertions.swift",
+      "bytes": 4939,
+      "sha256": "de96f177dae54eb59e8dd5e9f374d2b8914257e392d8a5e9a8980421f4b38225",
+      "mode": "0o664",
+      "gitBlob": "a6071f5f5f94a3413114155bbd252595b6c6c7ba"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaEvaluation.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaEvaluation.swift",
+      "bytes": 37761,
+      "sha256": "ba8c31aad7cad07e71211fa783e20eae52647dd486ddc8dd24a736c2335e1215",
+      "mode": "0o664",
+      "gitBlob": "31a3f2759e091486926a9b0073ac5bc1171700e5"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaEvaluationFailure.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaEvaluationFailure.swift",
+      "bytes": 903,
+      "sha256": "a8d2749d4ab009df1d9d711f40df45ecb1c00a65887a0ef29137980c897c8e14",
+      "mode": "0o664",
+      "gitBlob": "a6f90dd39a5cde52754130dd32a0717cbe441c3e"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaValidator.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaValidator.swift",
+      "bytes": 2521,
+      "sha256": "4501f8a82579e2e83ed47fb4cfbb4c1f71a1cf4404611c6b71b84877eead9868",
+      "mode": "0o664",
+      "gitBlob": "c0d5e7b36817adb95614177408042c87a1a7ad56"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNA.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNA.swift",
+      "bytes": 7286,
+      "sha256": "ed5ca34e71aef53de3bcea2b35398070290dd7b73e10e9cf3a496a61dceb840e",
+      "mode": "0o664",
+      "gitBlob": "95d450aebf2d2f389c3f78b17046c2b517d12387"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNAData.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNAData.swift",
+      "bytes": 490730,
+      "sha256": "d913095e3077f7d26e822e651605a65c25b4f4caf2c461b2cf75ce634447380e",
+      "mode": "0o664",
+      "gitBlob": "f3b2d7146410ad5a4a803de282522d996c0d5ad8"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNAMapping.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNAMapping.swift",
+      "bytes": 2585,
+      "sha256": "fe5411ba21feb7cea86a919648f35a88f356c7498e9025b32985242108a97d0d",
+      "mode": "0o664",
+      "gitBlob": "2e0316257040390936783c58125a08f64873d7e0"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNAUnicode.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNAUnicode.swift",
+      "bytes": 4232,
+      "sha256": "e6c039eea8433b62eb80c9aabdff3731eebc357be7e5ce7b15dd8c9971ef1d06",
+      "mode": "0o664",
+      "gitBlob": "4572d141b98a79b40a20f2bfbc01a57bf1d696b4"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONPunycode.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONPunycode.swift",
+      "bytes": 5210,
+      "sha256": "cf1da2684b0fc7cad05fb2944b681ef51b5be24ec5f28a04bc61b7e9f5ccaa70",
+      "mode": "0o664",
+      "gitBlob": "efab4fa9184931824feb737640073cf03a5277d7"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONSchemaFormats.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONSchemaFormats.swift",
+      "bytes": 8772,
+      "sha256": "0f7441c6862545d9506cbdb181a1a47e64301770919c5d87b9e58d6a9d451d23",
+      "mode": "0o664",
+      "gitBlob": "ba0a0ddce2c7e53941822a0e87844722b3651e81"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONSchemaIdentifierFormats.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONSchemaIdentifierFormats.swift",
+      "bytes": 7349,
+      "sha256": "0e39bc94078579feb9c95279fe802ad310b87ea8f716027be240f323a31749d0",
+      "mode": "0o664",
+      "gitBlob": "6f4c7502767898656d7b7655ce7a44f46b4736c1"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONSchemaMailboxFormats.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONSchemaMailboxFormats.swift",
+      "bytes": 2406,
+      "sha256": "ec097e5519df67a5cb3020fef8d4a46b4c95ad4867a0f95b1a4ccd32ee61c10f",
+      "mode": "0o664",
+      "gitBlob": "c00eec7c236ee08b4a38790ab948d866621401f3"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Inspection/JSONDeclaredAnnotations.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Inspection/JSONDeclaredAnnotations.swift",
+      "bytes": 708,
+      "sha256": "c3799efa714da046b52957d1bd980492f7c690193f4f20b538e5d8fe2fc227df",
+      "mode": "0o664",
+      "gitBlob": "0574d0228c87e444619b9142fd42a89a95160e84"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Inspection/JSONSchemaNodeView.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Inspection/JSONSchemaNodeView.swift",
+      "bytes": 6411,
+      "sha256": "f632cb9989512673ba059819322b7826469e9e8795863dcafa3f8229fee2d7a4",
+      "mode": "0o664",
+      "gitBlob": "20e68b0b654780e47d9e22824cb487c6a23bccc7"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Inspection/JSONSchemaReferenceTarget.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Inspection/JSONSchemaReferenceTarget.swift",
+      "bytes": 938,
+      "sha256": "5bd2503a8b4782e750efe59e12794176e1523569b52b19a2fe2b1fc09aca0b9d",
+      "mode": "0o664",
+      "gitBlob": "19bed0eeae448a4dcf02b392f3ee2e2e67b628d5"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Limits/JSONSchemaOptions.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Limits/JSONSchemaOptions.swift",
+      "bytes": 1875,
+      "sha256": "6e85ae15308b9d547b6a876a7a931b17a3775083491453501ffd3c5a6bfe4ec1",
+      "mode": "0o664",
+      "gitBlob": "01dee00b8bdabe9727b6b0ed585b009ab6c0382a"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationIssue.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationIssue.swift",
+      "bytes": 1306,
+      "sha256": "9fa5be20bc66211c6bc9a7010821568940264528089010e12146b74460fd3a93",
+      "mode": "0o664",
+      "gitBlob": "4818ea63f2351cab151f7a3316bcc89e7ec4cb0e"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationOutput.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationOutput.swift",
+      "bytes": 616,
+      "sha256": "d84dc4fd914e471d6f3cbfcd0c960147f0d06dae850add4735c8725919306073",
+      "mode": "0o664",
+      "gitBlob": "7ec46d523534a52fe6806a97fb6b788a10bcf82e"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationOutputAdapter.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationOutputAdapter.swift",
+      "bytes": 6922,
+      "sha256": "d8bd6105b267ef4164ca7113f277c4c01c7f216a7810907310214f89db336547",
+      "mode": "0o664",
+      "gitBlob": "4f0b6f8a7111698e34c4edd979ecf59c65e3af74"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationResult.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationResult.swift",
+      "bytes": 2827,
+      "sha256": "f0660738bc64492243d9b59b92d8dc31a9305c618ee59db66db8da17ae055a3d",
+      "mode": "0o664",
+      "gitBlob": "043ace850d377719f03ef15427ce0d4cc6ff1d6d"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Providers/JSONSchemaProviderInspection.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Providers/JSONSchemaProviderInspection.swift",
+      "bytes": 18285,
+      "sha256": "934d7bed2755e93ebf5b8b58cba9d6a61f2c586d1ab77b92820c9008630311f6",
+      "mode": "0o664",
+      "gitBlob": "ab0d5435e412d4113651e7e89b6c7a21382cb8eb"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Providers/JSONSchemaProviderProfile.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Providers/JSONSchemaProviderProfile.swift",
+      "bytes": 8323,
+      "sha256": "528ef47a89242d68220d99e408e5e5b5d473252cd84ecfc0c85d3fe488421ab5",
+      "mode": "0o664",
+      "gitBlob": "cd84dbdb1e0333cb3c99094e8853a81dc53980dd"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Providers/OpenAIJSONSchemaBridge.swift",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Providers/OpenAIJSONSchemaBridge.swift",
+      "bytes": 16714,
+      "sha256": "8f98402084880e8527f70ea1d70a595b7a87596c8f3de8f9c4b01ea945acceb5",
+      "mode": "0o664",
+      "gitBlob": "90951c40384d6457bccaf88fbd1e4ad4e016ca43"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/Provenance.json",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/Provenance.json",
+      "bytes": 3029,
+      "sha256": "6ce1ca706dd99ebea2cf129fcb836ab08965a4caac970cb7d5fc427ea3e3ce7b",
+      "mode": "0o664",
+      "gitBlob": "2311d78deef821afb6b14cee03f52c1aa3e26d77"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/applicator.json",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/applicator.json",
+      "bytes": 1659,
+      "sha256": "c4a6e4147b91fef7fea6dc058cb1bf93402f7414b76578a8b16aaf1dad6aacef",
+      "mode": "0o664",
+      "gitBlob": "ca69923096f3a2e4fe5eb8152a92d87d146cf021"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/content.json",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/content.json",
+      "bytes": 519,
+      "sha256": "08343747764e4a5814262793cf4d652057a7913863c5950d43297e8e1fdac5b6",
+      "mode": "0o664",
+      "gitBlob": "2f6e056a9ac2399582eaf05985a26acf9161f213"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/core.json",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/core.json",
+      "bytes": 1564,
+      "sha256": "c2d12a8e4dd11d336dfc83a3f663aa4c69f0b49b3beb094ffeb25b5316f4803d",
+      "mode": "0o664",
+      "gitBlob": "dfc092d9646e1ea89e4d771bfcf2a4ca87eeac75"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/format-annotation.json",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/format-annotation.json",
+      "bytes": 448,
+      "sha256": "abc775adfefd89d22358170d9bf93f4ebd2349563bbbedd60f02bef7c812bcc0",
+      "mode": "0o664",
+      "gitBlob": "51ef7ea118c34e8ac3da66c973bae02b9e8325d8"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/format-assertion.json",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/format-assertion.json",
+      "bytes": 445,
+      "sha256": "c52242b9a1bb786b26c3e82c7add428c31f9c96e575dce99e56ea5feaa6da20c",
+      "mode": "0o664",
+      "gitBlob": "5e73fd7571e504990f7a055da960056f07dcdb19"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/meta-data.json",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/meta-data.json",
+      "bytes": 892,
+      "sha256": "8f76d6e14f41b9b92ef933b708cdc5144c8b5268651ad11918485fb1754f1c76",
+      "mode": "0o664",
+      "gitBlob": "05cbc22afde5ebe6ba84957ca412277bde1e4b08"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/unevaluated.json",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/unevaluated.json",
+      "bytes": 506,
+      "sha256": "2dbfbcb73994b670b0976492adee1fffb46c21682784d2f5a4ca561f9e2d0cb4",
+      "mode": "0o664",
+      "gitBlob": "5f62a3ffa20be07dc813d6b8a154fa8451d0dc61"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/validation.json",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/meta/validation.json",
+      "bytes": 2834,
+      "sha256": "7010a31e541f32d2be721e2de348df75c9b36876a3ed304877fc0abda1d37a58",
+      "mode": "0o664",
+      "gitBlob": "606b87ba2ec213d63b9e2035a6acc4edcb4b8357"
+    },
+    {
+      "repositoryPath": "Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/schema.json",
+      "fixturePath": "Vendor/Swift-JSON/Sources/JSONSchema/Resources/Draft2020-12/schema.json",
+      "bytes": 2452,
+      "sha256": "41da76f5afb7ce062d248f762463a92f7ca47e4e0f905b224ba6afeef91ded0f",
+      "mode": "0o664",
+      "gitBlob": "d5e2d31c3c88e61f4c204cb6616887bba7e105dd"
+    }
+  ],
+  "productionSwiftCount": 100,
+  "testSwiftCount": 1,
+  "sourceBytes": 1518665,
+  "expectedAuthoredMethods": 5,
+  "expectedSourceExpandedCases": 8,
+  "actualNativeCases": 0,
+  "fullCoreCompatibility": "NOT_RUN",
+  "fixturePurpose": "One original four-target source gate, no external fetch or copied engine implementation",
+  "createdAtUTC": "2026-12-07T23:59:23.846807+00:00"
+}

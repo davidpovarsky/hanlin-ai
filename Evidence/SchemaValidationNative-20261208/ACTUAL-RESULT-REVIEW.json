@@ -1,0 +1,112 @@
+{
+  "atUTC": "2026-12-08T00:10:13.926631+00:00",
+  "status": "PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW",
+  "elapsedSeconds": 37.92309899977408,
+  "originalSourceUnchanged": true,
+  "guardianExit": 0,
+  "guardianResult": {
+    "owner": "/root/shortcuts_source",
+    "sourceCommit": "35ebb1519fa9725f8309d0f1187827710654fd07",
+    "phase": "test",
+    "runUUID": "eb7684ae-b834-4847-b92a-383a08ae1bc1",
+    "guardianPID": 5720,
+    "parentPID": 5711,
+    "uid": 501,
+    "euid": 501,
+    "deadlineClock": 1172519.393698,
+    "startClock": 1172339.393698,
+    "signals": [],
+    "closureObservations": [
+      {
+        "state": "PRESENT",
+        "clock": 1172339.422847,
+        "childReturnCode": null
+      },
+      {
+        "state": "ABSENT_ESRCH",
+        "clock": 1172377.305462,
+        "childReturnCode": 0
+      }
+    ],
+    "status": "CHILD_FINISHED_GROUP_ABSENT",
+    "targetPID": 5721,
+    "targetPGID": 5721,
+    "childReturnCode": 0,
+    "groupState": "ABSENT_ESRCH",
+    "terminationReason": null,
+    "finalGroupState": "ABSENT_ESRCH",
+    "finishedAtUTC": "2026-12-08T00:09:28.468605+00:00",
+    "elapsedSeconds": 37.911865999922156
+  },
+  "errors": [],
+  "ownGroupObserved": "ABSENT_ESRCH",
+  "XML": {
+    "exists": false,
+    "sha256": null,
+    "bytes": 0,
+    "testcaseCount": 0,
+    "testcases": []
+  },
+  "nativeLog": {
+    "bytes": 159800,
+    "sha256": "bc7a4d2c0a17757f40dff55f95e90f4e834fbf2e3baeaceed98e5fdde39884a0",
+    "testAndDiagnosticLines": [
+      "warning: '--skip-update' option is deprecated and will be removed in a future release",
+      "warning: 'hanlinagentsdk': /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c -primary-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Package.swift -target arm64-apple-macosx14.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk -I /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -I /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/pm/ManifestAPI -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -vfsoverlay /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.Z5XcWa/vfs.yaml -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swiftpm-module-cache -no-color-diagnostics -Xcc -fno-color-diagnostics -swift-version 6 -package-description-version 6.2.0 -new-driver-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -empty-abi-descriptor -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -no-auto-bridging-header-chaining -module-name main -disable-clang-spi -target-sdk-version 27.0 -target-sdk-name macosx27.0 -external-plugin-path '/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server' -external-plugin-path '/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/local/lib/swift/host/plugins#/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server' -in-process-plugin-server-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/local/lib/swift/host/plugins -o /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/TemporaryDirectory.nzHRlv/Package-1.o",
+      "\u25c7 Test run started.",
+      "\u25c7 Test exactNumbersAndOriginalAssertionsRemainExact() started.",
+      "\u25c7 Test originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) started.",
+      "\u25c7 Test cancellationCannotProduceAValidationVerdict() started.",
+      "\u25c7 Test originalByteLimitsRemainOnBothDocuments() started.",
+      "\u25c7 Test invalidResultsFailTheOriginalAssertions(json:) started.",
+      "\u25c7 Test case passing 1 argument json \u2192 \"{\"$ref\":\"https://unavailable.example/schema\"}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) started.",
+      "\u25c7 Test case passing 1 argument json \u2192 \"{}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) started.",
+      "\u25c7 Test case passing 1 argument json \u2192 \"{\"text\":1}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) started.",
+      "\u25c7 Test case passing 1 argument json \u2192 \"{\"text\":\"valid\",\"extra\":true}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) started.",
+      "\u25c7 Test case passing 1 argument json \u2192 \"{\"$schema\":\"https://unavailable.example/dialect\",\"$vocabulary\":{\"https://unavailable.example/vocab\":true}}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) started.",
+      "\u2714 Test case passing 1 argument json \u2192 \"{\"$schema\":\"https://unavailable.example/dialect\",\"$vocabulary\":{\"https://unavailable.example/vocab\":true}}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) passed after 0.101 seconds.",
+      "\u2714 Test case passing 1 argument json \u2192 \"{\"$ref\":\"https://unavailable.example/schema\"}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) passed after 0.183 seconds.",
+      "\u2714 Test originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) with 2 test cases passed after 0.183 seconds.",
+      "\u2714 Test cancellationCannotProduceAValidationVerdict() passed after 0.596 seconds.",
+      "\u2714 Test originalByteLimitsRemainOnBothDocuments() passed after 0.599 seconds.",
+      "\u2714 Test case passing 1 argument json \u2192 \"{\"text\":1}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) passed after 0.611 seconds.",
+      "\u2714 Test case passing 1 argument json \u2192 \"{\"text\":\"valid\",\"extra\":true}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) passed after 0.615 seconds.",
+      "\u2714 Test case passing 1 argument json \u2192 \"{}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) passed after 0.615 seconds.",
+      "\u2714 Test invalidResultsFailTheOriginalAssertions(json:) with 3 test cases passed after 0.615 seconds.",
+      "\u2714 Test exactNumbersAndOriginalAssertionsRemainExact() passed after 0.974 seconds.",
+      "\u2714 Test run with 5 tests in 1 suite passed after 0.974 seconds.",
+      "          1257570304  maximum resident set size"
+    ]
+  },
+  "resourceSummary": {
+    "maxAllocatedBytes": 122773504,
+    "minFreeBytes": 60200288256,
+    "pressures": [
+      1
+    ],
+    "swapoutSamples": [
+      51057665
+    ],
+    "finalWholeNamespaceAllocatedBytes": 127115264
+  },
+  "groups": [
+    {
+      "pgid": 5711,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "pgid": 5720,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "pgid": 5721,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "targetedPS": {
+    "exit": 1,
+    "stdout": "  PID  PPID  PGID   UID ELAPSED COMMAND\n",
+    "stderr": ""
+  },
+  "resultSHA256": "d8300eea39d583fa71b741cbe6341de6c5268550393c3ac7dfeab7754fa787cb"
+}

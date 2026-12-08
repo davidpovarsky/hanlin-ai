@@ -1,0 +1,25 @@
+{
+  "owner": "/root/shortcuts_source",
+  "sourceCommit": "35ebb1519fa9725f8309d0f1187827710654fd07",
+  "fixtureManifestSHA256": "bea7379355b5c717538fcd099d6977ddca4642f90783a73324d2de0593f39511",
+  "sourceManifestSHA256": "2dc738b046b3066c7044bf1f16aa4b94fedd1b0b0f2e12f7a245469e33c75818",
+  "controllerFiles": [
+    {
+      "path": "phase_guard.py",
+      "sha256": "b6131d294f4221d5ae6a27deb1fab5a3f24001b13667d3213d2edb4a0f335d18",
+      "bytes": 5439
+    },
+    {
+      "path": "resource_probe.py",
+      "sha256": "664a80a600f5164f7f1ded840ffbfee9ca62e0288006a266e435421804dfb152",
+      "bytes": 1488
+    },
+    {
+      "path": "run_native.py",
+      "sha256": "ce56ba21fbd4a4f2ac914c45920388bfc13f3f71b7764a8618c98cab4a685e47",
+      "bytes": 9042
+    }
+  ],
+  "scope": "Original pure schema four-target native Swift Testing; 5 methods / 8 source-expanded cases expected; full Core compatibility NOT_RUN",
+  "originalPackageSHA256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71"
+}

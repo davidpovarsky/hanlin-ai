@@ -1,0 +1,32 @@
+{
+  "first": {
+    "utc": "2026-12-08T00:08:49.395146+00:00",
+    "ownAllocatedBytes": 2736128,
+    "ownFiles": 192,
+    "concurrentDisappearedEntries": 0,
+    "freeBytes": 60472516608,
+    "pressure": 1,
+    "swap": "total = 4096.00M  used = 2565.50M  free = 1530.50M  (encrypted)",
+    "swapouts": 51057665,
+    "pageSize": 16384,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5499.\nPages active:                                 289843.\nPages inactive:                               289329.\nPages speculative:                               106.\nPages throttled:                                   0.\nPages wired down:                             251290.\nPages purgeable:                                2899.\n\"Translation faults\":                    52636723117.\nPages copy-on-write:                      1515697846.\nPages zero filled:                       22259676805.\nPages reactivated:                        3153782965.\nPages purged:                              179451925.\nFile-backed pages:                            294344.\nAnonymous pages:                              284934.\nPages stored in compressor:                   573144.\nPages occupied by compressor:                 178981.\nDecompressions:                           2878429449.\nCompressions:                             4196655340.\nPageins:                                  2537439029.\nPageouts:                                   10839218.\nSwapins:                                    42350759.\nSwapouts:                                   51057665.\n",
+    "availablePageEstimateBytes": 4832198656
+  },
+  "second": {
+    "utc": "2026-12-08T00:08:50.552970+00:00",
+    "ownAllocatedBytes": 2736128,
+    "ownFiles": 192,
+    "concurrentDisappearedEntries": 0,
+    "freeBytes": 60472512512,
+    "pressure": 1,
+    "swap": "total = 4096.00M  used = 2565.50M  free = 1530.50M  (encrypted)",
+    "swapouts": 51057665,
+    "pageSize": 16384,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5527.\nPages active:                                 289858.\nPages inactive:                               289269.\nPages speculative:                               106.\nPages throttled:                                   0.\nPages wired down:                             251307.\nPages purgeable:                                2899.\n\"Translation faults\":                    52636726249.\nPages copy-on-write:                      1515698568.\nPages zero filled:                       22259677623.\nPages reactivated:                        3153782965.\nPages purged:                              179451925.\nFile-backed pages:                            294351.\nAnonymous pages:                              284882.\nPages stored in compressor:                   573144.\nPages occupied by compressor:                 178981.\nDecompressions:                           2878429449.\nCompressions:                             4196655340.\nPageins:                                  2537439049.\nPageouts:                                   10839218.\nSwapins:                                    42350759.\nSwapouts:                                   51057665.\n",
+    "availablePageEstimateBytes": 4831674368
+  },
+  "swapoutGrowthBytes": 0,
+  "peerReserveBytes": 15032385536,
+  "ownCapBytes": 536870912,
+  "minimumMarginBytes": 4294967296
+}

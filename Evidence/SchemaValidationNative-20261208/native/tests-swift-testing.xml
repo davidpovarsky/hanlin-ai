@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="TestResults" errors="0" tests="5" failures="0" skipped="0" time="0.97467425">
+    <testcase classname="HanlinSchemaValidationTests.HanlinSchemaValidationTests" name="invalidResultsFailTheOriginalAssertions(json:)" time="0.615894167" />
+    <testcase classname="HanlinSchemaValidationTests.HanlinSchemaValidationTests" name="exactNumbersAndOriginalAssertionsRemainExact()" time="0.97423825" />
+    <testcase classname="HanlinSchemaValidationTests.HanlinSchemaValidationTests" name="originalByteLimitsRemainOnBothDocuments()" time="0.59970875" />
+    <testcase classname="HanlinSchemaValidationTests.HanlinSchemaValidationTests" name="cancellationCannotProduceAValidationVerdict()" time="0.596283709" />
+    <testcase classname="HanlinSchemaValidationTests.HanlinSchemaValidationTests" name="originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:)" time="0.183440958" />
+  </testsuite>
+</testsuites>

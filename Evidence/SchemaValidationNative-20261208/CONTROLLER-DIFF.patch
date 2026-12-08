@@ -1,0 +1,127 @@
+--- presentation-v3/phase_guard.py
++++ lean-schema/phase_guard.py
+@@ -4,10 +4,10 @@
+ def clock(): return time.clock_gettime(time.CLOCK_MONOTONIC)
+ def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ cfg=json.loads(Path(sys.argv[1]).read_text())
+-assert cfg["owner"]=="/root/presentation_sdk" and cfg["sourceCommit"]=="c3e137f61a54b46e0cdb7160d8c9e9d2c33c58d8"
+-assert cfg["phase"] in {"prepare","generate","build","test"}
+-assert cfg["budgetSeconds"]=={"prepare":90,"generate":30,"build":600,"test":240}[cfg["phase"]]
+-root=Path("/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01")
++assert cfg["owner"]=="/root/shortcuts_source" and cfg["sourceCommit"]=="35ebb1519fa9725f8309d0f1187827710654fd07"
++assert cfg["phase"] in {"test"}
++assert cfg["budgetSeconds"]=={"test":180}[cfg["phase"]]
++root=Path("/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151")
+ assert Path(cfg["cwd"]).is_relative_to(root) and Path(cfg["logPath"]).is_relative_to(root)
+ assert cfg["deadlineClock"]-cfg["startClock"]==cfg["budgetSeconds"]
+ assert clock()<cfg["deadlineClock"]
+--- presentation-v3/resource_probe.py
++++ lean-schema/resource_probe.py
+@@ -1,7 +1,7 @@
+ from pathlib import Path
+ import os,sys,json,subprocess,datetime,re
+ root=Path(sys.argv[1]).resolve()
+-assert str(root)=="/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01"
++assert str(root)=="/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151"
+ allocated=0;files=0;disappeared=0
+ def traversal_error(error):
+  global disappeared
+@@ -21,4 +21,5 @@
+ swap=get(["/usr/sbin/sysctl","-n","vm.swapusage"]).strip()
+ vm=get(["/usr/bin/vm_stat"])
+ out={"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"ownAllocatedBytes":allocated,"ownFiles":files,"concurrentDisappearedEntries":disappeared,"freeBytes":stat.f_bavail*stat.f_frsize,"pressure":pressure,"swap":swap,"swapouts":int(re.search(r"Swapouts:\s+(\d+)",vm).group(1)),"pageSize":int(re.search(r"page size of (\d+)",vm).group(1)),"vmStat":vm}
++out["availablePageEstimateBytes"]=sum(int(re.search(re.escape(k)+r":\s+(\d+)",vm).group(1)) for k in ["Pages free","Pages inactive","Pages speculative"])*out["pageSize"]
+ print(json.dumps(out),flush=True)
+--- presentation-v3/run_native.py
++++ lean-schema/run_native.py
+@@ -1,15 +1,15 @@
+ """Frozen original component gate; explicit one-shot phases, no implicit simulator use."""
+ from pathlib import Path
+ import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime
+-root=Path("/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01")
+-controller=root/"controller";fixture=root/"fixture"
++root=Path("/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151")
++controller=root/"controller";fixture=root/"source"/"HanlinAgentSDK"
+ cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["prepare","generate","build","test"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id")
++ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["test"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True)
+ args=ap.parse_args()
+-assert cfg["sourceCommit"]=="c3e137f61a54b46e0cdb7160d8c9e9d2c33c58d8" and cfg["owner"]=="/root/presentation_sdk"
++assert cfg["sourceCommit"]=="35ebb1519fa9725f8309d0f1187827710654fd07" and cfg["owner"]=="/root/shortcuts_source"
+ assert args.peer_reserve_bytes>=0
+ for row in cfg["controllerFiles"]:
+  assert sha(controller/row["path"])==row["sha256"],row["path"]
+@@ -22,31 +22,25 @@
+  assert p.returncode==0,p.stderr
+  return json.loads(p.stdout)
+ pre=probe()
+-own_cap=4*1024**3;margin=4*1024**3
++own_cap=512*1024**2;margin=4*1024**3
+ assert pre["ownAllocatedBytes"]<own_cap
+ assert pre["freeBytes"] >= (own_cap-pre["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
+ assert pre["pressure"]==1,"Measured memory pressure is not normal"
++assert pre["availablePageEstimateBytes"]>=2*1024**3,"Insufficient measured RAM for estimated 1GiB compiler plus 1GiB margin"
+ time.sleep(1)
+ fresh=probe();swap_growth=(fresh["swapouts"]-pre["swapouts"])*fresh["pageSize"]
+-assert swap_growth<=64*1024**2,"Active swap-out burst exceeds bounded admission"
++assert swap_growth==0,"Fresh shared swap-out activity blocks this small compiler admission"
+ (phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin},indent=2)+"\n")
+-xcode="/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+-common=[xcode,"-project",str(fixture/"host/OpenUIShareComponentLab.xcodeproj"),"-scheme","OpenUIShareComponentLab","-configuration","Debug","-derivedDataPath",str(root/"xcode-derived"),"-disableAutomaticPackageResolution","-skipPackageUpdates","-jobs","2","CODE_SIGNING_ALLOWED=NO","ENABLE_TESTABILITY=YES","COMPILER_INDEX_STORE_ENABLE=NO","LD_GENERATE_MAP_FILE=YES"]
+-if args.phase=="prepare":argv=[sys.executable,str(controller/"prepare_native.py")];cwd=root;budget=90
+-elif args.phase=="generate":
+- assert (root/"PREPARED_INPUTS.json").exists()
+- argv=["/opt/homebrew/bin/xcodegen","generate","--spec",str(fixture/"host/project.yml"),"--project",str(fixture/"host")];cwd=fixture/"host";budget=30
+-elif args.phase=="build":
+- assert (root/"PREPARED_INPUTS.json").exists() and (fixture/"host/OpenUIShareComponentLab.xcodeproj").exists()
+- argv=[common[0],"build-for-testing",*common[1:],"-sdk","iphonesimulator","-destination","generic/platform=iOS Simulator","-resultBundlePath",str(phase/"Build.xcresult")];cwd=fixture/"host";budget=600
+-else:
+- assert args.device_id,"No implicit device ownership"
+- lease=json.loads((root/"DEVICE_HANDOFF.json").read_text())
+- assert lease["owner"]==cfg["owner"] and lease["deviceID"]==args.device_id and lease["approved"] is True
+- gate=json.loads((root/"BUILD_ADMISSION.json").read_text())
+- assert gate["sourceCommit"]==cfg["sourceCommit"] and gate["packageIdentitiesVerified"] and gate["singleImageLinkMapsVerified"] and gate["resourcesVerified"]
+- argv=[common[0],"test-without-building",*common[1:],"-destination","platform=iOS Simulator,id="+args.device_id,"-resultBundlePath",str(phase/"Tests.xcresult"),"-parallel-testing-enabled","NO","-maximum-concurrent-test-simulator-destinations","1"];cwd=fixture/"host";budget=240
+-env=dict(os.environ);env["DEVELOPER_DIR"]="/Applications/Xcode_27.2.app/Contents/Developer";env["SWIFTC_MAXIMUM_DETERMINISM"]="1";env["NSUnbufferedIO"]="YES"
++swift="/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift"
++argv=["/usr/bin/time","-l",swift,"test","-v","--package-path",str(fixture),
++      "--scratch-path",str(root/"swift-build"),"--cache-path",str(root/"swift-cache"),
++      "--config-path",str(root/"swift-config"),"--security-path",str(root/"swift-security"),
++      "--disable-sandbox","--disable-automatic-resolution","--skip-update","--jobs","1",
++      "--filter","HanlinSchemaValidationTests","--xunit-output",str(phase/"tests.xml")]
++cwd=fixture;budget=180
++env=dict(os.environ);env["DEVELOPER_DIR"]="/Applications/Xcode.app/Contents/Developer";env["SWIFTC_MAXIMUM_DETERMINISM"]="1";env["NSUnbufferedIO"]="YES"
++env["CLANG_MODULE_CACHE_PATH"]=str(root/"clang-module-cache")
++env["SWIFTPM_MODULECACHE_OVERRIDE"]=str(root/"swiftpm-module-cache")
+ run=str(uuid.uuid4());start=clock()
+ spec={"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"phase":args.phase,"runUUID":run,"argv":argv,"cwd":str(cwd),"logPath":str(phase/"native.log"),"env":env,"budgetSeconds":budget,"startClock":start,"deadlineClock":start+budget}
+ # Environment is passed via private stdin-spec file with restrictive permissions; do not expose unrelated values in receipts.
+@@ -77,9 +71,11 @@
+   if clock()>=next_probe:
+    try:
+     measure=probe();resources.append(measure)
+-    assert measure["ownAllocatedBytes"]<=own_cap,"OWN_4_GIB_CAP"
++    assert measure["ownAllocatedBytes"]<=own_cap,"OWN_512_MIB_CAP"
+     assert measure["freeBytes"]>=margin+args.peer_reserve_bytes,"OS_AND_PEER_MARGIN"
+     assert measure["pressure"]==1,"MEMORY_PRESSURE"
++    assert measure["availablePageEstimateBytes"]>=1024**3,"ESTIMATED_AVAILABLE_RAM_BELOW_1_GIB"
++    assert (measure["swapouts"]-fresh["swapouts"])*measure["pageSize"]<=64*1024**2,"FRESH_SWAPOUT_GROWTH_OVER_64_MIB"
+    except BaseException as exc:
+     errors.append(type(exc).__name__+": "+str(exc))
+     if not abort_sent:guardian.stdin.write(b"ABORT\n");guardian.stdin.flush();abort_sent=True
+@@ -108,9 +104,9 @@
+  try:specpath.unlink()
+  except BaseException as exc:errors.append("Private environment spec cleanup: "+str(exc))
+  source_ok=sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
+- for row in json.loads((fixture/"SOURCE_MANIFEST.json").read_text())["sourceFiles"]:
+-  p=fixture/row["path"];source_ok=source_ok and sha(p)==row["sha256"]
+- final={"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
++ for row in json.loads((root/"SOURCE-MANIFEST.json").read_text())["sourceFiles"]:
++  p=fixture/row["fixturePath"];source_ok=source_ok and sha(p)==row["sha256"]
++ final={"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED"}
+  final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and observed=="ABSENT_ESRCH" and source_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
+  (phase/"RESULT.json").write_text(json.dumps(final,indent=2)+"\n")
+  print(json.dumps({"phase":args.phase,"status":final["status"],"resultPath":str(phase/"RESULT.json"),"resultSHA256":sha(phase/"RESULT.json"),"guardianResult":result,"errors":errors}),flush=True)

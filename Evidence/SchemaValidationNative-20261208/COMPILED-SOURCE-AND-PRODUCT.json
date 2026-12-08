@@ -1,0 +1,940 @@
+{
+  "atUTC": "2026-12-08T00:12:31.702814+00:00",
+  "sourceCommit": "35ebb1519fa9725f8309d0f1187827710654fd07",
+  "compiledOriginalSwiftFiles": [
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Tests/HanlinSchemaValidationTests/HanlinSchemaValidationTests.swift",
+      "bytes": 2933,
+      "sha256": "218dddb0bb69c9b440d17d81e17fe6f0fee1c62631cf4d545326deb29d0f7cdf",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/CompiledJSONSchema.swift",
+      "bytes": 4975,
+      "sha256": "2639c72c7b42cd4a0816dab710d0d7c6921cf009e91846eac933af8c83669fcd",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaCompilationFailure.swift",
+      "bytes": 1688,
+      "sha256": "4b38701876847b4f9af0df4e497c02b860dda140bdb48b7562378ea614718ccf",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift",
+      "bytes": 30702,
+      "sha256": "35e778b77a0d19605720aaade9ebcbba50d19820bc71f5d24f977cfd7f4a6271",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaPlan.swift",
+      "bytes": 2635,
+      "sha256": "8750d589a612cedd08fe3e012992913a2b8bfc4a3c7c41f1ec134540e6dad38a",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaQualifiedNode.swift",
+      "bytes": 2789,
+      "sha256": "5fd72da9bbf6bab51d2e236a4ac9e2f69ae0265ad297d6c914ec18cc3484886f",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaShape.swift",
+      "bytes": 4017,
+      "sha256": "f2995734eff28d4432ec56c5aa482ffeb99333e44fb25eb8bc7eb163ef9aca32",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaVocabulary.swift",
+      "bytes": 1912,
+      "sha256": "de5c816b8bbcc0d75a13a04af738cda46292fa0aad57a0ffe75e393290d57cdb",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Construction/JSONSchemaBuilder.swift",
+      "bytes": 1925,
+      "sha256": "e8d335c494a4e6212b4ad3e9cf59c6693b74d327eaef1729b9a100be2c3fdce8",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONCompositionScope+URI.swift",
+      "bytes": 1960,
+      "sha256": "8285ec82055ec0ad70a50d87d75026d96f50d7f5b02b7c45e0eadc490ed22628",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaBuiltins.swift",
+      "bytes": 9029,
+      "sha256": "fd23708635df6a68605a8e215c170c01fc71e29b2e895ee13cea7faf5e330bfc",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaDocument.swift",
+      "bytes": 2827,
+      "sha256": "0561cec5d6265ef3d6225f0d76944a40ddcfccfa1f8074e693c101653c2a072e",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaRegistry.swift",
+      "bytes": 3648,
+      "sha256": "2e2fff0b67e6762c48a64a58ebc880562afbc1c6147ef65521e3a5fea226e8cc",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaURI.swift",
+      "bytes": 5301,
+      "sha256": "bdddd1b45df09f7f9fe2e0841fabfdc848771b0170b8d1f9473207e9ab3555d2",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaURINormalization.swift",
+      "bytes": 5027,
+      "sha256": "257c6d2627b416b63868493f96b965caf14bc2997eb7d0d4f5c49899deb068a1",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONAnnotationState.swift",
+      "bytes": 2009,
+      "sha256": "9ca85ad7f4b1152ca7d9934d7a49dd3d07efe97216923b505f727338bddca396",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONEvaluationFrame.swift",
+      "bytes": 2069,
+      "sha256": "4dbee2a99f2aebc8ba222cd2a2c7a4a13faa23c8d1f514604d3d4b3bf3eb824f",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaAssertions.swift",
+      "bytes": 4939,
+      "sha256": "de96f177dae54eb59e8dd5e9f374d2b8914257e392d8a5e9a8980421f4b38225",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaEvaluation.swift",
+      "bytes": 37761,
+      "sha256": "ba8c31aad7cad07e71211fa783e20eae52647dd486ddc8dd24a736c2335e1215",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaEvaluationFailure.swift",
+      "bytes": 903,
+      "sha256": "a8d2749d4ab009df1d9d711f40df45ecb1c00a65887a0ef29137980c897c8e14",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaValidator.swift",
+      "bytes": 2521,
+      "sha256": "4501f8a82579e2e83ed47fb4cfbb4c1f71a1cf4404611c6b71b84877eead9868",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNA.swift",
+      "bytes": 7286,
+      "sha256": "ed5ca34e71aef53de3bcea2b35398070290dd7b73e10e9cf3a496a61dceb840e",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNAData.swift",
+      "bytes": 490730,
+      "sha256": "d913095e3077f7d26e822e651605a65c25b4f4caf2c461b2cf75ce634447380e",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNAMapping.swift",
+      "bytes": 2585,
+      "sha256": "fe5411ba21feb7cea86a919648f35a88f356c7498e9025b32985242108a97d0d",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNAUnicode.swift",
+      "bytes": 4232,
+      "sha256": "e6c039eea8433b62eb80c9aabdff3731eebc357be7e5ce7b15dd8c9971ef1d06",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONPunycode.swift",
+      "bytes": 5210,
+      "sha256": "cf1da2684b0fc7cad05fb2944b681ef51b5be24ec5f28a04bc61b7e9f5ccaa70",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONSchemaFormats.swift",
+      "bytes": 8772,
+      "sha256": "0f7441c6862545d9506cbdb181a1a47e64301770919c5d87b9e58d6a9d451d23",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONSchemaIdentifierFormats.swift",
+      "bytes": 7349,
+      "sha256": "0e39bc94078579feb9c95279fe802ad310b87ea8f716027be240f323a31749d0",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONSchemaMailboxFormats.swift",
+      "bytes": 2406,
+      "sha256": "ec097e5519df67a5cb3020fef8d4a46b4c95ad4867a0f95b1a4ccd32ee61c10f",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Inspection/JSONDeclaredAnnotations.swift",
+      "bytes": 708,
+      "sha256": "c3799efa714da046b52957d1bd980492f7c690193f4f20b538e5d8fe2fc227df",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Inspection/JSONSchemaNodeView.swift",
+      "bytes": 6411,
+      "sha256": "f632cb9989512673ba059819322b7826469e9e8795863dcafa3f8229fee2d7a4",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Inspection/JSONSchemaReferenceTarget.swift",
+      "bytes": 938,
+      "sha256": "5bd2503a8b4782e750efe59e12794176e1523569b52b19a2fe2b1fc09aca0b9d",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Limits/JSONSchemaOptions.swift",
+      "bytes": 1875,
+      "sha256": "6e85ae15308b9d547b6a876a7a931b17a3775083491453501ffd3c5a6bfe4ec1",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationIssue.swift",
+      "bytes": 1306,
+      "sha256": "9fa5be20bc66211c6bc9a7010821568940264528089010e12146b74460fd3a93",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationOutput.swift",
+      "bytes": 616,
+      "sha256": "d84dc4fd914e471d6f3cbfcd0c960147f0d06dae850add4735c8725919306073",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationOutputAdapter.swift",
+      "bytes": 6922,
+      "sha256": "d8bd6105b267ef4164ca7113f277c4c01c7f216a7810907310214f89db336547",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationResult.swift",
+      "bytes": 2827,
+      "sha256": "f0660738bc64492243d9b59b92d8dc31a9305c618ee59db66db8da17ae055a3d",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Providers/JSONSchemaProviderInspection.swift",
+      "bytes": 18285,
+      "sha256": "934d7bed2755e93ebf5b8b58cba9d6a61f2c586d1ab77b92820c9008630311f6",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Providers/JSONSchemaProviderProfile.swift",
+      "bytes": 8323,
+      "sha256": "528ef47a89242d68220d99e408e5e5b5d473252cd84ecfc0c85d3fe488421ab5",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Providers/OpenAIJSONSchemaBridge.swift",
+      "bytes": 16714,
+      "sha256": "8f98402084880e8527f70ea1d70a595b7a87596c8f3de8f9c4b01ea945acceb5",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexBudget.swift",
+      "bytes": 509,
+      "sha256": "0383a74c7c34aea18ef1b930f51c80036191a96df0587182593ba653fcdb5276",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexCompiler.swift",
+      "bytes": 6001,
+      "sha256": "21029f841ca3116fdf1ccdcf9fb5d0bce6021ac480b3bd4f64d4a3597a024b11",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexParser.swift",
+      "bytes": 19514,
+      "sha256": "222f05e55d16b4239bc73152150d14c5985151f2fab0971a59c4fa740f0a6e58",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexProgram.swift",
+      "bytes": 1512,
+      "sha256": "fbf639092c0dc2e1a2ff7fce3b65232cb7e2db5dde1294329fbc92561799c8de",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexUnicodeTables.swift",
+      "bytes": 354636,
+      "sha256": "7b3c4ebb5cdbc1823f8c3f33e3a9d47321282053b76f84460480ab75503d40d5",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexVM.swift",
+      "bytes": 13744,
+      "sha256": "f1115f97548180e6021a7e86cecdf234700b1290e9a0cbbf1961532679e4b7ca",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONLexer.swift",
+      "bytes": 8519,
+      "sha256": "0bfe86c1044068dfa5481b219ca85e9713e307494dd5818b056219b8f7157edf",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONParser.swift",
+      "bytes": 3884,
+      "sha256": "9cf5f49d6902d4b837249415a8981f1d9da16f9c6f1dc56e8f68821e1788fee9",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONParsingOptions.swift",
+      "bytes": 515,
+      "sha256": "bc524c7443e1503235fed3344e67c74d74c9eeb804d4a45052944223c6313278",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONTokenMachine.swift",
+      "bytes": 9952,
+      "sha256": "200a84cd2f4173ec42fb27a8b71d16f2e21c6f268c8ba851cdc78a5ca633ac71",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONWriter.swift",
+      "bytes": 11390,
+      "sha256": "aab11e0c955428baaa171550d8623d7fe431375c140821faea88d3c45548344d",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONWritingOptions.swift",
+      "bytes": 2901,
+      "sha256": "d343c1ae906502f0ac148f1ed97d9a0e4c81e159dee9607a4fa35db891e05462",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONBase64.swift",
+      "bytes": 3482,
+      "sha256": "947073c8a5654111ef500adc5f8b18231850bbbfe788830efed07232270e497e",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONCodableBridge.swift",
+      "bytes": 10131,
+      "sha256": "d58ee2824d23c3089405f84eb368ee018b929d5bbde3a8d6ced5e501a5aec41e",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONCodablePayload.swift",
+      "bytes": 10112,
+      "sha256": "945f9e5d385f8b1900738b82b552fd14ef6045df37ecc7aad5576900a15a1719",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONCodingStrategies.swift",
+      "bytes": 4976,
+      "sha256": "8012bebfdde427cfe15e5a97e9ce1b5521201fe237e2aec1ecfb16a21b9921b8",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONDecodingContainers.swift",
+      "bytes": 5303,
+      "sha256": "ee87c54be912f015724221c76507b5427f49dfefce68e2bc11bd9596d42826d1",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONEncodingContainers.swift",
+      "bytes": 5181,
+      "sha256": "592aa275bc5b05aff66156f9aa69287c9c5d4c47ea9207923edfa78af5af976a",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONValueConveniences.swift",
+      "bytes": 1714,
+      "sha256": "fb1b019e94cb42f0945e3b4fb8302e591f93276155c7d7a87706dbe993629d84",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONValueDecoder.swift",
+      "bytes": 7560,
+      "sha256": "7412f92ae9e7fb1a9915fe6fa9fa707ebaa9943f02c2aac142d8b7fc08434a63",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONValueEncoder.swift",
+      "bytes": 10398,
+      "sha256": "6d055afca916c0fa1873213227dd54c03c949c07e0463bfe6abc47efd6a83923",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Construction/JSONArrayAccumulator.swift",
+      "bytes": 2814,
+      "sha256": "c7e004cfaaba7c1a0809b47ff972999b6842cb6e8dee23d55ae997e78220a34e",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Construction/JSONConstruction.swift",
+      "bytes": 1634,
+      "sha256": "372f1fdff9bd352395e2a5bec414b6d362e0cc44247ebdfb6220c44317832c54",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Construction/JSONObjectAccumulator.swift",
+      "bytes": 3624,
+      "sha256": "363f223a352faad908d67f36927fb0dd412d2ac87674a929c2a63ee8a578e7ea",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONDiagnostic.swift",
+      "bytes": 1416,
+      "sha256": "f43e86ebd59a9c049b18e6e28fd83c2d6df18cf2c48b7a9a9bb5bd881f36c255",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONOperationReport.swift",
+      "bytes": 974,
+      "sha256": "61a7d70e1b1671c5bfac654914a313facf11d0ad53e23009442ac88c0c3d4085",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONOperationStatistics.swift",
+      "bytes": 1260,
+      "sha256": "46f40f622274ca68759542b55c77d4ff241906471948412f6eccd0ac62b4b73c",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONPreview.swift",
+      "bytes": 8991,
+      "sha256": "b531db0a64dc3410c56fac09ca35ff8b26a25c5247a0197526e57578c181a013",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONRedaction.swift",
+      "bytes": 899,
+      "sha256": "9b391a0ac214560ab908e869ff5e1b1262927ebc26fb6fadace0d10944c2c004",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONSourceLocation.swift",
+      "bytes": 1165,
+      "sha256": "000e4c79f7c84fd1a487ed326b727d8e12e5e945a56f340fe48b65a89a9cd22b",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Document/JSONDocument.swift",
+      "bytes": 3480,
+      "sha256": "a6d76885249dce45cc9a005b3c5ac0ae962e29593a806804c832a8f7df8542f3",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Document/JSONSourceMap.swift",
+      "bytes": 5568,
+      "sha256": "7cd79a933b77edc92856f95c769611fded22ec2ae1ed83a14253acbd309da020",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Errors/JSONAccessFailure.swift",
+      "bytes": 777,
+      "sha256": "8967165e53b28e012d474dc05649623127ab63db051effcd2256003f8b06263c",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Errors/JSONFailure.swift",
+      "bytes": 3773,
+      "sha256": "5937e7c9053734c3efe6e837df7b939a7b8840024370c8d85b9b2aca74ebdce3",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Errors/JSONResourceViolation.swift",
+      "bytes": 1803,
+      "sha256": "21fda7d2a6739aecdc75ddc4890fdeab5d3a275d204e97c74caae0f56a44bfa6",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Integrity/JSONHashMeter.swift",
+      "bytes": 787,
+      "sha256": "09be0dccc3baa72aab941f70b89a5b636296fe94cbc195907e86fd0f5844020d",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Integrity/JSONSHA256Core.swift",
+      "bytes": 6115,
+      "sha256": "836dbefe041866769d2075a253965221833fd8b8dc86280e3b588a9c6fd43ddd",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Limits/JSONCompositionScope.swift",
+      "bytes": 10434,
+      "sha256": "8b037499876b06cceca68a580e58a836f1ae02da180adc4e27a24c04db1aa15f",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Limits/JSONLimits.swift",
+      "bytes": 13317,
+      "sha256": "4d1fbd123f0e36867ca5d61c2d9c56a7475e022ea2ca692353fbf127d8d90935",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Limits/JSONOperationContext.swift",
+      "bytes": 447,
+      "sha256": "2ebff5b890211a4e733b0355c42175cd48d16e0df693fb6d6b7eba93da1313b7",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Limits/JSONWorkMeter.swift",
+      "bytes": 14710,
+      "sha256": "01eafd1d592f7d0de4770075366c6c49145c5617052ba86a368ba6503b974905",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Number/DecimalComponents.swift",
+      "bytes": 3359,
+      "sha256": "218b42a151efc078af9bf19236b057ac1954ba945f96af789269cb66706935fb",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Number/JSONNumber.swift",
+      "bytes": 8015,
+      "sha256": "d981ecaaa6ca0e9db513020eb44521c53dc28662c51a173565c31fb6eca3d8f7",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Number/JSONNumberConversions.swift",
+      "bytes": 14631,
+      "sha256": "da3f8a64315704a9fd565a0b4de57c742a527dd9069fb03597e4aa2b29f53f33",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Pointer/JSONEditing.swift",
+      "bytes": 3920,
+      "sha256": "011fbef903aec7ca124f4aec4932c3ba7f800b3d7a541cded1e7ce953051259f",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Pointer/JSONLocationComponent.swift",
+      "bytes": 326,
+      "sha256": "84ca17f092fd3cdc982f3914d2f932273f8201b9a4d1700921a44e47172efdf8",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Pointer/JSONPointer.swift",
+      "bytes": 14041,
+      "sha256": "b3280f6389cad8e603e43d84f8fabae08695f146f857b96e6f475071b8d7e604",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Reading/JSONReadCursor.swift",
+      "bytes": 18030,
+      "sha256": "3fbb2d769b334f372059d185797b042d8cb331455d7491c1b6f27cb7c0242877",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Reading/JSONReadPreparation.swift",
+      "bytes": 1634,
+      "sha256": "c765d839d93160c043bcc24d3f6dd4f7bc520bf3e1a5e9aa2379e5e7bafcd39a",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Reading/JSONReadScope.swift",
+      "bytes": 12929,
+      "sha256": "350f8abc8256bb3a2a7bde336219bb8b949c75b4992903eb9707e59922f13d88",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSON.swift",
+      "bytes": 3715,
+      "sha256": "25ffc8de088d856c4024000c0f15a26ab83166d0fbd2c76eae6ff3ae7cddf85d",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONAccessors.swift",
+      "bytes": 2829,
+      "sha256": "0adb18990c6a33e99d5b079733a3a6f563662e19e0af61e57eab2b41f000d5aa",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONComparison.swift",
+      "bytes": 5999,
+      "sha256": "b7e2766ee075385b6d18e7bfeb4f0d9b5a9d7b8fc4b54e3f0cb1086064bdfa18",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONEntryPoints.swift",
+      "bytes": 4821,
+      "sha256": "90821dd5f292d7ee95bbdc78913eb342566e2eaf481d428392d3d6031ddf6c11",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONExactKeyIndex.swift",
+      "bytes": 5591,
+      "sha256": "0c1d712ebdec398192cdd2200f4996aed132563b23eee8ba2a307796852dcfb2",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONFingerprint.swift",
+      "bytes": 3317,
+      "sha256": "afc4df472eaae6f6979a7b6caa113bc327e4f2213da359ff8cd9d8300ba03b3d",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONKey.swift",
+      "bytes": 3676,
+      "sha256": "2b3760d60ba265a975dcf4eb8277269a3fa069e25d4ef2105a7b94e64620b3ce",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONMember.swift",
+      "bytes": 1019,
+      "sha256": "f599ce06e6c73543e2485ce25d1774e6a0b7bb1666e4ab38986392f51415afa6",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONObject.swift",
+      "bytes": 7506,
+      "sha256": "a418915f32a4c17cc1ebec6f21ae2e53c955e294e209cdfa130704dd4c14a9db",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONPresence.swift",
+      "bytes": 3098,
+      "sha256": "28ec8114c4be35f803031e6da081a948bf43b8d3606bcbe8035cbb663ffac3e3",
+      "matchesOriginal": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Sources/HanlinSchemaValidation/HanlinSchemaValidation.swift",
+      "bytes": 1823,
+      "sha256": "78f1c889e0ba2052c66872f5739fe2620907921eddab207a5ba9cb2a66753293",
+      "matchesOriginal": true
+    }
+  ],
+  "originalSwiftCount": 101,
+  "generatedBuildInputs": [
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/DerivedSources/test_entry_point.swift",
+      "bytes": 17932,
+      "sha256": "7eba94b97a5454ac6bad83d7354eeef272610d96830aa07a06b607adf191af51"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/DerivedSources/resource_bundle_accessor.swift",
+      "bytes": 1748,
+      "sha256": "89273afe224c92e0b2d7bdd6ed23fc74be4634f7e5032424915ca8e1475790aa"
+    }
+  ],
+  "inputFilelists": [
+    {
+      "path": "swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.SwiftFileList",
+      "sha256": "540bfde1fe0c4fc84864f1e315a785bc6dea649ce89026215bed89a6c42a4aa1",
+      "bytes": 337,
+      "module": "HanlinSchemaValidationTests",
+      "inputCount": 2,
+      "content": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/DerivedSources/test_entry_point.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Tests/HanlinSchemaValidationTests/HanlinSchemaValidationTests.swift\n"
+    },
+    {
+      "path": "swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.SwiftFileList",
+      "sha256": "f5ec6a657608f7a695ea945398d4ca350e25453c713ca8ac7f95b71218dbf5e7",
+      "bytes": 6022,
+      "module": "HanlinExactJSONSchema",
+      "inputCount": 40,
+      "content": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/DerivedSources/resource_bundle_accessor.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/CompiledJSONSchema.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaCompilationFailure.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaCompiler.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaPlan.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaQualifiedNode.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaShape.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Compilation/JSONSchemaVocabulary.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Construction/JSONSchemaBuilder.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONCompositionScope+URI.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaBuiltins.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaDocument.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaRegistry.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaURI.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Document/JSONSchemaURINormalization.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONAnnotationState.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONEvaluationFrame.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaAssertions.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaEvaluation.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaEvaluationFailure.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Evaluation/JSONSchemaValidator.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNA.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNAData.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNAMapping.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONIDNAUnicode.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONPunycode.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONSchemaFormats.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONSchemaIdentifierFormats.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Formats/JSONSchemaMailboxFormats.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Inspection/JSONDeclaredAnnotations.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Inspection/JSONSchemaNodeView.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Inspection/JSONSchemaReferenceTarget.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Limits/JSONSchemaOptions.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationIssue.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationOutput.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationOutputAdapter.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Output/JSONValidationResult.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Providers/JSONSchemaProviderInspection.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Providers/JSONSchemaProviderProfile.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/Providers/OpenAIJSONSchemaBridge.swift\n"
+    },
+    {
+      "path": "swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.SwiftFileList",
+      "sha256": "b82ff68a8ff8fbe5e019d8782a78e3c77f4cfe9375f32ff46ec37b677516069c",
+      "bytes": 828,
+      "module": "JSONRegexRuntime",
+      "inputCount": 6,
+      "content": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexBudget.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexCompiler.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexParser.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexProgram.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexUnicodeTables.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/RegexVM.swift\n"
+    },
+    {
+      "path": "swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.SwiftFileList",
+      "sha256": "de475ba16632ccb15306ee8c913b4b2026e61ba54f4fe395066899a550680896",
+      "bytes": 7398,
+      "module": "JSON",
+      "inputCount": 54,
+      "content": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONLexer.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONParser.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONParsingOptions.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONTokenMachine.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONWriter.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Codec/JSONWritingOptions.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONBase64.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONCodableBridge.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONCodablePayload.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONCodingStrategies.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONDecodingContainers.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONEncodingContainers.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONValueConveniences.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONValueDecoder.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Coding/JSONValueEncoder.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Construction/JSONArrayAccumulator.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Construction/JSONConstruction.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Construction/JSONObjectAccumulator.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONDiagnostic.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONOperationReport.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONOperationStatistics.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONPreview.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONRedaction.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Diagnostics/JSONSourceLocation.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Document/JSONDocument.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Document/JSONSourceMap.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Errors/JSONAccessFailure.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Errors/JSONFailure.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Errors/JSONResourceViolation.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Integrity/JSONHashMeter.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Integrity/JSONSHA256Core.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Limits/JSONCompositionScope.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Limits/JSONLimits.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Limits/JSONOperationContext.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Limits/JSONWorkMeter.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Number/DecimalComponents.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Number/JSONNumber.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Number/JSONNumberConversions.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Pointer/JSONEditing.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Pointer/JSONLocationComponent.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Pointer/JSONPointer.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Reading/JSONReadCursor.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Reading/JSONReadPreparation.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Reading/JSONReadScope.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSON.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONAccessors.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONComparison.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONEntryPoints.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONExactKeyIndex.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONFingerprint.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONKey.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONMember.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONObject.swift\n/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/Value/JSONPresence.swift\n"
+    },
+    {
+      "path": "swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.SwiftFileList",
+      "sha256": "e6b2264db829ffb47ea11304a0c5627e341eb13943f22075003f3841162ee3fb",
+      "bytes": 136,
+      "module": "HanlinSchemaValidation",
+      "inputCount": 1,
+      "content": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source/HanlinAgentSDK/Sources/HanlinSchemaValidation/HanlinSchemaValidation.swift\n"
+    }
+  ],
+  "resources": [
+    {
+      "path": "swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/Provenance.json",
+      "bytes": 3029,
+      "sha256": "6ce1ca706dd99ebea2cf129fcb836ab08965a4caac970cb7d5fc427ea3e3ce7b",
+      "expectedSHA256": "6ce1ca706dd99ebea2cf129fcb836ab08965a4caac970cb7d5fc427ea3e3ce7b",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/applicator.json",
+      "bytes": 1659,
+      "sha256": "c4a6e4147b91fef7fea6dc058cb1bf93402f7414b76578a8b16aaf1dad6aacef",
+      "expectedSHA256": "c4a6e4147b91fef7fea6dc058cb1bf93402f7414b76578a8b16aaf1dad6aacef",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/content.json",
+      "bytes": 519,
+      "sha256": "08343747764e4a5814262793cf4d652057a7913863c5950d43297e8e1fdac5b6",
+      "expectedSHA256": "08343747764e4a5814262793cf4d652057a7913863c5950d43297e8e1fdac5b6",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/core.json",
+      "bytes": 1564,
+      "sha256": "c2d12a8e4dd11d336dfc83a3f663aa4c69f0b49b3beb094ffeb25b5316f4803d",
+      "expectedSHA256": "c2d12a8e4dd11d336dfc83a3f663aa4c69f0b49b3beb094ffeb25b5316f4803d",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/format-annotation.json",
+      "bytes": 448,
+      "sha256": "abc775adfefd89d22358170d9bf93f4ebd2349563bbbedd60f02bef7c812bcc0",
+      "expectedSHA256": "abc775adfefd89d22358170d9bf93f4ebd2349563bbbedd60f02bef7c812bcc0",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/format-assertion.json",
+      "bytes": 445,
+      "sha256": "c52242b9a1bb786b26c3e82c7add428c31f9c96e575dce99e56ea5feaa6da20c",
+      "expectedSHA256": "c52242b9a1bb786b26c3e82c7add428c31f9c96e575dce99e56ea5feaa6da20c",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/meta-data.json",
+      "bytes": 892,
+      "sha256": "8f76d6e14f41b9b92ef933b708cdc5144c8b5268651ad11918485fb1754f1c76",
+      "expectedSHA256": "8f76d6e14f41b9b92ef933b708cdc5144c8b5268651ad11918485fb1754f1c76",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/unevaluated.json",
+      "bytes": 506,
+      "sha256": "2dbfbcb73994b670b0976492adee1fffb46c21682784d2f5a4ca561f9e2d0cb4",
+      "expectedSHA256": "2dbfbcb73994b670b0976492adee1fffb46c21682784d2f5a4ca561f9e2d0cb4",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/validation.json",
+      "bytes": 2834,
+      "sha256": "7010a31e541f32d2be721e2de348df75c9b36876a3ed304877fc0abda1d37a58",
+      "expectedSHA256": "7010a31e541f32d2be721e2de348df75c9b36876a3ed304877fc0abda1d37a58",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/schema.json",
+      "bytes": 2452,
+      "sha256": "41da76f5afb7ce062d248f762463a92f7ca47e4e0f905b224ba6afeef91ded0f",
+      "expectedSHA256": "41da76f5afb7ce062d248f762463a92f7ca47e4e0f905b224ba6afeef91ded0f",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/Provenance.json",
+      "bytes": 3029,
+      "sha256": "6ce1ca706dd99ebea2cf129fcb836ab08965a4caac970cb7d5fc427ea3e3ce7b",
+      "expectedSHA256": "6ce1ca706dd99ebea2cf129fcb836ab08965a4caac970cb7d5fc427ea3e3ce7b",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/applicator.json",
+      "bytes": 1659,
+      "sha256": "c4a6e4147b91fef7fea6dc058cb1bf93402f7414b76578a8b16aaf1dad6aacef",
+      "expectedSHA256": "c4a6e4147b91fef7fea6dc058cb1bf93402f7414b76578a8b16aaf1dad6aacef",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/content.json",
+      "bytes": 519,
+      "sha256": "08343747764e4a5814262793cf4d652057a7913863c5950d43297e8e1fdac5b6",
+      "expectedSHA256": "08343747764e4a5814262793cf4d652057a7913863c5950d43297e8e1fdac5b6",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/core.json",
+      "bytes": 1564,
+      "sha256": "c2d12a8e4dd11d336dfc83a3f663aa4c69f0b49b3beb094ffeb25b5316f4803d",
+      "expectedSHA256": "c2d12a8e4dd11d336dfc83a3f663aa4c69f0b49b3beb094ffeb25b5316f4803d",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/format-annotation.json",
+      "bytes": 448,
+      "sha256": "abc775adfefd89d22358170d9bf93f4ebd2349563bbbedd60f02bef7c812bcc0",
+      "expectedSHA256": "abc775adfefd89d22358170d9bf93f4ebd2349563bbbedd60f02bef7c812bcc0",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/format-assertion.json",
+      "bytes": 445,
+      "sha256": "c52242b9a1bb786b26c3e82c7add428c31f9c96e575dce99e56ea5feaa6da20c",
+      "expectedSHA256": "c52242b9a1bb786b26c3e82c7add428c31f9c96e575dce99e56ea5feaa6da20c",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/meta-data.json",
+      "bytes": 892,
+      "sha256": "8f76d6e14f41b9b92ef933b708cdc5144c8b5268651ad11918485fb1754f1c76",
+      "expectedSHA256": "8f76d6e14f41b9b92ef933b708cdc5144c8b5268651ad11918485fb1754f1c76",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/unevaluated.json",
+      "bytes": 506,
+      "sha256": "2dbfbcb73994b670b0976492adee1fffb46c21682784d2f5a4ca561f9e2d0cb4",
+      "expectedSHA256": "2dbfbcb73994b670b0976492adee1fffb46c21682784d2f5a4ca561f9e2d0cb4",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/meta/validation.json",
+      "bytes": 2834,
+      "sha256": "7010a31e541f32d2be721e2de348df75c9b36876a3ed304877fc0abda1d37a58",
+      "expectedSHA256": "7010a31e541f32d2be721e2de348df75c9b36876a3ed304877fc0abda1d37a58",
+      "matches": true
+    },
+    {
+      "path": "swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/Resources/HanlinAgentSDK_HanlinExactJSONSchema.bundle/Contents/Resources/Draft2020-12/schema.json",
+      "bytes": 2452,
+      "sha256": "41da76f5afb7ce062d248f762463a92f7ca47e4e0f905b224ba6afeef91ded0f",
+      "expectedSHA256": "41da76f5afb7ce062d248f762463a92f7ca47e4e0f905b224ba6afeef91ded0f",
+      "matches": true
+    }
+  ],
+  "allOriginalResourceCopiesMatch": true,
+  "binary": {
+    "path": "swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/MacOS/HanlinSchemaValidationTests",
+    "bytes": 4589280,
+    "sha256": "b487fcceab125312c32bb3c6fedac29dd9276f415710116e156ccf2680a45952"
+  },
+  "nativeCommands": [
+    {
+      "argv": [
+        "/usr/bin/file",
+        "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/MacOS/HanlinSchemaValidationTests"
+      ],
+      "exit": 0,
+      "stdout": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/MacOS/HanlinSchemaValidationTests: Mach-O 64-bit bundle arm64\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/otool",
+        "-l",
+        "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/MacOS/HanlinSchemaValidationTests"
+      ],
+      "exit": 0,
+      "stdout": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/MacOS/HanlinSchemaValidationTests:\nLoad command 0\n      cmd LC_SEGMENT_64\n  cmdsize 2152\n  segname __TEXT\n   vmaddr 0x0000000000000000\n   vmsize 0x00000000002f4000\n  fileoff 0\n filesize 3096576\n  maxprot 0x00000005\n initprot 0x00000005\n   nsects 26\n    flags 0x0\nSection\n  sectname __text\n   segname __TEXT\n      addr 0x0000000000001270\n      size 0x00000000002cc2e0\n    offset 4720\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x80000400\n reserved1 0\n reserved2 0\nSection\n  sectname __stubs\n   segname __TEXT\n      addr 0x00000000002cd550\n      size 0x00000000000017c4\n    offset 2938192\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x80000408\n reserved1 0 (index into indirect symbol table)\n reserved2 12 (size of stubs)\nSection\n  sectname __objc_stubs\n   segname __TEXT\n      addr 0x00000000002ced20\n      size 0x0000000000000140\n    offset 2944288\n     align 2^5 (32)\n    reloff 0\n    nreloc 0\n     flags 0x80000400\n reserved1 0\n reserved2 0\nSection\n  sectname __swift5_typeref\n   segname __TEXT\n      addr 0x00000000002cee60\n      size 0x0000000000001e1a\n    offset 2944608\n     align 2^1 (2)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __const\n   segname __TEXT\n      addr 0x00000000002d0c80\n      size 0x0000000000006452\n    offset 2952320\n     align 2^4 (16)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __cstring\n   segname __TEXT\n      addr 0x00000000002d70e0\n      size 0x0000000000009532\n    offset 2978016\n     align 2^4 (16)\n    reloff 0\n    nreloc 0\n     flags 0x00000002\n reserved1 0\n reserved2 0\nSection\n  sectname __swift5_capture\n   segname __TEXT\n      addr 0x00000000002e0614\n      size 0x00000000000006e4\n    offset 3016212\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __swift5_entry\n   segname __TEXT\n      addr 0x00000000002e0cf8\n      size 0x0000000000000008\n    offset 3017976\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __constg_swiftt\n   segname __TEXT\n      addr 0x00000000002e0d00\n      size 0x0000000000001bd8\n    offset 3017984\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __swift5_fieldmd\n   segname __TEXT\n      addr 0x00000000002e28d8\n      size 0x00000000000031d0\n    offset 3025112\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __swift5_types\n   segname __TEXT\n      addr 0x00000000002e5aa8\n      size 0x0000000000000334\n    offset 3037864\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __swift_as_entry\n   segname __TEXT\n      addr 0x00000000002e5ddc\n      size 0x0000000000000088\n    offset 3038684\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __swift_as_ret\n   segname __TEXT\n      addr 0x00000000002e5e64\n      size 0x0000000000000078\n    offset 3038820\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __swift_as_cont\n   segname __TEXT\n      addr 0x00000000002e5edc\n      size 0x000000000000009c\n    offset 3038940\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __swift5_builtin\n   segname __TEXT\n      addr 0x00000000002e5f78\n      size 0x00000000000001f4\n    offset 3039096\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __swift5_mpenum\n   segname __TEXT\n      addr 0x00000000002e616c\n      size 0x0000000000000100\n    offset 3039596\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __swift5_reflstr\n   segname __TEXT\n      addr 0x00000000002e6270\n      size 0x0000000000002301\n    offset 3039856\n     align 2^4 (16)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __swift5_proto\n   segname __TEXT\n      addr 0x00000000002e8574\n      size 0x0000000000000344\n    offset 3048820\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __swift5_assocty\n   segname __TEXT\n      addr 0x00000000002e88b8\n      size 0x0000000000000400\n    offset 3049656\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __objc_classname\n   segname __TEXT\n      addr 0x00000000002e8cc0\n      size 0x0000000000000228\n    offset 3050688\n     align 2^4 (16)\n    reloff 0\n    nreloc 0\n     flags 0x00000002\n reserved1 0\n reserved2 0\nSection\n  sectname __objc_methname\n   segname __TEXT\n      addr 0x00000000002e8ef0\n      size 0x0000000000000253\n    offset 3051248\n     align 2^4 (16)\n    reloff 0\n    nreloc 0\n     flags 0x00000002\n reserved1 0\n reserved2 0\nSection\n  sectname __objc_methtype\n   segname __TEXT\n      addr 0x00000000002e9143\n      size 0x0000000000000001\n    offset 3051843\n     align 2^0 (1)\n    reloff 0\n    nreloc 0\n     flags 0x00000002\n reserved1 0\n reserved2 0\nSection\n  sectname __swift5_protos\n   segname __TEXT\n      addr 0x00000000002e9144\n      size 0x000000000000000c\n    offset 3051844\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __swift5_types2\n   segname __TEXT\n      addr 0x00000000002e9150\n      size 0x0000000000000018\n    offset 3051856\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __unwind_info\n   segname __TEXT\n      addr 0x00000000002e9168\n      size 0x0000000000003280\n    offset 3051880\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __eh_frame\n   segname __TEXT\n      addr 0x00000000002ec3e8\n      size 0x0000000000007b58\n    offset 3064808\n     align 2^3 (8)\n    reloff 0\n    nreloc 0\n     flags 0x6800000b\n reserved1 0\n reserved2 0\nLoad command 1\n      cmd LC_SEGMENT_64\n  cmdsize 472\n  segname __DATA_CONST\n   vmaddr 0x00000000002f4000\n   vmsize 0x000000000000c000\n  fileoff 3096576\n filesize 49152\n  maxprot 0x00000003\n initprot 0x00000003\n   nsects 5\n    flags 0x10\nSection\n  sectname __const\n   segname __DATA_CONST\n      addr 0x00000000002f4000\n      size 0x0000000000007ea0\n    offset 3096576\n     align 2^3 (8)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __objc_classlist\n   segname __DATA_CONST\n      addr 0x00000000002fbea0\n      size 0x0000000000000058\n    offset 3128992\n     align 2^3 (8)\n    reloff 0\n    nreloc 0\n     flags 0x10000000\n reserved1 0\n reserved2 0\nSection\n  sectname __objc_imageinfo\n   segname __DATA_CONST\n      addr 0x00000000002fbef8\n      size 0x0000000000000008\n    offset 3129080\n     align 2^2 (4)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __swift5_tests\n   segname __DATA_CONST\n      addr 0x00000000002fbf00\n      size 0x00000000000000c0\n    offset 3129088\n     align 2^3 (8)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __got\n   segname __DATA_CONST\n      addr 0x00000000002fbfc0\n      size 0x0000000000001960\n    offset 3129280\n     align 2^3 (8)\n    reloff 0\n    nreloc 0\n     flags 0x00000006\n reserved1 507 (index into indirect symbol table)\n reserved2 0\nLoad command 2\n      cmd LC_SEGMENT_64\n  cmdsize 472\n  segname __DATA\n   vmaddr 0x0000000000300000\n   vmsize 0x000000000000c000\n  fileoff 3145728\n filesize 16384\n  maxprot 0x00000003\n initprot 0x00000003\n   nsects 5\n    flags 0x0\nSection\n  sectname __objc_const\n   segname __DATA\n      addr 0x0000000000300000\n      size 0x0000000000000a38\n    offset 3145728\n     align 2^3 (8)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __objc_selrefs\n   segname __DATA\n      addr 0x0000000000300a38\n      size 0x0000000000000050\n    offset 3148344\n     align 2^3 (8)\n    reloff 0\n    nreloc 0\n     flags 0x10000005\n reserved1 0\n reserved2 0\nSection\n  sectname __data\n   segname __DATA\n      addr 0x0000000000300a88\n      size 0x0000000000001d28\n    offset 3148424\n     align 2^3 (8)\n    reloff 0\n    nreloc 0\n     flags 0x00000000\n reserved1 0\n reserved2 0\nSection\n  sectname __bss\n   segname __DATA\n      addr 0x00000000003027b0\n      size 0x00000000000069f0\n    offset 0\n     align 2^4 (16)\n    reloff 0\n    nreloc 0\n     flags 0x00000001\n reserved1 0\n reserved2 0\nSection\n  sectname __common\n   segname __DATA\n      addr 0x00000000003091a0\n      size 0x0000000000000080\n    offset 0\n     align 2^3 (8)\n    reloff 0\n    nreloc 0\n     flags 0x00000001\n reserved1 0\n reserved2 0\nLoad command 3\n      cmd LC_SEGMENT_64\n  cmdsize 72\n  segname __LINKEDIT\n   vmaddr 0x000000000030c000\n   vmsize 0x0000000000160000\n  fileoff 3162112\n filesize 1427168\n  maxprot 0x00000001\n initprot 0x00000001\n   nsects 0\n    flags 0x0\nLoad command 4\n      cmd LC_DYLD_CHAINED_FIXUPS\n  cmdsize 16\n  dataoff 3162112\n datasize 56256\nLoad command 5\n      cmd LC_DYLD_EXPORTS_TRIE\n  cmdsize 16\n  dataoff 3218368\n datasize 77368\nLoad command 6\n     cmd LC_SYMTAB\n cmdsize 24\n  symoff 3302752\n   nsyms 36226\n  stroff 3887648\n strsize 692368\nLoad command 7\n            cmd LC_DYSYMTAB\n        cmdsize 80\n      ilocalsym 0\n      nlocalsym 32639\n     iextdefsym 32639\n     nextdefsym 2465\n      iundefsym 35104\n      nundefsym 1122\n         tocoff 0\n           ntoc 0\n      modtaboff 0\n        nmodtab 0\n   extrefsymoff 0\n    nextrefsyms 0\n indirectsymoff 3882368\n  nindirectsyms 1319\n      extreloff 0\n        nextrel 0\n      locreloff 0\n        nlocrel 0\nLoad command 8\n     cmd LC_UUID\n cmdsize 24\n    uuid E0661B02-91FE-34F2-8BA2-823EFF3E5E03\nLoad command 9\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 1\n    minos 26.0\n      sdk 26.0\n   ntools 1\n     tool 3\n  version 27037.1\nLoad command 10\n      cmd LC_SOURCE_VERSION\n  cmdsize 16\n  version 0.0\nLoad command 11\n          cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name @rpath/XCTest.framework/Versions/A/XCTest (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25228.0.0\ncompatibility version 0.0.0\nLoad command 12\n          cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name @rpath/libXCTestSwiftSupport.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25228.0.0\ncompatibility version 1.0.0\nLoad command 13\n          cmd LC_LOAD_DYLIB\n      cmdsize 96\n         name /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.0.69\ncompatibility version 300.0.0\nLoad command 14\n          cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libobjc.A.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 228.0.0\ncompatibility version 1.0.0\nLoad command 15\n          cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libSystem.B.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1359.0.0\ncompatibility version 1.0.0\nLoad command 16\n          cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0\nLoad command 17\n          cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreFoundation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 120.100.0\ncompatibility version 1.0.0\nLoad command 18\n          cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDispatch.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1605.0.2\ncompatibility version 1.0.0\nLoad command 19\n          cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftIOKit.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0\nLoad command 20\n          cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftObjectiveC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 973.1.0\ncompatibility version 1.0.0\nLoad command 21\n          cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftXPC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 167.0.2\ncompatibility version 1.0.0\nLoad command 22\n          cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_Builtin_float.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0\nLoad command 23\n          cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_Concurrency.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0\nLoad command 24\n          cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name @rpath/Testing.framework/Versions/A/Testing (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0\nLoad command 25\n          cmd LC_RPATH\n      cmdsize 32\n         path @loader_path (offset 12)\nLoad command 26\n          cmd LC_RPATH\n      cmdsize 120\n         path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks (offset 12)\nLoad command 27\n          cmd LC_RPATH\n      cmdsize 40\n         path @loader_path/../../.. (offset 12)\nLoad command 28\n          cmd LC_RPATH\n      cmdsize 40\n         path @loader_path/Frameworks (offset 12)\nLoad command 29\n          cmd LC_RPATH\n      cmdsize 40\n         path @loader_path/../Frameworks (offset 12)\nLoad command 30\n      cmd LC_FUNCTION_STARTS\n  cmdsize 16\n  dataoff 3295736\n datasize 7016\nLoad command 31\n      cmd LC_DATA_IN_CODE\n  cmdsize 16\n  dataoff 3302752\n datasize 0\nLoad command 32\n      cmd LC_CODE_SIGNATURE\n  cmdsize 16\n  dataoff 4580016\n datasize 9264\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/otool",
+        "-L",
+        "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/MacOS/HanlinSchemaValidationTests"
+      ],
+      "exit": 0,
+      "stdout": "/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/HanlinSchemaValidationTests.xctest/Contents/MacOS/HanlinSchemaValidationTests:\n\t@rpath/XCTest.framework/Versions/A/XCTest (compatibility version 0.0.0, current version 25228.0.0)\n\t@rpath/libXCTestSwiftSupport.dylib (compatibility version 1.0.0, current version 25228.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation (compatibility version 300.0.0, current version 5027.0.69)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.0.2, weak)\n\t/usr/lib/swift/libswiftIOKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t@rpath/Testing.framework/Versions/A/Testing (compatibility version 1.0.0, current version 1.0.0)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/sw_vers"
+      ],
+      "exit": 0,
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+        "-version"
+      ],
+      "exit": 0,
+      "stdout": "Xcode 27.0\nBuild version 27A266a\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "stderr": "swift-driver version: 1.168.6 "
+    }
+  ],
+  "actualDriverCommands": [
+    {
+      "module": "JSON",
+      "command": "    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name JSON -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON-Swift.h -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo",
+      "swiftMode": "6",
+      "target": "arm64-apple-macos26.0",
+      "jobsArguments": [
+        "-j10"
+      ],
+      "fileListArguments": [
+        "@/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSON-t.build/Objects-normal/arm64/JSON.SwiftFileList"
+      ]
+    },
+    {
+      "module": "JSONRegexRuntime",
+      "command": "    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name JSONRegexRuntime -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime-Swift.h -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo",
+      "swiftMode": "6",
+      "target": "arm64-apple-macos26.0",
+      "jobsArguments": [
+        "-j10"
+      ],
+      "fileListArguments": [
+        "@/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/JSONRegexRuntime-t.build/Objects-normal/arm64/JSONRegexRuntime.SwiftFileList"
+      ]
+    },
+    {
+      "module": "HanlinExactJSONSchema",
+      "command": "    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name HanlinExactJSONSchema -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema-Swift.h -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo",
+      "swiftMode": "6",
+      "target": "arm64-apple-macos26.0",
+      "jobsArguments": [
+        "-j10"
+      ],
+      "fileListArguments": [
+        "@/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinExactJSONSchema-t.build/Objects-normal/arm64/HanlinExactJSONSchema.SwiftFileList"
+      ]
+    },
+    {
+      "module": "HanlinSchemaValidation",
+      "command": "    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name HanlinSchemaValidation -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -emit-objc-header -emit-objc-header-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation-Swift.h -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo",
+      "swiftMode": "6",
+      "target": "arm64-apple-macos26.0",
+      "jobsArguments": [
+        "-j10"
+      ],
+      "fileListArguments": [
+        "@/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidation-t.build/Objects-normal/arm64/HanlinSchemaValidation.SwiftFileList"
+      ]
+    },
+    {
+      "module": "HanlinSchemaValidationTests",
+      "command": "    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name HanlinSchemaValidationTests -Onone @/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -target arm64-apple-macos26.0 -g -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/PackageFrameworks -F /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKStatCaches.noindex/macosx27.0-26A425-80c5bbf1d171475443272936d42f90a37231f6df4def33e022ae2eb8f782df1a.sdkstatcache -output-file-map /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests-OutputFileMap.json -save-temps -color-diagnostics -explicit-module-build -module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex -sdk-module-cache-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -package-name hanlinagentsdk -emit-const-values -const-gather-protocols-list /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests_const_extract_protocols.json -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Products/Debug/include -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/DerivedSources/arm64 -Xcc -I/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -working-directory /Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/source -experimental-emit-module-separately -disable-cmo",
+      "swiftMode": "6",
+      "target": "arm64-apple-macos26.0",
+      "jobsArguments": [
+        "-j10"
+      ],
+      "fileListArguments": [
+        "@/Users/m1/builds/hanlin-lean-schema-3be487f3/35ebb151/swift-build/out/Intermediates.noindex/HanlinAgentSDK.build/Debug/HanlinSchemaValidationTests-p.build/Objects-normal/arm64/HanlinSchemaValidationTests.SwiftFileList"
+      ]
+    }
+  ],
+  "requestedJobs": 1,
+  "driverJobsObserved": 10,
+  "determinismEnvironmentSetByController": true,
+  "determinismOverrideDiagnosticPresent": false,
+  "effectiveFrontendConcurrencyOne": "NOT_PROVEN",
+  "sourceLanguageAndTargetPreserved": true
+}
