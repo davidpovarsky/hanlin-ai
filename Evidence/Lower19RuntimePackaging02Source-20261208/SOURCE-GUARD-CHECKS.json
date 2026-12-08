@@ -1,0 +1,24 @@
+{
+  "status": "SOURCE_GUARD_CHECKS_PASS",
+  "scope": "Actual new guard functions evaluated with the three retained original generated project files in temporary GCP directories and explicitly synthetic receipt fixtures. No controller/native phase was run.",
+  "methods": 6,
+  "failures": 0,
+  "errors": 0,
+  "baseline": {
+    "runnerSHA256": "990c4538d55f2e088043e5e167153656a6f19c3e645626ebd9122736a3de327a",
+    "originalExistencePredicateAcceptedChangedPBX": true
+  },
+  "candidate": {
+    "runnerSHA256": "7d4179c83d4056b739ee2401d8431e23594e3266a6de627a816c887e8bb5d8b0",
+    "configSHA256": "f740a81d7875a3794eb4eb527fea4903f0d5c0bb1aadbe64f579844cf865c740"
+  },
+  "sourceChecks": {
+    "allOriginalFunctionsASTUnchanged": true,
+    "allOriginalWhileLoopsASTUnchanged": true,
+    "argvCommonBudgetOwnCapMarginSpecEnvironmentASTUnchanged": true
+  },
+  "oldObserverOrClassifierTestsRerun": 0,
+  "nativeTestsExecuted": 0,
+  "originalLower19RuntimeCasesExecuted": 0,
+  "logSHA256": "a5958de6c962083fec269ddd479ec81f66922d0cd728771b6eeb833bce6f8fa0"
+}

@@ -1,0 +1,140 @@
+{
+  "utc": "2026-12-08T07:28:51.789871+00:00",
+  "owner": "/root/presentation_sdk",
+  "status": "SOURCE_ONLY_GENERATION_BINDING_REVIEW_REQUIRED_NO_NATIVE_ADMISSION",
+  "failedResultSHA256": "ca16729bd4a737c21ed9e03f0c305245e1acff0ad78e7e4306fb14dadba9b5e6",
+  "failure": "Original resource helper rejects new output at line5 before copying; only its single allowed namespace changes in an isolated fixture.",
+  "fixtureChangedPayloads": [
+    "host/copy_original_resources.py"
+  ],
+  "fixtureManifestSHA256": "7421980cfc19032e71df3bf6b4f815961219bb639c053feb9b3eab51059f96cd",
+  "originalSourceManifestUnchanged": true,
+  "originalSourceFiles": 159,
+  "productionSwiftFiles": 144,
+  "wholeTestSwiftFiles": 1,
+  "expectedRuntimeCases": 19,
+  "runtimeTestsExecuted": 0,
+  "hostYAMLSHA256": "b0275f0e65ac261f91f6fb29e7a91ecdeb3f8d1818689ff576ff275071af6ee2",
+  "oldPBXSHA256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791",
+  "pbxHasNoHardcodedOutputRoot": true,
+  "ymlResourceCommand": [
+    "script: '/usr/bin/python3 \"${PROJECT_DIR}/copy_original_resources.py\" \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}\"'"
+  ],
+  "readAllHostHelpers": [
+    "copy_original_resources.py"
+  ],
+  "namespaceOccurrenceClassification": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/fixture-lookup02/host/copy_original_resources.py",
+      "sha256": "3b1d0242299f068e5b3f5eceadce8cab0734c093c5054294154cc0de22fa55a5",
+      "occurrences": 1,
+      "classification": "changed single output guard"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/fixture-lookup02/packages/HanlinPlatform/Package.swift",
+      "sha256": "c8174dbf8d146eb5a191d807b95083d5a00bafbe1cc834a74d312c0cf9c9c875",
+      "occurrences": 1,
+      "classification": "preserved historical producer/negative-test provenance; not active packaging output"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/fixture-lookup02/packages/HanlinRichStateNativeHost/Package.swift",
+      "sha256": "1def86f7cad12b0a3ebc871622c371dc9644b014fbbf1f56bc11f2b6773d5531",
+      "occurrences": 1,
+      "classification": "preserved historical producer/negative-test provenance; not active packaging output"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/fixture-lookup02/provenance/SUCCESSOR_INPUT_MANIFEST.json",
+      "sha256": "00bc71aa9bcae60943176069b53f524da373ed74e73912cd28f47818d8655677",
+      "occurrences": 52,
+      "classification": "preserved historical producer/negative-test provenance; not active packaging output"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging-proposal02/run_phase.py",
+      "sha256": "613637f1e0e00f142e605739efdcef8c701fcfa4d7cbf0913de606fba3f1d93d",
+      "occurrences": 1,
+      "classification": "preserved protected unsigned products"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging-proposal02/test_signing_ownership.py",
+      "sha256": "1d71036c2099494da69c609e8391d5ced8d4ef88598720c1071ed9b84cd5fb04",
+      "occurrences": 1,
+      "classification": "preserved historical producer/negative-test provenance; not active packaging output"
+    }
+  ],
+  "sourceReverseChecks": {
+    "runnerBytesEqualAfterListedReverse": true,
+    "onlyTwoControllerFilesChanged": true,
+    "allFiveHelpersUnchanged": true,
+    "all175FixturePayloadsUnchanged": true
+  },
+  "newMacPaths": {
+    "fixture": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging02",
+    "controller": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-runtime-packaging02",
+    "derivedData": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02"
+  },
+  "expectedGenerator": "Original /opt/homebrew/bin/xcodegen generate;30s; compare actual output before build.",
+  "controls": "Original guardian/resource limits and compile flags unchanged. Only namespace/immutable binding and original generate CLI restored. nativeBuildAuthorized=false.",
+  "preserved": [
+    "fixture-lookup02",
+    "unsigned40",
+    "failed01 source/raw/11 partial products",
+    "all57 reused products",
+    "80 headers",
+    "original8 resource bundle bytes",
+    "all15 methods/19 cases"
+  ],
+  "generationAuthorized": false,
+  "nativeBuildAuthorized": false,
+  "testOrDeviceAuthorized": false,
+  "openGates": [
+    "Actual original XcodeGen binding",
+    "Actual packaging and code signatures/resource sealing",
+    "Actual new xctestrun and XCTest support closure",
+    "Separate test/CoreSimulator lifecycle admission"
+  ],
+  "preparationFailure": "Initial code-mode template interpolation raised ReferenceError before any tool dispatch or source mutation; corrected by deriving script text from actual YAML. A subsequent GCP source-preparation count assertion expected174 but actual unchanged manifest contains175 payloads; only two empty own directories existed, failure retained and actual count verified before continuation.",
+  "predecessor": {
+    "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal",
+    "runnerSHA256": "990c4538d55f2e088043e5e167153656a6f19c3e645626ebd9122736a3de327a",
+    "configSHA256": "af02665337202999cf82cde6e8a98efa1dad3f215cf987e85fc5f1579b71e41e",
+    "peerReviewSHA256": "20c09ac3281eb258434240bb5f1c528c6da763d67ee5003e01ae9c95744f0fcb"
+  },
+  "successor": {
+    "runnerSHA256": "7d4179c83d4056b739ee2401d8431e23594e3266a6de627a816c887e8bb5d8b0",
+    "configSHA256": "f740a81d7875a3794eb4eb527fea4903f0d5c0bb1aadbe64f579844cf865c740",
+    "generationBindingPatchSHA256": "3426d0c832d37733b0ea78c39dc4a3c673d0790014ff5d6c9934cdb5e9b8ffc1"
+  },
+  "reusedOriginalMechanism": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-build01-control-source01/controller-build01/run_phase.py",
+    "sha256": "055a4fed8b2993f2c642803a6cc778e31f52aefa85bf141160b29060f87339ac",
+    "scope": "Original generation receipt owner/source/run/closure and exact generated project pre/post file fences; adapted to the actual Lower result schema. No copying of Share phase-growth budgets or test assertions."
+  },
+  "originalHelperUnchanged": "be290f62f1ce5e3ea09fa1d01aadf976bfead1680a0e272b86827eec8e6ee2cb",
+  "fixturePayloadsUnchanged": 175,
+  "controlChangedFiles": [
+    "RUN_CONFIG.json",
+    "run_phase.py"
+  ],
+  "newAcceptance": [
+    "Explicit nativeGenerationAuthorized flag is checked before any phase directory or OS probe.",
+    "Generation starts only with absent exact project, and seals exactly the same three original project file names with bytes/mode/SHA, rejecting links.",
+    "Generation RESULT includes source/fixture/namespace/prepared binding, immutable run UUID, actual guardian/native closure, and postflight resource outcome.",
+    "Build flag stays false and acceptedGeneration hash/run/files stay empty until parent reviews an actual successful generation result.",
+    "Build requires matching pinned receipt and run identity, strict success/closure/no errors or signals, and exact project files before command creation and after completion.",
+    "Both phases retain a bounded final original resource sample and unchanged predicates."
+  ],
+  "unchangedControls": [
+    "Original generator30s/build180s",
+    "Original commands including jobs2/arm64/signing flags",
+    "Original independent guardian, owned worker observer, resource probe and preparer",
+    "Original paired and monitoring resource predicates and absolute2GiB budget",
+    "Original private spec retention/PGID/worker closure",
+    "Unsigned40, reused57, lookup80, all175 fixture entries and all159 original sources"
+  ],
+  "executionPlan": {
+    "generate": "run_phase.py --phase generate --peer-reserve-bytes <fresh admitted exact forecast>",
+    "build": "run_phase.py --phase build --peer-reserve-bytes <fresh admitted exact forecast> --generation-result-sha256 <actual reviewed generation RESULT SHA256>",
+    "activation": "Separate reviewed immutable config activation per phase; no result hash, run UUID, generated file hash or runtime claim is fabricated in this source-only proposal."
+  },
+  "nativeActions": 0
+}

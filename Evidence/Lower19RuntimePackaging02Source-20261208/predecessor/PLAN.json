@@ -1,0 +1,95 @@
+{
+  "utc": "2026-12-08T07:11:07.249833+00:00",
+  "owner": "/root/presentation_sdk",
+  "status": "SOURCE_ONLY_NOT_ADMITTED",
+  "failedResultSHA256": "ca16729bd4a737c21ed9e03f0c305245e1acff0ad78e7e4306fb14dadba9b5e6",
+  "failure": "Original resource helper rejects new output at line5 before copying; only its single allowed namespace changes in an isolated fixture.",
+  "fixtureChangedPayloads": [
+    "host/copy_original_resources.py"
+  ],
+  "fixtureManifestSHA256": "7421980cfc19032e71df3bf6b4f815961219bb639c053feb9b3eab51059f96cd",
+  "originalSourceManifestUnchanged": true,
+  "originalSourceFiles": 159,
+  "productionSwiftFiles": 144,
+  "wholeTestSwiftFiles": 1,
+  "expectedRuntimeCases": 19,
+  "runtimeTestsExecuted": 0,
+  "hostYAMLSHA256": "b0275f0e65ac261f91f6fb29e7a91ecdeb3f8d1818689ff576ff275071af6ee2",
+  "oldPBXSHA256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791",
+  "pbxHasNoHardcodedOutputRoot": true,
+  "ymlResourceCommand": [
+    "script: '/usr/bin/python3 \"${PROJECT_DIR}/copy_original_resources.py\" \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}\"'"
+  ],
+  "readAllHostHelpers": [
+    "copy_original_resources.py"
+  ],
+  "namespaceOccurrenceClassification": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/fixture-lookup02/host/copy_original_resources.py",
+      "sha256": "3b1d0242299f068e5b3f5eceadce8cab0734c093c5054294154cc0de22fa55a5",
+      "occurrences": 1,
+      "classification": "changed single output guard"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/fixture-lookup02/packages/HanlinPlatform/Package.swift",
+      "sha256": "c8174dbf8d146eb5a191d807b95083d5a00bafbe1cc834a74d312c0cf9c9c875",
+      "occurrences": 1,
+      "classification": "preserved historical producer/negative-test provenance; not active packaging output"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/fixture-lookup02/packages/HanlinRichStateNativeHost/Package.swift",
+      "sha256": "1def86f7cad12b0a3ebc871622c371dc9644b014fbbf1f56bc11f2b6773d5531",
+      "occurrences": 1,
+      "classification": "preserved historical producer/negative-test provenance; not active packaging output"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/fixture-lookup02/provenance/SUCCESSOR_INPUT_MANIFEST.json",
+      "sha256": "00bc71aa9bcae60943176069b53f524da373ed74e73912cd28f47818d8655677",
+      "occurrences": 52,
+      "classification": "preserved historical producer/negative-test provenance; not active packaging output"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging-proposal02/run_phase.py",
+      "sha256": "613637f1e0e00f142e605739efdcef8c701fcfa4d7cbf0913de606fba3f1d93d",
+      "occurrences": 1,
+      "classification": "preserved protected unsigned products"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging-proposal02/test_signing_ownership.py",
+      "sha256": "1d71036c2099494da69c609e8391d5ced8d4ef88598720c1071ed9b84cd5fb04",
+      "occurrences": 1,
+      "classification": "preserved historical producer/negative-test provenance; not active packaging output"
+    }
+  ],
+  "sourceReverseChecks": {
+    "helperBytesEqualAfterSingleReverse": true,
+    "runnerBytesEqualAfterListedReverse": true,
+    "workerBytesEqualAfterSingleReverse": true
+  },
+  "newMacPaths": {
+    "fixture": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging02",
+    "controller": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-runtime-packaging02",
+    "derivedData": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02"
+  },
+  "expectedGenerator": "Original /opt/homebrew/bin/xcodegen generate;30s; compare actual output before build.",
+  "controls": "Original guardian/resource limits and compile flags unchanged. Only namespace/immutable binding and original generate CLI restored. nativeBuildAuthorized=false.",
+  "preserved": [
+    "fixture-lookup02",
+    "unsigned40",
+    "failed01 source/raw/11 partial products",
+    "all57 reused products",
+    "80 headers",
+    "original8 resource bundle bytes",
+    "all15 methods/19 cases"
+  ],
+  "generationAuthorized": false,
+  "nativeBuildAuthorized": false,
+  "testOrDeviceAuthorized": false,
+  "openGates": [
+    "Actual original XcodeGen binding",
+    "Actual packaging and code signatures/resource sealing",
+    "Actual new xctestrun and XCTest support closure",
+    "Separate test/CoreSimulator lifecycle admission"
+  ],
+  "preparationFailure": "Initial code-mode template interpolation raised ReferenceError before any tool dispatch or source mutation; corrected by deriving script text from actual YAML. A subsequent GCP source-preparation count assertion expected174 but actual unchanged manifest contains175 payloads; only two empty own directories existed, failure retained and actual count verified before continuation."
+}

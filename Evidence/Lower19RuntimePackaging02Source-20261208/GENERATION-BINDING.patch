@@ -1,0 +1,149 @@
+--- 990c/run_phase.py
++++ generation-binding-v2/run_phase.py
+@@ -8,9 +8,15 @@
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["generate","build"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id")
++ap.add_argument("--generation-result-sha256")
+ args=ap.parse_args()
+ assert cfg["sourceCommit"]=="7e906e280cf60ff4ddb4121aca8b480706fa3727" and cfg["owner"]=="/root/presentation_sdk"
+ assert args.peer_reserve_bytes>=cfg["minimumPeerReserveBytes"]
++if args.phase=="generate":
++ assert cfg["nativeGenerationAuthorized"] is True,"Generation remains separately admitted"
++ assert args.generation_result_sha256 is None,"Generation cannot consume its own future receipt"
++else:
++ assert cfg["nativeBuildAuthorized"] is True,"Build remains separately admitted after actual generation review"
+ for row in cfg["controllerFiles"]:
+  assert sha(controller/row["path"])==row["sha256"],row["path"]
+ assert sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
+@@ -76,6 +82,54 @@
+ assert not (root/"xcode-runtime-packaging02").exists(),"Preserve every previous packaging output"
+ assert sha(Path("/usr/bin/codesign"))==cfg["codeSignExecutableSHA256"]
+ assert verify_original_products(),"Unsigned build06 originals changed"
++# Reuse the original Share generation-to-build receipt and file fences.
++generation_project=fixture/"host/HanlinRichStateLab.xcodeproj"
++generation_result_path=root/"execution-runtime-packaging02-generate/RESULT.json"
++def read_generated_project():
++ assert generation_project.is_dir() and not generation_project.is_symlink()
++ expected={"project.pbxproj","project.xcworkspace/contents.xcworkspacedata","xcshareddata/xcschemes/HanlinRichStateLab.xcscheme"}
++ paths=list(generation_project.rglob("*"))
++ assert all(not path.is_symlink() for path in paths),"Generated project must not contain links"
++ files=[path for path in paths if path.is_file()]
++ assert {path.relative_to(generation_project).as_posix() for path in files}==expected,"Unexpected generated project file set"
++ return [{"path":path.relative_to(fixture).as_posix(),"bytes":path.stat().st_size,"mode":path.stat().st_mode&0o777,"sha256":sha(path)} for path in sorted(files)]
++def verify_build_inputs():
++ if args.phase!="build":return True
++ policy=cfg["acceptedGeneration"]
++ assert policy["requiredResult"]=="execution-runtime-packaging02-generate/RESULT.json"
++ assert re.fullmatch(r"[0-9a-f]{64}",args.generation_result_sha256 or ""),"An exact accepted generation receipt hash is required"
++ assert args.generation_result_sha256==policy["resultSHA256"]
++ assert generation_result_path.is_file() and not generation_result_path.is_symlink()
++ assert sha(generation_result_path)==args.generation_result_sha256,"Generation receipt changed"
++ generation=json.loads(generation_result_path.read_text())
++ assert generation["owner"]==cfg["owner"] and generation["sourceCommit"]==cfg["sourceCommit"]
++ assert generation["phase"]=="generate" and generation["runtimePackagingNamespace"]=="runtime-packaging02"
++ assert generation["fixturePath"]==str(fixture)
++ assert generation["status"]=="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW"
++ assert generation["sourceManifestSHA256"]==cfg["sourceManifestSHA256"]
++ assert generation["fixtureManifestSHA256"]==cfg["fixtureManifestSHA256"]
++ assert generation["runtimePackagingBindingSHA256"]==cfg["runtimePackagingBindingSHA256"]
++ assert generation["originalPreparedInputsSHA256"]==cfg["originalPreparedInputsSHA256"]
++ assert generation["originalConsumerBindingSHA256"]==cfg["originalConsumerBindingSHA256"]
++ assert generation["originalSourceUnchanged"] is True and generation["cachedInputsUnchanged"] is True
++ assert generation["unsignedBuild06ProductsUnchanged"] is True
++ assert generation["projectOnlyGeneration"] is True and generation["generationPostflightPassed"] is True
++ assert generation["postflightResourcePassed"] is True
++ assert generation["guardianExit"]==0 and generation["ownGroupObserved"]=="ABSENT_ESRCH"
++ assert generation["guardianGroupObserved"]=="ABSENT_ESRCH" and generation["privateSpecRemoved"] is True
++ assert not generation["errors"] and generation["nativeTestsExecuted"]==0
++ assert str(uuid.UUID(generation["runUUID"]))==generation["runUUID"]==policy["runUUID"]
++ guard=generation["guardianResult"]
++ for key in ("owner","sourceCommit","phase","runUUID"):assert guard[key]==generation[key],key
++ assert guard["childReturnCode"]==0 and guard["status"]=="CHILD_FINISHED_GROUP_ABSENT"
++ assert guard["finalGroupState"]=="ABSENT_ESRCH" and guard.get("terminationReason") is None
++ assert not guard.get("signals") and not guard.get("error")
++ assert generation["generatedProjectFiles"]==policy["generatedProjectFiles"]
++ assert read_generated_project()==generation["generatedProjectFiles"],"Generated project changed after accepted generation"
++ return True
++if args.phase=="generate":
++ assert not generation_project.exists() and not generation_project.is_symlink(),"A new generation requires an absent project"
++assert verify_build_inputs()
+ phase=root/("execution-runtime-packaging02" if args.phase=="build" else "execution-runtime-packaging02-generate");phase.mkdir(exist_ok=False)
+ child_pgid=None
+ probe_sequence=0
+@@ -123,7 +177,7 @@
+  argv=["/opt/homebrew/bin/xcodegen","generate","--spec",str(fixture/"host/project.yml"),"--project",str(fixture/"host")];cwd=fixture/"host";budget=30
+ elif args.phase=="build":
+  assert cfg["nativeBuildAuthorized"] is True,"Build remains separately admitted after actual generation review"
+- assert (root/"PREPARED_INPUTS.json").exists() and (fixture/"host/HanlinRichStateLab.xcodeproj").exists()
++ assert (root/"PREPARED_INPUTS.json").exists() and verify_build_inputs()
+  argv=[common[0],"build-for-testing",*common[1:],"-sdk","iphonesimulator","-destination","generic/platform=iOS Simulator","-resultBundlePath",str(phase/"Build.xcresult")];cwd=fixture/"host";budget=180
+ else:
+  assert args.device_id,"No implicit device ownership"
+@@ -220,8 +274,31 @@
+  try:
+   protected_ok=verify_original_products() and sha(Path("/usr/bin/codesign"))==cfg["codeSignExecutableSHA256"]
+  except BaseException as exc:errors.append("Protected unsigned product verification: "+str(exc))
+- final={"unsignedBuild06ProductsUnchanged":protected_ok,"purpose":"Original Xcode adhoc runtime packaging; tests and device actions zero","cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"guardianGroupObserved":guardian_group,"privateSpecRemoved":spec_removed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
+- final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and guardian_group=="ABSENT_ESRCH" and spec_removed and source_ok and cached_ok and protected_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
++ generation_postflight_ok=args.phase!="generate"
++ generation_output_rows=None
++ if args.phase=="generate":
++  try:
++   generation_output_rows=read_generated_project()
++   generation_postflight_ok=True
++  except BaseException as exc:errors.append("Project generation postflight: "+type(exc).__name__+": "+str(exc))
++ build_postflight_ok=args.phase!="build"
++ if args.phase=="build":
++  try:build_postflight_ok=verify_build_inputs()
++  except BaseException as exc:errors.append("Generated build input postflight: "+type(exc).__name__+": "+str(exc))
++ postflight_resource_ok=False
++ try:
++  post=probe();resources.append(post)
++  (phase/"POSTFLIGHT-RESOURCE.json").write_text(json.dumps(post,indent=2)+"\n")
++  assert post["ownAllocatedBytes"]<=own_cap,"POSTFLIGHT_OWN_ALLOCATION_CAP"
++  assert post["freeBytes"]>=margin+args.peer_reserve_bytes,"POSTFLIGHT_OS_AND_PEER_MARGIN"
++  assert post["pressure"]==1,"POSTFLIGHT_MEMORY_PRESSURE"
++  assert post["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"POSTFLIGHT_AVAILABLE_RAM"
++  assert post["observedOwnCompilerAndGroupRSSBytes"]<=cfg["maximumObservedOwnGroupRSSBytes"],"POSTFLIGHT_OWN_RSS_CAP"
++  assert (post["swapouts"]-fresh["swapouts"])*post["pageSize"]<=64*1024**2,"POSTFLIGHT_SWAPOUT_GROWTH"
++  postflight_resource_ok=True
++ except BaseException as exc:errors.append("Packaging postflight resource: "+type(exc).__name__+": "+str(exc))
++ final={"runtimePackagingNamespace":"runtime-packaging02","fixturePath":str(fixture),"sourceManifestSHA256":sha(fixture/"SOURCE_MANIFEST.json"),"runtimePackagingBindingSHA256":cfg["runtimePackagingBindingSHA256"],"originalPreparedInputsSHA256":sha(root/"PREPARED_INPUTS.json"),"originalConsumerBindingSHA256":sha(root/"PREPARED_CONSUMER_BINDING.json"),"projectOnlyGeneration":args.phase=="generate","generationPostflightPassed":generation_postflight_ok,"generatedProjectFiles":generation_output_rows,"buildGenerationResultSHA256":args.generation_result_sha256 if args.phase=="build" else None,"buildGenerationRunUUID":cfg["acceptedGeneration"]["runUUID"] if args.phase=="build" else None,"buildProjectFiles":cfg["acceptedGeneration"]["generatedProjectFiles"] if args.phase=="build" else None,"buildPostflightPassed":build_postflight_ok,"postflightResourcePassed":postflight_resource_ok,"unsignedBuild06ProductsUnchanged":protected_ok,"purpose":"Original Xcode adhoc runtime packaging; tests and device actions zero","cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"guardianGroupObserved":guardian_group,"privateSpecRemoved":spec_removed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
++ final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and guardian_group=="ABSENT_ESRCH" and spec_removed and source_ok and cached_ok and protected_ok and generation_postflight_ok and build_postflight_ok and postflight_resource_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
+  (phase/"RESULT.json").write_text(json.dumps(final,indent=2)+"\n")
+  print(json.dumps({"phase":args.phase,"status":final["status"],"resultPath":str(phase/"RESULT.json"),"resultSHA256":sha(phase/"RESULT.json"),"guardianResult":result,"errors":errors}),flush=True)
+ sys.exit(0 if final["status"]=="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" else 1)
+--- af026/RUN_CONFIG.json
++++ generation-binding-v2/RUN_CONFIG.json
+@@ -46,8 +46,8 @@
+     },
+     {
+       "path": "run_phase.py",
+-      "bytes": 17489,
+-      "sha256": "990c4538d55f2e088043e5e167153656a6f19c3e645626ebd9122736a3de327a"
++      "bytes": 23911,
++      "sha256": "7d4179c83d4056b739ee2401d8431e23594e3266a6de627a816c887e8bb5d8b0"
+     },
+     {
+       "path": "resource_probe.py",
+@@ -73,10 +73,17 @@
+   },
+   "originalPreparedInputsSHA256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+   "originalConsumerBindingSHA256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+-  "purpose": "SOURCE_ONLY_NOT_ADMITTED: original XcodeGen then signed packaging into one new output parent; no test/device/manual signing/library copy or retry.",
++  "purpose": "SOURCE_ONLY_NOT_ADMITTED: separate explicit XcodeGen admission; build additionally requires an accepted actual generation receipt and exact three-file pre/post inventory. No tests or device actions.",
+   "originalBuildResultSHA256": "87e69cc8b020e20faa9fb30be7110133e89268333684dfff94e61caf85c526e4",
+   "originalProductReviewSHA256": "5573d61dae3dfc0c0be49a5ed3d8d1be15e14e8b282d51d7e2f63f1e51726dac",
+   "codeSignExecutableSHA256": "d517c9be608ffd266ec106c685e880cda71abc94001450e36d2476016406dd1e",
+   "runtimePackagingBindingSHA256": "9bd3fe48e1e23223eeb7bcc87532d86c0bc257eb811a29f661ee199fb6e930b3",
+-  "originalLookupBindingSHA256": "b838553f0124bc77e540de8cbf3fd38b7746c33e4e5b964a71bdb12923fc8b99"
++  "originalLookupBindingSHA256": "b838553f0124bc77e540de8cbf3fd38b7746c33e4e5b964a71bdb12923fc8b99",
++  "nativeGenerationAuthorized": false,
++  "acceptedGeneration": {
++    "requiredResult": "execution-runtime-packaging02-generate/RESULT.json",
++    "resultSHA256": null,
++    "runUUID": null,
++    "generatedProjectFiles": []
++  }
+ }

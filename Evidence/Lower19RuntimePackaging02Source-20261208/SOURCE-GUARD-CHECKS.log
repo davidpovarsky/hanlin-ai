@@ -1,0 +1,11 @@
+test_changed_generated_pbx_rejected_after_old_existence_guard_accepts (__main__.GenerationBindingSourceChecks.test_changed_generated_pbx_rejected_after_old_existence_guard_accepts) ... ok
+test_exact_original_three_file_inventory_is_accepted (__main__.GenerationBindingSourceChecks.test_exact_original_three_file_inventory_is_accepted) ... ok
+test_extra_and_symlinked_files_fail_closed (__main__.GenerationBindingSourceChecks.test_extra_and_symlinked_files_fail_closed) ... ok
+test_failed_or_mismatched_guardian_receipt_rejected_even_if_hash_rebound (__main__.GenerationBindingSourceChecks.test_failed_or_mismatched_guardian_receipt_rejected_even_if_hash_rebound) ... ok
+test_replaced_receipt_rejected_by_pinned_actual_bytes (__main__.GenerationBindingSourceChecks.test_replaced_receipt_rejected_by_pinned_actual_bytes) ... ok
+test_source_only_phase_flags_do_not_authorize_generation_or_build (__main__.GenerationBindingSourceChecks.test_source_only_phase_flags_do_not_authorize_generation_or_build) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.036s
+
+OK

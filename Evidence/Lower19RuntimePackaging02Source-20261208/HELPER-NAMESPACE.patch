@@ -1,0 +1,11 @@
+--- fixture-lookup02/host/copy_original_resources.py
++++ fixture-runtime-packaging02/host/copy_original_resources.py
+@@ -1,7 +1,7 @@
+ import pathlib,json,sys,hashlib,shutil
+ root=pathlib.Path(__file__).resolve().parent
+ target=pathlib.Path(sys.argv[1])
+-allowed=pathlib.Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-derived")
++allowed=pathlib.Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02")
+ assert allowed in target.parents
+ for source,files in json.loads((root/"OriginalResources.json").read_text()).items():
+  p=pathlib.Path(source)

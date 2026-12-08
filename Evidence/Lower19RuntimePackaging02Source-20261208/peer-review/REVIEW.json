@@ -1,0 +1,125 @@
+{
+  "reviewer": "/root/shortcuts_source",
+  "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+  "utc": "2026-12-08T07:20:58.098796+00:00",
+  "status": "SOURCE_REVIEW_FINDING_OPEN_NO_NATIVE_ADMISSION",
+  "scope": "Packaging02 correction after actual packaging01 resource-helper namespace failure; source-only independent full runner/YML/helper/binding/fixture review",
+  "source": {
+    "root": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal",
+    "runner": "990c4538d55f2e088043e5e167153656a6f19c3e645626ebd9122736a3de327a",
+    "config": "af02665337202999cf82cde6e8a98efa1dad3f215cf987e85fc5f1579b71e41e",
+    "plan": "c0c956bedf0435ac26358d71b7ac4fd42072736ac632cdb78eb3b6e98b88fe1b",
+    "patch": "0a692e285255121717c254b2124250ae819b0fecc9f38796d6545c8a83ac1350",
+    "binding": "9bd3fe48e1e23223eeb7bcc87532d86c0bc257eb811a29f661ee199fb6e930b3",
+    "helper": "be290f62f1ce5e3ea09fa1d01aadf976bfead1680a0e272b86827eec8e6ee2cb"
+  },
+  "proof": {
+    "status": "SOURCE_REVIEW_COMPLETE_WITH_GENERATION_BINDING_FINDING",
+    "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+    "fixturePayloadsVerified": 175,
+    "originalSourceRowsVerified": 159,
+    "sourceManifestSHA256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5",
+    "fixtureManifestSHA256": "7421980cfc19032e71df3bf6b4f815961219bb639c053feb9b3eab51059f96cd",
+    "onlyChangedPayloads": [
+      "host/copy_original_resources.py"
+    ],
+    "helperSingleLiteralReverseExact": true,
+    "hostYamlUnchanged": true,
+    "hostYamlSHA256": "b0275f0e65ac261f91f6fb29e7a91ecdeb3f8d1818689ff576ff275071af6ee2",
+    "activeXcodePackagesDeclared": false,
+    "inactiveSPMProvenanceManifests": [
+      "packages/HanlinPlatform/Package.swift",
+      "packages/HanlinRichStateNativeHost/Package.swift"
+    ],
+    "relativePaths": [
+      {
+        "role": "hostSources",
+        "literal": "Sources",
+        "normalizedMacPath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging02/host/Sources",
+        "fixtureExistsGCP": true
+      },
+      {
+        "role": "wholeTest",
+        "literal": "../tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+        "normalizedMacPath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging02/tests/HanlinScriptExtensionsTests/HanlinRichPresentationStateTests.swift",
+        "fixtureExistsGCP": true
+      },
+      {
+        "role": "framework",
+        "literal": "../../Inputs/Frameworks/HanlinRichStateNativeHost.framework",
+        "normalizedMacPath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Frameworks/HanlinRichStateNativeHost.framework",
+        "fixtureExistsGCP": null
+      },
+      {
+        "role": "resourceHelper",
+        "literal": "copy_original_resources.py",
+        "normalizedMacPath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-runtime-packaging02/host/copy_original_resources.py",
+        "fixtureExistsGCP": true
+      }
+    ],
+    "resourceBundleMapsUnchanged": 8,
+    "resourceMapSHA256": "d650b62b54a295c9d76fb9b53eba0b745514e308764acf2720936e52f27e3a55",
+    "generatedProjectInFixtureManifest": false,
+    "generatedProjectPresentInGCPSnapshot": false,
+    "runnerSHA256": "990c4538d55f2e088043e5e167153656a6f19c3e645626ebd9122736a3de327a",
+    "findingLines": [
+      {
+        "line": 121,
+        "text": "elif args.phase==\"generate\":"
+      },
+      {
+        "line": 122,
+        "text": " assert (root/\"PREPARED_INPUTS.json\").exists()"
+      },
+      {
+        "line": 124,
+        "text": "elif args.phase==\"build\":"
+      },
+      {
+        "line": 126,
+        "text": " assert (root/\"PREPARED_INPUTS.json\").exists() and (fixture/\"host/HanlinRichStateLab.xcodeproj\").exists()"
+      },
+      {
+        "line": 213,
+        "text": " source_ok=sha(fixture/\"FIXTURE_COMPLETE_MANIFEST.json\")==cfg[\"fixtureManifestSHA256\"]"
+      },
+      {
+        "line": 215,
+        "text": "  p=fixture/row[\"path\"];source_ok=source_ok and sha(p)==row[\"sha256\"]"
+      }
+    ],
+    "nativeActions": 0
+  },
+  "findings": [
+    {
+      "id": "GENERATION-BINDING",
+      "severity": "block-build-until-corrected",
+      "lines": [
+        121,
+        122,
+        124,
+        126,
+        213,
+        215
+      ],
+      "observed": "Generate records native phase outcome but no generated-project inventory. Build accepts project existence only. All175 fixture entries exclude .xcodeproj. Thus source_ok cannot establish that the build consumes the project produced by the accepted exact generation phase.",
+      "required": "Reuse original Share generate-to-build guard, adapted to Lower real RESULT schema: preserve exact generated three-file inventory, phase/source/namespace/strict closure, accepted receipt SHA, and verify the same inventory before and after build. Preserve generator30/build180 and original argv."
+    },
+    {
+      "id": "GENERATION-AUTHORIZATION",
+      "severity": "source-intent-gap",
+      "observed": "PLAN.generationAuthorized is false but current generate branch does not consult a phase authorization flag. nativeBuildAuthorized controls build only.",
+      "required": "Keep generation as a separately admitted one-shot phase and bind an explicit config admission for it; no generation/run inferred from this review."
+    }
+  ],
+  "boundedNotes": [
+    "Only helper payload changed across all175 fixture members; all159 original source rows and SOURCE_MANIFEST remain exact.",
+    "Relative paths still select the same overall namespace Inputs framework/resources and the new fixture's host and whole test. Actual Mac availability remains a fresh phase input check, not claimed by GCP normalization.",
+    "Both SPM Package.swift old-path occurrences are retained provenance; current Xcode YAML declares no packages and compiles only two host sources plus the full test, using the existing original framework.",
+    "Original helper single literal change preserves restricted target parent. It is not a broad parent exemption; no helper execution occurred.",
+    "Root inbox82908a05 explicitly established peer4GiB conditional forecast; this review does not grant a current resource reservation.",
+    "Previous packaging01 failure ca167 remains a failure. No prior19 runtime or XCTest injection success inferred.",
+    "No source-unit or classifier suites rerun. No staging, XcodeGen, native compiler, signing, simulator or UI executed."
+  ],
+  "nativeActions": 0
+}

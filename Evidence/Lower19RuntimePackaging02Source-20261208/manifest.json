@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "owner": "/root/presentation_sdk",
+  "utc": "2026-12-08T07:35:56.238666+00:00",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "branchParent": "2b30389e2756ef6ad97600825cb1aa5a71a8b456",
+  "status": "SOURCE_ONLY_NATIVE_NOT_RUN",
+  "files": [
+    {
+      "path": "GENERATION-BINDING.patch",
+      "bytes": 14287,
+      "mode": 420,
+      "sha256": "3426d0c832d37733b0ea78c39dc4a3c673d0790014ff5d6c9934cdb5e9b8ffc1",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/GENERATION-BINDING.patch"
+    },
+    {
+      "path": "HELPER-NAMESPACE.patch",
+      "bytes": 634,
+      "mode": 420,
+      "sha256": "af6defeb28a25470c462ac8761723d369793371612b1e9e6141928e21a10276a",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/HELPER-NAMESPACE.patch"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 8676,
+      "mode": 420,
+      "sha256": "1f70ee19d34b305ff32679ca0b788dad48df63c10b6968dd61c122627b1d5c9c",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/PLAN.json"
+    },
+    {
+      "path": "PREPARED_RUNTIME_PACKAGING02_BINDING.json",
+      "bytes": 1478,
+      "mode": 420,
+      "sha256": "9bd3fe48e1e23223eeb7bcc87532d86c0bc257eb811a29f661ee199fb6e930b3",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/PREPARED_RUNTIME_PACKAGING02_BINDING.json"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2956,
+      "mode": 436,
+      "sha256": "288b58aeeceb5a47a4e577ad9027992f19f4888f6ea3a01c6810f96bfd3813f8",
+      "sourcePath": "authored acceptance scope"
+    },
+    {
+      "path": "REVERSE-OPERATIONS.json",
+      "bytes": 8076,
+      "mode": 420,
+      "sha256": "5db5c30214323576c9cfd8721fd2dc86debb465bf4c9230d33eae771e6ff28a2",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/REVERSE-OPERATIONS.json"
+    },
+    {
+      "path": "SOURCE-CHECK-DISPATCH-HISTORY.json",
+      "bytes": 271,
+      "mode": 420,
+      "sha256": "df1144ca9a4b478ac13278c17ca7f2ed5916ca3090f9770932723b87f7f30367",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/SOURCE-CHECK-DISPATCH-HISTORY.json"
+    },
+    {
+      "path": "SOURCE-CREATION.py",
+      "bytes": 15135,
+      "mode": 420,
+      "sha256": "a963f56d95aea5a5aa8ff373f0ff8facff34ed760b0b5d5269d8d9b16b405c86",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/SOURCE-CREATION.py"
+    },
+    {
+      "path": "SOURCE-GUARD-CHECKS.json",
+      "bytes": 1053,
+      "mode": 420,
+      "sha256": "ce9f8674e13afafd271b9fd8880a9461fb2208757c0561d42b66682333421328",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/SOURCE-GUARD-CHECKS.json"
+    },
+    {
+      "path": "SOURCE-GUARD-CHECKS.log",
+      "bytes": 1104,
+      "mode": 420,
+      "sha256": "a5958de6c962083fec269ddd479ec81f66922d0cd728771b6eeb833bce6f8fa0",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/SOURCE-GUARD-CHECKS.log"
+    },
+    {
+      "path": "controller/LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "mode": 420,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/controller/LOOKUP_EXPECTED.json"
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "bytes": 3915,
+      "mode": 420,
+      "sha256": "f740a81d7875a3794eb4eb527fea4903f0d5c0bb1aadbe64f579844cf865c740",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/controller/RUN_CONFIG.json"
+    },
+    {
+      "path": "controller/owned_workers.py",
+      "bytes": 8541,
+      "mode": 420,
+      "sha256": "a843d1b5e57e03836ff2fb71459bb1790bbf3a2e67500c38de5c516fff8ecf40",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/controller/owned_workers.py"
+    },
+    {
+      "path": "controller/phase_guard.py",
+      "bytes": 7287,
+      "mode": 420,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/controller/phase_guard.py"
+    },
+    {
+      "path": "controller/prepare_native.py",
+      "bytes": 3089,
+      "mode": 420,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/controller/prepare_native.py"
+    },
+    {
+      "path": "controller/resource_probe.py",
+      "bytes": 4643,
+      "mode": 420,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/controller/resource_probe.py"
+    },
+    {
+      "path": "controller/run_phase.py",
+      "bytes": 23911,
+      "mode": 420,
+      "sha256": "7d4179c83d4056b739ee2401d8431e23594e3266a6de627a816c887e8bb5d8b0",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/controller/run_phase.py"
+    },
+    {
+      "path": "fixture/FIXTURE_COMPLETE_MANIFEST.json",
+      "bytes": 40040,
+      "mode": 420,
+      "sha256": "7421980cfc19032e71df3bf6b4f815961219bb639c053feb9b3eab51059f96cd",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/fixture/FIXTURE_COMPLETE_MANIFEST.json"
+    },
+    {
+      "path": "fixture/SOURCE_MANIFEST.json",
+      "bytes": 57261,
+      "mode": 420,
+      "sha256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/fixture/SOURCE_MANIFEST.json"
+    },
+    {
+      "path": "fixture/host/OriginalResources.json",
+      "bytes": 3215,
+      "mode": 420,
+      "sha256": "d650b62b54a295c9d76fb9b53eba0b745514e308764acf2720936e52f27e3a55",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/fixture/host/OriginalResources.json"
+    },
+    {
+      "path": "fixture/host/copy_original_resources.py",
+      "bytes": 743,
+      "mode": 420,
+      "sha256": "be290f62f1ce5e3ea09fa1d01aadf976bfead1680a0e272b86827eec8e6ee2cb",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/fixture/host/copy_original_resources.py"
+    },
+    {
+      "path": "fixture/host/project.yml",
+      "bytes": 10947,
+      "mode": 420,
+      "sha256": "b0275f0e65ac261f91f6fb29e7a91ecdeb3f8d1818689ff576ff275071af6ee2",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/fixture/host/project.yml"
+    },
+    {
+      "path": "peer-review/REVIEW-V2.json",
+      "bytes": 4137,
+      "mode": 420,
+      "sha256": "f80f216e1721bd8833c6fd98aeb2ac030fa32c39f0f25c1e75daa5481e547734",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-schema-quota-fixture-3be487f3/peer-review-packaging02-correction/REVIEW-V2.json"
+    },
+    {
+      "path": "peer-review/REVIEW.json",
+      "bytes": 6658,
+      "mode": 420,
+      "sha256": "20c09ac3281eb258434240bb5f1c528c6da763d67ee5003e01ae9c95744f0fcb",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-schema-quota-fixture-3be487f3/peer-review-packaging02-correction/REVIEW.json"
+    },
+    {
+      "path": "predecessor/PLAN.json",
+      "bytes": 5358,
+      "mode": 420,
+      "sha256": "c0c956bedf0435ac26358d71b7ac4fd42072736ac632cdb78eb3b6e98b88fe1b",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal/PLAN.json"
+    },
+    {
+      "path": "predecessor/SUCCESSOR.patch",
+      "bytes": 8484,
+      "mode": 420,
+      "sha256": "0a692e285255121717c254b2124250ae819b0fecc9f38796d6545c8a83ac1350",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal/SUCCESSOR.patch"
+    },
+    {
+      "path": "predecessor/controller/RUN_CONFIG.json",
+      "bytes": 3638,
+      "mode": 420,
+      "sha256": "af02665337202999cf82cde6e8a98efa1dad3f215cf987e85fc5f1579b71e41e",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal/controller/RUN_CONFIG.json"
+    },
+    {
+      "path": "predecessor/controller/run_phase.py",
+      "bytes": 17489,
+      "mode": 420,
+      "sha256": "990c4538d55f2e088043e5e167153656a6f19c3e645626ebd9122736a3de327a",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal/controller/run_phase.py"
+    },
+    {
+      "path": "test_generation_binding.py",
+      "bytes": 9423,
+      "mode": 420,
+      "sha256": "727008f1ca7927b21a8be530175b320b0c75248beff2810cbf720d2c259f40bb",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-source-proposal-v2/test_generation_binding.py"
+    }
+  ],
+  "fixturePayloads": 175,
+  "originalSourceRows": 159,
+  "nativeActions": 0,
+  "sourceGuardMethodsPassed": 6,
+  "originalSwiftRuntimeCasesExecuted": 0
+}
