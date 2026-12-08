@@ -1,0 +1,8 @@
+{
+  "chunk_id": "92f634",
+  "wall_time_seconds": 0.000040074,
+  "exit_code": 1,
+  "original_token_count": 80,
+  "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/0eb5500e7ead/review-compatibility-0804/simulator-0804-r3-result-observations/derive-r3-result-bindings.py\", line 288, in <module>\n    assert 'InternalError' in json.dumps(notification)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}
+

@@ -1,0 +1,54 @@
+{
+  "complete": true,
+  "delete_erase_or_restart_requested": false,
+  "errors": [],
+  "final_owned_device_allocated_bytes": 474611712,
+  "final_owned_device_state": "Shutdown",
+  "finished_at": "2026-12-08T23:07:12.078842+00:00",
+  "observed_owned_identities": [
+    {
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --package-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3 --scratch-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/SourcePackages --cache-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/PackageCache --config-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/PackageConfig --security-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/PackageSecurity --manifest-cache local --skip-update --disable-prefetching --disable-netrc --disable-keychain --disable-scm-to-registry-transformation --resolver-fingerprint-checking strict --enable-signature-validation --verbose -j 2 resolve",
+      "pgid": 22242,
+      "pid": 22242,
+      "ppid": 22207,
+      "rss_bytes": 17776640,
+      "started": "Wed Dec 9 00:05:02 2026"
+    },
+    {
+      "command": "(hanlin-linux-sim)",
+      "pgid": 22263,
+      "pid": 22263,
+      "ppid": 22242,
+      "rss_bytes": 32768,
+      "started": "Wed Dec 9 00:05:03 2026"
+    },
+    {
+      "command": "unzip -t /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/SourcePackages/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework.zip",
+      "pgid": 22300,
+      "pid": 22300,
+      "ppid": 22242,
+      "rss_bytes": 2342912,
+      "started": "Wed Dec 9 00:05:05 2026"
+    },
+    {
+      "command": "unzip -t /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/SourcePackages/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework.zip",
+      "pgid": 22301,
+      "pid": 22301,
+      "ppid": 22242,
+      "rss_bytes": 2342912,
+      "started": "Wed Dec 9 00:05:05 2026"
+    },
+    {
+      "command": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl bootstatus 0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD -b",
+      "pgid": 22343,
+      "pid": 22343,
+      "ppid": 22207,
+      "rss_bytes": 17006592,
+      "started": "Wed Dec 9 00:05:07 2026"
+    }
+  ],
+  "other_devices_targeted": false,
+  "owned_udid": "0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD",
+  "remaining_matching_identities": [],
+  "started_at": "2026-12-08T23:07:07.747155+00:00"
+}
