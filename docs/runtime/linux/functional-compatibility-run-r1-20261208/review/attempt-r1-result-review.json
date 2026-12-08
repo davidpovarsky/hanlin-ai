@@ -1,0 +1,379 @@
+{
+  "schema": 1,
+  "reviewer": "/root/quality_upstream",
+  "reviewedAtUTC": "2026-12-08T17:51:53Z",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "disposition": "FIRST_FAILURE_EVIDENCE_CONSISTENT",
+  "reviewScope": "Independent read-only review of the first actual compatibility attempt. No package-manager/engine execution, tests, compiler, downloads or live process probe by the reviewer.",
+  "attempt": {
+    "sentinelJobID": "job_77731285f61f",
+    "runID": "compatibility-0804-ff770f81-r1",
+    "codeFreezeCommit": "181dd383930693f38ac7d0f995324f30c1f72f63",
+    "documentationHead": "cd8833bff8eef2555156cb79d5f36fba0763ce31",
+    "specificationSHA256": "0431e8ef9db0f83b86f6180f27f52eb1444b7810f7b910d195d0d85edbc64921",
+    "priorSourceReviewSHA256": "c5ca8221f202339432db97d606542b548b3eb8f18f1a6fa8e8e116ae9511af3c",
+    "workspace": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81",
+    "dispatchWorkspace": "/Users/m1/builds/hanlin-linux-compatibility-dispatch-ff770f81-r1",
+    "terminal": {
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-dispatch-ff770f81-r1/terminal.json",
+      "bytes": 1709,
+      "sha256": "9871ab312f13a0438681ee0ea98f3319030efdaba0baaafca00610962d54594f"
+    },
+    "summary": {
+      "path": "receipts/compatibility-summary.json",
+      "bytes": 1949,
+      "sha256": "f250fe563613df31bf019f11b666cf193764c33b083e5ecbb0aec04bf3c6e0a5"
+    },
+    "outcome": "FAILED",
+    "exit": 1,
+    "automaticRetries": 0,
+    "outerStartedUTC": "2026-12-08T17:46:57.041113Z",
+    "outerFinishedUTC": "2026-12-08T17:47:22.854647Z",
+    "outerSeconds": 25.801618208
+  },
+  "actualSequence": [
+    {
+      "stage": "consumer build",
+      "exit": 0,
+      "seconds": 21.307926166,
+      "timedOut": false,
+      "receipt": {
+        "path": "receipts/compatibility-build.json",
+        "bytes": 1049,
+        "sha256": "f53d1859e8195272ca08b23082addd55946838e7bd1d5be7de8fb79c87064f44"
+      }
+    },
+    {
+      "stage": "fresh original native boot",
+      "outcome": "OBSERVED",
+      "jitEnabled": false,
+      "jitPrepared": false,
+      "rootfsSHA256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672"
+    },
+    {
+      "stage": "apk-version",
+      "argv": [
+        "/sbin/apk",
+        "--version"
+      ],
+      "shellExit": 0,
+      "termination": "exited(0)",
+      "timedOut": false,
+      "seconds": 0.092566583,
+      "stdout": "apk-tools 3.0.11-r0, compiled for aarch64.\n",
+      "receipt": {
+        "path": "raw/apk-version.command.json",
+        "bytes": 1365,
+        "sha256": "76e34911a5bbef1316660b4b514d2f0df09ee40809c396e04cd842912dd00a53"
+      }
+    },
+    {
+      "stage": "apk-help",
+      "argv": [
+        "/sbin/apk",
+        "--help"
+      ],
+      "shellExit": 1,
+      "termination": "exited(1)",
+      "timedOut": false,
+      "seconds": 0.102623666,
+      "stdoutBytes": 1847,
+      "stdoutSHA256": "cb79b11f5b2f486b5f5b6b6d0e5afdab8a0345b25b1e156525daaa04a4dd196a",
+      "stderrBytes": 0,
+      "receipt": {
+        "path": "raw/apk-help.command.json",
+        "bytes": 1340,
+        "sha256": "62615b1e78ce58a3cf2068d451bd3fcd573eabd7c9e53179ce7d161418a6a56f"
+      }
+    },
+    {
+      "stage": "native fixture stop",
+      "exit": 1,
+      "seconds": 3.025149208,
+      "timedOut": false,
+      "error": "failed(\"ordinary compatibility command failed; no retry\")",
+      "receipt": {
+        "path": "receipts/compatibility-runtime.json",
+        "bytes": 725,
+        "sha256": "c5b25c8a38e79e87d1f8fc904a8bdc37f8b7acf6c1926f3eaa863b2947aac198"
+      }
+    }
+  ],
+  "firstFailure": {
+    "classification": "HARNESS_HELP_EXIT_STATUS_ASSUMPTION_MISMATCH",
+    "observed": "The exact original APK executable produced normal top-level command-list help and exit1. Frozen generic command validation required exit0 and stopped.",
+    "originalSource": {
+      "revision": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+      "apkSourceSHA256": "929d3ae791aaf8fa7f3ae0881e307822ca0b38bb08a3debc23038d4d7115e5d9",
+      "facts": [
+        "apk.c145-146: --help returns -ENOTSUP.",
+        "apk.c300-305: usage() prints version/help and returns1.",
+        "apk.c591-592: option parser returns usage() for -ENOTSUP.",
+        "apk.c654-659: no-applet usage also returns1.",
+        "apk.c213-214: verbose increments verbosity when parsed; any needed verbosity must precede help because help returns immediately.",
+        "apk.c216-218 and686: --version uses -ESHUTDOWN, mapped to0; it remains an ordinary exact-zero command."
+      ]
+    },
+    "secondarySourceIssue": "The retained top-level1847-byte help lists commands and does not contain the global-option strings demanded by frozen qualify_help. Accepting exit1 alone would not make that admission correct. The renderer/verbosity semantics must be qualified from exact source before a separately reviewed correction.",
+    "previousReviewLimit": "The preceding source-only review did not detect the original help exit/output assumption. This actual failure remains retained and does not become a package/tool incompatibility result or a successful compatibility campaign."
+  },
+  "notReached": {
+    "admissionRequests": 0,
+    "admissions": 0,
+    "phaseMarkers": [
+      "boot.phase.json",
+      "package.phase.json"
+    ],
+    "appletHelpCommands": 0,
+    "apkUpdate": false,
+    "signedIndexesFetchedInGuest": false,
+    "originalSolver": false,
+    "strictSimulation": false,
+    "apkPayloadFetch": false,
+    "apkPayloadVerification": false,
+    "apkInstall": false,
+    "sevenToolFixtures": false,
+    "note": "No command receipt or admission permitting these stages exists. This is execution-path evidence, not a packet capture or broad network-confinement claim."
+  },
+  "custody": {
+    "actualBinary": {
+      "path": "build/out/Products/Release/HanlinLinuxUpstreamPOC",
+      "bytes": 35459256,
+      "sha256": "db27bd21bf3fed1e66b60f194255f0400404bbb1b3a93ae4eb1cde2ce7928c05",
+      "independentlyRehashed": true
+    },
+    "actualCompiledMain": {
+      "path": "Sources/HanlinLinuxUpstreamPOC/main.swift",
+      "bytes": 78783,
+      "sha256": "ee754bc5b4fcca5c032569d0231daf548200fb7199d6a8f28c3d36f7bf98c3e7",
+      "independentlyRehashed": true
+    },
+    "consumerManifest": {
+      "path": "Package.swift",
+      "bytes": 529,
+      "sha256": "2a4943aadd98a088826430b4e26876e573ef6626a154900c0c9add91dc7ff9f6",
+      "independentlyRehashed": true
+    },
+    "phaseSHA256": "a28c85df87bb0e78ebca0cb952255875782bf0a0729eda5faba6b233a539b1b7",
+    "commandChecks": [
+      {
+        "command": {
+          "argv": [
+            "/sbin/apk",
+            "--help"
+          ],
+          "id": "apk-help",
+          "timeout_seconds": 30
+        },
+        "environmentMatches": true,
+        "matchesPhase": true,
+        "runIDMatches": true,
+        "seconds": 0.102623666,
+        "shellExit": 1,
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "identityMatches": true,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 1847,
+            "identityMatches": true,
+            "sha256": "cb79b11f5b2f486b5f5b6b6d0e5afdab8a0345b25b1e156525daaa04a4dd196a"
+          }
+        },
+        "termination": "exited(1)",
+        "timedOut": false
+      },
+      {
+        "command": {
+          "argv": [
+            "/sbin/apk",
+            "--version"
+          ],
+          "id": "apk-version",
+          "timeout_seconds": 30
+        },
+        "environmentMatches": true,
+        "matchesPhase": true,
+        "runIDMatches": true,
+        "seconds": 0.092566583,
+        "shellExit": 0,
+        "streams": {
+          "stderr": {
+            "bytes": 0,
+            "identityMatches": true,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 43,
+            "identityMatches": true,
+            "sha256": "0189b0c7bfbfb49413075ebd098d945e698505f776db7bb3ffa82f22911c1de1"
+          }
+        },
+        "termination": "exited(0)",
+        "timedOut": false
+      }
+    ],
+    "sourceSpecMatchesPlan": true,
+    "phaseRunIDMatchesPlan": true,
+    "summarySpecMatchesTerminal": true,
+    "originalInputsBeforeSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+    "metadataBeforeSHA256": "8fe221749291d0ef88ff48de409a2d0ca1d9ec346f3e035fdd115828e5dee104",
+    "initialGuestFiles": [
+      {
+        "path": "raw/original-apk",
+        "bytes": 135248,
+        "sha256": "2e91fc38c6409730c340d7979104cde549f6171b09fc0c159487d1ada06d4bca"
+      },
+      {
+        "path": "raw/initial-db",
+        "bytes": 15104,
+        "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792"
+      },
+      {
+        "path": "raw/initial-world",
+        "bytes": 74,
+        "sha256": "bf2e4562deee401d11a98d9873fc6823e963b2fc5833df25302682701feb8869"
+      },
+      {
+        "path": "raw/apk-config",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "raw/repositories",
+        "bytes": 109,
+        "sha256": "3897f083b3eb170e25083c833baf5e7764431579c98131084f4eb8ae7439db2c"
+      },
+      {
+        "path": "raw/key-alpine-devel-lists.alpinelinux.org-58199dcc.rsa.pub",
+        "bytes": 451,
+        "sha256": "73867d92083f2f8ab899a26ccda7ef63dfaa0032a938620eda605558958a8041"
+      },
+      {
+        "path": "raw/key-alpine-devel-lists.alpinelinux.org-616ae350.rsa.pub",
+        "bytes": 800,
+        "sha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d"
+      }
+    ],
+    "originalInputsAfterSuccessPathReceiptPresent": false,
+    "afterCheckLimit": "Early failure skips the success-path inputs-after check. Before-input receipt and independently rehashed binary/main/consumer are retained. Any separate owner closeout input recheck must be an additional receipt, not a backfilled success-path claim.",
+    "signedIndexQualificationLimit": "Before-input metadata references the already authenticated main/community archive hashes; guest index retrieval/verification was not reached, so no current-attempt signed-index or APK payload admission is claimed."
+  },
+  "resources": {
+    "buildSamples": 19,
+    "runtimeSamples": 3,
+    "sampleHashesMatchSummaries": true,
+    "summaries": [
+      {
+        "phase": "build",
+        "sha256": "c87c9638693e4354cafb871ad8079154abf763ccfcff3d41c4cb6e2611d5dedb",
+        "samplesSHA256": "90b6631a15082ae13ecd62e5e5702a8b124d1ed55b41859b0056ab96ec365881",
+        "reason": null,
+        "threadClosed": true
+      },
+      {
+        "phase": "runtime",
+        "sha256": "705a585878b109eb97f8aa753335779d25c18b81db27efe63eeb1778c62c867c",
+        "samplesSHA256": "2b91b19052a6d7370a99cac1a012640b6b87d653139a55b881dd6182d0ac9c45",
+        "reason": null,
+        "threadClosed": true
+      }
+    ],
+    "maximumSampledOwnedRSSBytes": 1015201792,
+    "maximumObservedOwnedAllocatedBytes": 178315264,
+    "minimumObservedHostFreeDiskBytes": 56204976128,
+    "actualMemoryPressureObservations": 5,
+    "minimumObservedMemoryFreePercent": 66,
+    "observationScope": "Sampled process/workspace evidence only, no comparative performance or energy claim. Summary default runtime_deadline_seconds180 is a shared limit label; actual invoked runtime timeout was330seconds as recorded in command receipt."
+  },
+  "cleanup": {
+    "receiptPath": "/Users/m1/builds/hanlin-linux-compatibility-dispatch-ff770f81-r1/process-absence.json",
+    "receiptSHA256": "c029d4d8d7347f7dac5b4e614599c5181b1ef86d609e3d58af02b87da588f359",
+    "ownerObservationUTC": "2026-12-08T17:49:17.154956Z",
+    "distinctPIDs": [
+      25694,
+      25701,
+      25704,
+      25762,
+      25790,
+      25813,
+      25844,
+      25861,
+      25863,
+      26115,
+      26538
+    ],
+    "distinctPIDCount": 11,
+    "capturedUniquePIDStartIdentities": [
+      {
+        "pid": 25701,
+        "started": "Tue Dec 8 18:46:57 2026"
+      },
+      {
+        "pid": 25704,
+        "started": "Tue Dec 8 18:46:57 2026"
+      },
+      {
+        "pid": 25762,
+        "started": "Tue Dec 8 18:46:58 2026"
+      },
+      {
+        "pid": 25790,
+        "started": "Tue Dec 8 18:46:59 2026"
+      },
+      {
+        "pid": 25813,
+        "started": "Tue Dec 8 18:47:02 2026"
+      },
+      {
+        "pid": 25844,
+        "started": "Tue Dec 8 18:47:03 2026"
+      },
+      {
+        "pid": 25861,
+        "started": "Tue Dec 8 18:47:04 2026"
+      },
+      {
+        "pid": 25863,
+        "started": "Tue Dec 8 18:47:04 2026"
+      },
+      {
+        "pid": 26115,
+        "started": "Tue Dec 8 18:47:10 2026"
+      },
+      {
+        "pid": 26538,
+        "started": "Tue Dec 8 18:47:19 2026"
+      }
+    ],
+    "controllerPID": 25694,
+    "unionMatchesCapturedIdentitiesAndController": true,
+    "ownerReportedAbsent": true,
+    "reviewerPerformedNewLiveProcessScan": false,
+    "countClarification": "Receipt field ownedIdentityCount45 counts repeated observations; its actual distinct PID list is11. No claim of45 distinct processes is made.",
+    "orphanOrGuestShutdownLimit": "Closed threads and owner-observed absence of identified host processes support cleanup of this bounded attempt. No separate guest-shutdown success receipt was emitted on this early failure."
+  },
+  "sourceCorrectionScope": "Owner/root may prepare a separately frozen help-only correction preserving this first outcome. Non-help commands must retain exact-zero requirements. No rerun is authorized by this review.",
+  "acceptance": {
+    "compatibilityPassed": false,
+    "packageCompatibilityMeasured": false,
+    "product": false,
+    "physicalDevice": false,
+    "security": false,
+    "licensing": false,
+    "distribution": false
+  },
+  "reviewerActions": {
+    "sourceEdits": 0,
+    "tests": 0,
+    "compilerInvocations": 0,
+    "packageCommands": 0,
+    "guestInvocations": 0,
+    "networkRequests": 0,
+    "liveProcessProbes": 0,
+    "archiveUploads": 0
+  }
+}
+
