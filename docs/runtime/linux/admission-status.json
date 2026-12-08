@@ -12,7 +12,7 @@
     {
       "id": "G0",
       "status": "BLOCKED",
-      "reason": "No documented accepted combined-work distribution model or alternate rightsholder license. Root24 and four additional exact source-version text inventories complete within scope; complete graph, corresponding source, archive redistribution and Apple acceptance remain open.",
+      "reason": "No documented accepted combined-work distribution model or alternate rightsholder license. Root24 and four additional exact source-version text inventories retained. The exact56 installed APK projection and independent review now bind22 verbatim license expressions,137 dependency declarations and16rootfs/40wholeAPK provenance. Exact referenced recipes cover2origins/5binaries;38groups/51binaries and full corresponding source, notices, build/toolchain, archive redistribution and Apple acceptance remain open. A bounded exact-revision recipe recovery is authorized, not yet observed executed.",
       "tasks": [
         "1221274730156742"
       ]
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T20:32:52.055880+00:00",
+  "observedAtUTC": "2026-12-08T20:39:02.688636+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -1288,6 +1288,33 @@
       "readbackAtUTC": "2026-12-08T20:09:28.319730+00:00",
       "readbackSHA256": "5c1d43369c2e773dce3a2c328398c51df4064bbc0512f6859786b7a33fd5ec14",
       "report": "publication-2009-20261208/README.md"
+    },
+    "apkRuntimeInventoryR6": {
+      "status": "FROZEN_PROJECTION_INDEPENDENT_REVIEW_PASS",
+      "projectionSourceCommit": "1b53c301e43987c110c260b2e9bf6f62df1d5130",
+      "reviewRetentionCommit": "e530651f34dd6b48d80ece13130b0ef9227f2c33",
+      "installedPackages": 56,
+      "embeddedRootfsPackages": 16,
+      "downloadedPackages": 40,
+      "downloadedArchiveBytes": 65581656,
+      "declaredLicenseExpressions": 22,
+      "declaredDependencyTokens": 137,
+      "originCommitGroups": 40,
+      "referencedExactRecipeOrigins": 2,
+      "packagesWithReferencedExactRecipes": 5,
+      "groupsWithoutReferencedRecipeClosure": 38,
+      "packagesWithoutReferencedRecipeClosure": 51,
+      "projectionSHA256": "ad786157f25cc2ee14245daa1e1b349b02361d8ae297cd5088ddb6913d1ce1b4",
+      "independentReviewSHA256": "c4b4ec7f09182dc38faa7a432ad60a5eb978c0bed42916cb8295817bd51a0a12",
+      "report": "apk-runtime-sbom-20261208/README.md",
+      "recipeRecoveryProposal": "apk-source-recovery-proposal-20261208/README.md",
+      "firstRecipeRecoveryUnit": "AUTHORIZED_SOURCE_PREPARATION_AND_REVIEW_PENDING_EXECUTION",
+      "newRecoveryNetworkRequestsObservedByRoot": 0,
+      "legalAcceptance": false,
+      "securityAcceptance": false,
+      "physicalDeviceAcceptance": false,
+      "productAcceptance": false,
+      "distributionAllowed": false
     }
   }
 }

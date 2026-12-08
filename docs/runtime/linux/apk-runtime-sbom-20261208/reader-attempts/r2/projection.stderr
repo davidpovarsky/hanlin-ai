@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-apk-projection-ff770f81-r2/projection.py", line 572, in <module>
+    main()
+  File "/Users/m1/builds/hanlin-linux-apk-projection-ff770f81-r2/projection.py", line 538, in main
+    result, input_rows = project(repository)
+  File "/Users/m1/builds/hanlin-linux-apk-projection-ff770f81-r2/projection.py", line 282, in project
+    and tokens(fields, 'i') == record['installIf'] and one(fields, 'k') == record['providerPriority'],
+KeyError: 'providerPriority'

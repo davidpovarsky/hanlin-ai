@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "/Users/m1/builds/hanlin-linux-apk-projection-ff770f81-r2/projection.py",
+    "--repository",
+    "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+    "--output",
+    "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/apk-runtime-sbom-20261208"
+  ],
+  "returncode": 1,
+  "scriptSHA256": "eb866d36168b5460fe787fa0100048246ad297d137aff7394fb48adf46d41324",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "b0330f110f82ecedf5ecf1ee7e89695dc8e83c4ab9457e55efbed5fde084993a"
+}

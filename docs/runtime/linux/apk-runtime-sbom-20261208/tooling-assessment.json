@@ -1,0 +1,42 @@
+{
+  "bytes": 6899,
+  "decision": "The current emitted component set is Yams/CYaml-specific; use only the original pure package-DB decoder for this exact APK evidence projection.",
+  "executed": false,
+  "path": "Scripts/Runtime/verify-swiftpm-update.py",
+  "selectedSourceLines": [
+    {
+      "line": 2,
+      "text": "\"\"\"Actual Apple acceptance for the owned, isolated Yams update demonstration.\"\"\""
+    },
+    {
+      "line": 27,
+      "text": " if pin_validator.upstream_revision(\"jpsim/Yams\",version)!=expected:raise SystemExit(\"Original Yams tag retargeted; manual provenance review required\")"
+    },
+    {
+      "line": 41,
+      "text": " if len(pins)!=1 or pins[0][\"identity\"]!=\"yams\" or pins[0][\"location\"]!=\"https://github.com/jpsim/Yams.git\" or pins[0][\"state\"]!={\"revision\":VERSIONS[version],\"version\":version}:raise SystemExit(\"Committed Yams resolution mismatch\")"
+    },
+    {
+      "line": 46,
+      "text": "  pin_validator.verify_pin(root,version,\"jpsim/Yams\",VERSIONS[version])"
+    },
+    {
+      "line": 54,
+      "text": "  checkout=root/\".build/checkouts/Yams\"; actual=call([\"git\",\"-C\",str(checkout),\"rev-parse\",\"HEAD\"],text=True).strip()"
+    },
+    {
+      "line": 57,
+      "text": "  if b\"MIT\" not in license_bytes or b\"Permission is hereby granted\" not in license_bytes:raise SystemExit(\"Original Yams MIT license not verified\")"
+    },
+    {
+      "line": 58,
+      "text": "  sbom={\"bomFormat\":\"CycloneDX\",\"specVersion\":\"1.6\",\"version\":1,\"components\":[{\"type\":\"library\",\"name\":\"Yams\",\"version\":version,\"purl\":f\"pkg:swift/github.com/jpsim/Yams@{version}\",\"licenses\":[{\"license\":{\"id\":\"MIT\"}}],\"externalReferences\":[{\"type\":\"vcs\",\"url\":f\"https://github.com/jpsim/Yams/tree/{actual}\"}],\"properties\":[{\"name\":\"sourceCommit\",\"value\":actual},{\"name\":\"bundledNativeTarget\",\"value\":\"CYaml; exact Yams source tree\"},{\"name\":\"originalLicenseSHA256\",\"value\":sha(license_bytes)}]}]}"
+    },
+    {
+      "line": 64,
+      "text": "receipt={\"schemaVersion\":1,\"status\":\"EXECUTED_PASS\",\"repository\":REPO,\"pullRequest\":int(NUMBER),\"head\":head,\"base\":base,\"changedPaths\":paths,\"sourceOwnerCommit\":OWNER,\"consumer\":\"HanlinSkillFormat original owner sources/tests\",\"results\":results,\"toolchain\":toolchain,\"platform\":platform,\"scope\":\"Real macOS SwiftPM resolver, compile and package tests for both original Yams releases; no iOS simulator/app distribution claim\",\"rollback\":{\"parent\":base,\"strategy\":\"Restore the isolated parent manifest and exact resolved Git SHA\"}}"
+    }
+  ],
+  "sha256": "95db6aa52bf739fc5464552443515bd876bd1ae9348dc1c2e5a6ab9f163c8b0e",
+  "sourceGitCommit": "e059cdf1c69c176b98938e343053ac49380461c9"
+}
