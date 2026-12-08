@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "reviewer": "/root/quality_upstream",
+  "scope": "Additive read-only review of the separately retained after-failure input verification; original r1 result review remains byte-identical.",
+  "originalReviewSHA256": "bca1c56fc7dd630aa0b35ba234704945e0b563062803cd7a2b44bcbeab0d4f1d",
+  "observation": {
+    "closeoutPath": "/Users/m1/builds/hanlin-linux-compatibility-dispatch-ff770f81-r1/closeout-original-inputs.json",
+    "closeoutSHA256": "76c978cc1d0ed872ef261b0125647ea3803347cc1bb7044c37429c76073fce53",
+    "startedAtUTC": "2026-12-08T17:53:29.269123+00:00",
+    "endedAtUTC": "2026-12-08T17:53:29.633495+00:00",
+    "kind": "separate read-only closeout verification after failed r1; not historical success-path inputs-after",
+    "runtimeExecuted": false,
+    "beforeSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+    "allInputFieldsSemanticallyEqual": true,
+    "sourceFiles": 24,
+    "frameworkMemberEntries": {
+      "LibSwipterm": 27,
+      "LibSwiptermKernel": 18
+    }
+  },
+  "claim": "The owner's separate post-failure input receipt matches all fields of the authenticated before-input receipt. This is not a historical success-path inputs-after receipt or an independent re-execution of the validation function by the reviewer.",
+  "acceptance": {
+    "firstAttemptPassed": false,
+    "packageCompatibility": false,
+    "product": false,
+    "distribution": false
+  }
+}
+
