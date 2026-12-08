@@ -12,12 +12,30 @@ public enum HanlinAppleResourceInput: Sendable {
 struct HanlinAppleResourceSnapshot {
     let input: HanlinAppleResourceInput
     private let temporaryURL: URL?
+    #if canImport(Darwin)
+    private let lifetime: HanlinAppleResourceSnapshotLifetime?
+    #endif
 
-    init(data: Data) { input = .data(data); temporaryURL = nil }
-    init(temporaryURL: URL) { input = .fileURL(temporaryURL); self.temporaryURL = temporaryURL }
+    init(data: Data) {
+        input = .data(data); temporaryURL = nil
+        #if canImport(Darwin)
+        lifetime = nil
+        #endif
+    }
+
+    init(temporaryURL: URL) {
+        input = .fileURL(temporaryURL); self.temporaryURL = temporaryURL
+        #if canImport(Darwin)
+        lifetime = HanlinAppleResourceSnapshotLifetime(file: temporaryURL)
+        #endif
+    }
 
     func cleanup() {
+        #if canImport(Darwin)
+        lifetime?.cleanup()
+        #else
         if let temporaryURL { try? FileManager.default.removeItem(at: temporaryURL) }
+        #endif
     }
 }
 
@@ -326,6 +344,62 @@ private nonisolated final class HanlinAppleResourceOutputLifetime: Sendable {
         }
         // Keep the original explicit-cleanup policy: releasing a value never
         // deletes files. Only the retained descriptor and scope are released.
+    }
+}
+#endif
+
+#if canImport(Darwin)
+/// All copies share one explicit cleanup of the captured temporary file.
+/// Keeping its descriptor open prevents inode reuse before cleanup. This
+/// validates ownership at action time; it does not lock concurrent renames.
+private nonisolated final class HanlinAppleResourceSnapshotLifetime: Sendable {
+    private let file: URL
+    private let descriptor: Mutex<Int32?>
+
+    init?(file: URL) {
+        var named = stat()
+        guard file.isFileURL, lstat(file.path, &named) == 0,
+              named.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG) else { return nil }
+        let opened = open(file.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK)
+        guard opened >= 0 else { return nil }
+        var original = stat()
+        guard fstat(opened, &original) == 0,
+              original.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG),
+              original.st_dev == named.st_dev, original.st_ino == named.st_ino else {
+            close(opened)
+            return nil
+        }
+        self.file = file
+        descriptor = Mutex(opened)
+    }
+
+    func cleanup() {
+        descriptor.withLock { current in
+            guard let opened = current else { return }
+            // Missing and replaced paths consume the same one-use claim. A
+            // later copy cannot acquire authority over a future file here.
+            defer {
+                current = nil
+                close(opened)
+            }
+            var original = stat(), named = stat()
+            guard fstat(opened, &original) == 0,
+                  lstat(file.path, &named) == 0,
+                  named.st_mode & mode_t(S_IFMT) == mode_t(S_IFREG),
+                  original.st_dev == named.st_dev, original.st_ino == named.st_ino else { return }
+            // File-only removal cannot recursively delete a replacement directory.
+            _ = unlink(file.path)
+        }
+    }
+
+    deinit {
+        descriptor.withLock { current in
+            if let opened = current {
+                close(opened)
+                current = nil
+            }
+        }
+        // Releasing the value keeps the existing explicit-cleanup policy.
     }
 }
 #endif
