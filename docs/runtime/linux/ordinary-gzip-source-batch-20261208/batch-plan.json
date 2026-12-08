@@ -1,0 +1,332 @@
+{
+  "G0Approved": false,
+  "archiveSizesAndFormats": "Unmeasured; original gzip/tar admission and existing caps can refuse a future first attempt. No discovery request or alternative source is authorized.",
+  "baseHEAD": "2e8158935368738ae91c80e6e504ed0c61aa917c",
+  "completeCorrespondingSource": false,
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "coverage": {
+    "actualCoverageDelta": 0,
+    "hypotheticalMaximumNewRowsIfAllFourActuallyQualify": 4,
+    "originalFrozenRows": 266,
+    "rowsWithReferencedEvidenceBefore": 93,
+    "rowsWithReferencedEvidenceNow": 93,
+    "rowsWithoutReferencedEvidenceBefore": 173,
+    "scope": "Literal checksum-row evidence only; does not establish complete corresponding source or selected build obligations."
+  },
+  "dispatchOwner": "/root",
+  "distributionAllowed": false,
+  "excludedDeclaredInputs": [
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "d0430ae96d7a2d4e658a101c84262ba11048e3e3110ae9d7855b36792abc7827c0daba3cdcdec629130a9d3beb128052de458242e494a35962e903e50eddfe45",
+      "filename": "bzip2-1.0.4-makefile-CFLAGS.patch",
+      "filenameHintOnly": "patch_filename_hint",
+      "origin": "bzip2"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "2d9a306bc0f552a58916ebc702d32350a225103c487e070d2082121a54e07f1813d3228f43293cc80a4bee62053fd597294c99a1751b1685cd678f4e5c6a2fe7",
+      "filename": "bzip2-1.0.4-man-links.patch",
+      "filenameHintOnly": "patch_filename_hint",
+      "origin": "bzip2"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "b6810c73428f17245e0d7c2decd00c88986cd8ad1cfe4982defe34bdab808d53870ed92cb513b2d00c15301747ceb6ca958fb0e0458d0663b7d8f7c524f7ba4e",
+      "filename": "bzip2-1.0.2-progress.patch",
+      "filenameHintOnly": "patch_filename_hint",
+      "origin": "bzip2"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "aefcafaaadc7f19b20fe023e0bd161127b9f32e0cd364621f6e5c03e95fb976e7e69e354ec46673a554392519532a3bfe56d982a5cde608c10e0b18c3847a030",
+      "filename": "bzip2-1.0.3-no-test.patch",
+      "filenameHintOnly": "patch_filename_hint",
+      "origin": "bzip2"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "dd624110ce06426d2990ad1de96f5b6a2790c599030fb8848e26b64aa847cf956806f7a539fe61c6005d99bfc135920fc704f274862d2557ab1861adb7391d45",
+      "filename": "saneso.patch",
+      "filenameHintOnly": "patch_filename_hint",
+      "origin": "bzip2"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "e17c6f8f88a89d38667a68cd1397c863663c7996a9f18481f3f6ed35902044220c01e5fe19f114159fceac068a4dd32c2ddc903f0d0901cdf722c841dd9f2b93",
+      "filename": "bzip2.pc.in",
+      "filenameHintOnly": "other_support_filename_hint",
+      "origin": "bzip2"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 206,
+      "declaredSHA512": "201ef1876655101cedabc83a0ce46f75079b08f565ca8de4cf96fd69e41332a2d0597b77fe360dc58b10772586fa39bd52ac9ee670a912fef84840278356065a",
+      "filename": "cleanup-pkgconfig-ldflags.patch",
+      "filenameHintOnly": "patch_filename_hint",
+      "origin": "ncurses"
+    }
+  ],
+  "excludedInputCount": 7,
+  "executionPolicy": {
+    "alternateURLs": 0,
+    "fixedOrder": [
+      "libidn2",
+      "mpdecimal",
+      "bzip2",
+      "ncurses"
+    ],
+    "initialConservativeDiskReservationIncludingExistingMarginBytes": 469762048,
+    "maximumRequestsIfAllPrecedingPass": 4,
+    "maximumSumOfFourOuterDeadlinesSeconds": 2400,
+    "maximumSumOfFourOwnedEnvelopesBytes": 402653184,
+    "newBatchRunner": false,
+    "noAutomaticContinuation": true,
+    "originalOuterOnly": true,
+    "perOperationBounds": {
+      "alternateURLs": 0,
+      "closeoutReserveSeconds": 30,
+      "errorResponsePrefixBytes": 65536,
+      "maximumCompressedBytes": 8388608,
+      "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+      "maximumHTTPHeaderBytes": 65536,
+      "maximumHTTPRequests": 1,
+      "maximumInventoryBytes": 8388608,
+      "maximumNoticeBytes": 4194304,
+      "maximumNoticeFileBytes": 262144,
+      "maximumNoticeFiles": 32,
+      "maximumOwnedStorageBytes": 100663296,
+      "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+      "outerTotalDeadlineSeconds": 600,
+      "redirects": 0,
+      "requestDeadlineSeconds": 120,
+      "retries": 0,
+      "workDeadlineSeconds": 570
+    },
+    "redirects": 0,
+    "retries": 0,
+    "serialOnly": true,
+    "stopAtFirstFailure": true
+  },
+  "installedPackageCount": 6,
+  "latestAdditiveCoverage": {
+    "bytes": 3598,
+    "gitBlobID": "ca11b01b07fb9942c05b8ac68c84fca157320277",
+    "gitCommit": "2e8158935368738ae91c80e6e504ed0c61aa917c",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/ledger-delta.json",
+    "sha256": "da57744376c892e9cd98a45eaccd503a8209b020f4c7507a6b607bf62853b37d"
+  },
+  "licenseClearance": false,
+  "noticeScope": "Unchanged bounded candidate selection per profile; future exact raw text/hash attribution, never a complete license clearance claim.",
+  "originalLedger": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "owner": "/root/mac2_inventory",
+  "productAcceptance": false,
+  "profiles": [
+    {
+      "aportsRevision": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+      "archive": "libidn2-2.3.8.tar.gz",
+      "collector": {
+        "bytes": 29775,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/libidn2/collect_source.py",
+        "sha256": "9b478f0b79ad382f7dec1573b414835ad87757686e585e344401b70ca9987a19"
+      },
+      "delta": {
+        "bytes": 11934,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/libidn2/collector-delta.patch",
+        "sha256": "ca2a95108fed5880edfc05343f824180556fd27472f68fa81d46aa5cd821e40c"
+      },
+      "excludedDeclaredInputs": 0,
+      "expectedSHA512": "4d8427c0f115268132f7544e80a808c883ab1406338f6c529b1a586b016d57aedb0857f66166eb8d9f37d70efc9dccf907b673b43b17bcf258c8797db1e829ce",
+      "futureOuterDirectory": "/Users/m1/builds/hanlin-linux-libidn2-profile-dispatch-ff770f81",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+          "name": "libidn2",
+          "version": "2.3.8-r0"
+        }
+      ],
+      "manifest": {
+        "bytes": 1098,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/libidn2/manifest.json",
+        "sha256": "4b4d4cba7d1937f546c53630641a84d178e2db788bf2fe5b253be45a63297006"
+      },
+      "outputDirectory": "/Users/m1/builds/hanlin-linux-libidn2-source-ff770f81-r1",
+      "plan": {
+        "bytes": 8041,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/libidn2/plan.json",
+        "sha256": "ab7d61a65cb7afd6bf022f94c8965c4e9285ca7fb674f6ea3dffb4794def4ded"
+      },
+      "position": 1,
+      "profile": "libidn2",
+      "recipeSHA256": "b10c820249ffdf9eea4864bee27618a56163a297f06708362203d553de54a34a",
+      "state": "NOT_RUN",
+      "unit": "ORDINARY_LIBIDN2_ORIGINAL_SOURCE",
+      "url": "https://ftp.gnu.org/gnu/libidn/libidn2-2.3.8.tar.gz"
+    },
+    {
+      "aportsRevision": "c0519b85456e9b838e3142e1d233aab0b433b476",
+      "archive": "mpdecimal-4.0.1.tar.gz",
+      "collector": {
+        "bytes": 29895,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/mpdecimal/collect_source.py",
+        "sha256": "7f8fc17ca5390e2c9cfb5ed31ca1d39a34b8d461e762077cb61309f16472dd8d"
+      },
+      "delta": {
+        "bytes": 12641,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/mpdecimal/collector-delta.patch",
+        "sha256": "8f0c8081eff1d3e2178de3a5c7c12eb0cdd9cffa5dea64c53b1837babf0272be"
+      },
+      "excludedDeclaredInputs": 0,
+      "expectedSHA512": "431fa8ab90d6b8cdecc38b1618fd89d040185dec3c1150203e20f40f10a16160058f6b8abddd000f6ecb74f4dc42d9fef8111444f1496ab34c34f6b814ed32b7",
+      "futureOuterDirectory": "/Users/m1/builds/hanlin-linux-mpdecimal-profile-dispatch-ff770f81",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "BSD-2-Clause",
+          "name": "mpdecimal",
+          "version": "4.0.1-r0"
+        }
+      ],
+      "manifest": {
+        "bytes": 1098,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/mpdecimal/manifest.json",
+        "sha256": "6412ffb37d7ec6f2a22256d655f341c824bc9e9423ed6a664808a3f6c8386b46"
+      },
+      "outputDirectory": "/Users/m1/builds/hanlin-linux-mpdecimal-source-ff770f81-r1",
+      "plan": {
+        "bytes": 8124,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/mpdecimal/plan.json",
+        "sha256": "eb06b67da65b3ae113c707ac68b9fba5fd7787c74c6e8de78a32af9f7b359e65"
+      },
+      "position": 2,
+      "profile": "mpdecimal",
+      "recipeSHA256": "3838e02aad7a5984e8c1296c3741ac4f82e643d24bbc1aade02288b600d62bb7",
+      "state": "NOT_RUN",
+      "unit": "ORDINARY_MPDECIMAL_ORIGINAL_SOURCE",
+      "url": "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-4.0.1.tar.gz"
+    },
+    {
+      "aportsRevision": "33283848034c9885d984c8e8697c645c57324938",
+      "archive": "bzip2-1.0.8.tar.gz",
+      "collector": {
+        "bytes": 30070,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/bzip2/collect_source.py",
+        "sha256": "daff528a9abec2d286aef21b8d3c8296407e437c4d8a987af743fab8a9198852"
+      },
+      "delta": {
+        "bytes": 12812,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/bzip2/collector-delta.patch",
+        "sha256": "b1250d0ebac78321443c184a73b65e2af3d65319c7b315c3bb8657b133a045f5"
+      },
+      "excludedDeclaredInputs": 6,
+      "expectedSHA512": "083f5e675d73f3233c7930ebe20425a533feedeaaa9d8cc86831312a6581cefbe6ed0d08d2fa89be81082f2a5abdabca8b3c080bf97218a1bd59dc118a30b9f3",
+      "futureOuterDirectory": "/Users/m1/builds/hanlin-linux-bzip2-profile-dispatch-ff770f81",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "bzip2-1.0.6",
+          "name": "libbz2",
+          "version": "1.0.8-r6"
+        }
+      ],
+      "manifest": {
+        "bytes": 1098,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/bzip2/manifest.json",
+        "sha256": "908ccf69b4d3a3b42affdfa4c5d25c33ccb4cb2eb33689cd7df43971a5e6f3f8"
+      },
+      "outputDirectory": "/Users/m1/builds/hanlin-linux-bzip2-source-ff770f81-r1",
+      "plan": {
+        "bytes": 8166,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/bzip2/plan.json",
+        "sha256": "2df31441a2f594f0d441ed3fa31d802e20078b1e937235d0115eea2be2365171"
+      },
+      "position": 3,
+      "profile": "bzip2",
+      "recipeSHA256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2",
+      "state": "NOT_RUN",
+      "unit": "ORDINARY_BZIP2_ORIGINAL_SOURCE",
+      "url": "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz"
+    },
+    {
+      "aportsRevision": "ab3642382454a22a21319ef99ee271d18233b069",
+      "archive": "ncurses-6.6-20261114.tgz",
+      "collector": {
+        "bytes": 30476,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/ncurses/collect_source.py",
+        "sha256": "c2a01cb0906d3874dbe595ad7d6954d2f23ff7c37ddbf2aaa7fc3f72ab2ae534"
+      },
+      "delta": {
+        "bytes": 13290,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/ncurses/collector-delta.patch",
+        "sha256": "2c0a40753c3f784561179fae27b5d2710ba01e6e181423aa11622647fd821813"
+      },
+      "excludedDeclaredInputs": 1,
+      "expectedSHA512": "5bb8693961b049a3287d7b422f2021e6b754356507d024a7efd638b7ff46009551cc0d29bb5dcabb87cdd5521d44be9acdef99a0cd616358d3ce82561fa78cd8",
+      "futureOuterDirectory": "/Users/m1/builds/hanlin-linux-ncurses-profile-dispatch-ff770f81",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "X11",
+          "name": "libncursesw",
+          "version": "6.6_p20261114-r0"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "X11",
+          "name": "libpanelw",
+          "version": "6.6_p20261114-r0"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "X11",
+          "name": "ncurses-terminfo-base",
+          "version": "6.6_p20261114-r0"
+        }
+      ],
+      "manifest": {
+        "bytes": 1098,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/ncurses/manifest.json",
+        "sha256": "3d74af71e820b2e393b21b7a548769dd7cfc52f43b19567367cb687816bd49f4"
+      },
+      "outputDirectory": "/Users/m1/builds/hanlin-linux-ncurses-source-ff770f81-r1",
+      "plan": {
+        "bytes": 8661,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/ncurses/plan.json",
+        "sha256": "06f55c30935f74738d9131768a1e6c8fd5dfb240a7573f3859f9d59f21e3de8f"
+      },
+      "position": 4,
+      "profile": "ncurses",
+      "recipeSHA256": "e1b6ab22668312d3c41b55155a581e52590a6dece0cef5d823cdabfaf114e022",
+      "state": "NOT_RUN",
+      "unit": "ORDINARY_NCURSES_ORIGINAL_SOURCE",
+      "url": "https://invisible-mirror.net/archives/ncurses/current/ncurses-6.6-20261114.tgz"
+    }
+  ],
+  "rawArchivesRemainPrivate": true,
+  "rootOwnsArchivalAndPublication": true,
+  "schema": 1,
+  "securityClearance": false,
+  "sourcePreparation": {
+    "HTTPRequests": 0,
+    "archiveParses": 0,
+    "collectorExecutions": 0,
+    "collectorImports": 0,
+    "nativeExecutions": 0,
+    "sourceEvaluations": 0,
+    "testsExecuted": 0
+  },
+  "state": "FROZEN_SOURCE_PENDING_INDEPENDENT_REVIEW_AND_ROOT_AUTHORIZATION"
+}

@@ -1,0 +1,184 @@
+--- docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py
++++ docs/runtime/linux/ordinary-gzip-source-batch-20261208/bzip2/collect_source.py
+@@ -21,19 +21,19 @@
+ 
+ 
+ REPO = Path('/Users/m1/builds/hanlin-linux-ci-controls-ff770f81')
+-PREFIX = 'docs/runtime/linux/readline-source-unit7-20261208'
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1')
++PREFIX = 'docs/runtime/linux/ordinary-gzip-source-batch-20261208/bzip2'
++OUTPUT = Path('/Users/m1/builds/hanlin-linux-bzip2-source-ff770f81-r1')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+-REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/'
++REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/'
+ LEDGER_PATH = 'docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json'
+-URL = 'https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz'
+-HTTP_PATH = '/gnu/readline/readline-8.3.tar.gz'
+-ARCHIVE_NAME = 'readline-8.3.tar.gz'
+-ROOT_NAME = 'readline-8.3'
+-ORIGINAL_VERSION = '8.3'
+-APORTS_REVISION = 'a854c03acdac188901fb012f7acbee70a36e8041'
+-EXPECTED_SHA512 = '513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344'
++URL = 'https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz'
++HTTP_PATH = '/pub/bzip2/bzip2-1.0.8.tar.gz'
++ARCHIVE_NAME = 'bzip2-1.0.8.tar.gz'
++ROOT_NAME = 'bzip2-1.0.8'
++ORIGINAL_VERSION = '1.0.8'
++APORTS_REVISION = '33283848034c9885d984c8e8697c645c57324938'
++EXPECTED_SHA512 = '083f5e675d73f3233c7930ebe20425a533feedeaaa9d8cc86831312a6581cefbe6ed0d08d2fa89be81082f2a5abdabca8b3c080bf97218a1bd59dc118a30b9f3'
+ MIB = 1024 * 1024
+ COMPRESSED_CAP = 8 * MIB
+ EXPANDED_CAP = 64 * MIB
+@@ -293,14 +293,14 @@
+         require(row['gitCommit'] == revision, 'fixed reference commit mismatch')
+         docs[row['path']] = read_blob(revision, row['path'], row)
+     ledger = json.loads(docs[LEDGER_PATH])
+-    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'readline']
+-    require(len(origin_rows) == 1, 'one original readline origin required')
++    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'bzip2']
++    require(len(origin_rows) == 1, 'one fixed original origin required')
+     origin = origin_rows[0]
+     require(origin['aportsCommitDeclared'] == APORTS_REVISION,
+-            'frozen original readline ledger identity mismatch')
++            'frozen original ledger identity mismatch')
+     package_identity = {(row['name'], row['version'], row['architecture']) for row in origin['packages']}
+     require(len(origin['packages']) == 1 and package_identity ==
+-            {('readline', '8.3.3-r1', 'aarch64')}, 'closed installed package identity mismatch')
++            {('libbz2', '1.0.8-r6', 'aarch64')}, 'closed installed package identity mismatch')
+     recipe = docs[REF_PREFIX + 'APKBUILD']
+     api_bytes = docs[REF_PREFIX + 'response.body']
+     api = json.loads(api_bytes)
+@@ -309,7 +309,7 @@
+     auth = json.loads(docs[REF_PREFIX + 'authenticated-source.json'])
+     lexical = json.loads(docs[REF_PREFIX + 'lexical-declarations.json'])
+     require(api['ref'] == api['commit_id'] == APORTS_REVISION, 'aports API revision mismatch')
+-    require(api['file_path'] == 'main/readline/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')
++    require(api['file_path'] == 'main/bzip2/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')
+     require(base64.b64decode(api['content'], validate=True) == recipe, 'recipe API bytes mismatch')
+     require(api['content_sha256'] == sha(recipe) and api['blob_id'] == git_blob(recipe)
+             and api['size'] == len(recipe), 'recipe API content identity mismatch')
+@@ -319,7 +319,7 @@
+             and response['decodedRecipeSHA256'] == sha(recipe)
+             and response['decodedRecipeBytes'] == len(recipe), 'retained response binding mismatch')
+     require(request['expectedAportsCommit'] == APORTS_REVISION
+-            and request['expectedPath'] == 'main/readline/APKBUILD'
++            and request['expectedPath'] == 'main/bzip2/APKBUILD'
+             and request['url'] == response['responseURL'], 'original request binding mismatch')
+     require(auth['ref'] == auth['commit_id'] == APORTS_REVISION
+             and auth['computedGitBlob'] == git_blob(recipe)
+@@ -330,26 +330,26 @@
+     text = recipe.decode('utf-8')
+     declarations = lexical['declarations']
+     require(declarations == origin['rawRecipeDeclarations'], 'retained lexical/ledger parity mismatch')
+-    for name, value in [('pkgname', 'readline'), ('pkgver', '8.3.3'), ('pkgrel', '1')]:
++    for name, value in [('pkgname', 'bzip2'), ('pkgver', '1.0.8'), ('pkgrel', '6')]:
+         require(text.splitlines().count(name + '=' + value) == 1 and
+                 [d['literalValueIfUnambiguous'] for d in declarations if d['name'] == name] == [value],
+                 'ambiguous literal package identity declaration')
+-    require(text.splitlines().count('_myver=${pkgver%.*}') == 1,
+-            'original archive-version derivation statement mismatch')
+-    literal_pkgver = '8.3.3'
+-    derived_myver = literal_pkgver.rsplit('.', 1)[0]
+-    require(derived_myver == ORIGINAL_VERSION == '8.3', 'fixed archive-version derivation mismatch')
++    literal_pkgver = '1.0.8'
++    archive_version = literal_pkgver
++    require(archive_version == ORIGINAL_VERSION == '1.0.8',
++            'fixed original archive-version identity mismatch')
+     source_rows = [d for d in declarations if d['name'] == 'source']
+     require(len(source_rows) == 1 and source_rows[0]['simpleLexicalCaptureComplete'] is True,
+             'one complete retained initial source declaration required')
+     source_text = source_rows[0]['rawAssignmentOrFirstLine']
+-    require(source_text.startswith('source="https://ftp.gnu.org/gnu/readline/readline-$_myver.tar.gz\n')
+-            and text.count(source_text) == 1, 'original archive URL/source statement mismatch')
++    require(source_text == 'source="https://sourceware.org/pub/bzip2/bzip2-$pkgver.tar.gz\n\tbzip2-1.0.4-makefile-CFLAGS.patch\n\tbzip2-1.0.4-man-links.patch\n\tbzip2-1.0.2-progress.patch\n\tbzip2-1.0.3-no-test.patch\n\tsaneso.patch\n\tbzip2.pc.in\n\t"' and text.count(source_text) == 1,
++            'exact original archive URL/source statement mismatch')
++    source_url_template = 'https://sourceware.org/pub/bzip2/bzip2-$pkgver.tar.gz'
++    require(source_url_template.count('$pkgver') == 1
++            and source_url_template.replace('$pkgver', archive_version) == URL,
++            'fixed literal URL substitution mismatch')
+     local_tokens = [line.strip() for line in source_text.splitlines()[1:-1] if line.strip()]
+-    require(local_tokens == ['fix-ncurses-underlinking.patch', 'inputrc'],
+-            'static local-input declaration boundary mismatch')
+-    require(text.splitlines().count('while [ $_i -le ${pkgver##*.} ]; do') == 1,
+-            'retained appended-source loop statement mismatch')
++    require(local_tokens == ['bzip2-1.0.4-makefile-CFLAGS.patch', 'bzip2-1.0.4-man-links.patch', 'bzip2-1.0.2-progress.patch', 'bzip2-1.0.3-no-test.patch', 'saneso.patch', 'bzip2.pc.in'], 'static local-input declaration boundary mismatch')
+     sum_rows = [d for d in declarations if d['name'] == 'sha512sums']
+     require(len(sum_rows) == 1 and isinstance(sum_rows[0]['literalValueIfUnambiguous'], str)
+             and text.count(sum_rows[0]['rawAssignmentOrFirstLine']) == 1,
+@@ -362,28 +362,24 @@
+                 'unexpected literal checksum row')
+         declared[fields[1]] = fields[0]
+     recorded = {row['filename']: row['declaredSHA512'] for row in origin['literalChecksumRows']}
+-    require(len(origin['literalChecksumRows']) == len(declared) == 6 and recorded == declared,
++    require(len(origin['literalChecksumRows']) == len(declared) == 7 and recorded == declared,
+             'complete retained declaration-table parity mismatch')
+-    patch_names = ['readline83-001.patch', 'readline83-002.patch', 'readline83-003.patch']
+     require(declared.get(ARCHIVE_NAME) == EXPECTED_SHA512 and
+-            set(declared) == {ARCHIVE_NAME, *local_tokens, *patch_names},
++            set(declared) == {ARCHIVE_NAME, *local_tokens},
+             'archive/other-input declaration boundary mismatch')
+     return {'exactRecipeSHA256': sha(recipe), 'recipeGitBlobID': git_blob(recipe),
+             'aportsRevision': APORTS_REVISION, 'sourceVersion': ORIGINAL_VERSION,
+             'officialRecipeResponseSHA256': sha(api_bytes), 'referenceDocuments': len(docs),
+             'installedPackagesInClosedLedger': origin['packages'],
+-            'literalSubstitution': {'pkgver': literal_pkgver,
+-                                    'originalAssignment': '_myver=${pkgver%.*}',
+-                                    'derivedMyver': derived_myver, 'resultURL': URL,
+-                                    'shellEvaluated': False},
++            'literalSubstitution': {'pkgver': literal_pkgver, 'archiveVersion': archive_version,
++                                    'sourceURLTemplate': source_url_template, 'resultURL': URL,
++                                    'operation': 'Substitute the one retained literal pkgver into the exact original archive URL.', 'shellEvaluated': False},
+             'otherDeclaredInputsNotCollected': [{'filename': name, 'declaredSHA512': declared[name]}
+                                                 for name in declared if name != ARCHIVE_NAME],
+-            'otherDeclaredInputCount': 5, 'staticLocalInputCount': 2,
+-            'appendedUpstreamPatchChecksumRowsNotCollected': patch_names,
+-            'appendedSourceLoopEvaluated': False, 'vendorPatchesApplied': False,
+-            'buildInputCompletenessEstablished': False, 'conditionalRecipeScopeEvaluated': False,
+-            'shellEvaluated': False, 'sourceGitRevisionAsserted': False,
+-            'signatureVerificationPerformed': False}
++            'otherDeclaredInputCount': 6, 'staticLocalInputCount': 6,
++            'vendorPatchesApplied': False, 'buildInputCompletenessEstablished': False,
++            'conditionalRecipeScopeEvaluated': False, 'shellEvaluated': False,
++            'sourceGitRevisionAsserted': False, 'signatureVerificationPerformed': False}
+ 
+ 
+ def collect(plan, bindings, receipt, deadline):
+@@ -400,7 +396,7 @@
+     write_json(OUTPUT / 'reference-bindings.json', bindings)
+     receipt['freeDiskBytesBefore'] = free
+     raw = OUTPUT / 'response-body.bin'
+-    connection = http.client.HTTPSConnection('ftp.gnu.org', timeout=REQUEST_SECONDS,
++    connection = http.client.HTTPSConnection('sourceware.org', timeout=REQUEST_SECONDS,
+                                             context=ssl.create_default_context())
+     request_deadline = min(deadline, time.monotonic() + REQUEST_SECONDS)
+     signal.setitimer(signal.ITIMER_REAL, max(0.001, request_deadline - time.monotonic()))
+@@ -456,7 +452,7 @@
+     receipt['recipeArchiveSHA512Verified'] = True
+     inspect_archive(archive, receipt)
+     receipt['sourceCustodyQualified'] = True
+-    receipt['status'] = 'ORIGINAL_READLINE_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
++    receipt['status'] = 'ORIGINAL_BZIP2_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
+ 
+ 
+ def main():
+@@ -468,7 +464,7 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_READLINE_ORIGINAL_SOURCE', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'ORDINARY_BZIP2_ORIGINAL_SOURCE', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,
+@@ -488,8 +484,8 @@
+                 'controller HEAD mismatch')
+         require(not git('status', '--porcelain').strip(), 'controller worktree is not clean')
+         script = Path(__file__).resolve()
+-        require(script == REPO / PREFIX / 'collect_readline_source.py', 'unexpected controller path')
+-        for name in ('collect_readline_source.py', 'plan.json', 'reference-bindings.json'):
++        require(script == REPO / PREFIX / 'collect_source.py', 'unexpected controller path')
++        for name in ('collect_source.py', 'plan.json', 'reference-bindings.json'):
+             actual = (script.parent / name).read_bytes()
+             committed = git('cat-file', 'blob', args.expected_commit + ':' + PREFIX + '/' + name)
+             require(actual == committed, 'frozen controller input changed: ' + name)

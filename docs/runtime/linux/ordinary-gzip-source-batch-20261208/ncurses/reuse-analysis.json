@@ -1,0 +1,117 @@
+{
+  "analysisMethod": "Static AST and exact source-text comparison only; no collector import or call.",
+  "archiveParserOrCollectorImportedOrExecuted": false,
+  "baseline": {
+    "bytes": 30028,
+    "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+    "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+  },
+  "changedDefinitions": [
+    "authenticate_references",
+    "collect",
+    "main"
+  ],
+  "collectOnlyEndpointAndStatusIdentityChanged": true,
+  "completeSourceAfterIdentityAndAuthNormalizationEqualsBaseline": true,
+  "identityReplacements": [
+    {
+      "after": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/ncurses",
+      "before": "docs/runtime/linux/readline-source-unit7-20261208",
+      "occurrences": 1
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-ncurses-source-ff770f81-r1",
+      "before": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1",
+      "occurrences": 1
+    },
+    {
+      "after": "requests/23-ncurses-main/",
+      "before": "requests/32-readline-main/",
+      "occurrences": 1
+    },
+    {
+      "after": "URL = 'https://invisible-mirror.net/archives/ncurses/current/ncurses-6.6-20261114.tgz'",
+      "before": "URL = 'https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz'",
+      "occurrences": 1
+    },
+    {
+      "after": "HTTP_PATH = '/archives/ncurses/current/ncurses-6.6-20261114.tgz'",
+      "before": "HTTP_PATH = '/gnu/readline/readline-8.3.tar.gz'",
+      "occurrences": 1
+    },
+    {
+      "after": "ARCHIVE_NAME = 'ncurses-6.6-20261114.tgz'",
+      "before": "ARCHIVE_NAME = 'readline-8.3.tar.gz'",
+      "occurrences": 1
+    },
+    {
+      "after": "ROOT_NAME = 'ncurses-6.6-20261114'",
+      "before": "ROOT_NAME = 'readline-8.3'",
+      "occurrences": 1
+    },
+    {
+      "after": "ORIGINAL_VERSION = '6.6-20261114'",
+      "before": "ORIGINAL_VERSION = '8.3'",
+      "occurrences": 1
+    },
+    {
+      "after": "ab3642382454a22a21319ef99ee271d18233b069",
+      "before": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "occurrences": 1
+    },
+    {
+      "after": "5bb8693961b049a3287d7b422f2021e6b754356507d024a7efd638b7ff46009551cc0d29bb5dcabb87cdd5521d44be9acdef99a0cd616358d3ce82561fa78cd8",
+      "before": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344",
+      "occurrences": 1
+    },
+    {
+      "after": "http.client.HTTPSConnection('invisible-mirror.net'",
+      "before": "http.client.HTTPSConnection('ftp.gnu.org'",
+      "occurrences": 1
+    },
+    {
+      "after": "ORIGINAL_NCURSES_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+      "before": "ORIGINAL_READLINE_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+      "occurrences": 1
+    },
+    {
+      "after": "ORDINARY_NCURSES_ORIGINAL_SOURCE",
+      "before": "UNIT7_READLINE_ORIGINAL_SOURCE",
+      "occurrences": 1
+    },
+    {
+      "after": "collect_source.py",
+      "before": "collect_readline_source.py",
+      "occurrences": 2
+    }
+  ],
+  "mainOnlyUnitAndFilenameIdentityChanged": true,
+  "newRequests": 0,
+  "schema": 1,
+  "successor": {
+    "bytes": 30476,
+    "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/ncurses/collect_source.py",
+    "sha256": "c2a01cb0906d3874dbe595ad7d6954d2f23ff7c37ddbf2aaa7fc3f72ab2ae534"
+  },
+  "testsExecuted": 0,
+  "transportParserSizeTimeControlsUnchanged": true,
+  "unchangedDefinitionCount": 14,
+  "unchangedDefinitions": [
+    "Refusal",
+    "require",
+    "utc",
+    "sha",
+    "git_blob",
+    "git",
+    "read_blob",
+    "digest_file",
+    "write_json",
+    "storage_observation",
+    "safe_name",
+    "safe_link",
+    "physical_tar_inventory",
+    "inspect_archive"
+  ],
+  "unchangedDefinitionsExactTextAndAST": true
+}
