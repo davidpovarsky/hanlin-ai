@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "bytes": 2604,
+      "path": "README.md",
+      "sha256": "8361c89fe64b6ba8393125fb3491108d56dca0ae42c710a995b4be5473991950"
+    },
+    {
+      "bytes": 9236,
+      "path": "dispatcher-r2-to-r3.diff",
+      "sha256": "65c9d9e93f65fb728c8a59aaeba5861ee6ece3c7b0ecb888ec1c409030b1befb"
+    },
+    {
+      "bytes": 2960,
+      "path": "source-qualification.json",
+      "sha256": "91001cdd0b4c3ec344947ebfe945872a93d71e0f1cd932b759dae007226eb3d4"
+    }
+  ],
+  "schema": 1,
+  "scope": "Minimal R3 source correction and static comparisons only; no corrected runtime operation"
+}
