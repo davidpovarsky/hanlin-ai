@@ -20,7 +20,7 @@
     {
       "id": "G1",
       "status": "IN_PROGRESS",
-      "reason": "0801 original native/Simulator/CI2 rebuilt consumer and1800s soak PASS. Exact0802 native12/12 and originalNode+0802 Simulator coexistence14checks PASS. CI3 native0steps/no runner; explicit local continuation qualification active. Known security findings, full CPython/product graph and physical-device evidence remain open.",
+      "reason": "0801 native/Simulator/CI2 and explicit local source-continuation12checks PASS; source/Arm/bootstrap/binary retention closed. LocalXcode27 comparison LIMITED with non-DWARF differences.0802 native/Nodecoexistence PASS. New0804 separately qualifying, no inheritedpasses. Licensing/security/fullCPython/product/physical gates remain open.",
       "tasks": [
         "1221274730156742",
         "1220546608369952"
@@ -55,7 +55,7 @@
     {
       "id": "G5",
       "status": "IN_PROGRESS",
-      "reason": "Original monitor supports actual0802 schema with release/producer/assets binding;120controlsPASS. Candidate native observationPASS; all product/distributionfalse. Final combined inventory pending. CI3 hosted native failed before any steps; local continuation being qualified. Protected updater credentials and update/data-rollback acceptance remain open.",
+      "reason": "Original monitor120controls/current0802proof bound; immutable evidence protected from originalRenovate updates with actual matcher proof. Sourcecontinuation0801PASS. Latest0804profile/source/data-rehearsal qualification underway before native execution. Finalinventory/protected credentials/full product-data-rollback acceptance remain open.",
       "tasks": [
         "1221274717712143",
         "1220546608370437"
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T13:10:35.952446+00:00",
+  "observedAtUTC": "2026-12-08T13:45:03.425921+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -132,9 +132,8 @@
       "combinedRootReceiptPending": true
     },
     "sourceInputClosurePending": [
-      "CI3 executed verification of authenticated Arm archive/JSON/notices/generated tables",
-      "CI3 exact bootstrap3 distinct source versions and installed tool build-info",
-      "CI3 exact successful functional executable retained"
+      "Current0804 producer source campaign and its actual input/tool/output binding",
+      "Complete build-host/native target license and security acceptance remain open"
     ],
     "nativeHostSoak": {
       "status": "EXECUTED_PASS",
@@ -197,7 +196,8 @@
       "report": "upstream-gate-refresh-20261208.md",
       "nativeCandidateSummarySHA256": "44af05943577496c6f6666ead828df596dc80237eea455bd3c0317d1b82eae2d",
       "candidateChecks": 12,
-      "fullSourceRebuild": false
+      "fullSourceRebuild": false,
+      "latestOfficialRelease": false
     },
     "monitorReleaseBinding": {
       "controls": 120,
@@ -232,13 +232,27 @@
       "dispositionReport": "busybox-disposition-20261208/README.md"
     },
     "localNativeContinuation": {
-      "status": "QUALIFICATION_IN_PROGRESS",
+      "status": "EXECUTED_PASS",
       "originRunID": 48054994062,
       "baselineRelease": "0.2.2026120801",
-      "linuxArtifactsVerified": true,
-      "producerExecuted": false,
+      "localRunID": "hanlin-local-ci3-ff770f81-20261208-r2",
+      "producerRevision": "05619decd1b7af167232d589cbd9081931d2ad51",
+      "producerExecuted": true,
+      "functionalChecks": 12,
+      "successfulBinaryRetained": true,
+      "successfulBinarySHA256": "4cea2df7add3af85f241b10660655cd1b9c309969547db3e20ffb3e906856520",
+      "sourceRootArchives": 24,
+      "sourceBootstrapArchives": 4,
+      "distinctModuleVersions": 27,
+      "generatedArmTables": 6,
+      "fullInputRetentionEvidence": true,
       "githubExecutionClaimed": false,
-      "controlReviewOpen": true
+      "comparisonStatus": "LIMITED_NON_DWARF_DIFFERENCES",
+      "byteReproducibilityVerified": false,
+      "report": "upstream-gate-source-native-20261208.md",
+      "summaryTagLabelCorrection": "source-native-20261208-erratum/correction.json",
+      "physicalDeviceAcceptance": false,
+      "distributionAllowed": false
     },
     "nodeSwiptermCoexistence": {
       "status": "EXECUTED_PASS",
@@ -255,20 +269,36 @@
       "signalCompatibilityAccepted": false,
       "CPythonAccepted": false,
       "fullProductAccepted": false,
-      "physicalDeviceAccepted": false
+      "physicalDeviceAccepted": false,
+      "currentMiniappsHostReceiptTransfer": false,
+      "freshHostAssessment": "latest-host-assessment-20261208/README.md"
     },
     "additionalGoSourceLicenses": {
       "status": "BOUNDED_TEXT_INVENTORY_COMPLETE",
       "exactSourceVersions": 4,
       "completeZIPsPublished": false,
       "distributionAccepted": false,
-      "report": "go-additional-license-review-20261208/README.md"
+      "report": "go-additional-license-review-20261208/README.md",
+      "actual0801BootstrapBinding": "PASS_EXACT_ARCHIVE_BYTES_TOOL_HASHES_AND_RETAINED_BUILD_INFO"
     },
     "closedEvidencePendingArchive": {
       "soakPutAttempts": 2,
       "soakPutStatus": "FAILED_DRIVE_QUOTA_403",
       "candidateAndCoexistence": "CLOSED_PINNED_NO_UPLOAD_CLAIM",
-      "coordinatedAttempt": "PENDING_SOURCE_CONTINUATION_CLOSE"
+      "coordinatedAttempt": "PENDING_SOURCE_CONTINUATION_CLOSE",
+      "sourceNative": "CLOSED_PINNED_596110475_BYTES",
+      "backendDiagnosis": "Shared OAuth project per-minute API request quota403 RATE_LIMIT_EXCEEDED",
+      "availableStorageKnown": false
+    },
+    "latestUnqualifiedRelease": {
+      "tag": "0.2.2026120804",
+      "revision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "binaryTag": "binary.b5c4478e10b3",
+      "publishedAtUTC": "2026-12-08T13:08:39Z",
+      "status": "ARTIFACT_AND_SOURCE_DELTA_QUALIFICATION_IN_PROGRESS",
+      "nativeRuns": 0,
+      "oldReceiptReuseAllowed": false
     }
   }
 }
