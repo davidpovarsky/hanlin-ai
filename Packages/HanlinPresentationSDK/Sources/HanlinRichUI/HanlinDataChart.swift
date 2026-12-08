@@ -15,6 +15,9 @@ public struct HanlinDataChart: View {
     private let title: String
     private let height: Double
     private let isDonut: Bool
+    private let editorialStyle: Bool
+    private let xLabel: String
+    private let yLabel: String
     private let selection: Binding<String?>?
     private let onSelectPoint: ((HanlinDataChartPoint?) -> Void)?
     @State private var localSelection: String?
@@ -25,13 +28,17 @@ public struct HanlinDataChart: View {
     public init(kind: HanlinDataChartKind, points: [HanlinDataChartPoint],
                 title: String = "", height: Double = 220, isDonut: Bool = false,
                 selection: Binding<String?>? = nil,
-                onSelectPoint: ((HanlinDataChartPoint?) -> Void)? = nil) {
+                onSelectPoint: ((HanlinDataChartPoint?) -> Void)? = nil,
+                editorialStyle: Bool = false, xLabel: String = "", yLabel: String = "") {
         self.kind = kind
         self.sourcePoints = points
         self.title = title
         // Bound only the view's geometry, never the source data or point count.
         self.height = height.isFinite && height > 0 ? min(640, max(120, height)) : 220
         self.isDonut = isDonut
+        self.editorialStyle = editorialStyle
+        self.xLabel = xLabel
+        self.yLabel = yLabel
         self.selection = selection
         self.onSelectPoint = onSelectPoint
     }
@@ -45,6 +52,9 @@ public struct HanlinDataChart: View {
         let projection = HanlinDataChartProjection(kind: kind, points: sourcePoints,
                                                    hiddenGroupIDs: hiddenGroupIDs)
         VStack(alignment: .leading, spacing: 12) {
+            if editorialStyle {
+                editorialContent(projection)
+            } else {
             if !title.isEmpty || projection.groups.count > 1 {
                 ViewThatFits(in: .horizontal) {
                     HStack(alignment: .firstTextBaseline) {
@@ -98,10 +108,71 @@ public struct HanlinDataChart: View {
                 Text(chartString("Chart data")).frame(minHeight: 44)
             }
             .accessibilityIdentifier("hanlin-data-chart-data")
+            }
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(title.isEmpty ? chartString("Data chart") : title)
         .accessibilityIdentifier("hanlin-data-chart")
+    }
+
+    @ViewBuilder private func editorialContent(_ projection: HanlinDataChartProjection) -> some View {
+        if !title.isEmpty { Text(title).font(HanlinTypography.headline) }
+        if projection.rejectedPointCount > 0 {
+            Text(String(format: chartString("%d values could not be displayed."), projection.rejectedPointCount))
+                .font(HanlinTypography.caption).foregroundStyle(.secondary)
+        }
+        if projection.points.isEmpty || (kind == .pie && projection.pieTotal == 0) {
+            Text(chartString("No chart values to display.")).foregroundStyle(.secondary)
+        } else if kind == .horizontalBar && projection.groups.count == 1 &&
+                    projection.points.allSatisfy({ ($0.value ?? -1) >= 0 }),
+                  let largest = projection.points.compactMap(\.value).max(), largest > 0 {
+            // Native system progress tracks, scaled against the largest actual
+            // source value. Preserve the supplied order and exact values.
+            VStack(alignment: .leading, spacing: 18) {
+                ForEach(projection.points) { point in
+                    if let value = point.value {
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                                Text(point.label).font(HanlinTypography.body.weight(.medium))
+                                Spacer(minLength: 8)
+                                Text(formattedValue(value, unit: yLabel))
+                                    .font(HanlinTypography.body).monospacedDigit()
+                            }
+                            ProgressView(value: value, total: largest)
+                                .progressViewStyle(.linear).tint(Color.accentColor.opacity(0.7))
+                                .accessibilityHidden(true)
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+            }.accessibilityIdentifier("hanlin-editorial-ranked-values")
+        } else {
+            baseChart(projection)
+                .chartLegend(projection.groups.count > 1 ? .visible : .hidden)
+                .chartXAxisLabel(xLabel)
+                .chartYAxisLabel(yLabel)
+            if kind == .pie {
+                // Keep exact proportions visible alongside the original chart,
+                // without requiring interaction to retrieve each value.
+                VStack(alignment: .leading, spacing: 8) {
+                    ForEach(projection.points) { point in
+                        if let value = point.value {
+                            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                                Text(point.label).font(HanlinTypography.subheadline)
+                                Spacer()
+                                Text(formattedValue(value, unit: yLabel)).font(HanlinTypography.subheadline.weight(.medium))
+                            }
+                            .accessibilityElement(children: .combine)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func formattedValue(_ value: Double, unit: String) -> String {
+        let number = value.formatted(.number.precision(.fractionLength(0...2)))
+        return unit.isEmpty ? number : number + " " + unit
     }
 
     @ViewBuilder private func filterMenu(_ projection: HanlinDataChartProjection) -> some View {
@@ -217,9 +288,21 @@ public struct HanlinDataChart: View {
                          series: .value(chartString("Series"), point.seriesID))
                     .foregroundStyle(by: .value(chartString("Series"), point.seriesLabel))
             case .bar:
-                BarMark(x: .value(chartString("Category"), point.label),
-                        y: .value(chartString("Value"), value))
-                    .foregroundStyle(by: .value(chartString("Series"), point.seriesLabel))
+                if editorialStyle {
+                    BarMark(x: .value(chartString("Category"), point.label),
+                            y: .value(chartString("Value"), value))
+                        .cornerRadius(5)
+                        .foregroundStyle(by: .value(chartString("Series"), point.seriesLabel))
+                        .annotation(position: value >= 0 ? .top : .bottom, spacing: 4) {
+                            Text(formattedValue(value, unit: yLabel))
+                                .font(HanlinTypography.caption2.weight(.medium))
+                                .monospacedDigit().foregroundStyle(.primary)
+                        }
+                } else {
+                    BarMark(x: .value(chartString("Category"), point.label),
+                            y: .value(chartString("Value"), value))
+                        .foregroundStyle(by: .value(chartString("Series"), point.seriesLabel))
+                }
             }
         }
     }

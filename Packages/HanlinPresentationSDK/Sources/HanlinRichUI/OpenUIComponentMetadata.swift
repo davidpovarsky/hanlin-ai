@@ -95,6 +95,13 @@ enum OpenUIComponentMetadataSource {
             "torah-prompt.txt": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
             "bridge.js": "dd5f34447a10de761b54208357b1bacb7a10bee8e2df513097c36c5bb96ec91b"
         ]
+,
+        [
+            "catalog-manifest.json": "97a49f227474cdbb6f78865f5a5012513d76cd512f16ccd99d6c44281c07a8e4",
+            "original-prompt.txt": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
+            "torah-prompt.txt": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
+            "bridge.js": "d2e94533b32b3093b6de901c85b68eb82988b0b6a7934faaebb4ba3052833901"
+        ]
     ]
 
     /// The manifest, selected catalog's prompt and interpreter must come from

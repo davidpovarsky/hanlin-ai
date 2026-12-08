@@ -19,6 +19,16 @@ public struct OpenUIBlock: View {
     private let validateState: (@MainActor (MessagePresentationSnapshot) throws -> Void)?
     @State private var runtime = OpenUIBridgeModel()
     @Environment(\.openURL) private var inheritedOpenURL
+    @Environment(\.locale) private var editorialLocale
+    @Environment(\.layoutDirection) private var editorialDirection
+
+    private var editorialKey: HanlinEditorialProjectionKey? {
+        guard commitScope == nil, validateState == nil,
+              onRendererLifecycle == nil, onActionCompleted == nil else { return nil }
+        return HanlinEditorialProjectionKey.admit(part: part, state: state,
+            configuration: configuration, locale: editorialLocale.identifier,
+            isRTL: editorialDirection == .rightToLeft)
+    }
 
     public init(part: MessageRichPart, state: MessageOpenUIStateStore,
                 configuration: OpenUIRendererConfiguration = .bundled,
@@ -91,6 +101,20 @@ public struct OpenUIBlock: View {
         self.onRendererLifecycle = onRendererLifecycle
         self.onActionCompleted = onActionCompleted
     }
+    private var hasSettledProjection: Bool {
+        guard let key = editorialKey else { return false }
+        return runtime.editorialProjection?.key == key || HanlinEditorialProjectionCache.value(for: key) != nil
+    }
+
+    private func webRuntime(program: String, target: OpenUIRenderTarget) -> some View {
+        OpenUIWebRuntime(part: part, program: program, target: target,
+            state: state, revision: state.revision, runtime: runtime, configuration: configuration,
+            commitScope: commitScope, validateState: validateState,
+            onRendererLifecycle: onRendererLifecycle,
+            onActionCompleted: onActionCompleted, perform: perform)
+            .id(configuration.resourceDirectory?.standardizedFileURL)
+    }
+
     public var body: some View {
         if case .openUI(let program, let target) = part.payload,
            part.identity == state.identity, state.profile.renderTargets.contains(target),
@@ -98,19 +122,20 @@ public struct OpenUIBlock: View {
             if configuration.supports(target),
                configuration.policy == .live || (commitScope == nil && validateState == nil) {
                 VStack(alignment: .leading, spacing: 8) {
-                    if target == .swiftui, let tree = runtime.tree {
+                    let settled = editorialKey.flatMap { key in
+                        runtime.editorialProjection?.key == key ? runtime.editorialProjection?.tree :
+                            HanlinEditorialProjectionCache.value(for: key)
+                    }
+                    // Keep the same native view location when a completed
+                    // read-only projection retires the invisible evaluator.
+                    if target == .swiftui, let tree = settled ?? runtime.visibleTree(for: part, state: state, configuration: configuration) {
                         NativeOpenUINode(value: tree, runtime: runtime, configuration: configuration)
                     }
-                    OpenUIWebRuntime(part: part, program: program, target: target,
-                        state: state, revision: state.revision, runtime: runtime, configuration: configuration,
-                        commitScope: commitScope, validateState: validateState,
-                        onRendererLifecycle: onRendererLifecycle,
-                        onActionCompleted: onActionCompleted, perform: perform)
-                        .id(configuration.resourceDirectory?.standardizedFileURL)
-                        .frame(height: target == .react ? max(1, runtime.height) : 1)
-                        .opacity(target == .react ? 1 : 0)
-                        .accessibilityHidden(target == .swiftui)
-                        .allowsHitTesting(target == .react)
+                    if settled == nil && target == .react {
+                        webRuntime(program: program, target: target)
+                            .frame(height: max(1, runtime.height))
+                    }
+                    if settled == nil {
                     if let error = runtime.error {
                         Text(error).font(HanlinTypography.caption).foregroundStyle(.secondary).textSelection(.enabled)
                         if runtime.hasDocumentFailure, let directory = configuration.resourceDirectory {
@@ -124,6 +149,16 @@ public struct OpenUIBlock: View {
                             .buttonStyle(.bordered)
                             .accessibilityIdentifier("hanlin-openui-document-refresh")
                         }
+                    }
+                    }
+                }
+                .background(alignment: .topLeading) {
+                    if target == .swiftui && !hasSettledProjection {
+                        // Hidden evaluator must not contribute one point plus
+                        // VStack spacing to transcript height on mount/retire.
+                        webRuntime(program: program, target: target)
+                            .frame(width: 1, height: 1).opacity(0)
+                            .accessibilityHidden(true).allowsHitTesting(false)
                     }
                 }
                 .accessibilityElement(children: .contain)
@@ -147,6 +182,21 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
     var isReady = false { didSet { commitScope?.refresh() } }
     var hasDocumentFailure = false
     var tree: PresentationValue?
+    var treePart: MessageRichPart?
+    var treeOwner: ObjectIdentifier?
+    var treePolicy: OpenUIRendererPolicy?
+    var treeDirectory: URL?
+    var treeAllowsPreviewAction = false
+    func visibleTree(for part: MessageRichPart, state: MessageOpenUIStateStore,
+                     configuration: OpenUIRendererConfiguration) -> PresentationValue? {
+        guard let treePart, treeOwner == ObjectIdentifier(state),
+              treePolicy == configuration.policy,
+              treeDirectory == configuration.resourceDirectory?.standardizedFileURL,
+              treeAllowsPreviewAction == configuration.allowsPreviewAction,
+              OpenUIStreamContinuity.retainsRenderer(from: treePart, to: part) else { return nil }
+        return tree
+    }
+    var editorialProjection: HanlinEditorialProjection?
     var height: CGFloat = 1
     var error: String? { didSet { commitScope?.refresh() } }
     var nativeInput = OpenUINativeInputState()
@@ -204,6 +254,12 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
             if let onRendererLifecycle { enqueueLifecycle(.mounted(generation), handler: onRendererLifecycle) }
         }
         tree = nil
+        treePart = nil
+        treeOwner = nil
+        treePolicy = nil
+        treeDirectory = nil
+        treeAllowsPreviewAction = false
+        editorialProjection = nil
         if canMount { hasDocumentFailure = false }
         if !hasDocumentFailure { error = nil }
         commitScope?.refresh()
@@ -252,6 +308,7 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
         if replacing { commitScope?.invalidatePendingReadiness(OpenUICommitError.replaced) }
         isReady = false
         hasDocumentFailure = false
+        error = nil
         failCommits(OpenUICommitError.replaced)
     }
 
@@ -427,6 +484,9 @@ private struct OpenUIWebRuntime {
         var sourcePolicy: OpenUIRendererPolicy?
         var sourceAllowsPreviewAction: Bool?
         var updateSequence = 0
+        private var streamFlush: Task<Void, Never>?
+        private var streamUpdateInFlight = false
+        private var streamNeedsFlush = false
         var pending: [UUID: Task<Void, Never>] = [:]
         @MainActor private final class ReadyReply {
             var reply: (@MainActor @Sendable (Any?, String?) -> Void)?
@@ -442,6 +502,7 @@ private struct OpenUIWebRuntime {
         private var readyReplies: [UUID: ReadyReply] = [:]
         init(parent: OpenUIWebRuntime) { self.parent = parent }
         func invalidate(_ view: WKWebView) {
+            cancelStreamFlush()
             cancelReadyReplies(OpenUICommitError.closed)
             for task in pending.values { task.cancel() }
             pending.removeAll()
@@ -457,20 +518,61 @@ private struct OpenUIWebRuntime {
             guard !invalidated, parent.runtime.webView === view, ready else { return }
             let policyChanged = sourcePolicy != parent.configuration.policy ||
                 sourceAllowsPreviewAction != parent.configuration.allowsPreviewAction
-            if sourcePart != parent.part || sourceState != ObjectIdentifier(parent.state) || policyChanged ||
-               parent.runtime.rendererGeneration == nil {
+            let sameStream = sourcePart.map {
+                OpenUIStreamContinuity.retainsRenderer(from: $0, to: parent.part)
+            } ?? false
+            let replace = !sameStream || sourceState != ObjectIdentifier(parent.state) ||
+                policyChanged || parent.runtime.rendererGeneration == nil
+            if replace {
                 let initialMount = sourcePart == nil && sourceState == nil
-                if !initialMount && policyChanged {
+                cancelStreamFlush()
+                if !initialMount {
                     for task in pending.values { task.cancel() }
                 }
-                sourcePart = parent.part
-                sourceState = ObjectIdentifier(parent.state)
-                sourcePolicy = parent.configuration.policy
-                sourceAllowsPreviewAction = parent.configuration.allowsPreviewAction
                 lastInput = nil
                 updateSequence = 0
                 parent.runtime.beginGeneration(initialMount: initialMount, rendererIsReady: ready)
             }
+            sourcePart = parent.part
+            sourceState = ObjectIdentifier(parent.state)
+            sourcePolicy = parent.configuration.policy
+            sourceAllowsPreviewAction = parent.configuration.allowsPreviewAction
+            // Only incomplete native chat blocks are coalesced. Explicit
+            // commit surfaces, completed controls, initial mount and the
+            // final frontier retain the original immediate command ordering.
+            if !replace && parent.target == .swiftui && !parent.part.isComplete && parent.commitScope == nil {
+                scheduleStreamFlush(view)
+            } else {
+                streamFlush?.cancel()
+                streamFlush = nil
+                streamNeedsFlush = false
+                sendInput(streaming: parent.target == .swiftui && !parent.part.isComplete && parent.commitScope == nil)
+            }
+        }
+
+        private func cancelStreamFlush() {
+            streamFlush?.cancel()
+            streamFlush = nil
+            streamNeedsFlush = false
+            streamUpdateInFlight = false
+        }
+
+        private func scheduleStreamFlush(_ view: WKWebView) {
+            streamNeedsFlush = true
+            guard streamFlush == nil, !streamUpdateInFlight else { return }
+            streamFlush = Task { @MainActor [weak self, weak view] in
+                do { try await Task.sleep(for: .milliseconds(32)) } catch { return }
+                guard let self, let view else { return }
+                self.streamFlush = nil
+                guard !self.invalidated, self.ready, self.parent.runtime.webView === view,
+                      !self.parent.part.isComplete, self.streamNeedsFlush else { return }
+                self.streamNeedsFlush = false
+                self.sendInput(streaming: true)
+            }
+        }
+
+        private func sendInput(streaming: Bool) {
+            guard !invalidated, ready else { return }
             var input: [String: PresentationValue] = [
                 "program": .string(parent.program), "complete": .bool(parent.part.isComplete),
                 "target": .string(parent.target.rawValue), "state": .object(parent.state.values),
@@ -487,8 +589,16 @@ private struct OpenUIWebRuntime {
             lastInput = data
             updateSequence += 1
             input["updateSequence"] = .number(Double(updateSequence))
+            if streaming { streamUpdateInFlight = true }
+            let sentGeneration = parent.runtime.nativeInput.generation
             parent.runtime.invoke("document.documentElement.dir = input.direction; document.documentElement.lang = input.locale; window.hanlinOpenUI.update(input)",
-                arguments: ["input": PresentationValue.object(input).bridgeObject])
+                arguments: ["input": PresentationValue.object(input).bridgeObject]) { [weak self] _ in
+                    guard streaming, let self, sentGeneration == self.parent.runtime.nativeInput.generation else { return }
+                    self.streamUpdateInFlight = false
+                    if self.streamNeedsFlush, !self.parent.part.isComplete, let view = self.parent.runtime.webView {
+                        self.scheduleStreamFlush(view)
+                    }
+                }
         }
 
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage,
@@ -516,7 +626,45 @@ private struct OpenUIWebRuntime {
                             editSequence: editSequence, eventSequence: eventSequence) else {
                         replyHandler(NSNull(), nil); return
                     }
-                    parent.runtime.tree = tree
+                    // Upstream can temporarily lack a root while a statement
+                    // is incomplete. Keep the last valid native tree until
+                    // the final authoritative update, never across replacement.
+                    if tree != .null || (parent.part.isComplete &&
+                        body["updateSequence"] as? Int == updateSequence && body["complete"] as? Bool == true) {
+                        let next: PresentationValue? = tree == .null ? nil : tree
+                        if parent.runtime.tree != next {
+                            parent.runtime.tree = next
+                            parent.runtime.treePart = parent.part
+                            parent.runtime.treeOwner = ObjectIdentifier(parent.state)
+                            parent.runtime.treePolicy = parent.configuration.policy
+                            parent.runtime.treeDirectory = parent.configuration.resourceDirectory?.standardizedFileURL
+                            parent.runtime.treeAllowsPreviewAction = parent.configuration.allowsPreviewAction
+                        } else if parent.runtime.treePart == nil, next != nil {
+                            parent.runtime.treePart = parent.part
+                            parent.runtime.treeOwner = ObjectIdentifier(parent.state)
+                            parent.runtime.treePolicy = parent.configuration.policy
+                            parent.runtime.treeDirectory = parent.configuration.resourceDirectory?.standardizedFileURL
+                            parent.runtime.treeAllowsPreviewAction = parent.configuration.allowsPreviewAction
+                        }
+                    }
+                    // Capture only a current, completed, inert projection. Do
+                    // not retain pending/interactive/failed/other-owner trees.
+                    if sourcePart == parent.part,
+                       sourceState == ObjectIdentifier(parent.state),
+                       body["updateSequence"] as? Int == updateSequence,
+                       body["complete"] as? Bool == true,
+                       body["valid"] as? Bool == true,
+                       body["readOnly"] as? Bool == true,
+                       let key = HanlinEditorialProjectionKey.admit(part: parent.part, state: parent.state,
+                            configuration: parent.configuration, locale: parent.locale.identifier,
+                            isRTL: parent.layoutDirection == .rightToLeft),
+                       parent.commitScope == nil, parent.validateState == nil,
+                       parent.onRendererLifecycle == nil, parent.onActionCompleted == nil,
+                       HanlinEditorialProjectionCache.isInert(tree) {
+                        let projection = HanlinEditorialProjection(key: key, tree: tree)
+                        parent.runtime.editorialProjection = projection
+                        HanlinEditorialProjectionCache.store(projection)
+                    }
                 case "state":
                     if let generation = body["generation"] as? Int,
                        generation != parent.runtime.nativeInput.generation { replyHandler(NSNull(), nil); return }
@@ -669,6 +817,7 @@ private struct OpenUIWebRuntime {
 
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
             guard !invalidated, parent.runtime.webView === webView else { return }
+            cancelStreamFlush()
             cancelReadyReplies(OpenUICommitError.replaced)
             currentNavigation = navigation
             hasCurrentNavigation = true

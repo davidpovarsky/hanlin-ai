@@ -32,6 +32,7 @@ struct LabMessage: Identifiable {
     var photoReplay = 0
     var photoPresentation = HanlinPhotoCarouselPresentation()
     var responseNotice: String? = nil
+    var usesEditorialStyle = false
     var agentRun: AgentRun? = nil
     var activityState: MessageOpenUIStateStore? = nil
     var a2uiSession: HanlinA2UISession? = nil
@@ -527,6 +528,7 @@ final class LabSession {
 
     private func prepareResponse(_ response: inout LabMessage, fixture: ResponseFixture?, started: Date) {
         response.responseStartedAt = started
+        response.usesEditorialStyle = fixture.map { ResponseFixture.editorialCases.contains($0) } ?? false
         response.isThinking = (remainingThinking > 0 || !activityEvents.isEmpty) && fixture != .history
         if fixture != .history {
             var run = LabActivityReceipts.begin(groupID: response.id, startedAt: started)
@@ -1090,7 +1092,7 @@ private struct LabExperimentRoot: View {
             session.loadScrollStabilityFixture()
             if let argument = ProcessInfo.processInfo.arguments.first(where: { $0.hasPrefix("-LabOpenUIFixture=") }),
                let fixture = ResponseFixture(rawValue: String(argument.dropFirst("-LabOpenUIFixture=".count))),
-               ResponseFixture.richOpenUICases.contains(fixture) {
+               (ResponseFixture.richOpenUICases + ResponseFixture.editorialCases).contains(fixture) {
                 session.selectFixture(fixture)
             }
             if ProcessInfo.processInfo.arguments.contains("-LabToolbarOrbFixture") {
@@ -2132,11 +2134,11 @@ private struct LabMessageRow: View {
             namespace: namespace, isComplete: !session.isCurrent(message.id))
     }
 
-    @ViewBuilder private func answerMarkdown(_ text: String, namespace: String = "answer") -> some View {
+    @ViewBuilder private func answerMarkdown(_ text: String, namespace: String = "answer", complete: Bool = false) -> some View {
         let projection = citationProjection(text, namespace: namespace)
         HanlinMessageMarkdownView(text: projection.markdown, citationGroups: projection.groups,
-            isStreaming: session.isCurrent(message.id) && (session.isStreaming || session.demoStepping) && !message.isThinking,
-            isLiveResponse: session.isCurrent(message.id) && !message.isThinking,
+            isStreaming: !complete && session.isCurrent(message.id) && (session.isStreaming || session.demoStepping) && !message.isThinking,
+            isLiveResponse: !complete && session.isCurrent(message.id) && !message.isThinking,
             retentionID: message.id.uuidString + ":" + namespace)
             .environment(\.chatMessageLongPressPreview, presentPreview)
             .environment(\.openURL, OpenURLAction { url in
@@ -2149,15 +2151,15 @@ private struct LabMessageRow: View {
     }
 
     @ViewBuilder private var answerContent: some View {
-        if let state = message.activityState, message.text.contains("```openui-lang") {
+        if let state = message.activityState {
             let parts = OpenUIInlineParts.split(message.text, identity: state.identity,
                 catalogs: state.profile.catalogs.map(\.reference), isStreaming: session.isCurrent(message.id))
             ForEach(parts, id: \.id) { part in
                 switch part.payload {
-                case .markdown(let text): answerMarkdown(text, namespace: part.id)
+                case .markdown(let text): answerMarkdown(text, namespace: part.id, complete: part.isComplete)
                 case .openUI:
-                    OpenUIBlock(part: part, state: state, configuration: .init(policy: .localPreview,
-                        onPreviewAction: { action in try session.receiveLocalOpenUIAction(action) })) { _ in
+                    OpenUIBlock(part: part, state: state, configuration: message.usesEditorialStyle ? LabEditorialAssets.configuration :
+                        .init(policy: .localPreview, onPreviewAction: { action in try session.receiveLocalOpenUIAction(action) })) { _ in
                         throw LabRichFixtureError.externalActionDisabled
                     }
                     .accessibilityIdentifier("lab-openui-result")

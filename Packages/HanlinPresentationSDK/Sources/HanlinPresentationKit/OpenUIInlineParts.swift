@@ -32,8 +32,13 @@ public enum OpenUIInlineParts {
             let tildeCount = trimmed.prefix(while: { $0 == "~" }).count
 
             if let currentTarget = target {
-                if indentation <= 3, tickCount >= fenceLength,
-                   trimmed.dropFirst(tickCount).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                let possibleCloser = indentation <= 3 && tickCount > 0 &&
+                    trimmed.dropFirst(tickCount).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                // A streamed fragment of the closing fence is not program
+                // text. Hold it until the line is definitive. This avoids
+                // feeding backticks to the parser and retracting them later.
+                if possibleCloser && !terminated && isStreaming { break }
+                if possibleCloser && tickCount >= fenceLength {
                     append(.openUI(program: program, target: currentTarget), complete: true)
                     target = nil; program = ""; fenceLength = 0
                 } else { program += original }
@@ -72,5 +77,22 @@ public enum OpenUIInlineParts {
         if let target { append(.openUI(program: program, target: target), complete: !isStreaming) }
         if !markdown.isEmpty { append(.markdown(markdown), complete: !isStreaming) }
         return parts
+    }
+}
+
+
+/// A growing, still-incomplete program belongs to the same renderer.
+/// Byte-exact prefix and ownership checks keep edits, resets, profile changes
+/// and replacements outside this fast path.
+public enum OpenUIStreamContinuity {
+    public static func retainsRenderer(from old: MessageRichPart, to new: MessageRichPart) -> Bool {
+        guard old.id == new.id, old.identity == new.identity,
+              old.streamOrder == new.streamOrder, old.catalogVersions == new.catalogVersions,
+              case .openUI(let before, let beforeTarget) = old.payload,
+              case .openUI(let after, let afterTarget) = new.payload,
+              beforeTarget == afterTarget else { return false }
+        if before.utf8.elementsEqual(after.utf8) && old.isComplete == new.isComplete { return true }
+        guard !old.isComplete else { return false }
+        return after.utf8.starts(with: before.utf8)
     }
 }

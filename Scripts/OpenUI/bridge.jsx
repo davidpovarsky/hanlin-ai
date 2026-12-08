@@ -91,7 +91,10 @@ function updateNative(input, key, library) {
         current?.target === 'swiftui' && (current?.policy ?? 'live') === channel.policy,
     });
     native = new NativeRuntime({ library, toolProvider: nativeToolProvider, policy, allowsPreviewAction,
-      onTree: tree => { if (nativeChannel === channel) emit({ kind: 'tree', tree: encodeState(tree) }).catch(error => reportNative(channel, error)); },
+      onTree: (tree, status) => { if (nativeChannel === channel) emit({
+        kind: 'tree', tree: encodeState(tree), updateSequence: channel.updateSequence,
+        complete: status.complete, valid: status.valid, readOnly: status.readOnly,
+      }).catch(error => reportNative(channel, error)); },
       onState: state => channel.state(state),
       onAction: async event => {
         await channel.state(native.lastState, true);

@@ -19,6 +19,10 @@ public enum OpenUIRendererPolicy: Sendable, Equatable {
 @MainActor public struct OpenUIRendererConfiguration {
     public let resourceDirectory: URL?
     public let policy: OpenUIRendererPolicy
+    /// Optional article-style presentation, rather than a dashboard.
+    /// Local images are resolved by trusted host code, never by a model URL.
+    public let editorialStyle: Bool
+    public let bundledPreviewImage: ((String) -> Image?)?
     /// Receives only canonical continue_conversation. Validate its identity and
     /// update a local preview draft only. A missing callback disables the action.
     public let onPreviewAction: (@MainActor (PresentationAction) async throws -> Void)?
@@ -26,9 +30,13 @@ public enum OpenUIRendererPolicy: Sendable, Equatable {
     public init(resourceDirectory: URL? = OpenUICatalogs.resourceDirectory,
                 policy: OpenUIRendererPolicy = .live,
                 onPreviewAction: (@MainActor (PresentationAction) async throws -> Void)? = nil,
-                nativeComponent: ((OpenUINativeElement, OpenUINativeActions) -> AnyView?)? = nil) {
+                nativeComponent: ((OpenUINativeElement, OpenUINativeActions) -> AnyView?)? = nil,
+                editorialStyle: Bool = false,
+                bundledPreviewImage: ((String) -> Image?)? = nil) {
         self.resourceDirectory = resourceDirectory
         self.policy = policy
+        self.editorialStyle = editorialStyle
+        self.bundledPreviewImage = bundledPreviewImage
         self.onPreviewAction = onPreviewAction
         self.nativeComponent = nativeComponent
     }
