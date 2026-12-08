@@ -21,6 +21,18 @@ ROOTFS_SHA = 'd5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672'
 INITIAL_DB_SHA = '3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792'
 INITIAL_WORLD = b'alpine-baselayout\nalpine-keys\nalpine-release\napk-tools\nbusybox\nmusl-utils\n'
 APK_SHA = '2e91fc38c6409730c340d7979104cde549f6171b09fc0c159487d1ada06d4bca'
+FETCH_BINDING_SHA = 'b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6'
+APK_SOURCE_REVISION = '06d2fcf249ff45257f695d422c00aca108c4fb23'
+FETCH_SOURCE_SHA = {
+    'app_fetch.c': '12e4a222fbdf1702f469082bfc6b7c280b0d0135cc59c7441ad53621d2ccc8e1',
+    'database.c': '73a53770f5e330295a9c0a3be74565b4e2dd259c6e4353e2f9cd882cb8fc21d4',
+    'package.c': '5dc45af4d061dc3d90a14d2f80525ebc707a606791231972c1f92186008dd228',
+    'query.c': '0eefb3339d1fcd3b257b619f034493d3cbe80aec93963fd6554932ca045e945a',
+}
+FETCH_REVIEWS = {
+    'observation.json': '32d73de0b8695e044307326b1b1ad561cc4d5c77d31486392f377f3f8a2d6264',
+    'zero-disposition/disposition.json': 'c66d76906ec2356afdd32532cbc56d02299320144373ce180bf8bcefcd3591c9',
+}
 INDEXES = {
     'main': (539859, 'e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191'),
     'community': (2498430, '2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5'),
@@ -285,6 +297,91 @@ def qualify_solver(data, catalog):
     return dict(packages=sorted(new,key=lambda r:r['name']), initial_packages=sorted(catalog['installed_names']),
                 archive_bytes_from_metadata=archive_bytes, installed_bytes_from_metadata=installed_bytes,
                 original_solver=True, archive_sha256='NOT_DOWNLOADED')
+
+
+def qualify_fetch_names(selection, proof_data):
+    """Admit only the finite independently reviewed exact-name identity proof.
+
+    This does not resolve a dependency or choose between package candidates.
+    The complete immutable index snapshot and original selector implementation
+    are prerequisites; an ambiguous or different selection is rejected.
+    """
+    require(type(proof_data) is bytes and 0 < len(proof_data) <= 131072 and
+            sha(proof_data) == FETCH_BINDING_SHA, 'missing or mutated fetch identity proof')
+    proof = json_bytes(proof_data)
+    require(proof.get('schema') == 1 and proof.get('purpose') == 'exact-original-apk-nonrecursive-bare-name-fetch',
+            'unqualified fetch proof scope')
+    require(proof.get('input_closure_sha256') == INPUT_CLOSURE_SHA and
+            proof.get('apk_executable_sha256') == APK_SHA and
+            proof.get('apk_tools_source_revision') == APK_SOURCE_REVISION and
+            proof.get('original_source_sha256') == FETCH_SOURCE_SHA and
+            proof.get('original_selector') == 'default-nonrecursive-exact-name-no-state' and
+            proof.get('metadata_reviews_sha256') == FETCH_REVIEWS,
+            'fetch proof source or independent disposition differs')
+    require(proof.get('repositories_sha256') == sha(REPOSITORIES), 'fetch proof repository configuration differs')
+    indexes = proof.get('indexes')
+    require(type(indexes) is dict and set(indexes) == set(INDEXES), 'fetch proof must cover both complete indexes')
+    counts = {'main':6122, 'community':22402}
+    for repo, item in indexes.items():
+        require(item.get('record_count') == counts[repo], 'fetch proof full-index record count differs')
+        archive = item.get('archive', {})
+        require((archive.get('bytes'),archive.get('sha256')) == INDEXES[repo], 'fetch proof archive differs from the guest index binding')
+        for kind, suffix in [('archive','APKINDEX.tar.gz'),('plaintext','APKINDEX'),('authentication_receipt','authentication.json')]:
+            row = item.get(kind, {})
+            require(set(row) == {'path','bytes','sha256'} and row['path'] == repo+'/'+suffix and
+                    type(row['bytes']) is int and 0 < row['bytes'] <= 16*1024**2 and
+                    type(row['sha256']) is str and re.fullmatch(r'[0-9a-f]{64}',row['sha256']),
+                    'fetch proof index member binding is incomplete')
+    require(proof.get('complete_index_record_count') == 28524 and proof.get('selected_package_count') == 40,
+            'fetch proof does not cover the reviewed full snapshot and selection')
+    packages = selection.get('packages')
+    bindings = proof.get('packages')
+    require(type(packages) is list and type(bindings) is list and len(packages) == len(bindings) == 40,
+            'fetch requires exactly the independently proved selection set')
+    selected = {p['name']:p for p in packages}
+    require(len(selected) == 40 and len({p.get('name') for p in bindings}) == 40 and
+            set(selected) == {p.get('name') for p in bindings}, 'fetch proof omitted, duplicated or changed a selected name')
+    actual = []
+    aliases = []
+    fields = ('name','version','architecture','repository','indexControlChecksum',
+              'archiveBytesFromMetadata','installedBytesFromMetadata')
+    for item in bindings:
+        name = item['name']
+        require(type(name) is str and SAFE.fullmatch(name), 'fetch name is unsafe')
+        candidates = item.get('direct_candidates')
+        require(type(candidates) is list and len(candidates) == 1, 'ambiguous or absent direct fetch candidate')
+        candidate = candidates[0]
+        expected = selected[name]
+        require(all(candidate.get(k) == expected.get(k) for k in fields), 'fetch candidate identity differs from the original solver: '+name)
+        require(candidate['architecture'] == 'aarch64' and candidate['repository'] in INDEXES and
+                SAFE.fullmatch(candidate['version']) and re.fullmatch(r'Q1[A-Za-z0-9+/]{27}=',candidate['indexControlChecksum']),
+                'fetch candidate architecture, version or control checksum is unqualified')
+        for key in ('archiveBytesFromMetadata','installedBytesFromMetadata'):
+            require(type(candidate[key]) is int and candidate[key] >= 0, 'fetch identity size must be an exact integer')
+        url = 'https://dl-cdn.alpinelinux.org/alpine/v3.25/'+candidate['repository']+'/aarch64/'+name+'-'+candidate['version']+'.apk'
+        require(candidate.get('downloadURL') == url and re.fullmatch(r'[0-9a-f]{64}',candidate.get('recordTextSHA256','')),
+                'fetch candidate URL or complete-record binding differs')
+        excluded = item.get('excluded_aliases')
+        require(type(excluded) is list, 'fetch alias inventory absent')
+        for alias in excluded:
+            other = alias.get('candidate', {})
+            # This exact observed plain alias is excluded by the pinned
+            # nonrecursive matcher. Provider priorities do not justify it.
+            require(name == 'nodejs' and alias.get('declared_token') == 'nodejs' and
+                    alias.get('exclusion') == 'original-query.c:738-different-actual-package-name' and
+                    other.get('name') == 'nodejs-current' and other.get('version') == '26.13.1-r2' and
+                    other.get('architecture') == 'aarch64' and other.get('repository') == 'community' and
+                    other.get('recordTextSHA256') == '2261cd5f6fe1521f14cba4d7e4528c1ad7ad21ac0faee811cfaf859ee7d5ba7a',
+                    'unqualified alias or selector scope in fetch proof')
+            aliases.append(alias)
+        actual.append(candidate)
+    require(len(aliases) == proof.get('ignored_alias_count') == 1, 'fetch proof alias inventory differs')
+    return dict(binding_sha256=sha(proof_data), input_closure_sha256=INPUT_CLOSURE_SHA,
+                metadata_reviews_sha256=FETCH_REVIEWS, original_apk_sha256=APK_SHA,
+                original_source_sha256=FETCH_SOURCE_SHA, selector=proof['original_selector'],
+                indexes=indexes, packages=sorted(actual,key=lambda p:p['name']), excluded_aliases=aliases,
+                original_solver_selection_sha256=sha(json.dumps(selection,sort_keys=True,allow_nan=False).encode()),
+                dependency_resolution_performed=False, payload_sha256='NOT_DOWNLOADED')
 
 
 def qualify_payloads(rows, root, selection):

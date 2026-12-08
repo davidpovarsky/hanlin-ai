@@ -1214,11 +1214,14 @@ extension HanlinLinuxUpstreamPOC {
         try await runCommand("apk-simulate", runtime: runtime)
         let simulatedDB = try await compatibilityCopy(runtime, guest: "/lib/apk/db/installed", label: "simulated-db", work: work, maximum: 65536)
         let simulatedWorld = try await compatibilityCopy(runtime, guest: "/etc/apk/world", label: "simulated-world", work: work, maximum: 65536)
+        let fetchRepositories = try await compatibilityCopy(runtime, guest: "/work/hanlin-compat/repositories", label: "fetch-repositories", work: work, maximum: 4096)
+        let fetchAPKConfig = try await compatibilityCopy(runtime, guest: "/work/hanlin-compat/apk.conf", label: "fetch-apk-config", work: work, maximum: 4096)
         let payloadBefore = try await command(runtime, "/bin/busybox find /work/hanlin-compat/payload -type f -print")
         try require(payloadBefore.0 == .exited(0) && payloadBefore.1.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
                     "payload files appeared before original solver admission")
         let fetch = try await compatibilityGate("fetch", values: ["indexes": try await compatibilityIndexes(runtime, stage: "before-fetch", work: work),
-            "files": ["simulated-db": simulatedDB, "simulated-world": simulatedWorld], "payload_files_before_fetch": [String]()],
+            "files": ["simulated-db": simulatedDB, "simulated-world": simulatedWorld,
+                      "fetch-repositories": fetchRepositories, "fetch-apk-config": fetchAPKConfig], "payload_files_before_fetch": [String]()],
             plan: plan, work: work, phaseHash: phaseHash)
         try addCommands(fetch)
         try await runCommand("apk-fetch", runtime: runtime)

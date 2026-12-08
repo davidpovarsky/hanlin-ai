@@ -17,6 +17,7 @@ import compatibility_driver as driver
 ROOT = Path(__file__).resolve().parent
 CATALOG = json.loads((ROOT/'compatibility/catalog.json').read_text())
 FIXTURES = json.loads((ROOT/'compatibility/fixtures.json').read_text())
+FETCH_PROOF = (ROOT/'compatibility/fetch-name-bindings.json').read_bytes()
 RUN = 'compatibility-control-only'
 
 
@@ -244,7 +245,23 @@ class EvidenceAdmissionTests(unittest.TestCase):
 
     def fetch_gate(self,query=None,simulate_exit=0):
         phase = dict(run_id=RUN,commands=list(c.fixed_commands(CATALOG).values()))
-        admission = driver.Admission(self.root,phase,CATALOG,FIXTURES,'1'*64,lambda:None)
+        # Small synthetic bytes exercise the real closed-file identity gate.
+        # No copy of the full real indexes, provider scan or solver is needed.
+        proof = json.loads(FETCH_PROOF)
+        metadata = self.root/'metadata';metadata.mkdir()
+        for repo,item in proof['indexes'].items():
+            for kind,row in item.items():
+                if kind == 'record_count': continue
+                data = (b'n'+repo.encode()) if kind == 'archive' else (kind+'-'+repo).encode()
+                path = metadata/row['path'];path.parent.mkdir(exist_ok=True);path.write_bytes(data)
+                row.update(bytes=len(data),sha256=c.sha(data))
+        closure = b'{"synthetic_control":true}\n'
+        (metadata/'closure-manifest.json').write_bytes(closure)
+        proof['input_closure_sha256'] = c.sha(closure)
+        proof_data = (json.dumps(proof,sort_keys=True)+'\n').encode()
+        for key,value in [('INPUT_ROOT',metadata),('INPUT_CLOSURE_SHA',c.sha(closure)),('FETCH_BINDING_SHA',c.sha(proof_data))]:
+            patch = mock.patch.object(c,key,value);patch.start();self.addCleanup(patch.stop)
+        admission = driver.Admission(self.root,phase,CATALOG,FIXTURES,'1'*64,lambda:None,proof_data)
         admission.done = ['cli','indexes']
         command_row(self.root,admission.commands['apk-installed-before'],json.dumps(initial_status_rows()).encode())
         command_row(self.root,admission.commands['apk-query'],json.dumps(query or solver_rows()).encode())
@@ -252,7 +269,9 @@ class EvidenceAdmissionTests(unittest.TestCase):
         row['shell_exit'] = simulate_exit;(self.root/'raw/apk-simulate.command.json').write_text(json.dumps(row))
         indexes = [file_row(self.root,'index-'+n,b'n'+n.encode(),c.GUEST+'/cache/APKINDEX.'+n+'.tar.gz') for n in ('main','community')]
         files = {'simulated-db':file_row(self.root,'simulated-db',(ROOT/'compatibility/installed-rootfs.db').read_bytes(),'/lib/apk/db/installed'),
-                 'simulated-world':file_row(self.root,'simulated-world',c.INITIAL_WORLD,'/etc/apk/world')}
+                 'simulated-world':file_row(self.root,'simulated-world',c.INITIAL_WORLD,'/etc/apk/world'),
+                 'fetch-repositories':file_row(self.root,'fetch-repositories',c.REPOSITORIES,c.GUEST+'/repositories'),
+                 'fetch-apk-config':file_row(self.root,'fetch-apk-config',b'',c.GUEST+'/apk.conf')}
         driver.save(self.root/'gates/fetch.request.json',dict(schema=1,stage='fetch',run_id=RUN,phase_spec_sha256='1'*64,indexes=indexes,
                                                            files=files,payload_files_before_fetch=[]))
         return admission,{n:(r['bytes'],r['sha256']) for n,r in zip(('main','community'),indexes)}
@@ -306,7 +325,111 @@ class EvidenceAdmissionTests(unittest.TestCase):
         self.assertEqual(result['request_sha256'],c.sha((self.root/'gates/fetch.request.json').read_bytes()))
         self.assertEqual(len(result['packages']),40)
         self.assertEqual([x['id'] for x in result['commands']],['apk-fetch','apk-verify','apk-simulate-local'])
+        argv = result['commands'][0]['argv'];names = argv[argv.index('--output')+2:]
+        self.assertEqual(names,sorted(p['name'] for p in result['packages']))
+        self.assertTrue(all(c.SAFE.fullmatch(n) and '=' not in n for n in names))
+        self.assertNotIn('--recursive',argv)
+        binding = (self.root/'receipts/fetch-name-binding.json').read_bytes()
+        self.assertEqual(result['fetch_name_binding_receipt_sha256'],c.sha(binding))
+        self.assertEqual(json.loads(binding)['run_id'],RUN)
+        self.assertEqual(json.loads(binding)['original_query_stdout_sha256'],c.sha((self.root/'raw/apk-query.stdout').read_bytes()))
+        for cid in ('apk-query','apk-simulate'):
+            self.assertEqual(admission.commands[cid]['argv'][-len(CATALOG['constraints']):],CATALOG['constraints'])
+        self.assertIn('--no-network',result['commands'][1]['argv'])
+        self.assertIn('--no-network',result['commands'][2]['argv'])
         with self.assertRaises(FileExistsError): driver.save(self.root/'gates/fetch.admission.json',result)
+
+    def test_fetch_identity_proof_is_required_and_byte_bound(self):
+        admission,expected = self.fetch_gate()
+        original = admission.fetch_proof
+        for value in (None,b'',original+b'\n',original.replace(b'nodejs-current',b'nodejs-changed')):
+            admission.fetch_proof = value
+            with self.subTest(value_type=type(value).__name__),mock.patch.object(c,'INDEXES',expected),self.assertRaisesRegex(RuntimeError,'proof'):
+                admission()
+            self.assertFalse((self.root/'gates/fetch.admission.json').exists())
+            self.assertNotIn('apk-fetch',admission.commands)
+
+    def test_fetch_identity_rejects_ambiguous_or_incomplete_names(self):
+        selection = c.qualify_solver(json.dumps(solver_rows()).encode(),CATALOG)
+        for variant in ('two-candidates','no-candidate','missing-binding','duplicate-binding','missing-selection','duplicate-selection'):
+            proof = json.loads(FETCH_PROOF);chosen = copy.deepcopy(selection)
+            if variant == 'two-candidates': proof['packages'][0]['direct_candidates'] *= 2
+            elif variant == 'no-candidate': proof['packages'][0]['direct_candidates'] = []
+            elif variant == 'missing-binding': proof['packages'].pop()
+            elif variant == 'duplicate-binding': proof['packages'][-1] = copy.deepcopy(proof['packages'][0])
+            elif variant == 'missing-selection': chosen['packages'].pop()
+            else: chosen['packages'][-1] = copy.deepcopy(chosen['packages'][0])
+            data = json.dumps(proof).encode()
+            with self.subTest(variant=variant),mock.patch.object(c,'FETCH_BINDING_SHA',c.sha(data)),self.assertRaises(RuntimeError):
+                c.qualify_fetch_names(chosen,data)
+
+    def test_fetch_identity_rejects_wrong_candidate_fields(self):
+        selection = c.qualify_solver(json.dumps(solver_rows()).encode(),CATALOG)
+        for field,value in [('version','changed'),('architecture','x86_64'),('repository','other'),
+                            ('indexControlChecksum','Q1unqualified'),('archiveBytesFromMetadata',1),
+                            ('installedBytesFromMetadata',1),('downloadURL','https://example.invalid/other.apk'),
+                            ('recordTextSHA256','')]:
+            proof = json.loads(FETCH_PROOF);proof['packages'][0]['direct_candidates'][0][field] = value
+            data = json.dumps(proof).encode()
+            with self.subTest(field=field),mock.patch.object(c,'FETCH_BINDING_SHA',c.sha(data)),self.assertRaises(RuntimeError):
+                c.qualify_fetch_names(selection,data)
+        proof = json.loads(FETCH_PROOF)
+        zero = next(p for p in proof['packages'] if p['name'] == 'pyc')['direct_candidates'][0]
+        zero['installedBytesFromMetadata'] = False
+        data = json.dumps(proof).encode()
+        with mock.patch.object(c,'FETCH_BINDING_SHA',c.sha(data)),self.assertRaises(RuntimeError):
+            c.qualify_fetch_names(selection,data)
+
+    def test_fetch_identity_rejects_unqualified_alias_or_source(self):
+        selection = c.qualify_solver(json.dumps(solver_rows()).encode(),CATALOG)
+        for variant in ('recursive','different-apk','missing-disposition','missing-alias','different-alias'):
+            proof = json.loads(FETCH_PROOF)
+            node = next(p for p in proof['packages'] if p['name'] == 'nodejs')
+            if variant == 'recursive': proof['original_selector'] = 'recursive'
+            elif variant == 'different-apk': proof['apk_executable_sha256'] = '0'*64
+            elif variant == 'missing-disposition': proof['metadata_reviews_sha256'].pop('zero-disposition/disposition.json')
+            elif variant == 'missing-alias': node['excluded_aliases'] = []
+            else: node['excluded_aliases'][0]['candidate']['name'] = 'nodejs'
+            data = json.dumps(proof).encode()
+            with self.subTest(variant=variant),mock.patch.object(c,'FETCH_BINDING_SHA',c.sha(data)),self.assertRaises(RuntimeError):
+                c.qualify_fetch_names(selection,data)
+
+    def test_fetch_rebinds_complete_index_and_authentication_bytes(self):
+        admission,expected = self.fetch_gate()
+        for name in ('main/APKINDEX','community/APKINDEX','main/APKINDEX.tar.gz',
+                     'community/APKINDEX.tar.gz','main/authentication.json','community/authentication.json',
+                     'closure-manifest.json'):
+            path = c.INPUT_ROOT/name;data = path.read_bytes();path.write_bytes(data+b'changed')
+            with self.subTest(path=name),mock.patch.object(c,'INDEXES',expected),self.assertRaises(RuntimeError): admission()
+            self.assertFalse((self.root/'gates/fetch.admission.json').exists())
+            self.assertNotIn('apk-fetch',admission.commands)
+            path.write_bytes(data)
+        path = c.INPUT_ROOT/'community/APKINDEX';path.unlink()
+        with mock.patch.object(c,'INDEXES',expected),self.assertRaises(FileNotFoundError): admission()
+        self.assertFalse((self.root/'gates/fetch.admission.json').exists())
+
+    def test_fetch_requires_fresh_repository_and_config_captures(self):
+        admission,expected = self.fetch_gate()
+        path = self.root/'gates/fetch.request.json';original = json.loads(path.read_bytes())
+        for label,data in [('fetch-repositories',b'v2 https://example.invalid/other\n'),('fetch-apk-config',b'allow-untrusted\n')]:
+            absent = copy.deepcopy(original);absent['files'].pop(label);path.write_text(json.dumps(absent))
+            with self.subTest(label=label,case='absent'),mock.patch.object(c,'INDEXES',expected),self.assertRaises(KeyError): admission()
+            changed = copy.deepcopy(original)
+            changed['files'][label] = file_row(self.root,'changed-'+label,data,original['files'][label]['guest_path'])
+            path.write_text(json.dumps(changed))
+            with self.subTest(label=label,case='changed'),mock.patch.object(c,'INDEXES',expected),self.assertRaises(RuntimeError): admission()
+            self.assertFalse((self.root/'gates/fetch.admission.json').exists())
+            self.assertNotIn('apk-fetch',admission.commands)
+
+    def test_fetch_configuration_captures_precede_existing_gate(self):
+        swift = (ROOT/'Sources/HanlinLinuxUpstreamPOC/main.swift').read_text()
+        body = swift.split('let simulatedDB =',1)[1].split('try addCommands(fetch)',1)[0]
+        gate = body.index('let fetch = try await compatibilityGate("fetch"')
+        for variable,guest,label in [('fetchRepositories','repositories','fetch-repositories'),('fetchAPKConfig','apk.conf','fetch-apk-config')]:
+            line = 'let '+variable+' = try await compatibilityCopy(runtime, guest: "/work/hanlin-compat/'+guest+'", label: "'+label+'", work: work, maximum: 4096)'
+            self.assertEqual(body.count(line),1)
+            self.assertLess(body.index(line),gate)
+            self.assertIn('"'+label+'": '+variable,body[gate:])
 
     def test_cancellation_never_produces_later_admission(self):
         admission,expected = self.fetch_gate();admission.cancel = lambda:'SIGTERM'

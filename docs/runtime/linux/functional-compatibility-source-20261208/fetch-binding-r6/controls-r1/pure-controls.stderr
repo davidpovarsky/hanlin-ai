@@ -1,0 +1,16 @@
+test_fetch_identity_proof_is_required_and_byte_bound (test_compatibility.EvidenceAdmissionTests.test_fetch_identity_proof_is_required_and_byte_bound) ... ok
+test_fetch_identity_rejects_ambiguous_or_incomplete_names (test_compatibility.EvidenceAdmissionTests.test_fetch_identity_rejects_ambiguous_or_incomplete_names) ... ok
+test_fetch_identity_rejects_wrong_candidate_fields (test_compatibility.EvidenceAdmissionTests.test_fetch_identity_rejects_wrong_candidate_fields) ... ok
+test_fetch_identity_rejects_unqualified_alias_or_source (test_compatibility.EvidenceAdmissionTests.test_fetch_identity_rejects_unqualified_alias_or_source) ... ok
+test_fetch_rebinds_complete_index_and_authentication_bytes (test_compatibility.EvidenceAdmissionTests.test_fetch_rebinds_complete_index_and_authentication_bytes) ... ok
+test_fetch_requires_fresh_repository_and_config_captures (test_compatibility.EvidenceAdmissionTests.test_fetch_requires_fresh_repository_and_config_captures) ... ok
+test_fetch_configuration_captures_precede_existing_gate (test_compatibility.EvidenceAdmissionTests.test_fetch_configuration_captures_precede_existing_gate) ... ok
+test_successful_admission_is_bound_once_to_actual_request (test_compatibility.EvidenceAdmissionTests.test_successful_admission_is_bound_once_to_actual_request) ... ok
+test_generated_phase_matches_swift_fixed_command_shape (test_compatibility.FinalOutcomeTests.test_generated_phase_matches_swift_fixed_command_shape) ... ok
+test_frozen_spec_rejects_wrong_producer_receipt_guard_and_source_bytes (test_compatibility.FinalOutcomeTests.test_frozen_spec_rejects_wrong_producer_receipt_guard_and_source_bytes) ... ok
+test_shared_guard_and_original_canonical_modes_remain_byte_exact (test_compatibility.FinalOutcomeTests.test_shared_guard_and_original_canonical_modes_remain_byte_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.072s
+
+OK

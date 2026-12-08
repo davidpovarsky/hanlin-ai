@@ -1,0 +1,44 @@
+{
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_compatibility.EvidenceAdmissionTests.test_fetch_identity_proof_is_required_and_byte_bound",
+    "test_compatibility.EvidenceAdmissionTests.test_fetch_identity_rejects_ambiguous_or_incomplete_names",
+    "test_compatibility.EvidenceAdmissionTests.test_fetch_identity_rejects_wrong_candidate_fields",
+    "test_compatibility.EvidenceAdmissionTests.test_fetch_identity_rejects_unqualified_alias_or_source",
+    "test_compatibility.EvidenceAdmissionTests.test_fetch_rebinds_complete_index_and_authentication_bytes",
+    "test_compatibility.EvidenceAdmissionTests.test_fetch_requires_fresh_repository_and_config_captures",
+    "test_compatibility.EvidenceAdmissionTests.test_fetch_configuration_captures_precede_existing_gate",
+    "test_compatibility.EvidenceAdmissionTests.test_successful_admission_is_bound_once_to_actual_request",
+    "test_compatibility.FinalOutcomeTests.test_generated_phase_matches_swift_fixed_command_shape",
+    "test_compatibility.FinalOutcomeTests.test_frozen_spec_rejects_wrong_producer_receipt_guard_and_source_bytes",
+    "test_compatibility.FinalOutcomeTests.test_shared_guard_and_original_canonical_modes_remain_byte_exact"
+  ],
+  "compilerOrGuestOrNetworkOrPackageExecution": false,
+  "cwd": "/workspace/scratch/0eb5500e7ead/compatibility-source",
+  "finishedUTC": "2026-12-08T19:41:30.682087+00:00",
+  "fullSuiteRun": false,
+  "requestedMethods": 11,
+  "returncode": 0,
+  "seconds": 0.2311081659863703,
+  "sourceSHA256": {
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "4b800f1f7921b6704e15d0a8a4b7a9d05a8a8b283530ee91c502e2d5037f42f0",
+    "compatibility/fetch-name-bindings.json": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6",
+    "compatibility_contract.py": "01c5b31085a1cd61aa692e9388507e44bf2e8739c1de7e193ed8b40cbc6ef4f9",
+    "compatibility_driver.py": "00433f31ec9939450d5f7456c60f2779ef8a6b10ba02174244108187238f3eb2",
+    "test_compatibility.py": "b110827b28eb9ba48cadd96919f173fb5b1909a4c62ffdde17ff6596bdc73599"
+  },
+  "startedUTC": "2026-12-08T19:41:30.450981+00:00",
+  "streams": {
+    "stderr": {
+      "bytes": 1923,
+      "sha256": "a7f285c6643cebe78d7cb7438b9b2ae2abd3d28cf20c06482f307625d6b74506"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "firstWholeEvidenceCheck": {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "file": "docs/runtime/linux/functional-compatibility-source-20261208/fetch-binding-r6/source.diff",
+    "reportedLines": [
+      46,
+      47,
+      146,
+      147,
+      151,
+      152,
+      175,
+      241,
+      242,
+      244,
+      296
+    ],
+    "scope": "The raw git patch contains original single-space blank context lines; no runtime source line was reported. No commit had been created.",
+    "sentinelRequest": "hreq_f86ddd69524641ca",
+    "status": "REJECTED_TRAILING_WHITESPACE_IN_VERBATIM_PATCH_CONTEXT"
+  },
+  "rawPatchPreserved": true,
+  "rawPatchSHA256": "839339f87db7d0c57272f25e752a9542c583d6a4c88c99a564bfce2b1aeceef6",
+  "recordedUTC": "2026-12-08T19:45:41.080930+00:00",
+  "schema": 1,
+  "sourceScopedCheck": {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      "Scripts/Runtime/linux-poc"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "testOrNativeExecutionRepeated": false
+}
