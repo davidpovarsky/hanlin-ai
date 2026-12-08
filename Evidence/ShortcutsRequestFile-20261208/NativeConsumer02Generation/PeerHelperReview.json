@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "at": "2026-12-08T09:47:01.903038+00:00",
+  "reviewer": "/root/shortcuts_source",
+  "scope": "Source-only semantic PBX framework identity helper and authored synthetic assertions; no commands/tests/native rerun",
+  "status": "NO_BLOCKING_SOURCE_FINDING_IN_REVIEWED_SCOPE",
+  "inputs": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-consumer-framework02-semantic-reference-source01/pbx_framework_identity.py",
+      "bytes": 5951,
+      "sha256": "1b4c1e2f5dba70882b381fd28dad55db96cfea2f6f3177541c56dd9dbefe5d3c"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native11-consumer-framework02-semantic-reference-source01/test_pbx_framework_identity.py",
+      "bytes": 4914,
+      "sha256": "685a6b7444207ff702b793332de6f938ee088126c3b2a308cd68ac485b937908"
+    }
+  ],
+  "findings": [
+    "PBXProject/mainGroup is required; one matching wrapper.framework reference is resolved through supported sourceTree/group ancestry with cycle and multiple-parent rejection. Group names remain display labels; only path participates.",
+    "The final normalized path must equal the exact expected producer framework, not an equivalent-byte sibling or escaped destination. Strict filesystem resolution and per-file regular/non-symlink, size/mode/hash checks retain identity.",
+    "Expected regular-file set equality and symlink rejection are separate from PBX spelling. The caller still owns frozen producer tree/resource and link/embed/signing assertions; this helper alone is not full project or Mach-O qualification.",
+    "Tests clearly label their bytes synthetic; wrong existing targets with equal bytes, tamper, aliases, ancestry ambiguity and unsupported dynamic sourceTree are meaningful negative cases. No repeat was run by this reviewer."
+  ],
+  "acceptanceLimits": [
+    "Actual generation82fa remains FAILED under its original absolute-substring assertion.",
+    "A separately admitted read-only application of this helper to actual Apple plutil output must preserve original source/three-file/producer/closure receipts before any acceptance change.",
+    "This review does not approve a build, install, runtime or source59 mutation."
+  ]
+}

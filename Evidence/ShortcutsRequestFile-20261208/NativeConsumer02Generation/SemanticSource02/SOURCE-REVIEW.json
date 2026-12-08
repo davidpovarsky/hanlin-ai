@@ -1,0 +1,64 @@
+{
+  "recordedAtUTC": "2026-12-08T09:52:00.288350+00:00",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "files": [
+    {
+      "name": "ACTUAL-GENERATION-BINDING.json",
+      "sha256": "62ca7452237d3b5359f3b7853f163e454aff50e3c91edf7f3ea09c79a3ec7b30",
+      "bytes": 2848,
+      "mode": 420
+    },
+    {
+      "name": "PLAN.json",
+      "sha256": "c91d3e1d317c705321fe7ee58ca0e683fd5faa209ecc13a55a16acccea2ba0b5",
+      "bytes": 4587,
+      "mode": 420
+    },
+    {
+      "name": "PROJECT-ROOT-BINDING.patch",
+      "sha256": "5b3a97e8e445655eb48cc1df9edfae2dfa076773006939ccacdc643527bd8266",
+      "bytes": 1468,
+      "mode": 420
+    },
+    {
+      "name": "PURE-GUARD-TESTS.json",
+      "sha256": "660a9d217980dea41000305bd2a744d3f2aa1fe04c824928d78aec251daf3cf8",
+      "bytes": 583,
+      "mode": 420
+    },
+    {
+      "name": "PURE-GUARD-TESTS.log",
+      "sha256": "ac774c6d7bc967190855c9c5397e9ff2126efc0ecc8a63ef671eb4db1290cc8e",
+      "bytes": 1210,
+      "mode": 420
+    },
+    {
+      "name": "QUALIFICATION-CONFIG.json",
+      "sha256": "4a49834eabc9432fe1535066a066a9a34641eab07089383637c027892d789907",
+      "bytes": 2509,
+      "mode": 420
+    },
+    {
+      "name": "pbx_framework_identity.py",
+      "sha256": "1b4c1e2f5dba70882b381fd28dad55db96cfea2f6f3177541c56dd9dbefe5d3c",
+      "bytes": 5951,
+      "mode": 420
+    },
+    {
+      "name": "qualify_existing_generation.py",
+      "sha256": "2007af4bd52852c6cd78a87c12ab84497a98319a884ecd953ab7d3c58edfdce7",
+      "bytes": 24024,
+      "mode": 420
+    },
+    {
+      "name": "test_pbx_framework_identity.py",
+      "sha256": "685a6b7444207ff702b793332de6f938ee088126c3b2a308cd68ac485b937908",
+      "bytes": 4914,
+      "mode": 420
+    }
+  ],
+  "reverseToPredecessorExact": true,
+  "helperExactPrefix": true,
+  "ASTParseOnly": true,
+  "MacActions": 0
+}

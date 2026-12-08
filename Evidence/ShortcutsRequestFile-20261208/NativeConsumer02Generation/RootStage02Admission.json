@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "atUTC": "2026-12-08T09:29:42.399294+00:00",
+  "owner": "/root",
+  "conversationId": "conv-3be487f363704f81bcec61339386b15f",
+  "decision": "ADMIT_ONE_REVIEWED_STAGE02_THEN_SEPARATE_CONDITIONAL_ORIGINAL_GENERATION",
+  "priorAdmissionSHA256": "04fe954d64b000a9f800fa51bec0fb49b549eb2da2f2dc5ec47a82e1070e3679",
+  "priorAttempt": "FAILED_SECOND_RESOURCE_PROBE_4S_BEFORE_WRITES_PRESERVED",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "sourcePublication": "d5172ee214550ba6fcc14c21b5c060f940f4225c",
+  "wrapperSHA256": "43be80c682fa81966e7bedce59b2473f28f53a0a47e39cb1763f7841f91dfbfc",
+  "singleReceiptPathDeltaExactReverse": true,
+  "packetSHA256": "9eb0cf1758a42418735044210bec503b9fd61aed4b8b67cbdbab5c20eefc5f14",
+  "noPacketReuploadNeeded": true,
+  "fixtureSHA256": "db280b7704ccdbad360944a6eba610f69f8fb7a1052f83456efde3d2e67be455",
+  "configSHA256": "7e03ea8494f4a759f37c9641dc09b6fdf2189aa73df0edde9716f3dd8d627464",
+  "controllerSHA256": "d86ddce5c8ac09c1ee622deb4159bb5cfa48db12d5735a4cadca4ab34770345c",
+  "sourcePayloadsPreviouslyRootVerified": 185,
+  "sourcePayloadBytes": 1933014,
+  "liveRootReadback": {
+    "at": "2026-12-08T09:29:15.882943+00:00",
+    "shareRows": [
+      {
+        "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/CONSUMER-FRAMEWORK02-STAGE01.json",
+        "bytes": 7760,
+        "sha256": "7f6abdaeaa3488284429d888d87e319a5a1e87f0c3652d223e664300a70cfb71"
+      },
+      {
+        "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/CONSUMER-FRAMEWORK02-STAGE01-CLOSURE.json",
+        "bytes": 2262,
+        "sha256": "8d0a0f3746c7d7884667f7d3779978c544c79a6024c5b965a06e8ef1b2f9df55"
+      },
+      {
+        "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/CONSUMER-FRAMEWORK02-STAGE01-RESOURCE-DIAGNOSTIC.json",
+        "bytes": 3390,
+        "sha256": "db774820f15b20832a9a794837151cc5077f4b60607eaf65462542df6ab920a9"
+      },
+      {
+        "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/CONSUMER-FRAMEWORK02-STAGE01-DIAGNOSTIC-CLOSURE.json",
+        "bytes": 1160,
+        "sha256": "09d58abf67839ebdce0b344d29822cdecf99cb9c6b1278cf94df0270d79b22df"
+      }
+    ],
+    "shareClosure": [
+      {
+        "kind": "pid",
+        "id": 35477,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 36741,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 36742,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 35477,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 36741,
+        "state": "ABSENT_ESRCH"
+      }
+    ],
+    "shareConsumerAbsent": true,
+    "packetSHA256": "9eb0cf1758a42418735044210bec503b9fd61aed4b8b67cbdbab5c20eefc5f14"
+  },
+  "sameBoundDiagnosticSHA256": "db774820f15b20832a9a794837151cc5077f4b60607eaf65462542df6ab920a9",
+  "oneDiagnosticExit": 0,
+  "oneDiagnosticElapsedSeconds": 0.506317416,
+  "historicalTimeoutCause": "UNPROVEN",
+  "guardChanges": [],
+  "peerFloorBytes": 1342177280,
+  "peerLedgerSHA256": "5c928ce2cd25ac9691650c59145ab2d69eed80cd9683603e1cf115232b715a29",
+  "combinedStageGenerationBytes": 33554432,
+  "stageBytes": 16777216,
+  "generationBytes": 16777216,
+  "absoluteParentBytes": 4294967296,
+  "osMarginBytes": 4294967296,
+  "minimumRAMBytes": 2684354560,
+  "ownRSSMaxBytes": 2147483648,
+  "swapGrowthMaxBytes": 67108864,
+  "probeSeconds": 4,
+  "sourceSeconds": 30,
+  "outerSeconds": 45,
+  "generationSeconds": 30,
+  "nativeBuildSigningRuntimeAuthorized": false,
+  "futureBuildAllocated": false,
+  "conditions": [
+    "Refresh original inbox and paired original gates; add any newer committed peer growth.",
+    "One immutable stage02 only; preserve stage01 and diagnostic files.",
+    "Independently read actual stage02 PASS and PID/PGID closure before separate original generate01.",
+    "Before any build, review actual generation RESULT/runUUID/three files and activate a separate source-bound build configuration.",
+    "Failure or partial output requires physical-state reconciliation and new review; no automatic retry."
+  ],
+  "noNativeAcceptanceClaim": true
+}

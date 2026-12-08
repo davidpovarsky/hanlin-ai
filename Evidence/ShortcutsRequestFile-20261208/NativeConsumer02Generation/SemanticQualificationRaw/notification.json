@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_a769b3a7c09d\",\"type\":\"job_result\",\"source\":\"script_run@host_a7a5c99a2800101b\",\"severity\":\"info\",\"tool\":\"script_run\",\"host\":\"host_a7a5c99a2800101b\",\"status\":\"succeeded\",\"exit_code\":0,\"created_at\":1796723777.1483274,\"started_at\":\"2026-12-08T09:56:17.208011+00:00\",\"finished_at\":\"2026-12-08T09:56:19.068800+00:00\",\"duration_s\":1.86,\"error\":null,\"output_truncated\":false,\"timeout_s\":45,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"path\\\": \\\"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/GENERATION01-SEMANTIC-QUALIFICATION01.json\\\", \\\"sha256\\\": \\\"a24ec18b2bf752456318221500ca7209b6d045728998392cb77a20e5442dd45f\\\", \\\"status\\\": \\\"SEMANTIC_PROJECT_REFERENCE_QUALIFIED_ORIGINAL_FAILURE_RETAINED\\\", \\\"originalFailedResultUnchanged\\\": true, \\\"elapsedSeconds\\\": 1.783222291, \\\"error\\\": null}\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_a769b3a7c09d",
+      "type": "job_result",
+      "source": "script_run@host_a7a5c99a2800101b",
+      "severity": "info",
+      "tool": "script_run",
+      "host": "host_a7a5c99a2800101b",
+      "status": "succeeded",
+      "exit_code": 0,
+      "created_at": 1796723777.1483274,
+      "started_at": "2026-12-08T09:56:17.208011+00:00",
+      "finished_at": "2026-12-08T09:56:19.068800+00:00",
+      "duration_s": 1.86,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 45,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"path\": \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/GENERATION01-SEMANTIC-QUALIFICATION01.json\", \"sha256\": \"a24ec18b2bf752456318221500ca7209b6d045728998392cb77a20e5442dd45f\", \"status\": \"SEMANTIC_PROJECT_REFERENCE_QUALIFIED_ORIGINAL_FAILURE_RETAINED\", \"originalFailedResultUnchanged\": true, \"elapsedSeconds\": 1.783222291, \"error\": null}"
+    }
+  },
+  "isError": false
+}

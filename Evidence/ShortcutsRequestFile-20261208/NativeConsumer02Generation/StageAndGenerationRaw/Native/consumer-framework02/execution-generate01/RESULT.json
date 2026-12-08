@@ -1,0 +1,205 @@
+{
+  "attempt": "01",
+  "externalLookupIdentitySHA256": "dc7461387e59534b5a7af5abc5296ca17b38dee669f70811cb1a43495b78f5bd",
+  "sourceManifestSHA256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+  "cachedInputsUnchanged": true,
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "fixtureManifestSHA256": "db280b7704ccdbad360944a6eba610f69f8fb7a1052f83456efde3d2e67be455",
+  "phase": "generate",
+  "runUUID": "7055cb85-5b4b-497f-96e0-41ae33d10469",
+  "argv": [
+    "/opt/homebrew/bin/xcodegen",
+    "generate",
+    "--spec",
+    "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/fixture/host/project.yml",
+    "--project",
+    "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/fixture/host"
+  ],
+  "taskLocalEnvironment": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "SWIFTC_MAXIMUM_DETERMINISM": "1",
+    "NSUnbufferedIO": "YES"
+  },
+  "startedClock": 409158.820421,
+  "finishedAtUTC": "2026-12-08T09:32:51.653761+00:00",
+  "elapsedSeconds": 0.740946999983862,
+  "guardianExit": 0,
+  "guardianResult": {
+    "owner": "/root/miniapps_share",
+    "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+    "phase": "generate",
+    "runUUID": "7055cb85-5b4b-497f-96e0-41ae33d10469",
+    "guardianPID": 40502,
+    "parentPID": 40478,
+    "uid": 501,
+    "euid": 501,
+    "deadlineClock": 409188.820421,
+    "startClock": 409158.820421,
+    "signals": [],
+    "closureObservations": [
+      {
+        "state": "PRESENT",
+        "clock": 409158.852395,
+        "childReturnCode": null
+      },
+      {
+        "state": "ABSENT_ESRCH",
+        "clock": 409158.932809,
+        "childReturnCode": 0
+      }
+    ],
+    "status": "CHILD_FINISHED_GROUP_ABSENT",
+    "targetPID": 40503,
+    "targetPGID": 40503,
+    "childReturnCode": 0,
+    "groupState": "ABSENT_ESRCH",
+    "terminationReason": null,
+    "finalGroupState": "ABSENT_ESRCH",
+    "finishedAtUTC": "2026-12-08T09:32:51.025260+00:00",
+    "elapsedSeconds": 0.11244100000476465
+  },
+  "ownGroupObserved": "ABSENT_ESRCH",
+  "guardianGroupObserved": "ABSENT_ESRCH",
+  "privateSpecRemoved": true,
+  "metadataOnlyPreparation": false,
+  "metadataBaselineBytes": null,
+  "metadataIncrementCapBytes": null,
+  "metadataPostflightPassed": true,
+  "metadataPreparedInputsSHA256": null,
+  "metadataReusedCopyCount": null,
+  "projectOnlyGeneration": true,
+  "generationBaselineBytes": 697573376,
+  "generationIncrementCapBytes": 16777216,
+  "generationPreparationResultSHA256": "f307424877c7735dffa7ef9c6a8cc9e8236096c43177abcc152ce4611425d714",
+  "generationPreparedInputsSHA256": "09eee21552b9a2dbf0cef0887fd9ea0de657ea2ed4854206cff1fa99290d96cb",
+  "generationPostflightPassed": false,
+  "generatedProjectFiles": [
+    {
+      "path": "host/HanlinRequestFileLab.xcodeproj/project.pbxproj",
+      "bytes": 38834,
+      "sha256": "782aaa6da14c572edb99390c043285f6a10fde349cb8a3ae3ea1bc66bff40f32"
+    },
+    {
+      "path": "host/HanlinRequestFileLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "path": "host/HanlinRequestFileLab.xcodeproj/xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme",
+      "bytes": 4973,
+      "sha256": "dc271ed729458c9654929703b88f4f2fe9eb07421e21c8c24ac283dae88df2c0"
+    }
+  ],
+  "componentBuild": false,
+  "buildBaselineBytes": null,
+  "buildIncrementCapBytes": null,
+  "buildGenerationResultSHA256": null,
+  "buildProjectFiles": null,
+  "buildPostflightPassed": true,
+  "events": [
+    {
+      "event": "WATCHDOG_ARMED",
+      "runUUID": "7055cb85-5b4b-497f-96e0-41ae33d10469",
+      "atUTC": "2026-12-08T09:32:50.942843+00:00",
+      "clock": 409158.850581,
+      "deadlineClock": 409188.820421,
+      "guardianPID": 40502
+    },
+    {
+      "event": "OWN_CHILD_STARTED",
+      "runUUID": "7055cb85-5b4b-497f-96e0-41ae33d10469",
+      "atUTC": "2026-12-08T09:32:50.944694+00:00",
+      "clock": 409158.852317,
+      "pid": 40503,
+      "pgid": 40503
+    },
+    {
+      "event": "GUARDIAN_RESULT",
+      "runUUID": "7055cb85-5b4b-497f-96e0-41ae33d10469",
+      "atUTC": "2026-12-08T09:32:51.025271+00:00",
+      "clock": 409158.932865,
+      "report": {
+        "owner": "/root/miniapps_share",
+        "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+        "phase": "generate",
+        "runUUID": "7055cb85-5b4b-497f-96e0-41ae33d10469",
+        "guardianPID": 40502,
+        "parentPID": 40478,
+        "uid": 501,
+        "euid": 501,
+        "deadlineClock": 409188.820421,
+        "startClock": 409158.820421,
+        "signals": [],
+        "closureObservations": [
+          {
+            "state": "PRESENT",
+            "clock": 409158.852395,
+            "childReturnCode": null
+          },
+          {
+            "state": "ABSENT_ESRCH",
+            "clock": 409158.932809,
+            "childReturnCode": 0
+          }
+        ],
+        "status": "CHILD_FINISHED_GROUP_ABSENT",
+        "targetPID": 40503,
+        "targetPGID": 40503,
+        "childReturnCode": 0,
+        "groupState": "ABSENT_ESRCH",
+        "terminationReason": null,
+        "finalGroupState": "ABSENT_ESRCH",
+        "finishedAtUTC": "2026-12-08T09:32:51.025260+00:00",
+        "elapsedSeconds": 0.11244100000476465
+      }
+    }
+  ],
+  "resourceSamples": [
+    {
+      "utc": "2026-12-08T09:32:51.061491+00:00",
+      "ownAllocatedBytes": 697597952,
+      "ownFiles": 2588,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 7483707392,
+      "pressure": 1,
+      "swap": "total = 6144.00M  used = 4974.19M  free = 1169.81M  (encrypted)",
+      "swapouts": 23899228,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5739.\nPages active:                                 266739.\nPages inactive:                               268353.\nPages speculative:                              2794.\nPages throttled:                                   0.\nPages wired down:                             291407.\nPages purgeable:                                4164.\n\"Translation faults\":                    25072939899.\nPages copy-on-write:                       597659065.\nPages zero filled:                       15107536023.\nPages reactivated:                         976626246.\nPages purged:                               65038032.\nFile-backed pages:                            200539.\nAnonymous pages:                              337347.\nPages stored in compressor:                   524697.\nPages occupied by compressor:                 180016.\nDecompressions:                           1021477498.\nCompressions:                             1438075633.\nPageins:                                   809551701.\nPageouts:                                    3171373.\nSwapins:                                    19634205.\nSwapouts:                                   23899228.\n",
+      "uid": 501,
+      "uidProcesses": 1902,
+      "uidProcessLimit": 2666,
+      "uidProcessHeadroom": 764,
+      "ownGroupID": null,
+      "ownGroupRSSBytes": 0,
+      "ownGroupPIDs": [],
+      "availablePagesEstimateBytes": 4490723328,
+      "globalProcesses": 2137,
+      "globalProcessLimit": 4000,
+      "globalProcessHeadroom": 1863,
+      "observedOwnCompilerPIDs": [],
+      "observedOwnCompilerAndGroupRSSBytes": 0,
+      "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained."
+    }
+  ],
+  "errors": [
+    "Project generation postflight: AssertionError: "
+  ],
+  "originalSourceUnchanged": true,
+  "nativeTestsExecuted": 0,
+  "status": "PHASE_FAILED_OR_BLOCKED",
+  "consumerProductInputsUnchanged": true,
+  "producerOverallBuildAcceptedAsPASS": false,
+  "producedFrameworkInputSHA256": "a13b387265b4f966957bb8dcdfdbf98fe960a1be9a63e5fd6865e5b701b98a48",
+  "producerResultSHA256": "3a79027c320e1f351f65dd70a87a41d9db1be939ecf85dfdc4835153b5808eca",
+  "allocationRoot": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01",
+  "consumerProductRoots": [
+    "PackageFrameworks/HanlinRequestFileNativeHost.framework",
+    "HanlinScriptExtensions.swiftmodule",
+    "HanlinRequestFileNativeHost.swiftmodule",
+    "HanlinPlatform_HanlinScriptExtensions.bundle"
+  ],
+  "localSimulatorSigningRequested": false,
+  "freshProductionCompilePlanned": 0
+}
