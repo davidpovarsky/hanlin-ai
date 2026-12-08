@@ -1,0 +1,47 @@
+--- collect_build02_text_proof01.py
++++ collect_build02_text_proof02.py
+@@ -27,18 +27,23 @@
+  files=[]
+  for n,a in enumerate(argv[:-1]):
+   if a=='-filelist':
+-   p=Path(argv[n+1]);assert c/'xcode-derived' in p.parents
++   index=n+2 if argv[n+1]=='-Xlinker' else n+1
++   p=Path(argv[index]);assert c/'xcode-derived' in p.parents and p.is_file() and not p.is_symlink()
+    data=p.read_text()
+    objects=[]
+    for item in data.splitlines():
+     parts=shlex.split(item);assert len(parts)==1
+-    q=Path(parts[0]);assert c/'xcode-derived' in q.parents
+-    objects.append(str(q))
++    q=Path(parts[0])
++    is_owned=c/'xcode-derived' in q.parents
++    is_preview_stub=str(q)=='/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a'
++    assert is_owned or is_preview_stub
++    assert q.is_file() and not q.is_symlink()
++    objects.append({'path':str(q),'sha256':sha(q),'bytes':q.stat().st_size,'scope':'OWN_CONSUMER_OBJECT_OR_DEBUG_IMAGE' if is_owned else 'INSTALLED_XCODE_PREVIEW_EXECUTOR_ARCHIVE'})
+    files.append({'path':str(p),'sha256':sha(p),'objects':objects})
+  forbidden=[a for a in argv if any(x in a for x in ('RetainedOriginalDependencies','ReusedOriginalObjects','ReusedOriginalTargets','HanlinRichStateNativeHost'))]
+  assert not forbidden
+  links.append({'line':i+1,'argv':argv,'output':argv[argv.index('-o')+1],'fileLists':files,'forbiddenOriginalRawInputs':forbidden})
+-assert len(links)>=2
++assert len(links)==4
+ audit={'owner':'/root/miniapps_share','observedAtUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'resultSHA256':sha(result),'nativeLogSHA256':sha(log),'compileLists':compile_lists,'actualSwiftSourceFiles':compiled,'actualFreshProductionSwiftSourceCount':0,'actualHostAndWholeTestSwiftCount':4,'linkCommands':links,'scope':'Actual generated file lists plus compiler/link commands; no production source recompilation observed. Static link proof only; no test/device/runtime claim.'}
+ audit_path=c/'build02-product-review/SOURCE-COMPILE-LINK-REVIEW.json';data=(json.dumps(audit,indent=2)+'\n').encode()
+ with audit_path.open('xb') as f:f.write(data)
+@@ -54,6 +59,7 @@
+ native+=sorted(p for p in (c/'build02-product-review').iterdir() if p.is_file())
+ native+=[Path(x['path']) for x in product['linkMaps']]
+ native+=[Path(x['path']) for x in compile_lists]
++native+=[Path(x['path']) for link in links for x in link['fileLists']]
+ native+=[Path(product['xctestrun']['path'])]
+ rows=[];payload=[]
+ for p in native:
+@@ -67,7 +73,7 @@
+ for p in sorted((c/'execution-build02/Build.xcresult').rglob('*')):
+  if p.is_file():retained.append({'path':str(p),'bytes':p.stat().st_size,'mode':stat.S_IMODE(p.stat().st_mode),'sha256':sha(p)})
+ manifest={'schema':1,'owner':'/root/miniapps_share','sourceCommit':r['sourceCommit'],'runUUID':r['runUUID'],'buildResultSHA256':sha(result),'closureSHA256':sha(c/'BUILD02-INDEPENDENT-CLOSURE01.json'),'runtimeTests':0,'deviceActions':0,'files':rows,'fileCount':len(rows),'fileBytes':sum(x['bytes'] for x in rows),'binaryProductsTransferred':False,'originalXcresultRetainedNotTransferred':retained,'noDuplicateGenerationProof':'82fa/a24/3ff and three project files already preserved in b09; exact references retained in config/result only.'}
+-out=c/'build02-transfer01';out.mkdir(exist_ok=False)
++out=c/'build02-transfer02';out.mkdir(exist_ok=False)
+ mf=(json.dumps(manifest,indent=2)+'\n').encode();(out/'MANIFEST.json').write_bytes(mf)
+ packed=(json.dumps({'manifest':manifest,'files':payload},separators=(',',':'))+'\n').encode()
+ z=gzip.compress(packed,compresslevel=9,mtime=0);zp=out/'native-text-proof.json.gz';zp.write_bytes(z)

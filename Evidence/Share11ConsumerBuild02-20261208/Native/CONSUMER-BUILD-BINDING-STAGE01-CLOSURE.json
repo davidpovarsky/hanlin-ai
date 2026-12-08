@@ -1,0 +1,82 @@
+{
+  "observedAtUTC": "2026-12-08T10:22:23.432451+00:00",
+  "owner": "/root/miniapps_share",
+  "stageReceiptSHA256": "66bb1008c23b3e883f55872aab43e3e26a2bebdc01889b8bf2a14cbeee2dfe32",
+  "stageStatus": "SIX_CONTROLLER_FILES_STAGED_BUILD_AND_SIGNING_DISABLED",
+  "states": [
+    {
+      "kind": "PID",
+      "id": 82675,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 82675,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "signalsSent": [],
+  "sourceCopies": [
+    {
+      "name": "RUN_CONFIG.json",
+      "sha256": "7d793f15538f6949606143072e6166614c926c9ede54303ebdde76639d3011b9",
+      "bytes": 11849,
+      "mode": 420
+    },
+    {
+      "name": "owned_workers.py",
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "bytes": 7948,
+      "mode": 420
+    },
+    {
+      "name": "phase_guard.py",
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca",
+      "bytes": 7290,
+      "mode": 420
+    },
+    {
+      "name": "prepare_native.py",
+      "sha256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237",
+      "bytes": 8579,
+      "mode": 420
+    },
+    {
+      "name": "resource_probe.py",
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194",
+      "bytes": 2912,
+      "mode": 420
+    },
+    {
+      "name": "run_phase.py",
+      "sha256": "8984091c75cac6671a452d5a6a71ec1c8cdae7303226593541a81ad95c635bfe",
+      "bytes": 39758,
+      "mode": 420
+    }
+  ],
+  "finalBoundReceiptHashes": {
+    "execution-generate01/RESULT.json": "82faf5b625fa9739e9144c2a1e2e51a94bdbbaa85767ba6c48c44b3ced89257c",
+    "GENERATION01-SEMANTIC-QUALIFICATION01.json": "a24ec18b2bf752456318221500ca7209b6d045728998392cb77a20e5442dd45f",
+    "GENERATION01-SEMANTIC-QUALIFICATION01-CLOSURE.json": "3ff3679c5b34f337970c9aa84509cba9346f517d1651dc9449b16d97dfc4d60b"
+  },
+  "generatedFiles": [
+    {
+      "path": "host/HanlinRequestFileLab.xcodeproj/project.pbxproj",
+      "bytes": 38834,
+      "sha256": "782aaa6da14c572edb99390c043285f6a10fde349cb8a3ae3ea1bc66bff40f32"
+    },
+    {
+      "path": "host/HanlinRequestFileLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "path": "host/HanlinRequestFileLab.xcodeproj/xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme",
+      "bytes": 4973,
+      "sha256": "dc271ed729458c9654929703b88f4f2fe9eb07421e21c8c24ac283dae88df2c0"
+    }
+  ],
+  "allBuildSignGenerateRuntimeFlagsFalse": true,
+  "consumerBuild02Exists": false,
+  "consumerDerivedDataExists": false
+}

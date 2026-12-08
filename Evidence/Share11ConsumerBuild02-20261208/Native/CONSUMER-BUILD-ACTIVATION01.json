@@ -1,0 +1,31 @@
+{
+  "owner": "/root/miniapps_share",
+  "scope": "ONE_OWN_CONFIG_COMPARE_AND_ATOMIC_REPLACE_NO_NATIVE_EXECUTION",
+  "startedAtUTC": "2026-12-08T10:38:43.289739+00:00",
+  "controllerPID": 91220,
+  "controllerPGID": 91220,
+  "rootAdmissionSHA256": "920dd5d5fe702f848244dc4b204629511df34265104b8c8983c26800b610510f",
+  "peerLedgerReference": "msg-cba26ff0d8b446138ce217337bab53a2 + msg-ab1bd50547a84ff7a7faae96485dbdaf",
+  "peerReserveBytes": 4563402752,
+  "metadataIncrementBytes": 16777216,
+  "installed": false,
+  "nativeBuildStarted": false,
+  "generatorStarted": false,
+  "signingStarted": false,
+  "runtimeTestsExecuted": 0,
+  "deviceAction": false,
+  "status": "ACTIVATION_REFUSED_OR_PARTIAL_NO_NATIVE_EXECUTION",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_45bc7669f56f4c0d8d436adbc958c122/script.py\", line 80, in <module>\n    assert verify_boundary(CFG['originalConfigSHA256'])\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_45bc7669f56f4c0d8d436adbc958c122/script.py\", line 53, in verify_boundary\n    assert {p.name for p in target.parent.iterdir()}=={r['name'] for r in stage['sourceCopies']}\nAssertionError\n",
+  "finishedAtUTC": "2026-12-08T10:38:43.304365+00:00",
+  "elapsedSeconds": 0.014639,
+  "originalConfigSHA256": "7d793f15538f6949606143072e6166614c926c9ede54303ebdde76639d3011b9",
+  "activatedConfigSHA256": "a7a5c5a08909cde6d3e18473defe7593a268fcf1f52fdeec8412f37f1ab290e7",
+  "admissionDirectoryExists": false,
+  "newAdmissionAllocatedBytes": 0,
+  "currentConfigSHA256": "7d793f15538f6949606143072e6166614c926c9ede54303ebdde76639d3011b9",
+  "finalBoundReceiptHashes": {
+    "execution-generate01/RESULT.json": "82faf5b625fa9739e9144c2a1e2e51a94bdbbaa85767ba6c48c44b3ced89257c",
+    "GENERATION01-SEMANTIC-QUALIFICATION01.json": "a24ec18b2bf752456318221500ca7209b6d045728998392cb77a20e5442dd45f",
+    "GENERATION01-SEMANTIC-QUALIFICATION01-CLOSURE.json": "3ff3679c5b34f337970c9aa84509cba9346f517d1651dc9449b16d97dfc4d60b"
+  }
+}

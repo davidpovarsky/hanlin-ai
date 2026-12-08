@@ -1,0 +1,1435 @@
+{
+  "schema": 1,
+  "utc": "2026-12-08T10:56:39.711540+00:00",
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "sourceResultSHA256": "598533cdf5b97229d0dde7b5d26d5973a870259bdae4d8c56cf541df944f2d8f",
+  "sourceGenerationSHA256": "82faf5b625fa9739e9144c2a1e2e51a94bdbbaa85767ba6c48c44b3ced89257c",
+  "sourceGenerationRunUUID": "7055cb85-5b4b-497f-96e0-41ae33d10469",
+  "nativeLogSHA256": "aa2cddcfd1e45778074291381ac67ccf79230c30b70768f97a87cb3bb799f6b3",
+  "productRoot": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products",
+  "productFiles": [
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost",
+      "bytes": 82861248,
+      "mode": 493,
+      "sha256": "422725a87ef4946dbbae676c98eb3db8f75da778d6f9cfd591b2ced8e95a243f"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework/Info.plist",
+      "bytes": 788,
+      "mode": 420,
+      "sha256": "f156d6c0a49165ae1591a802b178589a5288211b97c5bdae0943c1d1adaf04ca"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework/_CodeSignature/CodeResources",
+      "bytes": 1798,
+      "mode": 420,
+      "sha256": "3b74293ec6eddbc8f349e7fba74b502ebaa872a9e6a9c2a04a58dc317da47d62"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Info.plist",
+      "bytes": 905,
+      "mode": 420,
+      "sha256": "7b3ac268e902a44aa3731695665c3f7cd6134ae6e579b2f986fed9e06ca61992"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Testing",
+      "bytes": 7094480,
+      "mode": 493,
+      "sha256": "7e6ce52b24b132d28088e8ebb9c5d623c378ed5262584fbf74aa40bf8c361f6e"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/_CodeSignature/CodeResources",
+      "bytes": 4780,
+      "mode": 420,
+      "sha256": "4de2e4102665205a7f426682c28255202263a92e7e295458a5c546ed56c49f55"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/version.plist",
+      "bytes": 516,
+      "mode": 420,
+      "sha256": "182d328f97561006f6202248484f977310b5c75a18184bd761035ecc12139491"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework/Info.plist",
+      "bytes": 947,
+      "mode": 420,
+      "sha256": "023a5ddb177f2bb3be5e727e174ad3a5c10ace4c568adc7a9d58dbc3c7b39bb3"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework/XCTAutomationSupport",
+      "bytes": 1535504,
+      "mode": 493,
+      "sha256": "e18b502e3c71fe896f7e83e444920de9696a2169cf0373511776e65c67e7b5fb"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework/_CodeSignature/CodeResources",
+      "bytes": 2018,
+      "mode": 420,
+      "sha256": "3912da2d37dd7c435f3ed097f93981c86984a17bafae7d26be5f5b666e9c09a8"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework/version.plist",
+      "bytes": 517,
+      "mode": 420,
+      "sha256": "7c99bd63bb98fe041af1e578507255b2f0f9bcc0c26b23540a18a54e05a5629e"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Info.plist",
+      "bytes": 869,
+      "mode": 420,
+      "sha256": "c3c87ea592b649711508bf18e29397d7f99fb4bae4fc140bdb521dd2e91cca0d"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/XCTest",
+      "bytes": 207504,
+      "mode": 493,
+      "sha256": "554b036dae70edafc34eacfbea12b5c12dc1bb4e99a6f52a18407e445996fc21"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/_CodeSignature/CodeResources",
+      "bytes": 17362,
+      "mode": 420,
+      "sha256": "52a91ee205bb9167ff79f0a2726b0eb42b97b4928ef594ca1c59aac853e70417"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/version.plist",
+      "bytes": 517,
+      "mode": 420,
+      "sha256": "7c99bd63bb98fe041af1e578507255b2f0f9bcc0c26b23540a18a54e05a5629e"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework/Info.plist",
+      "bytes": 877,
+      "mode": 420,
+      "sha256": "1e9589089a4afbe19b58d4cc2620ca04b19515dc25092bc4f95cd1b727d7d644"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework/XCTestCore",
+      "bytes": 4406032,
+      "mode": 493,
+      "sha256": "6ebbdf8f5ee8e877e61d4df151a72f96f83698c4f5aec89e80dc6a74b75347d7"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework/_CodeSignature/CodeResources",
+      "bytes": 2018,
+      "mode": 420,
+      "sha256": "11acd3ebbb625bda0191a8e5946f3e6de35c4b3024500ab4b0ac69a365d1f6a9"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework/version.plist",
+      "bytes": 517,
+      "mode": 420,
+      "sha256": "7c99bd63bb98fe041af1e578507255b2f0f9bcc0c26b23540a18a54e05a5629e"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestSupport.framework/Info.plist",
+      "bytes": 883,
+      "mode": 420,
+      "sha256": "a7037a37da85150ede70d4b69b216253a98080a4497da567fe86270646c1f408"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestSupport.framework/XCTestSupport",
+      "bytes": 300816,
+      "mode": 493,
+      "sha256": "7ffabe570e2e1f645da5f25d6b65c0810264df3d25f616ed2e112d07e5e5e906"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestSupport.framework/_CodeSignature/CodeResources",
+      "bytes": 2018,
+      "mode": 420,
+      "sha256": "ff121f847505817b7d9235428cc02a88a45b9629d5e6743c39c44392f6556539"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestSupport.framework/version.plist",
+      "bytes": 517,
+      "mode": 420,
+      "sha256": "7c99bd63bb98fe041af1e578507255b2f0f9bcc0c26b23540a18a54e05a5629e"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Info.plist",
+      "bytes": 885,
+      "mode": 420,
+      "sha256": "4a8dbd00dc38294605e21f5cec1daa918dd0d0e96a04d95c95bd8c37d6825069"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/XCUIAutomation",
+      "bytes": 3620384,
+      "mode": 493,
+      "sha256": "1c8a198a8dd1f8c1b133a1140532ffb22c84c5c0af1973496e99ac3ea4709224"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/_CodeSignature/CodeResources",
+      "bytes": 10084,
+      "mode": 420,
+      "sha256": "fbad026d0969d5252e040c98297062708e388e446ff32134c664c48fc4b4f058"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/version.plist",
+      "bytes": 517,
+      "mode": 420,
+      "sha256": "7c99bd63bb98fe041af1e578507255b2f0f9bcc0c26b23540a18a54e05a5629e"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework/Info.plist",
+      "bytes": 938,
+      "mode": 420,
+      "sha256": "be8ad629d03e3c0db02ac23e8228ada1103bdf938a99cf85ea5f2eb0156b2aaa"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework/_CodeSignature/CodeResources",
+      "bytes": 3382,
+      "mode": 420,
+      "sha256": "11c2f07567d9ad66a0550e68163c83383c353fb47a51605375f11e896f20e096"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework/_Testing_Foundation",
+      "bytes": 237056,
+      "mode": 493,
+      "sha256": "a974f8c0d3a8f06ab3fc8f1289518f4d238954ae8caee84b3648ff4a3f4c83e7"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework/version.plist",
+      "bytes": 516,
+      "mode": 420,
+      "sha256": "182d328f97561006f6202248484f977310b5c75a18184bd761035ecc12139491"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestBundleInject.dylib",
+      "bytes": 140496,
+      "mode": 493,
+      "sha256": "7f03d7fcdc70d1506622815b5ae81b9fff7a4cf4f7cae41c8f47592e8ff5eb5b"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestSwiftSupport.dylib",
+      "bytes": 2153680,
+      "mode": 493,
+      "sha256": "a0400b0cb934d90672deb7d66c9ce49792d2ebb8f8deabb3526e3c4c5240c13b"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/lib_TestingInterop.dylib",
+      "bytes": 137968,
+      "mode": 493,
+      "sha256": "b743d9516ac465a67256b6ffb45a2d4109a3dc00b8d5e5517b47038d231583d1"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/HanlinAppManifest.schema.json",
+      "bytes": 26766,
+      "mode": 420,
+      "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+      "bytes": 702,
+      "mode": 420,
+      "sha256": "e3649c6082a53a6cf85bc5931a10cf0c552d2147e3984ee6638374950c1417b6"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+      "bytes": 696,
+      "mode": 420,
+      "sha256": "79f05b3c5b3360b9608098cd924697dec7fe5fb45cbcc8c2e89d746e115ecfa0"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/production-compiler-profile.json",
+      "bytes": 629,
+      "mode": 420,
+      "sha256": "2414111ee7934e21fae37895e81bdd955290183ec3c2da4cf3c62d6f489ab057"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinExpoWidgetInteractions.js",
+      "bytes": 3936,
+      "mode": 420,
+      "sha256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinScriptingPackage.schema.json",
+      "bytes": 839,
+      "mode": 420,
+      "sha256": "eb88c4fa7a1708f3af0eb7a81e58b1e23fcd65a1ad61f257f21c60409c08bf23"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+      "bytes": 698,
+      "mode": 420,
+      "sha256": "9bc7a15dbd88e081d3a49da614cf02766f56fad495cc053c33862bb70a1ca25f"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/ExpoWidgets.bundle",
+      "bytes": 102063,
+      "mode": 420,
+      "sha256": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/Info.plist",
+      "bytes": 700,
+      "mode": 420,
+      "sha256": "0ec67b1b54285e26cdfb3ec1ee7e97c27264380ca884495552c2da50a6c14ce5"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/moment.min.js",
+      "bytes": 58862,
+      "mode": 420,
+      "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/util.js",
+      "bytes": 1025,
+      "mode": 420,
+      "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost",
+      "bytes": 40096,
+      "mode": 493,
+      "sha256": "cc73b7da971a5ede8a217ffae25a917e39b428c6038ee5b0ce3c86e29caf2f4e"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost.debug.dylib",
+      "bytes": 134960,
+      "mode": 493,
+      "sha256": "0688e9116bf4d10175e348af440c761a2d9a8c5aa00936c18caf7a9a40b26157"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+      "bytes": 707,
+      "mode": 420,
+      "sha256": "877edf55d4c2d7e30cee51b414aae681803c46ea2ab390f3e29a26b23496e047"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinScriptUI.bundle/jsx-runtime.js",
+      "bytes": 1681,
+      "mode": 420,
+      "sha256": "cb6bd5c653ed4d61b388af6f4d43167cee0ff23a1cb0a50f6f7d60ca9bb0a078"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+      "bytes": 731,
+      "mode": 420,
+      "sha256": "9099e0af55ab0149e448c132e212f8771d0b01dc0a3cce6c7138365492ec4c47"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/core.js",
+      "bytes": 2805380,
+      "mode": 420,
+      "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/moment.min.js",
+      "bytes": 58862,
+      "mode": 420,
+      "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/util.js",
+      "bytes": 1025,
+      "mode": 420,
+      "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/Info.plist",
+      "bytes": 719,
+      "mode": 420,
+      "sha256": "39c8a8b92e9c9c98740648bc77395be28dd4ad54efa0418786182af4bf8c082a"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/core.js",
+      "bytes": 2805380,
+      "mode": 420,
+      "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/prepare-widget.js",
+      "bytes": 11782,
+      "mode": 420,
+      "sha256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Info.plist",
+      "bytes": 866,
+      "mode": 420,
+      "sha256": "8c3977fde9fec145bb92898af9da4789135796f7f98709f9f5c094a1fd5b9dcc"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/PkgInfo",
+      "bytes": 8,
+      "mode": 420,
+      "sha256": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests",
+      "bytes": 953584,
+      "mode": 493,
+      "sha256": "2c6f535c7b0176e03fce70969352452f64353e29cba34ccf47391af204fe7609"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/Info.plist",
+      "bytes": 716,
+      "mode": 420,
+      "sha256": "a7d94af7bb17323eba898c3dedd16db7e32f1e26fdcf3930c8fdcc3f8d438083"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/_CodeSignature/CodeResources",
+      "bytes": 1798,
+      "mode": 420,
+      "sha256": "ed62f81f8592f23976e5f6ffa333e3c57ed4c58980494c6d9bbaa87a98505ec0"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "bytes": 711,
+      "mode": 420,
+      "sha256": "4803962862b0749a49b990bcfa9b800e01b603d617d0f4fd7610d9962ef8fd45"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/ZIPFoundation_ZIPFoundation.bundle/PrivacyInfo.xcprivacy",
+      "bytes": 599,
+      "mode": 420,
+      "sha256": "4938bd760bed0e02f0757b44d938e7a3d7c828bea927c1375c65b0a88773b619"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/_CodeSignature/CodeResources",
+      "bytes": 19827,
+      "mode": 420,
+      "sha256": "23ca96b9c44b1f7e1013b118073bbf8cc1e25f02c211bae19b8fd4c282381b33"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/__preview.dylib",
+      "bytes": 16800,
+      "mode": 493,
+      "sha256": "07b6a7008e00101f8f94f085e4596ffa2e4a6b2bb8a327a4b2fee8b09d088cb1"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 1784,
+      "mode": 420,
+      "sha256": "2a96a7294b9479a7294cf386ed92fcc08887b7ac5b4db38dd9eb60596ed47b22"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "mode": 420,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 696,
+      "mode": 420,
+      "sha256": "06bb88bd5063c4c5fdd2170f4270f2d6a90d5a9a406451840f7561852263a3d9"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 123580,
+      "mode": 420,
+      "sha256": "318b42fd7db32dd0e2877fa7511919860c96144487414d22eba1c02291879b90"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 9156,
+      "mode": 420,
+      "sha256": "55847fc6bfc37a0bedad69989b626669843810c0a4a37afb4635789605f817e2"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "mode": 420,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 420,
+      "mode": 420,
+      "sha256": "6a6c49455d0a660124c19331ab702ddab8d9f7be95cee3a17a0ab1568b9602a2"
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 176732,
+      "mode": 420,
+      "sha256": "d277e33badc975e583f0d91faee983d0bf72831040d87ea27660b5fd64500880"
+    },
+    {
+      "path": "HanlinRequestFileLab_iphonesimulator27.2-arm64.xctestrun",
+      "bytes": 4355,
+      "mode": 420,
+      "sha256": "0a99f60980bf9aa84e1dda33ebf30cc86b0b4aaa91c417d1fcfb8e4ced92e86b"
+    }
+  ],
+  "productSymlinks": [],
+  "fileCount": 74,
+  "fileBytes": 110119506,
+  "originalInputFrameworkSHA256": "a13b387265b4f966957bb8dcdfdbf98fe960a1be9a63e5fd6865e5b701b98a48",
+  "originalInputFrameworkUnchanged": true,
+  "appInfo": {
+    "CFBundleIdentifier": "com.hanlin.requestfile.unit11.conv3be487f3",
+    "CFBundleExecutable": "HanlinRequestFileHost",
+    "MinimumOSVersion": "27.0"
+  },
+  "signatureVerifications": [
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=4",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app: valid on disk\n/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app: satisfies its Designated Requirement\n",
+      "role": "host",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app"
+    },
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=4",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest: valid on disk\n/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest: satisfies its Designated Requirement\n",
+      "role": "whole-test",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest"
+    },
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=4",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework: valid on disk\n/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework: satisfies its Designated Requirement\n",
+      "role": "shared-original-framework",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework"
+    },
+    {
+      "role": "host-deep-additional-only",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app",
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "--verbose=4",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app: valid on disk\n/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app: satisfies its Designated Requirement\n"
+    }
+  ],
+  "supportFiles": [
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework",
+      "binary": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Testing",
+      "binaryBytes": 7094480,
+      "binarySHA256": "7e6ce52b24b132d28088e8ebb9c5d623c378ed5262584fbf74aa40bf8c361f6e",
+      "signature": {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--strict",
+          "--verbose=2",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework"
+        ],
+        "returncode": 1,
+        "stdout": "file missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Modules/Testing.swiftmodule/arm64-apple-ios-simulator.swiftdoc\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Modules/Testing.swiftmodule/x86_64-apple-ios-simulator.swiftdoc\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/UIKit.swiftoverlay\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Modules/Testing.swiftcrossimport/Foundation.swiftoverlay\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Modules/Testing.swiftmodule/arm64-apple-ios-simulator.swiftinterface\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Modules/Testing.swiftmodule/x86_64-apple-ios-simulator.swiftinterface\n",
+        "stderr": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework: a sealed resource is missing or invalid\n"
+      },
+      "architectures": {
+        "argv": [
+          "/usr/bin/lipo",
+          "-archs",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Testing"
+        ],
+        "returncode": 0,
+        "stdout": "x86_64 arm64\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework",
+      "binary": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework/XCTAutomationSupport",
+      "binaryBytes": 1535504,
+      "binarySHA256": "e18b502e3c71fe896f7e83e444920de9696a2169cf0373511776e65c67e7b5fb",
+      "signature": {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--strict",
+          "--verbose=2",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework: valid on disk\n/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework: satisfies its Designated Requirement\n"
+      },
+      "architectures": {
+        "argv": [
+          "/usr/bin/lipo",
+          "-archs",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework/XCTAutomationSupport"
+        ],
+        "returncode": 0,
+        "stdout": "x86_64 arm64\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework",
+      "binary": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/XCTest",
+      "binaryBytes": 207504,
+      "binarySHA256": "554b036dae70edafc34eacfbea12b5c12dc1bb4e99a6f52a18407e445996fc21",
+      "signature": {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--strict",
+          "--verbose=2",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework"
+        ],
+        "returncode": 1,
+        "stdout": "file missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIScreen.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestExpectation.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestCase+AsynchronousTesting.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestObservation.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestSuite.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestAssertionsImpl.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTMetric+UIAutomation.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestSuiteRun.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIScreenshot.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIAccessibilityAuditIssue.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUICoordinate.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIElementAttributes.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestSkipping.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIDeviceHandGesture.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIAutomationDefines.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTDarwinNotificationExpectation.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTContext.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIKeyboardKeys.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUILocation.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIRemote.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUISystem.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Modules/module.modulemap\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIProtectedResource.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestProbe.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTExpectedFailure.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTNSNotificationExpectation.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTAttachment.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTest.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIElementTypes.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTWaiter.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCAbstractTest.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestCase+XCUIApplicationLaunchTesting.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestErrors.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTActivity.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTNSPredicateExpectation.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIApplication.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIElementQuery.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestSkippingImpl.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestAssertions.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIAccessibilityAuditTypes.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestCore.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestCase+XCUIInterruptionMonitoring.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIElement.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTKVOExpectation.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTSourceCodeContext.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestRun.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTIssue.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestCase.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTest.apinotes\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTMeasureOptions.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestDefines.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUISiriService.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestCaseRun.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIDeviceButton.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTMetric.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestObserver.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIElementTypeQueryProvider.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIScreenshotProviding.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTAttachment+XCUIScreenshot.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTAttachmentLifetime.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestLog.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIAutomation.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCUIDevice.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/Headers/XCTestObservationCenter.h\n",
+        "stderr": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework: a sealed resource is missing or invalid\n"
+      },
+      "architectures": {
+        "argv": [
+          "/usr/bin/lipo",
+          "-archs",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/XCTest"
+        ],
+        "returncode": 0,
+        "stdout": "x86_64 arm64\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework",
+      "binary": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework/XCTestCore",
+      "binaryBytes": 4406032,
+      "binarySHA256": "6ebbdf8f5ee8e877e61d4df151a72f96f83698c4f5aec89e80dc6a74b75347d7",
+      "signature": {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--strict",
+          "--verbose=2",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework: valid on disk\n/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework: satisfies its Designated Requirement\n"
+      },
+      "architectures": {
+        "argv": [
+          "/usr/bin/lipo",
+          "-archs",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework/XCTestCore"
+        ],
+        "returncode": 0,
+        "stdout": "x86_64 arm64\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestSupport.framework",
+      "binary": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestSupport.framework/XCTestSupport",
+      "binaryBytes": 300816,
+      "binarySHA256": "7ffabe570e2e1f645da5f25d6b65c0810264df3d25f616ed2e112d07e5e5e906",
+      "signature": {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--strict",
+          "--verbose=2",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestSupport.framework"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestSupport.framework: valid on disk\n/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestSupport.framework: satisfies its Designated Requirement\n"
+      },
+      "architectures": {
+        "argv": [
+          "/usr/bin/lipo",
+          "-archs",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestSupport.framework/XCTestSupport"
+        ],
+        "returncode": 0,
+        "stdout": "x86_64 arm64\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework",
+      "binary": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/XCUIAutomation",
+      "binaryBytes": 3620384,
+      "binarySHA256": "1c8a198a8dd1f8c1b133a1140532ffb22c84c5c0af1973496e99ac3ea4709224",
+      "signature": {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--strict",
+          "--verbose=2",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework"
+        ],
+        "returncode": 1,
+        "stdout": "file missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIAccessibilityAuditIssue.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIDevice.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIAutomation.apinotes\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIRemote.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIDeviceButton.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUILocation.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIElementAttributes.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIVoiceOverOutput.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIVoiceOverServiceError.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUISystem.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Modules/XCUIAutomation.swiftmodule/x86_64-apple-ios-simulator.swiftinterface\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIApplication.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUICoordinate.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIDeviceHandGesture.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIElementTypeQueryProvider.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Modules/XCUIAutomation.swiftmodule/arm64-apple-ios-simulator.swiftdoc\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIElement.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIKeyboardKeys.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIScreenshotProviding.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIScreenshot.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Modules/XCUIAutomation.swiftmodule/arm64-apple-ios-simulator.swiftinterface\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIScreen.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIAutomationDefines.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Modules/module.modulemap\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIElementQuery.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIAccessibilityAuditTypes.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUISiriService.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Modules/XCUIAutomation.swiftmodule/x86_64-apple-ios-simulator.swiftdoc\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIVoiceOverService.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIAutomation.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIElementTypes.h\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/Headers/XCUIProtectedResource.h\n",
+        "stderr": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework: a sealed resource is missing or invalid\n"
+      },
+      "architectures": {
+        "argv": [
+          "/usr/bin/lipo",
+          "-archs",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/XCUIAutomation"
+        ],
+        "returncode": 0,
+        "stdout": "x86_64 arm64\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework",
+      "binary": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework/_Testing_Foundation",
+      "binaryBytes": 237056,
+      "binarySHA256": "a974f8c0d3a8f06ab3fc8f1289518f4d238954ae8caee84b3648ff4a3f4c83e7",
+      "signature": {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--strict",
+          "--verbose=2",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework"
+        ],
+        "returncode": 1,
+        "stdout": "file missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework/Modules/_Testing_Foundation.swiftmodule/x86_64-apple-ios-simulator.swiftinterface\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework/Modules/_Testing_Foundation.swiftmodule/x86_64-apple-ios-simulator.swiftdoc\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework/Modules/_Testing_Foundation.swiftmodule/arm64-apple-ios-simulator.swiftdoc\nfile missing: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework/Modules/_Testing_Foundation.swiftmodule/arm64-apple-ios-simulator.swiftinterface\n",
+        "stderr": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework: a sealed resource is missing or invalid\n"
+      },
+      "architectures": {
+        "argv": [
+          "/usr/bin/lipo",
+          "-archs",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework/_Testing_Foundation"
+        ],
+        "returncode": 0,
+        "stdout": "x86_64 arm64\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestBundleInject.dylib",
+      "binary": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestBundleInject.dylib",
+      "binaryBytes": 140496,
+      "binarySHA256": "7f03d7fcdc70d1506622815b5ae81b9fff7a4cf4f7cae41c8f47592e8ff5eb5b",
+      "signature": {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--strict",
+          "--verbose=2",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestBundleInject.dylib"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestBundleInject.dylib: valid on disk\n/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestBundleInject.dylib: satisfies its Designated Requirement\n"
+      },
+      "architectures": {
+        "argv": [
+          "/usr/bin/lipo",
+          "-archs",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestBundleInject.dylib"
+        ],
+        "returncode": 0,
+        "stdout": "x86_64 arm64\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestSwiftSupport.dylib",
+      "binary": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestSwiftSupport.dylib",
+      "binaryBytes": 2153680,
+      "binarySHA256": "a0400b0cb934d90672deb7d66c9ce49792d2ebb8f8deabb3526e3c4c5240c13b",
+      "signature": {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--strict",
+          "--verbose=2",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestSwiftSupport.dylib"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestSwiftSupport.dylib: valid on disk\n/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestSwiftSupport.dylib: satisfies its Designated Requirement\n"
+      },
+      "architectures": {
+        "argv": [
+          "/usr/bin/lipo",
+          "-archs",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestSwiftSupport.dylib"
+        ],
+        "returncode": 0,
+        "stdout": "x86_64 arm64\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/lib_TestingInterop.dylib",
+      "binary": "Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/lib_TestingInterop.dylib",
+      "binaryBytes": 137968,
+      "binarySHA256": "b743d9516ac465a67256b6ffb45a2d4109a3dc00b8d5e5517b47038d231583d1",
+      "signature": {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--strict",
+          "--verbose=2",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/lib_TestingInterop.dylib"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/lib_TestingInterop.dylib: valid on disk\n/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/lib_TestingInterop.dylib: satisfies its Designated Requirement\n"
+      },
+      "architectures": {
+        "argv": [
+          "/usr/bin/lipo",
+          "-archs",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/lib_TestingInterop.dylib"
+        ],
+        "returncode": 0,
+        "stdout": "x86_64 arm64\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "macho": [
+    {
+      "role": "host",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost",
+      "exists": true,
+      "bytes": 40096,
+      "sha256": "cc73b7da971a5ede8a217ffae25a917e39b428c6038ee5b0ce3c86e29caf2f4e",
+      "architectures": {
+        "argv": [
+          "/usr/bin/lipo",
+          "-archs",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost"
+        ],
+        "returncode": 0,
+        "stdout": "arm64\n",
+        "stderr": ""
+      },
+      "linkedLibraries": {
+        "argv": [
+          "/usr/bin/otool",
+          "-L",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost"
+        ],
+        "returncode": 0,
+        "stdout": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost:\n\t@rpath/HanlinRequestFileHost.debug.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n",
+        "stderr": ""
+      }
+    },
+    {
+      "role": "host-debug",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost.debug.dylib",
+      "exists": true,
+      "bytes": 134960,
+      "sha256": "0688e9116bf4d10175e348af440c761a2d9a8c5aa00936c18caf7a9a40b26157",
+      "architectures": {
+        "argv": [
+          "/usr/bin/lipo",
+          "-archs",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost.debug.dylib"
+        ],
+        "returncode": 0,
+        "stdout": "arm64\n",
+        "stderr": ""
+      },
+      "linkedLibraries": {
+        "argv": [
+          "/usr/bin/otool",
+          "-L",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost.debug.dylib"
+        ],
+        "returncode": 0,
+        "stdout": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost.debug.dylib:\n\t@rpath/HanlinRequestFileHost.debug.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 408.0.0)\n\t@rpath/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.8)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (compatibility version 150.0.0, current version 5027.1.8)\n\t/System/Library/Frameworks/SwiftUI.framework/SwiftUI (compatibility version 1.0.0, current version 8.1.13)\n\t/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 9127.1.13, weak)\n\t/usr/lib/swift/libswiftARKit.dylib (compatibility version 1.0.0, current version 781.40.6, weak)\n\t/usr/lib/swift/libswiftAVFoundation.dylib (compatibility version 1.0.0, current version 2475.13.1, weak)\n\t/usr/lib/swift/libswiftAccelerate.dylib (compatibility version 1.0.0, current version 82.0.0, weak)\n\t/usr/lib/swift/libswiftCompression.dylib (compatibility version 1.0.0, current version 18.0.0, weak)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreAudio.dylib (compatibility version 1.0.0, current version 482.208.0, weak)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftCoreImage.dylib (compatibility version 1.0.0, current version 3.0.0, weak)\n\t/usr/lib/swift/libswiftCoreLocation.dylib (compatibility version 1.0.0, current version 57.0.0, weak)\n\t/usr/lib/swift/libswiftCoreMIDI.dylib (compatibility version 1.0.0, current version 6.0.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4, weak)\n\t/usr/lib/swift/libswiftGLKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftIntents.dylib (compatibility version 1.0.0, current version 12.0.0, weak)\n\t/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 383.1.2, weak)\n\t/usr/lib/swift/libswiftModelIO.dylib (compatibility version 1.0.0, current version 2.0.0, weak)\n\t/usr/lib/swift/libswiftNaturalLanguage.dylib (compatibility version 1.0.0, current version 4.3.0, weak)\n\t/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 5.0.0, weak)\n\t/usr/lib/swift/libswiftSceneKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftSpatial.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftSpriteKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 919.1.13, weak)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1090.40.3, weak)\n\t/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 25.0.0, weak)\n",
+        "stderr": ""
+      }
+    },
+    {
+      "role": "whole-test",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests",
+      "exists": true,
+      "bytes": 953584,
+      "sha256": "2c6f535c7b0176e03fce70969352452f64353e29cba34ccf47391af204fe7609",
+      "architectures": {
+        "argv": [
+          "/usr/bin/lipo",
+          "-archs",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests"
+        ],
+        "returncode": 0,
+        "stdout": "arm64\n",
+        "stderr": ""
+      },
+      "linkedLibraries": {
+        "argv": [
+          "/usr/bin/otool",
+          "-L",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests"
+        ],
+        "returncode": 0,
+        "stdout": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests:\n\t@rpath/HanlinRequestFileHost.debug.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 408.0.0)\n\t@rpath/XCTest.framework/XCTest (compatibility version 0.0.0, current version 25435.0.0)\n\t@rpath/libXCTestSwiftSupport.dylib (compatibility version 1.0.0, current version 25435.0.0)\n\t@rpath/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.8)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/AppIntents.framework/AppIntents (compatibility version 0.0.0, current version 301.1.16)\n\t/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (compatibility version 150.0.0, current version 5027.1.8)\n\t/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 9127.1.13, weak)\n\t/usr/lib/swift/libswiftARKit.dylib (compatibility version 1.0.0, current version 781.40.6, weak)\n\t/usr/lib/swift/libswiftAVFoundation.dylib (compatibility version 1.0.0, current version 2475.13.1, weak)\n\t/usr/lib/swift/libswiftAccelerate.dylib (compatibility version 1.0.0, current version 82.0.0, weak)\n\t/usr/lib/swift/libswiftCompression.dylib (compatibility version 1.0.0, current version 18.0.0, weak)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreAudio.dylib (compatibility version 1.0.0, current version 482.208.0, weak)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftCoreImage.dylib (compatibility version 1.0.0, current version 3.0.0, weak)\n\t/usr/lib/swift/libswiftCoreLocation.dylib (compatibility version 1.0.0, current version 57.0.0, weak)\n\t/usr/lib/swift/libswiftCoreMIDI.dylib (compatibility version 1.0.0, current version 6.0.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4, weak)\n\t/usr/lib/swift/libswiftGLKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftIntents.dylib (compatibility version 1.0.0, current version 12.0.0, weak)\n\t/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 383.1.2, weak)\n\t/usr/lib/swift/libswiftModelIO.dylib (compatibility version 1.0.0, current version 2.0.0, weak)\n\t/usr/lib/swift/libswiftNaturalLanguage.dylib (compatibility version 1.0.0, current version 4.3.0, weak)\n\t/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 5.0.0, weak)\n\t/usr/lib/swift/libswiftSceneKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftSpatial.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftSpriteKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 919.1.13)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1090.40.3, weak)\n\t/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 25.0.0, weak)\n\t@rpath/Testing.framework/Testing (compatibility version 1.0.0, current version 1.0.0)\n",
+        "stderr": ""
+      }
+    },
+    {
+      "role": "shared-original-framework",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost",
+      "exists": true,
+      "bytes": 82861248,
+      "sha256": "422725a87ef4946dbbae676c98eb3db8f75da778d6f9cfd591b2ced8e95a243f",
+      "architectures": {
+        "argv": [
+          "/usr/bin/lipo",
+          "-archs",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost"
+        ],
+        "returncode": 0,
+        "stdout": "arm64\n",
+        "stderr": ""
+      },
+      "linkedLibraries": {
+        "argv": [
+          "/usr/bin/otool",
+          "-L",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost"
+        ],
+        "returncode": 0,
+        "stdout": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost:\n\t@rpath/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/JavaScriptCore.framework/JavaScriptCore (compatibility version 1.0.0, current version 625.2.8)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 408.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.8)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/AVFAudio.framework/AVFAudio (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/AVFoundation.framework/AVFoundation (compatibility version 1.0.0, current version 2.0.0)\n\t/System/Library/Frameworks/ActivityKit.framework/ActivityKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/AlarmKit.framework/AlarmKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/AppIntents.framework/AppIntents (compatibility version 0.0.0, current version 301.1.16)\n\t/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox (compatibility version 1.0.0, current version 1000.0.0)\n\t/System/Library/Frameworks/Charts.framework/Charts (compatibility version 1.0.0, current version 8.1.9)\n\t/System/Library/Frameworks/CloudKit.framework/CloudKit (compatibility version 1.0.0, current version 2720.17.6)\n\t/System/Library/Frameworks/Combine.framework/Combine (compatibility version 1.0.0, current version 3023.0.0)\n\t/System/Library/Frameworks/Contacts.framework/Contacts (compatibility version 0.0.0, current version 3846.200.91)\n\t/System/Library/Frameworks/ContactsUI.framework/ContactsUI (compatibility version 1.0.0, current version 1463.200.91)\n\t/System/Library/Frameworks/CoreBluetooth.framework/CoreBluetooth (compatibility version 1.0.0, current version 2701.7.1)\n\t/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (compatibility version 150.0.0, current version 5027.1.8)\n\t/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics (compatibility version 64.0.0, current version 2050.1.6)\n\t/System/Library/Frameworks/CoreHaptics.framework/CoreHaptics (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/CoreImage.framework/CoreImage (compatibility version 1.0.0, current version 7.0.0)\n\t/System/Library/Frameworks/CoreLocation.framework/CoreLocation (compatibility version 1.0.0, current version 3186.0.22)\n\t/System/Library/Frameworks/CoreML.framework/CoreML (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/CoreMedia.framework/CoreMedia (compatibility version 1.0.0, current version 3385.14.1)\n\t/System/Library/Frameworks/CoreMotion.framework/CoreMotion (compatibility version 1.0.0, current version 3186.0.22)\n\t/System/Library/Frameworks/CoreNFC.framework/CoreNFC (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/CoreText.framework/CoreText (compatibility version 1.0.0, current version 910.0.0)\n\t/System/Library/Frameworks/CoreVideo.framework/CoreVideo (compatibility version 1.2.0, current version 776.2.0)\n\t/System/Library/Frameworks/CryptoKit.framework/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/DeveloperToolsSupport.framework/DeveloperToolsSupport (compatibility version 1.0.0, current version 24.20.2)\n\t/System/Library/Frameworks/EventKit.framework/EventKit (compatibility version 1.0.0, current version 1976.2.2)\n\t/System/Library/Frameworks/HealthKit.framework/HealthKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/HomeKit.framework/HomeKit (compatibility version 1.0.0, current version 1520.2.7)\n\t/System/Library/Frameworks/ImageIO.framework/ImageIO (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication (compatibility version 1.0.0, current version 2319.42.1)\n\t/System/Library/Frameworks/MapKit.framework/MapKit (compatibility version 1.0.0, current version 14.0.0)\n\t/System/Library/Frameworks/MediaIntelligence.framework/MediaIntelligence (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/MediaPlayer.framework/MediaPlayer (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/MessageUI.framework/MessageUI (compatibility version 1.0.0, current version 3901.200.71)\n\t/System/Library/Frameworks/MusicKit.framework/MusicKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/MusicUnderstanding.framework/MusicUnderstanding (compatibility version 13.0.0, current version 13.0.0)\n\t/System/Library/Frameworks/NaturalLanguage.framework/NaturalLanguage (compatibility version 1.0.0, current version 114.0.0)\n\t/System/Library/Frameworks/Network.framework/Network (compatibility version 1.0.0, current version 6681.42.3)\n\t/System/Library/Frameworks/PDFKit.framework/PDFKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Photos.framework/Photos (compatibility version 1.0.0, current version 916.57.154)\n\t/System/Library/Frameworks/ReplayKit.framework/ReplayKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/RoomPlan.framework/RoomPlan (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Security.framework/Security (compatibility version 1.0.0, current version 62460.40.78)\n\t/System/Library/Frameworks/ShazamKit.framework/ShazamKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/SoundAnalysis.framework/SoundAnalysis (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Speech.framework/Speech (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/SwiftUI.framework/SwiftUI (compatibility version 1.0.0, current version 8.1.13)\n\t/System/Library/Frameworks/TabularData.framework/TabularData (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/Translation.framework/Translation (compatibility version 0.0.0, current version 396.2.0)\n\t/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 9127.1.13)\n\t/System/Library/Frameworks/UserNotifications.framework/UserNotifications (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/VideoToolbox.framework/VideoToolbox (compatibility version 1.0.0, current version 3385.14.1)\n\t/System/Library/Frameworks/Vision.framework/Vision (compatibility version 1.0.0, current version 10.1.7)\n\t/System/Library/Frameworks/VisionKit.framework/VisionKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/WeatherKit.framework/WeatherKit (compatibility version 0.0.0, current version 1474.0.0)\n\t/System/Library/Frameworks/WebKit.framework/WebKit (compatibility version 1.0.0, current version 625.2.8)\n\t/System/Library/Frameworks/WidgetKit.framework/WidgetKit (compatibility version 1.0.0, current version 749.2.13)\n\t/System/Library/Frameworks/_AppIntents_SwiftUI.framework/_AppIntents_SwiftUI (compatibility version 0.0.0, current version 301.1.16)\n\t/System/Library/Frameworks/_LocationEssentials.framework/_LocationEssentials (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/libcompression.dylib (compatibility version 1.0.0, current version 1.0.0)\n\t/usr/lib/swift/libswiftARKit.dylib (compatibility version 1.0.0, current version 781.40.6, weak)\n\t/usr/lib/swift/libswiftAVFoundation.dylib (compatibility version 1.0.0, current version 2475.13.1)\n\t/usr/lib/swift/libswiftAccelerate.dylib (compatibility version 1.0.0, current version 82.0.0, weak)\n\t/usr/lib/swift/libswiftCompression.dylib (compatibility version 1.0.0, current version 18.0.0, weak)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreAudio.dylib (compatibility version 1.0.0, current version 482.208.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0)\n\t/usr/lib/swift/libswiftCoreImage.dylib (compatibility version 1.0.0, current version 3.0.0, weak)\n\t/usr/lib/swift/libswiftCoreLocation.dylib (compatibility version 1.0.0, current version 57.0.0)\n\t/usr/lib/swift/libswiftCoreMIDI.dylib (compatibility version 1.0.0, current version 6.0.0, weak)\n\t/usr/lib/swift/libswiftDarwin.dylib (compatibility version 1.0.0, current version 428.40.1)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4)\n\t/usr/lib/swift/libswiftGLKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftIntents.dylib (compatibility version 1.0.0, current version 12.0.0, weak)\n\t/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 383.1.2, weak)\n\t/usr/lib/swift/libswiftModelIO.dylib (compatibility version 1.0.0, current version 2.0.0, weak)\n\t/usr/lib/swift/libswiftNaturalLanguage.dylib (compatibility version 1.0.0, current version 4.3.0)\n\t/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0)\n\t/usr/lib/swift/libswiftObservation.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 5.0.0, weak)\n\t/usr/lib/swift/libswiftSceneKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftSpatial.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftSpriteKit.dylib (compatibility version 1.0.0, current version 1.2.0, weak)\n\t/usr/lib/swift/libswiftSynchronization.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 919.1.13)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswift_DarwinFoundation1.dylib (compatibility version 1.0.0, current version 428.40.1)\n\t/usr/lib/swift/libswift_DarwinFoundation2.dylib (compatibility version 1.0.0, current version 428.40.1)\n\t/usr/lib/swift/libswift_StringProcessing.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1090.40.3)\n\t/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 25.0.0, weak)\n",
+        "stderr": ""
+      }
+    },
+    {
+      "role": "xctest-injection",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestBundleInject.dylib",
+      "exists": true,
+      "bytes": 140496,
+      "sha256": "7f03d7fcdc70d1506622815b5ae81b9fff7a4cf4f7cae41c8f47592e8ff5eb5b",
+      "architectures": {
+        "argv": [
+          "/usr/bin/lipo",
+          "-archs",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestBundleInject.dylib"
+        ],
+        "returncode": 0,
+        "stdout": "x86_64 arm64\n",
+        "stderr": ""
+      },
+      "linkedLibraries": {
+        "argv": [
+          "/usr/bin/otool",
+          "-L",
+          "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestBundleInject.dylib"
+        ],
+        "returncode": 0,
+        "stdout": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestBundleInject.dylib (architecture x86_64):\n\t@rpath/libXCTestBundleInject.dylib (compatibility version 1.0.0, current version 25435.0.0)\n\t@rpath/XCTest.framework/XCTest (compatibility version 0.0.0, current version 25435.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.3)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (compatibility version 150.0.0, current version 5027.1.3)\n/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestBundleInject.dylib (architecture arm64):\n\t@rpath/libXCTestBundleInject.dylib (compatibility version 1.0.0, current version 25435.0.0)\n\t@rpath/XCTest.framework/XCTest (compatibility version 0.0.0, current version 25435.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.3)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (compatibility version 150.0.0, current version 5027.1.3)\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "originalResourceComparisons": [
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+      "originalPath": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+      "originalSHA256": "9099e0af55ab0149e448c132e212f8771d0b01dc0a3cce6c7138365492ec4c47",
+      "currentSHA256": "9099e0af55ab0149e448c132e212f8771d0b01dc0a3cce6c7138365492ec4c47",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/util.js",
+      "originalPath": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/util.js",
+      "originalSHA256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642",
+      "currentSHA256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/core.js",
+      "originalPath": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/core.js",
+      "originalSHA256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163",
+      "currentSHA256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/moment.min.js",
+      "originalPath": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/moment.min.js",
+      "originalSHA256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7",
+      "currentSHA256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinScriptUI.bundle/jsx-runtime.js",
+      "originalPath": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinScriptUI.bundle/jsx-runtime.js",
+      "originalSHA256": "cb6bd5c653ed4d61b388af6f4d43167cee0ff23a1cb0a50f6f7d60ca9bb0a078",
+      "currentSHA256": "cb6bd5c653ed4d61b388af6f4d43167cee0ff23a1cb0a50f6f7d60ca9bb0a078",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+      "originalPath": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+      "originalSHA256": "877edf55d4c2d7e30cee51b414aae681803c46ea2ab390f3e29a26b23496e047",
+      "currentSHA256": "877edf55d4c2d7e30cee51b414aae681803c46ea2ab390f3e29a26b23496e047",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/core.js",
+      "originalPath": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinWidgetCompiler.bundle/core.js",
+      "originalSHA256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163",
+      "currentSHA256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/prepare-widget.js",
+      "originalPath": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinWidgetCompiler.bundle/prepare-widget.js",
+      "originalSHA256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c",
+      "currentSHA256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/Info.plist",
+      "originalPath": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinWidgetCompiler.bundle/Info.plist",
+      "originalSHA256": "39c8a8b92e9c9c98740648bc77395be28dd4ad54efa0418786182af4bf8c082a",
+      "currentSHA256": "39c8a8b92e9c9c98740648bc77395be28dd4ad54efa0418786182af4bf8c082a",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/ZIPFoundation_ZIPFoundation.bundle/PrivacyInfo.xcprivacy",
+      "originalPath": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle/PrivacyInfo.xcprivacy",
+      "originalSHA256": "4938bd760bed0e02f0757b44d938e7a3d7c828bea927c1375c65b0a88773b619",
+      "currentSHA256": "4938bd760bed0e02f0757b44d938e7a3d7c828bea927c1375c65b0a88773b619",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "originalPath": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "originalSHA256": "4803962862b0749a49b990bcfa9b800e01b603d617d0f4fd7610d9962ef8fd45",
+      "currentSHA256": "4803962862b0749a49b990bcfa9b800e01b603d617d0f4fd7610d9962ef8fd45",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/HanlinAppManifest.schema.json",
+      "originalPath": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinPlatformContracts.bundle/HanlinAppManifest.schema.json",
+      "originalSHA256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
+      "currentSHA256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+      "originalPath": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+      "originalSHA256": "e3649c6082a53a6cf85bc5931a10cf0c552d2147e3984ee6638374950c1417b6",
+      "currentSHA256": "e3649c6082a53a6cf85bc5931a10cf0c552d2147e3984ee6638374950c1417b6",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+      "originalPath": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+      "originalSHA256": "79f05b3c5b3360b9608098cd924697dec7fe5fb45cbcc8c2e89d746e115ecfa0",
+      "currentSHA256": "79f05b3c5b3360b9608098cd924697dec7fe5fb45cbcc8c2e89d746e115ecfa0",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/production-compiler-profile.json",
+      "originalPath": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinScriptCompiler.bundle/production-compiler-profile.json",
+      "originalSHA256": "2414111ee7934e21fae37895e81bdd955290183ec3c2da4cf3c62d6f489ab057",
+      "currentSHA256": "2414111ee7934e21fae37895e81bdd955290183ec3c2da4cf3c62d6f489ab057",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinExpoWidgetInteractions.js",
+      "originalPath": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinScriptContracts.bundle/HanlinExpoWidgetInteractions.js",
+      "originalSHA256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00",
+      "currentSHA256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinScriptingPackage.schema.json",
+      "originalPath": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinScriptContracts.bundle/HanlinScriptingPackage.schema.json",
+      "originalSHA256": "eb88c4fa7a1708f3af0eb7a81e58b1e23fcd65a1ad61f257f21c60409c08bf23",
+      "currentSHA256": "eb88c4fa7a1708f3af0eb7a81e58b1e23fcd65a1ad61f257f21c60409c08bf23",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+      "originalPath": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/ReusedOriginalResources/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+      "originalSHA256": "9bc7a15dbd88e081d3a49da614cf02766f56fad495cc053c33862bb70a1ca25f",
+      "currentSHA256": "9bc7a15dbd88e081d3a49da614cf02766f56fad495cc053c33862bb70a1ca25f",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/ExpoWidgets.bundle",
+      "originalPath": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatform_HanlinScriptExtensions.bundle/ExpoWidgets.bundle",
+      "originalSHA256": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00",
+      "currentSHA256": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/Info.plist",
+      "originalPath": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatform_HanlinScriptExtensions.bundle/Info.plist",
+      "originalSHA256": "0ec67b1b54285e26cdfb3ec1ee7e97c27264380ca884495552c2da50a6c14ce5",
+      "currentSHA256": "0ec67b1b54285e26cdfb3ec1ee7e97c27264380ca884495552c2da50a6c14ce5",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/moment.min.js",
+      "originalPath": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/moment.min.js",
+      "originalSHA256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7",
+      "currentSHA256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7",
+      "modeExact": true,
+      "byteHashExact": true
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/util.js",
+      "originalPath": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/util.js",
+      "originalSHA256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642",
+      "currentSHA256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642",
+      "modeExact": true,
+      "byteHashExact": true
+    }
+  ],
+  "expectedResourceBundles": [
+    "HanlinPlatform_HanlinPlatformContracts.bundle",
+    "HanlinPlatform_HanlinScriptCompiler.bundle",
+    "HanlinPlatform_HanlinScriptContracts.bundle",
+    "HanlinPlatform_HanlinScriptExtensions.bundle",
+    "HanlinSDK_HanlinScriptUI.bundle",
+    "HanlinSDK_HanlinScriptWidgetOriginal.bundle",
+    "HanlinSDK_HanlinWidgetCompiler.bundle",
+    "ZIPFoundation_ZIPFoundation.bundle"
+  ],
+  "actualResourceBundles": [
+    "HanlinPlatform_HanlinPlatformContracts.bundle",
+    "HanlinPlatform_HanlinScriptCompiler.bundle",
+    "HanlinPlatform_HanlinScriptContracts.bundle",
+    "HanlinPlatform_HanlinScriptExtensions.bundle",
+    "HanlinSDK_HanlinScriptUI.bundle",
+    "HanlinSDK_HanlinScriptWidgetOriginal.bundle",
+    "HanlinSDK_HanlinWidgetCompiler.bundle",
+    "ZIPFoundation_ZIPFoundation.bundle"
+  ],
+  "resourceBundleSetExact": true,
+  "linkMaps": [
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/HanlinRequestFileHost-LinkMap-normal-arm64.txt",
+      "bytes": 18614,
+      "sha256": "d808dfa7d7196768243731ec3fa444b1480451dfc9ce65b6aa35df1ec487ada3"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-LinkMap-normal-arm64.txt",
+      "bytes": 602953,
+      "sha256": "6a8727943271362d002dd99b5097e151b29224e14142ec7c4a98de606bd1c08c"
+    }
+  ],
+  "xctestrun": {
+    "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/HanlinRequestFileLab_iphonesimulator27.2-arm64.xctestrun",
+    "bytes": 4355,
+    "sha256": "0a99f60980bf9aa84e1dda33ebf30cc86b0b4aaa91c417d1fcfb8e4ced92e86b",
+    "plist": {
+      "HanlinScriptExtensionsTests": {
+        "BlueprintName": "HanlinScriptExtensionsTests",
+        "BlueprintProviderName": "HanlinRequestFileLab",
+        "BlueprintProviderRelativePath": "HanlinRequestFileLab.xcodeproj",
+        "BundleIdentifiersForCrashReportEmphasis": [
+          "com.hanlin.requestfile.unit11.conv3be487f3",
+          "com.hanlin.requestfile.unit11.conv3be487f3.tests"
+        ],
+        "CommandLineArguments": [],
+        "DefaultTestExecutionTimeAllowance": 600,
+        "DependentProductPaths": [
+          "__TESTROOT__/Debug-iphonesimulator/HanlinRequestFileHost.app",
+          "__TESTROOT__/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest"
+        ],
+        "DiagnosticCollectionPolicy": 1,
+        "EnvironmentVariables": {
+          "APP_DISTRIBUTOR_ID_OVERRIDE": "com.apple.AppStore",
+          "DYLD_INSERT_LIBRARIES": "/usr/lib/libRPAC.dylib",
+          "HANLIN_REQUEST_FILE_ADMISSION_RUN": "request-file-af437518b474f38bacec7325d0fc888d1b79483c-attempt01",
+          "IDE_CHOSEN_LOGGING_METHOD": "1",
+          "OS_ACTIVITY_DT_MODE": "YES",
+          "PERFC_ENABLE_EXTENDED_DIAGNOSTIC_FORMAT": "1",
+          "PERFC_ENABLE_PROFILE_MODE": "1",
+          "PERFC_RESET_INSERT_LIBRARIES": "1",
+          "PERFC_SUPPRESS_SYSTEM_REPORTS": "1",
+          "SQLITE_ENABLE_THREAD_ASSERTIONS": "1",
+          "TERM": "dumb"
+        },
+        "InProcessParallelizationEnabled": false,
+        "IsAppHostedTestBundle": true,
+        "IsMemoryTaggingAddressSanitizerEnabled": false,
+        "PreferredScreenCaptureFormat": "screenRecording",
+        "ProcessNamesForCrashReportCollection": [
+          "HanlinRequestFileHost"
+        ],
+        "ProductModuleName": "HanlinScriptExtensionsTests",
+        "RunOrder": 0,
+        "SystemAttachmentLifetime": "deleteOnSuccess",
+        "TestBundlePath": "__TESTHOST__/PlugIns/HanlinScriptExtensionsTests.xctest",
+        "TestHostBundleIdentifier": "com.hanlin.requestfile.unit11.conv3be487f3",
+        "TestHostPath": "__TESTROOT__/Debug-iphonesimulator/HanlinRequestFileHost.app",
+        "TestLanguage": "",
+        "TestRegion": "",
+        "TestTimeoutsEnabled": false,
+        "TestingEnvironmentVariables": {
+          "DYLD_FRAMEWORK_PATH": "__TESTROOT__/Debug-iphonesimulator:__PLATFORMS__/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "DYLD_INSERT_LIBRARIES": "__TESTHOST__/Frameworks/libXCTestBundleInject.dylib:/usr/lib/libRPAC.dylib",
+          "DYLD_LIBRARY_PATH": "__TESTROOT__/Debug-iphonesimulator:__PLATFORMS__/iPhoneSimulator.platform/Developer/usr/lib",
+          "PERFC_SUPPRESS_SYSTEM_REPORTS": "1",
+          "XCInjectBundleInto": "unused",
+          "XCODE_SCHEME_NAME": "HanlinRequestFileLab",
+          "__XCODE_BUILT_PRODUCTS_DIR_PATHS": "__TESTROOT__/Debug-iphonesimulator",
+          "__XPC_DYLD_FRAMEWORK_PATH": "__TESTROOT__/Debug-iphonesimulator",
+          "__XPC_DYLD_LIBRARY_PATH": "__TESTROOT__/Debug-iphonesimulator"
+        },
+        "ToolchainsSettingValue": [],
+        "UserAttachmentLifetime": "deleteOnSuccess"
+      },
+      "__xctestrun_metadata__": {
+        "ContainerInfo": {
+          "ContainerName": "HanlinRequestFileLab",
+          "SchemeName": "HanlinRequestFileLab"
+        },
+        "FormatVersion": 1
+      }
+    }
+  },
+  "warnings": [
+    {
+      "line": 100,
+      "text": "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinScriptExtensionsTests' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 158,
+      "text": "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    }
+  ],
+  "actualCopyAndCodeSignLogRecords": [
+    {
+      "line": 271,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/lib_TestingInterop.dylib /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/lib_TestingInterop.dylib (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 273,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \\*.tbd -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/lib_TestingInterop.dylib /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks"
+    },
+    {
+      "line": 275,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 277,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \\*.tbd -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks"
+    },
+    {
+      "line": 279,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestBundleInject.dylib /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 281,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \\*.tbd -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks"
+    },
+    {
+      "line": 283,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/_Testing_Foundation.framework (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 285,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \\*.tbd -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/_Testing_Foundation.framework /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks"
+    },
+    {
+      "line": 287,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 289,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \\*.tbd -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks"
+    },
+    {
+      "line": 291,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestSupport.framework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 293,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \\*.tbd -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks"
+    },
+    {
+      "line": 295,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 297,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \\*.tbd -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks"
+    },
+    {
+      "line": 299,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 301,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \\*.tbd -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks"
+    },
+    {
+      "line": 303,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 305,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \\*.tbd -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks"
+    },
+    {
+      "line": 307,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 309,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \\*.tbd -resolve-src-symlinks /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks"
+    },
+    {
+      "line": 615,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/Objects-normal/arm64/HanlinRequestFileHost.swiftmodule (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 617,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/Objects-normal/arm64/HanlinRequestFileHost.swiftmodule /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.swiftmodule/arm64-apple-ios-simulator.swiftmodule"
+    },
+    {
+      "line": 619,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/Objects-normal/arm64/HanlinRequestFileHost.swiftdoc (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 621,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/Objects-normal/arm64/HanlinRequestFileHost.swiftdoc /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.swiftmodule/arm64-apple-ios-simulator.swiftdoc"
+    },
+    {
+      "line": 623,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/Objects-normal/arm64/HanlinRequestFileHost.abi.json (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 625,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/Objects-normal/arm64/HanlinRequestFileHost.abi.json /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.swiftmodule/arm64-apple-ios-simulator.abi.json"
+    },
+    {
+      "line": 627,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/Objects-normal/arm64/HanlinRequestFileHost.swiftsourceinfo (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 629,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/Objects-normal/arm64/HanlinRequestFileHost.swiftsourceinfo /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo"
+    },
+    {
+      "line": 644,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 646,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \\*.tbd -resolve-src-symlinks -remove-static-executable /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks"
+    },
+    {
+      "line": 652,
+      "text": "CodeSign /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 657,
+      "text": "    /usr/bin/codesign --force --sign - --timestamp\\=none --preserve-metadata\\=identifier,entitlements,flags --generate-entitlement-der --strip-disallowed-xattrs /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework"
+    },
+    {
+      "line": 1328,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.swiftmodule (in target 'HanlinScriptExtensionsTests' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 1330,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.swiftmodule /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule"
+    },
+    {
+      "line": 1332,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.swiftdoc (in target 'HanlinScriptExtensionsTests' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 1334,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.swiftdoc /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc"
+    },
+    {
+      "line": 1336,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.abi.json (in target 'HanlinScriptExtensionsTests' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 1338,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.abi.json /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/arm64-apple-ios-simulator.abi.json"
+    },
+    {
+      "line": 1340,
+      "text": "Copy /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.swiftsourceinfo (in target 'HanlinScriptExtensionsTests' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 1342,
+      "text": "    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.swiftsourceinfo /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo"
+    },
+    {
+      "line": 1365,
+      "text": "CodeSign /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest (in target 'HanlinScriptExtensionsTests' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 1370,
+      "text": "    /usr/bin/codesign --force --sign - --timestamp\\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest"
+    },
+    {
+      "line": 1380,
+      "text": "CodeSign /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost.debug.dylib (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 1385,
+      "text": "    /usr/bin/codesign --force --sign - --timestamp\\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost.debug.dylib"
+    },
+    {
+      "line": 1387,
+      "text": "CodeSign /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/__preview.dylib (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 1392,
+      "text": "    /usr/bin/codesign --force --sign - --timestamp\\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/__preview.dylib"
+    },
+    {
+      "line": 1394,
+      "text": "CodeSign /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+    },
+    {
+      "line": 1399,
+      "text": "    /usr/bin/codesign --force --sign - --timestamp\\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app"
+    }
+  ],
+  "runtimeTests": 0,
+  "sourceReviewAdaptedFromSHA256": "a3cf10da223bfd8e651ac538602351ee88e0930ee006d5d20e01909b72966471",
+  "scope": "Actual Share consumer build02 original Xcode output inspection only; no test/boot/install/manual signing. Original failed producer remains separate; static packaging is not runtime acceptance."
+}

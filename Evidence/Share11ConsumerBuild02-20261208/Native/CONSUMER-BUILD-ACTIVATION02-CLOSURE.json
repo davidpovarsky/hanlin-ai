@@ -1,0 +1,75 @@
+{
+  "owner": "/root/miniapps_share",
+  "observedAtUTC": "2026-12-08T10:50:52.370060+00:00",
+  "activationResultSHA256": "6734ee5aeb7145f601266128e955938e85ab889eb45c7d835caa1da18f583690",
+  "activationStatus": "OWN_CONFIG_ACTIVATED_NO_NATIVE_EXECUTION",
+  "states": [
+    {
+      "kind": "PID",
+      "id": 49450,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 49450,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "signalsSent": [],
+  "sourceCopies": [
+    {
+      "name": "RUN_CONFIG.json",
+      "bytes": 11845,
+      "mode": 420,
+      "sha256": "a7a5c5a08909cde6d3e18473defe7593a268fcf1f52fdeec8412f37f1ab290e7"
+    },
+    {
+      "name": "owned_workers.py",
+      "bytes": 7948,
+      "mode": 420,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "name": "phase_guard.py",
+      "bytes": 7290,
+      "mode": 420,
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca"
+    },
+    {
+      "name": "prepare_native.py",
+      "bytes": 8579,
+      "mode": 420,
+      "sha256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237"
+    },
+    {
+      "name": "resource_probe.py",
+      "bytes": 2912,
+      "mode": 420,
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194"
+    },
+    {
+      "name": "run_phase.py",
+      "bytes": 39758,
+      "mode": 420,
+      "sha256": "8984091c75cac6671a452d5a6a71ec1c8cdae7303226593541a81ad95c635bfe"
+    }
+  ],
+  "preservedBackupAndCache": {
+    "ORIGINAL-RUN_CONFIG.json": "7d793f15538f6949606143072e6166614c926c9ede54303ebdde76639d3011b9",
+    "ACTIVATED-RUN_CONFIG.json": "a7a5c5a08909cde6d3e18473defe7593a268fcf1f52fdeec8412f37f1ab290e7",
+    "PRESERVED-OWNED-PYTHON-CACHE/owned_workers.cpython-312.pyc": "28c57e28727d5b31ebd049ed409e94dcf20c443103e0d384710c49c24ae5cbdf"
+  },
+  "boundReceiptHashes": {
+    "execution-generate01/RESULT.json": "82faf5b625fa9739e9144c2a1e2e51a94bdbbaa85767ba6c48c44b3ced89257c",
+    "GENERATION01-SEMANTIC-QUALIFICATION01.json": "a24ec18b2bf752456318221500ca7209b6d045728998392cb77a20e5442dd45f",
+    "GENERATION01-SEMANTIC-QUALIFICATION01-CLOSURE.json": "3ff3679c5b34f337970c9aa84509cba9346f517d1651dc9449b16d97dfc4d60b",
+    "CONSUMER-BUILD-ACTIVATION01.json": "127a93ec5b44275c8ea4b7fe94ac018db58defac5d62c03c3cee405096c680d8",
+    "CONSUMER-BUILD-ACTIVATION01-CLOSURE.json": "1f3b7590be61855c7616ca754ee1855dacd11c0c4447bf8fab0526391fb425f6"
+  },
+  "strictSixSourceEntries": true,
+  "exactFourBuildSigningFlagsTrue": true,
+  "generateAndRuntimeFalse": true,
+  "consumerBuild02Exists": false,
+  "consumerDerivedDataExists": false,
+  "nativeBuildStarted": false
+}

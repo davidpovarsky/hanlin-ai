@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_5f2c3840291542c5903f99ce65387d64/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_5f2c3840291542c5903f99ce65387d64/script.py\", line 30, in <module>\n    p=Path(argv[n+1]);assert c/'xcode-derived' in p.parents\nAssertionError",
+  "duration": 2.81,
+  "returncode": 1,
+  "hub_request_id": "hreq_bd5965e926a34465"
+}

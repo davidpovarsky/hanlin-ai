@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "owner": "/root/miniapps_share",
+  "createdUTC": "2026-12-08T11:11:24.641495+00:00",
+  "files": [
+    {
+      "path": "PRODUCT-REVIEW-ADAPTATION.patch",
+      "bytes": 9282,
+      "mode": 420,
+      "sha256": "0f717c830787710e6df1e0f425c9d191f562edee185de5661364ee6c5b423b5c"
+    },
+    {
+      "path": "review_apple_support_copy.py",
+      "bytes": 5145,
+      "mode": 420,
+      "sha256": "fb61364424e81b939ca5cf3595bf46fdb7c58c80bfdbbe4f79794dcb680fea32"
+    },
+    {
+      "path": "review_apple_support_copy.py.patch",
+      "bytes": 2530,
+      "mode": 420,
+      "sha256": "28bf7b866a9f8209435430ce9f075e2166c8dfd6ec4aa41c90ff1d2aa8055dca"
+    },
+    {
+      "path": "review_loader_link_resource.py",
+      "bytes": 6442,
+      "mode": 420,
+      "sha256": "52af063fc3e4b10a2d6f7d54aa5e1c9fcd2947202ca91c9b695b77c75842f5d4"
+    },
+    {
+      "path": "review_loader_link_resource.py.patch",
+      "bytes": 6749,
+      "mode": 420,
+      "sha256": "54265e2f09aff7576bd8c6a44de192dbf78ef2290aee38fcb845a6023bd88299"
+    },
+    {
+      "path": "review_product_signature_support.py",
+      "bytes": 8195,
+      "mode": 420,
+      "sha256": "5af4f17844bc464d9feeedee546f367aaa84607feb3f7fdbcf135c2ad68b87d2"
+    },
+    {
+      "path": "collect_build02_text_proof01.py",
+      "bytes": 6292,
+      "mode": 420,
+      "sha256": "c623d0c8eb2545e3a198ea3256a429b1332310918348f51c38e94222f75f9b45"
+    },
+    {
+      "path": "collect_build02_text_proof02.py",
+      "bytes": 6857,
+      "mode": 420,
+      "sha256": "31e1891c92a1a42ca878a33375e83690b194bf1c1e46e204ff683d95b723e98f"
+    },
+    {
+      "path": "COLLECTOR01-TO02.patch",
+      "bytes": 3682,
+      "mode": 420,
+      "sha256": "9c60b6384c7c6e856b2cc8c5d3a24b954d6925d837d974b553141485b3dddbf3"
+    },
+    {
+      "path": "COLLECTOR01-FAILED.json",
+      "bytes": 585,
+      "mode": 420,
+      "sha256": "09feea7705f9a78c87f8247aa273c4e03490347b7a8d4e51e8ebf44743c25e48"
+    },
+    {
+      "path": "COLLECTOR02-RESULT.json",
+      "bytes": 1406,
+      "mode": 420,
+      "sha256": "7d3a8d2f6a8ceb6cf68ca5b672a4689b956b4f3eb43cfd64bad38681db683daa"
+    },
+    {
+      "path": "COLLECTOR-LINK-PATH-DIAGNOSTIC.json",
+      "bytes": 18940,
+      "mode": 420,
+      "sha256": "3cdabe2a9eab67ff925e6aff90f8d03e7696e9c873e6d5d5bccd15385f6b6b47"
+    },
+    {
+      "path": "COLLECTOR-ACTUAL-LINK-FILELISTS.json",
+      "bytes": 2686,
+      "mode": 420,
+      "sha256": "69073be0c6a42af3342bac6b9dccbb7989e2123383093812c68dc89d5447eb31"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1839,
+      "mode": 420,
+      "sha256": "b48ee2dd337927e3a9ef54182ac62911ded10854d9d0ae8bf0ac82dd23eadd15"
+    }
+  ],
+  "fileCount": 14,
+  "fileBytes": 80630,
+  "modeNormalization": "All original local sources were0644; transfer verifies exact bytes and0644. No binary payload.",
+  "nativeProofManifestSHA256": "ff4cd5f2d5b664213a7c0e0eb49599608d0632d78ff0ede1abc279d061d55d93",
+  "originalReviewSources": {
+    "review_product_signature_support.py": "a3cf10da223bfd8e651ac538602351ee88e0930ee006d5d20e01909b72966471",
+    "review_apple_support_copy.py": "ddd9387630a4da2e6d506f88db2e7a0982cd508349da0a68d656306e74811a1c",
+    "review_loader_link_resource.py": "edc895ee9408ecfceb8e8f00b3b95344a43eb2eb34302eea96e96f3ea523203c"
+  },
+  "scope": "Exact executed read-only diagnostic source and collector provenance; no rerun/native admission"
+}

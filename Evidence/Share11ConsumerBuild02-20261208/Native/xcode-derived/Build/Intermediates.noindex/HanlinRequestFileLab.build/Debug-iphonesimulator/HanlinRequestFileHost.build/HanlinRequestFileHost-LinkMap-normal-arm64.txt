@@ -1,0 +1,283 @@
+# Path: /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost
+# Arch: arm64
+# Object files:
+[  0] linker synthesized
+[  1] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/HanlinRequestFileHost-DebugDylibInstallName-normal-arm64.txt
+[  2] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a(PreviewsJITStubExecutor.o)
+[  3] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/HanlinRequestFileHost.app-Simulated.xcent
+[  4] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/HanlinRequestFileHost.app-Simulated.xcent.der
+[  5] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost.debug.dylib
+[  6] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/libSystem.tbd
+[  7] /usr/lib/system/libdyld.dylib
+[  8] /usr/lib/system/libmacho.dylib
+[  9] /usr/lib/system/libsystem_c.dylib
+[ 10] /usr/lib/system/libsystem_malloc.dylib
+[ 11] /usr/lib/system/libsystem_trace.dylib
+# Sections:
+# Address	Size    	Segment	Section
+0x1000008A8	0x00001B4C	__TEXT	__text
+0x1000023F4	0x00000150	__TEXT	__stubs
+0x100002544	0x00000008	__TEXT	__swift5_entry
+0x100002550	0x00000030	__TEXT	__const
+0x100002580	0x00000235	__TEXT	__cstring
+0x1000027B5	0x00000B4E	__TEXT	__oslogstring
+0x100003303	0x00000021	__TEXT	__debug_dylib
+0x100003324	0x00000028	__TEXT	__debug_instlnm
+0x10000334C	0x00000127	__TEXT	__entitlements
+0x100003473	0x00000058	__TEXT	__ents_der
+0x1000034CB	0x00000000	__TEXT	__debug_entry
+0x1000034CC	0x000000C8	__TEXT	__unwind_info
+0x100003598	0x00000078	__TEXT	__eh_frame
+0x100004000	0x000000E8	__DATA_CONST	__got
+0x100008000	0x00000800	__DATA	__common
+0x100008800	0x00000008	__DATA	__bss
+# Symbols:
+# Address	Size    	File  Name
+0x100000000	0x00000000	[  0] __mh_execute_header
+0x100000000	0x00000000	[  0] ___dso_handle
+0x1000008A8	0x000004B0	[  2] ___debug_blank_executor_main
+0x100000D58	0x00000014	[  2] ___os_log_helper_16_2_1_8_34
+0x100000D6C	0x00000008	[  2] ___os_log_helper_16_0_0
+0x100000D74	0x000004A8	[  2] _getDebugDylibEntryPoint
+0x10000121C	0x00000124	[  2] ___debug_blank_executor_run_user_entry_point
+0x100001340	0x00000004	[  2] ___previews_blank_executor_run_user_entry_point
+0x100001344	0x00000064	[  2] _assertDebugDylibStatus
+0x1000013A8	0x000004B8	[  2] _getDebugDylibHandle
+0x100001860	0x0000000C	[  2] _debugDylibPseudoDylibInstallName
+0x10000186C	0x00000014	[  2] ___os_log_helper_16_0_1_8_0
+0x100001880	0x00000020	[  2] ___os_log_helper_16_2_2_8_34_8_34
+0x1000018A0	0x00000014	[  2] ___os_log_helper_16_0_1_8_2
+0x1000018B4	0x00000444	[  2] _lookupMainFuncAddressInDebugDylibMachHeader
+0x100001CF8	0x00000120	[  2] _findDebugDylibMachHeaderAmongLoadedImages
+0x100001E18	0x00000020	[  2] ___os_log_helper_16_0_2_8_2_8_2
+0x100001E38	0x00000020	[  2] ___os_log_helper_16_0_2_8_2_4_2
+0x100001E58	0x00000068	[  2] ___debug_dylib_swift_extension_entry_trampoline
+0x100001EC0	0x00000014	[  2] ___os_log_helper_16_2_1_8_32
+0x100001ED4	0x00000010	[  2] _OUTLINED_FUNCTION_0
+0x100001EE4	0x00000014	[  2] _OUTLINED_FUNCTION_1
+0x100001EF8	0x00000014	[  2] _OUTLINED_FUNCTION_2
+0x100001F0C	0x00000010	[  2] _OUTLINED_FUNCTION_3
+0x100001F1C	0x0000000C	[  2] _OUTLINED_FUNCTION_4
+0x100001F28	0x0000000C	[  2] _OUTLINED_FUNCTION_5
+0x100001F34	0x00000010	[  2] _OUTLINED_FUNCTION_6
+0x100001F44	0x0000000C	[  2] _OUTLINED_FUNCTION_7
+0x100001F50	0x00000010	[  2] _OUTLINED_FUNCTION_8
+0x100001F60	0x00000010	[  2] _OUTLINED_FUNCTION_9
+0x100001F70	0x0000000C	[  2] _OUTLINED_FUNCTION_10
+0x100001F7C	0x0000000C	[  2] _OUTLINED_FUNCTION_11
+0x100001F88	0x0000000C	[  2] _OUTLINED_FUNCTION_12
+0x100001F94	0x00000018	[  2] _OUTLINED_FUNCTION_13
+0x100001FAC	0x0000000C	[  2] _OUTLINED_FUNCTION_14
+0x100001FB8	0x0000000C	[  2] _OUTLINED_FUNCTION_15
+0x100001FC4	0x00000010	[  2] _OUTLINED_FUNCTION_16
+0x100001FD4	0x00000018	[  2] _OUTLINED_FUNCTION_17
+0x100001FEC	0x00000008	[  2] _OUTLINED_FUNCTION_18
+0x100001FF4	0x00000008	[  2] _OUTLINED_FUNCTION_19
+0x100001FFC	0x00000014	[  2] _OUTLINED_FUNCTION_20
+0x100002010	0x00000018	[  2] _OUTLINED_FUNCTION_21
+0x100002028	0x00000014	[  2] _OUTLINED_FUNCTION_22
+0x10000203C	0x00000014	[  2] _OUTLINED_FUNCTION_23
+0x100002050	0x00000014	[  2] _OUTLINED_FUNCTION_24
+0x100002064	0x00000014	[  2] _OUTLINED_FUNCTION_25
+0x100002078	0x00000014	[  2] _OUTLINED_FUNCTION_26
+0x10000208C	0x00000014	[  2] _OUTLINED_FUNCTION_27
+0x1000020A0	0x00000014	[  2] _OUTLINED_FUNCTION_28
+0x1000020B4	0x0000000C	[  2] _OUTLINED_FUNCTION_29
+0x1000020C0	0x0000000C	[  2] _OUTLINED_FUNCTION_30
+0x1000020CC	0x0000000C	[  2] _OUTLINED_FUNCTION_31
+0x1000020D8	0x0000000C	[  2] _OUTLINED_FUNCTION_32
+0x1000020E4	0x0000000C	[  2] _OUTLINED_FUNCTION_33
+0x1000020F0	0x00000008	[  2] _OUTLINED_FUNCTION_34
+0x1000020F8	0x0000000C	[  2] _OUTLINED_FUNCTION_35
+0x100002104	0x00000008	[  2] _OUTLINED_FUNCTION_36
+0x10000210C	0x0000000C	[  2] _OUTLINED_FUNCTION_37
+0x100002118	0x0000000C	[  2] _OUTLINED_FUNCTION_38
+0x100002124	0x0000000C	[  2] _OUTLINED_FUNCTION_39
+0x100002130	0x0000000C	[  2] _OUTLINED_FUNCTION_40
+0x10000213C	0x0000000C	[  2] _OUTLINED_FUNCTION_41
+0x100002148	0x0000000C	[  2] _OUTLINED_FUNCTION_42
+0x100002154	0x0000000C	[  2] _OUTLINED_FUNCTION_43
+0x100002160	0x0000000C	[  2] _OUTLINED_FUNCTION_44
+0x10000216C	0x0000000C	[  2] _OUTLINED_FUNCTION_45
+0x100002178	0x0000000C	[  2] _OUTLINED_FUNCTION_46
+0x100002184	0x0000000C	[  2] _OUTLINED_FUNCTION_47
+0x100002190	0x0000000C	[  2] _OUTLINED_FUNCTION_48
+0x10000219C	0x0000000C	[  2] _OUTLINED_FUNCTION_49
+0x1000021A8	0x0000000C	[  2] _OUTLINED_FUNCTION_50
+0x1000021B4	0x0000000C	[  2] _OUTLINED_FUNCTION_51
+0x1000021C0	0x0000000C	[  2] _abort_could_not_find_CFRunLoopRun___debug_dylib
+0x1000021CC	0x0000000C	[  2] _abort_normaldylib_expected_but_found_pseudodylib___debug_dylib
+0x1000021D8	0x0000000C	[  2] _abort_pseudodylib_expected_but_found_normal___debug_dylib
+0x1000021E4	0x00000094	[  2] _abort_failed_to_open___debug_dylib
+0x100002278	0x0000000C	[  2] _abort_could_not_find_entry_point___debug_dylib
+0x100002284	0x0000003C	[  2] _abort_swift_entry_mach_header_not_found___debug_dylib
+0x1000022C0	0x00000040	[  2] _abort_swift_entry_main_entry_point_not_found___debug_dylib
+0x100002300	0x0000003C	[  2] _abort_swift_entry_point_address_could_not_be_determined___debug_dylib
+0x10000233C	0x0000003C	[  2] _abort_failed_to_find_previews_injection_swift_entry_fetcher___debug_dylib
+0x100002378	0x0000003C	[  2] _abort_failed_to_get_debug_dylib_handle_for_swift_entry_fetcher___debug_dylib
+0x1000023B4	0x00000040	[  2] _abort_failed_to_lookup_debug_dylib_macho_handle_by_suffix___debug_dylib
+0x1000023F4	0x0000000C	[  7] __dyld_get_dlopen_image_header.stub
+0x100002400	0x0000000C	[  7] __dyld_get_image_header.stub
+0x10000240C	0x0000000C	[  7] __dyld_get_image_name.stub
+0x100002418	0x0000000C	[  7] __dyld_image_count.stub
+0x100002424	0x0000000C	[ 11] __os_log_debug_impl.stub
+0x100002430	0x0000000C	[ 11] __os_log_error_impl.stub
+0x10000243C	0x0000000C	[ 11] __os_log_impl.stub
+0x100002448	0x0000000C	[  9] _abort.stub
+0x100002454	0x0000000C	[ 10] _calloc.stub
+0x100002460	0x0000000C	[  7] _dlerror.stub
+0x10000246C	0x0000000C	[  7] _dlopen.stub
+0x100002478	0x0000000C	[  7] _dlsym.stub
+0x100002484	0x0000000C	[  9] _exit.stub
+0x100002490	0x0000000C	[ 10] _free.stub
+0x10000249C	0x0000000C	[  9] _freopen.stub
+0x1000024A8	0x0000000C	[  9] _fwrite.stub
+0x1000024B4	0x0000000C	[  9] _getenv.stub
+0x1000024C0	0x0000000C	[  8] _getsectiondata.stub
+0x1000024CC	0x0000000C	[  9] _localtime.stub
+0x1000024D8	0x0000000C	[  9] _memcpy.stub
+0x1000024E4	0x0000000C	[ 11] _os_log_create.stub
+0x1000024F0	0x0000000C	[ 11] _os_log_type_enabled.stub
+0x1000024FC	0x0000000C	[  9] _printf.stub
+0x100002508	0x0000000C	[  9] _snprintf.stub
+0x100002514	0x0000000C	[  9] _strchr.stub
+0x100002520	0x0000000C	[  9] _strlen.stub
+0x10000252C	0x0000000C	[  9] _strncmp.stub
+0x100002538	0x0000000C	[  9] _time.stub
+0x100002544	0x00000008	[  2] l_entry_point
+0x100002550	0x00000008	[  2] 8-byte-literal
+0x100002558	0x00000008	[  2] 8-byte-literal
+0x100002560	0x00000008	[  2] 8-byte-literal
+0x100002568	0x00000008	[  2] 8-byte-literal
+0x100002570	0x00000008	[  2] 8-byte-literal
+0x100002578	0x00000008	[  2] 8-byte-literal
+0x100002580	0x00000020	[  2] literal string: com.apple.Previews.StubExecutor
+0x1000025A0	0x0000001D	[  2] literal string: PreviewsAgentExecutorLibrary
+0x1000025BD	0x0000002F	[  2] literal string: __PREVIEWS_AGENT_STUB_EXECUTOR_STDERR_REDIRECT
+0x1000025EC	0x00000016	[  2] literal string: /tmp/agent-stderr.txt
+0x100002602	0x00000002	[  2] literal string: a
+0x100002604	0x00000013	[  2] literal string: \n================\n
+0x100002617	0x00000020	[  2] literal string: %04d-%02d-%02d %02d:%02d:%02d\n\n
+0x100002637	0x00000027	[  2] literal string: __PREVIEWS_AGENT_SKIP_USER_ENTRY_POINT
+0x10000265E	0x0000000D	[  2] literal string: CFRunLoopRun
+0x10000266B	0x00000015	[  2] literal string: _dyld_is_pseudodylib
+0x100002680	0x00000005	[  2] literal string: ./%s
+0x100002685	0x0000002A	[  2] literal string: __debug_main_executable_dylib_entry_point
+0x1000026AF	0x00000005	[  2] literal string: main
+0x1000026B4	0x00000040	[  2] literal string: __previews_injection_get_debug_dodylib_swift_entry_section_data
+0x1000026F4	0x00000007	[  2] literal string: __TEXT
+0x1000026FB	0x0000000F	[  2] literal string: __swift5_entry
+0x10000270A	0x00000014	[  2] literal string: __PREVIEWS_JIT_LINK
+0x10000271E	0x00000021	[  2] literal string: __PREVIEWS_INTERPOSED_DEBUG_DLIB
+0x10000273F	0x00000021	[  2] literal string: __PREVIEWS_EXECUTABLE_DYLIB_NAME
+0x100002760	0x00000029	[  2] literal string: __previews_injection_jit_link_entrypoint
+0x100002789	0x0000002C	[  2] literal string: __debug_blank_executor_run_user_entry_point
+0x1000027B5	0x00000027	[  2] literal string: Redirecting agent stderr to %{public}s
+0x1000027DC	0x00000055	[  2] literal string: Gave PreviewsInjection a chance to run and it returned, continuing with debug dylib.
+0x100002831	0x0000001E	[  2] literal string: Calling provided entry point.
+0x10000284F	0x00000033	[  2] literal string: __debug_blank_executor_run_user_entry_point called
+0x100002882	0x00000046	[  2] literal string: Skipping user entry point in favor of just keeping the process alive.
+0x1000028C8	0x0000001D	[  2] literal string: Failed to find CFRunLoopRun.
+0x1000028E5	0x00000032	[  2] literal string: Keeping the process alive by spinning a run loop.
+0x100002917	0x0000002C	[  2] literal string: Calling provided entry point from Previews.
+0x100002943	0x0000001C	[  2] literal string: Stub executor is JIT linked
+0x10000295F	0x0000001A	[  2] literal string: Debug dylib is interposed
+0x100002979	0x00000034	[  2] literal string: Looking up debug dylib by install name '%{public}s'
+0x1000029AD	0x00000035	[  2] literal string: Looking up debug dylib by relative path '%{public}s'
+0x1000029E2	0x0000001E	[  2] literal string: Debug dylib is not interposed
+0x100002A00	0x00000026	[  2] literal string: Opening debug dylib with '%{public}s'
+0x100002A26	0x00000017	[  2] literal string: Debug dylib handle: %p
+0x100002A3D	0x0000001E	[  2] literal string: Looking for main entry point.
+0x100002A5B	0x00000032	[  2] literal string: No debug dylib present, assuming framework agent.
+0x100002A8D	0x0000007A	[  2] literal string: Could not find framework agent entry point name '__debug_main_executable_dylib_entry_point'. Falling back to other paths.
+0x100002B07	0x00000029	[  2] literal string: Looking up entry point name '%{public}s'
+0x100002B30	0x00000035	[  2] literal string: Could not find provided entry point name '%{public}s
+0x100002B65	0x0000002A	[  2] literal string: No entry point found. Checking for alias.
+0x100002B8F	0x0000004C	[  2] literal string: No alias entry point found. Falling back to look up entry point name 'main'
+0x100002BDB	0x00000065	[  2] literal string: No entry point found in debug dylib. Falling back to look up entry point name '%{public}s' globally.
+0x100002C40	0x0000002B	[  2] literal string: No entry point found. Checked '%{public}s'
+0x100002C6B	0x0000001C	[  2] literal string: Failed to load '%{public}s'
+0x100002C87	0x00000028	[  2] literal string: Failed to load '%{public}s': %{public}s
+0x100002CAF	0x00000032	[  2] literal string: Stub Executor: Debug dylib mach header not found.
+0x100002CE1	0x0000004F	[  2] literal string: Stub Executor: Swift entry point not found (entry size: %{public}zu). Failing.
+0x100002D30	0x00000042	[  2] literal string: Stub Executor: Swift entry point address could not be determined.
+0x100002D72	0x00000046	[  2] literal string: Stub Executor: Failed to find Previews injection Swift entry fetcher.
+0x100002DB8	0x00000049	[  2] literal string: Stub Executor: Failed to get debug dylib handle for Swift entry fetcher.
+0x100002E01	0x00000051	[  2] literal string: Stub Executor: Failed to lookup debug dylib MachO handle by suffix '%{public}s'.
+0x100002E52	0x00000048	[  2] literal string: Debug dylib is interposed. Looking for entry trampoline in pseudodylib.
+0x100002E9A	0x00000032	[  2] literal string: Previews injection Swift entry fetcher not found.
+0x100002ECC	0x00000031	[  2] literal string: Received Swift entry section pointer: %{public}p
+0x100002EFD	0x00000032	[  2] literal string: dyld image header API not available, falling back
+0x100002F2F	0x00000020	[  2] literal string: dyld image header API available
+0x100002F4F	0x0000003B	[  2] literal string: Mach header found at %{public}p in dylib handle %{public}p
+0x100002F8A	0x0000002D	[  2] literal string: Entry section %{public}p, offset: %{public}x
+0x100002FB7	0x0000004D	[  2] literal string: Swift extension entry trampoline called. Jumping to debug dylib entry point.
+0x100003004	0x0000002A	[  2] literal string: Looking for dylib image with suffix: '%s'
+0x10000302E	0x0000001F	[  2] literal string: Could not find debug dylib: %s
+0x10000304D	0x0000002B	[  2] literal string: Looking for Previews JIT link entry point.
+0x100003078	0x00000025	[  2] literal string: Found Previews JIT link entry point.
+0x10000309D	0x00000031	[  2] literal string: PreviewsInjection request for JIT link returned.
+0x1000030CE	0x00000023	[  2] literal string: No Previews JIT entry point found.
+0x1000030F1	0x00000025	[  2] literal string: Looking up debug dylib relative path
+0x100003116	0x00000034	[  2] literal string: Found debug dylib relative path string `%{public}s`
+0x10000314A	0x00000026	[  2] literal string: No debug dylib relative path defined.
+0x100003170	0x0000004D	[  2] literal string: Stub executor cannot load text section from binary: (%{public}p, %{public}p)
+0x1000031BD	0x0000004A	[  2] literal string: Size of stub executor text section too large: (%{public}zu > %{public}zu)
+0x100003207	0x00000028	[  2] literal string: Looking up debug dylib entry point name
+0x10000322F	0x00000037	[  2] literal string: Found debug dylib entry point name string `%{public}s`
+0x100003266	0x00000029	[  2] literal string: No debug dylib entry point name defined.
+0x10000328F	0x00000024	[  2] literal string: Looking up debug dylib install name
+0x1000032B3	0x0000002B	[  2] literal string: Found debug dylib install name string `%s`
+0x1000032DE	0x00000025	[  2] literal string: No debug dylib install name defined.
+0x100003303	0x00000000	[  0] section$start$__TEXT$__debug_dylib
+0x100003303	0x00000021	[  0] l<sect-create>__TEXT,__debug_dylib
+0x100003324	0x00000000	[  0] section$end$__TEXT$__debug_dylib
+0x100003324	0x00000000	[  0] section$start$__TEXT$__debug_instlnm
+0x100003324	0x00000028	[  1] l<sect-create>__TEXT,__debug_instlnm
+0x10000334C	0x00000000	[  0] section$end$__TEXT$__debug_instlnm
+0x10000334C	0x00000127	[  3] l<sect-create>__TEXT,__entitlements
+0x100003473	0x00000058	[  4] l<sect-create>__TEXT,__ents_der
+0x1000034CB	0x00000000	[  0] section$start$__TEXT$__debug_entry
+0x1000034CB	0x00000000	[  0] section$end$__TEXT$__debug_entry
+0x1000034CB	0x00000000	[  0] __TEXT,__debug_entry
+0x1000034CC	0x000000C8	[  0] compact unwind info
+0x100003598	0x00000014	[  2] CFI
+0x1000035AC	0x00000024	[  2] FDE for: _OUTLINED_FUNCTION_13
+0x1000035D0	0x00000020	[  2] FDE for: _OUTLINED_FUNCTION_17
+0x1000035F0	0x00000020	[  2] FDE for: _OUTLINED_FUNCTION_21
+0x100004000	0x00000008	[  9] ___stderrp.got
+0x100004008	0x00000008	[  7] __dyld_get_dlopen_image_header.got
+0x100004010	0x00000008	[  7] __dyld_get_image_header.got
+0x100004018	0x00000008	[  7] __dyld_get_image_name.got
+0x100004020	0x00000008	[  7] __dyld_image_count.got
+0x100004028	0x00000008	[ 11] __os_log_debug_impl.got
+0x100004030	0x00000008	[ 11] __os_log_error_impl.got
+0x100004038	0x00000008	[ 11] __os_log_impl.got
+0x100004040	0x00000008	[  9] _abort.got
+0x100004048	0x00000008	[ 10] _calloc.got
+0x100004050	0x00000008	[  7] _dlerror.got
+0x100004058	0x00000008	[  7] _dlopen.got
+0x100004060	0x00000008	[  7] _dlsym.got
+0x100004068	0x00000008	[  9] _exit.got
+0x100004070	0x00000008	[ 10] _free.got
+0x100004078	0x00000008	[  9] _freopen.got
+0x100004080	0x00000008	[  9] _fwrite.got
+0x100004088	0x00000008	[  9] _getenv.got
+0x100004090	0x00000008	[  8] _getsectiondata.got
+0x100004098	0x00000008	[  9] _localtime.got
+0x1000040A0	0x00000008	[  9] _memcpy.got
+0x1000040A8	0x00000008	[ 11] _os_log_create.got
+0x1000040B0	0x00000008	[ 11] _os_log_type_enabled.got
+0x1000040B8	0x00000008	[  9] _printf.got
+0x1000040C0	0x00000008	[  9] _snprintf.got
+0x1000040C8	0x00000008	[  9] _strchr.got
+0x1000040D0	0x00000008	[  9] _strlen.got
+0x1000040D8	0x00000008	[  9] _strncmp.got
+0x1000040E0	0x00000008	[  9] _time.got
+0x100008000	0x00000008	[  2] _didLoadDylibStringSections
+0x100008008	0x00000008	[  2] __cachedDebugDylibHandle
+0x100008010	0x00000008	[  2] __cachedDebugDylibEntryPoint
+0x100008100	0x000000FA	[  2] _debugDylibEntryPointName
+0x100008200	0x000000FA	[  2] _debugDylibInstallName
+0x100008400	0x00000400	[  2] _debugDylibRelativePath
+0x100008800	0x00000008	[  2] _logger

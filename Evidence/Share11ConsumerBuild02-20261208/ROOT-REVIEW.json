@@ -1,0 +1,466 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "agentID": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "decision": "SIGNED_CONSUMER_BUILD_AND_STATIC_PROOF_ACCEPTED_RUNTIME_NOT_RUN",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "rootPriorCommit": "65901ab12e170d140b6317a71a238f6a464bf895",
+  "macReadback": {
+    "utc": "2026-12-08T10:56:09.828957+00:00",
+    "shareResult": {
+      "cachedInputsUnchanged": true,
+      "runUUID": "7c2c358e-87d8-4b5b-a490-5cd3dd100d83",
+      "startedClock": 413881.038285,
+      "finishedAtUTC": "2026-12-08T10:52:03.980436+00:00",
+      "elapsedSeconds": 30.849760000011884,
+      "guardianExit": 0,
+      "ownGroupObserved": "ABSENT_ESRCH",
+      "privateSpecRemoved": true,
+      "metadataOnlyPreparation": false,
+      "metadataBaselineBytes": null,
+      "metadataIncrementCapBytes": null,
+      "metadataPostflightPassed": true,
+      "metadataPreparedInputsSHA256": null,
+      "metadataReusedCopyCount": null,
+      "projectOnlyGeneration": false,
+      "generationBaselineBytes": null,
+      "generationIncrementCapBytes": null,
+      "generationPostflightPassed": true,
+      "generatedProjectFiles": null,
+      "componentBuild": true,
+      "buildBaselineBytes": 697925632,
+      "buildIncrementCapBytes": 1610612736,
+      "buildPostflightPassed": true,
+      "errors": [],
+      "originalSourceUnchanged": true,
+      "nativeTestsExecuted": 0,
+      "status": "PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW",
+      "consumerProductInputsUnchanged": true,
+      "producerOverallBuildAcceptedAsPASS": false,
+      "localSimulatorSigningRequested": true,
+      "freshProductionCompilePlanned": 0,
+      "guardian": {
+        "signals": [],
+        "status": "CHILD_FINISHED_GROUP_ABSENT",
+        "childReturnCode": 0,
+        "terminationReason": null,
+        "finalGroupState": "ABSENT_ESRCH"
+      }
+    },
+    "shareClosure": [
+      {
+        "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/BUILD02-INDEPENDENT-CLOSURE01.json",
+        "sha256": "dffec341c61319624573a9ab5dfdddd8c0cd7dd75dab3a0553b94f7bd61f6136",
+        "bytes": 9139,
+        "keys": [
+          "owner",
+          "observedAtUTC",
+          "sourceResultSHA256",
+          "sourceRunUUID",
+          "states",
+          "pidCount",
+          "pgidCount",
+          "signalsSent",
+          "allKnownOwnedProcessesAbsent",
+          "freshProbe",
+          "resource",
+          "configSHA256",
+          "status",
+          "nativeElapsedSeconds",
+          "controllerElapsedSeconds",
+          "originalSourceUnchanged",
+          "cachedInputsUnchanged",
+          "consumerProductInputsUnchanged",
+          "originalProducerFailurePreserved",
+          "buildPostflightPassed",
+          "nativeTestsExecuted",
+          "phaseClosed"
+        ],
+        "data": {
+          "owner": "/root/miniapps_share",
+          "observedAtUTC": "2026-12-08T10:54:36.047294+00:00",
+          "sourceResultSHA256": "598533cdf5b97229d0dde7b5d26d5973a870259bdae4d8c56cf541df944f2d8f",
+          "sourceRunUUID": "7c2c358e-87d8-4b5b-a490-5cd3dd100d83",
+          "states": [
+            {
+              "kind": "PID",
+              "id": 49845,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 49865,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 49867,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50031,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50042,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50045,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50137,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50144,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50179,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50188,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50200,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50223,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50229,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50240,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50243,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50262,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50266,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50274,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50279,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50301,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50302,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PID",
+              "id": 50344,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 49865,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 49867,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50031,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50042,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50045,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50137,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50144,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50179,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50188,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50200,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50223,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50229,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50240,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50243,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50262,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50266,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50274,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50279,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50301,
+              "state": "ABSENT_ESRCH"
+            },
+            {
+              "kind": "PGID",
+              "id": 50344,
+              "state": "ABSENT_ESRCH"
+            }
+          ],
+          "pidCount": 22,
+          "pgidCount": 20,
+          "signalsSent": [],
+          "allKnownOwnedProcessesAbsent": true,
+          "freshProbe": {
+            "argv": [
+              "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+              "-B",
+              "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/controller-consumer03/resource_probe.py",
+              "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01"
+            ],
+            "code": 0,
+            "stdout": "{\"utc\": \"2026-12-08T10:54:35.993770+00:00\", \"ownAllocatedBytes\": 1011089408, \"ownFiles\": 3329, \"concurrentDisappearedEntries\": 0, \"freeBytes\": 70098071552, \"pressure\": 1, \"swap\": \"total = 6144.00M  used = 4702.19M  free = 1441.81M  (encrypted)\", \"swapouts\": 23899228, \"pageSize\": 16384, \"vmStat\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                     8082.\\nPages active:                                 259307.\\nPages inactive:                               256804.\\nPages speculative:                              1718.\\nPages throttled:                                   0.\\nPages wired down:                             287943.\\nPages purgeable:                                3922.\\n\\\"Translation faults\\\":                    25245088641.\\nPages copy-on-write:                       612288744.\\nPages zero filled:                       15161480113.\\nPages reactivated:                         982103383.\\nPages purged:                               65667871.\\nFile-backed pages:                            201269.\\nAnonymous pages:                              316560.\\nPages stored in compressor:                   600855.\\nPages occupied by compressor:                 201194.\\nDecompressions:                           1027991673.\\nCompressions:                             1447921809.\\nPageins:                                   840723714.\\nPageouts:                                    3181166.\\nSwapins:                                    19651737.\\nSwapouts:                                   23899228.\\n\", \"uid\": 501, \"uidProcesses\": 1869, \"uidProcessLimit\": 2666, \"uidProcessHeadroom\": 797, \"ownGroupID\": null, \"ownGroupRSSBytes\": 0, \"ownGroupPIDs\": [], \"availablePagesEstimateBytes\": 4339892224, \"globalProcesses\": 2083, \"globalProcessLimit\": 4000, \"globalProcessHeadroom\": 1917, \"observedOwnCompilerPIDs\": [], \"observedOwnCompilerAndGroupRSSBytes\": 0, \"groupRSSScope\": \"Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.\"}\n",
+            "stderr": ""
+          },
+          "resource": {
+            "utc": "2026-12-08T10:54:35.993770+00:00",
+            "ownAllocatedBytes": 1011089408,
+            "ownFiles": 3329,
+            "concurrentDisappearedEntries": 0,
+            "freeBytes": 70098071552,
+            "pressure": 1,
+            "swap": "total = 6144.00M  used = 4702.19M  free = 1441.81M  (encrypted)",
+            "swapouts": 23899228,
+            "pageSize": 16384,
+            "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     8082.\nPages active:                                 259307.\nPages inactive:                               256804.\nPages speculative:                              1718.\nPages throttled:                                   0.\nPages wired down:                             287943.\nPages purgeable:                                3922.\n\"Translation faults\":                    25245088641.\nPages copy-on-write:                       612288744.\nPages zero filled:                       15161480113.\nPages reactivated:                         982103383.\nPages purged:                               65667871.\nFile-backed pages:                            201269.\nAnonymous pages:                              316560.\nPages stored in compressor:                   600855.\nPages occupied by compressor:                 201194.\nDecompressions:                           1027991673.\nCompressions:                             1447921809.\nPageins:                                   840723714.\nPageouts:                                    3181166.\nSwapins:                                    19651737.\nSwapouts:                                   23899228.\n",
+            "uid": 501,
+            "uidProcesses": 1869,
+            "uidProcessLimit": 2666,
+            "uidProcessHeadroom": 797,
+            "ownGroupID": null,
+            "ownGroupRSSBytes": 0,
+            "ownGroupPIDs": [],
+            "availablePagesEstimateBytes": 4339892224,
+            "globalProcesses": 2083,
+            "globalProcessLimit": 4000,
+            "globalProcessHeadroom": 1917,
+            "observedOwnCompilerPIDs": [],
+            "observedOwnCompilerAndGroupRSSBytes": 0,
+            "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained."
+          },
+          "configSHA256": "a7a5c5a08909cde6d3e18473defe7593a268fcf1f52fdeec8412f37f1ab290e7",
+          "status": "PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW",
+          "nativeElapsedSeconds": 29.89579599996796,
+          "controllerElapsedSeconds": 30.849760000011884,
+          "originalSourceUnchanged": true,
+          "cachedInputsUnchanged": true,
+          "consumerProductInputsUnchanged": true,
+          "originalProducerFailurePreserved": true,
+          "buildPostflightPassed": true,
+          "nativeTestsExecuted": 0,
+          "phaseClosed": true
+        }
+      }
+    ]
+  },
+  "gcpIntakeVerification": {
+    "nativeFiles": 33,
+    "nativeBytes": 2419773,
+    "sourceFiles": 14,
+    "sourceBytes": 80630,
+    "allManifestBytesModesExact": true,
+    "ownSignatures": [
+      {
+        "role": "host",
+        "exit": 0
+      },
+      {
+        "role": "whole-test",
+        "exit": 0
+      },
+      {
+        "role": "shared-original-framework",
+        "exit": 0
+      },
+      {
+        "role": "host-deep-additional-only",
+        "exit": 0
+      }
+    ],
+    "supports": [
+      {
+        "name": "Testing.framework",
+        "strictExit": 1,
+        "omittedFiles": 9
+      },
+      {
+        "name": "XCTAutomationSupport.framework",
+        "strictExit": 0,
+        "omittedFiles": 0
+      },
+      {
+        "name": "XCTest.framework",
+        "strictExit": 1,
+        "omittedFiles": 64
+      },
+      {
+        "name": "XCTestCore.framework",
+        "strictExit": 0,
+        "omittedFiles": 0
+      },
+      {
+        "name": "XCTestSupport.framework",
+        "strictExit": 0,
+        "omittedFiles": 0
+      },
+      {
+        "name": "XCUIAutomation.framework",
+        "strictExit": 1,
+        "omittedFiles": 32
+      },
+      {
+        "name": "_Testing_Foundation.framework",
+        "strictExit": 1,
+        "omittedFiles": 4
+      },
+      {
+        "name": "libXCTestBundleInject.dylib",
+        "strictExit": 0,
+        "omittedFiles": 0
+      },
+      {
+        "name": "libXCTestSwiftSupport.dylib",
+        "strictExit": 0,
+        "omittedFiles": 0
+      },
+      {
+        "name": "lib_TestingInterop.dylib",
+        "strictExit": 0,
+        "omittedFiles": 0
+      }
+    ],
+    "sameUUID": [
+      "028425D2-0D70-3956-8D39-C63144BABA83"
+    ],
+    "weakOnlyMissing": [
+      "@rpath/ResultDataPublisher.framework/ResultDataPublisher"
+    ],
+    "warnings": [
+      {
+        "line": 100,
+        "text": "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinScriptExtensionsTests' from project 'HanlinRequestFileLab')"
+      },
+      {
+        "line": 158,
+        "text": "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinRequestFileHost' from project 'HanlinRequestFileLab')"
+      }
+    ],
+    "nativeRuntimeTests": 0
+  },
+  "diagnosticSourceReview": {
+    "reviewedFullDeltas": true,
+    "originalProductVerifier": "a3cf10da223bfd8e651ac538602351ee88e0930ee006d5d20e01909b72966471",
+    "originalAppleCopyVerifier": "ddd9387630a4da2e6d506f88db2e7a0982cd508349da0a68d656306e74811a1c",
+    "originalLoaderVerifier": "edc895ee9408ecfceb8e8f00b3b95344a43eb2eb34302eea96e96f3ea523203c",
+    "collector01FailurePreserved": "09feea7705f9a78c87f8247aa273c4e03490347b7a8d4e51e8ebf44743c25e48",
+    "collector02Delta": "9c60b6384c7c6e856b2cc8c5d3a24b954d6925d837d974b553141485b3dddbf3",
+    "collectorChange": "Parse the observed -Xlinker -filelist interposition and exact installed Xcode preview executor archive; keep original failure, no blanket link-input exemption"
+  },
+  "limits": [
+    "Runtime9methods11cases NOT_RUN",
+    "Sibling compiled test suite24cases not selected and no PASS claim",
+    "The four copied Apple framework strict diagnostics remain exit1; original Xcode Headers/Modules exclusions and exact copied bytes explain them. Full source framework strict verification was run only for these four; six other source diagnostics are null, not PASS",
+    "Two original Swift language mode warnings are retained; no flags altered to hide them",
+    "Static image identity and loader candidates do not prove actual runtime dladdr identity",
+    "Binary Products and original xcresult remain on the owning Mac; compact text proof only is copied here",
+    "No package source, test, SDK lock, original producer or failed activation/generation result changed in this evidence integration"
+  ],
+  "integratedUTC": "2026-12-08T11:32:24.726909+00:00"
+}
