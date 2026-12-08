@@ -69,7 +69,8 @@
     "packages/react-native/scripts/ios-prebuild/cli.js": "913aefed836b1f4ba03d124cb70b68f6896a4d5a4a17451772fff32c2e228c1e",
     "packages/react-native/React/Base/RCTUtils.h": "48f4db26014b51c0912c48fcaf930aa0c49d1aa34d132eed40e8ba46eee8b7f9",
     "packages/react-native/React/Base/RCTUtils.mm": "f6214442bd03413c00eeea9c527b4c0968d6ee33b932e1df040630e9a279b0ca",
-    "packages/react-native/scripts/codegen/generate-artifacts-executor/generateFBReactNativeSpecIOS.js": "e7c11dbf79e970cd2648dd5c92658131b813185dde18350963031774986927dc"
+    "packages/react-native/scripts/codegen/generate-artifacts-executor/generateFBReactNativeSpecIOS.js": "e7c11dbf79e970cd2648dd5c92658131b813185dde18350963031774986927dc",
+    "packages/react-native/scripts/ios-prebuild/framework-resources.js": "64e90212f103a8e3d7caa2c18903004dfb0352e58741a91d46f125dd44c9abc6"
   },
   "command": [
     "node",
@@ -203,6 +204,43 @@
       ],
       "newNpmInstallation": false,
       "nativeExecution": false
+    },
+    "compositionToolClosure": {
+      "scope": "Original framework-resources.js plist parser for privacy manifest and localized bundle composition. Existing native/codegen tool owners unchanged.",
+      "authority": "plist@^3.1.0 from unchanged original RN yarn.lock; actual framework-resources.js requires plist.",
+      "originalYarnLockSHA256": "3b8b7682b69055c9bdeef06c5dcd0828992918af63e625fd374c74c6659e043e",
+      "originalFrameworkResourcesSHA256": "64e90212f103a8e3d7caa2c18903004dfb0352e58741a91d46f125dd44c9abc6",
+      "toolProjectionSHA256": "6bd0e0796eb5262156957860b5f6feb40b83a17d5f4e39fb2fef6aa84d518e96",
+      "installReceiptSHA256": "5e3a67a0a414dbe75494ba3de16e03b829e94237731eb8eb0d6393d815cabe73",
+      "fileInventorySHA256": "0a4a44e3250ab492a32515a16826804cf291d35d90e0427d3b52e45d614a67dd",
+      "packages": {
+        "plist": "3.1.0",
+        "@xmldom/xmldom": "0.8.13",
+        "base64-js": "1.5.1",
+        "xmlbuilder": "15.1.1"
+      },
+      "command": [
+        "corepack",
+        "yarn",
+        "install",
+        "--frozen-lockfile",
+        "--ignore-scripts",
+        "--non-interactive"
+      ],
+      "installation": "Separate composition tools directory appended to NODE_PATH; no native source, package manifest or existing compiler tool tree modified.",
+      "actualPlistRoundtrip": "PASS",
+      "compositionResume": [
+        "node",
+        "scripts/ios-prebuild.js",
+        "--compose",
+        "--platforms",
+        "ios",
+        "ios-simulator",
+        "--flavor",
+        "Release",
+        "--require-hermes"
+      ],
+      "reuse": "Only resume compose after exact native source/dependency/toolchain receipt and all successful platform builds are verified unchanged."
     }
   },
   "local_dependency_inputs": {
