@@ -441,6 +441,7 @@ def main():
         require(time.monotonic() <= deadline, 'campaign deadline exceeded')
         ok = True
     except BaseException as exc:
+        ok = False
         receipt['status'] = 'FAILED'
         receipt['failure'] = {'type': type(exc).__name__, 'message': str(exc)[:2048]}
     finally:
