@@ -1,0 +1,205 @@
+{
+  "capacityRule": "Measured memory/swap/disk envelope; no CPU idle, load or job count gate",
+  "commands": {
+    "host-cpu": {
+      "command": [
+        "/usr/sbin/sysctl",
+        "hw.ncpu",
+        "hw.memsize",
+        "vm.loadavg"
+      ],
+      "endedAtUTC": "2026-12-08T19:56:04.533682+00:00",
+      "returncode": 0,
+      "startedAtUTC": "2026-12-08T19:56:04.531363+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/raw/host-cpu.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 67,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/raw/host-cpu.stdout",
+        "sha256": "29d75f6f2e5992970aaa7ca8491cc05e6c3cdb2dc12d4cd311768599d7417878"
+      }
+    },
+    "memory-pressure": {
+      "command": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "endedAtUTC": "2026-12-08T19:56:04.528316+00:00",
+      "returncode": 0,
+      "startedAtUTC": "2026-12-08T19:56:04.523932+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/raw/memory-pressure.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 110,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/raw/memory-pressure.stdout",
+        "sha256": "c10484ed720a021ab1725206ac74d7e4b3cb5d565eb491cac9df310d535d6e05"
+      }
+    },
+    "swap-after": {
+      "command": [
+        "/usr/sbin/sysctl",
+        "vm.swapusage"
+      ],
+      "endedAtUTC": "2026-12-08T19:56:04.669341+00:00",
+      "returncode": 0,
+      "startedAtUTC": "2026-12-08T19:56:04.666575+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/raw/swap-after.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 77,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/raw/swap-after.stdout",
+        "sha256": "17751c5a9600ffd22aba4d9852b952337a231e3d9d70ff27c394f96319d697af"
+      }
+    },
+    "swap-before": {
+      "command": [
+        "/usr/sbin/sysctl",
+        "vm.swapusage"
+      ],
+      "endedAtUTC": "2026-12-08T19:56:04.114925+00:00",
+      "returncode": 0,
+      "startedAtUTC": "2026-12-08T19:56:04.111943+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/raw/swap-before.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 77,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/raw/swap-before.stdout",
+        "sha256": "17751c5a9600ffd22aba4d9852b952337a231e3d9d70ff27c394f96319d697af"
+      }
+    },
+    "vm-stat": {
+      "command": [
+        "/usr/bin/vm_stat"
+      ],
+      "endedAtUTC": "2026-12-08T19:56:04.531352+00:00",
+      "returncode": 0,
+      "startedAtUTC": "2026-12-08T19:56:04.528328+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/raw/vm-stat.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1247,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/raw/vm-stat.stdout",
+        "sha256": "337a54ea414d3a4b0bb92349111cf9b7ba61d55c8a88b3ef850aac70fe0f667f"
+      }
+    },
+    "xcode": {
+      "command": [
+        "/usr/bin/xcodebuild",
+        "-version"
+      ],
+      "endedAtUTC": "2026-12-08T19:56:04.632990+00:00",
+      "returncode": 0,
+      "startedAtUTC": "2026-12-08T19:56:04.533691+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/raw/xcode.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 33,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/raw/xcode.stdout",
+        "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+      }
+    }
+  },
+  "consumedSourceCount": 12,
+  "consumedSourceIdentity": {
+    "bytes": 2374,
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/consumed-source-identity.json",
+    "sha256": "dbdc2740e8c006f91fb5f24956d760198c671c86a0dde6fdc95487488ae9ce2a"
+  },
+  "controllerRevision": "a57e71263429906c7dd95b1124313a82b0833cab",
+  "endedAtUTC": "2026-12-08T19:56:04.711366+00:00",
+  "fetchBindingSHA256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6",
+  "fixtureCount": 11,
+  "fixtureManifest": {
+    "bytes": 3110,
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/fixtures.json",
+    "sha256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08"
+  },
+  "incrementalOwnedAllocationEstimateBytes": 1073741824,
+  "initialMinimumFreeDiskBytes": 8589934592,
+  "intendedWorkspace": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r6",
+  "limits": {
+    "build_seconds": 180,
+    "maximum_archive_bytes": 104857600,
+    "maximum_installed_bytes": 314572800,
+    "maximum_new_packages": 64,
+    "outer_seconds": 540,
+    "package_seconds": 180,
+    "root_and_boot_seconds": 45,
+    "stream_bytes": 4194304,
+    "tools_seconds": 90
+  },
+  "metadataClosedFileCount": 23,
+  "metadataCustody": {
+    "bytes": 5973,
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/metadata-custody.json",
+    "sha256": "286dfef2fe76676daae689a2069fd0da4bcf60f416b5e7ceb21634b9aeffe403"
+  },
+  "minimumFreeMemoryPercent": 20,
+  "noExecutionAuthorizationInferred": true,
+  "observed": {
+    "capacityDisposition": "GO_RESOURCE_ENVELOPE_ONLY",
+    "fetchBindingSHA256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6",
+    "freeDiskBytes": 12456034304,
+    "inputClosureSHA256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+    "memoryPressureFreePercent": 67,
+    "observedOwnedProcesses": [],
+    "originalInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+    "specSHA256": "f194fbaaae10d8f428f4acc560001544b8a844a903729afdd8e11630b556efbc",
+    "swapObservedGrowthBytes": 0,
+    "workspaceAbsent": true
+  },
+  "originalInputFrameworkMemberCount": 45,
+  "originalInputProof": {
+    "bytes": 13884,
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/original-input-proof.json",
+    "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+  },
+  "originalInputSourceFileCount": 24,
+  "ownedProcessObservation": {
+    "bytes": 295,
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/owned-process-observation.json",
+    "sha256": "2cdec34aa20c081570d78616c0f2f15e7748b803df3d6f8f3c855b439ad4747c"
+  },
+  "providerEnumerationRepeated": false,
+  "result": "READ_ONLY_PREFLIGHT_PASS",
+  "schema": 1,
+  "scope": "One read-only original-input and capacity preflight; no test, compiler, guest, package, network, signature or provider enumeration execution",
+  "signatureVerificationRepeated": false,
+  "sourceStatus": {
+    "bytes": 16,
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/source-status.txt",
+    "sha256": "486d71421a7dc9fbb6539510c36e93e9ad3492c2796e0eaf90ce59040b740115"
+  },
+  "sourceWorktree": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+  "spec": {
+    "bytes": 6181,
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/compatibility-spec-r6.json",
+    "sha256": "f194fbaaae10d8f428f4acc560001544b8a844a903729afdd8e11630b556efbc"
+  },
+  "startedAtUTC": "2026-12-08T19:56:03.779669+00:00",
+  "trackedSourceUnchanged": true,
+  "watchdogLimits": {
+    "maximum_owned_allocated_bytes": 1073741824,
+    "maximum_owned_group_rss_bytes": 2147483648,
+    "minimum_host_free_disk_bytes": 6442450944
+  },
+  "workspaceAbsent": true
+}

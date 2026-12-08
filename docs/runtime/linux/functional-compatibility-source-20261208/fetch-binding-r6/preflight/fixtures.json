@@ -1,0 +1,86 @@
+{
+  "expected_outputs": {
+    "bash": {
+      "bytes": 19,
+      "hex": "31350ad7a9d79cd795d79d2048616e6c696e0a",
+      "sha256": "eeb7ba37ce8699bce38b95b590818c9e8c0945445fc525945c3712fe5b9f6cd4"
+    },
+    "git": {
+      "bytes": 16,
+      "hex": "d7a9d79cd795d79d2048616e6c696e0a",
+      "sha256": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9"
+    },
+    "node": {
+      "bytes": 122,
+      "hex": "7b22696e7075745f736861323536223a2239383662393835363734316630613036653534343337353636383538333631373535663435336339626531386537356139613538646564386664623563346539222c2273756d223a353035302c2274657874223a22d7a9d79cd795d79d2048616e6c696e5c6e227d0a",
+      "sha256": "6b25274e9e5d1d433a78775672ed51eec569222bcaf1404ece97a9c55af8920e"
+    },
+    "npm": {
+      "bytes": 3,
+      "hex": "34320a",
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0"
+    },
+    "pip": {
+      "bytes": 3,
+      "hex": "34320a",
+      "sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0"
+    },
+    "python": {
+      "bytes": 122,
+      "hex": "7b22696e7075745f736861323536223a2239383662393835363734316630613036653534343337353636383538333631373535663435336339626531386537356139613538646564386664623563346539222c2273756d223a353035302c2274657874223a22d7a9d79cd795d79d2048616e6c696e5c6e227d0a",
+      "sha256": "6b25274e9e5d1d433a78775672ed51eec569222bcaf1404ece97a9c55af8920e"
+    },
+    "sh": {
+      "bytes": 19,
+      "hex": "34320ad7a9d79cd795d79d2048414e4c494e0a",
+      "sha256": "f12d1b48811474c3b437803392caf011addf905360e0f82b23331f760619e57a"
+    }
+  },
+  "files": {
+    "bash.sh": {
+      "bytes": 304,
+      "sha256": "54bdebcf9ebed7980c5847a4c7bd5429a7fbd4a2744100fe81e2580583dfb33b"
+    },
+    "git.sh": {
+      "bytes": 590,
+      "sha256": "7904cea878a31818ab8dcd3c19d7cc876b1e9c8edb2b3ece07f88d9471e12059"
+    },
+    "hanlin_compat_fixture-1.0.0-py3-none-any.whl": {
+      "bytes": 1207,
+      "sha256": "f9731e460f4157613ef6187857e5b0db2d7131ea0517929fb00b53831f50d416"
+    },
+    "hello.txt": {
+      "bytes": 16,
+      "sha256": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9"
+    },
+    "node.js": {
+      "bytes": 818,
+      "sha256": "8a8eefc39f6e5b7b2253b746bff22fcac2cda8cc9169a7a1ba7a8802a3f18491"
+    },
+    "npm-package/index.js": {
+      "bytes": 27,
+      "sha256": "799baeedcabc69993d4b0ddd77fdab972ddca4b9636f3538dfa36796c7d1d09f"
+    },
+    "npm-package/package.json": {
+      "bytes": 175,
+      "sha256": "a7f7faa37ec2dca709a5c74332635d153215e4412db5c13a3ca251ddcd59ddba"
+    },
+    "npm.sh": {
+      "bytes": 734,
+      "sha256": "a2cac71342896cb7acbc45655803f2ebdd5741039365fd3401294750f4cd5c3a"
+    },
+    "pip.sh": {
+      "bytes": 557,
+      "sha256": "80a03ab167ced8bd85cd305e95e5d001f796fa151ee4a41bcb506a312273a179"
+    },
+    "python.py": {
+      "bytes": 649,
+      "sha256": "c4f957af53c53ee2fd07f9e7d0bc49974045f1b292d096b690b802a38bd1c405"
+    },
+    "sh.sh": {
+      "bytes": 222,
+      "sha256": "2cdb628d9e44ac493ee815427c239fee63d3972ec0f3eb233e00205d27104fc0"
+    }
+  },
+  "schema": 1
+}

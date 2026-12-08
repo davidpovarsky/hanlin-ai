@@ -1,0 +1,19 @@
+{
+  "kind": "read-only-preflight-execution",
+  "toolResult": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_e491f0a380af4ce28ac05962c760881a/script.py"
+    ],
+    "output": "{\"error\": null, \"manifest\": {\"bytes\": 3434, \"path\": \"/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/manifest.json\", \"sha256\": \"852d937ab257ff3a970fe0b80d92bc150e679010f0b14df148eaac8a2120d499\"}, \"observed\": {\"capacityDisposition\": \"GO_RESOURCE_ENVELOPE_ONLY\", \"fetchBindingSHA256\": \"b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6\", \"freeDiskBytes\": 12456034304, \"inputClosureSHA256\": \"0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d\", \"memoryPressureFreePercent\": 67, \"observedOwnedProcesses\": [], \"originalInputProofSHA256\": \"14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930\", \"specSHA256\": \"f194fbaaae10d8f428f4acc560001544b8a844a903729afdd8e11630b556efbc\", \"swapObservedGrowthBytes\": 0, \"workspaceAbsent\": true}, \"preflight\": {\"bytes\": 8301, \"path\": \"/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r6/preflight.json\", \"sha256\": \"14e2ce47b0cdf471c4cfa1c58e73ccf511fc321d2604d351d73ceb21033d1a14\"}, \"result\": \"READ_ONLY_PREFLIGHT_PASS\"}",
+    "duration": 1.01,
+    "returncode": 0
+  }
+}
