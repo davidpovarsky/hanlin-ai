@@ -1,0 +1,466 @@
+{
+  "utc": "2026-12-08T06:00:38.872733+00:00",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "resultSHA256": "87e69cc8b020e20faa9fb30be7110133e89268333684dfff94e61caf85c526e4",
+  "resultBytes": 1453743,
+  "status": "PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW",
+  "elapsedSeconds": 19.40343499998562,
+  "nativeElapsedSeconds": 18.575008999963757,
+  "guardianExit": 0,
+  "childReturnCode": 0,
+  "signals": [],
+  "terminationReason": null,
+  "errors": [],
+  "originalSourceUnchanged": true,
+  "cachedInputsUnchanged": true,
+  "privateSpecRemoved": true,
+  "compilerWorkers": {
+    "samples": 53,
+    "count": 35,
+    "pids": [
+      45562,
+      45581,
+      45582,
+      45595,
+      45601,
+      45613,
+      45616,
+      45626,
+      45632,
+      45649,
+      45680,
+      45681,
+      45705,
+      45710,
+      45716,
+      45722,
+      45738,
+      45745,
+      45747,
+      45749,
+      45753,
+      45761,
+      45766,
+      45768,
+      45775,
+      45776,
+      45793,
+      45794,
+      45802,
+      45803,
+      45831,
+      45835,
+      45836,
+      45855,
+      45856
+    ],
+    "peakObservedCompilerRSSBytes": 519012352,
+    "finalStatus": "NO_OWN_COMPILER_WORKERS",
+    "unknown": [],
+    "errors": [],
+    "signals": []
+  },
+  "closure": [
+    {
+      "pid": 45356,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45462,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45493,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45496,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45562,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45581,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45582,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45595,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45601,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45613,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45616,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45626,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45632,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45649,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45680,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45681,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45705,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45710,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45716,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45722,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45738,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45745,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45747,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45749,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45753,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45761,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45766,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45768,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45775,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45776,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45793,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45794,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45802,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45803,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45831,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45835,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45836,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45855,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 45856,
+      "pidState": "ABSENT_ESRCH",
+      "sameNumberPGIDState": "ABSENT_ESRCH"
+    }
+  ],
+  "resource": {
+    "rc": 0,
+    "stdout": {
+      "utc": "2026-12-08T06:00:38.813157+00:00",
+      "ownAllocatedBytes": 394399744,
+      "ownFiles": 1346,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 15333474304,
+      "pressure": 1,
+      "swap": "total = 6144.00M  used = 5182.75M  free = 961.25M  (encrypted)",
+      "swapouts": 23851128,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     8690.\nPages active:                                 293065.\nPages inactive:                               290978.\nPages speculative:                              1266.\nPages throttled:                                   0.\nPages wired down:                             283109.\nPages purgeable:                                4645.\n\"Translation faults\":                    24688710750.\nPages copy-on-write:                       583111068.\nPages zero filled:                       14968965568.\nPages reactivated:                         961456150.\nPages purged:                               63189478.\nFile-backed pages:                            206110.\nAnonymous pages:                              379199.\nPages stored in compressor:                   415342.\nPages occupied by compressor:                 137940.\nDecompressions:                           1003470154.\nCompressions:                             1408923859.\nPageins:                                   790566420.\nPageouts:                                    3091001.\nSwapins:                                    19572820.\nSwapouts:                                   23851128.\n",
+      "uid": 501,
+      "uidProcesses": 1775,
+      "uidProcessLimit": 2666,
+      "uidProcessHeadroom": 891,
+      "ownGroupID": null,
+      "ownGroupRSSBytes": 0,
+      "ownGroupPIDs": [],
+      "availablePagesEstimateBytes": 4909760512,
+      "globalProcesses": 1972,
+      "globalProcessLimit": 4000,
+      "globalProcessHeadroom": 2028,
+      "observedOwnCompilerPIDs": [],
+      "observedOwnCompilerAndGroupRSSBytes": 0,
+      "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained.",
+      "probeDiagnosticEvents": 19,
+      "probeDiagnosticDroppedEvents": 0,
+      "probeDiagnosticSinkError": null,
+      "processCountsPolicy": "Diagnostic observations only; no count/headroom admission predicates."
+    },
+    "stderr": "{\"component\":\"own_allocation\",\"event\":\"start\",\"elapsedSeconds\":4e-06}\n{\"component\":\"own_allocation\",\"event\":\"returned\",\"elapsedSeconds\":0.031363}\n{\"component\":\"statvfs\",\"event\":\"start\",\"elapsedSeconds\":0.031379}\n{\"component\":\"statvfs\",\"event\":\"returned\",\"elapsedSeconds\":0.031392}\n{\"component\":\"memory_pressure\",\"event\":\"start\",\"elapsedSeconds\":0.031399}\n{\"component\":\"memory_pressure\",\"event\":\"returned\",\"elapsedSeconds\":0.033922}\n{\"component\":\"swap_usage\",\"event\":\"start\",\"elapsedSeconds\":0.033943}\n{\"component\":\"swap_usage\",\"event\":\"returned\",\"elapsedSeconds\":0.035927}\n{\"component\":\"vm_stat\",\"event\":\"start\",\"elapsedSeconds\":0.035959}\n{\"component\":\"vm_stat\",\"event\":\"returned\",\"elapsedSeconds\":0.038116}\n{\"component\":\"uid_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.03848}\n{\"component\":\"uid_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.04046}\n{\"component\":\"process_identity_snapshot\",\"event\":\"start\",\"elapsedSeconds\":0.040493}\n{\"component\":\"process_identity_snapshot\",\"event\":\"returned\",\"elapsedSeconds\":0.080285}\n{\"component\":\"global_process_limit\",\"event\":\"start\",\"elapsedSeconds\":0.080329}\n{\"component\":\"global_process_limit\",\"event\":\"returned\",\"elapsedSeconds\":0.082713}\n{\"component\":\"owned_process_classification\",\"event\":\"start\",\"elapsedSeconds\":0.082744}\n{\"component\":\"owned_process_classification\",\"event\":\"returned\",\"elapsedSeconds\":0.088372}\n{\"component\":\"complete\",\"event\":\"returned\",\"elapsedSeconds\":0.088602}\n"
+  },
+  "nativeLog": {
+    "bytes": 250795,
+    "sha256": "a124b194f733507295f56b9cc9a7937902e6e0552e9f911f01a05dce9f7408b3"
+  },
+  "productFiles": [
+    {
+      "path": "xcode-derived/Build/Products/HanlinRichStateLab_iphonesimulator27.2-arm64.xctestrun",
+      "bytes": 4325
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 149348
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 420
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensionsTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 4412
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 119224
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 692
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 1736
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost.debug.dylib",
+      "bytes": 135360
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/__preview.dylib",
+      "bytes": 16768
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost",
+      "bytes": 40144
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Info.plist",
+      "bytes": 863
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PkgInfo",
+      "bytes": 8
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/ExpoWidgets.bundle",
+      "bytes": 102063
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/Info.plist",
+      "bytes": 700
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/util.js",
+      "bytes": 1025
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/moment.min.js",
+      "bytes": 58862
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests",
+      "bytes": 474120
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/Info.plist",
+      "bytes": 715
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+      "bytes": 731
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/util.js",
+      "bytes": 1025
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/core.js",
+      "bytes": 2805380
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/moment.min.js",
+      "bytes": 58862
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle/PrivacyInfo.xcprivacy",
+      "bytes": 599
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "bytes": 711
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/production-compiler-profile.json",
+      "bytes": 629
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+      "bytes": 696
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle/jsx-runtime.js",
+      "bytes": 1681
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+      "bytes": 707
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/core.js",
+      "bytes": 2805380
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/prepare-widget.js",
+      "bytes": 11782
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/Info.plist",
+      "bytes": 719
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost",
+      "bytes": 83340392
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework/Info.plist",
+      "bytes": 782
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/HanlinAppManifest.schema.json",
+      "bytes": 26766
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+      "bytes": 702
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinExpoWidgetInteractions.js",
+      "bytes": 3936
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+      "bytes": 698
+    },
+    {
+      "path": "xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinScriptingPackage.schema.json",
+      "bytes": 839
+    }
+  ],
+  "linkMaps": [
+    "xcode-derived/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-LinkMap-normal-arm64.txt",
+    "xcode-derived/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-LinkMap-normal-arm64.txt"
+  ],
+  "nativeTestsExecuted": 0,
+  "testOrDeviceAction": false
+}

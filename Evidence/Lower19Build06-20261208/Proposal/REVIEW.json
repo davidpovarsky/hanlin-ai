@@ -1,0 +1,59 @@
+{
+  "utc": "2026-12-08T05:57:44.333092+00:00",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "nativeExecutions": 0,
+  "parentAdmission": "Root successor06 after cleanup aa078ba39c9ece929df69c899d7988f5947b1028904b3f67a462690b7658bb2c",
+  "changedRunnerLiterals": 2,
+  "reverseRunnerByteExact": true,
+  "reverseConfigByteExact": true,
+  "otherFiveControlsByteExact": true,
+  "changedResourcePredicates": 0,
+  "testAndDeviceAuthorized": false,
+  "runnerSHA256": "97a351b20fc06155fec76a089f6af0afffaaa3f9da68c603dcf099343fe1fedb",
+  "configSHA256": "5e8e30a50459b1f496347a24786eddc8d4de867d85177a75ec9403b70390b4f6",
+  "patchSHA256": "7544d9fdee630fc9e079ce8d8ba79b5366343e3823c5bbcd1fcb0c4869d61c4e",
+  "files": [
+    {
+      "path": "LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed",
+      "baseSHA256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+    },
+    {
+      "path": "RUN_CONFIG.json",
+      "bytes": 2972,
+      "sha256": "5e8e30a50459b1f496347a24786eddc8d4de867d85177a75ec9403b70390b4f6",
+      "baseSHA256": "6f50ba2eb1f72dda6a494fa67ff5a12e8d0225d3370cafa637edc781516373c6"
+    },
+    {
+      "path": "owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "baseSHA256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 7287,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b",
+      "baseSHA256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b"
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74",
+      "baseSHA256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 4643,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a",
+      "baseSHA256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 15351,
+      "sha256": "97a351b20fc06155fec76a089f6af0afffaaa3f9da68c603dcf099343fe1fedb",
+      "baseSHA256": "1b2c5904871bc2adeaa4a727dcffb588782d3c849457f1bcd975fb07f45512b4"
+    }
+  ]
+}
