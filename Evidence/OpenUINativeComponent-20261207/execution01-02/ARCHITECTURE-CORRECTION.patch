@@ -1,0 +1,29 @@
+--- controller-v3/run_native.py
++++ controller-arm64-v4/run_native.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime
+ root=Path("/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01")
+-controller=root/"controller";fixture=root/"fixture"
++controller=root/"controller-arm64-v4";fixture=root/"fixture"
+ cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+@@ -16,7 +16,7 @@
+ assert sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
+ for row in json.loads((fixture/"FIXTURE_COMPLETE_MANIFEST.json").read_text())["files"]:
+  p=fixture/row["path"];assert sha(p)==row["sha256"] and p.stat().st_size==row["bytes"],row["path"]
+-phase=root/("execution-"+args.phase+"01");phase.mkdir(exist_ok=False)
++phase=root/("execution-"+args.phase+("02" if args.phase=="build" else "01"));phase.mkdir(exist_ok=False)
+ def probe():
+  p=subprocess.run([sys.executable,str(controller/"resource_probe.py"),str(root)],text=True,capture_output=True,timeout=4)
+  assert p.returncode==0,p.stderr
+@@ -31,7 +31,7 @@
+ assert swap_growth<=64*1024**2,"Active swap-out burst exceeds bounded admission"
+ (phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin},indent=2)+"\n")
+ xcode="/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+-common=[xcode,"-project",str(fixture/"host/OpenUIShareComponentLab.xcodeproj"),"-scheme","OpenUIShareComponentLab","-configuration","Debug","-derivedDataPath",str(root/"xcode-derived"),"-disableAutomaticPackageResolution","-skipPackageUpdates","-jobs","2","CODE_SIGNING_ALLOWED=NO","ENABLE_TESTABILITY=YES","COMPILER_INDEX_STORE_ENABLE=NO","LD_GENERATE_MAP_FILE=YES"]
++common=[xcode,"-project",str(fixture/"host/OpenUIShareComponentLab.xcodeproj"),"-scheme","OpenUIShareComponentLab","-configuration","Debug","-derivedDataPath",str(root/"xcode-derived"),"-disableAutomaticPackageResolution","-skipPackageUpdates","-jobs","2","CODE_SIGNING_ALLOWED=NO","ENABLE_TESTABILITY=YES","COMPILER_INDEX_STORE_ENABLE=NO","LD_GENERATE_MAP_FILE=YES","ARCHS=arm64"]
+ if args.phase=="prepare":argv=[sys.executable,str(controller/"prepare_native.py")];cwd=root;budget=90
+ elif args.phase=="generate":
+  assert (root/"PREPARED_INPUTS.json").exists()

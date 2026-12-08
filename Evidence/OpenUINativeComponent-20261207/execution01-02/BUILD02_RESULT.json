@@ -1,0 +1,228 @@
+{
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "c3e137f61a54b46e0cdb7160d8c9e9d2c33c58d8",
+  "fixtureManifestSHA256": "740f3787ea4a1064cd0144807b6e5b267221b8ecf3e8bc6b0c9ddb80337d68ba",
+  "phase": "build",
+  "runUUID": "dfe9b878-ae87-48c8-9a68-cf4a2420d1f5",
+  "argv": [
+    "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+    "build-for-testing",
+    "-project",
+    "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/fixture/host/OpenUIShareComponentLab.xcodeproj",
+    "-scheme",
+    "OpenUIShareComponentLab",
+    "-configuration",
+    "Debug",
+    "-derivedDataPath",
+    "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/xcode-derived",
+    "-disableAutomaticPackageResolution",
+    "-skipPackageUpdates",
+    "-jobs",
+    "2",
+    "CODE_SIGNING_ALLOWED=NO",
+    "ENABLE_TESTABILITY=YES",
+    "COMPILER_INDEX_STORE_ENABLE=NO",
+    "LD_GENERATE_MAP_FILE=YES",
+    "ARCHS=arm64",
+    "-sdk",
+    "iphonesimulator",
+    "-destination",
+    "generic/platform=iOS Simulator",
+    "-resultBundlePath",
+    "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/execution-build02/Build.xcresult"
+  ],
+  "taskLocalEnvironment": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "SWIFTC_MAXIMUM_DETERMINISM": "1",
+    "NSUnbufferedIO": "YES"
+  },
+  "startedClock": 374717.220845,
+  "finishedAtUTC": "2026-12-07T23:59:02.535556+00:00",
+  "elapsedSeconds": 13.222636999969836,
+  "guardianExit": 125,
+  "guardianResult": {
+    "owner": "/root/presentation_sdk",
+    "sourceCommit": "c3e137f61a54b46e0cdb7160d8c9e9d2c33c58d8",
+    "phase": "build",
+    "runUUID": "dfe9b878-ae87-48c8-9a68-cf4a2420d1f5",
+    "guardianPID": 68797,
+    "parentPID": 68716,
+    "uid": 501,
+    "euid": 501,
+    "deadlineClock": 375317.220845,
+    "startClock": 374717.220845,
+    "signals": [
+      {
+        "label": "SIGTERM_OWN_GROUP",
+        "clock": 374729.694997,
+        "stateBefore": "PRESENT"
+      }
+    ],
+    "closureObservations": [
+      {
+        "state": "PRESENT",
+        "clock": 374717.252304,
+        "childReturnCode": null
+      },
+      {
+        "state": "ABSENT_ESRCH",
+        "clock": 374729.830377,
+        "childReturnCode": -15
+      }
+    ],
+    "status": "CONTROL_OR_DEADLINE_FAILURE",
+    "targetPID": 68800,
+    "targetPGID": 68800,
+    "childReturnCode": -15,
+    "groupState": "ABSENT_ESRCH",
+    "terminationReason": "CONTROLLER_ABORT_OR_EOF",
+    "finalGroupState": "ABSENT_ESRCH",
+    "finishedAtUTC": "2026-12-07T23:59:01.922918+00:00",
+    "elapsedSeconds": 12.609710999997333
+  },
+  "ownGroupObserved": "ABSENT_ESRCH",
+  "events": [
+    {
+      "event": "WATCHDOG_ARMED",
+      "runUUID": "dfe9b878-ae87-48c8-9a68-cf4a2420d1f5",
+      "atUTC": "2026-12-07T23:58:49.342414+00:00",
+      "clock": 374717.250173,
+      "deadlineClock": 375317.220845,
+      "guardianPID": 68797
+    },
+    {
+      "event": "OWN_CHILD_STARTED",
+      "runUUID": "dfe9b878-ae87-48c8-9a68-cf4a2420d1f5",
+      "atUTC": "2026-12-07T23:58:49.344568+00:00",
+      "clock": 374717.252205,
+      "pid": 68800,
+      "pgid": 68800
+    },
+    {
+      "event": "GUARDIAN_RESULT",
+      "runUUID": "dfe9b878-ae87-48c8-9a68-cf4a2420d1f5",
+      "atUTC": "2026-12-07T23:59:01.922991+00:00",
+      "clock": 374729.830586,
+      "report": {
+        "owner": "/root/presentation_sdk",
+        "sourceCommit": "c3e137f61a54b46e0cdb7160d8c9e9d2c33c58d8",
+        "phase": "build",
+        "runUUID": "dfe9b878-ae87-48c8-9a68-cf4a2420d1f5",
+        "guardianPID": 68797,
+        "parentPID": 68716,
+        "uid": 501,
+        "euid": 501,
+        "deadlineClock": 375317.220845,
+        "startClock": 374717.220845,
+        "signals": [
+          {
+            "label": "SIGTERM_OWN_GROUP",
+            "clock": 374729.694997,
+            "stateBefore": "PRESENT"
+          }
+        ],
+        "closureObservations": [
+          {
+            "state": "PRESENT",
+            "clock": 374717.252304,
+            "childReturnCode": null
+          },
+          {
+            "state": "ABSENT_ESRCH",
+            "clock": 374729.830377,
+            "childReturnCode": -15
+          }
+        ],
+        "status": "CONTROL_OR_DEADLINE_FAILURE",
+        "targetPID": 68800,
+        "targetPGID": 68800,
+        "childReturnCode": -15,
+        "groupState": "ABSENT_ESRCH",
+        "terminationReason": "CONTROLLER_ABORT_OR_EOF",
+        "finalGroupState": "ABSENT_ESRCH",
+        "finishedAtUTC": "2026-12-07T23:59:01.922918+00:00",
+        "elapsedSeconds": 12.609710999997333
+      }
+    }
+  ],
+  "resourceSamples": [
+    {
+      "utc": "2026-12-07T23:58:49.454557+00:00",
+      "ownAllocatedBytes": 856977408,
+      "ownFiles": 4661,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 52123738112,
+      "pressure": 1,
+      "swap": "total = 6144.00M  used = 5127.31M  free = 1016.69M  (encrypted)",
+      "swapouts": 22606013,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    14263.\nPages active:                                 173346.\nPages inactive:                               166271.\nPages speculative:                              5770.\nPages throttled:                                   0.\nPages wired down:                             363828.\nPages purgeable:                                1550.\n\"Translation faults\":                    23520625968.\nPages copy-on-write:                       520890631.\nPages zero filled:                       14548777824.\nPages reactivated:                         898590336.\nPages purged:                               57673508.\nFile-backed pages:                            199134.\nAnonymous pages:                              146253.\nPages stored in compressor:                   813216.\nPages occupied by compressor:                 291557.\nDecompressions:                            936158095.\nCompressions:                             1306732271.\nPageins:                                   707483681.\nPageouts:                                    2845758.\nSwapins:                                    18698712.\nSwapouts:                                   22606013.\n"
+    },
+    {
+      "utc": "2026-12-07T23:58:51.671360+00:00",
+      "ownAllocatedBytes": 856977408,
+      "ownFiles": 4661,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 52112777216,
+      "pressure": 1,
+      "swap": "total = 6144.00M  used = 5127.31M  free = 1016.69M  (encrypted)",
+      "swapouts": 22606013,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    18315.\nPages active:                                 171187.\nPages inactive:                               154736.\nPages speculative:                             15419.\nPages throttled:                                   0.\nPages wired down:                             364663.\nPages purgeable:                                1302.\n\"Translation faults\":                    23520999206.\nPages copy-on-write:                       520917272.\nPages zero filled:                       14548883255.\nPages reactivated:                         898597578.\nPages purged:                               57673935.\nFile-backed pages:                            197773.\nAnonymous pages:                              143569.\nPages stored in compressor:                   810072.\nPages occupied by compressor:                 290728.\nDecompressions:                            936168133.\nCompressions:                             1306739530.\nPageins:                                   707519030.\nPageouts:                                    2845765.\nSwapins:                                    18698716.\nSwapouts:                                   22606013.\n"
+    },
+    {
+      "utc": "2026-12-07T23:58:53.891388+00:00",
+      "ownAllocatedBytes": 856985600,
+      "ownFiles": 4662,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 52099420160,
+      "pressure": 1,
+      "swap": "total = 6144.00M  used = 5127.31M  free = 1016.69M  (encrypted)",
+      "swapouts": 22606013,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     8110.\nPages active:                                 170494.\nPages inactive:                               156869.\nPages speculative:                             12493.\nPages throttled:                                   0.\nPages wired down:                             375682.\nPages purgeable:                                 290.\n\"Translation faults\":                    23521398694.\nPages copy-on-write:                       520947684.\nPages zero filled:                       14548994513.\nPages reactivated:                         898621084.\nPages purged:                               57674585.\nFile-backed pages:                            190907.\nAnonymous pages:                              148949.\nPages stored in compressor:                   811122.\nPages occupied by compressor:                 291393.\nDecompressions:                            936185526.\nCompressions:                             1306758333.\nPageins:                                   707532638.\nPageouts:                                    2845950.\nSwapins:                                    18698716.\nSwapouts:                                   22606013.\n"
+    },
+    {
+      "utc": "2026-12-07T23:58:56.067112+00:00",
+      "ownAllocatedBytes": 857092096,
+      "ownFiles": 4686,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 52096286720,
+      "pressure": 1,
+      "swap": "total = 6144.00M  used = 5127.31M  free = 1016.69M  (encrypted)",
+      "swapouts": 22606013,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    12051.\nPages active:                                 175599.\nPages inactive:                               168084.\nPages speculative:                              6451.\nPages throttled:                                   0.\nPages wired down:                             364107.\nPages purgeable:                                1088.\n\"Translation faults\":                    23521657866.\nPages copy-on-write:                       520969380.\nPages zero filled:                       14549069124.\nPages reactivated:                         898625221.\nPages purged:                               57674700.\nFile-backed pages:                            179023.\nAnonymous pages:                              171111.\nPages stored in compressor:                   806732.\nPages occupied by compressor:                 288756.\nDecompressions:                            936192190.\nCompressions:                             1306760552.\nPageins:                                   707543092.\nPageouts:                                    2845954.\nSwapins:                                    18698716.\nSwapouts:                                   22606013.\n"
+    },
+    {
+      "utc": "2026-12-07T23:58:58.274952+00:00",
+      "ownAllocatedBytes": 857759744,
+      "ownFiles": 4736,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 52084846592,
+      "pressure": 1,
+      "swap": "total = 6144.00M  used = 5127.31M  free = 1016.69M  (encrypted)",
+      "swapouts": 22606013,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5532.\nPages active:                                 173666.\nPages inactive:                               162647.\nPages speculative:                              9907.\nPages throttled:                                   0.\nPages wired down:                             372526.\nPages purgeable:                                 682.\n\"Translation faults\":                    23521897263.\nPages copy-on-write:                       520989837.\nPages zero filled:                       14549159213.\nPages reactivated:                         898631729.\nPages purged:                               57674785.\nFile-backed pages:                            172840.\nAnonymous pages:                              173380.\nPages stored in compressor:                   808877.\nPages occupied by compressor:                 290770.\nDecompressions:                            936198208.\nCompressions:                             1306768687.\nPageins:                                   707558917.\nPageouts:                                    2845957.\nSwapins:                                    18698716.\nSwapouts:                                   22606013.\n"
+    },
+    {
+      "utc": "2026-12-07T23:59:01.732804+00:00",
+      "ownAllocatedBytes": 858013696,
+      "ownFiles": 4739,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 52077473792,
+      "pressure": 2,
+      "swap": "total = 6144.00M  used = 5245.44M  free = 898.56M  (encrypted)",
+      "swapouts": 22613573,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4426.\nPages active:                                 148955.\nPages inactive:                               137324.\nPages speculative:                              9941.\nPages throttled:                                   0.\nPages wired down:                             431555.\nPages purgeable:                                   2.\n\"Translation faults\":                    23522259580.\nPages copy-on-write:                       521009453.\nPages zero filled:                       14549352615.\nPages reactivated:                         898702332.\nPages purged:                               57681566.\nFile-backed pages:                            118731.\nAnonymous pages:                              177489.\nPages stored in compressor:                   804416.\nPages occupied by compressor:                 282772.\nDecompressions:                            936297220.\nCompressions:                             1306894558.\nPageins:                                   707574563.\nPageouts:                                    2846614.\nSwapins:                                    18698873.\nSwapouts:                                   22613573.\n"
+    }
+  ],
+  "errors": [
+    "AssertionError: MEMORY_PRESSURE"
+  ],
+  "originalSourceUnchanged": true,
+  "nativeTestsExecuted": 0,
+  "status": "PHASE_FAILED_OR_BLOCKED"
+}
