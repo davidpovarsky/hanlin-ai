@@ -79,7 +79,7 @@ private final class HanlinExpoReactNativeFactoryDelegate: RCTDefaultReactNativeF
     }
 }
 
-@objc(ExpoModulesProvider)
+@objc(HanlinExpoModulesProvider)
 public final class HanlinExpoModulesProvider: ModulesProvider {
     public override func getModuleClasses() -> [ExpoModuleTupleType] {
         return [
