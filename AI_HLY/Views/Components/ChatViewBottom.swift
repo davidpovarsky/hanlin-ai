@@ -1607,17 +1607,13 @@ struct ChatViewBottom: View {
     private var composerActionSize: CGFloat { HanlinMorphStyle.sendButtonSize }
 
     private func composerInputControls(spacingScale: CGFloat) -> some View {
-        HStack(spacing: HanlinMorphStyle.inputControlsSpacing) {
+        HanlinComposerControlLayout {
             composerModelControl
-                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
                 .frame(height: HanlinMorphStyle.inputControlHitSize)
             composerToolsControl
-                .layoutPriority(1)
             composerMicrophoneControl
-                .layoutPriority(1)
             composerPrimaryControl
                 .frame(width: HanlinMorphStyle.inputControlHitSize, height: HanlinMorphStyle.inputControlHitSize)
-                .layoutPriority(1)
         }
         .frame(minWidth: 0, maxWidth: .infinity)
         .frame(height: HanlinMorphStyle.inputControlHitSize)

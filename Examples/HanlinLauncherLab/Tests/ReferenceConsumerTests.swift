@@ -6,6 +6,34 @@ import HanlinChatUI
 
 @MainActor @Suite("Lab reference consumer", .serialized)
 struct ReferenceConsumerTests {
+    @Test func compactComposerReservesTrailingControlsBeforeModel() {
+        for width in [CGFloat(190), 210, 240, 280, 320, 760] {
+            for count in [1, 2, 3] {
+                let budget = HanlinMorphGeometry.controlRowBudget(width: width,
+                    fixedControlCount: count, spacing: 7)
+                #expect(budget.controlWidth == 44)
+                #expect(budget.modelMaximumWidth >= 0)
+                #expect(budget.modelMaximumWidth + CGFloat(count) *
+                    (budget.controlWidth + budget.spacing) <= width + 0.001)
+            }
+        }
+        let compact = HanlinMorphGeometry.controlRowBudget(width: 210, fixedControlCount: 2, spacing: 7)
+        #expect(compact.modelMaximumWidth == 108)
+    }
+
+    @Test func sendSideShoulderSurvivesFullDrawerMorph() {
+        for height in [CGFloat(52), 102, 240] {
+            for progress in [CGFloat(0), 0.14, 0.28, 0.65, 1] {
+                let geometry = HanlinDrawerMorphGeometry(progress: progress,
+                    drawerHeight: 90, naturalHeight: 180, availableHeight: 600,
+                    inputHeight: height, toolbarHeight: 44)
+                #expect(geometry.trailingInset == HanlinMorphGeometry.panelTrailingInset)
+                #expect(geometry.trailingInset > 0)
+            }
+            #expect(HanlinMorphGeometry.launcherPanelGap(inputHeight: height) == 13)
+        }
+    }
+
     @Test func parallelReceiptsStayIndependent() {
         var run = LabActivityReceipts.begin(groupID: UUID(), startedAt: .now)
         LabActivityReceipts.start(.calendar, in: &run)

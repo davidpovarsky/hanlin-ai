@@ -1858,7 +1858,7 @@ private struct LabChat: View {
                                     .frame(height: max(38, editorHeight))
                                     .frame(maxWidth: .infinity)
                                     .hanlinSendFrame("source:editor", store: sendFrames)
-                            HStack(alignment: .center, spacing: 7) {
+                            HanlinComposerControlLayout(spacing: 7, adjacentToModel: 1) {
                                 LabOriginalModelControl(store:session.plugins,coordinator:modelPopup,hebrew:hebrew)
                                     .disabled(session.isResponseActive)
                                 if session.plugins.selectedModel.supportsThinking {
@@ -1870,7 +1870,6 @@ private struct LabChat: View {
                                         .accessibilityIdentifier("lab-thinking-shortcut")
                                         .disabled(session.isResponseActive)
                                 }
-                                Spacer(minLength: 0)
                                 Button(action: send) {
                                     Image(systemName: session.isResponseActive ? "stop.fill" : "arrow.up")
                                         .font(.system(size: 18, weight: .semibold))
