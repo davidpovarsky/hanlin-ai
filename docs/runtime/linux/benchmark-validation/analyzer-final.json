@@ -1,0 +1,20 @@
+{
+  "label": "analyzer-final",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/CI/Tests",
+    "-p",
+    "test_analyze_performance_results.py",
+    "-v"
+  ],
+  "sourceSHA": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+  "startUTC": "2026-12-08T10:27:43.710131+00:00",
+  "endUTC": "2026-12-08T10:27:43.804612+00:00",
+  "exitCode": 0,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "70391758cc71d573cc11ad60831b83381479063042d32763cf0592c5078b0a1c"
+}

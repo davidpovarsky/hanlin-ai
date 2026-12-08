@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "baseSHA": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+  "testedSourceState": "working-tree-postimage",
+  "testedPostimageSHA256": {
+    "Scripts/CI/analyze_performance_results.py": "6cfdade66b1e3db267f993a618ebc8394b769ddcf11b318ab256bb28066133eb",
+    "Scripts/CI/Tests/test_analyze_performance_results.py": "278529fb60063ae7066dbb45a15b1bd05681910ea246e6ec6beb566a22655faa",
+    "Scripts/Runtime/run_runtime_tooling_acceptance.py": "e40105968a329d20f0b876a9cb0eb9e2f54426c86380c70d001b0faf3ca6792d",
+    "Scripts/Runtime/runtime_benchmark_evidence.py": "5a8db834cca96898fc8985fdd64a528b31b44c8523d472b2e0e98286d95c111e",
+    "Scripts/Runtime/Tests/test_runtime_benchmark_evidence.py": "0204b4a2eb13191634c7b283672cc17aa2e8f8f0611a601b5492836ddec506bf",
+    "Scripts/Runtime/Tests/test_runtime_tooling_acceptance.py": "826cc8a897bc35710320320cca3fb74a9e59ec0cd66f039eac743c7d2984b708",
+    "docs/runtime/linux/benchmark-current.json": "04e6df576fa19312f86830556c4fd1eb9d5c3168a8e9dbc5840887f7b6085c78"
+  },
+  "executedValidatorTests": {
+    "analyzer": 16,
+    "benchmarkEvidence": 20,
+    "existingCollector": 10
+  },
+  "redBaseline": {
+    "testsRun": 14,
+    "failuresIncludingSubtests": 9,
+    "errors": 1,
+    "analyzerSHA256": "be5e871a2a19a12ce880585dda195dd956229bb80da83b3df0298d86288bedf2",
+    "testSHA256": "0ca8b4a29456994ad929b69ab910034e10161823b0a4af81cb4f3b65937677d8"
+  },
+  "physicalBenchmarks": {
+    "executed": 0,
+    "matrixRows": 1052,
+    "notRun": 936,
+    "blocked": 116,
+    "status": "INCOMPLETE"
+  },
+  "nativeAppInvocations": 0,
+  "claim": "Python tooling regression only; synthetic validator fixtures do not establish engine or device acceptance",
+  "rawEvidenceRoot": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81-evidence",
+  "recordedAtUTC": "2026-12-08T10:28:35.179997+00:00",
+  "postTestFormattingOnly": [
+    {
+      "path": "Scripts/CI/Tests/test_analyze_performance_results.py",
+      "testedSHA256": "278529fb60063ae7066dbb45a15b1bd05681910ea246e6ec6beb566a22655faa",
+      "finalSHA256": "75887fead6ce97b36fbc0bdc078a56c36f40f90b1de3a2ccded68171db25103d",
+      "change": "Remove trailing blank line at EOF only; no Python statements or assertions changed"
+    },
+    {
+      "path": "Scripts/CI/analyze_performance_results.py",
+      "testedSHA256": "6cfdade66b1e3db267f993a618ebc8394b769ddcf11b318ab256bb28066133eb",
+      "finalSHA256": "ee100e3590bf616c3b918f8b54b2c7ea85c2181bdb892e05dbfe81ae806d16fc",
+      "change": "Remove trailing blank line at EOF only; no Python statements or assertions changed"
+    },
+    {
+      "path": "Scripts/Runtime/run_runtime_tooling_acceptance.py",
+      "testedSHA256": "e40105968a329d20f0b876a9cb0eb9e2f54426c86380c70d001b0faf3ca6792d",
+      "finalSHA256": "17370e385de5857650794b8b67ab9d5b11e3a444fdb710ec5959a65c6f31bbc1",
+      "change": "Remove trailing blank line at EOF only; no Python statements or assertions changed"
+    }
+  ]
+}

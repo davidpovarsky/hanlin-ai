@@ -1,0 +1,20 @@
+{
+  "label": "collector-regression",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/Runtime/Tests",
+    "-p",
+    "test_runtime_tooling_acceptance.py",
+    "-v"
+  ],
+  "sourceSHA": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+  "startUTC": "2026-12-08T10:27:43.989870+00:00",
+  "endUTC": "2026-12-08T10:27:44.912023+00:00",
+  "exitCode": 0,
+  "stdoutSHA256": "3a490bfc757059d34d8795cf58eb24913cc169dafc74536cdef063b65e9c274a",
+  "stderrSHA256": "836bf07e355e912434b92e76abacd7f09281925f43b7c3ec0c2283bb51026932"
+}

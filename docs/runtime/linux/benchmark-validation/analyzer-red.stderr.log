@@ -1,0 +1,98 @@
+test_analyze_records_all_canonical_flows_present (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_analyze_records_hard_gate_failure (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_analyze_records_informational_pass (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_analyze_records_missing_canonical_flows_fails_hard_gate (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_compute_statistics_empty (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_compute_statistics_values (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_conflicting_units_cannot_be_aggregated (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... FAIL
+test_empty_campaign_is_not_a_successful_gate (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... FAIL
+test_empty_metric_cannot_satisfy_a_required_flow (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... FAIL
+test_environment_report_does_not_invent_platform_configuration_or_count (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... FAIL
+test_nonfinite_and_boolean_samples_fail_closed (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... test_parse_log_files (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_render_markdown_report (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ok
+test_statistics_include_nearest_rank_p95_and_sample_variance (test_analyze_performance_results.AnalyzePerformanceResultsTests) ... ERROR
+
+======================================================================
+ERROR: test_statistics_include_nearest_rank_p95_and_sample_variance (test_analyze_performance_results.AnalyzePerformanceResultsTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/Scripts/CI/Tests/test_analyze_performance_results.py", line 52, in test_statistics_include_nearest_rank_p95_and_sample_variance
+    self.assertEqual(stats["p95"], 29)
+KeyError: 'p95'
+
+======================================================================
+FAIL: test_conflicting_units_cannot_be_aggregated (test_analyze_performance_results.AnalyzePerformanceResultsTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/Scripts/CI/Tests/test_analyze_performance_results.py", line 40, in test_conflicting_units_cannot_be_aggregated
+    self.assertFalse(summary["hard_gate_passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_empty_campaign_is_not_a_successful_gate (test_analyze_performance_results.AnalyzePerformanceResultsTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/Scripts/CI/Tests/test_analyze_performance_results.py", line 20, in test_empty_campaign_is_not_a_successful_gate
+    self.assertFalse(summary["hard_gate_passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_empty_metric_cannot_satisfy_a_required_flow (test_analyze_performance_results.AnalyzePerformanceResultsTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/Scripts/CI/Tests/test_analyze_performance_results.py", line 27, in test_empty_metric_cannot_satisfy_a_required_flow
+    self.assertFalse(summary["hard_gate_passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_environment_report_does_not_invent_platform_configuration_or_count (test_analyze_performance_results.AnalyzePerformanceResultsTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/Scripts/CI/Tests/test_analyze_performance_results.py", line 45, in test_environment_report_does_not_invent_platform_configuration_or_count
+    self.assertNotIn("iOS 26 Simulator", report)
+AssertionError: 'iOS 26 Simulator' unexpectedly found in '# 📊 iPad Performance & Regression Baseline Report\n\n### Test Execution Environment\n| Property | Value |\n| --- | --- |\n| **Simulator Platform** | iOS 26 Simulator (iPad, arm64) |\n| **Build Configuration** | `Release` (with `ENABLE_TESTABILITY=YES`) |\n| **Toolchain** | Xcode 26 |\n| **Architecture** | arm64 |\n| **Sampling Strategy** | Multi-sample repeated measurement (N=5) |\n\n> [!NOTE]\n> **All hard regression invariants passed.** Informational timings establish the multi-sample current baseline.\n\n### Measured Performance Matrix (Flows 1–16)\n\n| Flow # | Benchmark Flow | Category | N | Median | Mean | Min / Max | StdDev (CV%) | Classification | Status |\n| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| Stability | **Flow 0** | General | 1 | `1.0000s` | `1.0000s` | `1.0000 / 1.0000s` | `±0.0000s (0.0%)` | Informational | ✅ PASS |\n\n### XCTest Instrumentation & Metrics Governance\n\n| Metric | Utilized in Suite? | Operational Role & Rationale |\n| --- | :---: | --- |\n| **`XCTApplicationLaunchMetric`** | **Yes** | Measures process cold startup duration until the initial scene is responsive (Flow 1). |\n| **`XCTClockMetric`** | **Yes** | Measures monotonic elapsed wall-clock latency across repeated sample iterations for navigation, compilation, runtime switching, and UI interaction. |\n| **`XCTCPUMetric`** | **Yes** | Measures multi-threaded CPU execution time. CPU results are XCTest metrics tracked as informational baselines under virtualized runner load. |\n| **`XCTMemoryMetric`** | **Yes** | Tracks memory footprint delta during XCTest measurement blocks. Memory results are XCTest metrics kept informational alongside the dedicated 50-cycle physical footprint hard gate. |\n| **`os.OSSignposter`** | **Yes** | High-precision signpost intervals emitted by `HanlinScriptingPerformanceSignposts` around package loading, compilation, and scripting provider invocation. |\n| **`XCTHitchMetric`** | **No** | **Reason not used:** Designed for scroll hitches and display frame presentation glitches on physical displays. On headless virtualized macOS CI runners, display refresh cycles are virtualized without a real hardware v-sync rasterizer or display engine, making frame hitch metrics non-authoritative, highly noisy, and dominated by host runner virtualization jitter rather than app rendering performance. |\n| **`XCTStorageMetric`** | **No** | **Reason not used:** Measures raw on-disk volume byte delta during test execution. In this suite, storage import and persistence are measured with exact deterministic verification (`HanlinScriptPackageLoader`) and timing, while memory stability is tracked via Mach physical footprint (`TASK_VM_INFO.phys_footprint`). `XCTStorageMetric` on simulator writes across the shared host container and APFS temp volumes fluctuates due to Xcode derived data and simulator diagnostic logging, making it unstable as an isolated regression gate. |\n\n**Performance Artifacts**:\n- Structured JSON Summary: `performance-summary.json`\n- Markdown Step Summary: `performance-summary.md`\n\n### Simulator vs. Physical iPad Limitation Notice\n\n**What this suite can prove well:**\n- Relative performance regressions under comparable CI conditions;\n- Launch/runtime/render timing trends across commits;\n- CPU/memory/hitch trends large enough to exceed hosted-runner noise;\n- Correctness under repeated lifecycle operations.\n\n**What it cannot prove exactly:**\n- Physical iPad A/M-series absolute CPU/GPU speed;\n- Device thermals/throttling behavior under continuous sustained load;\n- Battery/energy impact with real hardware accuracy;\n- Exact real-device memory pressure under low-memory jetsam conditions;\n- Hardware/sensor/camera-specific latency and throughput;\n- Real physical cellular/Wi-Fi radio conditions.\n'
+
+======================================================================
+FAIL: test_nonfinite_and_boolean_samples_fail_closed (test_analyze_performance_results.AnalyzePerformanceResultsTests) (value=nan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/Scripts/CI/Tests/test_analyze_performance_results.py", line 33, in test_nonfinite_and_boolean_samples_fail_closed
+    self.assertFalse(summary["hard_gate_passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_nonfinite_and_boolean_samples_fail_closed (test_analyze_performance_results.AnalyzePerformanceResultsTests) (value=inf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/Scripts/CI/Tests/test_analyze_performance_results.py", line 33, in test_nonfinite_and_boolean_samples_fail_closed
+    self.assertFalse(summary["hard_gate_passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_nonfinite_and_boolean_samples_fail_closed (test_analyze_performance_results.AnalyzePerformanceResultsTests) (value=-inf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/Scripts/CI/Tests/test_analyze_performance_results.py", line 33, in test_nonfinite_and_boolean_samples_fail_closed
+    self.assertFalse(summary["hard_gate_passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_nonfinite_and_boolean_samples_fail_closed (test_analyze_performance_results.AnalyzePerformanceResultsTests) (value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/Scripts/CI/Tests/test_analyze_performance_results.py", line 33, in test_nonfinite_and_boolean_samples_fail_closed
+    self.assertFalse(summary["hard_gate_passed"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_nonfinite_and_boolean_samples_fail_closed (test_analyze_performance_results.AnalyzePerformanceResultsTests) (value='0.5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/Scripts/CI/Tests/test_analyze_performance_results.py", line 33, in test_nonfinite_and_boolean_samples_fail_closed
+    self.assertFalse(summary["hard_gate_passed"])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.003s
+
+FAILED (failures=9, errors=1)

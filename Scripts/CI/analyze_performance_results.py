@@ -55,15 +55,17 @@ def parse_log_files(log_dir: Path) -> List[Dict[str, Any]]:
                         try:
                             sample = json.loads(payload_str)
                             samples.append(sample)
-                        except Exception:
-                            pass
-        except Exception:
-            pass
+                        except (json.JSONDecodeError, ValueError) as exc:
+                            samples.append({"parse_error": f"{log_path}: {exc}"})
+        except OSError as exc:
+            samples.append({"parse_error": f"{log_path}: {exc}"})
     return samples
 
 
 def compute_statistics(samples: List[float]) -> Dict[str, float]:
-    """Calculate mean, median, standard deviation, min, max, and CV%."""
+    """Calculate sample variance and nearest-rank p95; never coerce evidence."""
+    if any(type(value) not in (int, float) or not math.isfinite(value) for value in samples):
+        raise ValueError("Samples must be finite numbers, not booleans or numeric strings")
     if not samples:
         return {
             "count": 0,
@@ -73,6 +75,8 @@ def compute_statistics(samples: List[float]) -> Dict[str, float]:
             "max": 0.0,
             "std_dev": 0.0,
             "cv_percent": 0.0,
+            "p95": 0.0,
+            "variance": 0.0,
         }
 
     n = len(samples)
@@ -86,6 +90,7 @@ def compute_statistics(samples: List[float]) -> Dict[str, float]:
         variance = sum((x - mean_val) ** 2 for x in samples) / float(n - 1)
         std_dev = math.sqrt(variance)
     else:
+        variance = 0.0
         std_dev = 0.0
 
     cv = (std_dev / mean_val * 100.0) if mean_val > 0 else 0.0
@@ -98,6 +103,8 @@ def compute_statistics(samples: List[float]) -> Dict[str, float]:
         "max": max_val,
         "std_dev": std_dev,
         "cv_percent": cv,
+        "p95": sorted_s[math.ceil(0.95 * n) - 1],
+        "variance": variance,
     }
 
 
@@ -106,17 +113,48 @@ def analyze_records(
 ) -> Dict[str, Any]:
     """Group samples by flow and metric, compute stats, and classify gates."""
     metrics_by_key: Dict[str, Dict[str, Any]] = {}
+    hard_gate_failures: List[str] = []
 
-    for record in raw_records:
+    for index, record in enumerate(raw_records):
+        if not isinstance(record, dict):
+            hard_gate_failures.append(f"Record {index}: expected a measurement object")
+            continue
+        if "parse_error" in record:
+            hard_gate_failures.append(f"Unreadable performance sample: {record['parse_error']}")
+            continue
         flow_num = record.get("flow_number", 0)
+        if type(flow_num) is not int or flow_num < 0:
+            hard_gate_failures.append(f"Record {index}: invalid flow number")
+            continue
         metric_name = record.get("metric", "unknown")
+        if not isinstance(metric_name, str) or not metric_name:
+            hard_gate_failures.append(f"Record {index}: missing metric name")
+            continue
         key = f"flow_{flow_num}_{metric_name}" if flow_num > 0 else metric_name
 
-        samples = [float(x) for x in record.get("samples", [])]
+        samples = record.get("samples", [])
+        if not isinstance(samples, list) or not samples:
+            hard_gate_failures.append(f"{key}: no performance samples recorded")
+            continue
+        try:
+            compute_statistics(samples)
+        except (ValueError, OverflowError) as exc:
+            hard_gate_failures.append(f"{key}: invalid samples ({exc})")
+            continue
         classification = record.get("classification", "informational")
+        if classification not in ("informational", "hard_gate"):
+            hard_gate_failures.append(f"{key}: unknown classification")
+            continue
         flow_name = record.get("flow_name") or FLOW_DEFINITIONS.get(flow_num, f"Flow {flow_num}")
         category = record.get("category", "General")
         unit = record.get("unit", "s")
+        if not isinstance(unit, str) or not unit:
+            hard_gate_failures.append(f"{key}: missing metric unit")
+            continue
+        if key in metrics_by_key and any(metrics_by_key[key][field] != value for field, value in
+                                        (("unit", unit), ("classification", classification))):
+            hard_gate_failures.append(f"{key}: conflicting unit or classification; records were not combined")
+            continue
 
         if key not in metrics_by_key:
             metrics_by_key[key] = {
@@ -132,7 +170,8 @@ def analyze_records(
         metrics_by_key[key]["samples"].extend(samples)
 
     evaluated_metrics: List[Dict[str, Any]] = []
-    hard_gate_failures: List[str] = []
+    if not metrics_by_key:
+        hard_gate_failures.append("No valid performance benchmark samples recorded")
 
     for key, info in sorted(metrics_by_key.items(), key=lambda x: (x[1]["flow_number"], x[1]["metric"])):
         stats = compute_statistics(info["samples"])
@@ -153,6 +192,9 @@ def analyze_records(
                     hard_gate_failures.append(
                         f"{info['flow_name']}: Pass rate dropped to {stats['min']:.1f}%"
                     )
+            else:
+                status = "NOT_EVALUATED"
+                hard_gate_failures.append(f"{info['flow_name']}: no hard-gate rule for {info['metric']}")
 
         entry = {
             "key": key,
@@ -169,7 +211,7 @@ def analyze_records(
         evaluated_metrics.append(entry)
 
     # When canonical flow validation is required, fail visibly if any canonical flow 1-16 is missing
-    if require_canonical_flows and evaluated_metrics:
+    if require_canonical_flows:
         present_flows = {entry["flow_number"] for entry in evaluated_metrics}
         for flow_id in range(1, 17):
             if flow_id not in present_flows:
@@ -183,10 +225,14 @@ def analyze_records(
         "total_metrics_evaluated": len(evaluated_metrics),
         "hard_gate_passed": len(hard_gate_failures) == 0,
         "hard_gate_failures": hard_gate_failures,
+        "hard_gates_evaluated": sum(entry["classification"] == "hard_gate" and entry["status"] != "NOT_EVALUATED"
+                                    for entry in evaluated_metrics),
+        "measurement_status": "MEASURED" if evaluated_metrics else "NOT_RUN",
     }
 
 
-def render_markdown_report(summary: Dict[str, Any], xcode_version: str = "Xcode 26", runner_arch: str = "arm64") -> str:
+def render_markdown_report(summary: Dict[str, Any], xcode_version: str = "NOT_RECORDED", runner_arch: str = "NOT_RECORDED",
+                           platform: str = "NOT_RECORDED", configuration: str = "NOT_RECORDED") -> str:
     """Render structured Markdown report for GITHUB_STEP_SUMMARY."""
     lines: List[str] = [
         "# 📊 iPad Performance & Regression Baseline Report",
@@ -194,11 +240,11 @@ def render_markdown_report(summary: Dict[str, Any], xcode_version: str = "Xcode 
         "### Test Execution Environment",
         "| Property | Value |",
         "| --- | --- |",
-        "| **Simulator Platform** | iOS 26 Simulator (iPad, arm64) |",
-        "| **Build Configuration** | `Release` (with `ENABLE_TESTABILITY=YES`) |",
+        f"| **Platform (reported by caller)** | {platform} |",
+        f"| **Build Configuration (reported by caller)** | {configuration} |",
         f"| **Toolchain** | {xcode_version} |",
         f"| **Architecture** | {runner_arch} |",
-        "| **Sampling Strategy** | Multi-sample repeated measurement (N=5) |",
+        "| **Sampling Strategy** | Actual recorded count appears in each metric row |",
         "",
     ]
 
@@ -209,11 +255,13 @@ def render_markdown_report(summary: Dict[str, Any], xcode_version: str = "Xcode 
             + "\n".join(f"> - {f}" for f in summary["hard_gate_failures"])
             + "\n"
         )
-    else:
+    elif summary.get("hard_gates_evaluated", 0):
         lines.append(
             "> [!NOTE]\n"
-            "> **All hard regression invariants passed.** Informational timings establish the multi-sample current baseline.\n"
+            "> **Recorded hard-gate measurements passed their configured thresholds.** Missing or unmeasured invariants are not certified.\n"
         )
+    else:
+        lines.append("> Informational measurements only. No hard regression invariant was evaluated.\n")
 
     if not summary["metrics"]:
         lines.append("*No performance benchmark samples recorded in this validation run.*")
@@ -244,9 +292,9 @@ def render_markdown_report(summary: Dict[str, Any], xcode_version: str = "Xcode 
             )
 
     lines.append("")
-    lines.append("### XCTest Instrumentation & Metrics Governance")
+    lines.append("### Configured XCTest Instrumentation (Not Execution Evidence)")
     lines.append("")
-    lines.append("| Metric | Utilized in Suite? | Operational Role & Rationale |")
+    lines.append("| Metric | Declared by Suite | Operational Role & Rationale |")
     lines.append("| --- | :---: | --- |")
     lines.append("| **`XCTApplicationLaunchMetric`** | **Yes** | Measures process cold startup duration until the initial scene is responsive (Flow 1). |")
     lines.append("| **`XCTClockMetric`** | **Yes** | Measures monotonic elapsed wall-clock latency across repeated sample iterations for navigation, compilation, runtime switching, and UI interaction. |")
@@ -287,8 +335,10 @@ def main() -> int:
     parser.add_argument("--output-json", help="Path to write JSON performance summary")
     parser.add_argument("--output-markdown", help="Path to write Markdown performance summary")
     parser.add_argument("--github-step-summary", help="Path to write GitHub Step Summary")
-    parser.add_argument("--xcode-version", default="Xcode 26", help="Xcode toolchain version string")
-    parser.add_argument("--runner-arch", default="arm64", help="Runner architecture")
+    parser.add_argument("--xcode-version", default="NOT_RECORDED", help="Observed Xcode toolchain version")
+    parser.add_argument("--runner-arch", default="NOT_RECORDED", help="Observed runner architecture")
+    parser.add_argument("--platform", default="NOT_RECORDED", help="Observed OS/device or simulator identity")
+    parser.add_argument("--configuration", default="NOT_RECORDED", help="Actual build configuration")
     parser.add_argument(
         "--no-require-canonical-flows",
         dest="require_canonical_flows",
@@ -301,7 +351,10 @@ def main() -> int:
 
     raw_samples = parse_log_files(Path(args.log_dir))
     summary = analyze_records(raw_samples, require_canonical_flows=args.require_canonical_flows)
-    markdown = render_markdown_report(summary, xcode_version=args.xcode_version, runner_arch=args.runner_arch)
+    summary["environment"] = {"platform": args.platform, "configuration": args.configuration,
+                              "xcode": args.xcode_version, "architecture": args.runner_arch}
+    markdown = render_markdown_report(summary, xcode_version=args.xcode_version, runner_arch=args.runner_arch,
+                                      platform=args.platform, configuration=args.configuration)
 
     print(markdown)
 
