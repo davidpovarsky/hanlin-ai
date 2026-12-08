@@ -1,0 +1,189 @@
+{
+  "utc": "2026-12-08T06:48:01.858174+00:00",
+  "status": "SOURCE_ONLY_NOT_ADMITTED",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "nativeActions": 0,
+  "runtimeCasesExecuted": 0,
+  "files": [
+    {
+      "path": "Lifecycle/Current/LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed",
+      "mode": 420
+    },
+    {
+      "path": "Lifecycle/Current/RUN_CONFIG.json",
+      "bytes": 3452,
+      "sha256": "0194cf7c523e93011b5020595571c133f5489c9f94a603d671bad5ba516ad2ab",
+      "mode": 420
+    },
+    {
+      "path": "Lifecycle/Current/owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "mode": 420
+    },
+    {
+      "path": "Lifecycle/Current/phase_guard.py",
+      "bytes": 21634,
+      "sha256": "3bed62e1995072175c4aa4c80a2d38f4accfdf2299d274417d5adaf97f6414bd",
+      "mode": 420
+    },
+    {
+      "path": "Lifecycle/Current/prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74",
+      "mode": 420
+    },
+    {
+      "path": "Lifecycle/Current/resource_probe.py",
+      "bytes": 3470,
+      "sha256": "16b85b24d581dbb10d6968b7660c955621d8d2a44b4cc349f9a2082012214743",
+      "mode": 420
+    },
+    {
+      "path": "Lifecycle/Current/run_phase.py",
+      "bytes": 22612,
+      "sha256": "37975202bab16646a3f85adf66e92d4a124742680a6662e99dd382a41678a411",
+      "mode": 420
+    },
+    {
+      "path": "Lifecycle/Current/test_app_identity.py",
+      "bytes": 10319,
+      "sha256": "6e9fbbe8fc077e8e40cbc2d9dd09fc95be140d177a562e8eb429b3e270008190",
+      "mode": 420
+    },
+    {
+      "path": "Lifecycle/ORIGINAL-TO-V1.patch",
+      "bytes": 15678,
+      "sha256": "1cc6d7aa6eaf70e04cc5e90db1a031186491252b5d45645aafae7c59113d0392",
+      "mode": 420
+    },
+    {
+      "path": "Lifecycle/PEER-REVIEW.json",
+      "bytes": 2174,
+      "sha256": "59b24064d88c5d193df5aa61ecb2688c3b9cdb4eeb8b8508ee7c48afeb613549",
+      "mode": 436
+    },
+    {
+      "path": "Lifecycle/SOURCE-REVIEW.json",
+      "bytes": 1749,
+      "sha256": "5d617614458edd3cb3d3ab741ff6a22dac3552c9ea03c510ffee2f72a99dbdef",
+      "mode": 420
+    },
+    {
+      "path": "Lifecycle/V1-TO-V2.patch",
+      "bytes": 1518,
+      "sha256": "4ce691351f5cc6ce324255e9b4b1c2f12b467a1a6c570ea7c019b3e6c750b35d",
+      "mode": 420
+    },
+    {
+      "path": "PUBLICATION-CHECKS.json",
+      "bytes": 622,
+      "sha256": "1ccd8a9737f6f5135cef924e62a654284a700c11a94ffa4a2915146e9fb6ef23",
+      "mode": 436
+    },
+    {
+      "path": "Packaging/BUILD06-TO-PACKAGING02.patch",
+      "bytes": 12915,
+      "sha256": "a6dd1a8c9a123f6f6695288b48538b1b4ea3906e5ce6cb4c9114767922c33ef0",
+      "mode": 420
+    },
+    {
+      "path": "Packaging/Current/LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed",
+      "mode": 420
+    },
+    {
+      "path": "Packaging/Current/RUN_CONFIG.json",
+      "bytes": 3449,
+      "sha256": "5294971d048a476d7e17e4e8eeb908e681e290bd675ca770ae4fada9592a96cc",
+      "mode": 420
+    },
+    {
+      "path": "Packaging/Current/owned_workers.py",
+      "bytes": 8541,
+      "sha256": "ab28309f4fb8aefe6b7ad2fb87f45cca29bdb1300a9694ab05d4516e7871f422",
+      "mode": 420
+    },
+    {
+      "path": "Packaging/Current/phase_guard.py",
+      "bytes": 7287,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b",
+      "mode": 420
+    },
+    {
+      "path": "Packaging/Current/prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74",
+      "mode": 420
+    },
+    {
+      "path": "Packaging/Current/resource_probe.py",
+      "bytes": 4643,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a",
+      "mode": 420
+    },
+    {
+      "path": "Packaging/Current/run_phase.py",
+      "bytes": 17216,
+      "sha256": "613637f1e0e00f142e605739efdcef8c701fcfa4d7cbf0913de606fba3f1d93d",
+      "mode": 420
+    },
+    {
+      "path": "Packaging/OBSERVER-SOURCE-CHECKS.json",
+      "bytes": 4802,
+      "sha256": "7668f40b067e96c358181409af2ca47eb64465f579b1b4b4407f0853be53ae13",
+      "mode": 420
+    },
+    {
+      "path": "Packaging/PLAN.json",
+      "bytes": 6422,
+      "sha256": "ebdb0b02fb81ee0f71de6ded91b280e894dab3782a5137014808db496320e6a9",
+      "mode": 420
+    },
+    {
+      "path": "Packaging/PROPOSAL01-TO-02-OBSERVER.patch",
+      "bytes": 557,
+      "sha256": "0bbfa366ae87df331e5931bc1c95e19b07f6dbc906180770bd8dbe8d4bcd700f",
+      "mode": 420
+    },
+    {
+      "path": "Packaging/Predecessor/owned_workers.py",
+      "bytes": 8489,
+      "sha256": "10955d14c9b105a1abc7b588dc2849dcb7577d1d07b7c7988e0ca89249b53ef6",
+      "mode": 420
+    },
+    {
+      "path": "Packaging/UNCHANGED-OBSERVER-AST.json",
+      "bytes": 324,
+      "sha256": "b24e884c872314a7bc7512a2151fdc2b35646737fff8f59c48a3e1b81980681a",
+      "mode": 420
+    },
+    {
+      "path": "Packaging/test_signing_ownership.py",
+      "bytes": 4245,
+      "sha256": "1d71036c2099494da69c609e8391d5ced8d4ef88598720c1071ed9b84cd5fb04",
+      "mode": 420
+    },
+    {
+      "path": "Provenance/ApplePrimaryDocumentation.json",
+      "bytes": 1094,
+      "sha256": "2eee3fb487a1b5a8da327367c17fc2a14481717cf2056b8f85e298b0b898d8a3",
+      "mode": 436
+    },
+    {
+      "path": "Provenance/OriginalSigningMechanism.json",
+      "bytes": 1629,
+      "sha256": "ebe9789acd512ede46b9c3557f43e71836e23d494e3388d4a632c521b56c8c61",
+      "mode": 436
+    },
+    {
+      "path": "README.md",
+      "bytes": 4153,
+      "sha256": "a8b998f75e5dabfca97319b082a93d476e73f0940e1cfc757a020afe43012921",
+      "mode": 436
+    }
+  ]
+}

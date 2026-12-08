@@ -1,0 +1,33 @@
+{
+  "status": "READ_ONLY_ORIGINAL_MECHANISM_PROVENANCE",
+  "tool": {
+    "path": "/usr/bin/codesign",
+    "resolved": "/usr/bin/codesign",
+    "bytes": 973408,
+    "sha256": "d517c9be608ffd266ec106c685e880cda71abc94001450e36d2476016406dd1e",
+    "observedAtUTC": "2026-12-08T06:35:47.390747+00:00",
+    "executed": false
+  },
+  "original1900Runner": {
+    "path": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/native-routing-build02/runner.py",
+    "sha256": "85e3df44728749b9f1d652dbe5c6687fc05a28ce11f07aa5e7949ab71e31692c",
+    "originalCommandFlags": [
+      "CODE_SIGNING_ALLOWED=YES",
+      "CODE_SIGN_IDENTITY=-",
+      "CODE_SIGNING_REQUIRED=NO",
+      "DEVELOPMENT_TEAM="
+    ]
+  },
+  "original1900BuildLog": {
+    "path": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-routing-1900eb22-attempt01/native-routing-build02/build.log",
+    "sha256": "2bc9fdcb44cf9306cb2853471f295ac98b7abaeb837b36f78017822425ecc8f8",
+    "observedPublicSigningCommand": "/usr/bin/codesign --force --sign - --timestamp=none --generate-entitlement-der --strip-disallowed-xattrs",
+    "preparationMechanism": "Original Xcode build-for-testing; not a manually invoked helper",
+    "libXCTestBundleInjectPreparation": "NOT_ESTABLISHED_BY_THIS_READ"
+  },
+  "SDK05Read": {
+    "path": "/mnt/development/projects/shortcuts-lab-native-3be487f3/notification-conversion-phaseb/bootstrap05-native/bootstrap05/run-runtime-once.py",
+    "sha256": "9db3c1697e38143c6bbe0307055f785deaaa23b02b9885575829cfd7bc10c7c0",
+    "scope": "codesign verify/display only, not signing"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "root": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01",
+  "fixtureManifestSHA256": "2c460e36b81d91533aef58d9b419e1fdaad3dabc2d021ed4dfeff66c215f54c7",
+  "sourceManifestSHA256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5",
+  "expectedOriginalSwiftInputs": 145,
+  "expectedMethods": 15,
+  "expectedExpandedCases": 19,
+  "originalTestSHA256": "dcdf4ed6e2bac722e691d53e6f41c29661c461b92223c600693f975fb35932c6",
+  "nativeBuildAuthorized": false,
+  "phases": {
+    "prepare": 90,
+    "generate": 30,
+    "build": 180,
+    "test": 240
+  },
+  "minimumPeerReserveBytes": 7516192768,
+  "minimumAvailablePagesEstimateBytes": 2684354560,
+  "maximumObservedOwnGroupRSSBytes": 2147483648,
+  "ownAllocationCapBytes": 2147483648,
+  "osPeerDiskMarginBytes": 4294967296,
+  "hostBundleIdentifier": "com.hanlin.richstate.lower19.conv3be487f3",
+  "deviceID": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+  "guardScope": "Own direct native PGID plus original compiler workers with exact own output, UID/PID/start identity; shared build service never signalled. Test/CoreSimulator lifecycle remains separately locked.",
+  "controllerFiles": [
+    {
+      "path": "LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 7287,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b"
+    },
+    {
+      "path": "owned_workers.py",
+      "bytes": 8541,
+      "sha256": "ab28309f4fb8aefe6b7ad2fb87f45cca29bdb1300a9694ab05d4516e7871f422"
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 17216,
+      "sha256": "613637f1e0e00f142e605739efdcef8c701fcfa4d7cbf0913de606fba3f1d93d"
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 4643,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+    }
+  ],
+  "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "actualFreshSwiftCompilationFiles": 3,
+  "processCountPolicy": {
+    "classification": "diagnostic-only",
+    "directive": "mac-process-admission-policy-20261202",
+    "paths": [
+      {
+        "path": "/mnt/development/projects/AGENTS.md",
+        "sha256": "406b584600a72b8a7e4a8f3c4234ef9b2e6a44a1c801a68d8b2c054737234510"
+      },
+      {
+        "path": "/mnt/development/projects/worktrees/AGENTS.md",
+        "sha256": "62673228f9b05e6f590fd45db443887c437a456da4f9cc37e7bccebbb315ddd4"
+      }
+    ]
+  },
+  "originalPreparedInputsSHA256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+  "originalConsumerBindingSHA256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+  "purpose": "SOURCE_ONLY_NOT_ADMITTED: original Xcode build-for-testing adhoc packaging into isolated DerivedData; no manual codesign invocation and no simulator/test action.",
+  "originalBuildResultSHA256": "87e69cc8b020e20faa9fb30be7110133e89268333684dfff94e61caf85c526e4",
+  "originalProductReviewSHA256": "5573d61dae3dfc0c0be49a5ed3d8d1be15e14e8b282d51d7e2f63f1e51726dac",
+  "codeSignExecutableSHA256": "d517c9be608ffd266ec106c685e880cda71abc94001450e36d2476016406dd1e"
+}

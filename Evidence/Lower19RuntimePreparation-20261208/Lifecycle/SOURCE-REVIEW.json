@@ -1,0 +1,52 @@
+{
+  "utc": "2026-12-08T06:37:00.485169+00:00",
+  "status": "SOURCE_ONLY_NOT_ADMITTED",
+  "baseline": "f3936c2ade78158feba88b529feac6aad2f4565c6664c973a692a0d1c81c6f32",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "finding": "Reject symlink substitution in80 regular pinned header/source inputs; preserve framework directory alias handling",
+  "files": [
+    {
+      "path": "LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+    },
+    {
+      "path": "owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 21634,
+      "sha256": "3bed62e1995072175c4aa4c80a2d38f4accfdf2299d274417d5adaf97f6414bd"
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 3470,
+      "sha256": "16b85b24d581dbb10d6968b7660c955621d8d2a44b4cc349f9a2082012214743"
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 22612,
+      "sha256": "37975202bab16646a3f85adf66e92d4a124742680a6662e99dd382a41678a411"
+    },
+    {
+      "path": "test_app_identity.py",
+      "bytes": 10319,
+      "sha256": "6e9fbbe8fc077e8e40cbc2d9dd09fc95be140d177a562e8eb429b3e270008190"
+    },
+    {
+      "path": "RUN_CONFIG.json",
+      "bytes": 3452,
+      "sha256": "0194cf7c523e93011b5020595571c133f5489c9f94a603d671bad5ba516ad2ab"
+    }
+  ],
+  "patchSHA256": "4ce691351f5cc6ce324255e9b4b1c2f12b467a1a6c570ea7c019b3e6c750b35d",
+  "sameGuardianIdentityProbeAndObserver": true,
+  "nativeActions": 0
+}

@@ -1,0 +1,33 @@
+--- v1/run_phase.py
++++ v2/run_phase.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime,plistlib
+ root=Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01")
+-controller=root/"controller-test-build06-proposal-v1";fixture=root/"fixture-lookup02"
++controller=root/"controller-test-build06-proposal-v2";fixture=root/"fixture-lookup02"
+ cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+@@ -82,7 +82,7 @@
+   base=Path(dependency["root"])
+   for row in dependency["files"]:
+    p=base/row["path"]
+-   if p.stat().st_size!=row["bytes"] or sha(p)!=row["sha256"]:return False
++   if not p.is_file() or p.is_symlink() or p.stat().st_size!=row["bytes"] or sha(p)!=row["sha256"]:return False
+   current={str(p.relative_to(base)) for scope in dependency["scopes"] for p in (base/scope).rglob("*") if p.is_file()}
+   if current!={row["path"] for row in dependency["files"]}:return False
+  return True
+--- v1/RUN_CONFIG.json
++++ v2/RUN_CONFIG.json
+@@ -51,8 +51,8 @@
+     },
+     {
+       "path": "run_phase.py",
+-      "bytes": 22575,
+-      "sha256": "f3936c2ade78158feba88b529feac6aad2f4565c6664c973a692a0d1c81c6f32"
++      "bytes": 22612,
++      "sha256": "37975202bab16646a3f85adf66e92d4a124742680a6662e99dd382a41678a411"
+     },
+     {
+       "path": "test_app_identity.py",

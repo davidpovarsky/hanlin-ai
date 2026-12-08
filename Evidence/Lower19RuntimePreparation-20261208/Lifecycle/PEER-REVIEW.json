@@ -1,0 +1,33 @@
+{
+  "status": "SOURCE_REVIEW_ONE_NARROW_INPUT_TYPE_FINDING",
+  "atUTC": "2026-12-08T06:36:38.742258+00:00",
+  "reviewer": "/root/shortcuts_source",
+  "reviewedPatchSHA256": "1cc6d7aa6eaf70e04cc5e90db1a031186491252b5d45645aafae7c59113d0392",
+  "reviewedPatchBytes": 15678,
+  "reviewedRunnerSHA256": "f3936c2ade78158feba88b529feac6aad2f4565c6664c973a692a0d1c81c6f32",
+  "scope": "Entire provided3ea-to-f393 delta/config/observer read; unchanged guardian/identity/probe not requalified and no actual runtime observed.",
+  "findings": [
+    {
+      "function": "verify_lookup_inputs",
+      "issue": "The new dependency-file loop checks stat/size/hash without requiring regular non-symlink files. A symlink to identical bytes can satisfy these checks despite the original recorded input-type contract.",
+      "proposedCorrection": "Before stat/hash require p.is_file() and not p.is_symlink() for each of the80 recorded dependency files. Do not extend this to framework directory aliases.",
+      "existingOriginalReference": "Share run_phase1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa verify_external_inputs uses this exact check."
+    }
+  ],
+  "acceptedInReadScope": [
+    "FormatVersion1 requires the exact2 top-level keys and genuine app-hosted test target.",
+    "Original producer descriptor SHA and dependent product paths remain explicit.",
+    "Per-execution environment marker is the only allowed plist mutation; original producer bytes remain fenced.",
+    "Actual build/result/product-review and XCTest-support qualification remain separate explicit gates.",
+    "Previously reviewed4004 observer substitution retains shared observation budget and original owned_output/identity semantics; no new runtime qualification is inferred."
+  ],
+  "openAdmission": [
+    "Original-Xcode execution-copy/signing and missing libXCTestBundleInject support closure",
+    "Actual prepared descriptor may require a later exact pin; current4f1b v1 remains source-only",
+    "Whole test/app lifecycle and strict native/worker/app closure remain NOT_RUN"
+  ],
+  "nativeCalls": 0,
+  "hostWrites": 0,
+  "sourceProductEdits": 0,
+  "native25SigningEvidence": false
+}

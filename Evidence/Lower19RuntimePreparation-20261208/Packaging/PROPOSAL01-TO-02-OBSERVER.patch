@@ -1,0 +1,12 @@
+--- Proposal01/owned_workers.py
++++ Proposal02/owned_workers.py
+@@ -71,7 +71,8 @@
+     if not args: return False
+     executable=Path(args[0])
+     # Private packaging-only profile. Never admit signing a shared input or another product.
+-    if executable==Path("/usr/bin/codesign"):
++    if executable.name=="codesign":
++        if executable!=Path("/usr/bin/codesign"):return False
+         if "--force" not in args or "--sign" not in args:return False
+         index=args.index("--sign")
+         if index+1>=len(args) or args[index+1]!="-":return False

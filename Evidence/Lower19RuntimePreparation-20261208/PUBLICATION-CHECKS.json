@@ -1,0 +1,14 @@
+{
+  "authoredWhitespaceCheckExit": 0,
+  "fullWhitespaceCheckExit": 2,
+  "fullWhitespaceDiagnostics": "Evidence/Lower19RuntimePreparation-20261208/Lifecycle/ORIGINAL-TO-V1.patch:228: trailing whitespace.\n+ \n",
+  "immutableDiffContextPreserved": true,
+  "excludedFromAuthoredWhitespaceCheck": [
+    "Packaging/PROPOSAL01-TO-02-OBSERVER.patch",
+    "Packaging/BUILD06-TO-PACKAGING02.patch",
+    "Lifecycle/V1-TO-V2.patch",
+    "Lifecycle/ORIGINAL-TO-V1.patch"
+  ],
+  "staging": "Explicit owned evidence prefix via git add --sparse; baseline index remains intact. No sparse/global settings changed.",
+  "nativeActions": 0
+}

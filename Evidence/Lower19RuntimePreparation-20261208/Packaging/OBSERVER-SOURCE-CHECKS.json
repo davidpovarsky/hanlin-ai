@@ -1,0 +1,211 @@
+{
+  "utc": "2026-12-08T06:39:46.396107+00:00",
+  "status": "PURE_ARGUMENT_CLASSIFIER_CHECKS_ONLY",
+  "caseCount": 16,
+  "baselineObserverSHA256": "10955d14c9b105a1abc7b588dc2849dcb7577d1d07b7c7988e0ca89249b53ef6",
+  "baselinePassed": 15,
+  "baselineFailed": 1,
+  "baselineCases": [
+    {
+      "name": "adhoc app",
+      "expectedOwned": true,
+      "actualOwned": true,
+      "passed": true
+    },
+    {
+      "name": "adhoc test bundle",
+      "expectedOwned": true,
+      "actualOwned": true,
+      "passed": true
+    },
+    {
+      "name": "foreign UID",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "wrong codesign executable",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "compiler-prefix codesign impostor",
+      "expectedOwned": false,
+      "actualOwned": true,
+      "passed": false
+    },
+    {
+      "name": "nonadhoc signer",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "verify is not signing worker",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "missing force",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "shared input excluded",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "old unsigned product excluded",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "neighbor output excluded",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "parent traversal excluded",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "relative target excluded",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "original compiler preserved",
+      "expectedOwned": true,
+      "actualOwned": true,
+      "passed": true
+    },
+    {
+      "name": "foreign compiler output excluded",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "malformed argv excluded",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    }
+  ],
+  "candidateObserverSHA256": "ab28309f4fb8aefe6b7ad2fb87f45cca29bdb1300a9694ab05d4516e7871f422",
+  "candidatePassed": 16,
+  "candidateFailed": 0,
+  "candidateCases": [
+    {
+      "name": "adhoc app",
+      "expectedOwned": true,
+      "actualOwned": true,
+      "passed": true
+    },
+    {
+      "name": "adhoc test bundle",
+      "expectedOwned": true,
+      "actualOwned": true,
+      "passed": true
+    },
+    {
+      "name": "foreign UID",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "wrong codesign executable",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "compiler-prefix codesign impostor",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "nonadhoc signer",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "verify is not signing worker",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "missing force",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "shared input excluded",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "old unsigned product excluded",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "neighbor output excluded",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "parent traversal excluded",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "relative target excluded",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "original compiler preserved",
+      "expectedOwned": true,
+      "actualOwned": true,
+      "passed": true
+    },
+    {
+      "name": "foreign compiler output excluded",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    },
+    {
+      "name": "malformed argv excluded",
+      "expectedOwned": false,
+      "actualOwned": false,
+      "passed": true
+    }
+  ],
+  "osObservationExecuted": false,
+  "signalsExecuted": 0,
+  "nativeActions": 0,
+  "deadlineOrClosureQualification": false
+}

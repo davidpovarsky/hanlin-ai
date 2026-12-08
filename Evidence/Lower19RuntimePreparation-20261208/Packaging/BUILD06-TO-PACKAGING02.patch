@@ -1,0 +1,174 @@
+--- Build06/owned_workers.py
++++ RuntimePackaging02/owned_workers.py
+@@ -1,7 +1,7 @@
+ """Observed compiler ownership only. Never signal the shared Xcode build service."""
+ from pathlib import Path
+ import os,shlex,subprocess,time,errno,hashlib,signal
+-COMPILERS={"swift-frontend","swiftc","clang","clang++","ld","swift-autolink-extract","appintentsmetadataprocessor"}
++COMPILERS={"swift-frontend","swiftc","clang","clang++","ld","swift-autolink-extract","appintentsmetadataprocessor","codesign"}
+ OUTPUT_OPTIONS={"-o","-emit-module-path","-output-file-map","-serialize-diagnostics-path","-output","--output"}
+ def clock(): return time.clock_gettime(time.CLOCK_MONOTONIC)
+ def _parse_rows(output,last_field):
+@@ -70,6 +70,16 @@
+     except ValueError: return False
+     if not args: return False
+     executable=Path(args[0])
++    # Private packaging-only profile. Never admit signing a shared input or another product.
++    if executable.name=="codesign":
++        if executable!=Path("/usr/bin/codesign"):return False
++        if "--force" not in args or "--sign" not in args:return False
++        index=args.index("--sign")
++        if index+1>=len(args) or args[index+1]!="-":return False
++        target=Path(args[-1])
++        if not target.is_absolute() or ".." in target.parts:return False
++        prefix=str(root/"xcode-runtime-packaging01/Build/Products")+"/"
++        return str(target).startswith(prefix)
+     if executable.name not in COMPILERS: return False
+     if not str(executable).startswith("/Applications/Xcode_27.2.app/Contents/Developer/"): return False
+     prefix=str(root)+"/"
+--- Build06/RUN_CONFIG.json
++++ RuntimePackaging02/RUN_CONFIG.json
+@@ -8,7 +8,7 @@
+   "expectedMethods": 15,
+   "expectedExpandedCases": 19,
+   "originalTestSHA256": "dcdf4ed6e2bac722e691d53e6f41c29661c461b92223c600693f975fb35932c6",
+-  "nativeBuildAuthorized": true,
++  "nativeBuildAuthorized": false,
+   "phases": {
+     "prepare": 90,
+     "generate": 30,
+@@ -25,9 +25,9 @@
+   "guardScope": "Own direct native PGID plus original compiler workers with exact own output, UID/PID/start identity; shared build service never signalled. Test/CoreSimulator lifecycle remains separately locked.",
+   "controllerFiles": [
+     {
+-      "path": "owned_workers.py",
+-      "bytes": 7948,
+-      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
++      "path": "LOOKUP_EXPECTED.json",
++      "bytes": 18886,
++      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+     },
+     {
+       "path": "phase_guard.py",
+@@ -35,24 +35,24 @@
+       "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b"
+     },
+     {
++      "path": "owned_workers.py",
++      "bytes": 8541,
++      "sha256": "ab28309f4fb8aefe6b7ad2fb87f45cca29bdb1300a9694ab05d4516e7871f422"
++    },
++    {
+       "path": "prepare_native.py",
+       "bytes": 3089,
+       "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+     },
+     {
++      "path": "run_phase.py",
++      "bytes": 17216,
++      "sha256": "613637f1e0e00f142e605739efdcef8c701fcfa4d7cbf0913de606fba3f1d93d"
++    },
++    {
+       "path": "resource_probe.py",
+       "bytes": 4643,
+       "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+-    },
+-    {
+-      "path": "run_phase.py",
+-      "bytes": 15351,
+-      "sha256": "97a351b20fc06155fec76a089f6af0afffaaa3f9da68c603dcf099343fe1fedb"
+-    },
+-    {
+-      "path": "LOOKUP_EXPECTED.json",
+-      "bytes": 18886,
+-      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+     }
+   ],
+   "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+@@ -72,5 +72,9 @@
+     ]
+   },
+   "originalPreparedInputsSHA256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+-  "originalConsumerBindingSHA256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50"
++  "originalConsumerBindingSHA256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
++  "purpose": "SOURCE_ONLY_NOT_ADMITTED: original Xcode build-for-testing adhoc packaging into isolated DerivedData; no manual codesign invocation and no simulator/test action.",
++  "originalBuildResultSHA256": "87e69cc8b020e20faa9fb30be7110133e89268333684dfff94e61caf85c526e4",
++  "originalProductReviewSHA256": "5573d61dae3dfc0c0be49a5ed3d8d1be15e14e8b282d51d7e2f63f1e51726dac",
++  "codeSignExecutableSHA256": "d517c9be608ffd266ec106c685e880cda71abc94001450e36d2476016406dd1e"
+ }
+--- Build06/run_phase.py
++++ RuntimePackaging02/run_phase.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime
+ root=Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01")
+-controller=root/"controller-build-observer06";fixture=root/"fixture-lookup02"
++controller=root/"controller-runtime-packaging01";fixture=root/"fixture-lookup02"
+ cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+@@ -31,7 +31,7 @@
+   base=Path(dependency["root"])
+   for row in dependency["files"]:
+    p=base/row["path"]
+-   if p.stat().st_size!=row["bytes"] or sha(p)!=row["sha256"]:return False
++   if not p.is_file() or p.is_symlink() or p.stat().st_size!=row["bytes"] or sha(p)!=row["sha256"]:return False
+   current={str(p.relative_to(base)) for scope in dependency["scopes"] for p in (base/scope).rglob("*") if p.is_file()}
+   if current!={row["path"] for row in dependency["files"]}:return False
+  return True
+@@ -51,7 +51,30 @@
+   if stream_sha(row["producerPath"])!=row["sha256"] or Path(row["producerPath"]).stat().st_size!=row["bytes"]:return False
+  return prepared["sourceCommit"]==cfg["sourceCommit"] and verify_lookup_inputs()
+ assert verify_cached_inputs(),"Retained exact dependency inputs changed"
+-phase=root/"execution-build-observer06";phase.mkdir(exist_ok=False)
++def verify_original_products():
++ if sha(root/"execution-build-observer06/RESULT.json")!=cfg["originalBuildResultSHA256"]:return False
++ review_path=root/"build06-proof/PRODUCT-LINK-RESOURCE-REVIEW.json"
++ if sha(review_path)!=cfg["originalProductReviewSHA256"]:return False
++ review=json.loads(review_path.read_text())
++ products=root/"xcode-derived/Build/Products"
++ rows=review["productFiles"]
++ if len(rows)!=40 or review["sourceCommit"]!=cfg["sourceCommit"]:return False
++ for row in rows:
++  rel=Path(row["path"])
++  if rel.is_absolute() or ".." in rel.parts:return False
++  target=products/rel
++  if not target.is_file() or target.is_symlink():return False
++  if target.stat().st_size!=row["bytes"] or target.stat().st_mode&0o777!=row["mode"]:return False
++  digest=hashlib.sha256()
++  with target.open("rb") as stream:
++   for block in iter(lambda:stream.read(1024*1024),b""):digest.update(block)
++  if digest.hexdigest()!=row["sha256"]:return False
++ return {str(x.relative_to(products)) for x in products.rglob("*") if x.is_file()}=={row["path"] for row in rows}
++assert args.device_id is None,"Packaging is not a device phase"
++assert not (root/"xcode-runtime-packaging01").exists(),"Preserve every previous packaging output"
++assert sha(Path("/usr/bin/codesign"))==cfg["codeSignExecutableSHA256"]
++assert verify_original_products(),"Unsigned build06 originals changed"
++phase=root/"execution-runtime-packaging01";phase.mkdir(exist_ok=False)
+ child_pgid=None
+ probe_sequence=0
+ def probe():
+@@ -91,7 +114,7 @@
+ assert swap_growth<=64*1024**2,"Active swap-out burst exceeds bounded admission"
+ (phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin},indent=2)+"\n")
+ xcode="/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+-common=[xcode,"-project",str(fixture/"host/HanlinRichStateLab.xcodeproj"),"-scheme","HanlinRichStateLab","-configuration","Debug","-derivedDataPath",str(root/"xcode-derived"),"-disableAutomaticPackageResolution","-skipPackageUpdates","-jobs","2","CODE_SIGNING_ALLOWED=NO","ENABLE_TESTABILITY=YES","COMPILER_INDEX_STORE_ENABLE=NO","LD_GENERATE_MAP_FILE=YES","ARCHS=arm64"]
++common=[xcode,"-project",str(fixture/"host/HanlinRichStateLab.xcodeproj"),"-scheme","HanlinRichStateLab","-configuration","Debug","-derivedDataPath",str(root/"xcode-runtime-packaging01"),"-disableAutomaticPackageResolution","-skipPackageUpdates","-jobs","2","CODE_SIGNING_ALLOWED=YES","CODE_SIGN_IDENTITY=-","CODE_SIGNING_REQUIRED=NO","DEVELOPMENT_TEAM=","ENABLE_TESTABILITY=YES","COMPILER_INDEX_STORE_ENABLE=NO","LD_GENERATE_MAP_FILE=YES","ARCHS=arm64"]
+ if args.phase=="prepare":argv=[sys.executable,str(controller/"prepare_native.py")];cwd=root;budget=90
+ elif args.phase=="generate":
+  assert (root/"PREPARED_INPUTS.json").exists()
+@@ -191,8 +214,12 @@
+  cached_ok=False
+  try:cached_ok=(root/"PREPARED_INPUTS.json").exists() and verify_cached_inputs()
+  except BaseException as exc:errors.append("Cached dependency verification: "+str(exc))
+- final={"cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"guardianGroupObserved":guardian_group,"privateSpecRemoved":spec_removed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
+- final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and guardian_group=="ABSENT_ESRCH" and spec_removed and source_ok and cached_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
++ protected_ok=False
++ try:
++  protected_ok=verify_original_products() and sha(Path("/usr/bin/codesign"))==cfg["codeSignExecutableSHA256"]
++ except BaseException as exc:errors.append("Protected unsigned product verification: "+str(exc))
++ final={"unsignedBuild06ProductsUnchanged":protected_ok,"purpose":"Original Xcode adhoc runtime packaging; tests and device actions zero","cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"guardianGroupObserved":guardian_group,"privateSpecRemoved":spec_removed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
++ final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and guardian_group=="ABSENT_ESRCH" and spec_removed and source_ok and cached_ok and protected_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
+  (phase/"RESULT.json").write_text(json.dumps(final,indent=2)+"\n")
+  print(json.dumps({"phase":args.phase,"status":final["status"],"resultPath":str(phase/"RESULT.json"),"resultSHA256":sha(phase/"RESULT.json"),"guardianResult":result,"errors":errors}),flush=True)
+ sys.exit(0 if final["status"]=="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" else 1)

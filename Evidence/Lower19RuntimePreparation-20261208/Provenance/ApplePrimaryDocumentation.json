@@ -1,0 +1,25 @@
+{
+  "installedPrimaryDocument": {
+    "path": "/Applications/Xcode_27.2.app/Contents/Developer/usr/share/man/man5/xcodebuild.xctestrun.5",
+    "sha256": "8499de84ffca0fc5619bb7e14fea1bc7b31fa5e798cc7d091cedd3a5f1bcf687",
+    "key": "EnvironmentVariables",
+    "meaning": "Scheme test-action environment provided to test host; actual propagation still NOT_RUN"
+  },
+  "officialAppleReferences": [
+    {
+      "url": "https://developer.apple.com/documentation/Xcode-Release-Notes/xcode-11-release-notes",
+      "scope": "Schemes without test plans emit FormatVersion1, accepted by test-without-building"
+    },
+    {
+      "url": "https://developer.apple.com/library/archive/technotes/tn2339/_index.html",
+      "scope": "Original build-for-testing/test-without-building and xctestrun bundle paths"
+    }
+  ],
+  "actualBuild06Descriptor": {
+    "sha256": "4f1bdd83f94619515785961dfde9c1bd9fdabbb25d482e8383b1390a42d6aa50",
+    "formatVersion": 1,
+    "target": "HanlinScriptExtensionsTests",
+    "candidateMarkerIsUniquePerExecution": false,
+    "actualRuntimeMarkerPropagation": "NOT_RUN"
+  }
+}
