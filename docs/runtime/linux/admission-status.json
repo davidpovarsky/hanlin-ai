@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T18:52:41.335293+00:00",
+  "observedAtUTC": "2026-12-08T18:55:13.513899+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -805,16 +805,18 @@
       "report": "source-comparison-0804-20261208/object-provenance/RESULT.md"
     },
     "latestOfficialMetadataRefresh": {
-      "observedAtUTC": "2026-12-08T18:09:31.525022+00:00",
+      "observedAtUTC": "2026-12-08T18:51:17.244429+00:00",
       "swiptermKitLatest": "0.2.2026120804",
       "officialReleaseImmutable": false,
       "publishedPR48Head": "acf2bfb8577b0da4037b71f0abfa55d11babd58d",
       "prDraft": true,
-      "report": "freshness-1810-20261208/README.md",
-      "ciAcceptance": false
+      "report": "freshness-1851-20261208/README.md",
+      "ciAcceptance": false,
+      "kitLatestTag": "0.2.2026120804",
+      "kitImmutable": false
     },
     "ordinaryCompatibility0804": {
-      "status": "R4_SINGLE_GUARDED_OPERATION_DISPATCHED_OUTCOME_PENDING",
+      "status": "R4_PREBOOT_COMMAND_COUNT_FAILURE_REPORTED_CLOSURE_PENDING",
       "purpose": "Private original0804 ordinary package and seven-tool qualification; no product acceptance",
       "attempts": [
         {
@@ -940,7 +942,7 @@
         "sourceReport": "functional-compatibility-source-20261208/query-r4/README.md",
         "focusedControlsPassed": 10,
         "testModuleMethods": 36,
-        "executionStatus": "SINGLE_OPERATION_DISPATCHED_OUTCOME_PENDING",
+        "executionStatus": "TERMINAL_FAILURE_REPORTED_CLOSURE_PENDING",
         "originalPackageSourceChanged": false,
         "productAcceptance": false,
         "sourceReviewSHA256": "7b9830d857e2cd0eb1cabff1179f48609577434d407ca0491eaea6d7456af965",
@@ -948,7 +950,9 @@
         "reviewRetentionManifestSHA256": "17a23e4d6f4c879e9c77a0d57c1501c358e74d4dc1d08d201325e90befce98da",
         "docsOnlyHeadAtDispatch": "017ebed1531f65d01e3cff97c1962665b794ba86",
         "jobID": "job_17784d866bba",
-        "automaticRetry": false
+        "automaticRetry": false,
+        "failureScope": "Native harness rejects17 emitted commands while requiring16, before original runtime construction or APK execution",
+        "rawStdoutSHA256": "f012bbecf17b2c6c9457b52d5d43ed3b0c2acc04b43e2f984585869c182c6676"
       }
     },
     "originalUpstreamPocControlsCI": {
@@ -1005,6 +1009,22 @@
       "separateReadOnlyConfirmation": "PASS",
       "repeatedWrites": 0,
       "ciAcceptance": false
+    },
+    "currentSourceOwnership1851": {
+      "status": "CURRENT_REFS_AND_EIGHT_CONTRACTS_VERIFIED",
+      "report": "freshness-1851-20261208/README.md",
+      "manifestSHA256": "b603e72aeea41ff5ac7d25a9401f4206cbe0cdaafd6d7a7aea77d408ba2feaa9",
+      "heads": {
+        "app160": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+        "miniapps": "28191faf318778161973940de6a7a348aeb216d7",
+        "apple_leaf": "4ddb6e7da458f265681043c8bdaeb6c837de94fd",
+        "reviewed_integration": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a"
+      },
+      "miniAppsIncrementalPaths": 61,
+      "miniAppsOverlapPaths": 0,
+      "otherOwnerChangedPaths": 24,
+      "otherOwnerOverlapPaths": 0,
+      "existingReleaseBranchesMutated": false
     }
   }
 }
