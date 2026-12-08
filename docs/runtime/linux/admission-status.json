@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T19:15:04.017739+00:00",
+  "observedAtUTC": "2026-12-08T19:17:42.487924+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -819,7 +819,7 @@
       "kitImmutable": false
     },
     "ordinaryCompatibility0804": {
-      "status": "R5_SINGLE_GUARDED_OPERATION_DISPATCHED_OUTCOME_PENDING",
+      "status": "R5_FETCH_FIRST_FAILURE_REPORTED_DIAGNOSIS_CLOSURE_PENDING",
       "purpose": "Private original0804 ordinary package and seven-tool qualification; no product acceptance",
       "attempts": [
         {
@@ -985,8 +985,8 @@
       "successorMetadataStatus": "INDEPENDENT_REVIEW_COMPLETE_EXACT_SNAPSHOT_SELECTED_FOR_SEPARATE_R3",
       "preparedSuccessor": {
         "runID": "compatibility-0804-ff770f81-r5",
-        "status": "SINGLE_OPERATION_DISPATCHED_OUTCOME_PENDING",
-        "executionStatus": "RUNNING_OUTCOME_PENDING",
+        "status": "TERMINAL_FETCH_FAILURE_REPORTED_CLOSURE_PENDING",
+        "executionStatus": "FAILED_NO_RETRY",
         "scope": "Explicit fixed command count17 and meaningful cross-language fixed command-shape control; no original engine changes",
         "sourceRevision": "8d2a4be9ab848b07576cf22d5d0047ba76279c7f",
         "specSHA256": "3b4bda9690fb4f046c28b339f69316ce7bb154ca0adfa6304d42761801c6e9fe",
@@ -1000,7 +1000,18 @@
         "jobID": "job_171699475ee9",
         "docsOnlyHeadAtDispatch": "3f590193b68dc49275acb965b418aa4761dc9082",
         "reviewRetentionManifestSHA256": "18a999158184ee3943112225373b948337388e1ca9a2ede8268b11706bf461d4",
-        "automaticRetry": false
+        "automaticRetry": false,
+        "nativeGuestBoot": "PASS_REPORTED",
+        "cliAdmission": "PASS_REPORTED",
+        "signedIndexAdmission": "PASS_REPORTED",
+        "initialInstalledStatusQuery": "PASS_REPORTED_16",
+        "discoveryQuery": "PASS_REPORTED_56_RECORDS",
+        "strictAddSimulation": "PASS_REPORTED",
+        "fetchAdmittedPackages": 40,
+        "originalFetchExit": 40,
+        "payloadVerification": "NOT_RUN",
+        "installation": "NOT_RUN",
+        "toolFixtures": "NOT_RUN"
       }
     },
     "originalUpstreamPocControlsCI": {
