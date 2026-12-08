@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T19:43:37.151341+00:00",
+  "observedAtUTC": "2026-12-08T19:54:18.307333+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -1039,38 +1039,50 @@
       "successorMetadataStatus": "INDEPENDENT_REVIEW_COMPLETE_EXACT_SNAPSHOT_SELECTED_FOR_SEPARATE_R3",
       "preparedSuccessor": {
         "runID": "compatibility-0804-ff770f81-r6",
-        "status": "SOURCE_ONLY_FEASIBILITY_AND_GUARD_IMPLEMENTATION",
+        "status": "SOURCE_FROZEN_INDEPENDENT_REVIEW_IN_PROGRESS",
         "executionStatus": "NOT_RUN",
         "runtimeAuthorized": false,
         "metadataUniqueness": "ALL40_UNIQUE_DIRECT_NAMES_IN28524_RECORDS",
         "independentObservationSHA256": "32d73de0b8695e044307326b1b1ad561cc4d5c77d31486392f377f3f8a2d6264",
         "zeroFieldDispositionSHA256": "c66d76906ec2356afdd32532cbc56d02299320144373ce180bf8bcefcd3591c9",
         "alternateProvider": "Only nodejs-current providing nodejs; excluded by original nonrecursive exact-name check",
-        "remaining": "Frozen executable guard, actual source tests, independent review and separate root authorization",
+        "remaining": "Independent source review, one read-only input/resource preflight and separate root runtime authorization",
         "originalAPKChanged": false,
         "productAcceptance": false,
-        "distributionAllowed": false
+        "distributionAllowed": false,
+        "sourceRevision": "a57e71263429906c7dd95b1124313a82b0833cab",
+        "specSHA256": "f194fbaaae10d8f428f4acc560001544b8a844a903729afdd8e11630b556efbc",
+        "testModuleMethods": 44,
+        "testModuleSHA256": "b110827b28eb9ba48cadd96919f173fb5b1909a4c62ffdde17ff6596bdc73599",
+        "focusedControlsPassed": 11,
+        "sourceReport": "functional-compatibility-source-20261208/fetch-binding-r6/README.md",
+        "sourceManifestSHA256": "9d67d5419a72f285edde898253e7eeeecfd663f3e77cdc108affcd41979bec1a",
+        "fetchBindingSHA256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6",
+        "sourceInputCount": 12
       }
     },
     "originalUpstreamPocControlsCI": {
       "status": "SOURCE_FROZEN_HOSTED_NOT_RUN",
       "workflow": ".github/workflows/check-runtime-dependency-updates.yml",
       "operation": "linux-poc-controls",
-      "workflowSHA256": "ec249a3f968e507d7aef547b276d95e5812906432ac9bae46759753fec5c8f0c",
+      "workflowSHA256": "fdd22ed0dbb40a8b894c5cdcbed4e31de2da3443016fcfc45aac340fc04aa28b",
       "requiredSuiteMinimums": {
         "dispatcher": 24,
         "poc": 91,
         "frameworkIdentity": 24,
-        "compatibility": 37
+        "compatibility": 44
       },
-      "totalMinimum": 176,
-      "sourcePaths": 38,
+      "totalMinimum": 183,
+      "sourcePaths": 39,
       "runtimeAcceptance": false,
       "sourceReport": "upstream-poc-controls-ci-20261208/README.md",
-      "countCorrectionReport": "upstream-poc-controls-ci-20261208/compatibility37/README.md",
-      "focusedCountControls": 2,
+      "countCorrectionReport": "upstream-poc-controls-ci-20261208/compatibility44/README.md",
+      "focusedCountControls": 3,
       "focusedCountControlsStatus": "PASS",
-      "fullHostedSuiteExecuted": false
+      "fullHostedSuiteExecuted": false,
+      "sourceRevision": "890b0e4283e5b05aa8395582d4fdf72d62a07187",
+      "sourceBindingSHA256": "34e6ad8bc76d282d087ab3c4bba919e43ac553e3b2be6e2fdaa7c7d421f48f45",
+      "mandatoryFetchBinding": true
     },
     "hostedToolchainFeasibility": {
       "status": "DOCUMENTED_IMAGE_MATCH_ONLY_NOT_ALLOCATED_OR_EXECUTED",
