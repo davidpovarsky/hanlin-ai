@@ -1,0 +1,175 @@
+{
+  "acceptance": {
+    "all_build_or_linked_module_graphs_proven": false,
+    "ci3_installed_or_executed_tools_proven": false,
+    "combined_work_license_clearance": "NOT_ESTABLISHED",
+    "distribution_accepted": false,
+    "physical_device_or_product_integration_evidence": false,
+    "security_accepted": false,
+    "source_inventory_complete_for_four_assigned_versions": true
+  },
+  "bootstrap_requirement_anchor": "authenticated github.com/sagernet/gomobile@v0.1.13 go.mod and go.sum",
+  "candidate_pin_evidence_git_commit": "b83ef7ca56b283392faeae9a4919e9c8eaf4a524",
+  "candidate_producer_commit": "7a52d5dc55677c5a41e33265e63a30bd2bd986d6",
+  "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "method": {
+    "checksum_database_lookup": "NOT_PERFORMED; no independent checksum-database signature or transparency-log verification claim",
+    "content_authentication": "Independently recomputed sorted Go ZIP h1 and go.mod h1 using the unchanged previously verified Python helper, then compared with the exact anchored go.sum values. Separate proxy .mod equals the ZIP member byte-for-byte.",
+    "hash_algorithm_reference": {
+      "bytes": 4094,
+      "origin": "previously authenticated golang.org/x/mod@v0.31.0 sumdb/dirhash/hash.go",
+      "retained_path": "tools/original-xmod-dirhash.go.txt",
+      "sha256": "24de6a735c1605e39b6381e6962787faa5c59adab896fb66dbc1ac8b6afcb297"
+    },
+    "helper_sha256": "4bc9629e3be539a6128b785b07ebcc734bbcb246b28b3ac664849f7cee77bfa7",
+    "notice_scan": "Case-insensitive listed phrases and SPDX markers in first 65,536 bytes per member; complete named legal files retained. Not an exhaustive legal-text or executable-content detector.",
+    "resource_bounds": "ZIP HTTP body at most 8 MiB; .mod/.info at most 256 KiB; HTTPS request timeout 20 seconds; four concurrent fetch workers. No Go compiler, guest, or original source script was invoked.",
+    "source": "Exact HTTPS Go module proxy ZIP, .mod and .info responses; per-response time, HTTP metadata, size and SHA256 retained.",
+    "source_comparison": "New four module inventories compared with the prior four counterparts; old retained ZIPs are size/SHA256 checked. Compared legal candidates and selected exact source prefixes are checked against authenticated member inventories."
+  },
+  "modules": [
+    {
+      "actual_ci_tool_installation_or_execution": "NOT_ESTABLISHED_BY_THIS_REVIEW",
+      "authentication": {
+        "proxy_go_mod_equals_archive_go_mod": true,
+        "proxy_go_mod_h1_matches_anchor": true,
+        "proxy_info_version_matches": true,
+        "zip_content_h1_matches_anchor": true,
+        "zip_go_mod_h1_matches_anchor": true
+      },
+      "comparison_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "findings": [
+        "The 674-byte root LICENSE and duplicate README notice explicitly state GPL version 3 or any later version; the LICENSE is a notice, not the complete GPL text.",
+        "The 35 explicit SPDX-tagged source files and their retained notice prefixes are byte-identical to the baseline: 33 MIT and two BSD-3-Clause file headers. These headers are not assigned as a module-wide license.",
+        "The four embedded Wintun DLLs are byte-identical to baseline. Their inclusion in a full source archive remains a separate redistribution/provenance question; no new target-selection or binary-absence claim is made."
+      ],
+      "go_mod_h1": "h1:4zbFh2PyjeJikVCvcjdOC+wL71Jg6Kw+z5OKrLRdfOk=",
+      "legal_clearance": "NOT_ESTABLISHED",
+      "module": "github.com/sagernet/sing-tun",
+      "module_h1": "h1:xIIlfic1gHirce0P8e0/G+k6H5dijMopTF+hf8apN+c=",
+      "normalized_module_spdx_expression": null,
+      "scope": "candidate0802 producer requirement",
+      "status": "PROSPECTIVE_SOURCE_INVENTORIED_LICENSE_NOTICES_COMPARED",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d",
+      "zip_bytes": 1375431,
+      "zip_sha256": "cf91a37d0ba1d132f4e9671b6bd1eec1e0615afa7749e430d2a53504cca9730a"
+    },
+    {
+      "actual_ci_tool_installation_or_execution": "NOT_ESTABLISHED_BY_THIS_REVIEW",
+      "authentication": {
+        "proxy_go_mod_equals_archive_go_mod": true,
+        "proxy_go_mod_h1_matches_anchor": true,
+        "proxy_info_version_matches": true,
+        "zip_content_h1_matches_anchor": true,
+        "zip_go_mod_h1_matches_anchor": true
+      },
+      "comparison_version": "v0.31.0",
+      "findings": [
+        "The root LICENSE contains the same three-condition Go Authors BSD-style text, including source/binary notice retention and the Google LLC non-endorsement condition, as the previously reviewed newer root requirement.",
+        "The separate PATENTS file contains the same Google patent grant and patent-litigation termination provision as that counterpart; it is retained separately from LICENSE."
+      ],
+      "go_mod_h1": "h1:rWI627Fq0DEoudcK+MBkNkCe0EetEaDSwJJkCcjpazc=",
+      "legal_clearance": "NOT_ESTABLISHED",
+      "module": "golang.org/x/mod",
+      "module_h1": "h1:kb+q2PyFnEADO2IEF935ehFUXlWiNjJWtRNgBLSfbxQ=",
+      "normalized_module_spdx_expression": null,
+      "scope": "prospective original bootstrap dependency",
+      "status": "PROSPECTIVE_SOURCE_INVENTORIED_LICENSE_NOTICES_COMPARED",
+      "version": "v0.27.0",
+      "zip_bytes": 172649,
+      "zip_sha256": "19fb241d46e4397d3193b5fa899e2a9d62bb5d1c41f73d09d29c17c3c0d3953c"
+    },
+    {
+      "actual_ci_tool_installation_or_execution": "NOT_ESTABLISHED_BY_THIS_REVIEW",
+      "authentication": {
+        "proxy_go_mod_equals_archive_go_mod": true,
+        "proxy_go_mod_h1_matches_anchor": true,
+        "proxy_info_version_matches": true,
+        "zip_content_h1_matches_anchor": true,
+        "zip_go_mod_h1_matches_anchor": true
+      },
+      "comparison_version": "v0.20.0",
+      "findings": [
+        "The root LICENSE contains the same three-condition Go Authors BSD-style text, including source/binary notice retention and the Google LLC non-endorsement condition, as the previously reviewed newer root requirement.",
+        "The separate PATENTS file contains the same Google patent grant and patent-litigation termination provision as that counterpart; it is retained separately from LICENSE."
+      ],
+      "go_mod_h1": "h1:1dzgHSNfp02xaA81J2MS99Qcpr2w7fw1gpm99rleRqA=",
+      "legal_clearance": "NOT_ESTABLISHED",
+      "module": "golang.org/x/sync",
+      "module_h1": "h1:ycBJEhp9p4vXvUZNszeOq0kGTPghopOL8q0fq3vstxw=",
+      "normalized_module_spdx_expression": null,
+      "scope": "prospective original bootstrap dependency",
+      "status": "PROSPECTIVE_SOURCE_INVENTORIED_LICENSE_NOTICES_COMPARED",
+      "version": "v0.16.0",
+      "zip_bytes": 25707,
+      "zip_sha256": "ca43984183eb14f7f50d33da350312fed1c42e106dceac2437bfd5084b497dcd"
+    },
+    {
+      "actual_ci_tool_installation_or_execution": "NOT_ESTABLISHED_BY_THIS_REVIEW",
+      "authentication": {
+        "proxy_go_mod_equals_archive_go_mod": true,
+        "proxy_go_mod_h1_matches_anchor": true,
+        "proxy_info_version_matches": true,
+        "zip_content_h1_matches_anchor": true,
+        "zip_go_mod_h1_matches_anchor": true
+      },
+      "comparison_version": "v0.40.0",
+      "findings": [
+        "The root LICENSE contains the same three-condition Go Authors BSD-style text, including source/binary notice retention and the Google LLC non-endorsement condition, as the previously reviewed newer root requirement.",
+        "The separate PATENTS file contains the same Google patent grant and patent-litigation termination provision as that counterpart; it is retained separately from LICENSE.",
+        "cmd/goyacc/yacc.go has a distinct retained Lucent/Inferno directory-level copyright and permissive grant prefix; its 2,122-byte notice is identical to the prior review, although the full source file differs.",
+        "internal/mcp/create-repo.sh contains a license template for a different generated repository. It was retained and compared as source text; it was not executed or classified as the license of x/tools.",
+        "copyright/copyright.go and copyright/copyright_test.go are unchanged Go source files caught by the filename matcher, not independent license documents.",
+        "Four archive-member candidates ending in .a are unchanged test data; the review does not assert their absence from every distributed source bundle or their presence in a linked target."
+      ],
+      "go_mod_h1": "h1:WBDiHKJK8YgLHlcQPYQzNCkUxUypCaa5ZegCVutKm+s=",
+      "legal_clearance": "NOT_ESTABLISHED",
+      "module": "golang.org/x/tools",
+      "module_h1": "h1:kWS0uv/zsvHEle1LbV5LE8QujrxB3wfQyxHfhOk0Qkg=",
+      "normalized_module_spdx_expression": null,
+      "scope": "prospective original bootstrap dependency",
+      "status": "PROSPECTIVE_SOURCE_INVENTORIED_LICENSE_NOTICES_COMPARED",
+      "version": "v0.36.0",
+      "zip_bytes": 3553586,
+      "zip_sha256": "85b486030e995cd5b4d56dea92f247b32bf4e0ae2fe6816b29d4514b5a43fec8"
+    }
+  ],
+  "prior_review_git_commit": "2fd54ff72c0ceaa7d16f6497416f0f3a7a76c374",
+  "publication_storage": {
+    "complete_zip_archives_in_this_git_tree": 0,
+    "git_retained": "Reviewed notices, metadata, .mod/.info, exact raw authentication/analysis receipts, member hashes and analysis source only",
+    "note": "Original authentication records and analysis scripts are frozen private-audit evidence. Relative ZIP paths in those records resolve through private-archives.json, not to files in this publication directory. No legal/security/runtime findings were changed.",
+    "private_archives_manifest": "private-archives.json",
+    "private_original_commit": "67937c41e1dc2a33bc33c84ed90d76380aa19115",
+    "private_original_review_retained_as": "private-audit-review.json",
+    "private_original_review_sha256": "d956840d1e2659fa9463f6ed4062eafe05c5946fd0e814813914f78ea5558172",
+    "publishable_parent_commit": "a15850ed3a621baf12e452e99f876091face6086",
+    "status": "TEXT_EVIDENCE_WITH_PRIVATE_SOURCE_ARCHIVES"
+  },
+  "remaining_evidence": [
+    "Bind any future actual CI3 retained bootstrap ZIPs, module paths/versions/h1 and actual gomobile/gobind binary build metadata to these reviewed source hashes; do not infer execution from download or a tool's own go.mod alone.",
+    "Determine target-selected source and linked code separately for each shipped slice and producer revision; this source inventory does not close all target package or native-dependency graphs.",
+    "Resolve the GPL combined-product distribution model or alternate permission, required complete license/notices/source delivery, and full-archive embedded Wintun binary rights/provenance through the existing legal gate.",
+    "Retain separate security disposition, integration, physical-device and signing/TestFlight gates; this license inventory grants none of those acceptances."
+  ],
+  "reviewed_at": "2026-12-08T12:45:39.218258+00:00",
+  "schema_version": 1,
+  "scope": "Prospective exact source inventory: one candidate 0802 changed root requirement plus three original bootstrap requirements. No repeat audit of the original 24.",
+  "summary": {
+    "actual_named_license_and_patents_documents": 7,
+    "all_binary_candidate_bytes_unchanged": true,
+    "all_compared_inline_notice_bytes_unchanged": true,
+    "all_compared_named_candidate_bytes_unchanged": true,
+    "archive_bytes": 5127373,
+    "archive_members": 2011,
+    "authenticated_modules": 4,
+    "explicit_source_spdx_expression_counts": {
+      "BSD-3-Clause": 2,
+      "MIT": 33
+    },
+    "extension_selected_binary_candidates": 8,
+    "filename_false_positive_go_sources": 2,
+    "named_legal_filename_candidates": 9,
+    "retained_inline_notices": 38
+  }
+}

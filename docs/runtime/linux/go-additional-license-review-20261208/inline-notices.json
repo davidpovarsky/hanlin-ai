@@ -1,0 +1,728 @@
+{
+  "all_retained_notice_bytes_match_previous": true,
+  "files_retained": 38,
+  "rows": [
+    {
+      "entire_file_retained": true,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "a50c4529c2d35cdfb9c76dd07055394c453d7ff143822bdde4315fc0ee4e3c11",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        777
+      ],
+      "retained_bytes": 777,
+      "retained_path": "inline-notices/b60bbc5099222920/README.md.txt",
+      "retained_sha256": "a50c4529c2d35cdfb9c76dd07055394c453d7ff143822bdde4315fc0ee4e3c11",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 777,
+      "source_path": "README.md",
+      "source_sha256": "a50c4529c2d35cdfb9c76dd07055394c453d7ff143822bdde4315fc0ee4e3c11",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "07ee00a7666a2330aa14799f366c494887ee147b2180d5bd72848ed62c3f4c0d",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        193
+      ],
+      "retained_bytes": 193,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/winfw/winfw.go.txt",
+      "retained_sha256": "07ee00a7666a2330aa14799f366c494887ee147b2180d5bd72848ed62c3f4c0d",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 9557,
+      "source_path": "internal/winfw/winfw.go",
+      "source_sha256": "56d30ce74e3e8d6696fb45896929c8ddd6c6ca7f79f5f789fa885dd965eb9cc5",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "retained_bytes": 123,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/winipcfg/interface_change_handler.go.txt",
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 2477,
+      "source_path": "internal/winipcfg/interface_change_handler.go",
+      "source_sha256": "f1ae39a34050df34f70b3c847d436d1371e3a2d979ae2b65e5df7463a4c1a801",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "retained_bytes": 123,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/winipcfg/luid.go.txt",
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 12007,
+      "source_path": "internal/winipcfg/luid.go",
+      "source_sha256": "86c54c2acb15b3bbf8b22d06bfbbf59afc58d4cf2d62ceb880cf24317ffa4291",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "retained_bytes": 123,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/winipcfg/mksyscall.go.txt",
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 241,
+      "source_path": "internal/winipcfg/mksyscall.go",
+      "source_sha256": "2a9430884b06d680693b99dbd85416884b6afed8ddf6597fe5304556424b791e",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "retained_bytes": 123,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/winipcfg/netsh.go.txt",
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 3984,
+      "source_path": "internal/winipcfg/netsh.go",
+      "source_sha256": "9c26e3850de7192b212d614cd1391128e0d889a981c99d472cab1ae48e3ba69f",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "retained_bytes": 123,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/winipcfg/route_change_handler.go.txt",
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 2313,
+      "source_path": "internal/winipcfg/route_change_handler.go",
+      "source_sha256": "a5f440b0cce7d3d0c6bd1f03dc1664af9f4941b13d08c4942198c162f7b24dc6",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "retained_bytes": 123,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/winipcfg/types.go.txt",
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 41159,
+      "source_path": "internal/winipcfg/types.go",
+      "source_sha256": "93a5a7011091f2f041e55f188640e990ed6fd8ff01484ae00170e1a725a55424",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "b354b139b38bf18157cc61fa3e371f6de6e63645da892a85004001e252a407ab",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        139
+      ],
+      "retained_bytes": 139,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/winipcfg/types_32.go.txt",
+      "retained_sha256": "b354b139b38bf18157cc61fa3e371f6de6e63645da892a85004001e252a407ab",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 9197,
+      "source_path": "internal/winipcfg/types_32.go",
+      "source_sha256": "ae1c4552eb963b1e2deeaa04c7a185c612ed5aa4d5de36419082c20678439a22",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "4aeecb9ebd491e97b342051a5b3d398cbc71d50f2449b13239418e7def4598ea",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        143
+      ],
+      "retained_bytes": 143,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/winipcfg/types_64.go.txt",
+      "retained_sha256": "4aeecb9ebd491e97b342051a5b3d398cbc71d50f2449b13239418e7def4598ea",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 8900,
+      "source_path": "internal/winipcfg/types_64.go",
+      "source_sha256": "99435f61f7e78bd3d5bae247c6e79c25b66f61d2a12d59151064577f3ac57269",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "retained_bytes": 123,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/winipcfg/types_test.go.txt",
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 48574,
+      "source_path": "internal/winipcfg/types_test.go",
+      "source_sha256": "c3e63d9aa645c7785562bcc285f62c387d2d9f40e02b9c47801b83dd3139e212",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "b354b139b38bf18157cc61fa3e371f6de6e63645da892a85004001e252a407ab",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        139
+      ],
+      "retained_bytes": 139,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/winipcfg/types_test_32.go.txt",
+      "retained_sha256": "b354b139b38bf18157cc61fa3e371f6de6e63645da892a85004001e252a407ab",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 2487,
+      "source_path": "internal/winipcfg/types_test_32.go",
+      "source_sha256": "37f31364b249ad5d596936b03669ddde45cbf0c13263b86f0c0dfebbacc646ac",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "4aeecb9ebd491e97b342051a5b3d398cbc71d50f2449b13239418e7def4598ea",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        143
+      ],
+      "retained_bytes": 143,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/winipcfg/types_test_64.go.txt",
+      "retained_sha256": "4aeecb9ebd491e97b342051a5b3d398cbc71d50f2449b13239418e7def4598ea",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 2495,
+      "source_path": "internal/winipcfg/types_test_64.go",
+      "source_sha256": "2f4c3ef57ef42430a8d1b5fab9cad73e7ebdfbff0976298437da62151fd73c64",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "retained_bytes": 123,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/winipcfg/unicast_address_change_handler.go.txt",
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 2711,
+      "source_path": "internal/winipcfg/unicast_address_change_handler.go",
+      "source_sha256": "b39e86092744a32c36a7380ca74b74d9b38c1634043b73bbe8681a25acfd5015",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "retained_bytes": 123,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/winipcfg/winipcfg.go.txt",
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 8825,
+      "source_path": "internal/winipcfg/winipcfg.go",
+      "source_sha256": "5c675714824841a4363b34b8186f9f4330096f4547fa5b70bee4cb51dd869a71",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "e5d67919d8fec98ffac86b890f00ed0a1d06c8dbcccac11fcd6510f09db005b0",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        545
+      ],
+      "retained_bytes": 545,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/winipcfg/winipcfg_test.go.txt",
+      "retained_sha256": "e5d67919d8fec98ffac86b890f00ed0a1d06c8dbcccac11fcd6510f09db005b0",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 18045,
+      "source_path": "internal/winipcfg/winipcfg_test.go",
+      "source_sha256": "01b62a10645d55eb6587a331e5341934e4bed44ee7570894849d6370348051f8",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "retained_bytes": 103,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/wintun/dll_windows.go.txt",
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 1891,
+      "source_path": "internal/wintun/dll_windows.go",
+      "source_sha256": "1a332593019fe17c3d929672cd1e37236c1be88efbafe2cbdcbfcf8e3e615c36",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "retained_bytes": 103,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/wintun/dll_windows_386.go.txt",
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 190,
+      "source_path": "internal/wintun/dll_windows_386.go",
+      "source_sha256": "cffa15ebcb0265a1cfbbaf2a16f9ae433e18647283e20f922feea6a9372301d5",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "retained_bytes": 103,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/wintun/dll_windows_amd64.go.txt",
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 192,
+      "source_path": "internal/wintun/dll_windows_amd64.go",
+      "source_sha256": "2510bebfe4eabfdbeddaeece4ed91b53d84950108af6432b8e1c39cef33d1c83",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "retained_bytes": 103,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/wintun/dll_windows_arm.go.txt",
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 190,
+      "source_path": "internal/wintun/dll_windows_arm.go",
+      "source_sha256": "49ea1b2157c7f577f0a3648afaaae4d34dccf66849cfb1135ece82b78f62c656",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "retained_bytes": 103,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/wintun/dll_windows_arm64.go.txt",
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 192,
+      "source_path": "internal/wintun/dll_windows_arm64.go",
+      "source_sha256": "48597e59944801a0bdb22cf919253b0bf5833963915503907ab7434fdb6bb2a1",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "retained_bytes": 103,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/memmod_windows.go.txt",
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 26417,
+      "source_path": "internal/wintun/memmod/memmod_windows.go",
+      "source_sha256": "1387fe82b0d67c3096f5b63951778b9d6a70e7b49263a8616114edea4f8a6f4e",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "f821c26314ddaa69dafe051a8696e920157049971da42893a833d646cb0b1338",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        152
+      ],
+      "retained_bytes": 152,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/memmod_windows_32.go.txt",
+      "retained_sha256": "f821c26314ddaa69dafe051a8696e920157049971da42893a833d646cb0b1338",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 333,
+      "source_path": "internal/wintun/memmod/memmod_windows_32.go",
+      "source_sha256": "f5dfbda39decda2491edc0075d0b2f68d24946e2519bbeb7f414d454556b94bc",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "retained_bytes": 103,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/memmod_windows_386.go.txt",
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 168,
+      "source_path": "internal/wintun/memmod/memmod_windows_386.go",
+      "source_sha256": "5ecf7a033d81a78866b24e4fc5eea8a38bb8184fa7e28fe927a8868920eb8857",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "c50ff118ab639a3d511be28ed00a17d0c58f2c948d59ed9b861597e3ddc3657e",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        156
+      ],
+      "retained_bytes": 156,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/memmod_windows_64.go.txt",
+      "retained_sha256": "c50ff118ab639a3d511be28ed00a17d0c58f2c948d59ed9b861597e3ddc3657e",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 857,
+      "source_path": "internal/wintun/memmod/memmod_windows_64.go",
+      "source_sha256": "3a193bd70b491fddaf151eb9627fb6fe860599f4697277a63f6a098be3bcb91c",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "retained_bytes": 103,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/memmod_windows_amd64.go.txt",
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 169,
+      "source_path": "internal/wintun/memmod/memmod_windows_amd64.go",
+      "source_sha256": "0e8e4864a554a907e7f28916796ad3bac915a032bfc1391686d16b57f32e86f3",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "retained_bytes": 103,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/memmod_windows_arm.go.txt",
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 169,
+      "source_path": "internal/wintun/memmod/memmod_windows_arm.go",
+      "source_sha256": "07fa0e4cc17688f40b39ab85350e0cf4112a777c759e73eb7f0197fb9121f601",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "retained_bytes": 103,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/memmod_windows_arm64.go.txt",
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 169,
+      "source_path": "internal/wintun/memmod/memmod_windows_arm64.go",
+      "source_sha256": "9669c70c1890fa9316f1bd0c51fbe43c87b1f36adeeff220d6390fce9fe2276a",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "retained_bytes": 103,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/syscall_windows.go.txt",
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 15387,
+      "source_path": "internal/wintun/memmod/syscall_windows.go",
+      "source_sha256": "d22098a12af7b5effd84763779a4b1ddbdd90f9a9ac9f9246ec268dd1991e512",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "f821c26314ddaa69dafe051a8696e920157049971da42893a833d646cb0b1338",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        152
+      ],
+      "retained_bytes": 152,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/syscall_windows_32.go.txt",
+      "retained_sha256": "f821c26314ddaa69dafe051a8696e920157049971da42893a833d646cb0b1338",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 3869,
+      "source_path": "internal/wintun/memmod/syscall_windows_32.go",
+      "source_sha256": "0161982002d9f2ce65f6b07b0f56e6685da9f182b896d4c31e1569371cce25bc",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "c50ff118ab639a3d511be28ed00a17d0c58f2c948d59ed9b861597e3ddc3657e",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        156
+      ],
+      "retained_bytes": 156,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/wintun/memmod/syscall_windows_64.go.txt",
+      "retained_sha256": "c50ff118ab639a3d511be28ed00a17d0c58f2c948d59ed9b861597e3ddc3657e",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 3845,
+      "source_path": "internal/wintun/memmod/syscall_windows_64.go",
+      "source_sha256": "236d97e309a2f99d6d328af648908eba85b81018dd4f248536e6d8467eaf2a6a",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "retained_bytes": 103,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/wintun/session_windows.go.txt",
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 2726,
+      "source_path": "internal/wintun/session_windows.go",
+      "source_sha256": "57db55a5a7633843c5a6746201f5f19b61ee39813b8122140275c17f1222ec65",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "retained_bytes": 103,
+      "retained_path": "inline-notices/b60bbc5099222920/internal/wintun/wintun_windows.go.txt",
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 3319,
+      "source_path": "internal/wintun/wintun_windows.go",
+      "source_sha256": "b20c036332f305d8a6e207becd05b9763a8868e78682101922e388111cceb985",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "46f455899b86c79ca9956d561eb2ac9cfd5592a67647c7c1bf49fca144bcb156",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        115
+      ],
+      "retained_bytes": 115,
+      "retained_path": "inline-notices/b60bbc5099222920/stack_gvisor_tcpbuf_default.go.txt",
+      "retained_sha256": "46f455899b86c79ca9956d561eb2ac9cfd5592a67647c7c1bf49fca144bcb156",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 437,
+      "source_path": "stack_gvisor_tcpbuf_default.go",
+      "source_sha256": "3f355daa293370a3f349fe7573b4533e2760e4ba150a1dd33d259f2025a4ee05",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "14ece8efdbe6be054c889029b6663dbe4483a11b489aa0991da2c75876c13ff4",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        107
+      ],
+      "retained_bytes": 107,
+      "retained_path": "inline-notices/b60bbc5099222920/stack_gvisor_tcpbuf_ios.go.txt",
+      "retained_sha256": "14ece8efdbe6be054c889029b6663dbe4483a11b489aa0991da2c75876c13ff4",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 611,
+      "source_path": "stack_gvisor_tcpbuf_ios.go",
+      "source_sha256": "eb51fdd6eafcfbf4354e2b8090f3075b5b427a341b48dbb7530ec9e4186d0e52",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "github.com/sagernet/sing-tun",
+      "previous_notice_sha256": "9e228851fd98857aa859125c014821b704e72fcba87350445a9b9ba0493d95dd",
+      "previous_version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "retained_bytes": 103,
+      "retained_path": "inline-notices/b60bbc5099222920/tun_offload_linux.go.txt",
+      "retained_sha256": "9e228851fd98857aa859125c014821b704e72fcba87350445a9b9ba0493d95dd",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 30728,
+      "source_path": "tun_offload_linux.go",
+      "source_sha256": "e139e10f9614be93c41795b298545850c46acf82d20f986690ccc180454e29df",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "entire_file_retained": false,
+      "module": "golang.org/x/tools",
+      "previous_notice_sha256": "712f7ef7effaae40fc2a3e023ec3c3257fda2ed894f435d0154298fbef69efba",
+      "previous_version": "v0.40.0",
+      "retained_byte_range": [
+        0,
+        2122
+      ],
+      "retained_bytes": 2122,
+      "retained_path": "inline-notices/59a011b259d75da5/cmd/goyacc/yacc.go.txt",
+      "retained_sha256": "712f7ef7effaae40fc2a3e023ec3c3257fda2ed894f435d0154298fbef69efba",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 71340,
+      "source_path": "cmd/goyacc/yacc.go",
+      "source_sha256": "8f925c8a29929c6228a70ecb2ce6b3dd8ca22c4ed2e35f84defa50e2c5e15c95",
+      "version": "v0.36.0"
+    },
+    {
+      "entire_file_retained": true,
+      "module": "golang.org/x/tools",
+      "previous_notice_sha256": "f34d1fba8f17c494e92d6fab7c85f1d0c643e9dd8fb1bf57d7a6fc305ba6c1fc",
+      "previous_version": "v0.40.0",
+      "retained_byte_range": [
+        0,
+        3034
+      ],
+      "retained_bytes": 3034,
+      "retained_path": "inline-notices/59a011b259d75da5/internal/mcp/create-repo.sh.txt",
+      "retained_sha256": "f34d1fba8f17c494e92d6fab7c85f1d0c643e9dd8fb1bf57d7a6fc305ba6c1fc",
+      "same_retained_notice_bytes_as_previous": true,
+      "scope": "literal source prefix; not whole-module license classification",
+      "source_bytes": 3034,
+      "source_path": "internal/mcp/create-repo.sh",
+      "source_sha256": "f34d1fba8f17c494e92d6fab7c85f1d0c643e9dd8fb1bf57d7a6fc305ba6c1fc",
+      "version": "v0.36.0"
+    }
+  ]
+}

@@ -1,0 +1,679 @@
+{
+  "modules": [
+    {
+      "matches": [
+        {
+          "file_bytes": 777,
+          "file_sha256": "a50c4529c2d35cdfb9c76dd07055394c453d7ff143822bdde4315fc0ee4e3c11",
+          "first_65536_bytes_sha256": "a50c4529c2d35cdfb9c76dd07055394c453d7ff143822bdde4315fc0ee4e3c11",
+          "matches": [
+            {
+              "line": 13,
+              "patterns": [
+                "gnu general public license"
+              ],
+              "text": "it under the terms of the GNU General Public License as published by"
+            },
+            {
+              "line": 20,
+              "patterns": [
+                "gnu general public license"
+              ],
+              "text": "GNU General Public License for more details."
+            },
+            {
+              "line": 22,
+              "patterns": [
+                "gnu general public license"
+              ],
+              "text": "You should have received a copy of the GNU General Public License"
+            }
+          ],
+          "path": "README.md",
+          "scanned_bytes": 777
+        },
+        {
+          "file_bytes": 9557,
+          "file_sha256": "56d30ce74e3e8d6696fb45896929c8ddd6c6ca7f79f5f789fa885dd965eb9cc5",
+          "first_65536_bytes_sha256": "56d30ce74e3e8d6696fb45896929c8ddd6c6ca7f79f5f789fa885dd965eb9cc5",
+          "matches": [
+            {
+              "line": 2,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "// SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/winfw/winfw.go",
+          "scanned_bytes": 9557
+        },
+        {
+          "file_bytes": 2477,
+          "file_sha256": "f1ae39a34050df34f70b3c847d436d1371e3a2d979ae2b65e5df7463a4c1a801",
+          "first_65536_bytes_sha256": "f1ae39a34050df34f70b3c847d436d1371e3a2d979ae2b65e5df7463a4c1a801",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/winipcfg/interface_change_handler.go",
+          "scanned_bytes": 2477
+        },
+        {
+          "file_bytes": 12007,
+          "file_sha256": "86c54c2acb15b3bbf8b22d06bfbbf59afc58d4cf2d62ceb880cf24317ffa4291",
+          "first_65536_bytes_sha256": "86c54c2acb15b3bbf8b22d06bfbbf59afc58d4cf2d62ceb880cf24317ffa4291",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/winipcfg/luid.go",
+          "scanned_bytes": 12007
+        },
+        {
+          "file_bytes": 241,
+          "file_sha256": "2a9430884b06d680693b99dbd85416884b6afed8ddf6597fe5304556424b791e",
+          "first_65536_bytes_sha256": "2a9430884b06d680693b99dbd85416884b6afed8ddf6597fe5304556424b791e",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/winipcfg/mksyscall.go",
+          "scanned_bytes": 241
+        },
+        {
+          "file_bytes": 3984,
+          "file_sha256": "9c26e3850de7192b212d614cd1391128e0d889a981c99d472cab1ae48e3ba69f",
+          "first_65536_bytes_sha256": "9c26e3850de7192b212d614cd1391128e0d889a981c99d472cab1ae48e3ba69f",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/winipcfg/netsh.go",
+          "scanned_bytes": 3984
+        },
+        {
+          "file_bytes": 2313,
+          "file_sha256": "a5f440b0cce7d3d0c6bd1f03dc1664af9f4941b13d08c4942198c162f7b24dc6",
+          "first_65536_bytes_sha256": "a5f440b0cce7d3d0c6bd1f03dc1664af9f4941b13d08c4942198c162f7b24dc6",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/winipcfg/route_change_handler.go",
+          "scanned_bytes": 2313
+        },
+        {
+          "file_bytes": 41159,
+          "file_sha256": "93a5a7011091f2f041e55f188640e990ed6fd8ff01484ae00170e1a725a55424",
+          "first_65536_bytes_sha256": "93a5a7011091f2f041e55f188640e990ed6fd8ff01484ae00170e1a725a55424",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/winipcfg/types.go",
+          "scanned_bytes": 41159
+        },
+        {
+          "file_bytes": 9197,
+          "file_sha256": "ae1c4552eb963b1e2deeaa04c7a185c612ed5aa4d5de36419082c20678439a22",
+          "first_65536_bytes_sha256": "ae1c4552eb963b1e2deeaa04c7a185c612ed5aa4d5de36419082c20678439a22",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/winipcfg/types_32.go",
+          "scanned_bytes": 9197
+        },
+        {
+          "file_bytes": 8900,
+          "file_sha256": "99435f61f7e78bd3d5bae247c6e79c25b66f61d2a12d59151064577f3ac57269",
+          "first_65536_bytes_sha256": "99435f61f7e78bd3d5bae247c6e79c25b66f61d2a12d59151064577f3ac57269",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/winipcfg/types_64.go",
+          "scanned_bytes": 8900
+        },
+        {
+          "file_bytes": 48574,
+          "file_sha256": "c3e63d9aa645c7785562bcc285f62c387d2d9f40e02b9c47801b83dd3139e212",
+          "first_65536_bytes_sha256": "c3e63d9aa645c7785562bcc285f62c387d2d9f40e02b9c47801b83dd3139e212",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/winipcfg/types_test.go",
+          "scanned_bytes": 48574
+        },
+        {
+          "file_bytes": 2487,
+          "file_sha256": "37f31364b249ad5d596936b03669ddde45cbf0c13263b86f0c0dfebbacc646ac",
+          "first_65536_bytes_sha256": "37f31364b249ad5d596936b03669ddde45cbf0c13263b86f0c0dfebbacc646ac",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/winipcfg/types_test_32.go",
+          "scanned_bytes": 2487
+        },
+        {
+          "file_bytes": 2495,
+          "file_sha256": "2f4c3ef57ef42430a8d1b5fab9cad73e7ebdfbff0976298437da62151fd73c64",
+          "first_65536_bytes_sha256": "2f4c3ef57ef42430a8d1b5fab9cad73e7ebdfbff0976298437da62151fd73c64",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/winipcfg/types_test_64.go",
+          "scanned_bytes": 2495
+        },
+        {
+          "file_bytes": 2711,
+          "file_sha256": "b39e86092744a32c36a7380ca74b74d9b38c1634043b73bbe8681a25acfd5015",
+          "first_65536_bytes_sha256": "b39e86092744a32c36a7380ca74b74d9b38c1634043b73bbe8681a25acfd5015",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/winipcfg/unicast_address_change_handler.go",
+          "scanned_bytes": 2711
+        },
+        {
+          "file_bytes": 8825,
+          "file_sha256": "5c675714824841a4363b34b8186f9f4330096f4547fa5b70bee4cb51dd869a71",
+          "first_65536_bytes_sha256": "5c675714824841a4363b34b8186f9f4330096f4547fa5b70bee4cb51dd869a71",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/winipcfg/winipcfg.go",
+          "scanned_bytes": 8825
+        },
+        {
+          "file_bytes": 18045,
+          "file_sha256": "01b62a10645d55eb6587a331e5341934e4bed44ee7570894849d6370348051f8",
+          "first_65536_bytes_sha256": "01b62a10645d55eb6587a331e5341934e4bed44ee7570894849d6370348051f8",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/winipcfg/winipcfg_test.go",
+          "scanned_bytes": 18045
+        },
+        {
+          "file_bytes": 1891,
+          "file_sha256": "1a332593019fe17c3d929672cd1e37236c1be88efbafe2cbdcbfcf8e3e615c36",
+          "first_65536_bytes_sha256": "1a332593019fe17c3d929672cd1e37236c1be88efbafe2cbdcbfcf8e3e615c36",
+          "matches": [
+            {
+              "line": 1,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/wintun/dll_windows.go",
+          "scanned_bytes": 1891
+        },
+        {
+          "file_bytes": 190,
+          "file_sha256": "cffa15ebcb0265a1cfbbaf2a16f9ae433e18647283e20f922feea6a9372301d5",
+          "first_65536_bytes_sha256": "cffa15ebcb0265a1cfbbaf2a16f9ae433e18647283e20f922feea6a9372301d5",
+          "matches": [
+            {
+              "line": 1,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/wintun/dll_windows_386.go",
+          "scanned_bytes": 190
+        },
+        {
+          "file_bytes": 192,
+          "file_sha256": "2510bebfe4eabfdbeddaeece4ed91b53d84950108af6432b8e1c39cef33d1c83",
+          "first_65536_bytes_sha256": "2510bebfe4eabfdbeddaeece4ed91b53d84950108af6432b8e1c39cef33d1c83",
+          "matches": [
+            {
+              "line": 1,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/wintun/dll_windows_amd64.go",
+          "scanned_bytes": 192
+        },
+        {
+          "file_bytes": 190,
+          "file_sha256": "49ea1b2157c7f577f0a3648afaaae4d34dccf66849cfb1135ece82b78f62c656",
+          "first_65536_bytes_sha256": "49ea1b2157c7f577f0a3648afaaae4d34dccf66849cfb1135ece82b78f62c656",
+          "matches": [
+            {
+              "line": 1,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/wintun/dll_windows_arm.go",
+          "scanned_bytes": 190
+        },
+        {
+          "file_bytes": 192,
+          "file_sha256": "48597e59944801a0bdb22cf919253b0bf5833963915503907ab7434fdb6bb2a1",
+          "first_65536_bytes_sha256": "48597e59944801a0bdb22cf919253b0bf5833963915503907ab7434fdb6bb2a1",
+          "matches": [
+            {
+              "line": 1,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/wintun/dll_windows_arm64.go",
+          "scanned_bytes": 192
+        },
+        {
+          "file_bytes": 26417,
+          "file_sha256": "1387fe82b0d67c3096f5b63951778b9d6a70e7b49263a8616114edea4f8a6f4e",
+          "first_65536_bytes_sha256": "1387fe82b0d67c3096f5b63951778b9d6a70e7b49263a8616114edea4f8a6f4e",
+          "matches": [
+            {
+              "line": 1,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/wintun/memmod/memmod_windows.go",
+          "scanned_bytes": 26417
+        },
+        {
+          "file_bytes": 333,
+          "file_sha256": "f5dfbda39decda2491edc0075d0b2f68d24946e2519bbeb7f414d454556b94bc",
+          "first_65536_bytes_sha256": "f5dfbda39decda2491edc0075d0b2f68d24946e2519bbeb7f414d454556b94bc",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/wintun/memmod/memmod_windows_32.go",
+          "scanned_bytes": 333
+        },
+        {
+          "file_bytes": 168,
+          "file_sha256": "5ecf7a033d81a78866b24e4fc5eea8a38bb8184fa7e28fe927a8868920eb8857",
+          "first_65536_bytes_sha256": "5ecf7a033d81a78866b24e4fc5eea8a38bb8184fa7e28fe927a8868920eb8857",
+          "matches": [
+            {
+              "line": 1,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/wintun/memmod/memmod_windows_386.go",
+          "scanned_bytes": 168
+        },
+        {
+          "file_bytes": 857,
+          "file_sha256": "3a193bd70b491fddaf151eb9627fb6fe860599f4697277a63f6a098be3bcb91c",
+          "first_65536_bytes_sha256": "3a193bd70b491fddaf151eb9627fb6fe860599f4697277a63f6a098be3bcb91c",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/wintun/memmod/memmod_windows_64.go",
+          "scanned_bytes": 857
+        },
+        {
+          "file_bytes": 169,
+          "file_sha256": "0e8e4864a554a907e7f28916796ad3bac915a032bfc1391686d16b57f32e86f3",
+          "first_65536_bytes_sha256": "0e8e4864a554a907e7f28916796ad3bac915a032bfc1391686d16b57f32e86f3",
+          "matches": [
+            {
+              "line": 1,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/wintun/memmod/memmod_windows_amd64.go",
+          "scanned_bytes": 169
+        },
+        {
+          "file_bytes": 169,
+          "file_sha256": "07fa0e4cc17688f40b39ab85350e0cf4112a777c759e73eb7f0197fb9121f601",
+          "first_65536_bytes_sha256": "07fa0e4cc17688f40b39ab85350e0cf4112a777c759e73eb7f0197fb9121f601",
+          "matches": [
+            {
+              "line": 1,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/wintun/memmod/memmod_windows_arm.go",
+          "scanned_bytes": 169
+        },
+        {
+          "file_bytes": 169,
+          "file_sha256": "9669c70c1890fa9316f1bd0c51fbe43c87b1f36adeeff220d6390fce9fe2276a",
+          "first_65536_bytes_sha256": "9669c70c1890fa9316f1bd0c51fbe43c87b1f36adeeff220d6390fce9fe2276a",
+          "matches": [
+            {
+              "line": 1,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/wintun/memmod/memmod_windows_arm64.go",
+          "scanned_bytes": 169
+        },
+        {
+          "file_bytes": 15387,
+          "file_sha256": "d22098a12af7b5effd84763779a4b1ddbdd90f9a9ac9f9246ec268dd1991e512",
+          "first_65536_bytes_sha256": "d22098a12af7b5effd84763779a4b1ddbdd90f9a9ac9f9246ec268dd1991e512",
+          "matches": [
+            {
+              "line": 1,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/wintun/memmod/syscall_windows.go",
+          "scanned_bytes": 15387
+        },
+        {
+          "file_bytes": 3869,
+          "file_sha256": "0161982002d9f2ce65f6b07b0f56e6685da9f182b896d4c31e1569371cce25bc",
+          "first_65536_bytes_sha256": "0161982002d9f2ce65f6b07b0f56e6685da9f182b896d4c31e1569371cce25bc",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/wintun/memmod/syscall_windows_32.go",
+          "scanned_bytes": 3869
+        },
+        {
+          "file_bytes": 3845,
+          "file_sha256": "236d97e309a2f99d6d328af648908eba85b81018dd4f248536e6d8467eaf2a6a",
+          "first_65536_bytes_sha256": "236d97e309a2f99d6d328af648908eba85b81018dd4f248536e6d8467eaf2a6a",
+          "matches": [
+            {
+              "line": 3,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/wintun/memmod/syscall_windows_64.go",
+          "scanned_bytes": 3845
+        },
+        {
+          "file_bytes": 2726,
+          "file_sha256": "57db55a5a7633843c5a6746201f5f19b61ee39813b8122140275c17f1222ec65",
+          "first_65536_bytes_sha256": "57db55a5a7633843c5a6746201f5f19b61ee39813b8122140275c17f1222ec65",
+          "matches": [
+            {
+              "line": 1,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/wintun/session_windows.go",
+          "scanned_bytes": 2726
+        },
+        {
+          "file_bytes": 3319,
+          "file_sha256": "b20c036332f305d8a6e207becd05b9763a8868e78682101922e388111cceb985",
+          "first_65536_bytes_sha256": "b20c036332f305d8a6e207becd05b9763a8868e78682101922e388111cceb985",
+          "matches": [
+            {
+              "line": 1,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "internal/wintun/wintun_windows.go",
+          "scanned_bytes": 3319
+        },
+        {
+          "file_bytes": 437,
+          "file_sha256": "3f355daa293370a3f349fe7573b4533e2760e4ba150a1dd33d259f2025a4ee05",
+          "first_65536_bytes_sha256": "3f355daa293370a3f349fe7573b4533e2760e4ba150a1dd33d259f2025a4ee05",
+          "matches": [
+            {
+              "line": 2,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "// SPDX-License-Identifier: BSD-3-Clause"
+            }
+          ],
+          "path": "stack_gvisor_tcpbuf_default.go",
+          "scanned_bytes": 437
+        },
+        {
+          "file_bytes": 611,
+          "file_sha256": "eb51fdd6eafcfbf4354e2b8090f3075b5b427a341b48dbb7530ec9e4186d0e52",
+          "first_65536_bytes_sha256": "eb51fdd6eafcfbf4354e2b8090f3075b5b427a341b48dbb7530ec9e4186d0e52",
+          "matches": [
+            {
+              "line": 2,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "// SPDX-License-Identifier: BSD-3-Clause"
+            }
+          ],
+          "path": "stack_gvisor_tcpbuf_ios.go",
+          "scanned_bytes": 611
+        },
+        {
+          "file_bytes": 30728,
+          "file_sha256": "e139e10f9614be93c41795b298545850c46acf82d20f986690ccc180454e29df",
+          "first_65536_bytes_sha256": "e139e10f9614be93c41795b298545850c46acf82d20f986690ccc180454e29df",
+          "matches": [
+            {
+              "line": 1,
+              "patterns": [
+                "spdx-license-identifier:"
+              ],
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "path": "tun_offload_linux.go",
+          "scanned_bytes": 30728
+        }
+      ],
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261208115507-8bea429fe24d"
+    },
+    {
+      "matches": [],
+      "module": "golang.org/x/mod",
+      "version": "v0.27.0"
+    },
+    {
+      "matches": [],
+      "module": "golang.org/x/sync",
+      "version": "v0.16.0"
+    },
+    {
+      "matches": [
+        {
+          "file_bytes": 71340,
+          "file_sha256": "8f925c8a29929c6228a70ecb2ce6b3dd8ca22c4ed2e35f84defa50e2c5e15c95",
+          "first_65536_bytes_sha256": "3cc5d062da87180643623e2f00412408ca92d50fc971e4e88d852de5c8c3687c",
+          "matches": [
+            {
+              "line": 13,
+              "patterns": [
+                "lucent"
+              ],
+              "text": "\tCopyright \u00a9 1994-1999 Lucent Technologies Inc.  All rights reserved."
+            },
+            {
+              "line": 19,
+              "patterns": [
+                "lucent"
+              ],
+              "text": "\tRevisions Copyright \u00a9 2000-2007 Lucent Technologies Inc. and others"
+            },
+            {
+              "line": 22,
+              "patterns": [
+                "permission is hereby granted"
+              ],
+              "text": "Permission is hereby granted, free of charge, to any person obtaining a copy"
+            }
+          ],
+          "path": "cmd/goyacc/yacc.go",
+          "scanned_bytes": 65536
+        },
+        {
+          "file_bytes": 3034,
+          "file_sha256": "f34d1fba8f17c494e92d6fab7c85f1d0c643e9dd8fb1bf57d7a6fc305ba6c1fc",
+          "first_65536_bytes_sha256": "f34d1fba8f17c494e92d6fab7c85f1d0c643e9dd8fb1bf57d7a6fc305ba6c1fc",
+          "matches": [
+            {
+              "line": 54,
+              "patterns": [
+                "permission is hereby granted"
+              ],
+              "text": "Permission is hereby granted, free of charge, to any person obtaining a copy"
+            }
+          ],
+          "path": "internal/mcp/create-repo.sh",
+          "scanned_bytes": 3034
+        }
+      ],
+      "module": "golang.org/x/tools",
+      "version": "v0.36.0"
+    }
+  ],
+  "patterns": [
+    "permission is hereby granted",
+    "permission to use",
+    "redistribution and use",
+    "spdx-license-identifier:",
+    "gnu general public license",
+    "gnu lesser general public license",
+    "gnu affero",
+    "public domain",
+    "mozilla public license",
+    "artistic license",
+    "boost software license",
+    "isc license",
+    "zlib license",
+    "lucent"
+  ],
+  "scope": "case-insensitive literal phrase scan of first 65536 bytes/member; named legal candidates excluded; no complete legal text detection claim"
+}
