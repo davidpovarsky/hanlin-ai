@@ -142,7 +142,7 @@ The [separately authorized second attempt](functional-compatibility-run-r2-20261
 
 The existing upstream workflow now contains a scoped `linux-poc-controls` operation requiring24 dispatcher,91 POC,24 artifact-comparator and36 compatibility controls,175 total. Its first hosted execution is still pending the final corrected source snapshot. The [count correction](upstream-poc-controls-ci-20261208/compatibility36/README.md) passed its two affected receipt controls; that is not a hosted175-test result.
 
-The [R1 private replica](archive-compatibility-r1-replica-20261208/README.md) was copied and SHA-256 verified on both Macs. Eleven listed pending bundles, including the [R2 replica](archive-compatibility-r2-replica-20261208/README.md) and [R3 replica](archive-compatibility-r3-replica-20261208/README.md), total2,023,137,127bytes; the original encrypted-archive write403 remains unresolved. Native binaries and third-party package payloads are not published to this public repository.
+The [R1 private replica](archive-compatibility-r1-replica-20261208/README.md) was copied and SHA-256 verified on both Macs. Twelve listed pending bundles, including the [R2 replica](archive-compatibility-r2-replica-20261208/README.md), [R3 replica](archive-compatibility-r3-replica-20261208/README.md) and [R4 replica](archive-compatibility-r4-replica-20261208/README.md), total2,040,604,923bytes; the original encrypted-archive write403 remains unresolved. Native binaries and third-party package payloads are not published to this public repository.
 
 At18:09UTC, the latest official SwiptermKit release remained0804. At18:10UTC, the other release owner's integration branch advanced to `a1fd228fa409348940cc2ce3d6c700127e7c2f4a`; its24 changed paths have no overlap with this lane and all8 inspected original contracts match current App160. See [fresh source and release observations](freshness-1810-20261208/README.md). G0/G1 and downstream product/distribution gates remain open.
 
@@ -211,3 +211,5 @@ native/consumer-regression and rollback evidence before being called
 continuous accepted maintenance.
 
 The [18:51 source refresh](freshness-1851-20261208/README.md) confirms official Kit0804 and current App160. MiniApps advanced to28191faf with61 incremental evidence/map changes and zero overlap; all eight inspected original contracts remain identical to App160. This branch does not alter the separate release owner branches.
+
+The [fresh19:02 device listings](device-readiness-1902-20261208/README.md) observed12/25 devices on the two Macs, all explicitly simulated and zero physical or unknown-reality entries. No physical connected/trusted/unlocked execution availability was observed; raw device identifiers remain private.

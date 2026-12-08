@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T19:05:59.162289+00:00",
+  "observedAtUTC": "2026-12-08T19:07:29.278710+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -360,10 +360,10 @@
       "latestPostReadinessSummarySHA256": "7b817b4443c31a6b1f07a74385e7c50d37f8a1d611b5e1e52cc04418b9b9769e",
       "latestLocalRetentionCloseoutSHA256": "337912967fb2d42900da8ce89089952c15762f76ce748c8261a3da435b073e34",
       "readinessListingProvesWriteCapacity": false,
-      "pendingVerifiedReplicaBytes": 2023137127,
+      "pendingVerifiedReplicaBytes": 2040604923,
       "benchmark0804CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_ARCHIVE_ATTEMPT_WHILE_WRITE_BLOCKED",
       "benchmarkReplicaReport": "archive-benchmark-replica-20261208/README.md",
-      "pendingVerifiedReplicaObjects": 11,
+      "pendingVerifiedReplicaObjects": 12,
       "compatibilityR1CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
       "compatibilityR1ReplicaReport": "archive-compatibility-r1-replica-20261208/README.md",
       "compatibilityR1ReplicaSHA256": "1d5e4a77ae808dee80d93084e6ee1c62d174ad9cdd8b1cf0ec19911563e4aaa7",
@@ -372,7 +372,10 @@
       "compatibilityR2ReplicaSHA256": "75f3b9f4736534281dbc53d9f03a4ae92a9a045558fac1c7b104c5a6eda509da",
       "compatibilityR3CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
       "compatibilityR3ReplicaReport": "archive-compatibility-r3-replica-20261208/README.md",
-      "compatibilityR3ReplicaSHA256": "2b03f9a60adb0d6a316e25e5509e95520af251133831f251573dbb4dcb6c2c53"
+      "compatibilityR3ReplicaSHA256": "2b03f9a60adb0d6a316e25e5509e95520af251133831f251573dbb4dcb6c2c53",
+      "compatibilityR4CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
+      "compatibilityR4ReplicaReport": "archive-compatibility-r4-replica-20261208/README.md",
+      "compatibilityR4ReplicaSHA256": "733583782b8aecdba2a2318bd63a62bc37c3459b26b11acd607fcbe32569c6ba"
     },
     "thirdSourceCI": {
       "runID": 48054994062,
@@ -967,9 +970,11 @@
           "afterFailureInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
           "privateArchiveBytes": 17467796,
           "privateArchiveSHA256": "f05912993d3d6828afff5fa9be09e38826b1a0543881bf8da17a97c9909d4054",
-          "privateSecondHostCopy": "TRANSFER_DISPATCHED_OUTCOME_PENDING",
+          "privateSecondHostCopy": "VERIFIED",
           "privateSecondHostCopyJob": "job_35f9d0909b18",
-          "distributionAllowed": false
+          "distributionAllowed": false,
+          "privateSecondHostCopyReceiptSHA256": "733583782b8aecdba2a2318bd63a62bc37c3459b26b11acd607fcbe32569c6ba",
+          "privateSecondHostCopyReport": "archive-compatibility-r4-replica-20261208/README.md"
         }
       ],
       "originalSourceUnchanged": true,
@@ -1055,6 +1060,19 @@
       "otherOwnerChangedPaths": 24,
       "otherOwnerOverlapPaths": 0,
       "existingReleaseBranchesMutated": false
+    },
+    "currentPhysicalReadiness1902": {
+      "status": "NO_PHYSICAL_DEVICE_OBSERVED_ON_EITHER_HOST",
+      "report": "device-readiness-1902-20261208/README.md",
+      "manifestSHA256": "ed96a225b8e13b27ebb5d60d824c2e3b0711ae0606be648c353c6e9b63bf4b57",
+      "toolVersion": "651.32",
+      "physicalDevicesMac1": 0,
+      "physicalDevicesMac2": 0,
+      "simulatedDevicesMac1": 12,
+      "simulatedDevicesMac2": 25,
+      "unknownRealityRows": 0,
+      "physicalDeviceAcceptance": false,
+      "rawIdentifiersPublished": false
     }
   }
 }
