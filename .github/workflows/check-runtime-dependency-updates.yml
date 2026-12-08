@@ -586,13 +586,21 @@ jobs:
     env:
       GOTOOLCHAIN: local
       GOFLAGS: -mod=readonly
-      GOPATH: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.stage }}/go
-      GOMODCACHE: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.stage }}/modules
-      GOCACHE: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.stage }}/go-build
-      XDG_CACHE_HOME: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.stage }}/cache
-      CCACHE_DIR: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.stage }}/cache/ccache
       SOURCE_STAGE: ${{ matrix.stage }}
     steps:
+      - name: Initialize isolated source producer paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          swipterm_job_root="$RUNNER_TEMP/swipterm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$SOURCE_STAGE"
+          mkdir -p "$swipterm_job_root"
+          {
+            printf 'GOPATH=%s/go\n' "$swipterm_job_root"
+            printf 'GOMODCACHE=%s/modules\n' "$swipterm_job_root"
+            printf 'GOCACHE=%s/go-build\n' "$swipterm_job_root"
+            printf 'XDG_CACHE_HOME=%s/cache\n' "$swipterm_job_root"
+            printf 'CCACHE_DIR=%s/cache/ccache\n' "$swipterm_job_root"
+          } >> "$GITHUB_ENV"
       - name: Checkout reviewed Hanlin evidence controls
         uses: actions/checkout@v7.0.1
         with:
@@ -671,11 +679,21 @@ jobs:
     env:
       GOTOOLCHAIN: local
       GOFLAGS: -mod=readonly
-      GOPATH: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-native/go
-      GOMODCACHE: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-native/modules
-      GOCACHE: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-native/go-build
-      XDG_CACHE_HOME: ${{ runner.temp }}/swipterm-${{ github.run_id }}-${{ github.run_attempt }}-native/cache
+      SOURCE_STAGE: native
     steps:
+      - name: Initialize isolated source producer paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          swipterm_job_root="$RUNNER_TEMP/swipterm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$SOURCE_STAGE"
+          mkdir -p "$swipterm_job_root"
+          {
+            printf 'GOPATH=%s/go\n' "$swipterm_job_root"
+            printf 'GOMODCACHE=%s/modules\n' "$swipterm_job_root"
+            printf 'GOCACHE=%s/go-build\n' "$swipterm_job_root"
+            printf 'XDG_CACHE_HOME=%s/cache\n' "$swipterm_job_root"
+            printf 'CCACHE_DIR=%s/cache/ccache\n' "$swipterm_job_root"
+          } >> "$GITHUB_ENV"
       - name: Checkout reviewed Hanlin evidence controls
         uses: actions/checkout@v7.0.1
         with:
