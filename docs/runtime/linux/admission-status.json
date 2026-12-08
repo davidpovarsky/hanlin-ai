@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T18:47:19.751124+00:00",
+  "observedAtUTC": "2026-12-08T18:48:27.317651+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -814,7 +814,7 @@
       "ciAcceptance": false
     },
     "ordinaryCompatibility0804": {
-      "status": "R3_FIELD_SCOPE_FAILURE_RETAINED_R4_SOURCE_REPAIR_PENDING",
+      "status": "R3_FAILURE_RETAINED_R4_SOURCE_FROZEN_PEER_REVIEW_PENDING",
       "purpose": "Private original0804 ordinary package and seven-tool qualification; no product acceptance",
       "attempts": [
         {
@@ -932,24 +932,35 @@
       "securityAccepted": false,
       "physicalDeviceAcceptance": false,
       "distributionAllowed": false,
-      "successorMetadataStatus": "INDEPENDENT_REVIEW_COMPLETE_EXACT_SNAPSHOT_SELECTED_FOR_SEPARATE_R3"
+      "successorMetadataStatus": "INDEPENDENT_REVIEW_COMPLETE_EXACT_SNAPSHOT_SELECTED_FOR_SEPARATE_R3",
+      "preparedSuccessor": {
+        "runID": "compatibility-0804-ff770f81-r4",
+        "sourceRevision": "055baeaadf88b07f3c7df575d9128b74872630d2",
+        "specSHA256": "fd6b5ad37b21b7a9b5e7b526b6a5debe88b1394c51d25f60e52365bc8bf369ea",
+        "sourceReport": "functional-compatibility-source-20261208/query-r4/README.md",
+        "focusedControlsPassed": 10,
+        "testModuleMethods": 36,
+        "executionStatus": "NOT_RUN",
+        "originalPackageSourceChanged": false,
+        "productAcceptance": false
+      }
     },
     "originalUpstreamPocControlsCI": {
       "status": "SOURCE_FROZEN_HOSTED_NOT_RUN",
       "workflow": ".github/workflows/check-runtime-dependency-updates.yml",
       "operation": "linux-poc-controls",
-      "workflowSHA256": "4abe0c31fef7e8c942efd7f3a74a9bb7d78b70dd8127e553547abc65f76e9809",
+      "workflowSHA256": "156618b2690d5f47f8fde06dbc27a8200613eb2e42142e6da8924346ee191b43",
       "requiredSuiteMinimums": {
         "dispatcher": 24,
         "poc": 91,
         "frameworkIdentity": 24,
-        "compatibility": 34
+        "compatibility": 36
       },
-      "totalMinimum": 173,
+      "totalMinimum": 175,
       "sourcePaths": 38,
       "runtimeAcceptance": false,
       "sourceReport": "upstream-poc-controls-ci-20261208/README.md",
-      "countCorrectionReport": "upstream-poc-controls-ci-20261208/compatibility34/README.md",
+      "countCorrectionReport": "upstream-poc-controls-ci-20261208/compatibility36/README.md",
       "focusedCountControls": 2,
       "focusedCountControlsStatus": "PASS",
       "fullHostedSuiteExecuted": false
