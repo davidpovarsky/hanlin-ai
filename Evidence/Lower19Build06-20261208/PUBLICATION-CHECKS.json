@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-08T06:18:57.677634+00:00",
+  "originalSourceGitFilesVerified": 159,
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "completeRawDiffWhitespaceCheck": {
+    "returncode": 2,
+    "stdout": "Evidence/Lower19Build06-20261208/Native/native.log:531: trailing whitespace.\n+    \nEvidence/Lower19Build06-20261208/Native/native.log:837: trailing whitespace.\n+    export HEADER_SEARCH_PATHS\\=/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/include\\ \nEvidence/Lower19Build06-20261208/Native/native.log:897: trailing whitespace.\n+    export LIBRARY_SEARCH_PATHS\\=/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator\\ \nEvidence/Lower19Build06-20261208/Native/native.log:1010: trailing whitespace.\n+    export REZ_SEARCH_PATHS\\=/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator\\ \nEvidence/Lower19Build06-20261208/Native/native.log:1221: trailing whitespace.\n+    \nEvidence/Lower19Build06-20261208/Native/native.log:1317: new blank line at EOF.\n",
+    "stderr": ""
+  },
+  "disposition": "Raw Apple native log whitespace retained byte-exact. Authored report/JSON/proposal paths checked separately; no product/test gate weakened.",
+  "nativeLogSHA256": "a124b194f733507295f56b9cc9a7937902e6e0552e9f911f01a05dce9f7408b3",
+  "candidateCredentialExportNames": [],
+  "baselinePathsPreserved": true
+}
