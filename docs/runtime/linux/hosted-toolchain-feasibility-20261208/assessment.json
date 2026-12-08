@@ -1,0 +1,50 @@
+{
+  "actualRunnerClaimed": false,
+  "arm64Xcode26_6": {
+    "filename": "Xcode_26.6_Universal",
+    "install_runtimes": "none",
+    "link": "26.6",
+    "sha256": "3f7e2985a080d6166f178034a76a7e7a24e5e64a31f36772f9a3f55e27c94591",
+    "version": "26.6+17F113"
+  },
+  "artifactCustodyReviewRequiredBeforeAnyFutureProducer": true,
+  "buildExecuted": false,
+  "clangRows": [
+    "- Clang/LLVM 21.0.0",
+    "- Clang/LLVM (Homebrew) 20.1.8 - available on `$(brew --prefix llvm@20)/bin/clang`"
+  ],
+  "distributionAllowed": false,
+  "existingExplicitDeveloperDir": false,
+  "existingNativeJobSHA256": "70b5b981b03ca1bca2937f5e534f93dc1fec12379e2bbcc354cb98f5c3657735",
+  "existingRunner": "macos-26",
+  "existingWorkflowSHA256": "02c01bc3922c60f52cc261086ab7365f6411db4d4790a5852bcff80e74daa501",
+  "fullClangBuildStringPresent": false,
+  "imageMetadata": [
+    "- OS Version: macOS 26.7.2 (25G332)",
+    "- Kernel Version: Darwin 25.6.0",
+    "- Image Version: 20261130.0538.1"
+  ],
+  "notes": [
+    "The official image lists Xcode26.6/17F113 and macOS26.5 SDK; full Apple clang build is not documented in this README and remains unobserved on a current assigned runner.",
+    "The current original native job already selects macos-26; this is not authorization to dispatch or retry the producer.",
+    "The repository is public according to parent retained metadata; no rebuilt third-party/native binary upload is proposed while distribution remains unresolved."
+  ],
+  "observedAt": "2026-12-08T17:48:35.247713+00:00",
+  "officialRepository": "actions/runner-images",
+  "officialRevision": "fb760e6754e21454952fdfe402861e0d4ec54757",
+  "runnerLabelRows": [
+    "| macOS 26<br>![Endpoint Badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fhosted-runners-images-bot%2F79267492faab096d04cdd25ce7014cec%2Fraw%2Fmacos-26.json) | x64 | `macos-latest-large`, `macos-26-intel`, `macos-26-large` | [macOS-26] |",
+    "| macOS 26 Arm64<br>![Endpoint Badge](https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Fhosted-runners-images-bot%2F79267492faab096d04cdd25ce7014cec%2Fraw%2Fmacos-26-arm64.json) | arm64 | `macos-latest`, `macos-26` or `macos-26-xlarge` | [macOS-26-arm64] |",
+    "[macOS-26]: https://github.com/actions/runner-images/blob/main/images/macos/macos-26-Readme.md",
+    "[macOS-26-arm64]: https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md"
+  ],
+  "schema": 1,
+  "sourceCommit": "fab64b47b19d7e1495eb3e3e02824f31a4dcd064",
+  "status": "DOCUMENTED_HOSTED_ROUTE_FEASIBLE_NOT_EXECUTED",
+  "toolsetDefault": "26.6",
+  "workflowChanged": false,
+  "xcodeRows": [
+    "| 26.6 (default) | 17F113 | /Applications/Xcode_26.6.app   | /Applications/Xcode_26.6.0.app<br>/Applications/Xcode.app |",
+    "| macOS 26.5                | macosx26.5           | 26.5, 26.6    |"
+  ]
+}
