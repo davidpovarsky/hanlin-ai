@@ -1,0 +1,41 @@
+--- controller/resource_probe.py
++++ controller-test-proposal/resource_probe.py
+@@ -2,7 +2,7 @@
+ from owned_workers import read_rows,owned_output
+ import os,sys,json,subprocess,datetime,re
+ root=Path(sys.argv[1]).resolve()
+-group=int(sys.argv[2]) if len(sys.argv)>2 else None
++group=int(sys.argv[2]) if len(sys.argv)>2 and sys.argv[2]!="none" else None
+ assert str(root)=="/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01"
+ allocated=0;files=0;disappeared=0
+ def traversal_error(error):
+@@ -14,6 +14,20 @@
+   try:s=(Path(current)/name).lstat()
+   except FileNotFoundError:disappeared+=1;continue
+   allocated+=s.st_blocks*512;files+=1
++
++device_allocated=None
++if len(sys.argv)>3:
++ device_id=sys.argv[3]
++ assert device_id=="1BD85C21-37D8-42FB-85A8-369C6D01FE63"
++ device_root=Path("/Users/m1/Library/Developer/CoreSimulator/Devices")/device_id
++ assert device_root.is_dir()
++ device_allocated=0
++ for current,dirs,names in os.walk(device_root,followlinks=False,onerror=traversal_error):
++  for name in dirs+names:
++   try:s=(Path(current)/name).lstat()
++   except FileNotFoundError:disappeared+=1;continue
++   device_allocated+=s.st_blocks*512
++
+ def get(argv):
+  p=subprocess.run(argv,text=True,capture_output=True,timeout=1)
+  if p.returncode:raise RuntimeError(str(argv)+":"+p.stderr)
+@@ -22,7 +36,7 @@
+ pressure=int(get(["/usr/sbin/sysctl","-n","kern.memorystatus_vm_pressure_level"]).strip())
+ swap=get(["/usr/sbin/sysctl","-n","vm.swapusage"]).strip()
+ vm=get(["/usr/bin/vm_stat"])
+-out={"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"ownAllocatedBytes":allocated,"ownFiles":files,"concurrentDisappearedEntries":disappeared,"freeBytes":stat.f_bavail*stat.f_frsize,"pressure":pressure,"swap":swap,"swapouts":int(re.search(r"Swapouts:\s+(\d+)",vm).group(1)),"pageSize":int(re.search(r"page size of (\d+)",vm).group(1)),"vmStat":vm}
++out={"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"ownAllocatedBytes":allocated,"deviceAllocatedBytes":device_allocated,"ownFiles":files,"concurrentDisappearedEntries":disappeared,"freeBytes":stat.f_bavail*stat.f_frsize,"pressure":pressure,"swap":swap,"swapouts":int(re.search(r"Swapouts:\s+(\d+)",vm).group(1)),"pageSize":int(re.search(r"page size of (\d+)",vm).group(1)),"vmStat":vm}
+ uid=os.getuid()
+ limit=int(get(["/usr/sbin/sysctl","-n","kern.maxprocperuid"]).strip())
+ process_rows=read_rows()

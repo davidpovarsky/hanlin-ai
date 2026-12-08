@@ -1,0 +1,74 @@
+{
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "root": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01",
+  "fixtureManifestSHA256": "a83a8c5f0e8b83357ba5696f49aed8e0c53579a702ac7af09c7c10cc31439933",
+  "sourceManifestSHA256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5",
+  "expectedOriginalSwiftInputs": 145,
+  "expectedMethods": 15,
+  "expectedExpandedCases": 19,
+  "originalTestSHA256": "dcdf4ed6e2bac722e691d53e6f41c29661c461b92223c600693f975fb35932c6",
+  "nativeBuildAuthorized": false,
+  "phases": {
+    "prepare": 90,
+    "generate": 30,
+    "build": 180,
+    "test": 240
+  },
+  "minimumPeerReserveBytes": 8589934592,
+  "minimumAvailablePagesEstimateBytes": 2684354560,
+  "maximumObservedOwnGroupRSSBytes": 2147483648,
+  "ownAllocationCapBytes": 2147483648,
+  "osPeerDiskMarginBytes": 4294967296,
+  "hostBundleIdentifier": "com.hanlin.richstate.lower19.conv3be487f3",
+  "deviceID": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+  "guardScope": "Source-only test branch: exact-device helper groups, per-execution xctestrun marker, original app PID/start/image, separately bounded public cleanup. Requires external actual build/link/signing/lifecycle admission; NOT_EXECUTED.",
+  "controllerFiles": [
+    {
+      "path": "owned_workers.py",
+      "bytes": 4877,
+      "sha256": "a76808abb1c4b418d4aef4336b28239a49e46b7633e1c1d090c98a503e76212d"
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 21634,
+      "sha256": "3bed62e1995072175c4aa4c80a2d38f4accfdf2299d274417d5adaf97f6414bd"
+    },
+    {
+      "path": "prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 3470,
+      "sha256": "16b85b24d581dbb10d6968b7660c955621d8d2a44b4cc349f9a2082012214743"
+    },
+    {
+      "path": "run_phase.py",
+      "bytes": 20399,
+      "sha256": "3ea42ae867d2fc6e351be8b31ec4e0fdeedfa09e1f6f82d5c29aaa6587c6ab2b"
+    },
+    {
+      "path": "test_app_identity.py",
+      "bytes": 10319,
+      "sha256": "6e9fbbe8fc077e8e40cbc2d9dd09fc95be140d177a562e8eb429b3e270008190"
+    }
+  ],
+  "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "actualFreshSwiftCompilationFiles": 3,
+  "processCountPolicy": {
+    "classification": "diagnostic-only",
+    "directive": "mac-process-admission-policy-20261202",
+    "paths": [
+      {
+        "path": "/mnt/development/projects/AGENTS.md",
+        "sha256": "406b584600a72b8a7e4a8f3c4234ef9b2e6a44a1c801a68d8b2c054737234510"
+      },
+      {
+        "path": "/mnt/development/projects/worktrees/AGENTS.md",
+        "sha256": "62673228f9b05e6f590fd45db443887c437a456da4f9cc37e7bccebbb315ddd4"
+      }
+    ]
+  }
+}

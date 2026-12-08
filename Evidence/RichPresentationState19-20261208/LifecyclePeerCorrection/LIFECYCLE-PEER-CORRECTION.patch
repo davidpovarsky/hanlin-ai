@@ -1,0 +1,166 @@
+--- lifecycle41f05/run_phase.py
++++ lifecycle-v2/run_phase.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime,plistlib
+ root=Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01")
+-controller=root/"controller-test-proposal";fixture=root/"fixture"
++controller=root/"controller-test-proposal-v2";fixture=root/"fixture"
+ cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+@@ -28,7 +28,6 @@
+ lease=json.loads(lease_path.read_text())
+ assert lease["owner"]==cfg["owner"] and lease["deviceID"]==args.device_id and lease["approved"] is True and lease.get("postTestLifecycleApproved") is True
+ assert type(test_life["deviceGrowthCapBytes"]) is int and test_life["deviceGrowthCapBytes"]>0
+-assert test_life["minimumBootProcessHeadroom"]>=512
+ for key in ("runtimeManifestPath","appPath","xctestrunPath"):
+  assert Path(test_life[key]).resolve().is_relative_to(root)
+ assert sha(Path(test_life["runtimeManifestPath"]))==test_life["runtimeManifestSHA256"]
+@@ -111,8 +110,6 @@
+ assert pre["freeBytes"] >= (own_cap-pre["ownAllocatedBytes"])+margin+args.peer_reserve_bytes+device_cap
+ assert pre["pressure"]==1,"Measured memory pressure is not normal"
+ assert pre["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"Insufficient measured available-page estimate"
+-assert pre["uidProcessHeadroom"]>=test_life["minimumBootProcessHeadroom"],"Insufficient actual per-UID process headroom"
+-assert pre["globalProcessHeadroom"]>=test_life["minimumBootProcessHeadroom"],"Insufficient actual global process headroom"
+ time.sleep(1)
+ fresh=probe()
+ (phase/"RESOURCE-ADMISSION-SECOND.json").write_text(json.dumps(fresh,indent=2)+"\n")
+@@ -120,8 +117,6 @@
+ assert fresh["freeBytes"] >= (own_cap-fresh["ownAllocatedBytes"])+margin+args.peer_reserve_bytes+device_cap
+ assert fresh["pressure"]==1,"Second admission memory pressure"
+ assert fresh["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"Second admission available-page estimate"
+-assert fresh["uidProcessHeadroom"]>=test_life["minimumBootProcessHeadroom"],"Second admission process headroom"
+-assert fresh["globalProcessHeadroom"]>=test_life["minimumBootProcessHeadroom"],"Second admission global process headroom"
+ swap_growth=(fresh["swapouts"]-pre["swapouts"])*fresh["pageSize"]
+ assert swap_growth<=64*1024**2,"Active swap-out burst exceeds bounded admission"
+ (phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin,"deviceBaselineAllocatedBytes":device_baseline,"deviceGrowthCapBytes":device_cap,"lifecycleAdmissionSHA256":args.lifecycle_admission_sha256},indent=2)+"\n")
+@@ -174,9 +169,7 @@
+     assert measure["deviceAllocatedBytes"]-device_baseline<=device_cap,"OWN_DEVICE_GROWTH_CAP"
+     assert measure["freeBytes"]>=margin+args.peer_reserve_bytes,"OS_AND_PEER_MARGIN"
+     assert measure["pressure"]==1,"MEMORY_PRESSURE"
+-    assert measure["uidProcessHeadroom"]>=32,"PROCESS_HEADROOM"
+     assert measure["observedOwnCompilerAndGroupRSSBytes"]<=cfg["maximumObservedOwnGroupRSSBytes"],"OWN_GROUP_AND_VERIFIED_COMPILER_RSS_CAP"
+-    assert measure["globalProcessHeadroom"]>=32,"GLOBAL_PROCESS_HEADROOM"
+     assert (measure["swapouts"]-fresh["swapouts"])*measure["pageSize"]<=64*1024**2,"ACTIVE_SWAPOUT_GROWTH"
+    except BaseException as exc:
+     errors.append(type(exc).__name__+": "+str(exc))
+@@ -194,22 +187,58 @@
+ finally:
+  if guardian is not None and guardian.poll() is None:
+   try:guardian.stdin.write(b"ABORT\n");guardian.stdin.flush()
+-  except BaseException:pass
+-  try:guardian.communicate(timeout=6)
+-  except BaseException as exc:errors.append("Guardian drain: "+str(exc))
++  except BaseException as exc:errors.append("Guardian abort request: "+str(exc))
++  # The existing guardian may need its full52s teardown. Never remove a live cleanup input.
++  drain_deadline=min(clock()+52,spec["deadlineClock"])
++  remaining=max(0,drain_deadline-clock())
++  try:
++   if remaining<=0:raise TimeoutError("Existing workflow deadline reached before guardian drain")
++   tail,stderr=guardian.communicate(timeout=remaining)
++   consume(tail)
++   if stderr:errors.append("Guardian drain stderr: "+stderr.decode(errors="replace"))
++  except BaseException as exc:errors.append("Guardian drain: "+type(exc).__name__+": "+str(exc))
++ guardian_terminal=guardian is None or guardian.poll() is not None
++ guardian_group_state="NOT_LAUNCHED"
++ if guardian is not None:
++  try:os.killpg(guardian.pid,0);guardian_group_state="PRESENT"
++  except OSError as exc:guardian_group_state="ABSENT_ESRCH" if exc.errno==3 else "INDETERMINATE_EPERM" if exc.errno==1 else "ERROR_"+str(exc.errno)
++  if not guardian_terminal or guardian_group_state!="ABSENT_ESRCH":
++   errors.append("Guardian remains active or closure unknown: pid="+str(guardian.pid)+" state="+guardian_group_state)
+  # Normal EOF/leader termination is never accepted as descendant closure.
+  observed=None
+  if child_pgid is not None:
+   try:os.killpg(child_pgid,0);observed="PRESENT"
+   except OSError as e:observed="ABSENT_ESRCH" if e.errno==3 else "INDETERMINATE_EPERM" if e.errno==1 else "ERROR_"+str(e.errno)
+   if observed!="ABSENT_ESRCH":errors.append("Owned group not proven absent: "+str(observed))
++ helper_groups_closed=True
+  for record in records:
+   if record["event"] in {"OWN_CHILD_STARTED","APP_OBSERVER_STARTED"}:
+-   try:os.killpg(record["pgid"],0);errors.append("Test helper group remains present: "+str(record["pgid"]))
++   try:os.killpg(record["pgid"],0);helper_groups_closed=False;errors.append("Test helper group remains present: "+str(record["pgid"]))
+    except OSError as exc:
+-    if exc.errno!=3:errors.append("Test helper closure unknown: "+str(record["pgid"])+" errno="+str(exc.errno))
+- try:specpath.unlink()
+- except BaseException as exc:errors.append("Private environment spec cleanup: "+str(exc))
++    if exc.errno!=3:helper_groups_closed=False;errors.append("Test helper closure unknown: "+str(record["pgid"])+" errno="+str(exc.errno))
++ # A crashed/active guardian or any unknown helper keeps its private0o600 spec intact.
++ reported_groups_closed=result is not None and all(row.get("finalGroupState")=="ABSENT_ESRCH" for row in result.get("groups",[]))
++ spec_cleanup_allowed=guardian is None or (guardian_terminal and guardian_group_state=="ABSENT_ESRCH" and helper_groups_closed and reported_groups_closed)
++ if spec_cleanup_allowed:
++  try:specpath.unlink()
++  except BaseException as exc:errors.append("Private environment spec cleanup: "+str(exc))
++ else:errors.append("Private environment spec retained for unresolved guardian/helper cleanup")
++ spec_retained=specpath.exists()
++ postflight=None;postflight_ok=False
++ if guardian_terminal:
++  try:
++   postflight=probe()
++   (phase/"RESOURCE-POSTFLIGHT.json").write_text(json.dumps(postflight,indent=2)+"\n")
++   assert postflight["ownAllocatedBytes"]<=own_cap,"POSTFLIGHT_OWN_ALLOCATION_CAP"
++   assert postflight["deviceAllocatedBytes"]-device_baseline<=device_cap,"POSTFLIGHT_OWN_DEVICE_GROWTH_CAP"
++   assert postflight["freeBytes"]>=margin+args.peer_reserve_bytes,"POSTFLIGHT_OS_AND_PEER_MARGIN"
++   assert postflight["pressure"]==1,"POSTFLIGHT_MEMORY_PRESSURE"
++   assert postflight["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"POSTFLIGHT_AVAILABLE_PAGES"
++   assert postflight["observedOwnCompilerAndGroupRSSBytes"]<=cfg["maximumObservedOwnGroupRSSBytes"],"POSTFLIGHT_OWN_RSS_CAP"
++   assert (postflight["swapouts"]-fresh["swapouts"])*postflight["pageSize"]<=64*1024**2,"POSTFLIGHT_ACTIVE_SWAPOUT_GROWTH"
++   postflight_ok=True
++  except BaseException as exc:errors.append("Postflight: "+type(exc).__name__+": "+str(exc))
++ else:errors.append("Postflight scope acceptance blocked while guardian remains active")
+  runtime_ok=runtime_unchanged() and sha(producer_run_path)==producer_run_sha and sha(Path(test_life["xctestrunPath"]))==test_life["xctestrunSHA256"] and sha(gate_path)==args.lifecycle_admission_sha256
+  source_ok=sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
+  for row in json.loads((fixture/"FIXTURE_COMPLETE_MANIFEST.json").read_text())["files"]:
+@@ -217,8 +246,8 @@
+  cached_ok=False
+  try:cached_ok=(root/"PREPARED_INPUTS.json").exists() and verify_cached_inputs()
+  except BaseException as exc:errors.append("Cached dependency verification: "+str(exc))
+- final={"runtimeInputsUnchanged":runtime_ok,"lifecycleAdmissionSHA256":args.lifecycle_admission_sha256,"cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
+- final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and source_ok and cached_ok and runtime_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
++ final={"guardianTerminalObserved":guardian_terminal,"guardianProcessGroupState":guardian_group_state,"privateSpecRetained":spec_retained,"postflightResourceSample":postflight,"postflightResourceChecksPassed":postflight_ok,"runtimeInputsUnchanged":runtime_ok,"lifecycleAdmissionSHA256":args.lifecycle_admission_sha256,"cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
++ final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and source_ok and cached_ok and runtime_ok and guardian_terminal and guardian_group_state=="ABSENT_ESRCH" and helper_groups_closed and postflight_ok and not spec_retained and not errors else "PHASE_FAILED_OR_BLOCKED"
+  (phase/"RESULT.json").write_text(json.dumps(final,indent=2)+"\n")
+  print(json.dumps({"phase":args.phase,"status":final["status"],"resultPath":str(phase/"RESULT.json"),"resultSHA256":sha(phase/"RESULT.json"),"guardianResult":result,"errors":errors}),flush=True)
+ sys.exit(0 if final["status"]=="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" else 1)
+--- lifecycle41f05/RUN_CONFIG.json
++++ lifecycle-v2/RUN_CONFIG.json
+@@ -17,7 +17,6 @@
+   },
+   "minimumPeerReserveBytes": 8589934592,
+   "minimumAvailablePagesEstimateBytes": 2684354560,
+-  "minimumUIDProcessHeadroom": 128,
+   "maximumObservedOwnGroupRSSBytes": 2147483648,
+   "ownAllocationCapBytes": 2147483648,
+   "osPeerDiskMarginBytes": 4294967296,
+@@ -47,8 +46,8 @@
+     },
+     {
+       "path": "run_phase.py",
+-      "bytes": 17987,
+-      "sha256": "de914bd368530c7e7b3df6c3aa3fb01038af124507c30e83877187e9cc721b8e"
++      "bytes": 20399,
++      "sha256": "3ea42ae867d2fc6e351be8b31ec4e0fdeedfa09e1f6f82d5c29aaa6587c6ab2b"
+     },
+     {
+       "path": "test_app_identity.py",
+@@ -57,5 +56,19 @@
+     }
+   ],
+   "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+-  "actualFreshSwiftCompilationFiles": 3
++  "actualFreshSwiftCompilationFiles": 3,
++  "processCountPolicy": {
++    "classification": "diagnostic-only",
++    "directive": "mac-process-admission-policy-20261202",
++    "paths": [
++      {
++        "path": "/mnt/development/projects/AGENTS.md",
++        "sha256": "406b584600a72b8a7e4a8f3c4234ef9b2e6a44a1c801a68d8b2c054737234510"
++      },
++      {
++        "path": "/mnt/development/projects/worktrees/AGENTS.md",
++        "sha256": "62673228f9b05e6f590fd45db443887c437a456da4f9cc37e7bccebbb315ddd4"
++      }
++    ]
++  }
+ }

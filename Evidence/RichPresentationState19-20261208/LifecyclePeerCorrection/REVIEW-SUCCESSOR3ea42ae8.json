@@ -1,0 +1,47 @@
+{
+  "atUTC": "2026-12-08T03:10:49.909504+00:00",
+  "reviewer": "/root/shortcuts_source",
+  "predecessorReviewSHA256": "9eb0c2ec20ce9857989db43c0a0517dfb0d16c7e43c1afe36c7141ca57b73a64",
+  "files": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/controller-test-proposal-v2/run_phase.py",
+      "bytes": 20399,
+      "sha256": "3ea42ae867d2fc6e351be8b31ec4e0fdeedfa09e1f6f82d5c29aaa6587c6ab2b"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/controller-test-proposal-v2/phase_guard.py",
+      "bytes": 21634,
+      "sha256": "3bed62e1995072175c4aa4c80a2d38f4accfdf2299d274417d5adaf97f6414bd"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/controller-test-proposal-v2/test_app_identity.py",
+      "bytes": 10319,
+      "sha256": "6e9fbbe8fc077e8e40cbc2d9dd09fc95be140d177a562e8eb429b3e270008190"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/controller-test-proposal-v2/resource_probe.py",
+      "bytes": 3470,
+      "sha256": "16b85b24d581dbb10d6968b7660c955621d8d2a44b4cc349f9a2082012214743"
+    }
+  ],
+  "mode": "Complete successor runner read; unchanged guardian/identity/probe hashes verified against already-read41f05 source; AST parse only",
+  "status": "NO_BLOCKING_SOURCE_FINDING_IN_REVIEWED_LIFECYCLE_DELTA",
+  "findingsResolved": [
+    "The private0o600 spec is retained until actual guardian terminal, guardian ESRCH and known/reported helper closure. An unresolved guardian records failure and retains its active cleanup input.",
+    "The ABORT drain observes min(now+52s, existing absolute440s workflow deadline); no native runtime budget is extended. A control timeout remains failure, not evidence of cleanup completion.",
+    "A retained final resource sample and existing allocation/device/disk/pressure/available-pages/RSS/swap predicates are now required for scope acceptance.",
+    "Seven numerical process-headroom assertions were removed under verified owner policy, while resource diagnostics and OS/ownership semantics remain."
+  ],
+  "preserved": [
+    "Per-execution UUID via original xctestrun environment key",
+    "Strict original whole-source/product/cached-input fences",
+    "Original guardian native240s, workflow440s and cleanup52s",
+    "Unknown PID/group state does not permit absence or signal claim",
+    "Original app/device identity and closure remain independent of native helper closure"
+  ],
+  "limits": [
+    "Source review only; no staging, native, simulator or timeout fault-injection performed.",
+    "No original19 test-case acceptance is inferred.",
+    "A returned unresolved-guardian error is still an active cleanup obligation; retained spec is not a claim of process closure."
+  ]
+}

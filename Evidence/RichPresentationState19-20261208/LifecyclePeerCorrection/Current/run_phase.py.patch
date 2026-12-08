@@ -1,0 +1,207 @@
+--- controller/run_phase.py
++++ controller-test-proposal/run_phase.py
+@@ -1,16 +1,57 @@
+ """Frozen original component gate; explicit one-shot phases, no implicit simulator use."""
+ from pathlib import Path
+-import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime
++import os,sys,json,time,uuid,subprocess,selectors,signal,re,hashlib,argparse,datetime,plistlib
+ root=Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01")
+-controller=root/"controller";fixture=root/"fixture"
++controller=root/"controller-test-proposal";fixture=root/"fixture"
+ cfg=json.loads((controller/"RUN_CONFIG.json").read_text())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def clock():return time.clock_gettime(time.CLOCK_MONOTONIC)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["prepare","generate","build","test"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id")
+-args=ap.parse_args()
++ap=argparse.ArgumentParser();ap.add_argument("--phase",choices=["test"],required=True);ap.add_argument("--peer-reserve-bytes",type=int,required=True);ap.add_argument("--device-id");ap.add_argument("--lifecycle-admission-sha256",required=True)
++args=ap.parse_args();run=str(uuid.uuid4())
+ assert cfg["sourceCommit"]=="7e906e280cf60ff4ddb4121aca8b480706fa3727" and cfg["owner"]=="/root/presentation_sdk"
+ assert args.peer_reserve_bytes>=cfg["minimumPeerReserveBytes"]
++
++# This test-only controller remains locked until a separate source/link/signing/device admission exists.
++assert args.phase=="test" and args.device_id=="1BD85C21-37D8-42FB-85A8-369C6D01FE63"
++gate_path=root/"BUILD_ADMISSION.json"
++assert args.lifecycle_admission_sha256 and sha(gate_path)==args.lifecycle_admission_sha256
++gate=json.loads(gate_path.read_text())
++assert gate["sourceCommit"]==cfg["sourceCommit"] and gate["packageIdentitiesVerified"] and gate["singleImageLinkMapsVerified"] and gate["resourcesVerified"] and gate["signaturesVerified"]
++test_life=dict(gate["testLifecycle"])
++assert test_life["approved"] is True
++assert test_life["deviceID"]==args.device_id and test_life["bundleIdentifier"]==cfg["hostBundleIdentifier"]
++assert test_life["sourceCandidateRunMarker"]=="lower19-7e906e280cf60ff4ddb4121aca8b480706fa3727-reuse01"
++test_life["runMarker"]=run
++lease_path=root/"DEVICE_HANDOFF.json"
++assert sha(lease_path)==test_life["deviceLeaseSHA256"]
++lease=json.loads(lease_path.read_text())
++assert lease["owner"]==cfg["owner"] and lease["deviceID"]==args.device_id and lease["approved"] is True and lease.get("postTestLifecycleApproved") is True
++assert type(test_life["deviceGrowthCapBytes"]) is int and test_life["deviceGrowthCapBytes"]>0
++assert test_life["minimumBootProcessHeadroom"]>=512
++for key in ("runtimeManifestPath","appPath","xctestrunPath"):
++ assert Path(test_life[key]).resolve().is_relative_to(root)
++assert sha(Path(test_life["runtimeManifestPath"]))==test_life["runtimeManifestSHA256"]
++assert sha(Path(test_life["xctestrunPath"]))==test_life["xctestrunSHA256"]
++runtime_manifest=json.loads(Path(test_life["runtimeManifestPath"]).read_text())
++assert runtime_manifest["owner"]==cfg["owner"] and runtime_manifest["sourceCommit"]==cfg["sourceCommit"]
++assert runtime_manifest["bundleIdentifier"]==test_life["bundleIdentifier"]
++app_path=Path(test_life["appPath"]).resolve()
++def runtime_unchanged():
++ for row in runtime_manifest["files"]:
++  rel=Path(row["path"]);assert not rel.is_absolute() and ".." not in rel.parts
++  p=(app_path/rel).resolve();assert p.is_relative_to(app_path)
++  if p.stat().st_size!=row["bytes"] or sha(p)!=row["sha256"]:return False
++ return {str(p.relative_to(app_path)) for p in app_path.rglob("*") if p.is_file()}=={row["path"] for row in runtime_manifest["files"]}
++assert runtime_unchanged(),"Qualified runtime app payload changed"
++with Path(test_life["xctestrunPath"]).open("rb") as stream:run_file=plistlib.load(stream)
++assert run_file["__xctestrun_metadata__"]["FormatVersion"]==2
++configurations=run_file["TestConfigurations"];assert len(configurations)==1 and configurations[0].get("IsEnabled",True)
++targets=configurations[0]["TestTargets"];assert len(targets)==1
++target=targets[0];assert target["BlueprintName"]=="HanlinScriptExtensionsTests"
++assert target["EnvironmentVariables"]["HANLIN_RICH_STATE_ADMISSION_RUN"]==test_life["sourceCandidateRunMarker"]
++resolved_host=Path(target["TestHostPath"].replace("__TESTROOT__",str(Path(test_life["xctestrunPath"]).parent))).resolve()
++assert resolved_host==app_path and not target.get("IsUITestBundle",False)
+ for row in cfg["controllerFiles"]:
+  assert sha(controller/row["path"])==row["sha256"],row["path"]
+ assert sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
+@@ -33,32 +74,57 @@
+  return prepared["sourceCommit"]==cfg["sourceCommit"]
+ assert verify_cached_inputs(),"Retained exact dependency inputs changed"
+ phase=root/("execution-"+args.phase+"01");phase.mkdir(exist_ok=False)
++
++# Derive one private descriptor beside its producer so __TESTROOT__ retains its documented meaning.
++producer_run_path=Path(test_life["xctestrunPath"])
++producer_run_sha=test_life["xctestrunSHA256"]
++original_run_file=plistlib.loads(producer_run_path.read_bytes())
++target["EnvironmentVariables"]["HANLIN_RICH_STATE_ADMISSION_RUN"]=run
++reconciled=plistlib.loads(plistlib.dumps(run_file))
++reconciled["TestConfigurations"][0]["TestTargets"][0]["EnvironmentVariables"]["HANLIN_RICH_STATE_ADMISSION_RUN"]=test_life["sourceCandidateRunMarker"]
++assert reconciled==original_run_file,"Runtime descriptor delta exceeded the existing environment key"
++selected_run_path=producer_run_path.with_name("Admission-"+run+".xctestrun")
++with selected_run_path.open("xb") as stream:plistlib.dump(run_file,stream,fmt=plistlib.FMT_BINARY,sort_keys=False)
++test_life["producerXctestrunPath"]=str(producer_run_path)
++test_life["producerXctestrunSHA256"]=producer_run_sha
++test_life["xctestrunPath"]=str(selected_run_path)
++test_life["xctestrunSHA256"]=sha(selected_run_path)
++(phase/"XCTESTRUN-RUNTIME-DELTA.json").write_text(json.dumps({
++ "producerPath":str(producer_run_path),"producerSHA256":producer_run_sha,
++ "selectedPath":str(selected_run_path),"selectedSHA256":sha(selected_run_path),
++ "onlyChangedKey":"TestConfigurations[0].TestTargets[0].EnvironmentVariables.HANLIN_RICH_STATE_ADMISSION_RUN",
++ "oldCandidateMarker":test_life["sourceCandidateRunMarker"],"newPerExecutionUUID":run,
++ "originalProducerBytesUnchanged":sha(producer_run_path)==producer_run_sha,
++ "sourceAndProductChanges":0,"runtimePropagation":"NOT_YET_OBSERVED"},indent=2)+"\n")
++
+ child_pgid=None
+ def probe():
+  command=[sys.executable,str(controller/"resource_probe.py"),str(root)]
+- if child_pgid is not None:command.append(str(child_pgid))
++ command.extend([str(child_pgid) if child_pgid is not None else "none",args.device_id])
+  p=subprocess.run(command,text=True,capture_output=True,timeout=4)
+  assert p.returncode==0,p.stderr
+  return json.loads(p.stdout)
+ pre=probe()
+-own_cap=cfg["ownAllocationCapBytes"];margin=4*1024**3
++(phase/"RESOURCE-ADMISSION-FIRST.json").write_text(json.dumps(pre,indent=2)+"\n")
++own_cap=cfg["ownAllocationCapBytes"];margin=4*1024**3;device_cap=test_life["deviceGrowthCapBytes"];device_baseline=pre["deviceAllocatedBytes"]
+ assert pre["ownAllocatedBytes"]<own_cap
+-assert pre["freeBytes"] >= (own_cap-pre["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
++assert pre["freeBytes"] >= (own_cap-pre["ownAllocatedBytes"])+margin+args.peer_reserve_bytes+device_cap
+ assert pre["pressure"]==1,"Measured memory pressure is not normal"
+ assert pre["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"Insufficient measured available-page estimate"
+-assert pre["uidProcessHeadroom"]>=cfg["minimumUIDProcessHeadroom"],"Insufficient actual per-UID process headroom"
+-assert pre["globalProcessHeadroom"]>=128,"Insufficient actual global process headroom"
++assert pre["uidProcessHeadroom"]>=test_life["minimumBootProcessHeadroom"],"Insufficient actual per-UID process headroom"
++assert pre["globalProcessHeadroom"]>=test_life["minimumBootProcessHeadroom"],"Insufficient actual global process headroom"
+ time.sleep(1)
+ fresh=probe()
++(phase/"RESOURCE-ADMISSION-SECOND.json").write_text(json.dumps(fresh,indent=2)+"\n")
+ assert fresh["ownAllocatedBytes"]<own_cap
+-assert fresh["freeBytes"] >= (own_cap-fresh["ownAllocatedBytes"])+margin+args.peer_reserve_bytes
++assert fresh["freeBytes"] >= (own_cap-fresh["ownAllocatedBytes"])+margin+args.peer_reserve_bytes+device_cap
+ assert fresh["pressure"]==1,"Second admission memory pressure"
+ assert fresh["availablePagesEstimateBytes"]>=cfg["minimumAvailablePagesEstimateBytes"],"Second admission available-page estimate"
+-assert fresh["uidProcessHeadroom"]>=cfg["minimumUIDProcessHeadroom"],"Second admission process headroom"
+-assert fresh["globalProcessHeadroom"]>=128,"Second admission global process headroom"
++assert fresh["uidProcessHeadroom"]>=test_life["minimumBootProcessHeadroom"],"Second admission process headroom"
++assert fresh["globalProcessHeadroom"]>=test_life["minimumBootProcessHeadroom"],"Second admission global process headroom"
+ swap_growth=(fresh["swapouts"]-pre["swapouts"])*fresh["pageSize"]
+ assert swap_growth<=64*1024**2,"Active swap-out burst exceeds bounded admission"
+-(phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin},indent=2)+"\n")
++(phase/"PREFLIGHT.json").write_text(json.dumps({"first":pre,"second":fresh,"swapoutGrowthBytes":swap_growth,"peerReserveBytes":args.peer_reserve_bytes,"ownCapBytes":own_cap,"minimumMarginBytes":margin,"deviceBaselineAllocatedBytes":device_baseline,"deviceGrowthCapBytes":device_cap,"lifecycleAdmissionSHA256":args.lifecycle_admission_sha256},indent=2)+"\n")
+ xcode="/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild"
+ common=[xcode,"-project",str(fixture/"host/HanlinRichStateLab.xcodeproj"),"-scheme","HanlinRichStateLab","-configuration","Debug","-derivedDataPath",str(root/"xcode-derived"),"-disableAutomaticPackageResolution","-skipPackageUpdates","-jobs","2","CODE_SIGNING_ALLOWED=NO","ENABLE_TESTABILITY=YES","COMPILER_INDEX_STORE_ENABLE=NO","LD_GENERATE_MAP_FILE=YES","ARCHS=arm64"]
+ if args.phase=="prepare":argv=[sys.executable,str(controller/"prepare_native.py")];cwd=root;budget=90
+@@ -69,16 +135,11 @@
+  assert (root/"PREPARED_INPUTS.json").exists() and (fixture/"host/HanlinRichStateLab.xcodeproj").exists()
+  argv=[common[0],"build-for-testing",*common[1:],"-sdk","iphonesimulator","-destination","generic/platform=iOS Simulator","-resultBundlePath",str(phase/"Build.xcresult")];cwd=fixture/"host";budget=180
+ else:
+- assert args.device_id,"No implicit device ownership"
+- lease=json.loads((root/"DEVICE_HANDOFF.json").read_text())
+- assert lease["owner"]==cfg["owner"] and lease["deviceID"]==args.device_id and lease["approved"] is True
+- assert lease.get("postTestLifecycleApproved") is True,"No test phase until explicit own test-host termination/retention review"
+- gate=json.loads((root/"BUILD_ADMISSION.json").read_text())
+- assert gate["sourceCommit"]==cfg["sourceCommit"] and gate["packageIdentitiesVerified"] and gate["singleImageLinkMapsVerified"] and gate["resourcesVerified"]
+- argv=[common[0],"test-without-building",*common[1:],"-destination","platform=iOS Simulator,id="+args.device_id,"-resultBundlePath",str(phase/"Tests.xcresult"),"-parallel-testing-enabled","NO","-maximum-concurrent-test-simulator-destinations","1"];cwd=fixture/"host";budget=240
++ argv=[xcode,"test-without-building","-xctestrun",test_life["xctestrunPath"],"-destination","platform=iOS Simulator,id="+args.device_id,"-resultBundlePath",str(phase/"Tests.xcresult"),"-parallel-testing-enabled","NO","-maximum-concurrent-test-simulator-destinations","1"]
++ cwd=fixture/"host";budget=240
+ env=dict(os.environ);env["DEVELOPER_DIR"]="/Applications/Xcode_27.2.app/Contents/Developer";env["SWIFTC_MAXIMUM_DETERMINISM"]="1";env["NSUnbufferedIO"]="YES"
+-run=str(uuid.uuid4());start=clock()
+-spec={"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"phase":args.phase,"runUUID":run,"argv":argv,"cwd":str(cwd),"logPath":str(phase/"native.log"),"env":env,"budgetSeconds":budget,"startClock":start,"deadlineClock":start+budget}
++start=clock();observation_budget=440
++spec={"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"phase":args.phase,"runUUID":run,"argv":argv,"cwd":str(cwd),"logPath":str(phase/"native.log"),"env":env,"budgetSeconds":budget,"startClock":start,"deadlineClock":start+observation_budget,"workflowBudgetSeconds":440,"root":str(root),"testLifecycle":test_life}
+ # Environment is passed via private stdin-spec file with restrictive permissions; do not expose unrelated values in receipts.
+ specpath=phase/"private-phase-spec.json"
+ fd=os.open(specpath,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+@@ -94,7 +155,9 @@
+   if record["event"]=="WATCHDOG_ARMED":armed=True
+   if record["event"]=="OWN_CHILD_STARTED":
+    assert armed;child_pgid=record["pgid"];assert child_pgid==record["pid"]
+-  if record["event"]=="GUARDIAN_RESULT":result=record["report"]
++  if record["event"]=="GUARDIAN_RESULT":
++   result=record["report"]
++   if result.get("targetPGID") is not None:child_pgid=result["targetPGID"]
+ try:
+  guardian=subprocess.Popen([sys.executable,str(controller/"phase_guard.py"),str(specpath)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,bufsize=0,start_new_session=True)
+  selector=selectors.DefaultSelector();selector.register(guardian.stdout,selectors.EVENT_READ)
+@@ -108,6 +171,7 @@
+    try:
+     measure=probe();resources.append(measure)
+     assert measure["ownAllocatedBytes"]<=own_cap,"OWN_ALLOCATION_CAP"
++    assert measure["deviceAllocatedBytes"]-device_baseline<=device_cap,"OWN_DEVICE_GROWTH_CAP"
+     assert measure["freeBytes"]>=margin+args.peer_reserve_bytes,"OS_AND_PEER_MARGIN"
+     assert measure["pressure"]==1,"MEMORY_PRESSURE"
+     assert measure["uidProcessHeadroom"]>=32,"PROCESS_HEADROOM"
+@@ -121,8 +185,8 @@
+   if not armed and clock()-start>2:
+    errors.append("Guardian arm acknowledgement exceeded2s")
+    if not abort_sent:guardian.stdin.write(b"ABORT\n");guardian.stdin.flush();abort_sent=True
+-  if clock()>start+budget+10:
+-   errors.append("Guardian completion observation exceeded budget+10s");break
++  if clock()>start+observation_budget+10:
++   errors.append("Guardian completion observation exceeded workflow440s+10s");break
+  tail,stderr=guardian.communicate(timeout=5)
+  consume(tail)
+  if stderr:errors.append("Guardian stderr: "+stderr.decode(errors="replace"))
+@@ -139,16 +203,22 @@
+   try:os.killpg(child_pgid,0);observed="PRESENT"
+   except OSError as e:observed="ABSENT_ESRCH" if e.errno==3 else "INDETERMINATE_EPERM" if e.errno==1 else "ERROR_"+str(e.errno)
+   if observed!="ABSENT_ESRCH":errors.append("Owned group not proven absent: "+str(observed))
++ for record in records:
++  if record["event"] in {"OWN_CHILD_STARTED","APP_OBSERVER_STARTED"}:
++   try:os.killpg(record["pgid"],0);errors.append("Test helper group remains present: "+str(record["pgid"]))
++   except OSError as exc:
++    if exc.errno!=3:errors.append("Test helper closure unknown: "+str(record["pgid"])+" errno="+str(exc.errno))
+  try:specpath.unlink()
+  except BaseException as exc:errors.append("Private environment spec cleanup: "+str(exc))
++ runtime_ok=runtime_unchanged() and sha(producer_run_path)==producer_run_sha and sha(Path(test_life["xctestrunPath"]))==test_life["xctestrunSHA256"] and sha(gate_path)==args.lifecycle_admission_sha256
+  source_ok=sha(fixture/"FIXTURE_COMPLETE_MANIFEST.json")==cfg["fixtureManifestSHA256"]
+  for row in json.loads((fixture/"FIXTURE_COMPLETE_MANIFEST.json").read_text())["files"]:
+   p=fixture/row["path"];source_ok=source_ok and sha(p)==row["sha256"]
+  cached_ok=False
+  try:cached_ok=(root/"PREPARED_INPUTS.json").exists() and verify_cached_inputs()
+  except BaseException as exc:errors.append("Cached dependency verification: "+str(exc))
+- final={"cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
+- final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and source_ok and cached_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
++ final={"runtimeInputsUnchanged":runtime_ok,"lifecycleAdmissionSHA256":args.lifecycle_admission_sha256,"cachedInputsUnchanged":cached_ok,"owner":cfg["owner"],"sourceCommit":cfg["sourceCommit"],"fixtureManifestSHA256":cfg["fixtureManifestSHA256"],"phase":args.phase,"runUUID":run,"argv":argv,"taskLocalEnvironment":{"DEVELOPER_DIR":env["DEVELOPER_DIR"],"SWIFTC_MAXIMUM_DETERMINISM":"1","NSUnbufferedIO":"YES"},"startedClock":start,"finishedAtUTC":now(),"elapsedSeconds":clock()-start,"guardianExit":guardian.returncode if guardian else None,"guardianResult":result,"ownGroupObserved":observed,"events":records,"resourceSamples":resources,"errors":errors,"originalSourceUnchanged":source_ok,"nativeTestsExecuted":"NOT_YET_RECONCILED" if args.phase=="test" else 0}
++ final["status"]="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" if guardian and guardian.returncode==0 and result and result.get("childReturnCode")==0 and result.get("status")=="CHILD_FINISHED_GROUP_ABSENT" and result.get("finalGroupState")=="ABSENT_ESRCH" and result.get("terminationReason") is None and not result.get("signals") and not result.get("error") and (args.phase!="build" or (result.get("compilerWorkers",{}).get("finalStatus")=="NO_OWN_COMPILER_WORKERS" and not result.get("compilerWorkers",{}).get("unknown") and not result.get("compilerWorkers",{}).get("errors") and not result.get("compilerWorkers",{}).get("signals"))) and observed=="ABSENT_ESRCH" and source_ok and cached_ok and runtime_ok and not errors else "PHASE_FAILED_OR_BLOCKED"
+  (phase/"RESULT.json").write_text(json.dumps(final,indent=2)+"\n")
+  print(json.dumps({"phase":args.phase,"status":final["status"],"resultPath":str(phase/"RESULT.json"),"resultSHA256":sha(phase/"RESULT.json"),"guardianResult":result,"errors":errors}),flush=True)
+ sys.exit(0 if final["status"]=="PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW" else 1)
