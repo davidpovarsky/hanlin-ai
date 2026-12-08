@@ -539,6 +539,39 @@ def prepare_aarchmrs(source, output):
     return receipt
 
 
+def retain_aarchmrs_tables(source, output, expected):
+    """Retain observed table bytes; this function does not execute the generator."""
+    maximum = 64 * 1024 * 1024
+    if not isinstance(expected, dict) or not set(expected).issubset(AARCHMRS_TABLES):
+        raise EvidenceError("Unexpected generated AARCHMRS table inventory")
+    planned = []
+    for name, observed in expected.items():
+        if (not isinstance(observed, dict) or set(observed) != {"sizeBytes", "sha256"} or
+                type(observed["sizeBytes"]) is not int or not 0 < observed["sizeBytes"] <= maximum or
+                not isinstance(observed["sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", observed["sha256"])):
+            raise EvidenceError("Invalid generated AARCHMRS table fingerprint")
+        original = safe_file(source, "build/generated/" + name)
+        relative = "source/aarchmrs/generated/" + name
+        target = safe_file(output, relative)
+        if digest(original, maximum) != observed:
+            raise EvidenceError("Generated AARCHMRS table changed before retention: " + name)
+        if target.exists() or target.is_symlink():
+            raise EvidenceError("Refusing to replace retained generated table: " + name)
+        planned.append((name, original, target, relative, observed))
+    retained = {}
+    for name, original, target, relative, observed in planned:
+        # All observed inputs are checked before copying any; reserve our own
+        # destination exclusively, then bind the copy to that original observation.
+        target = safe_file(output, relative)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("xb"):
+            pass
+        if copy_file(original, target, maximum) != observed or digest(target, maximum) != observed:
+            raise EvidenceError("Generated AARCHMRS table changed between observation and retention: " + name)
+        retained[name] = {"path": relative, **observed}
+    return retained
+
+
 def record_aarchmrs(source, output, require_generated):
     retained = output / "source/aarchmrs"
     prepared = read_json(retained / "preseed.json")
@@ -551,17 +584,19 @@ def record_aarchmrs(source, output, require_generated):
             raise EvidenceError("AARCHMRS producer input changed: " + name)
     if digest(source / "Tools/gen_a64/generate.py", MAX_JSON) != prepared["generator"]:
         raise EvidenceError("AARCHMRS producer generator changed")
-    receipt = {"status": "NOT_RUN", "generated": {}, "preseed": digest(retained / "preseed.json", MAX_JSON),
+    receipt = {"status": "NOT_RUN", "generated": {}, "retainedArtifacts": {},
+               "preseed": digest(retained / "preseed.json", MAX_JSON),
                "sourceRevision": SOURCE, "execution": identity(), "distributionAllowed": False}
     try:
         for name in AARCHMRS_TABLES:
-            path = source / "build/generated" / name
+            path = safe_file(source, "build/generated/" + name)
             if path.exists():
                 receipt["generated"][name] = digest(path, 64 * 1024 * 1024)
+        if receipt["generated"]:
+            receipt["status"] = "PARTIAL"
+        receipt["retainedArtifacts"] = retain_aarchmrs_tables(source, output, receipt["generated"])
         if len(receipt["generated"]) == len(AARCHMRS_TABLES):
             receipt["status"] = "RECORDED"
-        elif receipt["generated"]:
-            receipt["status"] = "PARTIAL"
         if require_generated and receipt["status"] != "RECORDED":
             raise EvidenceError("Original generator did not produce all six AARCHMRS tables")
     finally:
