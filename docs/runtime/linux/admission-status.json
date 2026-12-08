@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T18:35:29.405670+00:00",
+  "observedAtUTC": "2026-12-08T18:47:19.751124+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -360,16 +360,19 @@
       "latestPostReadinessSummarySHA256": "7b817b4443c31a6b1f07a74385e7c50d37f8a1d611b5e1e52cc04418b9b9769e",
       "latestLocalRetentionCloseoutSHA256": "337912967fb2d42900da8ce89089952c15762f76ce748c8261a3da435b073e34",
       "readinessListingProvesWriteCapacity": false,
-      "pendingVerifiedReplicaBytes": 2002554117,
+      "pendingVerifiedReplicaBytes": 2023137127,
       "benchmark0804CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_ARCHIVE_ATTEMPT_WHILE_WRITE_BLOCKED",
       "benchmarkReplicaReport": "archive-benchmark-replica-20261208/README.md",
-      "pendingVerifiedReplicaObjects": 10,
+      "pendingVerifiedReplicaObjects": 11,
       "compatibilityR1CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
       "compatibilityR1ReplicaReport": "archive-compatibility-r1-replica-20261208/README.md",
       "compatibilityR1ReplicaSHA256": "1d5e4a77ae808dee80d93084e6ee1c62d174ad9cdd8b1cf0ec19911563e4aaa7",
       "compatibilityR2CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
       "compatibilityR2ReplicaReport": "archive-compatibility-r2-replica-20261208/README.md",
-      "compatibilityR2ReplicaSHA256": "75f3b9f4736534281dbc53d9f03a4ae92a9a045558fac1c7b104c5a6eda509da"
+      "compatibilityR2ReplicaSHA256": "75f3b9f4736534281dbc53d9f03a4ae92a9a045558fac1c7b104c5a6eda509da",
+      "compatibilityR3CurrentRetention": "BOTH_MAC_COPIES_VERIFIED_NO_CLOUD_UPLOAD",
+      "compatibilityR3ReplicaReport": "archive-compatibility-r3-replica-20261208/README.md",
+      "compatibilityR3ReplicaSHA256": "2b03f9a60adb0d6a316e25e5509e95520af251133831f251573dbb4dcb6c2c53"
     },
     "thirdSourceCI": {
       "runID": 48054994062,
@@ -919,7 +922,9 @@
           "observedIdentityRecords": 68,
           "privateArchiveBytes": 20583010,
           "privateArchiveSHA256": "3eb1bf5eb4b7ac87701b4f478f956eed29c54e0733674ba6a6b79b61efc31dac",
-          "privateSecondHostCopy": "PENDING"
+          "privateSecondHostCopy": "VERIFIED",
+          "privateSecondHostCopyReceiptSHA256": "2b03f9a60adb0d6a316e25e5509e95520af251133831f251573dbb4dcb6c2c53",
+          "privateSecondHostCopyReport": "archive-compatibility-r3-replica-20261208/README.md"
         }
       ],
       "originalSourceUnchanged": true,
