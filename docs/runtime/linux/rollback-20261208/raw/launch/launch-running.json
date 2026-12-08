@@ -1,0 +1,26 @@
+{
+  "started_at": "2026-12-08T13:48:01.211013+00:00",
+  "pid": 3449,
+  "process_group": 3449,
+  "command": [
+    "/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-rollback-ff770f81/source/Scripts/Runtime/linux-poc/run_poc.py",
+    "--workspace",
+    "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native",
+    "--rootfs-archive",
+    "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/Tests/SwiptermSimulatorTests/Resources/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "--rehearsal-spec",
+    "/Users/m1/builds/hanlin-linux-rollback-ff770f81/source/docs/runtime/linux/rollback-20261208/rehearsal-spec-0804.json"
+  ],
+  "timeout_seconds": 900,
+  "environment_keys": [
+    "GIT_CONFIG_GLOBAL",
+    "GIT_CONFIG_NOSYSTEM",
+    "GIT_TERMINAL_PROMPT",
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "PATH"
+  ],
+  "launcher_sha256": "7624e21e4d736ef36facda21dcc5b0526a50367be1c3be58957a5b705052e0db"
+}

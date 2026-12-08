@@ -1,0 +1,149 @@
+{
+  "binary_sha256": "31a00e9df8a1fee8b842acebdd2709930d4d3d0b10420211f7b750560470f75b",
+  "execution": {
+    "command": [
+      "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+      "rehearsal",
+      "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/receipts/candidate-update-spec.json"
+    ],
+    "duration_seconds": 1.0986755420000023,
+    "exit": 0,
+    "finished_at": "2026-12-08T13:48:51.649095+00:00",
+    "owned_pid": 3929,
+    "owned_process_group": 3929,
+    "started_at": "2026-12-08T13:48:50.550431+00:00",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "f9839da7d4fce6f2dbfa27bc15574d91444cb510841f065b0ea3e8f3104de2cb",
+    "timed_out": false,
+    "timeout_seconds": 60
+  },
+  "phase_spec_sha256": "359cdae40579658975c70022dc0b1336cb6637f65702942e2a61f6fea80d8da5",
+  "revision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+  "role": "candidate-update",
+  "rows": [
+    {
+      "at": "2026-12-08T13:48:50Z",
+      "check": "rehearsal_start",
+      "fresh_root": true,
+      "input_archive_sha256": "b05d3983035736209205f3c967b9e792bd6018fc34922dc2b789d728917c3ec7",
+      "jit_enabled": false,
+      "jit_prepared": false,
+      "package_identity_source": "runner consumed-package and binary receipts; no hardcoded native revision",
+      "phase_spec_sha256": "359cdae40579658975c70022dc0b1336cb6637f65702942e2a61f6fea80d8da5",
+      "role": "candidate-update",
+      "run_id": "native-candidate-update",
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T13:48:50Z",
+      "check": "rehearsal_import",
+      "original_api": "LinuxRootImageBuilder.add(.archive)",
+      "role": "candidate-update",
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T13:48:51Z",
+      "check": "rehearsal_fixture",
+      "directory_mode": "750",
+      "files": [
+        {
+          "bytes": 48,
+          "mode": "600",
+          "path": "/var/lib/hanlin-rehearsal/נתונים-שלום.txt",
+          "sha256": "2db9c91c72a359b0a0badc99795205230aa2b8222f55e4b4a396838fcc7741a9"
+        },
+        {
+          "bytes": 4096,
+          "mode": "640",
+          "path": "/var/lib/hanlin-rehearsal/binary.dat",
+          "sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+        },
+        {
+          "bytes": 2,
+          "mode": "600",
+          "path": "/var/lib/hanlin-rehearsal/update-count",
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "bytes": 27,
+          "mode": "644",
+          "path": "/var/lib/hanlin-rehearsal/generation.txt",
+          "sha256": "0554de08e7590297d4d0b366bb7b9f874ca74489885d38fa7562bc18e3da2dae"
+        }
+      ],
+      "guest_gid": 0,
+      "guest_uid": 0,
+      "metadata": "600:0:0:48\r\n640:0:0:4096\r\n600:0:0:2\r\n644:0:0:27\r\n750:0:0\r\nנתונים-שלום.txt\r\n",
+      "stage": "imported-before-any-write",
+      "status": "passed",
+      "symlink_target": "נתונים-שלום.txt"
+    },
+    {
+      "at": "2026-12-08T13:48:51Z",
+      "check": "rehearsal_fixture",
+      "directory_mode": "750",
+      "files": [
+        {
+          "bytes": 109,
+          "mode": "640",
+          "path": "/var/lib/hanlin-rehearsal/נתונים-שלום.txt",
+          "sha256": "1c267bb33c68641443333f4984045ec0b9c2518ae881dad0920023cf3f3b56b0"
+        },
+        {
+          "bytes": 4113,
+          "mode": "600",
+          "path": "/var/lib/hanlin-rehearsal/binary.dat",
+          "sha256": "da8fef1f5b1756e94aaa7974595cb64a014c07992cc0c4e3a4bc4f25a893bd9d"
+        },
+        {
+          "bytes": 2,
+          "mode": "600",
+          "path": "/var/lib/hanlin-rehearsal/update-count",
+          "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+        },
+        {
+          "bytes": 27,
+          "mode": "644",
+          "path": "/var/lib/hanlin-rehearsal/generation.txt",
+          "sha256": "2fbeb819658f4b2610518993d1d5f4470cfc19e49631cc880488aa95bfd0550f"
+        }
+      ],
+      "guest_gid": 0,
+      "guest_uid": 0,
+      "metadata": "640:0:0:109\r\n600:0:0:4113\r\n600:0:0:2\r\n644:0:0:27\r\n750:0:0\r\nנתונים-שלום.txt\r\n",
+      "stage": "written-once",
+      "status": "passed",
+      "symlink_target": "נתונים-שלום.txt"
+    },
+    {
+      "at": "2026-12-08T13:48:51Z",
+      "before_export": true,
+      "check": "rehearsal_shutdown",
+      "role": "candidate-update",
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T13:48:51Z",
+      "bytes": 4068570,
+      "check": "rehearsal_export",
+      "original_api": "LinuxRootImage.export",
+      "role": "candidate-update",
+      "runtime_shutdown_before_export": true,
+      "sha256": "d226c91dd133647e271dad9b964d1fdf0a44e431f9756152eb72559e7958e7ec",
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T13:48:51Z",
+      "automatic_replay": false,
+      "check": "rehearsal_complete",
+      "distribution_allowed": false,
+      "fixture_only": true,
+      "physical_device_acceptance": false,
+      "product_acceptance": false,
+      "role": "candidate-update",
+      "run_id": "native-candidate-update",
+      "status": "passed"
+    }
+  ],
+  "status": "EXECUTED_PASS"
+}

@@ -1,0 +1,576 @@
+{
+  "automatic_replay": false,
+  "canonical_candidate_boots": 1,
+  "canonical_probe": {
+    "binary_sha256": "31a00e9df8a1fee8b842acebdd2709930d4d3d0b10420211f7b750560470f75b",
+    "candidate_identity_verified": true,
+    "candidate_spec_sha256": "fe0609b6a050d82861186dacde3379a868b0d45ff745c21902f1daa808c7e8a6",
+    "checks": [
+      {
+        "at": "2026-12-08T13:48:46Z",
+        "check": "jitless",
+        "enabled": false,
+        "prepared": false,
+        "status": "passed"
+      },
+      {
+        "at": "2026-12-08T13:48:46Z",
+        "check": "rootfs",
+        "seconds": 0.08673275,
+        "status": "passed"
+      },
+      {
+        "at": "2026-12-08T13:48:46Z",
+        "check": "native_boot",
+        "device_kind": "macOS_host_not_iOS",
+        "kernel_mode": "native",
+        "seconds": 0.181556125,
+        "status": "passed"
+      },
+      {
+        "all_ready_before_release": true,
+        "at": "2026-12-08T13:48:46Z",
+        "check": "concurrent_process_barrier",
+        "count": 8,
+        "output": [
+          "CONCURRENT_0_OK\r\n",
+          "CONCURRENT_1_OK\r\n",
+          "CONCURRENT_2_OK\r\n",
+          "CONCURRENT_3_OK\r\n",
+          "CONCURRENT_4_OK\r\n",
+          "CONCURRENT_5_OK\r\n",
+          "CONCURRENT_6_OK\r\n",
+          "CONCURRENT_7_OK\r\n"
+        ],
+        "scope": "one_native_runtime_eight_guest_processes",
+        "seconds": 0.287289959,
+        "status": "passed"
+      },
+      {
+        "at": "2026-12-08T13:48:46Z",
+        "check": "process_pty_exit",
+        "output": "HANLIN_POC_STDOUT\r\nHANLIN_POC_STDERR\r\n6.12.120-swipterm\r\n",
+        "seconds": 0.152289541,
+        "status": "passed",
+        "streams": "combined_pty_not_separate",
+        "termination": "exited(7)"
+      },
+      {
+        "at": "2026-12-08T13:48:46Z",
+        "bytes": 29,
+        "check": "file_roundtrip",
+        "status": "passed"
+      },
+      {
+        "at": "2026-12-08T13:48:46Z",
+        "check": "host_mount_boundary",
+        "output": "HANLIN_ALLOWED_FIXTURE\r\n/bin/sh: line 2: can't create /mnt/host-fixture/allowed.txt: Read-only file system\r\nBOUNDARIES_OK\r\n",
+        "status": "passed"
+      },
+      {
+        "at": "2026-12-08T13:48:48Z",
+        "check": "guest_loopback",
+        "host_forwarding_enabled": false,
+        "output": "LOOPBACK_OK\r\n",
+        "status": "passed",
+        "termination": "exited(0)"
+      },
+      {
+        "at": "2026-12-08T13:48:48Z",
+        "check": "cancel_process",
+        "mechanism": "upstream_process_signal_not_task_cancel",
+        "seconds": 0.000387791,
+        "status": "passed",
+        "termination": "signaled(SwiptermKit.LinuxSignal(rawValue: 9))"
+      },
+      {
+        "at": "2026-12-08T13:48:48Z",
+        "check": "suspend_resume",
+        "seconds": 0.146434875,
+        "status": "passed"
+      },
+      {
+        "at": "2026-12-08T13:48:48Z",
+        "check": "shutdown",
+        "seconds": 0.029543666,
+        "status": "passed"
+      },
+      {
+        "at": "2026-12-08T13:48:48Z",
+        "check": "poc",
+        "g0": "blocked_external_license_model",
+        "g1": "incomplete_physical_device_and_rebuild",
+        "not_claimed": [
+          "Hanlin integration",
+          "iOS device acceptance",
+          "source rebuild reproducibility",
+          "performance comparison",
+          "separate stdout stderr",
+          "outbound network policy"
+        ],
+        "status": "passed"
+      }
+    ],
+    "command": [
+      "/usr/bin/time",
+      "-l",
+      "-o",
+      "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/candidate-canonical-all/receipts/runtime-time.log",
+      "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+      "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+      "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/candidate-canonical-all/guest-root",
+      "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/candidate-canonical-all/host-fixture",
+      "all"
+    ],
+    "consumed_identity_sha256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2",
+    "distribution_allowed": false,
+    "duration_seconds": 2.8285584169999964,
+    "exit": 0,
+    "finished_at": "2026-12-08T13:48:48.484090+00:00",
+    "g0": "not_accepted",
+    "g1": "incomplete_physical_device_and_full_producer_rebuild",
+    "owned_pid": 3911,
+    "owned_process_group": 3911,
+    "phase": "all",
+    "physical_device_acceptance": false,
+    "production_integration": false,
+    "reused_build": true,
+    "schema": 1,
+    "scope": "macOS_host_not_iOS",
+    "security_accepted": false,
+    "started_at": "2026-12-08T13:48:45.655581+00:00",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "1cf088ecbf5d2a514277a210b7f84db0ac7735651133142696d6041cae686570",
+    "time_log_sha256": "aba3c6835a11772cb01510fa8e0872e2dddef7757a035846c30a031aaf675897",
+    "timed_out": false,
+    "timeout_seconds": 60,
+    "upstream_revision": "12384d711b95fce50da5ec43acba78e3be45c0b6"
+  },
+  "distribution_allowed": false,
+  "finished_at": "2026-12-08T13:48:52.498526+00:00",
+  "offline_restore_boots": 0,
+  "packages": {
+    "baseline": {
+      "binary": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/baseline/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+      "binary_sha256": "15ca18779e566c2f235f58dbcf0148e0b1444a9a5a39c8366e1565024fec81e8",
+      "consumed_identity_sha256": "21b9cc1af00ce7ad9da7385037ce90f1458f127d616059aa8f22abe05697253d",
+      "inputReceipt": "3c6f89a09dcfbf92318c20a5eaf8cb39d1d9c4bbf96da5fdbd2d072d24dc38c7",
+      "path": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/baseline",
+      "revision": "3ddefa0506f162e45c7191497f959726c9530334"
+    },
+    "candidate": {
+      "binary": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+      "binary_sha256": "31a00e9df8a1fee8b842acebdd2709930d4d3d0b10420211f7b750560470f75b",
+      "consumed_identity_sha256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2",
+      "inputReceipt": "fe3b8f0ed0604b90ab5648f02f5370c8b8fc6076cb9d7069cd1629132d199dad",
+      "path": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate",
+      "revision": "12384d711b95fce50da5ec43acba78e3be45c0b6"
+    }
+  },
+  "phases": [
+    {
+      "binary_sha256": "15ca18779e566c2f235f58dbcf0148e0b1444a9a5a39c8366e1565024fec81e8",
+      "execution": {
+        "command": [
+          "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/baseline/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+          "rehearsal",
+          "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/receipts/baseline-write-spec.json"
+        ],
+        "duration_seconds": 1.3840560419999974,
+        "exit": 0,
+        "finished_at": "2026-12-08T13:48:50.495801+00:00",
+        "owned_pid": 3919,
+        "owned_process_group": 3919,
+        "started_at": "2026-12-08T13:48:49.111751+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "a1b10bcdc6d3424af13a7c509337634a28a757872be72749007092c1d4719d16",
+        "timed_out": false,
+        "timeout_seconds": 60
+      },
+      "phase_spec_sha256": "4cd9857fa9b36c0662f4ad0f65cc63f0fdabe4c117621d3f0e262cea825aa9bd",
+      "revision": "3ddefa0506f162e45c7191497f959726c9530334",
+      "role": "baseline-write",
+      "rows": [
+        {
+          "at": "2026-12-08T13:48:49Z",
+          "check": "rehearsal_start",
+          "fresh_root": true,
+          "input_archive_sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+          "jit_enabled": false,
+          "jit_prepared": false,
+          "package_identity_source": "runner consumed-package and binary receipts; no hardcoded native revision",
+          "phase_spec_sha256": "4cd9857fa9b36c0662f4ad0f65cc63f0fdabe4c117621d3f0e262cea825aa9bd",
+          "role": "baseline-write",
+          "run_id": "native-baseline-write",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T13:48:49Z",
+          "check": "rehearsal_import",
+          "original_api": "LinuxRootImageBuilder.add(.archive)",
+          "role": "baseline-write",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T13:48:50Z",
+          "check": "rehearsal_fixture",
+          "directory_mode": "750",
+          "files": [
+            {
+              "bytes": 48,
+              "mode": "600",
+              "path": "/var/lib/hanlin-rehearsal/נתונים-שלום.txt",
+              "sha256": "2db9c91c72a359b0a0badc99795205230aa2b8222f55e4b4a396838fcc7741a9"
+            },
+            {
+              "bytes": 4096,
+              "mode": "640",
+              "path": "/var/lib/hanlin-rehearsal/binary.dat",
+              "sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+            },
+            {
+              "bytes": 2,
+              "mode": "600",
+              "path": "/var/lib/hanlin-rehearsal/update-count",
+              "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+            },
+            {
+              "bytes": 27,
+              "mode": "644",
+              "path": "/var/lib/hanlin-rehearsal/generation.txt",
+              "sha256": "0554de08e7590297d4d0b366bb7b9f874ca74489885d38fa7562bc18e3da2dae"
+            }
+          ],
+          "guest_gid": 0,
+          "guest_uid": 0,
+          "metadata": "600:0:0:48\r\n640:0:0:4096\r\n600:0:0:2\r\n644:0:0:27\r\n750:0:0\r\nנתונים-שלום.txt\r\n",
+          "stage": "written-once",
+          "status": "passed",
+          "symlink_target": "נתונים-שלום.txt"
+        },
+        {
+          "at": "2026-12-08T13:48:50Z",
+          "before_export": true,
+          "check": "rehearsal_shutdown",
+          "role": "baseline-write",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T13:48:50Z",
+          "bytes": 4068453,
+          "check": "rehearsal_export",
+          "original_api": "LinuxRootImage.export",
+          "role": "baseline-write",
+          "runtime_shutdown_before_export": true,
+          "sha256": "b05d3983035736209205f3c967b9e792bd6018fc34922dc2b789d728917c3ec7",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T13:48:50Z",
+          "automatic_replay": false,
+          "check": "rehearsal_complete",
+          "distribution_allowed": false,
+          "fixture_only": true,
+          "physical_device_acceptance": false,
+          "product_acceptance": false,
+          "role": "baseline-write",
+          "run_id": "native-baseline-write",
+          "status": "passed"
+        }
+      ],
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "binary_sha256": "31a00e9df8a1fee8b842acebdd2709930d4d3d0b10420211f7b750560470f75b",
+      "execution": {
+        "command": [
+          "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+          "rehearsal",
+          "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/receipts/candidate-update-spec.json"
+        ],
+        "duration_seconds": 1.0986755420000023,
+        "exit": 0,
+        "finished_at": "2026-12-08T13:48:51.649095+00:00",
+        "owned_pid": 3929,
+        "owned_process_group": 3929,
+        "started_at": "2026-12-08T13:48:50.550431+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "f9839da7d4fce6f2dbfa27bc15574d91444cb510841f065b0ea3e8f3104de2cb",
+        "timed_out": false,
+        "timeout_seconds": 60
+      },
+      "phase_spec_sha256": "359cdae40579658975c70022dc0b1336cb6637f65702942e2a61f6fea80d8da5",
+      "revision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "role": "candidate-update",
+      "rows": [
+        {
+          "at": "2026-12-08T13:48:50Z",
+          "check": "rehearsal_start",
+          "fresh_root": true,
+          "input_archive_sha256": "b05d3983035736209205f3c967b9e792bd6018fc34922dc2b789d728917c3ec7",
+          "jit_enabled": false,
+          "jit_prepared": false,
+          "package_identity_source": "runner consumed-package and binary receipts; no hardcoded native revision",
+          "phase_spec_sha256": "359cdae40579658975c70022dc0b1336cb6637f65702942e2a61f6fea80d8da5",
+          "role": "candidate-update",
+          "run_id": "native-candidate-update",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T13:48:50Z",
+          "check": "rehearsal_import",
+          "original_api": "LinuxRootImageBuilder.add(.archive)",
+          "role": "candidate-update",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T13:48:51Z",
+          "check": "rehearsal_fixture",
+          "directory_mode": "750",
+          "files": [
+            {
+              "bytes": 48,
+              "mode": "600",
+              "path": "/var/lib/hanlin-rehearsal/נתונים-שלום.txt",
+              "sha256": "2db9c91c72a359b0a0badc99795205230aa2b8222f55e4b4a396838fcc7741a9"
+            },
+            {
+              "bytes": 4096,
+              "mode": "640",
+              "path": "/var/lib/hanlin-rehearsal/binary.dat",
+              "sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193"
+            },
+            {
+              "bytes": 2,
+              "mode": "600",
+              "path": "/var/lib/hanlin-rehearsal/update-count",
+              "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+            },
+            {
+              "bytes": 27,
+              "mode": "644",
+              "path": "/var/lib/hanlin-rehearsal/generation.txt",
+              "sha256": "0554de08e7590297d4d0b366bb7b9f874ca74489885d38fa7562bc18e3da2dae"
+            }
+          ],
+          "guest_gid": 0,
+          "guest_uid": 0,
+          "metadata": "600:0:0:48\r\n640:0:0:4096\r\n600:0:0:2\r\n644:0:0:27\r\n750:0:0\r\nנתונים-שלום.txt\r\n",
+          "stage": "imported-before-any-write",
+          "status": "passed",
+          "symlink_target": "נתונים-שלום.txt"
+        },
+        {
+          "at": "2026-12-08T13:48:51Z",
+          "check": "rehearsal_fixture",
+          "directory_mode": "750",
+          "files": [
+            {
+              "bytes": 109,
+              "mode": "640",
+              "path": "/var/lib/hanlin-rehearsal/נתונים-שלום.txt",
+              "sha256": "1c267bb33c68641443333f4984045ec0b9c2518ae881dad0920023cf3f3b56b0"
+            },
+            {
+              "bytes": 4113,
+              "mode": "600",
+              "path": "/var/lib/hanlin-rehearsal/binary.dat",
+              "sha256": "da8fef1f5b1756e94aaa7974595cb64a014c07992cc0c4e3a4bc4f25a893bd9d"
+            },
+            {
+              "bytes": 2,
+              "mode": "600",
+              "path": "/var/lib/hanlin-rehearsal/update-count",
+              "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+            },
+            {
+              "bytes": 27,
+              "mode": "644",
+              "path": "/var/lib/hanlin-rehearsal/generation.txt",
+              "sha256": "2fbeb819658f4b2610518993d1d5f4470cfc19e49631cc880488aa95bfd0550f"
+            }
+          ],
+          "guest_gid": 0,
+          "guest_uid": 0,
+          "metadata": "640:0:0:109\r\n600:0:0:4113\r\n600:0:0:2\r\n644:0:0:27\r\n750:0:0\r\nנתונים-שלום.txt\r\n",
+          "stage": "written-once",
+          "status": "passed",
+          "symlink_target": "נתונים-שלום.txt"
+        },
+        {
+          "at": "2026-12-08T13:48:51Z",
+          "before_export": true,
+          "check": "rehearsal_shutdown",
+          "role": "candidate-update",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T13:48:51Z",
+          "bytes": 4068570,
+          "check": "rehearsal_export",
+          "original_api": "LinuxRootImage.export",
+          "role": "candidate-update",
+          "runtime_shutdown_before_export": true,
+          "sha256": "d226c91dd133647e271dad9b964d1fdf0a44e431f9756152eb72559e7958e7ec",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T13:48:51Z",
+          "automatic_replay": false,
+          "check": "rehearsal_complete",
+          "distribution_allowed": false,
+          "fixture_only": true,
+          "physical_device_acceptance": false,
+          "product_acceptance": false,
+          "role": "candidate-update",
+          "run_id": "native-candidate-update",
+          "status": "passed"
+        }
+      ],
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "binary_sha256": "15ca18779e566c2f235f58dbcf0148e0b1444a9a5a39c8366e1565024fec81e8",
+      "execution": {
+        "command": [
+          "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/baseline/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+          "rehearsal",
+          "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/receipts/rollback-read-spec.json"
+        ],
+        "duration_seconds": 0.7554721670000006,
+        "exit": 0,
+        "finished_at": "2026-12-08T13:48:52.460416+00:00",
+        "owned_pid": 3934,
+        "owned_process_group": 3934,
+        "started_at": "2026-12-08T13:48:51.704965+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "4ebde2f3321401e8888bc32595145d1331d12f9b11780ba096505c2f07893c3f",
+        "timed_out": false,
+        "timeout_seconds": 60
+      },
+      "phase_spec_sha256": "0a437feedfc92561207c1fef3adad77fe2154758eeb66b0fadcc5dfc0f61c2c3",
+      "revision": "3ddefa0506f162e45c7191497f959726c9530334",
+      "role": "rollback-read",
+      "rows": [
+        {
+          "at": "2026-12-08T13:48:51Z",
+          "check": "rehearsal_start",
+          "fresh_root": true,
+          "input_archive_sha256": "d226c91dd133647e271dad9b964d1fdf0a44e431f9756152eb72559e7958e7ec",
+          "jit_enabled": false,
+          "jit_prepared": false,
+          "package_identity_source": "runner consumed-package and binary receipts; no hardcoded native revision",
+          "phase_spec_sha256": "0a437feedfc92561207c1fef3adad77fe2154758eeb66b0fadcc5dfc0f61c2c3",
+          "role": "rollback-read",
+          "run_id": "native-rollback-read",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T13:48:51Z",
+          "check": "rehearsal_import",
+          "original_api": "LinuxRootImageBuilder.add(.archive)",
+          "role": "rollback-read",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T13:48:52Z",
+          "check": "rehearsal_fixture",
+          "directory_mode": "750",
+          "files": [
+            {
+              "bytes": 109,
+              "mode": "640",
+              "path": "/var/lib/hanlin-rehearsal/נתונים-שלום.txt",
+              "sha256": "1c267bb33c68641443333f4984045ec0b9c2518ae881dad0920023cf3f3b56b0"
+            },
+            {
+              "bytes": 4113,
+              "mode": "600",
+              "path": "/var/lib/hanlin-rehearsal/binary.dat",
+              "sha256": "da8fef1f5b1756e94aaa7974595cb64a014c07992cc0c4e3a4bc4f25a893bd9d"
+            },
+            {
+              "bytes": 2,
+              "mode": "600",
+              "path": "/var/lib/hanlin-rehearsal/update-count",
+              "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+            },
+            {
+              "bytes": 27,
+              "mode": "644",
+              "path": "/var/lib/hanlin-rehearsal/generation.txt",
+              "sha256": "2fbeb819658f4b2610518993d1d5f4470cfc19e49631cc880488aa95bfd0550f"
+            }
+          ],
+          "guest_gid": 0,
+          "guest_uid": 0,
+          "metadata": "640:0:0:109\r\n600:0:0:4113\r\n600:0:0:2\r\n644:0:0:27\r\n750:0:0\r\nנתונים-שלום.txt\r\n",
+          "stage": "imported-before-any-write",
+          "status": "passed",
+          "symlink_target": "נתונים-שלום.txt"
+        },
+        {
+          "at": "2026-12-08T13:48:52Z",
+          "before_export": true,
+          "check": "rehearsal_shutdown",
+          "role": "rollback-read",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T13:48:52Z",
+          "check": "rehearsal_offline_restore",
+          "restored_files": 4,
+          "runtime_started": false,
+          "scope": "prior fixture bytes restored independently; mode preservation proven by live import phases",
+          "snapshot_sha256": "b05d3983035736209205f3c967b9e792bd6018fc34922dc2b789d728917c3ec7",
+          "status": "passed"
+        },
+        {
+          "at": "2026-12-08T13:48:52Z",
+          "automatic_replay": false,
+          "check": "rehearsal_complete",
+          "distribution_allowed": false,
+          "fixture_only": true,
+          "physical_device_acceptance": false,
+          "product_acceptance": false,
+          "role": "rollback-read",
+          "run_id": "native-rollback-read",
+          "status": "passed"
+        }
+      ],
+      "status": "EXECUTED_PASS"
+    }
+  ],
+  "physical_device_acceptance": false,
+  "product_acceptance": false,
+  "rootfs": {
+    "bytes": 4043683,
+    "sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+    "source": "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/Tests/SwiptermSimulatorTests/Resources/alpine-minirootfs-3.25.0-aarch64.tar.gz"
+  },
+  "runtime_boots": 3,
+  "schema": 1,
+  "scope": "owned fixture data only; all product/device/distribution gates remain false",
+  "snapshots": {
+    "after-update.archive": {
+      "bytes": 4068570,
+      "sha256": "d226c91dd133647e271dad9b964d1fdf0a44e431f9756152eb72559e7958e7ec"
+    },
+    "before-update.archive": {
+      "bytes": 4068453,
+      "sha256": "b05d3983035736209205f3c967b9e792bd6018fc34922dc2b789d728917c3ec7"
+    }
+  },
+  "source_commit": "7d3fe2d8068a13476256ff5cb82277572e157d56",
+  "source_files_sha256": {
+    "Package.swift": "b16bbd899f851f66e6cb7b94426b430828278cdb257af871a4a181119b99e450",
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c",
+    "candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+    "rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "run_poc.py": "2147667099300264f9cdf9c2973deaf36c74323e918cc00311f2b14fff23c4fe"
+  },
+  "started_at": "2026-12-08T13:48:01.291560+00:00",
+  "status": "EXECUTED_PASS",
+  "total_runtime_boots": 4,
+  "tracked_source_clean_before": true
+}

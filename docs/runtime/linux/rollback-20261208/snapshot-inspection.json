@@ -1,0 +1,84 @@
+{
+  "after-update.archive": {
+    "archive_sha256": "d226c91dd133647e271dad9b964d1fdf0a44e431f9756152eb72559e7958e7ec",
+    "bytes": 4068570,
+    "declared_uncompressed_bytes": 8657048,
+    "fixture": {
+      "var/lib/hanlin-rehearsal/binary.dat": {
+        "bytes": 4113,
+        "gid": 0,
+        "mode": "0o600",
+        "sha256": "da8fef1f5b1756e94aaa7974595cb64a014c07992cc0c4e3a4bc4f25a893bd9d",
+        "uid": 0
+      },
+      "var/lib/hanlin-rehearsal/current": {
+        "target": "נתונים-שלום.txt",
+        "type": "symlink"
+      },
+      "var/lib/hanlin-rehearsal/generation.txt": {
+        "bytes": 27,
+        "gid": 0,
+        "mode": "0o644",
+        "sha256": "2fbeb819658f4b2610518993d1d5f4470cfc19e49631cc880488aa95bfd0550f",
+        "uid": 0
+      },
+      "var/lib/hanlin-rehearsal/update-count": {
+        "bytes": 2,
+        "gid": 0,
+        "mode": "0o600",
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "uid": 0
+      },
+      "var/lib/hanlin-rehearsal/נתונים-שלום.txt": {
+        "bytes": 109,
+        "gid": 0,
+        "mode": "0o640",
+        "sha256": "1c267bb33c68641443333f4984045ec0b9c2518ae881dad0920023cf3f3b56b0",
+        "uid": 0
+      }
+    },
+    "gzip_tar_inspection": "READ_ONLY_NO_EXTRACTION",
+    "members": 532
+  },
+  "before-update.archive": {
+    "archive_sha256": "b05d3983035736209205f3c967b9e792bd6018fc34922dc2b789d728917c3ec7",
+    "bytes": 4068453,
+    "declared_uncompressed_bytes": 8656970,
+    "fixture": {
+      "var/lib/hanlin-rehearsal/binary.dat": {
+        "bytes": 4096,
+        "gid": 0,
+        "mode": "0o640",
+        "sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+        "uid": 0
+      },
+      "var/lib/hanlin-rehearsal/current": {
+        "target": "נתונים-שלום.txt",
+        "type": "symlink"
+      },
+      "var/lib/hanlin-rehearsal/generation.txt": {
+        "bytes": 27,
+        "gid": 0,
+        "mode": "0o644",
+        "sha256": "0554de08e7590297d4d0b366bb7b9f874ca74489885d38fa7562bc18e3da2dae",
+        "uid": 0
+      },
+      "var/lib/hanlin-rehearsal/update-count": {
+        "bytes": 2,
+        "gid": 0,
+        "mode": "0o600",
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "uid": 0
+      },
+      "var/lib/hanlin-rehearsal/נתונים-שלום.txt": {
+        "bytes": 48,
+        "gid": 0,
+        "mode": "0o600",
+        "sha256": "2db9c91c72a359b0a0badc99795205230aa2b8222f55e4b4a396838fcc7741a9",
+        "uid": 0
+      }
+    },
+    "gzip_tar_inspection": "READ_ONLY_NO_EXTRACTION",
+    "members": 532
+  }
+}

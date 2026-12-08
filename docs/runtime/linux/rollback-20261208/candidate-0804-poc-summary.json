@@ -1,0 +1,172 @@
+{
+  "archive_status": "local raw and binary retained; closed ZIP recorded separately; no remote verification claimed",
+  "assets": {
+    "LibSwipterm": {
+      "bytes": 24422555,
+      "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwipterm.xcframework.zip"
+    },
+    "LibSwiptermKernel": {
+      "bytes": 30842714,
+      "sha256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwiptermKernel.xcframework.zip"
+    }
+  },
+  "binary_bytes": 35142200,
+  "binary_sha256": "31a00e9df8a1fee8b842acebdd2709930d4d3d0b10420211f7b750560470f75b",
+  "build_duration_seconds": 17.161123583,
+  "check_count": 12,
+  "checks": [
+    {
+      "at": "2026-12-08T13:48:46Z",
+      "check": "jitless",
+      "enabled": false,
+      "prepared": false,
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T13:48:46Z",
+      "check": "rootfs",
+      "seconds": 0.08673275,
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T13:48:46Z",
+      "check": "native_boot",
+      "device_kind": "macOS_host_not_iOS",
+      "kernel_mode": "native",
+      "seconds": 0.181556125,
+      "status": "passed"
+    },
+    {
+      "all_ready_before_release": true,
+      "at": "2026-12-08T13:48:46Z",
+      "check": "concurrent_process_barrier",
+      "count": 8,
+      "output": [
+        "CONCURRENT_0_OK\r\n",
+        "CONCURRENT_1_OK\r\n",
+        "CONCURRENT_2_OK\r\n",
+        "CONCURRENT_3_OK\r\n",
+        "CONCURRENT_4_OK\r\n",
+        "CONCURRENT_5_OK\r\n",
+        "CONCURRENT_6_OK\r\n",
+        "CONCURRENT_7_OK\r\n"
+      ],
+      "scope": "one_native_runtime_eight_guest_processes",
+      "seconds": 0.287289959,
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T13:48:46Z",
+      "check": "process_pty_exit",
+      "output": "HANLIN_POC_STDOUT\r\nHANLIN_POC_STDERR\r\n6.12.120-swipterm\r\n",
+      "seconds": 0.152289541,
+      "status": "passed",
+      "streams": "combined_pty_not_separate",
+      "termination": "exited(7)"
+    },
+    {
+      "at": "2026-12-08T13:48:46Z",
+      "bytes": 29,
+      "check": "file_roundtrip",
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T13:48:46Z",
+      "check": "host_mount_boundary",
+      "output": "HANLIN_ALLOWED_FIXTURE\r\n/bin/sh: line 2: can't create /mnt/host-fixture/allowed.txt: Read-only file system\r\nBOUNDARIES_OK\r\n",
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T13:48:48Z",
+      "check": "guest_loopback",
+      "host_forwarding_enabled": false,
+      "output": "LOOPBACK_OK\r\n",
+      "status": "passed",
+      "termination": "exited(0)"
+    },
+    {
+      "at": "2026-12-08T13:48:48Z",
+      "check": "cancel_process",
+      "mechanism": "upstream_process_signal_not_task_cancel",
+      "seconds": 0.000387791,
+      "status": "passed",
+      "termination": "signaled(SwiptermKit.LinuxSignal(rawValue: 9))"
+    },
+    {
+      "at": "2026-12-08T13:48:48Z",
+      "check": "suspend_resume",
+      "seconds": 0.146434875,
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T13:48:48Z",
+      "check": "shutdown",
+      "seconds": 0.029543666,
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T13:48:48Z",
+      "check": "poc",
+      "g0": "blocked_external_license_model",
+      "g1": "incomplete_physical_device_and_rebuild",
+      "not_claimed": [
+        "Hanlin integration",
+        "iOS device acceptance",
+        "source rebuild reproducibility",
+        "performance comparison",
+        "separate stdout stderr",
+        "outbound network policy"
+      ],
+      "status": "passed"
+    }
+  ],
+  "consumed_archive_members": 45,
+  "consumed_identity_sha256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2",
+  "consumed_identity_verified": true,
+  "consumer_manifest_sha256": "795a6e57886b36efb8aa522d646560c03ed67657cbcf488d96dddc9b55e425c0",
+  "distribution_admitted": false,
+  "extra_runtime_execution_for_summary": false,
+  "failed_checks": 0,
+  "finished_at": "2026-12-08T13:48:48.484090+00:00",
+  "full_source_rebuild": false,
+  "g0_accepted": false,
+  "g1_accepted": false,
+  "independent_qualified_asset_receipt_sha256": "7a3ba00d34c5f0f12ab663fa5e06186732ebb464736fae21fa54be7638ea34b2",
+  "jit_enabled": false,
+  "jit_prepared": false,
+  "native_acceptance_verified": false,
+  "native_duration_seconds": 2.8285584169999964,
+  "new_optional_pairing_inspector_tested": false,
+  "original_all_phase_prefix_sha256": "39578ad71a5603e96264c36c26ca596d4c8b2350adc5d34af952e45ac37c7ad9",
+  "performance_comparison": false,
+  "physical_device_acceptance": false,
+  "producer_revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "production_integration": false,
+  "raw_native_output_rewritten": false,
+  "resolved_sha256": "ab35c9530ae29dee6ab4def3261f846e79456ab851d67d5c1d0cde9ad7b2799b",
+  "runtime_receipt_sha256": "b4d214c5ed56baa07dbfa66e6c05c574544a7e61ca0dcc9c3a56d53ab7231cd5",
+  "schema": 1,
+  "scope": "standalone original macOS host native-kernel POC; candidate-specific all-phase run only",
+  "security_clearance": false,
+  "shared_build_with_explicit_rehearsal": true,
+  "source_commit": "7d3fe2d8068a13476256ff5cb82277572e157d56",
+  "source_files_sha256": {
+    "Package.swift": "b16bbd899f851f66e6cb7b94426b430828278cdb257af871a4a181119b99e450",
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c",
+    "candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+    "rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "run_poc.py": "2147667099300264f9cdf9c2973deaf36c74323e918cc00311f2b14fff23c4fe"
+  },
+  "source_hashes_unchanged": true,
+  "started_at": "2026-12-08T13:48:45.655581+00:00",
+  "status": "EXECUTED_PASS",
+  "upstream_manifest_sha256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+  "upstream_refs_and_asset_metadata_checked": [
+    "before-native",
+    "after-native"
+  ],
+  "upstream_release": "0.2.2026120804",
+  "upstream_revision": "12384d711b95fce50da5ec43acba78e3be45c0b6"
+}
