@@ -47,7 +47,7 @@
     {
       "id": "G4",
       "status": "IN_PROGRESS",
-      "reason": "Historical70 iSH/0801 Mac2 invocations and actual0801 1800s soak retain original limits. New exact0804 native/VMM Mac1 campaign ran once with70 independent invocations,5warmups+30timed per route, alternating order and exact output/exit PASS. Original intake accepted descriptive host measurements only; different kernel/harness stacks, energy/thermal unavailable, comparisons[] and routingfalse. Result closure in progress. Full physical/product/energy/all-engine matrix remains unaccepted.",
+      "reason": "Historical70 iSH/0801 Mac2 invocations and actual0801 1800s soak retain original limits. New exact0804 native/VMM Mac1 campaign ran once with70 independent invocations,5warmups+30timed per route, alternating order and exact output/exit PASS. Original intake accepted descriptive host measurements only; different kernel/harness stacks, energy/thermal unavailable, comparisons[] and routingfalse. Raw closure and independent806-payload result consistency review are complete within scope. Full physical/product/energy/all-engine matrix remains unaccepted.",
       "tasks": [
         "1221274717703468"
       ]
@@ -70,7 +70,7 @@
       ]
     }
   ],
-  "observedAtUTC": "2026-12-08T17:17:22.083479+00:00",
+  "observedAtUTC": "2026-12-08T17:23:16.829763+00:00",
   "executedObservations": {
     "canonicalNativePOC": {
       "status": "EXECUTED_PASS",
@@ -735,13 +735,17 @@
       "physicalDeviceAcceptance": false,
       "eligibleToChangeRouting": false,
       "formalComparisons": [],
-      "resultClosureInProgress": true,
+      "resultClosureInProgress": false,
       "report": "benchmark-vmm-native-0804-20261208/RESULT.md",
       "rawResultClosureComplete": true,
       "privateArchiveBytes": 131452540,
       "privateArchiveSHA256": "0c4752ccae3d1490b0915c8a01b399288e7648fc53007bf3f1bb9140cc78104e",
       "resultManifestSHA256": "53857d50f837aaed265b7bfac45a58f83a669395dee37719384a6c450a33405f",
-      "independentResultReview": "IN_PROGRESS"
+      "independentResultReview": "RETAINED_EXECUTION_EVIDENCE_CONSISTENT_NO_ACTIONABLE_FINDINGS",
+      "independentResultReviewSHA256": "1702a68d11497b896163f949388aedaedd034c6a6bbfd05da347a2dbff601aec",
+      "resourceRows": 118,
+      "actualMemoryPressureObservations": 73,
+      "reviewReport": "benchmark-vmm-native-0804-20261208/REVIEW.md"
     },
     "currentOwnershipAndDevices1700": {
       "report": "freshness-1700-20261208/README.md",
