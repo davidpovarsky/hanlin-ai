@@ -1,0 +1,151 @@
+{
+  "argv": [
+    "/usr/bin/time",
+    "-l",
+    "-o",
+    "/Users/m1/builds/hanlin-linux-source-reachability-0804-ff770f81/receipts/govulncheck-source.time.txt",
+    "/Users/m1/builds/hanlin-linux-security-analysis-ff770f81/bin/govulncheck",
+    "-mode=source",
+    "-format=json",
+    "-scan=symbol",
+    "-tags=macos",
+    "./libswipterm"
+  ],
+  "elapsedSeconds": 4.6074554999999995,
+  "exitCode": 0,
+  "finishedAt": "2026-12-08T14:45:12.890784+00:00",
+  "observations": [
+    {
+      "aggregatePCPU": 0.0,
+      "aggregateRSSBytes": 114688,
+      "at": "2026-12-08T14:45:08.284947+00:00",
+      "combinedOwnedAllocatedBytes": 208044032,
+      "elapsedSeconds": 0.0016025410000000129,
+      "freeDiskBytes": 14159994880,
+      "memoryFreePercent": 68,
+      "ownAllocatedStorageBytes": 4710400,
+      "ownedProcesses": [
+        {
+          "command": "time",
+          "pcpu": 0.0,
+          "pgid": 52834,
+          "pid": 52834,
+          "ppid": 52816,
+          "rssBytes": 114688,
+          "started": "Tue Dec 8 15:45:08 2026",
+          "state": "UNs"
+        }
+      ],
+      "ownerProcessGroup": 52834,
+      "reusedCacheAllocatedBytes": {
+        "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/go-build": 163360768,
+        "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules": 39972864
+      }
+    },
+    {
+      "aggregatePCPU": 92.1,
+      "aggregateRSSBytes": 338231296,
+      "at": "2026-12-08T14:45:10.513592+00:00",
+      "combinedOwnedAllocatedBytes": 209874944,
+      "elapsedSeconds": 2.2302644579999997,
+      "freeDiskBytes": 14157135872,
+      "memoryFreePercent": 68,
+      "ownAllocatedStorageBytes": 4714496,
+      "ownedProcesses": [
+        {
+          "command": "time",
+          "pcpu": 0.0,
+          "pgid": 52834,
+          "pid": 52834,
+          "ppid": 52816,
+          "rssBytes": 1081344,
+          "started": "Tue Dec 8 15:45:08 2026",
+          "state": "SNs"
+        },
+        {
+          "command": "govulncheck",
+          "pcpu": 92.1,
+          "pgid": 52834,
+          "pid": 52836,
+          "ppid": 52834,
+          "rssBytes": 325255168,
+          "started": "Tue Dec 8 15:45:08 2026",
+          "state": "RN"
+        },
+        {
+          "command": "govulncheck",
+          "pcpu": 0.0,
+          "pgid": 52837,
+          "pid": 52837,
+          "ppid": 52836,
+          "rssBytes": 11894784,
+          "started": "Tue Dec 8 15:45:08 2026",
+          "state": "SNs"
+        }
+      ],
+      "ownerProcessGroup": 52834,
+      "reusedCacheAllocatedBytes": {
+        "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/go-build": 163987456,
+        "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules": 41172992
+      }
+    },
+    {
+      "aggregatePCPU": 99.5,
+      "aggregateRSSBytes": 1056473088,
+      "at": "2026-12-08T14:45:12.638781+00:00",
+      "combinedOwnedAllocatedBytes": 209874944,
+      "elapsedSeconds": 4.355449166,
+      "freeDiskBytes": 14158336000,
+      "memoryFreePercent": 68,
+      "ownAllocatedStorageBytes": 4714496,
+      "ownedProcesses": [
+        {
+          "command": "time",
+          "pcpu": 0.0,
+          "pgid": 52834,
+          "pid": 52834,
+          "ppid": 52816,
+          "rssBytes": 1081344,
+          "started": "Tue Dec 8 15:45:08 2026",
+          "state": "SNs"
+        },
+        {
+          "command": "govulncheck",
+          "pcpu": 99.5,
+          "pgid": 52834,
+          "pid": 52836,
+          "ppid": 52834,
+          "rssBytes": 1043496960,
+          "started": "Tue Dec 8 15:45:08 2026",
+          "state": "RN"
+        },
+        {
+          "command": "govulncheck",
+          "pcpu": 0.0,
+          "pgid": 52837,
+          "pid": 52837,
+          "ppid": 52836,
+          "rssBytes": 11894784,
+          "started": "Tue Dec 8 15:45:08 2026",
+          "state": "SNs"
+        }
+      ],
+      "ownerProcessGroup": 52834,
+      "reusedCacheAllocatedBytes": {
+        "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/go-build": 163987456,
+        "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules": 41172992
+      }
+    }
+  ],
+  "pid": 52834,
+  "startedAt": "2026-12-08T14:45:08.283355+00:00",
+  "status": "PASS",
+  "stderr": {
+    "path": "/Users/m1/builds/hanlin-linux-source-reachability-0804-ff770f81/receipts/govulncheck-source.stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "path": "/Users/m1/builds/hanlin-linux-source-reachability-0804-ff770f81/receipts/govulncheck-source.stdout.jsonl",
+    "sha256": "afe6304b1ede81ddeecd5348d19e8bcde39bdf8098976205fa5c1cf9184b9093"
+  }
+}
