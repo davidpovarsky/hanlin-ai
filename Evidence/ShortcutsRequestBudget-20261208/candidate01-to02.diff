@@ -1,0 +1,92 @@
+--- candidate01/Store.swift
++++ candidate02/Store.swift
+@@ -772,6 +772,14 @@
+     public func loadVerifiedArtifact(
+         ref: String, sha256: String, installedPackageID: HanlinInstalledPackageID, generation: UInt64
+     ) throws -> Data {
++        try loadVerifiedArtifact(ref: ref, sha256: sha256,
++            installedPackageID: installedPackageID, generation: generation, maximumBytes: nil)
++    }
++
++    private func loadVerifiedArtifact(
++        ref: String, sha256: String, installedPackageID: HanlinInstalledPackageID,
++        generation: UInt64, maximumBytes: Int?
++    ) throws -> Data {
+         guard generation > 0, Self.isDigest(sha256),
+               ref == "Packages/\(installedPackageID.rawValue)/generations/\(generation)/artifacts/\(sha256)" else {
+             Self.recordDiagnostic(.init(
+@@ -802,7 +810,7 @@
+             ))
+             throw HanlinScriptExtensionStoreError.invalidArtifactReference
+         }
+-        let data = try readArtifactWithoutSymlinks(ref: ref)
++        let data = try readArtifactWithoutSymlinks(ref: ref, maximumBytes: maximumBytes)
+         guard Self.digest(data) == sha256 else {
+             Self.recordDiagnostic(.init(
+                 phase: .storeArtifact,
+@@ -932,7 +940,8 @@
+             do {
+                 let existing = try loadVerifiedArtifact(
+                     ref: ref, sha256: hash,
+-                    installedPackageID: identity.installedPackageID, generation: identity.generation)
++                    installedPackageID: identity.installedPackageID, generation: identity.generation,
++                    maximumBytes: data.count)
+                 guard existing == data else { throw HanlinScriptExtensionStoreError.integrityMismatch }
+                 // Validate accounting first, even when identical bytes already exist.
+                 // Reuse performs no write and is permitted under a reduced budget.
+@@ -965,7 +974,8 @@
+                 throw HanlinScriptExtensionStoreError.integrityMismatch
+             }
+             let stored = try loadVerifiedArtifact(ref: artifact.ref, sha256: artifact.sha256,
+-                installedPackageID: identity.installedPackageID, generation: identity.generation)
++                installedPackageID: identity.installedPackageID, generation: identity.generation,
++                maximumBytes: data.count)
+             guard stored == data else { throw HanlinScriptExtensionStoreError.integrityMismatch }
+             return url
+         }
+--- candidate01/Tests.swift
++++ candidate02/Tests.swift
+@@ -234,6 +234,43 @@
+         #expect(!FileManager.default.fileExists(atPath: rejectedURL.path))
+     }
+ 
++    @Test(arguments: [false, true])
++    func anOversizedExpectedArtifactFailsBeforeReadingOrChangingAccounting(alreadyCharged: Bool) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "bounded existing artifact read")
++        let expected = try request.encoded()
++        let url: URL
++        if alreadyCharged {
++            let file = try make(request, fixture, budget: .appIntent())
++            url = try #require(file.fileURL)
++        } else {
++            let stored = try fixture.store.storeArtifact(data: expected,
++                installedPackageID: fixture.identity.installedPackageID,
++                generation: fixture.identity.generation)
++            url = fixture.root.appending(path: stored.ref)
++        }
++        let accountingURLs = [markerURL(fixture), ledgerURL(fixture)]
++        let before = try accountingURLs.map { path -> Data? in
++            if FileManager.default.fileExists(atPath: path.path) { return try Data(contentsOf: path) }
++            return nil
++        }
++        let oversized = Data(repeating: 0x61, count: expected.count + 1)
++        try oversized.write(to: url, options: .atomic)
++        #expect(throws: HanlinScriptExtensionStoreError.artifactTooLarge) {
++            try make(request, fixture, budget: .appIntent())
++        }
++        let after = try accountingURLs.map { path -> Data? in
++            if FileManager.default.fileExists(atPath: path.path) { return try Data(contentsOf: path) }
++            return nil
++        }
++        #expect(after == before)
++        let retainedCorruptBytes = try Data(contentsOf: url)
++        #expect(retainedCorruptBytes == oversized)
++        #expect(try fixture.store.pendingCommands().isEmpty)
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++    }
++
+     @Test(arguments: ["ledger", "directory", "marker"])
+     func aPartiallyRemovedAccountingWitnessCannotResetAnExistingCharge(missing: String) throws {
+         let fixture = try Fixture()

@@ -1,0 +1,124 @@
+{
+  "at": "2026-12-08T01:56:30.552978+00:00",
+  "status": "SOURCE_AND_NONRAW_EVIDENCE_DIFF_CHECK_PASS_RAW_DIFF_CONTEXT_PRESERVED",
+  "wholeStagedDiffCheck": {
+    "argv": [
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "rc": 2,
+    "stdout": "Evidence/ShortcutsRequestBudget-20261208/candidate01-to02.diff:52: trailing whitespace.\n+ \nEvidence/ShortcutsRequestBudget-20261208/candidate01.diff:45: trailing whitespace.\n+ \nEvidence/ShortcutsRequestBudget-20261208/candidate01.diff:50: trailing whitespace.\n+ \nEvidence/ShortcutsRequestBudget-20261208/candidate01.diff:83: trailing whitespace.\n+ \nEvidence/ShortcutsRequestBudget-20261208/candidate01.diff:298: trailing whitespace.\n+ \nEvidence/ShortcutsRequestBudget-20261208/candidate02-to03.diff:38: trailing whitespace.\n+ \nEvidence/ShortcutsRequestBudget-20261208/candidate02.diff:45: trailing whitespace.\n+ \nEvidence/ShortcutsRequestBudget-20261208/candidate02.diff:48: trailing whitespace.\n+ \nEvidence/ShortcutsRequestBudget-20261208/candidate02.diff:74: trailing whitespace.\n+ \nEvidence/ShortcutsRequestBudget-20261208/candidate02.diff:107: trailing whitespace.\n+ \nEvidence/ShortcutsRequestBudget-20261208/candidate02.diff:324: trailing whitespace.\n+ \nEvidence/ShortcutsRequestBudget-20261208/candidate03.diff:45: trailing whitespace.\n+ \nEvidence/ShortcutsRequestBudget-20261208/candidate03.diff:82: trailing whitespace.\n+ \nEvidence/ShortcutsRequestBudget-20261208/candidate03.diff:108: trailing whitespace.\n+ \nEvidence/ShortcutsRequestBudget-20261208/candidate03.diff:141: trailing whitespace.\n+ \nEvidence/ShortcutsRequestBudget-20261208/candidate03.diff:359: trailing whitespace.\n+ \n",
+    "stderr": ""
+  },
+  "rawBlankContextRows": [
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate01-to02.diff",
+      "line": 52,
+      "rawContext": "single space, empty unchanged context line"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate01.diff",
+      "line": 45,
+      "rawContext": "single space, empty unchanged context line"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate01.diff",
+      "line": 50,
+      "rawContext": "single space, empty unchanged context line"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate01.diff",
+      "line": 83,
+      "rawContext": "single space, empty unchanged context line"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate01.diff",
+      "line": 298,
+      "rawContext": "single space, empty unchanged context line"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate02-to03.diff",
+      "line": 38,
+      "rawContext": "single space, empty unchanged context line"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate02.diff",
+      "line": 45,
+      "rawContext": "single space, empty unchanged context line"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate02.diff",
+      "line": 48,
+      "rawContext": "single space, empty unchanged context line"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate02.diff",
+      "line": 74,
+      "rawContext": "single space, empty unchanged context line"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate02.diff",
+      "line": 107,
+      "rawContext": "single space, empty unchanged context line"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate02.diff",
+      "line": 324,
+      "rawContext": "single space, empty unchanged context line"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate03.diff",
+      "line": 45,
+      "rawContext": "single space, empty unchanged context line"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate03.diff",
+      "line": 82,
+      "rawContext": "single space, empty unchanged context line"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate03.diff",
+      "line": 108,
+      "rawContext": "single space, empty unchanged context line"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate03.diff",
+      "line": 141,
+      "rawContext": "single space, empty unchanged context line"
+    },
+    {
+      "path": "Evidence/ShortcutsRequestBudget-20261208/candidate03.diff",
+      "line": 359,
+      "rawContext": "single space, empty unchanged context line"
+    }
+  ],
+  "sourceAndNonRawDiffCheck": {
+    "argv": [
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      "Evidence/ShortcutsRequestBudget-20261208/FINAL-SOURCE-REVIEW.json",
+      "Evidence/ShortcutsRequestBudget-20261208/PEER-REVIEW-01.json",
+      "Evidence/ShortcutsRequestBudget-20261208/PEER-REVIEW-02.json",
+      "Evidence/ShortcutsRequestBudget-20261208/PEER-REVIEW-03.json",
+      "Evidence/ShortcutsRequestBudget-20261208/PROPOSAL.json",
+      "Evidence/ShortcutsRequestBudget-20261208/PROPOSAL02.json",
+      "Evidence/ShortcutsRequestBudget-20261208/PROPOSAL03.json",
+      "Evidence/ShortcutsRequestBudget-20261208/README.candidate01.md",
+      "Evidence/ShortcutsRequestBudget-20261208/README.candidate02.md",
+      "Evidence/ShortcutsRequestBudget-20261208/README.md",
+      "Evidence/ShortcutsRequestBudget-20261208/SOURCE-CALL-PATH-03.json",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedRequestStorageBudget.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
+      "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift"
+    ],
+    "rc": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "native": "NOT_RUN",
+  "note": "Raw .diff evidence is retained byte-for-byte; only its blank unchanged context rows trigger git whitespace diagnostics when the diff itself is added as a file. No source whitespace exemption or test assertion change."
+}

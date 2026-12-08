@@ -1,0 +1,53 @@
+{
+  "owner": "/root/miniapps_share",
+  "reviewer": "/root/shortcuts_source",
+  "base": "09b326075545662d86cc073724fe221a4af9f368",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "status": "NO_BLOCKING_SOURCE_FINDING_IN_CANDIDATE03_DELTA",
+  "proposalSHA256": "9c905f45f9850caf04a679c72a653cd091e23c79e78173f54be71fe4ffffed76",
+  "deltaSHA256": "716e077a83f686aaa64af797744d6f81b1ef83fe9b1f0047e29b9d7347843118",
+  "sourceCallPathSHA256": "69cf1be2ed1ac1050c5ec65277fa7596063961661888772df3ea6f83344a62f7",
+  "files": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "bytes": 71525,
+      "sha256": "3022664559ba7ac7bc8309117d634121619ff0fb7376cdc86e00244409dc7b31"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedRequestStorageBudget.swift",
+      "bytes": 1255,
+      "sha256": "a2fbadb5dc23ff1840a7ebe54d698e2c0e760963d20945d5e09752421b33f2e7"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
+      "bytes": 1760,
+      "sha256": "4f0cfd63d673ceaf85e24e6c8b8dddeadff4fcd0f045d35fe654dee0b2b9aeb0"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift",
+      "bytes": 25095,
+      "sha256": "a9def36726e9033db03c3b12d8f072d8461ddd300902882fb6a07f40d2fc94f8"
+    }
+  ],
+  "reviewScope": "Complete candidate02-to03 diff; original writer branch and prepared caller; exact candidate4 source hashes; independent byte reconstruction of legacy nil-limit public writer and verifier against af437.",
+  "findings": [
+    "Prepared caller now forwards data.count to its private original writer, as it already does to both verification reads.",
+    "If an expected-ref artifact appears between missing-check and storeArtifact, the prepared writer's existing-file branch uses the same descriptor-based nofollow bounded reader before digest verification.",
+    "Public storeArtifact and loadVerifiedArtifact wrappers pass nil, preserving their original API and nil-limit behavior.",
+    "Original two oversized-prepared tests retain artifactTooLarge and metadata/content oracles; new public-writer assertion checks original integrityMismatch behavior on the same corrupt file."
+  ],
+  "limits": [
+    "This is source-path qualification; no deterministic interleaving/race injection was executed or added.",
+    "14 authored methods/27 expanded cases remain NOT_RUN; prior af437 native11 is separate.",
+    "All original quota limits and assumptions from review01 remain: scoped admitted artifacts, no whole-store cap, no automatic purge/refund, all-witness external removal not detectable, process-crash/power-loss execution not claimed."
+  ],
+  "newNativeRuns": 0,
+  "independentLegacyNilReconstruction": {
+    "originalCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+    "writerBodyByteIdentical": true,
+    "verifierBodyByteIdentical": true,
+    "writerBodySHA256": "62e991640fd342d885ec195183092552693c502740ae85ea01a2cf87879851bf",
+    "verifierBodySHA256": "142df0a682f5581f4ffabbace45ec616f3901adafffbc706d3f9a551445359de"
+  },
+  "atUTC": "2026-12-08T01:55:11.177932+00:00"
+}

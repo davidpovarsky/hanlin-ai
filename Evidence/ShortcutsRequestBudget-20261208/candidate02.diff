@@ -1,0 +1,818 @@
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedRequestStorageBudget.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedRequestStorageBudget.swift
+new file mode 100644
+index 00000000000..2863ec07469
+--- /dev/null
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedRequestStorageBudget.swift
+@@ -0,0 +1,26 @@
++import Foundation
++import HanlinPlatformContracts
++import HanlinScriptContracts
++
++/// Admission limits for new prepared-request artifacts belonging to one
++/// installed package, across its generations. Existing verified artifacts and
++/// generic storeArtifact publishers are outside this growth accounting.
++public struct HanlinPreparedRequestStorageBudget: Hashable, Sendable {
++    public let maximumStorageBytes: Int64
++    public let maximumArtifacts: Int
++
++    public init(maximumStorageBytes: Int64, maximumArtifacts: Int = HanlinValueLimits.canonical.maximumObjectMembers) throws {
++        guard maximumStorageBytes >= 0, maximumArtifacts >= 0,
++              maximumArtifacts <= HanlinValueLimits.canonical.maximumObjectMembers else {
++            throw HanlinScriptExtensionStoreError.invalidPreparedRequestBudget
++        }
++        self.maximumStorageBytes = maximumStorageBytes
++        self.maximumArtifacts = maximumArtifacts
++    }
++
++    /// The original App Intent policy supplies the byte budget. The reservation
++    /// map uses the original canonical JSON object-member bound.
++    public static func appIntent() throws -> Self {
++        try Self(maximumStorageBytes: HanlinScriptExecutionPolicy.standard(for: .appIntent).maximumStorageBytes)
++    }
++}
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift
+index 476381c9157..0b268e2e578 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift
+@@ -18,6 +18,9 @@ public enum HanlinScriptExtensionStoreError: Error, Equatable, Sendable {
+     case artifactTooLarge
+     case storageBusy
+     case invalidCommit
++    case invalidPreparedRequestBudget
++    case invalidPreparedRequestAccounting
++    case preparedRequestBudgetExceeded
+ }
+ 
+ private final class HanlinWidgetDiagnosticBuffer: @unchecked Sendable {
+@@ -768,6 +771,14 @@ public struct HanlinScriptExtensionStore: Sendable {
+ 
+     public func loadVerifiedArtifact(
+         ref: String, sha256: String, installedPackageID: HanlinInstalledPackageID, generation: UInt64
++    ) throws -> Data {
++        try loadVerifiedArtifact(ref: ref, sha256: sha256,
++            installedPackageID: installedPackageID, generation: generation, maximumBytes: nil)
++    }
++
++    private func loadVerifiedArtifact(
++        ref: String, sha256: String, installedPackageID: HanlinInstalledPackageID,
++        generation: UInt64, maximumBytes: Int?
+     ) throws -> Data {
+         guard generation > 0, Self.isDigest(sha256),
+               ref == "Packages/\(installedPackageID.rawValue)/generations/\(generation)/artifacts/\(sha256)" else {
+@@ -799,7 +810,7 @@ public struct HanlinScriptExtensionStore: Sendable {
+             ))
+             throw HanlinScriptExtensionStoreError.invalidArtifactReference
+         }
+-        let data = try readArtifactWithoutSymlinks(ref: ref)
++        let data = try readArtifactWithoutSymlinks(ref: ref, maximumBytes: maximumBytes)
+         guard Self.digest(data) == sha256 else {
+             Self.recordDiagnostic(.init(
+                 phase: .storeArtifact,
+@@ -814,7 +825,7 @@ public struct HanlinScriptExtensionStore: Sendable {
+         return data
+     }
+ 
+-    private func readArtifactWithoutSymlinks(ref: String) throws -> Data {
++    private func readArtifactWithoutSymlinks(ref: String, maximumBytes: Int? = nil) throws -> Data {
+ #if canImport(Darwin)
+         var descriptors: [Int32] = []
+         defer { descriptors.reversed().forEach { _ = Darwin.close($0) } }
+@@ -864,6 +875,23 @@ public struct HanlinScriptExtensionStore: Sendable {
+         guard fstat(descriptor, &info) == 0, info.st_mode & S_IFMT == S_IFREG,
+               info.st_size >= 0 else { throw HanlinScriptExtensionStoreError.invalidArtifactReference }
+         let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: false)
++        if let maximumBytes {
++            guard maximumBytes >= 0, maximumBytes < Int.max,
++                  info.st_size <= Int64(maximumBytes) else {
++                throw HanlinScriptExtensionStoreError.artifactTooLarge
++            }
++            var data = Data()
++            while data.count <= maximumBytes {
++                let remaining = maximumBytes + 1 - data.count
++                guard let chunk = try handle.read(upToCount: min(65_536, remaining)),
++                      !chunk.isEmpty else { return data }
++                data.append(chunk)
++                guard data.count <= maximumBytes else {
++                    throw HanlinScriptExtensionStoreError.artifactTooLarge
++                }
++            }
++            throw HanlinScriptExtensionStoreError.artifactTooLarge
++        }
+         return try handle.readToEnd() ?? Data()
+ #else
+         throw HanlinScriptExtensionStoreError.appGroupUnavailable
+@@ -879,6 +907,212 @@ public struct HanlinScriptExtensionStore: Sendable {
+         return try loadArtifact(ref: relativePath)
+     }
+ 
++    /// Materializes one prepared-request artifact using this store's original
++    /// content-addressed writer and cross-process transaction lock.
++    ///
++    /// Reservations cover only new unique artifacts admitted by this API, per
++    /// installed package across generations. Generic artifact publishers and
++    /// verified artifacts predating admission are not charged. A successful
++    /// reservation is never refunded after a write failure or cancellation.
++    /// This bounds admitted growth; it neither deletes nor erases stored input.
++    func materializePreparedRequestArtifact(
++        data: Data,
++        identity: HanlinScriptExtensionIdentity,
++        budget: HanlinPreparedRequestStorageBudget
++    ) throws -> URL {
++        try Task.checkCancellation()
++        guard !data.isEmpty, identity.generation > 0 else {
++            throw HanlinScriptExtensionStoreError.invalidArtifactReference
++        }
++        let byteCount = Int64(data.count)
++        let hash = Self.digest(data)
++        let ref = "Packages/\(identity.installedPackageID.rawValue)/generations/\(identity.generation)/artifacts/\(hash)"
++        let url = root.appending(path: ref, directoryHint: .notDirectory)
++
++        return try withLock {
++            try Task.checkCancellation()
++            var reservations = try preparedRequestReservations(for: identity.installedPackageID)
++            let total = try checkedPreparedRequestBytes(reservations, installedPackageID: identity.installedPackageID)
++            if let reserved = reservations.artifacts[ref], reserved != byteCount {
++                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++            }
++
++            do {
++                let existing = try loadVerifiedArtifact(
++                    ref: ref, sha256: hash,
++                    installedPackageID: identity.installedPackageID, generation: identity.generation,
++                    maximumBytes: data.count)
++                guard existing == data else { throw HanlinScriptExtensionStoreError.integrityMismatch }
++                // Validate accounting first, even when identical bytes already exist.
++                // Reuse performs no write and is permitted under a reduced budget.
++                return url
++            } catch HanlinScriptExtensionStoreError.artifactMissing {
++                // Only an actually missing artifact can request new materialization.
++            }
++
++            if reservations.artifacts[ref] == nil {
++                let next = total.addingReportingOverflow(byteCount)
++                guard !next.overflow, next.partialValue <= budget.maximumStorageBytes,
++                      reservations.artifacts.count < budget.maximumArtifacts else {
++                    throw HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded
++                }
++                reservations.artifacts[ref] = byteCount
++                try writePreparedRequestReservations(reservations, installedPackageID: identity.installedPackageID)
++            } else {
++                // A previous process may have stopped after reserving these exact
++                // bytes. The persisted charge remains; retry never double-charges.
++                guard total <= budget.maximumStorageBytes,
++                      reservations.artifacts.count <= budget.maximumArtifacts else {
++                    throw HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded
++                }
++            }
++
++            try Task.checkCancellation()
++            let artifact = try storeArtifact(data: data,
++                installedPackageID: identity.installedPackageID, generation: identity.generation)
++            guard artifact.ref.utf8.elementsEqual(ref.utf8), artifact.sha256 == hash else {
++                throw HanlinScriptExtensionStoreError.integrityMismatch
++            }
++            let stored = try loadVerifiedArtifact(ref: artifact.ref, sha256: artifact.sha256,
++                installedPackageID: identity.installedPackageID, generation: identity.generation,
++                maximumBytes: data.count)
++            guard stored == data else { throw HanlinScriptExtensionStoreError.integrityMismatch }
++            return url
++        }
++    }
++
++    private struct PreparedRequestReservations: Codable {
++        let schemaVersion: UInt32
++        var artifacts: [String: Int64]
++    }
++
++    private struct PreparedRequestAdmissionMarker: Codable {
++        let schemaVersion: UInt32
++    }
++
++    private func preparedRequestAdmissionMarkerReference(for installedPackageID: HanlinInstalledPackageID) -> String {
++        "Packages/\(installedPackageID.rawValue)/prepared-share-admission-v1.json"
++    }
++
++    private func preparedRequestAdmissionDirectory(for installedPackageID: HanlinInstalledPackageID) -> URL {
++        root.appending(path: "Packages/\(installedPackageID.rawValue)/PreparedShareAdmission",
++                       directoryHint: .isDirectory)
++    }
++
++    private func preparedRequestReservations(for installedPackageID: HanlinInstalledPackageID) throws -> PreparedRequestReservations {
++        let directory = preparedRequestAdmissionDirectory(for: installedPackageID)
++        try rejectSymlinks(to: directory, phase: .storeLoad)
++        let markerRef = preparedRequestAdmissionMarkerReference(for: installedPackageID)
++        let markerURL = root.appending(path: markerRef, directoryHint: .notDirectory)
++        try rejectSymlinks(to: markerURL, phase: .storeLoad)
++        var isDirectory: ObjCBool = false
++        let hasDirectory = FileManager.default.fileExists(
++            atPath: directory.path(percentEncoded: false), isDirectory: &isDirectory)
++        let hasMarker = FileManager.default.fileExists(atPath: markerURL.path(percentEncoded: false))
++        if !hasDirectory && !hasMarker {
++            // Requires preservation of the original package's accounting metadata.
++            // Deleting BOTH witnesses externally is indistinguishable from first use.
++            return .init(schemaVersion: 1, artifacts: [:])
++        }
++        guard hasDirectory, hasMarker, isDirectory.boolValue else {
++            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++        }
++        let expectedMarker = try Self.encoded(PreparedRequestAdmissionMarker(schemaVersion: 1))
++        do {
++            let actualMarker = try readArtifactWithoutSymlinks(ref: markerRef, maximumBytes: expectedMarker.count)
++            guard actualMarker == expectedMarker else {
++                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++            }
++        } catch HanlinScriptExtensionStoreError.artifactTooLarge {
++            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++        }
++        let relative = "Packages/\(installedPackageID.rawValue)/PreparedShareAdmission/reservations-v1.json"
++        let url = root.appending(path: relative, directoryHint: .notDirectory)
++        try rejectSymlinks(to: url, phase: .storeLoad)
++        guard FileManager.default.fileExists(atPath: url.path(percentEncoded: false)) else {
++            // A directory without its ledger may be an interrupted initialization
++            // or a removed ledger. Never silently reset previously reserved bytes.
++            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++        }
++
++        let data: Data
++        do {
++            data = try readArtifactWithoutSymlinks(
++                ref: relative, maximumBytes: HanlinValueLimits.canonical.maximumPayloadBytes)
++        } catch HanlinScriptExtensionStoreError.artifactTooLarge {
++            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++        }
++        do {
++            let value = try Self.decoded(PreparedRequestReservations.self, from: data)
++            // The original sorted-key encoder is the only ledger writer.
++            // Reject duplicate keys, unknown fields, or noncanonical rewrites.
++            guard try Self.encoded(value) == data else {
++                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++            }
++            _ = try checkedPreparedRequestBytes(value, installedPackageID: installedPackageID)
++            return value
++        } catch {
++            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++        }
++    }
++
++    private func checkedPreparedRequestBytes(
++        _ value: PreparedRequestReservations,
++        installedPackageID: HanlinInstalledPackageID
++    ) throws -> Int64 {
++        guard value.schemaVersion == 1,
++              value.artifacts.count <= HanlinValueLimits.canonical.maximumObjectMembers else {
++            throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++        }
++        var total: Int64 = 0
++        for (ref, bytes) in value.artifacts {
++            let parts = ref.split(separator: "/", omittingEmptySubsequences: false)
++            guard parts.count == 6, let generation = UInt64(parts[3]), generation > 0,
++                  Self.isDigest(String(parts[5])), bytes > 0 else {
++                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++            }
++            let expected = "Packages/\(installedPackageID.rawValue)/generations/\(generation)/artifacts/\(parts[5])"
++            guard ref.utf8.elementsEqual(expected.utf8) else {
++                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++            }
++            let next = total.addingReportingOverflow(bytes)
++            guard !next.overflow else {
++                throw HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting
++            }
++            total = next.partialValue
++        }
++        return total
++    }
++
++    private func writePreparedRequestReservations(
++        _ value: PreparedRequestReservations,
++        installedPackageID: HanlinInstalledPackageID
++    ) throws {
++        _ = try checkedPreparedRequestBytes(value, installedPackageID: installedPackageID)
++        let data = try Self.encoded(value)
++        guard data.count <= HanlinValueLimits.canonical.maximumPayloadBytes else {
++            throw HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded
++        }
++        let directory = preparedRequestAdmissionDirectory(for: installedPackageID)
++        let url = directory.appending(path: "reservations-v1.json", directoryHint: .notDirectory)
++        let markerURL = root.appending(path: preparedRequestAdmissionMarkerReference(for: installedPackageID),
++                                       directoryHint: .notDirectory)
++        try rejectSymlinks(to: markerURL, phase: .storeSave)
++        try rejectSymlinks(to: url, phase: .storeSave)
++        if !FileManager.default.fileExists(atPath: markerURL.path(percentEncoded: false)) {
++            try FileManager.default.createDirectory(at: directory.deletingLastPathComponent(),
++                                                   withIntermediateDirectories: true)
++            try rejectSymlinks(to: markerURL, phase: .storeSave)
++            let marker = try Self.encoded(PreparedRequestAdmissionMarker(schemaVersion: 1))
++            try marker.write(to: markerURL, options: Self.writeOptions)
++        }
++        // A crash after the marker commits leaves a deliberate fail-closed state
++        // until a future explicit host reconciliation; no automatic reset or purge.
++        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
++        try rejectSymlinks(to: url, phase: .storeSave)
++        try data.write(to: url, options: Self.writeOptions)
++    }
++
+     public func materializeResources(_ files: [String: Data], identity: HanlinScriptExtensionIdentity) throws -> [String: URL] {
+         var result: [String: URL] = [:]
+         for (name, data) in files {
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift
+index 6013f983b2c..950a58155bf 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift
+@@ -3,30 +3,37 @@ import Foundation
+ import HanlinPlatformContracts
+ import UniformTypeIdentifiers
+ 
+-/// A Share request backed by the original, verified generation artifact store.
+-/// Its public filename and JSON wire contract match the existing in-memory file.
++/// Uses the original verified artifact store so the returned file remains
++/// available after App Intents has released its in-memory result.
+ public enum HanlinSharedMiniAppRequestFile {
+     public nonisolated static func make(
+         _ request: HanlinSharedMiniAppRequest,
+         store: HanlinScriptExtensionStore,
+         now: Date = .now,
+         limits: HanlinValueLimits = .canonical
++    ) throws -> IntentFile {
++        try Task.checkCancellation()
++        return try make(request, store: store, now: now, limits: limits,
++                        storageBudget: .appIntent())
++    }
++
++    /// A host may explicitly choose a prepared-request admission budget.
++    /// The budget covers this installed package across generations; it is not
++    /// a quota for all generic artifacts or a promise of eventual input erasure.
++    public nonisolated static func make(
++        _ request: HanlinSharedMiniAppRequest,
++        store: HanlinScriptExtensionStore,
++        now: Date = .now,
++        limits: HanlinValueLimits = .canonical,
++        storageBudget: HanlinPreparedRequestStorageBudget
+     ) throws -> IntentFile {
+         try Task.checkCancellation()
+         _ = try request.validatedPresentation(in: store, now: now, limits: limits)
+         let bytes = try request.encoded(limits: limits)
+-        let resources = try store.materializeResources(
+-            [HanlinSharedMiniAppRequest.filename: bytes],
+-            identity: request.command.invocation.identity)
+-        guard let url = resources[HanlinSharedMiniAppRequest.filename] else {
+-            throw HanlinScriptExtensionStoreError.artifactMissing
+-        }
++        let url = try store.materializePreparedRequestArtifact(
++            data: bytes, identity: request.command.invocation.identity, budget: storageBudget)
+         try Task.checkCancellation()
+-        var file = IntentFile(fileURL: url,
+-                              filename: HanlinSharedMiniAppRequest.filename,
+-                              type: .json)
+-        // The immutable artifact belongs to the original generation store, not
+-        // to one IntentFile's lifetime. No queue entry or receipt is created.
++        var file = IntentFile(fileURL: url, filename: HanlinSharedMiniAppRequest.filename, type: .json)
+         file.removedOnCompletion = false
+         return file
+     }
+diff --git a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift
+new file mode 100644
+index 00000000000..1e505b6439d
+--- /dev/null
++++ b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift
+@@ -0,0 +1,441 @@
++import AppIntents
++import CryptoKit
++import Darwin
++import Foundation
++import HanlinPlatformContracts
++import HanlinScriptContracts
++@testable import HanlinScriptExtensions
++import Testing
++
++@Suite("Original prepared-request artifact admission budget")
++struct HanlinPreparedRequestStorageBudgetTests {
++    private typealias Fixture = HanlinSharedMiniAppRequestTests.Fixture
++
++    @Test func defaultsComeFromTheOriginalAppIntentAndCanonicalMapPolicies() throws {
++        let budget = try HanlinPreparedRequestStorageBudget.appIntent()
++        let policy = try HanlinScriptExecutionPolicy.standard(for: .appIntent)
++        #expect(budget.maximumStorageBytes == policy.maximumStorageBytes)
++        #expect(budget.maximumStorageBytes == 1_048_576)
++        #expect(budget.maximumArtifacts == HanlinValueLimits.canonical.maximumObjectMembers)
++        #expect(budget.maximumArtifacts == 4_096)
++    }
++
++    @Test(arguments: ["negativeBytes", "negativeCount", "tooManyMembers"])
++    func invalidHostBudgetsAreRejected(reason: String) {
++        let bytes: Int64 = reason == "negativeBytes" ? -1 : 1
++        let count = reason == "negativeCount" ? -1 :
++            (reason == "tooManyMembers" ? HanlinValueLimits.canonical.maximumObjectMembers + 1 : 1)
++        #expect(throws: HanlinScriptExtensionStoreError.invalidPreparedRequestBudget) {
++            try HanlinPreparedRequestStorageBudget(maximumStorageBytes: bytes, maximumArtifacts: count)
++        }
++    }
++
++    @Test func independentStoreInstancesKeepOneChargeAndRejectNewGrowthWithoutTouchingGenericArtifacts() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let first = try fixture.request(text: "first request")
++        let bytes = try first.encoded()
++        let budget = try HanlinPreparedRequestStorageBudget(maximumStorageBytes: Int64(bytes.count), maximumArtifacts: 1)
++        let file = try make(first, fixture, budget: budget)
++        let url = try #require(file.fileURL)
++        let beforeLedger = try Data(contentsOf: ledgerURL(fixture))
++        let genericRef = try fixture.store.storeArtifact(data: Data("unrelated original program resource".utf8),
++            installedPackageID: fixture.identity.installedPackageID, generation: fixture.identity.generation)
++        let genericBytes = try fixture.store.loadVerifiedArtifact(ref: genericRef.ref, sha256: genericRef.sha256,
++            installedPackageID: fixture.identity.installedPackageID, generation: fixture.identity.generation)
++
++        let reopened = HanlinScriptExtensionStore(root: fixture.root)
++        let reuse = try HanlinSharedMiniAppRequestFile.make(first, store: reopened, now: fixture.now,
++            storageBudget: .init(maximumStorageBytes: 0, maximumArtifacts: 0))
++        #expect(reuse.fileURL == url)
++        let next = try fixture.request(text: "new request")
++        #expect(throws: HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded) {
++            try HanlinSharedMiniAppRequestFile.make(next, store: reopened, now: fixture.now, storageBudget: budget)
++        }
++        #expect(try Data(contentsOf: url) == bytes)
++        #expect(try Data(contentsOf: ledgerURL(fixture)) == beforeLedger)
++        let map = try reservations(fixture)
++        let firstReference = try reference(first, fixture)
++        #expect(map == [firstReference: Int64(bytes.count)])
++        let genericAfter = try reopened.loadVerifiedArtifact(ref: genericRef.ref, sha256: genericRef.sha256,
++            installedPackageID: fixture.identity.installedPackageID, generation: fixture.identity.generation)
++        #expect(genericAfter == genericBytes)
++        let nextURL = try artifactURL(next, fixture)
++        #expect(!FileManager.default.fileExists(atPath: nextURL.path))
++        #expect(try reopened.pendingCommands().isEmpty)
++        #expect(try reopened.receipt(for: first.invocationID) == nil)
++        #expect(try reopened.receipt(for: next.invocationID) == nil)
++    }
++
++    @Test func concurrentNewRequestsCannotBothSpendTheLastAdmission() async throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let requests = try [fixture.request(text: "one"), fixture.request(text: "two")]
++        let sizes = try requests.map { try $0.encoded().count }
++        let budget = try HanlinPreparedRequestStorageBudget(maximumStorageBytes: Int64(try #require(sizes.max())), maximumArtifacts: 1)
++        let root = fixture.root
++        let now = fixture.now
++        let gate = PairGate()
++        let outcomes = try await withThrowingTaskGroup(of: Outcome.self) { group in
++            for request in requests {
++                group.addTask {
++                    await gate.arrive()
++                    let store = HanlinScriptExtensionStore(root: root)
++                    do {
++                        let file = try HanlinSharedMiniAppRequestFile.make(request, store: store, now: now, storageBudget: budget)
++                        return .admitted(request.invocationID, try #require(file.fileURL))
++                    } catch let error as HanlinScriptExtensionStoreError {
++                        return .rejected(request.invocationID, error)
++                    }
++                }
++            }
++            var outcomes: [Outcome] = []
++            for try await outcome in group { outcomes.append(outcome) }
++            return outcomes
++        }
++        var accepted = 0
++        var rejected = 0
++        for outcome in outcomes {
++            switch outcome {
++            case let .admitted(id, url):
++                accepted += 1
++                let request = try #require(requests.first { $0.invocationID == id })
++                let expected = try request.encoded()
++                let actual = try Data(contentsOf: url)
++                #expect(actual == expected)
++            case let .rejected(id, error):
++                rejected += 1
++                #expect(error == .preparedRequestBudgetExceeded)
++                let request = try #require(requests.first { $0.invocationID == id })
++                let rejectedURL = try artifactURL(request, fixture)
++                #expect(!FileManager.default.fileExists(atPath: rejectedURL.path))
++            }
++        }
++        #expect(accepted == 1 && rejected == 1)
++        #expect(try reservations(fixture).count == 1)
++        #expect(try fixture.store.pendingCommands().isEmpty)
++    }
++
++    @Test func concurrentIdenticalBytesAreMaterializedOnceAcrossStoreInstances() async throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "same immutable request")
++        let bytes = try request.encoded()
++        let budget = try HanlinPreparedRequestStorageBudget(maximumStorageBytes: Int64(bytes.count), maximumArtifacts: 1)
++        let root = fixture.root
++        let now = fixture.now
++        let gate = PairGate()
++        let urls = try await withThrowingTaskGroup(of: URL.self) { group in
++            for _ in 0..<2 {
++                group.addTask {
++                    await gate.arrive()
++                    let file = try HanlinSharedMiniAppRequestFile.make(request,
++                        store: HanlinScriptExtensionStore(root: root), now: now, storageBudget: budget)
++                    return try #require(file.fileURL)
++                }
++            }
++            var urls: [URL] = []
++            for try await url in group { urls.append(url) }
++            return urls
++        }
++        #expect(urls.count == 2 && urls[0] == urls[1])
++        #expect(try Data(contentsOf: urls[0]) == bytes)
++        let expectedReference = try reference(request, fixture)
++        #expect(try reservations(fixture) == [expectedReference: Int64(bytes.count)])
++    }
++
++    @Test func aVerifiedLegacyArtifactIsFreeWithoutCreatingAccountingMetadata() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "existing before prepared admission")
++        let bytes = try request.encoded()
++        let legacy = try fixture.store.materializeResources(
++            [HanlinSharedMiniAppRequest.filename: bytes], identity: fixture.identity)
++        let file = try make(request, fixture,
++            budget: .init(maximumStorageBytes: 0, maximumArtifacts: 0))
++        #expect(file.fileURL == legacy[HanlinSharedMiniAppRequest.filename])
++        #expect(!FileManager.default.fileExists(atPath: ledgerURL(fixture).deletingLastPathComponent().path))
++        #expect(!FileManager.default.fileExists(atPath: markerURL(fixture).path))
++        #expect(try fixture.store.pendingCommands().isEmpty)
++    }
++
++    @Test func changingGenerationDoesNotResetTheInstalledPackageBudget() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let first = try fixture.request(text: "generation one")
++        let bytes = try first.encoded()
++        let budget = try HanlinPreparedRequestStorageBudget(maximumStorageBytes: Int64(bytes.count), maximumArtifacts: 1)
++        let original = try #require(make(first, fixture, budget: budget).fileURL)
++        let before = try Data(contentsOf: ledgerURL(fixture))
++        try fixture.publish(generation: 2)
++        let identity = HanlinScriptExtensionIdentity(installedPackageID: fixture.identity.installedPackageID,
++            packageID: fixture.identity.packageID, generation: 2, entrypointID: fixture.identity.entrypointID)
++        let second = try HanlinSharedMiniAppRequest.prepare(identity: identity, actionID: Fixture.actionID,
++            inputText: "generation two", store: fixture.store, now: fixture.now,
++            expiresAt: fixture.now.addingTimeInterval(600))
++        #expect(throws: HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded) {
++            try make(second, fixture, budget: budget)
++        }
++        #expect(try Data(contentsOf: ledgerURL(fixture)) == before)
++        #expect(try Data(contentsOf: original) == bytes)
++        #expect(try fixture.store.receipt(for: second.invocationID) == nil)
++    }
++
++    @Test func anotherInstalledPackageHasItsOwnPreparedAdmissionBudget() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let first = try fixture.request(text: "first installation")
++        let firstBytes = try first.encoded()
++        _ = try make(first, fixture,
++            budget: .init(maximumStorageBytes: Int64(firstBytes.count), maximumArtifacts: 1))
++        let firstLedger = try Data(contentsOf: ledgerURL(fixture))
++
++        let identity = HanlinScriptExtensionIdentity(
++            installedPackageID: try .init(validating: "installed.second-budget"),
++            packageID: try .init(validating: "package.second-budget"),
++            generation: 1, entrypointID: fixture.identity.entrypointID)
++        let artifact = try fixture.store.storeArtifact(data: fixture.programData,
++            installedPackageID: identity.installedPackageID, generation: identity.generation)
++        try fixture.store.save(.init(schemaVersion: 2, generatedAt: fixture.now,
++            intentEntities: [.init(identity: identity, id: Fixture.actionID, displayName: "Second installed fixture",
++                appID: try .init(validating: "app.second-budget"),
++                nativePresentation: .init(engine: .expo, programRef: artifact.ref, programSHA256: artifact.sha256))]))
++        let second = try HanlinSharedMiniAppRequest.prepare(identity: identity, actionID: Fixture.actionID,
++            inputText: "second installation", store: fixture.store, now: fixture.now,
++            expiresAt: fixture.now.addingTimeInterval(600))
++        let secondBytes = try second.encoded()
++        let file = try make(second, fixture,
++            budget: .init(maximumStorageBytes: Int64(secondBytes.count), maximumArtifacts: 1))
++        let url = try #require(file.fileURL)
++        #expect(try Data(contentsOf: url) == secondBytes)
++        #expect(try Data(contentsOf: ledgerURL(fixture)) == firstLedger)
++        let secondLedger = fixture.root.appending(
++            path: "Packages/\(identity.installedPackageID.rawValue)/PreparedShareAdmission/reservations-v1.json")
++        let raw = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: secondLedger)) as? [String: Any])
++        let map = try #require(raw["artifacts"] as? [String: NSNumber])
++        let ref = try reference(second, fixture)
++        #expect(map.count == 1 && map[ref]?.int64Value == Int64(secondBytes.count))
++        #expect(try fixture.store.pendingCommands().isEmpty)
++    }
++
++    @Test func theCountLimitCanRejectGrowthBeforeTheByteLimit() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let first = try fixture.request(text: "count one")
++        let second = try fixture.request(text: "count two")
++        let budget = try HanlinPreparedRequestStorageBudget(maximumStorageBytes: 1_048_576, maximumArtifacts: 1)
++        _ = try make(first, fixture, budget: budget)
++        let before = try Data(contentsOf: ledgerURL(fixture))
++        #expect(throws: HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded) {
++            try make(second, fixture, budget: budget)
++        }
++        #expect(try Data(contentsOf: ledgerURL(fixture)) == before)
++        let rejectedURL = try artifactURL(second, fixture)
++        #expect(!FileManager.default.fileExists(atPath: rejectedURL.path))
++    }
++
++    @Test(arguments: [false, true])
++    func anOversizedExpectedArtifactFailsBeforeReadingOrChangingAccounting(alreadyCharged: Bool) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "bounded existing artifact read")
++        let expected = try request.encoded()
++        let url: URL
++        if alreadyCharged {
++            let file = try make(request, fixture, budget: .appIntent())
++            url = try #require(file.fileURL)
++        } else {
++            let stored = try fixture.store.storeArtifact(data: expected,
++                installedPackageID: fixture.identity.installedPackageID,
++                generation: fixture.identity.generation)
++            url = fixture.root.appending(path: stored.ref)
++        }
++        let accountingURLs = [markerURL(fixture), ledgerURL(fixture)]
++        let before = try accountingURLs.map { path -> Data? in
++            if FileManager.default.fileExists(atPath: path.path) { return try Data(contentsOf: path) }
++            return nil
++        }
++        let oversized = Data(repeating: 0x61, count: expected.count + 1)
++        try oversized.write(to: url, options: .atomic)
++        #expect(throws: HanlinScriptExtensionStoreError.artifactTooLarge) {
++            try make(request, fixture, budget: .appIntent())
++        }
++        let after = try accountingURLs.map { path -> Data? in
++            if FileManager.default.fileExists(atPath: path.path) { return try Data(contentsOf: path) }
++            return nil
++        }
++        #expect(after == before)
++        let retainedCorruptBytes = try Data(contentsOf: url)
++        #expect(retainedCorruptBytes == oversized)
++        #expect(try fixture.store.pendingCommands().isEmpty)
++        #expect(try fixture.store.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test(arguments: ["ledger", "directory", "marker"])
++    func aPartiallyRemovedAccountingWitnessCannotResetAnExistingCharge(missing: String) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "retained existing request")
++        let file = try make(request, fixture, budget: .appIntent())
++        let url = try #require(file.fileURL)
++        let expected = try Data(contentsOf: url)
++        let removed = missing == "marker" ? markerURL(fixture) :
++            (missing == "directory" ? ledgerURL(fixture).deletingLastPathComponent() : ledgerURL(fixture))
++        try FileManager.default.removeItem(at: removed)
++        #expect(throws: HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting) {
++            try make(request, fixture, budget: .appIntent())
++        }
++        #expect(!FileManager.default.fileExists(atPath: removed.path))
++        #expect(try Data(contentsOf: url) == expected)
++        // Removing ALL witnesses externally cannot be distinguished from first
++        // use. This test does not claim tamper-proof accounting or recovery.
++    }
++
++    @Test(arguments: ["duplicateKey", "schema", "foreignReference", "negativeBytes",
++                      "sumOverflow", "oversized", "wrongExistingCount", "noncanonical"])
++    func malformedAccountingFailsClosedEvenForVerifiedExistingBytes(change: String) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "existing must not reset bad accounting")
++        let bytes = try request.encoded()
++        let file = try make(request, fixture, budget: .appIntent())
++        let url = try #require(file.fileURL)
++        var object = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: ledgerURL(fixture))) as? [String: Any])
++        var artifacts = try #require(object["artifacts"] as? [String: Any])
++        let ref = try reference(request, fixture)
++        switch change {
++        case "schema": object["schemaVersion"] = 2
++        case "foreignReference":
++            artifacts = [ref.replacingOccurrences(of: fixture.identity.installedPackageID.rawValue, with: "installed.foreign"): bytes.count]
++        case "negativeBytes": artifacts[ref] = -1
++        case "sumOverflow":
++            artifacts[ref] = Int64.max
++            let other = "Packages/\(fixture.identity.installedPackageID.rawValue)/generations/2/artifacts/" + String(repeating: "b", count: 64)
++            artifacts[other] = 1
++        case "wrongExistingCount": artifacts[ref] = bytes.count - 1
++        default: break
++        }
++        object["artifacts"] = artifacts
++        var corrupt = try JSONSerialization.data(withJSONObject: object, options: [.sortedKeys, .withoutEscapingSlashes])
++        if change == "duplicateKey" {
++            corrupt.removeLast()
++            corrupt.append(Data(",\"schemaVersion\":1}".utf8))
++        }
++        if change == "noncanonical" { corrupt.append(0x20) }
++        if change == "oversized" { corrupt = Data(repeating: 0x20, count: HanlinValueLimits.canonical.maximumPayloadBytes + 1) }
++        try corrupt.write(to: ledgerURL(fixture), options: .atomic)
++        #expect(throws: HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting) {
++            try make(request, fixture, budget: .appIntent())
++        }
++        #expect(try Data(contentsOf: ledgerURL(fixture)) == corrupt)
++        #expect(try Data(contentsOf: url) == bytes)
++        #expect(try fixture.store.pendingCommands().isEmpty)
++    }
++
++    @Test func aRealArtifactWriteFailureRetainsItsReservationAcrossReopenAndExactRetry() throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "reserve before actual filesystem failure")
++        let bytes = try request.encoded()
++        let budget = try HanlinPreparedRequestStorageBudget(maximumStorageBytes: Int64(bytes.count), maximumArtifacts: 1)
++        let artifactDirectory = try artifactURL(request, fixture).deletingLastPathComponent()
++        let permissions = try #require(FileManager.default.attributesOfItem(atPath: artifactDirectory.path)[.posixPermissions])
++        try FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: artifactDirectory.path)
++        defer { try? FileManager.default.setAttributes([.posixPermissions: permissions], ofItemAtPath: artifactDirectory.path) }
++        do {
++            _ = try make(request, fixture, budget: budget)
++            Issue.record("Expected the real artifact write to fail under its read-only directory.")
++        } catch {
++            let cocoa = error as NSError
++            let underlying = cocoa.userInfo[NSUnderlyingErrorKey] as? NSError
++            #expect((cocoa.domain == NSCocoaErrorDomain && cocoa.code == CocoaError.fileWriteNoPermission.rawValue) ||
++                    (cocoa.domain == NSPOSIXErrorDomain && cocoa.code == Int(EACCES)) ||
++                    (underlying?.domain == NSPOSIXErrorDomain && underlying?.code == Int(EACCES)))
++        }
++        try FileManager.default.setAttributes([.posixPermissions: permissions], ofItemAtPath: artifactDirectory.path)
++        let reservedURL = try artifactURL(request, fixture)
++        #expect(!FileManager.default.fileExists(atPath: reservedURL.path))
++        let charged = try reservations(fixture)
++        let expectedReference = try reference(request, fixture)
++        #expect(charged == [expectedReference: Int64(bytes.count)])
++        let retainedLedger = try Data(contentsOf: ledgerURL(fixture))
++        let reopened = HanlinScriptExtensionStore(root: fixture.root)
++        let different = try fixture.request(text: "must not spend the reserved budget")
++        #expect(throws: HanlinScriptExtensionStoreError.preparedRequestBudgetExceeded) {
++            try HanlinSharedMiniAppRequestFile.make(different, store: reopened, now: fixture.now, storageBudget: budget)
++        }
++        let retry = try HanlinSharedMiniAppRequestFile.make(request, store: reopened, now: fixture.now, storageBudget: budget)
++        let url = try #require(retry.fileURL)
++        #expect(try Data(contentsOf: url) == bytes)
++        #expect(try Data(contentsOf: ledgerURL(fixture)) == retainedLedger)
++        #expect(try reopened.pendingCommands().isEmpty)
++        #expect(try reopened.receipt(for: request.invocationID) == nil)
++    }
++
++    @Test(arguments: ["markerOnly", "directoryOnly"])
++    func anInterruptedInitializationRequiresExplicitFutureReconciliation(state: String) throws {
++        let fixture = try Fixture()
++        defer { fixture.remove() }
++        let request = try fixture.request(text: "ambiguous initialization must stay closed")
++        if state == "markerOnly" {
++            try Data("{\"schemaVersion\":1}".utf8).write(to: markerURL(fixture), options: .atomic)
++        } else {
++            try FileManager.default.createDirectory(at: ledgerURL(fixture).deletingLastPathComponent(),
++                                                   withIntermediateDirectories: true)
++        }
++        #expect(throws: HanlinScriptExtensionStoreError.invalidPreparedRequestAccounting) {
++            try make(request, fixture, budget: .appIntent())
++        }
++        let reservedURL = try artifactURL(request, fixture)
++        #expect(!FileManager.default.fileExists(atPath: reservedURL.path))
++        #expect(!FileManager.default.fileExists(atPath: ledgerURL(fixture).path))
++    }
++
++    private func make(_ request: HanlinSharedMiniAppRequest, _ fixture: Fixture,
++                      budget: HanlinPreparedRequestStorageBudget) throws -> IntentFile {
++        try HanlinSharedMiniAppRequestFile.make(request, store: fixture.store,
++                                               now: fixture.now, storageBudget: budget)
++    }
++
++    private func ledgerURL(_ fixture: Fixture) -> URL {
++        fixture.root.appending(path: "Packages/\(fixture.identity.installedPackageID.rawValue)/PreparedShareAdmission/reservations-v1.json")
++    }
++
++    private func markerURL(_ fixture: Fixture) -> URL {
++        fixture.root.appending(path: "Packages/\(fixture.identity.installedPackageID.rawValue)/prepared-share-admission-v1.json")
++    }
++
++    private func reference(_ request: HanlinSharedMiniAppRequest, _ fixture: Fixture) throws -> String {
++        let bytes = try request.encoded()
++        let digest = SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
++        let identity = request.command.invocation.identity
++        return "Packages/\(identity.installedPackageID.rawValue)/generations/\(identity.generation)/artifacts/\(digest)"
++    }
++
++    private func artifactURL(_ request: HanlinSharedMiniAppRequest, _ fixture: Fixture) throws -> URL {
++        fixture.root.appending(path: try reference(request, fixture))
++    }
++
++    private func reservations(_ fixture: Fixture) throws -> [String: Int64] {
++        let object = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: ledgerURL(fixture))) as? [String: Any])
++        let map = try #require(object["artifacts"] as? [String: NSNumber])
++        return map.mapValues(\.int64Value)
++    }
++
++    private enum Outcome: Sendable {
++        case admitted(UUID, URL)
++        case rejected(UUID, HanlinScriptExtensionStoreError)
++    }
++
++    private actor PairGate {
++        private var first: CheckedContinuation<Void, Never>?
++        func arrive() async {
++            if let first {
++                self.first = nil
++                first.resume()
++            } else {
++                await withCheckedContinuation { first = $0 }
++            }
++        }
++    }
++}

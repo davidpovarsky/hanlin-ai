@@ -1,0 +1,46 @@
+{
+  "utc": "2026-12-08T01:49:39.653632+00:00",
+  "scope": "SOURCE_BODY_COMPARISON_ONLY_NOT_NATIVE_OR_RACE_EXECUTION",
+  "baseCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "candidateStoreSHA256": "3022664559ba7ac7bc8309117d634121619ff0fb7376cdc86e00244409dc7b31",
+  "legacyNilBehaviorReconstruction": {
+    "originalWriterBodyByteIdentical": true,
+    "originalVerifierBodyByteIdentical": true,
+    "originalReaderNilBranchByteIdentical": true,
+    "publicWrapperPassesNil": true
+  },
+  "preparedRequestArtifactReads": [
+    {
+      "callee": "loadVerifiedArtifact",
+      "arguments": "ref: ref, sha256: hash,\n                    installedPackageID: identity.installedPackageID, generation: identity.generation,\n                    maximumBytes: data.count",
+      "expectedLimit": "data.count"
+    },
+    {
+      "callee": "storeArtifact",
+      "arguments": "data: data,\n                installedPackageID: identity.installedPackageID, generation: identity.generation,\n                maximumBytes: data.count",
+      "expectedLimit": "data.count"
+    },
+    {
+      "callee": "loadVerifiedArtifact",
+      "arguments": "ref: artifact.ref, sha256: artifact.sha256,\n                installedPackageID: identity.installedPackageID, generation: identity.generation,\n                maximumBytes: data.count",
+      "expectedLimit": "data.count"
+    }
+  ],
+  "directUnboundedDataReadsInAdmission": false,
+  "metadataLimits": {
+    "marker": "exact encoded marker count",
+    "ledger": "HanlinValueLimits.canonical.maximumPayloadBytes"
+  },
+  "frozenAf437Native11FilesUnchanged": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
+      "sha256": "0c617553f0c0176fb70c0b38cf69947035b16f53e29b3e8896339d812217a6a0"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests.swift",
+      "sha256": "197401442ae3198702429b40a4c906889300c1f9af354ddfe63a66db41c92e5f"
+    }
+  ],
+  "runtimeAcceptance": "NOT_RUN",
+  "raceInjection": "No deterministic original injection seam was found; no test hook or race runtime claim added"
+}
