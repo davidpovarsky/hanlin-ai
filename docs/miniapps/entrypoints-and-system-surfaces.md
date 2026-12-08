@@ -40,6 +40,52 @@ void hostServices.actions.register({
 
 The registration promise lives for the native session's lifetime. Each invocation uses a unique request ID and receives the awaited handler result. Undefined, nonfinite values, cycles, thrown errors, cancellation, and native session closure do not become successful replies. Return JSON values.
 
+### Expo cancellation and completion identity
+
+The original `serveMiniAppActions` service awaits one handler, then its
+`actions.complete` acknowledgement, before requesting another action. The
+session's existing `HanlinMiniAppActionChannel` supplies that service through
+`nextForRuntime()`. Each runtime delivery includes the invocation `id` and a fresh
+`deliveryID`; the service echoes both when completing it. The host binds these
+identities to that same channel. The action author does not allocate or replace
+the delivery identity.
+
+| Completion | Native invocation | Transport acknowledgement |
+| --- | --- | --- |
+| Current delivered handler returns a JSON value | Publishes that value once | `ok: true`, exact `id` / `deliveryID`, `disposition: "completed"` |
+| Current delivered handler fails | Throws the original `executionFailed` error | Same exact identities and `disposition: "completed"`; this is acknowledgement of a failed reply |
+| Caller cancels after delivery; handler later finishes | Remains cancelled; its late result is discarded | Exact identities and `disposition: "cancelled"`, accepted once |
+| Unknown, never-delivered, stale or duplicate delivery | Does not complete another invocation | Throws; the service does not swallow the error |
+
+Only this sequential runtime path holds a single delivery slot, from delivery
+until its exact acknowledgement or session closure. A second runtime read before
+acknowledgement is rejected. Cancelling an undelivered request or an independent
+generic request does not replace the slot. The original generic `next()` and
+throwing `complete(id:result:)` APIs still support independent delivered requests.
+Runtime acknowledgement and scheduled cancellation compare the per-invocation identity,
+so a late callback cannot affect a newer invocation that reuses the same UUID.
+Session closure clears the slot and fails pending work as before.
+
+The delivery protocol requires the updated host and Expo action service together.
+An older service may ignore `deliveryID` and send the original no-token completion;
+normal completion still returns the original `{ok:true}`, and cancellation still
+throws through the legacy API. An updated service also accepts an older host's
+no-token requests with the original behavior. A present but malformed token never
+selects the legacy path. Authorization, transport and identity errors still reject
+the registration promise; there is no automatic session restart or error-string
+fallback.
+
+The focused original `Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs` run
+executes the real TypeScript loop against controlled transport responses. Its
+retained baseline fails before the second request; the updated source passes
+10 top-level tests (26 Node-reported outcomes including 16 nested cases). These
+are transport-fixture results, not execution of the Swift channel or Expo host.
+The original `HanlinMiniAppActionChannelTests` now contains 12 authored methods,
+including its four unchanged methods. The eight new Swift cases and native
+adapter acceptance remain **NOT_RUN** until the original native gate executes
+them. Exact source and raw results are retained in
+`Evidence/ExpoActionCancellation-20261208/`.
+
 ## Actual native entrypoints
 
 | Surface | Execution and result |

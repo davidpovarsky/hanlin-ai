@@ -1,0 +1,229 @@
+{
+  "kind": "REVIEWED_EXPO_CANCELLATION_SOURCE_PUBLICATION",
+  "createdUTC": "2026-12-08T23:08:06.451170+00:00",
+  "base": "8321f585f424253395850b1633942818de2412ba",
+  "branch": "hanlin/expo-action-cancellation-20261208-3be487f3",
+  "sixProductPaths": [
+    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+    "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift",
+    "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+    "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+    "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+    "docs/miniapps/entrypoints-and-system-surfaces.md"
+  ],
+  "sourceManifestSHA256": "653f86ebbc230885e036da3de91198bbe484af1e9c44874bfe63664a6d153cff",
+  "evidenceFiles": [
+    {
+      "path": "ARCH-01-HANDOFF.md",
+      "bytes": 8136,
+      "sha256": "f1c2ee4724f59f6464b6b710b27764f82293f5de68ebfea10287373bc81382f4",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/ARCH-01-HANDOFF.md"
+    },
+    {
+      "path": "FULL.patch",
+      "bytes": 41539,
+      "sha256": "a72f9134c1ed06846efb2e61ab5dc99ec69c8e8c6c0d196d5bab52cdb1de7328",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/FULL.patch"
+    },
+    {
+      "path": "MANIFEST.json",
+      "bytes": 5084,
+      "sha256": "653f86ebbc230885e036da3de91198bbe484af1e9c44874bfe63664a6d153cff",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/MANIFEST.json"
+    },
+    {
+      "path": "OWNERSHIP.json",
+      "bytes": 1751,
+      "sha256": "a4bb6b7caeb0878e95a6da7560488e21a43956deb3d455da169ad3d7f68e9f21",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/OWNERSHIP.json"
+    },
+    {
+      "path": "SCOPE.json",
+      "bytes": 2009,
+      "sha256": "4012a38a4bea0fc350885f103361aa4151904888703ccdf3a9314aa74644f10b",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/SCOPE.json"
+    },
+    {
+      "path": "SOURCE-ASSEMBLY-FAILURE01.json",
+      "bytes": 1000,
+      "sha256": "2d019226acd15452cbaedd23d52fa895f3f3dd70a0baa7c8476e5893c44836fa",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/SOURCE-ASSEMBLY-FAILURE01.json"
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 1077,
+      "sha256": "07242854e07fe15f2caf61875f97d7f7c589707cee1e70bb4d79cd3d8ecb9bcb",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/SOURCE-CHECKS.json"
+    },
+    {
+      "path": "SWIFT-TEST-SCOPE-CORRECTION.json",
+      "bytes": 638,
+      "sha256": "35200392cbddf1aa78c8ddfd442c98a69a31c9e88dcfa658fc12bb5cef845231",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/SWIFT-TEST-SCOPE-CORRECTION.json"
+    },
+    {
+      "path": "SWIFT-TEST-SCOPE-CORRECTION.patch",
+      "bytes": 1432,
+      "sha256": "60526e83f380f8c0c69792ec9bdb6956dab17ebaa9944700796125b5100cf03d",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/SWIFT-TEST-SCOPE-CORRECTION.patch"
+    },
+    {
+      "path": "baseline01/RESULT.json",
+      "bytes": 1004,
+      "sha256": "2e31ac9bde6a8508583802738ccb35eaf54dddec5c9d3a014fc1c05d2c599691",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/baseline01/RESULT.json"
+    },
+    {
+      "path": "baseline01/miniapp-actions-original.ts",
+      "bytes": 2996,
+      "sha256": "d5d38fc209d8d8dedb2832ffd037e53d4eabd8b8c92320bd79e791fdfef2c607",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/baseline01/miniapp-actions-original.ts"
+    },
+    {
+      "path": "baseline01/miniapp-actions.test.mjs",
+      "bytes": 11073,
+      "sha256": "863439582e4ff1a1f5c046a611d737524edf0d6f3ea0410a631fa59bfe71426c",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/baseline01/miniapp-actions.test.mjs"
+    },
+    {
+      "path": "baseline01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/baseline01/stderr.log"
+    },
+    {
+      "path": "baseline01/stdout.log",
+      "bytes": 2279,
+      "sha256": "d98c6254c21600f7ed6819f9b1bb2c9f4f3802185558e9dccb7c7206900d3273",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/baseline01/stdout.log"
+    },
+    {
+      "path": "focused01/RESULT.json",
+      "bytes": 1636,
+      "sha256": "10aec8251064493d8c98badf602efeb83e6366840646a2fef6bc7c64285644e7",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/focused01/RESULT.json"
+    },
+    {
+      "path": "focused01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/focused01/stderr.log"
+    },
+    {
+      "path": "focused01/stdout.log",
+      "bytes": 2508,
+      "sha256": "6eba5a4cc4765c11483274992d43ac08f1c23388696739aa8a7545c640dc54f0",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/focused01/stdout.log"
+    },
+    {
+      "path": "original/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "bytes": 22072,
+      "sha256": "d0197bde1d077ae3f4506fcacb9e9e92536451b4d70ba7f94674000edc8dfb73",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/original/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift"
+    },
+    {
+      "path": "original/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "bytes": 2996,
+      "sha256": "d5d38fc209d8d8dedb2832ffd037e53d4eabd8b8c92320bd79e791fdfef2c607",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/original/Packages/HanlinExpoUI/src/miniapp-actions.ts"
+    },
+    {
+      "path": "original/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "bytes": 2053,
+      "sha256": "566e95d9b0ba53fdf576de2000c6e97707fb3b85e6fb014445f1c96546eea4bc",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/original/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+    },
+    {
+      "path": "original/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "bytes": 5359,
+      "sha256": "6b759f6c21148cd3b0678b8f32e4c4e04c913aa0d646f2a2e705eb103f8de98e",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/original/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift"
+    },
+    {
+      "path": "original/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift",
+      "bytes": 4140,
+      "sha256": "e6842b24c6271dc8f8ba850ebb7e800cdff37c4c0af9b11660a31b3af9ad7e3a",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/original/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift"
+    },
+    {
+      "path": "original/docs/miniapps/entrypoints-and-system-surfaces.md",
+      "bytes": 21817,
+      "sha256": "f7d411cb5fc543032a45a9b233b500599f0599dfbcdede1677a4130455c7577f",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/original/docs/miniapps/entrypoints-and-system-surfaces.md"
+    },
+    {
+      "path": "source/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "bytes": 23115,
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/source/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift"
+    },
+    {
+      "path": "source/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "bytes": 4452,
+      "sha256": "a846e4ee89935b6ce4b66871286271ae34fc3e30b2da5b8b6f6c4465a83de40f",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/source/Packages/HanlinExpoUI/src/miniapp-actions.ts"
+    },
+    {
+      "path": "source/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "bytes": 11073,
+      "sha256": "863439582e4ff1a1f5c046a611d737524edf0d6f3ea0410a631fa59bfe71426c",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/source/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "bytes": 8678,
+      "sha256": "91997bcf2f94d0ef76e1b0ed61e2f1da73101947c21c47ff2efdd0308d1940e6",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/source/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift"
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift",
+      "bytes": 17011,
+      "sha256": "ea8299c85cd6226a0fc135801b306ef778db0b0a86f7b9882fed52154976cfc0",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/source/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift"
+    },
+    {
+      "path": "source/docs/miniapps/entrypoints-and-system-surfaces.md",
+      "bytes": 25026,
+      "sha256": "46c9518eae6c7bc60e26869fb0d5655d5631a5487b397893eb7eb7a38aefb908",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04/source/docs/miniapps/entrypoints-and-system-surfaces.md"
+    },
+    {
+      "path": "peer/operational01/REVIEW.json",
+      "bytes": 12191,
+      "sha256": "5fe20bbf6ca5d71bc0c33754741226452a5cf7430be418802a9a4204e35e0583",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-action-cancellation-source01/REVIEW.json"
+    },
+    {
+      "path": "peer/docs03/REVIEW.json",
+      "bytes": 3304,
+      "sha256": "3791fcfd316c7ce0a86252667e23a10652936bb7e98627b9d4edbe260a10a534",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-action-cancellation-source03/REVIEW.json"
+    },
+    {
+      "path": "peer/correction04/REVIEW.json",
+      "bytes": 2310,
+      "sha256": "4cde1cececfb1054f5c237d070076d90f3c19b01044b610eec37063f13c0c076",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-action-cancellation-source04/REVIEW.json"
+    },
+    {
+      "path": "ASSEMBLY/STAGED-WHITESPACE-ALL01.json",
+      "bytes": 1490,
+      "sha256": "60ffa846653bff55b19c79cc97d18fe4c44fef37ee0f16b7c7bfa9185bab5801",
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/STAGED-WHITESPACE-ALL01.json"
+    }
+  ],
+  "ignoredRawLogsExplicitlyAdded": [
+    "Evidence/ExpoActionCancellation-20261208/baseline01/stderr.log",
+    "Evidence/ExpoActionCancellation-20261208/baseline01/stdout.log",
+    "Evidence/ExpoActionCancellation-20261208/focused01/stderr.log",
+    "Evidence/ExpoActionCancellation-20261208/focused01/stdout.log"
+  ],
+  "whitespace": {
+    "allStagedExitCode": 2,
+    "sourceSixFilesExitCode": 0,
+    "diagnosticScope": "Exactly16 blank diff context lines in the immutable FULL.patch; each is the required one-space context prefix. Exact patch bytes are retained, no product whitespace issue."
+  },
+  "actualNode": "10 top-level methods /26 Node outcomes including16 nested subtests (23 leaf checks) PASS; baseline1FAIL retained",
+  "swiftAndExpoNative": "NOT_RUN",
+  "noTestReplay": true
+}

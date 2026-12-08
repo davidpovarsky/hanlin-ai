@@ -1,0 +1,25 @@
+{
+  "allFourOriginalSwiftTestsBytePreserved": true,
+  "swiftAuthoredMethodCount": 12,
+  "allThreeOriginalJSTestsBytePreserved": true,
+  "javascriptTopLevelTestCount": 10,
+  "originalJSONValidationExact": true,
+  "originalHandlerResultAndErrorBlockExact": true,
+  "originalRegistrationBodyExact": true,
+  "originalGenericUnknownCompletionGuardPreserved": true,
+  "actualChangedPaths": [
+    "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+    "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+    "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+    "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift",
+    "docs/miniapps/entrypoints-and-system-surfaces.md"
+  ],
+  "gitDiffCheck": {
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "executionScope": "Source byte-preservation checks and git diff whitespace check only; no Swift/Expo/native or test replay",
+  "swiftTestCorrectionReverseByteExact": true
+}

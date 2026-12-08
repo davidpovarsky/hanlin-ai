@@ -7,18 +7,28 @@ import HanlinPlatformContracts
 public actor HanlinMiniAppActionChannel {
     public struct Request: Sendable, Equatable {
         public let id: UUID
+        /// Present only for the sequential runtime read/acknowledgement path.
+        public let deliveryID: UUID?
         public let action: String
         public let caller: String
         public let parameters: HanlinValue
 
         public func jsonData() throws -> Data {
-            try HanlinJSONValue.object([
+            var object: [String: HanlinJSONValue] = [
                 "id": .string(id.uuidString),
                 "action": .string(action),
                 "caller": .string(caller),
-                "parameters": parameters.jsonValue(destination: .javaScriptBinary64)
-            ]).canonicalJSONData(limits: .unbounded)
+                "parameters": try parameters.jsonValue(destination: .javaScriptBinary64)
+            ]
+            if let deliveryID { object["deliveryID"] = .string(deliveryID.uuidString) }
+            return try HanlinJSONValue.object(object).canonicalJSONData(limits: .unbounded)
         }
+    }
+
+    public enum CompletionAcknowledgement: Sendable, Equatable {
+        case completed
+        /// The caller still receives CancellationError; no result is published.
+        case cancelled
     }
 
     public enum ChannelError: Error, Equatable, Sendable {
@@ -32,13 +42,23 @@ public actor HanlinMiniAppActionChannel {
 
     private struct Pending {
         let request: Request
+        let deliveryID: UUID
         let continuation: CheckedContinuation<HanlinValue, any Error>
         var delivered = false
+    }
+    private struct RuntimeDelivery {
+        let id: UUID
+        let deliveryID: UUID
+        var cancelled = false
     }
     private var actions: Set<String>?
     private var pending: [UUID: Pending] = [:]
     private var order: [UUID] = []
-    private var reader: (id: UUID, continuation: CheckedContinuation<Request, any Error>)?
+    private var reader: (id: UUID, runtime: Bool, continuation: CheckedContinuation<Request, any Error>)?
+    // serveMiniAppActions awaits one handler and its ACK before reading again.
+    // Only this opt-in path holds a slot, from delivery until exact ACK or close.
+    // Generic next/complete callers may still have multiple delivered requests.
+    private var runtimeDelivery: RuntimeDelivery?
     private var isClosed = false
 
     public init() {}
@@ -63,27 +83,39 @@ public actor HanlinMiniAppActionChannel {
         guard !isClosed else { throw ChannelError.closed }
         guard pending[id] == nil else { throw ChannelError.duplicateInvocation }
         if let actions, !actions.contains(action) { throw ChannelError.actionNotRegistered(action) }
+        let deliveryID = UUID()
         return try await withTaskCancellationHandler {
             try Task.checkCancellation()
             return try await withCheckedThrowingContinuation { continuation in
-                pending[id] = Pending(request: Request(id: id, action: action, caller: caller,
-                    parameters: parameters), continuation: continuation)
+                pending[id] = Pending(request: Request(id: id, deliveryID: nil, action: action, caller: caller,
+                    parameters: parameters), deliveryID: deliveryID, continuation: continuation)
                 order.append(id)
                 deliverNext()
             }
         } onCancel: {
-            Task { await self.cancel(id) }
+            Task { await self.cancel(id, deliveryID: deliveryID) }
         }
     }
 
     public func next() async throws -> Request {
+        try await next(runtime: false)
+    }
+
+    /// Reads one runtime delivery. Another runtime read must wait for its ACK,
+    /// including after cancellation. This does not restrict generic next().
+    public func nextForRuntime() async throws -> Request {
+        try await next(runtime: true)
+    }
+
+    private func next(runtime: Bool) async throws -> Request {
         guard !isClosed else { throw ChannelError.closed }
         guard reader == nil else { throw ChannelError.duplicateReader }
+        guard !runtime || runtimeDelivery == nil else { throw ChannelError.duplicateReader }
         let readerID = UUID()
         return try await withTaskCancellationHandler {
             try Task.checkCancellation()
             return try await withCheckedThrowingContinuation { continuation in
-                reader = (readerID, continuation)
+                reader = (readerID, runtime, continuation)
                 deliverNext()
             }
         } onCancel: {
@@ -95,7 +127,28 @@ public actor HanlinMiniAppActionChannel {
         guard let item = pending[id], item.delivered else { throw ChannelError.unknownInvocation }
         pending.removeValue(forKey: id)
         order.removeAll { $0 == id }
+        if runtimeDelivery?.id == id, runtimeDelivery?.deliveryID == item.deliveryID {
+            runtimeDelivery = nil
+        }
         item.continuation.resume(with: result.mapError { $0 as any Error })
+    }
+
+    /// Completes only the exact delivery issued by nextForRuntime in this channel.
+    /// A delivered cancellation is acknowledged once without publishing its value.
+    /// Unknown, queued, stale and duplicate deliveries retain a throwing boundary.
+    /// Legacy complete(id:result:) still rejects every cancelled invocation.
+    public func acknowledgeCompletion(id: UUID, deliveryID: UUID,
+                                      result: Result<HanlinValue, ChannelError>) throws -> CompletionAcknowledgement {
+        guard let delivery = runtimeDelivery, delivery.id == id,
+              delivery.deliveryID == deliveryID else { throw ChannelError.unknownInvocation }
+        if delivery.cancelled {
+            runtimeDelivery = nil
+            return .cancelled
+        }
+        guard let item = pending[id], item.delivered,
+              item.deliveryID == deliveryID else { throw ChannelError.unknownInvocation }
+        try complete(id: id, result: result)
+        return .completed
     }
 
     public func close() {
@@ -103,6 +156,7 @@ public actor HanlinMiniAppActionChannel {
         let requests = Array(pending.values)
         pending.removeAll()
         order.removeAll()
+        runtimeDelivery = nil
         let previousReader = reader
         reader = nil
         previousReader?.continuation.resume(throwing: ChannelError.closed)
@@ -118,12 +172,23 @@ public actor HanlinMiniAppActionChannel {
         item.delivered = true
         pending[id] = item
         self.reader = nil
-        reader.continuation.resume(returning: item.request)
+        if reader.runtime {
+            runtimeDelivery = RuntimeDelivery(id: id, deliveryID: item.deliveryID)
+            reader.continuation.resume(returning: Request(id: id, deliveryID: item.deliveryID,
+                action: item.request.action, caller: item.request.caller, parameters: item.request.parameters))
+        } else {
+            reader.continuation.resume(returning: item.request)
+        }
     }
 
-    private func cancel(_ id: UUID) {
-        guard let item = pending.removeValue(forKey: id) else { return }
+    private func cancel(_ id: UUID, deliveryID: UUID) {
+        // An older task's scheduled cancellation must not remove a reused UUID.
+        guard let item = pending[id], item.deliveryID == deliveryID else { return }
+        pending.removeValue(forKey: id)
         order.removeAll { $0 == id }
+        if item.delivered, runtimeDelivery?.id == id, runtimeDelivery?.deliveryID == deliveryID {
+            runtimeDelivery?.cancelled = true
+        }
         item.continuation.resume(throwing: CancellationError())
     }
 
