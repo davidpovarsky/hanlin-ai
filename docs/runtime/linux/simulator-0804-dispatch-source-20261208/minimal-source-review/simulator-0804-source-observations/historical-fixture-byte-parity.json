@@ -1,0 +1,20 @@
+{
+  "kind": "simulator0804-historical-source-parity",
+  "readerScript": "from pathlib import Path\nimport json,hashlib,subprocess,datetime\nrepo=Path('/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81');current='abade5a72962d76d5dcf4ca37752c90564465864';baseline='050c4254162d9e582c7c34cfcd89b5d993b93b53';paths=['Scripts/Runtime/linux-poc/simulator/Package.swift','Scripts/Runtime/linux-poc/simulator/Package.resolved','Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift'];rows=[]\nfor rel in paths:\n now_raw=subprocess.check_output(['git','show',current+':'+rel],cwd=repo,timeout=10);before=subprocess.run(['git','show',baseline+':'+rel],cwd=repo,timeout=10,capture_output=True)\n rows.append({'path':rel,'currentSHA256':hashlib.sha256(now_raw).hexdigest(),'bytes':len(now_raw),'baselineCommit':baseline,'baselineReadReturncode':before.returncode,'baselineSHA256':hashlib.sha256(before.stdout).hexdigest() if before.returncode==0 else None,'byteIdenticalToHistorical0801':before.returncode==0 and now_raw==before.stdout,'baselineReadError':before.stderr.decode() if before.returncode else None})\nprint(json.dumps({'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'scope':'Read-only comparison of historical and current Git source blobs; no old binary/hash/test replay','currentCommit':current,'files':rows},ensure_ascii=False))\n",
+  "toolResult": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_4ed8ca66b6824d468a2766d88fd02c79/script.py"
+    ],
+    "output": "{\"atUTC\": \"2026-12-08T21:17:33.067314+00:00\", \"scope\": \"Read-only comparison of historical and current Git source blobs; no old binary/hash/test replay\", \"currentCommit\": \"abade5a72962d76d5dcf4ca37752c90564465864\", \"files\": [{\"path\": \"Scripts/Runtime/linux-poc/simulator/Package.swift\", \"currentSHA256\": \"4ce938aff11bda8c540d5b0354c04955d12ef7ea5f59239b25f304d056775084\", \"bytes\": 736, \"baselineCommit\": \"050c4254162d9e582c7c34cfcd89b5d993b93b53\", \"baselineReadReturncode\": 0, \"baselineSHA256\": \"4ce938aff11bda8c540d5b0354c04955d12ef7ea5f59239b25f304d056775084\", \"byteIdenticalToHistorical0801\": true, \"baselineReadError\": null}, {\"path\": \"Scripts/Runtime/linux-poc/simulator/Package.resolved\", \"currentSHA256\": \"e4a755e4f3477154bf3444fe00e55d32ff3a3eddada793b3b8b09580c886acfd\", \"bytes\": 371, \"baselineCommit\": \"050c4254162d9e582c7c34cfcd89b5d993b93b53\", \"baselineReadReturncode\": 0, \"baselineSHA256\": \"e4a755e4f3477154bf3444fe00e55d32ff3a3eddada793b3b8b09580c886acfd\", \"byteIdenticalToHistorical0801\": true, \"baselineReadError\": null}, {\"path\": \"Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift\", \"currentSHA256\": \"70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d\", \"bytes\": 8721, \"baselineCommit\": \"050c4254162d9e582c7c34cfcd89b5d993b93b53\", \"baselineReadReturncode\": 0, \"baselineSHA256\": \"70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d\", \"byteIdenticalToHistorical0801\": true, \"baselineReadError\": null}]}",
+    "duration": 0.16,
+    "returncode": 0
+  }
+}

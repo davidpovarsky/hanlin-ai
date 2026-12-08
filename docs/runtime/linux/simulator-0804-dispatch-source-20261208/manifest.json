@@ -1,0 +1,89 @@
+{
+  "files": [
+    {
+      "bytes": 1369,
+      "path": "README.md",
+      "sha256": "58693f71ccf5791ac34df980123c60dd8e6932e91d95c7ce2640aba698117a04"
+    },
+    {
+      "bytes": 1102,
+      "path": "apple-man/sandbox-exec.1",
+      "sha256": "0d264f72dc6a8e0db5474840f33b512542c469beb109ed146c17055da287336b"
+    },
+    {
+      "bytes": 2495,
+      "path": "apple-man/sandbox.7",
+      "sha256": "9043d9296715714f95b4de6c5f88a5436c5cc3b83b62641327212078c5c69b04"
+    },
+    {
+      "bytes": 856,
+      "path": "donor-bare-config-tool-response.json",
+      "sha256": "746950fd9bad68d5c910c08f1663e9d2bfbeaea56ead507e4b75f5b0a3a38544"
+    },
+    {
+      "bytes": 1146,
+      "path": "minimal-source-review/closed/simulator-0804-minimal-source-review-manifest.json",
+      "sha256": "fda4a886c5407be975de765bb73a20920f7769621aa92d150d1a2d6f6aa464f4"
+    },
+    {
+      "bytes": 8667,
+      "path": "minimal-source-review/closed/simulator-0804-minimal-source-review.json",
+      "sha256": "64a60f7e6319c20d17932a72bcbb54a3f73832b381b359a778a08ac6c309da4e"
+    },
+    {
+      "bytes": 1775,
+      "path": "minimal-source-review/simulator-0804-source-observations/derived-fixture-input-and-help-bindings.json",
+      "sha256": "b849953de8e66e0a562ef743afc9f2cd3099ce11bc9dc7a1106cd49ebefba7b2"
+    },
+    {
+      "bytes": 30768,
+      "path": "minimal-source-review/simulator-0804-source-observations/frozen-fixture-and-plan.json",
+      "sha256": "b635ae2012332bb236ae3061795eb55d294431294346e755ac346e5af27ecff7"
+    },
+    {
+      "bytes": 51838,
+      "path": "minimal-source-review/simulator-0804-source-observations/frozen-preparation-and-inherited-inputs.json",
+      "sha256": "f1769ff61ffe45a61fc50567cf05064b320996d9db7e91c3a3613833b891cbe6"
+    },
+    {
+      "bytes": 3497,
+      "path": "minimal-source-review/simulator-0804-source-observations/historical-fixture-byte-parity.json",
+      "sha256": "6714182948008789d80904ad48dd07b0f9ea6171b64f9f76d20984b51936a520"
+    },
+    {
+      "bytes": 610,
+      "path": "sandbox-usage-observation.json",
+      "sha256": "07b3042e0452b4f7acd6a08422b0c8e8a326ad83136e9a881d6d7b38a215cfcf"
+    },
+    {
+      "bytes": 3069,
+      "path": "simctl-help-tool-response.json",
+      "sha256": "87e691d896d2972b10e9c50e96b19f0f2d696e07cc9514e964f90f76dc0ff936"
+    },
+    {
+      "bytes": 2553,
+      "path": "source-qualification.json",
+      "sha256": "812d4d16512c493ca78caad461bdfe086663b36519c654565b4c78414f104ea9"
+    }
+  ],
+  "newSourceFiles": {
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/DISPATCH.md": {
+      "bytes": 5780,
+      "sha256": "86096d8339e08299a870fe8767c628eeb212106503148ffb019d6a83d0b9e990"
+    },
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification.json": {
+      "bytes": 5777,
+      "sha256": "55f76395746c7f5ba4b45a7b48b5f8be6e0efa164263de72c8ed9bf16857c8c5"
+    },
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py": {
+      "bytes": 40529,
+      "sha256": "eb18785d0e5646032329ec795a4534390b2822edc04497ff1651cc469df71187"
+    },
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/resolver-network-denied.sb": {
+      "bytes": 299,
+      "sha256": "64bebbbd52bbee4aa7a1db38390e9512804c2dbd140d863c97526d0f9e457a65"
+    }
+  },
+  "schema": 1,
+  "scope": "Source-only dispatcher plus retained primary local documentation and prior source-plan review; no native action."
+}

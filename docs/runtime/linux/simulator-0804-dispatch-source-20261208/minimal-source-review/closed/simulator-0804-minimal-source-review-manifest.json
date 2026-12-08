@@ -1,0 +1,31 @@
+{
+  "files": [
+    {
+      "bytes": 8667,
+      "path": "closed/simulator-0804-minimal-source-review.json",
+      "sha256": "64a60f7e6319c20d17932a72bcbb54a3f73832b381b359a778a08ac6c309da4e"
+    },
+    {
+      "bytes": 30768,
+      "path": "simulator-0804-source-observations/frozen-fixture-and-plan.json",
+      "sha256": "b635ae2012332bb236ae3061795eb55d294431294346e755ac346e5af27ecff7"
+    },
+    {
+      "bytes": 51838,
+      "path": "simulator-0804-source-observations/frozen-preparation-and-inherited-inputs.json",
+      "sha256": "f1769ff61ffe45a61fc50567cf05064b320996d9db7e91c3a3613833b891cbe6"
+    },
+    {
+      "bytes": 3497,
+      "path": "simulator-0804-source-observations/historical-fixture-byte-parity.json",
+      "sha256": "6714182948008789d80904ad48dd07b0f9ea6171b64f9f76d20984b51936a520"
+    },
+    {
+      "bytes": 1775,
+      "path": "simulator-0804-source-observations/derived-fixture-input-and-help-bindings.json",
+      "sha256": "b849953de8e66e0a562ef743afc9f2cd3099ce11bc9dc7a1106cd49ebefba7b2"
+    }
+  ],
+  "schema": 1,
+  "scope": "Preserve exact source-plan review and relative observations; no native clearance"
+}
