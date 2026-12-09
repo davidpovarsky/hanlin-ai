@@ -1,0 +1,151 @@
+{
+  "actualRequests": 0,
+  "archivePayloadOperations": 0,
+  "collectorExecuted": false,
+  "files": [
+    {
+      "bytes": 3388,
+      "path": "README.md",
+      "sha256": "f5ac233a77ab0af7f6729ac5ff3e69e9ff0c118de90f09307aed47c3165ae7c8"
+    },
+    {
+      "bytes": 6521,
+      "path": "batch-plan.json",
+      "sha256": "6333a58e17bfd39939f5d5b8fb39ab9cb5b66d0bc1c825c11621b53e177bd9fd"
+    },
+    {
+      "bytes": 30316,
+      "path": "brotli/collect_support.py",
+      "sha256": "232a5a888faee150f36e8000b72e84aaa335a2ca51ee2f73bbd143c801a55cb5"
+    },
+    {
+      "bytes": 11205,
+      "path": "brotli/collector-delta.patch",
+      "sha256": "e5baa5265025d656efad191ee1bfb92102699102aabff68c3cc7a0d11ff4fded"
+    },
+    {
+      "bytes": 5080,
+      "path": "brotli/plan.json",
+      "sha256": "23c473be693afbebdfa3afe7b2d6728ed5f6f26d601e70054993ae6a8fc9cfa0"
+    },
+    {
+      "bytes": 2212,
+      "path": "brotli/reference-bindings.json",
+      "sha256": "a6d4746bb400f2c630e1bb25b9c4a7922eb874eaf9503897fe3e8e6ce4fe7f44"
+    },
+    {
+      "bytes": 1238,
+      "path": "brotli/reuse-analysis.json",
+      "sha256": "ebe2d550cae887fa7b29ad0ec1b9f98d704754a9c11fd319eb846daef9a258df"
+    },
+    {
+      "bytes": 4282,
+      "path": "brotli/source-scope.json",
+      "sha256": "81a03c54bd55b3e9b187b9e440cdb7d41fd66d95ab3f72c63e42475307fa9acd"
+    },
+    {
+      "bytes": 1750,
+      "path": "brotli/specification.json",
+      "sha256": "179ba42d0062ffe91f773ef6c698e1008a1e0828f7a4af3801f02d444abbdf97"
+    },
+    {
+      "bytes": 15436,
+      "path": "cumulative-custody-binding.json",
+      "sha256": "1949d355374c629cb73a164599e5a245a591cba19eb1df8b3dc98958e6fe7406"
+    },
+    {
+      "bytes": 4854,
+      "path": "formatting-observation.json",
+      "sha256": "a6f6dede5b4ee2ba4b98b0f07b1a220815f51d5b8063b8821623cf09c4dd8197"
+    },
+    {
+      "bytes": 30395,
+      "path": "libffi/collect_support.py",
+      "sha256": "ea3678c7be4ffc181c1688d47599d96518c90ff6288b72f4bf3eb735c8ceff04"
+    },
+    {
+      "bytes": 11285,
+      "path": "libffi/collector-delta.patch",
+      "sha256": "f0fdd29cd0efec31d176490a0aae9522ceca67c131124242dfbd19764feddcbf"
+    },
+    {
+      "bytes": 5808,
+      "path": "libffi/plan.json",
+      "sha256": "da01e2735ecad6d6a9d45df875d5a141bbf57b0af8235ffb703a64f570944825"
+    },
+    {
+      "bytes": 2212,
+      "path": "libffi/reference-bindings.json",
+      "sha256": "a97b87c22af4fa5c03c78c9855625eec2fd8ce14dad95d1c160d3041fc215d39"
+    },
+    {
+      "bytes": 1238,
+      "path": "libffi/reuse-analysis.json",
+      "sha256": "c676e341668b6244fae78dc90d692cad32aec18892009dfeff6277f2c0d44dcb"
+    },
+    {
+      "bytes": 5104,
+      "path": "libffi/source-scope.json",
+      "sha256": "ee2c030d97acd26cd7e58271b5a47ce716ee754de832be48b8ea6e0b0d842250"
+    },
+    {
+      "bytes": 2478,
+      "path": "libffi/specification.json",
+      "sha256": "e70e2c0c517a18c0878dd2e5c7d0c87f1ffc1a6fd660a1ab9fe26f0bcebc4c0f"
+    },
+    {
+      "bytes": 3367,
+      "path": "outer-preparation.json",
+      "sha256": "cb112e777a0c5b9ef79fe8ad5c8336f2f8fd430d75d26cb3bafd7919e2624b9c"
+    },
+    {
+      "bytes": 2660,
+      "path": "preparation.json",
+      "sha256": "eb0c31947fff35ee2ae38a147b832d978c539d9f6720aa45bf2821eeacbab929"
+    },
+    {
+      "bytes": 31845,
+      "path": "prepare_profiles.py",
+      "sha256": "cdf7cea3228d163db4bb73aa693ab420eb7ff6a419e1db6e92df227333d75e36"
+    },
+    {
+      "bytes": 30333,
+      "path": "python3/collect_support.py",
+      "sha256": "893973f136f29c977a438d3de96d7ccc41c0a7da7f108ed09bd1b405078e3311"
+    },
+    {
+      "bytes": 11224,
+      "path": "python3/collector-delta.patch",
+      "sha256": "857ce7fc7b88a938f980f55aebf6ac44abc45e5442555a111fd4c0e3d80a0072"
+    },
+    {
+      "bytes": 5634,
+      "path": "python3/plan.json",
+      "sha256": "7b8bd13b1c8c0a2529957198a29c221569815d0f05b374b223fc189064e33f89"
+    },
+    {
+      "bytes": 2216,
+      "path": "python3/reference-bindings.json",
+      "sha256": "c2a7f7163ae06277c28a9dfa642f098cff1c2088d4741fc39a901f6c7046e7f8"
+    },
+    {
+      "bytes": 1238,
+      "path": "python3/reuse-analysis.json",
+      "sha256": "32dda6672fd9c4b25017cac08166e40579c52dcf1b5fcebf84e6adf559fb45a5"
+    },
+    {
+      "bytes": 5452,
+      "path": "python3/source-scope.json",
+      "sha256": "45b7eecf288047e17d981f67379e7feaadb17257a6bbf1b04fe9d427346b0ead"
+    },
+    {
+      "bytes": 2303,
+      "path": "python3/specification.json",
+      "sha256": "55aeef86e277e6c71b1caeaf47555b09d5db6a04a745cb000aa32181d24852ba"
+    }
+  ],
+  "purpose": "Source-only exact eight unresolved libffi/Python/Brotli local inputs",
+  "schema": 1,
+  "sourceBase": "f398587cb0a065e1fd2ad9c0f2e50216b7dfcf92",
+  "testsExecuted": 0
+}
