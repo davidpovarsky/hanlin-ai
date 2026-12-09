@@ -1,0 +1,31 @@
+test_registered_graph (test_project_graph.ProjectGraphTests.test_registered_graph) ... FAIL
+test_reject_declared_but_unlinked_product (test_project_graph.ProjectGraphTests.test_reject_declared_but_unlinked_product) ... FAIL
+
+======================================================================
+FAIL: test_registered_graph (test_project_graph.ProjectGraphTests.test_registered_graph)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-miniapps-provider-products-3be487f3/Scripts/CI/IntegrationValidation/test_project_graph.py", line 25, in test_registered_graph
+    result = validate_graph(self.project, self.manifest)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-miniapps-provider-products-3be487f3/Scripts/CI/IntegrationValidation/project_graph.py", line 296, in validate_graph
+    assert products == (set(provider_manifest["products"]) if provider_manifest else {
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+======================================================================
+FAIL: test_reject_declared_but_unlinked_product (test_project_graph.ProjectGraphTests.test_reject_declared_but_unlinked_product)
+----------------------------------------------------------------------
+AssertionError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-miniapps-provider-products-3be487f3/Scripts/CI/IntegrationValidation/test_project_graph.py", line 232, in test_reject_declared_but_unlinked_product
+    with self.assertRaisesRegex(AssertionError, "Every declared MiniApps product must actually be linked"):
+AssertionError: "Every declared MiniApps product must actually be linked" does not match ""
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.087s
+
+FAILED (failures=2)

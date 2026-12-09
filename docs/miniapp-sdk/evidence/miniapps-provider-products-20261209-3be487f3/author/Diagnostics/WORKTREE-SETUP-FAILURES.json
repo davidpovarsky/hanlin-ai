@@ -1,0 +1,206 @@
+{
+  "setup01": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c3b713b1445542b9b556a82b86b7b6aa/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c3b713b1445542b9b556a82b86b7b6aa/script.py\", line 26, in <module>\n    status=run(own+[\"status\",\"--porcelain=v1\",\"-z\"]);assert status==b\"\"\n                                                            ^^^^^^^^^^^\nAssertionError",
+    "duration": 2.65,
+    "returncode": 1,
+    "hub_request_id": "hreq_26b3baf644184eff"
+  },
+  "setup02": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b72b015e146e4dca9d68115c355b937a/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b72b015e146e4dca9d68115c355b937a/script.py\", line 24, in <module>\n    assert stat.S_ISREG(s.st_mode) and not f.is_symlink() and hashlib.sha256(b).hexdigest()==row[\"sha256\"] and len(b)==row[\"bytes\"] and stat.S_IMODE(s.st_mode)==row[\"physicalMode\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "duration": 0.89,
+    "returncode": 1,
+    "hub_request_id": "hreq_2fe2144a86744058"
+  },
+  "setup03": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0537245063e946d69b6c9d4ffc983f80/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0537245063e946d69b6c9d4ffc983f80/script.py\", line 15, in <module>\n    assert run([\"status\",\"--porcelain=v1\",\"-z\"])==b\"\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0537245063e946d69b6c9d4ffc983f80/script.py\", line 9, in run\n    q=subprocess.run(git+args,env=env,capture_output=True,timeout=8);assert q.returncode==0,q.stderr.decode();return q.stdout\n                                                                            ^^^^^^^^^^^^^^^\nAssertionError: fatal: unable to create threaded lstat: Resource temporarily unavailable",
+    "duration": 0.4,
+    "returncode": 1,
+    "hub_request_id": "hreq_d0ca6877f6654ccb"
+  },
+  "modeRead": {
+    "rows": [
+      {
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "regular": true,
+        "mode": 436,
+        "nlink": 1,
+        "uid": 0,
+        "sameBytes": true,
+        "expectedMode": 420,
+        "sha256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350"
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+        "regular": true,
+        "mode": 436,
+        "nlink": 1,
+        "uid": 0,
+        "sameBytes": true,
+        "expectedMode": 420,
+        "sha256": "fd4e1ce0cc84c6d575c9e44c803f0ed531a27180e9202577128698c647fdb3d4"
+      },
+      {
+        "path": "Scripts/SDK/update_project.py",
+        "regular": true,
+        "mode": 436,
+        "nlink": 1,
+        "uid": 0,
+        "sameBytes": true,
+        "expectedMode": 420,
+        "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b"
+      },
+      {
+        "path": "Scripts/SDK/miniapps_shortcuts.json",
+        "regular": true,
+        "mode": 436,
+        "nlink": 1,
+        "uid": 0,
+        "sameBytes": true,
+        "expectedMode": 420,
+        "sha256": "59460017c89db899898aec4fd58bd2e155cd54c41cf6634c3c2e12ad6edab300"
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+        "regular": true,
+        "mode": 436,
+        "nlink": 1,
+        "uid": 0,
+        "sameBytes": true,
+        "expectedMode": 420,
+        "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586"
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/test_project_graph.py",
+        "regular": true,
+        "mode": 436,
+        "nlink": 1,
+        "uid": 0,
+        "sameBytes": true,
+        "expectedMode": 420,
+        "sha256": "fa83591696980221556f0ae86575f756a8848127752ece28e6a050d4137d5182"
+      },
+      {
+        "path": "Scripts/ProductSplit/verify_targets.py",
+        "regular": true,
+        "mode": 436,
+        "nlink": 1,
+        "uid": 0,
+        "sameBytes": true,
+        "expectedMode": 420,
+        "sha256": "8aeb6df89e6a161718740e4df2b3c04e43c0361ae5c6bdfb870440785f599a99"
+      },
+      {
+        "path": "Package.swift",
+        "regular": true,
+        "mode": 436,
+        "nlink": 1,
+        "uid": 0,
+        "sameBytes": true,
+        "expectedMode": 420,
+        "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69"
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/run.sh",
+        "regular": true,
+        "mode": 436,
+        "nlink": 1,
+        "uid": 0,
+        "sameBytes": true,
+        "expectedMode": 420,
+        "sha256": "3dce68c613e3dd0e9b89059148d40c77e903a06b338f44bd7dcc3b26cfd82481"
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/run_provider.sh",
+        "regular": true,
+        "mode": 436,
+        "nlink": 1,
+        "uid": 0,
+        "sameBytes": true,
+        "expectedMode": 420,
+        "sha256": "0791f0359d57cabd6ac93a3c40699e953c0e7578e93a39a3125973619f9d41b4"
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/validate.py",
+        "regular": true,
+        "mode": 436,
+        "nlink": 1,
+        "uid": 0,
+        "sameBytes": true,
+        "expectedMode": 420,
+        "sha256": "6201e920a34caee08eb90f1e7646857020debfb7688d93765c8f5d3f6a40f0e7"
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/extract_target.py",
+        "regular": true,
+        "mode": 436,
+        "nlink": 1,
+        "uid": 0,
+        "sameBytes": true,
+        "expectedMode": 420,
+        "sha256": "5842d5b3004d266bd40607cfe4bd44a9a076908efae42534d385554b6eddecf3"
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/verify_results.py",
+        "regular": true,
+        "mode": 436,
+        "nlink": 1,
+        "uid": 0,
+        "sameBytes": true,
+        "expectedMode": 420,
+        "sha256": "db7b48737b06cd1b5857bf41f7705cc0a89262968e45e3d317576cc9e9f1a28e"
+      },
+      {
+        "path": "Scripts/ProductSplit/extension_inventory.py",
+        "regular": true,
+        "mode": 436,
+        "nlink": 1,
+        "uid": 0,
+        "sameBytes": true,
+        "expectedMode": 420,
+        "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0"
+      },
+      {
+        "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+        "regular": true,
+        "mode": 436,
+        "nlink": 1,
+        "uid": 0,
+        "sameBytes": true,
+        "expectedMode": 420,
+        "sha256": "d3a80f8e6634cbb581b3a701cedf297ffc27f6a6e83f277c790340c586c34a57"
+      }
+    ],
+    "allBytesExact": true,
+    "physicalFiles": 16
+  }
+}

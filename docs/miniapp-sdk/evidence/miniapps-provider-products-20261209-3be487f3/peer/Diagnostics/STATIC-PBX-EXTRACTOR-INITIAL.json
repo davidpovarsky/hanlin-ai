@@ -1,0 +1,20 @@
+{
+  "scope": "Reviewer static PBX text extraction only; no original parser, tests, producer, native or worktree mutation.",
+  "reason": "Initial reviewer extractor required unquoted object identifiers; read the exact source before correcting the extractor. Candidate status unaffected.",
+  "raw": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c26130bd8d6d4103b7946a19e498e994/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c26130bd8d6d4103b7946a19e498e994/script.py\", line 108, in <module>\n    declRows=[{'productID':i,'name':scalar(block(i),'productName'),'packageID':scalar(block(i),'package')} for i in decl]\n                                           ^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c26130bd8d6d4103b7946a19e498e994/script.py\", line 83, in block\n    assert start,ident\n           ^^^^^\nAssertionError: AC1800000000000000000004",
+    "duration": 4.79,
+    "returncode": 1,
+    "hub_request_id": "hreq_188d1a2df26a4fed"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_project_graph.ProjectGraphTests.test_registered_graph",
+    "test_project_graph.ProjectGraphTests.test_reject_declared_but_unlinked_product"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-miniapps-provider-products-3be487f3",
+  "startedUTC": "2026-12-09T17:25:45.490965+00:00",
+  "endedUTC": "2026-12-09T17:25:45.907522+00:00",
+  "elapsedSeconds": 0.4165581810520962,
+  "pid": 3827572,
+  "pgid": 3827572,
+  "knownClosure": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "returncode": 1,
+  "timedOut": false,
+  "signals": [],
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "efc321889ef59a6e24ad95730d8923472ae03b0e2be508eb3cb6d37a8aa18c15",
+  "stdout": "",
+  "stderr": "test_registered_graph (test_project_graph.ProjectGraphTests.test_registered_graph) ... FAIL\ntest_reject_declared_but_unlinked_product (test_project_graph.ProjectGraphTests.test_reject_declared_but_unlinked_product) ... FAIL\n\n======================================================================\nFAIL: test_registered_graph (test_project_graph.ProjectGraphTests.test_registered_graph)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/hanlin-miniapps-provider-products-3be487f3/Scripts/CI/IntegrationValidation/test_project_graph.py\", line 25, in test_registered_graph\n    result = validate_graph(self.project, self.manifest)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/development/projects/worktrees/hanlin-miniapps-provider-products-3be487f3/Scripts/CI/IntegrationValidation/project_graph.py\", line 296, in validate_graph\n    assert products == (set(provider_manifest[\"products\"]) if provider_manifest else {\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\n======================================================================\nFAIL: test_reject_declared_but_unlinked_product (test_project_graph.ProjectGraphTests.test_reject_declared_but_unlinked_product)\n----------------------------------------------------------------------\nAssertionError\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/hanlin-miniapps-provider-products-3be487f3/Scripts/CI/IntegrationValidation/test_project_graph.py\", line 232, in test_reject_declared_but_unlinked_product\n    with self.assertRaisesRegex(AssertionError, \"Every declared MiniApps product must actually be linked\"):\nAssertionError: \"Every declared MiniApps product must actually be linked\" does not match \"\"\n\n----------------------------------------------------------------------\nRan 2 tests in 0.087s\n\nFAILED (failures=2)\n"
+}

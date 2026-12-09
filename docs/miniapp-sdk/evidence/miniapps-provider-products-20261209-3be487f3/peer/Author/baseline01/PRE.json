@@ -1,0 +1,184 @@
+{
+  "atUTC": "2026-12-09T17:25:45.461465+00:00",
+  "head": "7c2454c971953e31fa08090cbcec19e534f13123",
+  "phase": "baseline01",
+  "manifestSHA256": "fd4e1ce0cc84c6d575c9e44c803f0ed531a27180e9202577128698c647fdb3d4",
+  "inputHashes": {
+    "AI_HLY.xcodeproj/project.pbxproj": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+    "Scripts/CI/IntegrationValidation/miniapps_provider_sources.json": "fd4e1ce0cc84c6d575c9e44c803f0ed531a27180e9202577128698c647fdb3d4",
+    "Scripts/SDK/update_project.py": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+    "Scripts/SDK/miniapps_shortcuts.json": "59460017c89db899898aec4fd58bd2e155cd54c41cf6634c3c2e12ad6edab300",
+    "Scripts/CI/IntegrationValidation/project_graph.py": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+    "Scripts/CI/IntegrationValidation/test_project_graph.py": "fa83591696980221556f0ae86575f756a8848127752ece28e6a050d4137d5182",
+    "Scripts/ProductSplit/verify_targets.py": "8aeb6df89e6a161718740e4df2b3c04e43c0361ae5c6bdfb870440785f599a99",
+    "Package.swift": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69",
+    "Scripts/CI/IntegrationValidation/run.sh": "3dce68c613e3dd0e9b89059148d40c77e903a06b338f44bd7dcc3b26cfd82481",
+    "Scripts/CI/IntegrationValidation/run_provider.sh": "0791f0359d57cabd6ac93a3c40699e953c0e7578e93a39a3125973619f9d41b4",
+    "Scripts/CI/IntegrationValidation/validate.py": "6201e920a34caee08eb90f1e7646857020debfb7688d93765c8f5d3f6a40f0e7",
+    "Scripts/CI/IntegrationValidation/extract_target.py": "5842d5b3004d266bd40607cfe4bd44a9a076908efae42534d385554b6eddecf3",
+    "Scripts/CI/IntegrationValidation/verify_results.py": "db7b48737b06cd1b5857bf41f7705cc0a89262968e45e3d317576cc9e9f1a28e",
+    "Scripts/ProductSplit/extension_inventory.py": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+    "HanlinMiniAppsApp/HanlinMiniAppsApp.swift": "d3a80f8e6634cbb581b3a701cedf297ffc27f6a6e83f277c790340c586c34a57"
+  },
+  "physicalInputs": [
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 341932,
+      "sha256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+      "bytes": 21751,
+      "sha256": "fd4e1ce0cc84c6d575c9e44c803f0ed531a27180e9202577128698c647fdb3d4",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/SDK/update_project.py",
+      "bytes": 57398,
+      "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/SDK/miniapps_shortcuts.json",
+      "bytes": 447,
+      "sha256": "59460017c89db899898aec4fd58bd2e155cd54c41cf6634c3c2e12ad6edab300",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/test_project_graph.py",
+      "bytes": 16147,
+      "sha256": "fa83591696980221556f0ae86575f756a8848127752ece28e6a050d4137d5182",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/ProductSplit/verify_targets.py",
+      "bytes": 15726,
+      "sha256": "8aeb6df89e6a161718740e4df2b3c04e43c0361ae5c6bdfb870440785f599a99",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Package.swift",
+      "bytes": 105829,
+      "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/run.sh",
+      "bytes": 6741,
+      "sha256": "3dce68c613e3dd0e9b89059148d40c77e903a06b338f44bd7dcc3b26cfd82481",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/run_provider.sh",
+      "bytes": 10655,
+      "sha256": "0791f0359d57cabd6ac93a3c40699e953c0e7578e93a39a3125973619f9d41b4",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/validate.py",
+      "bytes": 4902,
+      "sha256": "6201e920a34caee08eb90f1e7646857020debfb7688d93765c8f5d3f6a40f0e7",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/extract_target.py",
+      "bytes": 5770,
+      "sha256": "5842d5b3004d266bd40607cfe4bd44a9a076908efae42534d385554b6eddecf3",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/verify_results.py",
+      "bytes": 2258,
+      "sha256": "db7b48737b06cd1b5857bf41f7705cc0a89262968e45e3d317576cc9e9f1a28e",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4427,
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "bytes": 16160,
+      "sha256": "d3a80f8e6634cbb581b3a701cedf297ffc27f6a6e83f277c790340c586c34a57",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    }
+  ],
+  "inputVectorSHA256": "24fbfd5838b8567100f07a6b9e515a390fe20971ca4f08e77a0f23b26d6616c8",
+  "indexSHA256": "0a59661ee7220cba50a840406f3d9d1742ee7c9deff9b5d6dfdb667cb3409fbf",
+  "freeBytes": 11825754112,
+  "memAvailableBytes": 8258371584,
+  "minimumFreeBytes": 5368709120,
+  "minimumMemAvailableBytes": 1073741824,
+  "resourceCommit": "msg-3ea19f78ee534e66a91ccdb5c3d2e097",
+  "commands": [
+    [
+      "project-graph-selectors",
+      [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_project_graph.ProjectGraphTests.test_registered_graph",
+        "test_project_graph.ProjectGraphTests.test_reject_declared_but_unlinked_product"
+      ]
+    ]
+  ],
+  "PYTHONPATH": "Scripts/CI/IntegrationValidation",
+  "python": {
+    "path": "/usr/bin/python3",
+    "realPath": "/usr/bin/python3.12",
+    "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "driverVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+  },
+  "childSeconds": 60,
+  "termDrainSeconds": 5,
+  "killWaitSeconds": 2,
+  "outerSeconds": 180,
+  "incrementalDiskCapBytes": 268435456,
+  "addressSpaceCapBytes": 268435456,
+  "perFileOutputCapBytes": 8388608,
+  "allocatedBeforeBytes": 9728000,
+  "noInstall": true,
+  "noNative": true,
+  "originalTestSourceUnchanged": true
+}

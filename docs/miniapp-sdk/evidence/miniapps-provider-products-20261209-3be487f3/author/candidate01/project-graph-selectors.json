@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_project_graph.ProjectGraphTests.test_registered_graph",
+    "test_project_graph.ProjectGraphTests.test_reject_declared_but_unlinked_product"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-miniapps-provider-products-3be487f3",
+  "startedUTC": "2026-12-09T17:27:11.915990+00:00",
+  "endedUTC": "2026-12-09T17:27:12.334437+00:00",
+  "elapsedSeconds": 0.41844703897368163,
+  "pid": 3828557,
+  "pgid": 3828557,
+  "knownClosure": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "returncode": 0,
+  "timedOut": false,
+  "signals": [],
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "1897088b51c4c493e39a5125a6ccbd56cb0126d3e967cbcc8fef965ba9a100a4",
+  "stdout": "",
+  "stderr": "test_registered_graph (test_project_graph.ProjectGraphTests.test_registered_graph) ... ok\ntest_reject_declared_but_unlinked_product (test_project_graph.ProjectGraphTests.test_reject_declared_but_unlinked_product) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.123s\n\nOK\n"
+}

@@ -1,0 +1,169 @@
+{
+  "baseCommit": "7c2454c971953e31fa08090cbcec19e534f13123",
+  "onlyChangedPath": "Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+  "patchSHA256": "221c78ea5871e8d21a6641af9442b317e663165d3f521e2213730fa9e3a56cd5",
+  "candidateSHA256": "eaeacb1d3c3f100da1c212a21a7e3214c81037f47f545d0d02f5465299baff57",
+  "oneLiteralInverse": {
+    "before": "    \"HanlinRichUI\"\n  ],\n  \"native_framework_refs\"",
+    "after": "    \"HanlinRichUI\",\n    \"iTorahShortcutsKit\",\n    \"iTorahShortcutsActions\",\n    \"HanlinSchemaValidation\"\n  ],\n  \"native_framework_refs\"",
+    "count": 1,
+    "wholeFileExact": true
+  },
+  "prior37ProductsOrderPreserved": true,
+  "otherJSONValuesPreserved": true,
+  "originalTestFileBytes": 16147,
+  "originalTestFileSHA256": "fa83591696980221556f0ae86575f756a8848127752ece28e6a050d4137d5182",
+  "all24OriginalTestMethodsRetained": [
+    "test_registered_graph",
+    "test_agent_sdk_actual_linkage",
+    "test_agent_sdk_rejects_package_manifest_as_application_source",
+    "test_agent_sdk_still_requires_ordinary_swift_sources",
+    "test_agent_sdk_rejects_undeclared_nested_package",
+    "test_agent_sdk_requires_framework_link_not_just_declaration",
+    "test_miniapps_requires_shared_host_contract_declaration",
+    "test_miniapps_requires_exactly_one_shared_host_contract_image",
+    "test_agent_sdk_does_not_leak_into_miniapps",
+    "test_agent_sdk_requires_canonical_sibling_package",
+    "test_shared_native_adapter_must_not_compile_again_in_executable",
+    "test_agent_sdk_test_import_requires_owning_application_product",
+    "test_reject_app_dependency",
+    "test_miniapps_extensions_do_not_alias_ai_targets",
+    "test_miniapps_extensions_are_actually_embedded",
+    "test_miniapps_extensions_link_original_shared_sdk",
+    "test_native_surfaces_share_only_miniapps_namespace",
+    "test_reject_whole_app_source_membership",
+    "test_reject_runtime_build_phase",
+    "test_reject_invalid_signing_or_lower_deployment",
+    "test_reject_declared_but_unlinked_product",
+    "test_reject_duplicate_project_key",
+    "test_extraction_keeps_target_and_real_source",
+    "test_result_verifier_requires_all_actual_passing_nodes"
+  ],
+  "testOrValidatorChanges": 0,
+  "baselineToCandidateInputDelta": [
+    "Scripts/CI/IntegrationValidation/miniapps_provider_sources.json"
+  ],
+  "currentInputRows": [
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 341932,
+      "sha256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+      "bytes": 21837,
+      "sha256": "eaeacb1d3c3f100da1c212a21a7e3214c81037f47f545d0d02f5465299baff57",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "Scripts/SDK/update_project.py",
+      "bytes": 57398,
+      "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "Scripts/SDK/miniapps_shortcuts.json",
+      "bytes": 447,
+      "sha256": "59460017c89db899898aec4fd58bd2e155cd54c41cf6634c3c2e12ad6edab300",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/test_project_graph.py",
+      "bytes": 16147,
+      "sha256": "fa83591696980221556f0ae86575f756a8848127752ece28e6a050d4137d5182",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/verify_targets.py",
+      "bytes": 15726,
+      "sha256": "8aeb6df89e6a161718740e4df2b3c04e43c0361ae5c6bdfb870440785f599a99",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "Package.swift",
+      "bytes": 105829,
+      "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/run.sh",
+      "bytes": 6741,
+      "sha256": "3dce68c613e3dd0e9b89059148d40c77e903a06b338f44bd7dcc3b26cfd82481",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/run_provider.sh",
+      "bytes": 10655,
+      "sha256": "0791f0359d57cabd6ac93a3c40699e953c0e7578e93a39a3125973619f9d41b4",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/validate.py",
+      "bytes": 4902,
+      "sha256": "6201e920a34caee08eb90f1e7646857020debfb7688d93765c8f5d3f6a40f0e7",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/extract_target.py",
+      "bytes": 5770,
+      "sha256": "5842d5b3004d266bd40607cfe4bd44a9a076908efae42534d385554b6eddecf3",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/verify_results.py",
+      "bytes": 2258,
+      "sha256": "db7b48737b06cd1b5857bf41f7705cc0a89262968e45e3d317576cc9e9f1a28e",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4427,
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "bytes": 16160,
+      "sha256": "d3a80f8e6634cbb581b3a701cedf297ffc27f6a6e83f277c790340c586c34a57",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    }
+  ],
+  "GitIndexStagedPaths": []
+}
