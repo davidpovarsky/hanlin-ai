@@ -47,3 +47,13 @@ Original owner coordination: task https://app.asana.com/0/0/1221075810967698, ro
 ## Original launcher provenance
 
 The metadata host now uses the original application's LLDB TestAction and shouldUseLaunchSchemeArgsEnv=NO, independently read from the original f440 AI_HLY scheme and matching the qualified c806/published e3 route. B's fixture-only8abc1321 contribution is composed separately without altering its test sources or historical receipts. Generated INPUTS records the metadata scheme digest. The original debugger/wait semantics are preserved. Prepare with build-for-testing and inspect the generated xctestrun before test-without-building; no descriptor patch, permission relaxation or launch success is assumed.
+
+## Coherent resolution receipt
+
+The actual candidate resolver passed on Mac2, Xcode27.2/27B52, at2026-12-09T00:42:56Z: job929369c9b2de, exit0,53.102seconds. Exactly20pins remain; onlySwiftSoup changed from the original B seed to2.14.4/8397a860c6955924b584c50c5265c6aac0970015. The other19pins are byte-equal as structured pin records. Actual SwiftSoup and uim checkouts are clean and match their locked revisions. All1629frozen original inputs remained byte-identical.
+
+Generated lock SHA-256:9dbbeaa414de035b1810ab27f206f936c9ed267d6a111861eaa9193e19b41e87. Raw6249-byte log SHA-256:2ab979dad792abdbcc28a4efd9dd412f55d44ddf8c43bb1ff27a6763caca700f. Source for this resolution was2e865ad2; subsequent changes only align the two verification fixtures to the original LLDB route. Package manifests and implementation inputs to resolution did not change.
+
+The first attempt failed before resolution because the unchanged mac-storage helper timed out its xcodebuild-version probe after15seconds. Its exit2/101-byte log is retained separately; the fresh same probe later returned0 in0.274seconds before one original-helper retry. No helper timeout, security boundary or validation flag was weakened.
+
+Evidence/Resolver-20261209 preserves both raw process results/logs and the original seed. The24-payload closed transfer packet was independently rehashed after transfer toGoogle; SHA-256:487fc218e0d597f208a924f849003825f25f2526ca0e5181f04745626496905f. Native20 and full-app qualification are stillNOT_RUN; a resolved graph is not native acceptance.

@@ -1,0 +1,69 @@
+{
+  "state": "PASS",
+  "sourceSHA": "2e865ad2c8478d6de76a19234adda238cb0e3f2d",
+  "startedAt": "2026-12-09T00:42:03.767064+00:00",
+  "command": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/source",
+    "--project",
+    "HanlinPresentationSDK",
+    "--profile",
+    "ios-swiftsoup-compat-xcode27.2-f19b6fc7",
+    "--dependency-file",
+    "/Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/source/Packages/HanlinPresentationSDK/Verification/SwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "--need-gib",
+    "2",
+    "--margin-gib",
+    "8",
+    "--",
+    "-resolvePackageDependencies",
+    "-project",
+    "/Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/source/Packages/HanlinPresentationSDK/Verification/SwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeHost.xcodeproj",
+    "-scheme",
+    "HanlinSwiftSoupCompatibilityNativeHost",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "generic/platform=iOS Simulator",
+    "-skipPackageUpdates",
+    "-jobs",
+    "2",
+    "CODE_SIGNING_ALLOWED=NO",
+    "CODE_SIGNING_REQUIRED=NO"
+  ],
+  "environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "SWIFTPM_MIRROR_CONFIG": "/Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/inputs/mirrors.json"
+  },
+  "applicationCompilerStarted": false,
+  "freeBefore": 22104530944,
+  "peerReservationGiB": 4,
+  "osMarginGiB": 4,
+  "resolverIncrementalGiB": 2,
+  "rawResolverExit": 0,
+  "dependencyAdmission": true,
+  "expectedOnlyChangedPin": "swiftsoup",
+  "changedPins": [
+    "swiftsoup"
+  ],
+  "selectedSoup": {
+    "identity": "swiftsoup",
+    "kind": "remoteSourceControl",
+    "location": "https://github.com/scinfu/SwiftSoup",
+    "state": {
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "version": "2.14.4"
+    }
+  },
+  "pinCount": 20,
+  "unchangedInputFiles": 1629,
+  "changedInputs": [],
+  "finishedAt": "2026-12-09T00:42:56.869461+00:00",
+  "seconds": 53.102,
+  "logSHA256": "2ab979dad792abdbcc28a4efd9dd412f55d44ddf8c43bb1ff27a6763caca700f",
+  "logBytes": 6249,
+  "lockSHA256": "9dbbeaa414de035b1810ab27f206f936c9ed267d6a111861eaa9193e19b41e87",
+  "freeAfter": 21209350144
+}
