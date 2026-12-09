@@ -1,0 +1,25 @@
+{
+  "allFourStoppedAudits": "Preserved unchanged. No stopped audit is retried, relabeled or retrospectively accepted by this preparation.",
+  "authoring": {
+    "fullSourceReadCompleted": true,
+    "sourceParsingOnly": true,
+    "subsequentIdentityAndManifestChecks": "Source-freeze custody only.",
+    "successfulSourceConstructionInvocations": 1,
+    "targetImportOrCall": false
+  },
+  "fourthStoppedAudit": {
+    "classification": "Fresh Mini differed from the pinned1f05 revision; original audit stopped before PR query/write.",
+    "ownerReceiptBytes": 1124,
+    "ownerReceiptSHA256": "1e81f517a1c8053254b1a0b867fefb9f66b964a3c4f3cb1418bc4856957d7624",
+    "ownerStdoutBytes": 311,
+    "ownerStdoutSHA256": "30459c68b478492c4b6d4dfeca116b4b42ff360b19cf29833092b0e8a13dd47d",
+    "terminalBytes": 746,
+    "terminalSHA256": "f39db335acdc4fd65c5982b514c923e1733aaf43fac52ccf6d7f6d96247a15d1"
+  },
+  "latestRootAndProposedBody": "Intentionally unbound. Parent-reported later root identities are not substituted here.",
+  "rawToolRecordSerialization": "Private saved structured tool records are JSON serialization of returned objects, not a claim of original transport-byte serialization.",
+  "retainedSourceReadScope": "Exact previous audit/publisher, original bounded reconciler source, and saved fourth-failure text only.",
+  "runtimeIdsEnvironmentValuesOperationalCommandRecords": "Excluded from the public preparation; retained privately.",
+  "schema": 1,
+  "status": "SOURCE_AUTHORING_ONLY"
+}
