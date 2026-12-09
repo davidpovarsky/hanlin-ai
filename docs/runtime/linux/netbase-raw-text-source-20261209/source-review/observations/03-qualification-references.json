@@ -1,0 +1,260 @@
+{
+  "mapTopKeys": [
+    "classificationReference",
+    "completeSourceDeclaration",
+    "entire14ChecksumUniverse",
+    "fixedAliases",
+    "genericVariableExpansionPerformed",
+    "literalVersion",
+    "originalAportsReceipt",
+    "otherTwelveInitialLocalNamesExcluded",
+    "recipe",
+    "recipeLicenseDeclaration",
+    "schema",
+    "sourceEvaluated",
+    "status",
+    "versionBindingMethod",
+    "versionNotCapturedByOriginalLexicalFieldAllowlist"
+  ],
+  "qualification": {
+    "acceptance": {
+      "completeCorrespondingSource": false,
+      "distributionAllowed": false,
+      "licenseClearance": false,
+      "productAcceptance": false,
+      "securityClearance": false
+    },
+    "actions": {
+      "archivePayloadReadsOrParses": 0,
+      "capacityOrProcessProbes": 0,
+      "collectorAuthoring": 0,
+      "collectorExecutions": 0,
+      "collectorImports": 0,
+      "keyOperations": 0,
+      "networkRequests": 0,
+      "newCustodyRows": 0,
+      "recipeOrSourceEvaluation": 0,
+      "runtimeBuildTests": 0,
+      "worktreeMutations": 0
+    },
+    "aliases": [
+      {
+        "alias": "protocols-6.4",
+        "aliasIsLocalCustodyNameOnly": true,
+        "checksumLine": 289,
+        "fixedAssociationNotGeneralExpansion": true,
+        "fixedURL": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/protocols",
+        "literalVersionAssignment": "_nbver=6.4",
+        "origin": "alpine-baselayout",
+        "payloadBytes": null,
+        "payloadSHA256": null,
+        "rawToken": "protocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols",
+        "recipeAportsCommit": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+        "recipeLine": 31,
+        "remoteGitBlob": null,
+        "remoteHost": "salsa.debian.org",
+        "remoteNamedRef": "v6.4",
+        "remotePath": "/md/netbase/-/raw/v6.4/etc/protocols",
+        "remoteResolvedCommit": null,
+        "requestStatus": "NOT_REQUESTED",
+        "sha512": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15"
+      },
+      {
+        "alias": "services-6.4",
+        "aliasIsLocalCustodyNameOnly": true,
+        "checksumLine": 290,
+        "fixedAssociationNotGeneralExpansion": true,
+        "fixedURL": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services",
+        "literalVersionAssignment": "_nbver=6.4",
+        "origin": "alpine-baselayout",
+        "payloadBytes": null,
+        "payloadSHA256": null,
+        "rawToken": "services-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services",
+        "recipeAportsCommit": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+        "recipeLine": 32,
+        "remoteGitBlob": null,
+        "remoteHost": "salsa.debian.org",
+        "remoteNamedRef": "v6.4",
+        "remotePath": "/md/netbase/-/raw/v6.4/etc/services",
+        "remoteResolvedCommit": null,
+        "requestStatus": "NOT_REQUESTED",
+        "sha512": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888"
+      }
+    ],
+    "baseline": {
+      "derived201RootIntake": "PENDING_NOT_ACCEPTED_BY_THIS_QUALIFICATION",
+      "newCustodyRows": 0,
+      "noOverlapWithNodeTemplate": "Distinct alpine-baselayout alias rows; Node template source/review remains separate.",
+      "potentialAfterBaselineAcceptanceAndTwoActualVerifiedCollections": 203,
+      "priorAcceptedCount": 148,
+      "prospectiveRemaining": 63,
+      "safe53Result": {
+        "bytes": 76192,
+        "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+        "gitCommit": "421f6eea391d462bfc91a185c9be1880bf649412",
+        "gitPath": "docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json",
+        "path": "inputs/safe53-ledger-delta.json",
+        "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+      }
+    },
+    "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+    "disposition": "TWO_ORIGINAL_NETBASE_ALIASES_QUALIFIED_FOR_SEPARATE_SOURCE_DESIGN_NO_COLLECTION",
+    "exactAliasMap": {
+      "bytes": 7668,
+      "path": "analysis/fixed-alias-map.json",
+      "sha256": "094bf0ccd1eb609254b2869e5eed3267f7e001993ebb8c3b3c541661d4b9e290"
+    },
+    "guarantees": {
+      "fixedRecipeIdentity": "Exact retained aports commit and APKBUILD content/Git blob authenticated by previously retained official HTTPS API records; no new request or signature verification.",
+      "httpAvailabilityAndRedirectBehavior": "NOT_OBSERVED",
+      "payloadDigestPins": "Two literal original SHA512 values bind any future accepted bytes independently of a moved remote tag. No payload has yet been received.",
+      "payloadSizeContentTypeEncodingAndNotices": "NOT_OBSERVED",
+      "readiness": "Source requirements are concrete; existing API and archive collectors both require a narrow reviewed source change before these raw-text URLs can be accepted.",
+      "remoteImmutability": "NOT_ESTABLISHED: v6.4 is a named ref in a raw URL, not an independently resolved immutable Git commit. No live tag/ref/protection observation."
+    },
+    "originalRecipe": {
+      "bytes": 8642,
+      "gitBlobID": "5eb07ed9670c247267b5ebd5c62401fdff79a97e",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "gitPath": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/APKBUILD",
+      "path": "inputs/recipe/APKBUILD",
+      "sha256": "3fe6822a5c196cbd2c9deef7d29a79719e87574fd32b0ddbb9bb45b9936a720f"
+    },
+    "owner": "/root/mac2_inventory",
+    "ownership": {
+      "currentQualification": "mac2_inventory",
+      "futureCollectorAndDispatch": "root decides separate delegation and authorization",
+      "nodeCollectorReview": "upstream_gate; not duplicated"
+    },
+    "recordedAtUTC": "2026-12-09T04:31:23.295005+00:00",
+    "retainedRecipeAuthentication": {
+      "bytes": 1358,
+      "gitBlobID": "80160b18e0b3b4a1efda323fbaac51de72e45e8c",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "gitPath": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/authenticated-source.json",
+      "path": "inputs/recipe/authenticated-source.json",
+      "sha256": "301f54fd20ffd0272b205104bfa82ff06723750855cf50dde859b30685c100a4"
+    },
+    "schema": 1,
+    "scope": "Only retained recipe/declaration/checksum and original transport source qualification; no collector successor is authored or imported.",
+    "sourceInputCapture": {
+      "bytes": 3976,
+      "path": "source-input-capture.json",
+      "sha256": "cb81841580ba7a0860c286e3679379284b7518227f6bc447b19f139171427208"
+    },
+    "transportAssessment": {
+      "bytes": 5001,
+      "path": "analysis/transport-suitability.json",
+      "sha256": "837a4a0ba137025f880c8c79e819030a4bab545ba7067d1c0ebb3dd1bb0b85b4"
+    }
+  },
+  "references": [
+    {
+      "bytes": 6160,
+      "path": "/Users/m1/builds/hanlin-linux-netbase-source-qualification-ff770f81/qualification.json",
+      "sha256": "b13a184d813fce181d51f9fcb2376c0780db3d4b12485b9b6a0c9d21cbf1d0b7"
+    },
+    {
+      "bytes": 3893,
+      "path": "/Users/m1/builds/hanlin-linux-netbase-source-qualification-ff770f81/manifest.json",
+      "sha256": "6cb162a30d8179f35925ed97d596aa863f982dcdcb7a42e126d7696a444f60e2"
+    },
+    {
+      "bytes": 7668,
+      "path": "/Users/m1/builds/hanlin-linux-netbase-source-qualification-ff770f81/analysis/fixed-alias-map.json",
+      "sha256": "094bf0ccd1eb609254b2869e5eed3267f7e001993ebb8c3b3c541661d4b9e290"
+    },
+    {
+      "bytes": 5001,
+      "path": "/Users/m1/builds/hanlin-linux-netbase-source-qualification-ff770f81/analysis/transport-suitability.json",
+      "sha256": "837a4a0ba137025f880c8c79e819030a4bab545ba7067d1c0ebb3dd1bb0b85b4"
+    }
+  ],
+  "schema": 1,
+  "scope": "Existing qualification text only; no requests or original collector invocation",
+  "transportSuitability": {
+    "archiveParserExecuted": false,
+    "collectorAuthored": false,
+    "collectorExecuted": false,
+    "collectorImported": false,
+    "existingAPICollector": {
+      "reason": "Fixed Alpine GitLab API URL/ref/path and JSON/base64 authentication require official API fields. These exact recipe URLs return raw remote text; silently dropping API identity checks would change the contract.",
+      "reuseCandidates": [
+        "finite deadlines and source-custody receipts",
+        "first failure without retry or alternate",
+        "fixed input/recipe/checksum and fresh owned-path guards"
+      ],
+      "source": {
+        "bytes": 30650,
+        "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+        "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+        "gitPath": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+        "path": "inputs/original-unit6-collect-support.py.txt",
+        "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+      },
+      "usableUnchanged": false
+    },
+    "existingDirectHTTPSArchiveCollector": {
+      "notApplicable": [
+        "gzip/tar expansion",
+        "member/header count and root-prefix parser",
+        "archive notice discovery",
+        "PAX or archive revision assertions"
+      ],
+      "reason": "Original collect() hard-codes ftp.gnu.org/Readline identity and gzip Accept values, then unconditionally calls inspect_archive after SHA512. A raw-text profile needs an explicit separately reviewed source adaptation.",
+      "reusableMechanics": [
+        "http.client.HTTPSConnection with default TLS validation and no proxy/authentication configuration",
+        "one GET and no redirect-following code",
+        "bounded headers/error body/content length/identity content encoding and streaming byte cap",
+        "request and work deadlines plus original closure budget",
+        "byte-exact digest_file and original recipe SHA512 before acceptance",
+        "original failure receipt, ownership and outer cleanup controls"
+      ],
+      "source": {
+        "bytes": 30028,
+        "gitBlobID": "3a51c5ba20d37f49a7fb4347628287435721eacd",
+        "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+        "gitPath": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+        "path": "inputs/original-unit7-collect-readline.py.txt",
+        "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+      },
+      "usableUnchanged": false
+    },
+    "narrowNextSourceRequirements": [
+      {
+        "area": "scope",
+        "requirement": "Exactly two distinct single-input profiles, protocols-6.4 then services-6.4, or another explicitly reviewed finite arrangement. Reuse the original outer for each and stop on first nonaccepting outcome; no new batch scheduler."
+      },
+      {
+        "area": "source qualification",
+        "requirement": "Bind exact recipe Git/ref/content, raw _nbver=6.4 declaration, complete initial source block, all14 checksum names/values, fixed alias/URL pairs and original SHA512. Do not evaluate the recipe or accept arbitrary version/host/path parameters."
+      },
+      {
+        "area": "transport",
+        "requirement": "Reuse the original direct-HTTPS streaming mechanics in the existing collector lineage with fixed salsa.debian.org host/path and explicit raw-text custody acceptance. Source review must assess the changed content/receipt contract; this is not identity-only archive reuse."
+      },
+      {
+        "area": "content",
+        "requirement": "Preserve raw entity bytes and hash before decoding or newline normalization. Only exact original SHA512 can qualify custody. Retain new whole SHA256 and byte count after a real authorized receipt; they are unknown now. No archive parser or execution of text."
+      },
+      {
+        "area": "metadata",
+        "requirement": "Retain actual status, bounded headers, exact URL, timestamps and failure body. A named-ref raw response does not provide the Alpine API commit/blob proof; do not invent those fields or claim a signed netbase source."
+      },
+      {
+        "area": "bounds proposal",
+        "requirement": "Prefer existing finite text limits or stricter: one request per profile,20s request,570s work+30s closeout,600s outer,proposed660s Sentinel,at most1MiB raw text per file,64MiB owned profile storage. Two64MiB profiles+64MiB margin propose192MiB total; root must separately review actual capacity. All payload sizes remain unknown and oversize must fail."
+      },
+      {
+        "area": "stop rules",
+        "requirement": "Any HTTP redirect, access/rate error, URL mismatch, ambiguous body framing/encoding, cap/deadline, partial body or checksum mismatch stops without retry, alternate URL, latest-version lookup or content substitution."
+      },
+      {
+        "area": "review and authorization",
+        "requirement": "Root must assign concrete source authoring, independent review, exact original outer binding and fresh resource/once-dispatch authorization before any actual request."
+      }
+    ],
+    "networkObserved": false,
+    "schema": 1
+  }
+}

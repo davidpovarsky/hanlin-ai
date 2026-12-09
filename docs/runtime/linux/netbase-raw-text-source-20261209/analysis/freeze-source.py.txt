@@ -1,0 +1,66 @@
+import ast,copy,hashlib,json,pathlib,subprocess
+repo=pathlib.Path('/Users/m1/builds/hanlin-linux-netbase-raw-source-ff770f81')
+prep=pathlib.Path('/Users/m1/builds/hanlin-linux-netbase-raw-author-preparation-ff770f81')
+base='50e3ad1d00186ee1352b26899f11b6e7c7ad2113'
+prefix='docs/runtime/linux/netbase-raw-text-source-20261209'
+root=repo/prefix
+def enc(x):return (json.dumps(x,indent=2,sort_keys=True)+'\n').encode()
+def sha(x):return hashlib.sha256(x).hexdigest()
+def ident(x,**k):return dict(k,bytes=len(x),sha256=sha(x))
+def git(*a,input=None,check=True):
+ r=subprocess.run(['git',*a],cwd=repo,input=input,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30)
+ if check and r.returncode:raise RuntimeError(r.stderr.decode())
+ return r
+assert git('rev-parse','HEAD').stdout.decode().strip()==base
+assert not git('diff','--cached','--name-only').stdout.strip()
+assert not git('diff','--name-only').stdout.strip()
+original_manifest_raw=(root/'manifest.json').read_bytes()
+assert sha(original_manifest_raw)=='d6ec775fede1c7919284bd92d559480a1bbc067182cdc94f4b4ffbbd7994eff1'
+m=json.loads(original_manifest_raw)
+expected={r['path']:r for r in m['files']}
+assert set(expected)|{'manifest.json'}=={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
+for rel,row in expected.items():
+ b=(root/rel).read_bytes();assert len(b)==row['bytes'] and sha(b)==row['sha256']
+sourcebytes=[(root/profile/'collect_raw_text.py').read_bytes() for profile in ['netbase-protocols','netbase-services']]
+trees=[ast.parse(b) for b in sourcebytes]
+class NeutralStrings(ast.NodeTransformer):
+ def visit_Constant(self,node):
+  if isinstance(node.value,str):node.value='<fixed-string>'
+  return node
+assert ast.dump(NeutralStrings().visit(copy.deepcopy(trees[0])),include_attributes=False)==ast.dump(NeutralStrings().visit(copy.deepcopy(trees[1])),include_attributes=False)
+strings=[[n.value for n in ast.walk(t) if isinstance(n,ast.Constant) and isinstance(n.value,str)] for t in trees]
+assert len(strings[0])==len(strings[1])
+changes=[{'protocols':a,'services':b} for a,b in zip(*strings) if a!=b]
+proof={'schema':1,'status':'STATIC_TWO_PROFILE_SOURCE_PARITY','profiles':[ident(b,path=p+'/collect_raw_text.py') for b,p in zip(sourcebytes,['netbase-protocols','netbase-services'])],'nonStringModuleASTEqual':True,'changedStringNodes':len(changes),'exactFixedStringDifferences':changes,'collectorImportedOrExecuted':False,'testsOrRequestsExecuted':False}
+assert not (root/'analysis/profile-pair-parity.json').exists()
+(root/'analysis/profile-pair-parity.json').write_bytes(enc(proof))
+(root/'analysis/freeze-source.py.txt').write_bytes(pathlib.Path(__file__).read_bytes())
+rows=[]
+for p in sorted(root.rglob('*')):
+ if not p.is_file() or p.name=='manifest.json':continue
+ assert not p.is_symlink()
+ b=p.read_bytes();rel=p.relative_to(root).as_posix()
+ assert len(b)<256*1024
+ if not rel.endswith('.patch'):assert all(line.rstrip(b' \t')==line for line in b.splitlines()),rel
+ rows.append(ident(b,path=rel))
+manifest={'schema':1,'sourceBase':base,'state':'SOURCE_ONLY_NO_EXECUTION','files':rows,'payloadFiles':len(rows),'payloadBytes':sum(r['bytes'] for r in rows),'profileAlgorithmsEqualExceptFixedStrings':True}
+manifest_raw=enc(manifest);(root/'manifest.json').write_bytes(manifest_raw)
+allrows=[]
+for p in sorted(root.rglob('*')):
+ if not p.is_file():continue
+ b=p.read_bytes();rel=prefix+'/'+p.relative_to(root).as_posix()
+ oid=git('hash-object','-w','--stdin',input=b).stdout.decode().strip()
+ allrows.append(ident(b,path=rel,gitBlobID=oid))
+git('update-index','--add','--index-info',input=''.join('100644 '+r['gitBlobID']+'\t'+r['path']+'\n' for r in allrows).encode())
+assert set(git('diff','--cached','--name-only').stdout.decode().splitlines())=={r['path'] for r in allrows}
+for r in allrows:
+ b=git('cat-file','blob',':'+r['path']).stdout;assert len(b)==r['bytes'] and sha(b)==r['sha256']
+c=git('commit','-m','docs: prepare fixed netbase raw text source custody profiles')
+(prep/'commit.stdout').write_bytes(c.stdout);(prep/'commit.stderr').write_bytes(c.stderr)
+head=git('rev-parse','HEAD').stdout.decode().strip()
+assert git('rev-parse','HEAD^').stdout.decode().strip()==base
+assert not git('status','--porcelain').stdout.strip()
+assert git('merge-base','--is-ancestor','48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0',head,check=False).returncode==1
+closed={'status':'FROZEN_TWO_RAW_TEXT_SOURCE_PROFILES_CLEAN','commit':head,'parent':base,'worktree':str(repo),'prefix':prefix,'files':allrows,'fileCount':len(allrows),'totalBytes':sum(r['bytes'] for r in allrows),'manifest':ident(manifest_raw,path=prefix+'/manifest.json'),'privateRawCommitAncestor':False,'collectorOrNetworkOrRuntimeOrTestExecution':False,'capacityOrProcessProbe':False}
+b=enc(closed);(prep/'source-freeze.json').write_bytes(b)
+print(json.dumps({'status':closed['status'],'commit':head,'parent':base,'fileCount':len(allrows),'totalBytes':closed['totalBytes'],'manifest':closed['manifest'],'batchPlan':ident((root/'batch-plan.json').read_bytes()),'pairProof':ident(enc(proof)),'changedProfileStrings':len(changes),'sourceFreeze':ident(b,path=str(prep/'source-freeze.json')),'profiles':json.loads((root/'batch-plan.json').read_bytes())['profiles'],'clean':True},sort_keys=True))

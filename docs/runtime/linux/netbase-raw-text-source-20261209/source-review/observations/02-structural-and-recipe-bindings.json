@@ -1,0 +1,651 @@
+{
+  "fixedRecipe": {
+    "APIBase64NoRepairNeeded": true,
+    "all14Checksums": [
+      {
+        "declaredSHA512": "6e169c0975a1ad1ad871a863e8ee83f053de9ad0b58d94952efa4c28a8c221445d9e9732ad8b52832a50919c2f39aa965a929b3d5b3f9e62f169e2b2e0813d82",
+        "filename": "crontab"
+      },
+      {
+        "declaredSHA512": "558071efdce2fe92afe4277006235b1a6368b070337c7567e5632a1a3fe531f87ca692eb36f3dda498d4d29d1f834fc8f7139f2985669ae3400b6d103d6f4c5e",
+        "filename": "color_prompt.sh.disabled"
+      },
+      {
+        "declaredSHA512": "03361d912cf29c127608697ee14bfa5972f82a5c475e653378ca5f7670cbd8183efc7c8c339ff046ff6537944fe00c4a732bb6b552aecaecd1214ed3e11bdf90",
+        "filename": "20locale.sh"
+      },
+      {
+        "declaredSHA512": "a3783aaebd3df882c3b946cd79cfca5cbe5e830bbaf4347ca66c5af51c803db70684f5ae3fe91b34d966f43b3979074200ddfb0cad24e94e0cca3516acc9cecb",
+        "filename": "usr_merge_nag.sh"
+      },
+      {
+        "declaredSHA512": "bfe947bdd69e7d93b32c8cb4e2cabe5717cb6c1e1f49a74015ac2cfb13e96d1f12c4be23ae93a1d61aaa3760d33a032fa9bd99f227fb21223a76b5f5908acc65",
+        "filename": "aliases.conf"
+      },
+      {
+        "declaredSHA512": "b5a098097592612d244e03c295d660701c15deba25b6da6c32817d562a1c0b7e1c4f5ed260979780251b2e66a640324b1819469beb8cd2687a61fb789d81afd3",
+        "filename": "blacklist.conf"
+      },
+      {
+        "declaredSHA512": "49109d434b577563849c43dd8141961ca798dada74d4d3f49003dac1911f522c43438b8241fa254e4faacdd90058f4d39a7d69b1f493f6d57422c1f706547c95",
+        "filename": "i386.conf"
+      },
+      {
+        "declaredSHA512": "e71850ae6d77cf9c8f5380d6a557fd99ba63130ad3b4c776610c82055474933d956f413b32f3f38dc2b5af70a298c9365bc229e91ecadbf185c4519992a27896",
+        "filename": "group"
+      },
+      {
+        "declaredSHA512": "37d7b8348e604b12c055d9d7e79afb568ededea7153ff552c9f383cffd537d9c78cfd9facd612d2a6753fc626ff608a6d22d62637585a33166aa28f59fabed22",
+        "filename": "inittab"
+      },
+      {
+        "declaredSHA512": "f0d12f365839e7e262ec91e151119de7f2f253e9d0443157de4d52e183f421fbbb9eb0a83b9267a9ee850bebe41bff3c3cef553f9bda6e70d59a754a955be57d",
+        "filename": "passwd"
+      },
+      {
+        "declaredSHA512": "4eb857ed59c2edb257636d2bf196989e514a273e9701e9f076c9ae8c1589b4898269180569960acf072c0981ec7ea54014fd230f014401d6bb92314285d1e6aa",
+        "filename": "profile"
+      },
+      {
+        "declaredSHA512": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15",
+        "filename": "protocols-6.4"
+      },
+      {
+        "declaredSHA512": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888",
+        "filename": "services-6.4"
+      },
+      {
+        "declaredSHA512": "1088668c3bad677c47ef772f2d3af6cd23edfe95c6aeb3b83434a4c767ceccda56b9ffe98a002de49c2642d08b6468c1491913d1c017ec457ca20f7bb7019550",
+        "filename": "hier.7"
+      }
+    ],
+    "bytes": 8642,
+    "fullRawSourceDeclaration": "source=\"crontab\n\tcolor_prompt.sh.disabled\n\t20locale.sh\n\tusr_merge_nag.sh\n\n\taliases.conf\n\tblacklist.conf\n\ti386.conf\n\n\tgroup\n\tinittab\n\tpasswd\n\tprofile\n\tprotocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols\n\tservices-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services\n\thier.7\n\t\"",
+    "gitBlob": "5eb07ed9670c247267b5ebd5c62401fdff79a97e",
+    "installedPackageIdentities": [
+      [
+        "alpine-baselayout",
+        "3.8.0-r0",
+        "aarch64"
+      ],
+      [
+        "alpine-baselayout-data",
+        "3.8.0-r0",
+        "aarch64"
+      ]
+    ],
+    "sha256": "3fe6822a5c196cbd2c9deef7d29a79719e87574fd32b0ddbb9bb45b9936a720f",
+    "soleRawVersionLine": "_nbver=6.4"
+  },
+  "operations": {
+    "actualOutputOrCapacityProbe": 0,
+    "archiveOpen": 0,
+    "collectorExecution": 0,
+    "collectorImport": 0,
+    "network": 0,
+    "rootOrOwnerMutation": 0,
+    "signature": 0,
+    "tests": 0
+  },
+  "profilePairASTEqualExcept18FixedStrings": true,
+  "profilePairStringChanges": [
+    {
+      "protocols": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols",
+      "services": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services"
+    },
+    {
+      "protocols": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/protocols",
+      "services": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services"
+    },
+    {
+      "protocols": "/md/netbase/-/raw/v6.4/etc/protocols",
+      "services": "/md/netbase/-/raw/v6.4/etc/services"
+    },
+    {
+      "protocols": "protocols-6.4",
+      "services": "services-6.4"
+    },
+    {
+      "protocols": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15",
+      "services": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888"
+    },
+    {
+      "protocols": "protocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols",
+      "services": "services-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services"
+    },
+    {
+      "protocols": "/Users/m1/builds/hanlin-linux-netbase-protocols-raw-text-ff770f81-r1",
+      "services": "/Users/m1/builds/hanlin-linux-netbase-services-raw-text-ff770f81-r1"
+    },
+    {
+      "protocols": "ORIGINAL_NETBASE_PROTOCOLS_RAW_TEXT_RECIPE_SHA512_VERIFIED",
+      "services": "ORIGINAL_NETBASE_SERVICES_RAW_TEXT_RECIPE_SHA512_VERIFIED"
+    },
+    {
+      "protocols": "NETBASE_PROTOCOLS_ORIGINAL_RAW_TEXT",
+      "services": "NETBASE_SERVICES_ORIGINAL_RAW_TEXT"
+    },
+    {
+      "protocols": "protocols-6.4",
+      "services": "services-6.4"
+    },
+    {
+      "protocols": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/protocols",
+      "services": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services"
+    },
+    {
+      "protocols": "/md/netbase/-/raw/v6.4/etc/protocols",
+      "services": "/md/netbase/-/raw/v6.4/etc/services"
+    },
+    {
+      "protocols": "protocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols",
+      "services": "services-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services"
+    },
+    {
+      "protocols": "protocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols",
+      "services": "services-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services"
+    },
+    {
+      "protocols": "protocols-6.4",
+      "services": "services-6.4"
+    },
+    {
+      "protocols": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/protocols",
+      "services": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services"
+    },
+    {
+      "protocols": "/md/netbase/-/raw/v6.4/etc/protocols",
+      "services": "/md/netbase/-/raw/v6.4/etc/services"
+    },
+    {
+      "protocols": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15",
+      "services": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888"
+    }
+  ],
+  "profiles": [
+    {
+      "archiveOnlyDefinitionsAndImportsAbsent": true,
+      "bounds": {
+        "alternateURLs": 0,
+        "closeoutReserveSeconds": 30,
+        "errorResponsePrefixBytes": 65536,
+        "maximumHTTPHeaderBytes": 65536,
+        "maximumHTTPRequests": 1,
+        "maximumMetadataBytes": 8388608,
+        "maximumOwnedStorageBytes": 67108864,
+        "maximumRawBodyBytes": 1048576,
+        "outerTotalDeadlineSeconds": 600,
+        "redirects": 0,
+        "requestDeadlineSeconds": 20,
+        "retries": 0,
+        "workDeadlineSeconds": 570
+      },
+      "collectorSHA256": "ad570279beecc4cea11717ef456e78fb159bc3ac8ba488eadfbd9084cbd45a7f",
+      "digestCapSpecializationOnly": true,
+      "fixedAlias": {
+        "alias": "protocols-6.4",
+        "expectedSHA512": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15",
+        "genericExpansion": false,
+        "httpPath": "/md/netbase/-/raw/v6.4/etc/protocols",
+        "rawSourceToken": "protocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols",
+        "rawVersionAssignment": "_nbver=6.4",
+        "remoteCommitVerified": false,
+        "remoteNamedRef": "v6.4",
+        "url": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/protocols"
+      },
+      "helpers": [
+        {
+          "byteAndASTEqual": true,
+          "bytes": 35,
+          "name": "Refusal",
+          "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 86,
+          "name": "require",
+          "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 79,
+          "name": "utc",
+          "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 59,
+          "name": "sha",
+          "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 107,
+          "name": "git_blob",
+          "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 284,
+          "name": "git",
+          "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 480,
+          "name": "read_blob",
+          "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 306,
+          "name": "write_json",
+          "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 810,
+          "name": "storage_observation",
+          "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+        }
+      ],
+      "imports": [
+        "import argparse",
+        "import base64",
+        "import datetime",
+        "import hashlib",
+        "import http.client",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import signal",
+        "import ssl",
+        "import stat",
+        "import subprocess",
+        "import sys",
+        "import time"
+      ],
+      "mainFailureFinallyReturnTailByteEqual": true,
+      "operativePlanFlag": "--expected-plan-sha256",
+      "planSHA256": "6181e2b0b9974a5418c15eac3f361d73b82ec143565abe7287c06499f85c49a2",
+      "profile": "netbase-protocols",
+      "transportChanges": [
+        {
+          "new": "HTTPSConnection('salsa.debian.org'",
+          "old": "HTTPSConnection('ftp.gnu.org'"
+        },
+        {
+          "new": "'text/plain, application/octet-stream'",
+          "old": "'application/gzip, application/octet-stream'"
+        },
+        {
+          "new": "'HTTP raw-text length outside cap'",
+          "old": "'HTTP archive length outside cap'"
+        },
+        {
+          "new": "'raw-body cap reached without exact declared completion'",
+          "old": "'compressed cap reached without exact declared completion'"
+        },
+        {
+          "new": "'incomplete HTTP raw-text body'",
+          "old": "'incomplete HTTP archive body'"
+        }
+      ],
+      "transportStreamEqualAfterExactlyListedChanges": true
+    },
+    {
+      "archiveOnlyDefinitionsAndImportsAbsent": true,
+      "bounds": {
+        "alternateURLs": 0,
+        "closeoutReserveSeconds": 30,
+        "errorResponsePrefixBytes": 65536,
+        "maximumHTTPHeaderBytes": 65536,
+        "maximumHTTPRequests": 1,
+        "maximumMetadataBytes": 8388608,
+        "maximumOwnedStorageBytes": 67108864,
+        "maximumRawBodyBytes": 1048576,
+        "outerTotalDeadlineSeconds": 600,
+        "redirects": 0,
+        "requestDeadlineSeconds": 20,
+        "retries": 0,
+        "workDeadlineSeconds": 570
+      },
+      "collectorSHA256": "2f7b7b256b7c455bf046b5638bc3d6aa4723f66ac79ffcb544c8e17502e7d1ef",
+      "digestCapSpecializationOnly": true,
+      "fixedAlias": {
+        "alias": "services-6.4",
+        "expectedSHA512": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888",
+        "genericExpansion": false,
+        "httpPath": "/md/netbase/-/raw/v6.4/etc/services",
+        "rawSourceToken": "services-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services",
+        "rawVersionAssignment": "_nbver=6.4",
+        "remoteCommitVerified": false,
+        "remoteNamedRef": "v6.4",
+        "url": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services"
+      },
+      "helpers": [
+        {
+          "byteAndASTEqual": true,
+          "bytes": 35,
+          "name": "Refusal",
+          "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 86,
+          "name": "require",
+          "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 79,
+          "name": "utc",
+          "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 59,
+          "name": "sha",
+          "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 107,
+          "name": "git_blob",
+          "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 284,
+          "name": "git",
+          "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 480,
+          "name": "read_blob",
+          "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 306,
+          "name": "write_json",
+          "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+        },
+        {
+          "byteAndASTEqual": true,
+          "bytes": 810,
+          "name": "storage_observation",
+          "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+        }
+      ],
+      "imports": [
+        "import argparse",
+        "import base64",
+        "import datetime",
+        "import hashlib",
+        "import http.client",
+        "import json",
+        "import os",
+        "from pathlib import Path",
+        "import signal",
+        "import ssl",
+        "import stat",
+        "import subprocess",
+        "import sys",
+        "import time"
+      ],
+      "mainFailureFinallyReturnTailByteEqual": true,
+      "operativePlanFlag": "--expected-plan-sha256",
+      "planSHA256": "e558ce17ab07dace3679fbf64fa10b1c1e01244f3c4241d04123dcf7161f591a",
+      "profile": "netbase-services",
+      "transportChanges": [
+        {
+          "new": "HTTPSConnection('salsa.debian.org'",
+          "old": "HTTPSConnection('ftp.gnu.org'"
+        },
+        {
+          "new": "'text/plain, application/octet-stream'",
+          "old": "'application/gzip, application/octet-stream'"
+        },
+        {
+          "new": "'HTTP raw-text length outside cap'",
+          "old": "'HTTP archive length outside cap'"
+        },
+        {
+          "new": "'raw-body cap reached without exact declared completion'",
+          "old": "'compressed cap reached without exact declared completion'"
+        },
+        {
+          "new": "'incomplete HTTP raw-text body'",
+          "old": "'incomplete HTTP archive body'"
+        }
+      ],
+      "transportStreamEqualAfterExactlyListedChanges": true
+    }
+  ],
+  "referenceDocuments": [
+    {
+      "bytes": 8642,
+      "gitBlobID": "5eb07ed9670c247267b5ebd5c62401fdff79a97e",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/APKBUILD",
+      "retainedGitObjectMatches": true,
+      "sha256": "3fe6822a5c196cbd2c9deef7d29a79719e87574fd32b0ddbb9bb45b9936a720f"
+    },
+    {
+      "bytes": 11965,
+      "gitBlobID": "9970f01ee89ff18f3a8f35a0a5923ee0890d687c",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/response.body",
+      "retainedGitObjectMatches": true,
+      "sha256": "4d0728a54e68e8a9fc48ce5f6ebe91bd37cf18ddcccbab7369acf6d9b44155fe"
+    },
+    {
+      "bytes": 1941,
+      "gitBlobID": "e6ad2287525a0055d3bd8036793f5a3c84dd3724",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/response-receipt.json",
+      "retainedGitObjectMatches": true,
+      "sha256": "d47b9b0b9d9d155956b2cbb18347d4424f7d84a62653826b98dd20e296d205a8"
+    },
+    {
+      "bytes": 733,
+      "gitBlobID": "3cf26550c157dc5f6b1928d24d7e3fd7fd470827",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/request.json",
+      "retainedGitObjectMatches": true,
+      "sha256": "a2d24a94e6c959f67f818e931b2fcb020fa6ae728a97aa68caf51276b55445c8"
+    },
+    {
+      "bytes": 1358,
+      "gitBlobID": "80160b18e0b3b4a1efda323fbaac51de72e45e8c",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/authenticated-source.json",
+      "retainedGitObjectMatches": true,
+      "sha256": "301f54fd20ffd0272b205104bfa82ff06723750855cf50dde859b30685c100a4"
+    },
+    {
+      "bytes": 10758,
+      "gitBlobID": "067deee90e7b6297031d9e0fe4a297b29efebcf3",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/lexical-declarations.json",
+      "retainedGitObjectMatches": true,
+      "sha256": "d7651052a283193a668ddcfea4f3190d6f487bfe1ab18a9d54b8eefee2b7257a"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "retainedGitObjectMatches": true,
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "schema": 1,
+  "sourceCommit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+  "sourceFiles": [
+    {
+      "bytes": 2621,
+      "gitBlob": "4106decd20066c3b3d29f929b59b4e7bdb708ead",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/README.md",
+      "sha256": "2c603a0f517bf45a0409bc864f1cf6f819dc236c1d06a12bcf1041bb99880293",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 645,
+      "gitBlob": "6d4c87263b0d5c37d4dea015ba101a77efe2f4d8",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/accepted201-baseline.json",
+      "sha256": "58f03734fb1c6f0e09103b13c99c112f632be95b0546fc103ea96b7c2b20b191",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 344,
+      "gitBlob": "3a226ee1191f2b36b2a69ff2c9ac48be099dc2fe",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/analysis/authoring-history.json",
+      "sha256": "2698a56cc4811507671ba3a549e5b78e84da78440c49e5e26e7ee5299905c20c",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 5246,
+      "gitBlob": "af4642b06fb0245c3d34cab34c40080ef6285194",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/analysis/freeze-source.py.txt",
+      "sha256": "dcdae9caac3c8d5a3d0ffa3d7945174170c52cb1ee8399e90172083e91f7f8e3",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 36171,
+      "gitBlob": "b6eec4cbd1a4d6dad3af1d0e6319ab9c80315d80",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/analysis/prepare-source.py.txt",
+      "sha256": "a9f268884f3cf546b6eab8217ce69bcf02efdcbd667c8ee5d67b1b499cecba53",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 3740,
+      "gitBlob": "90c752dc312eabe08660551839dbc71b6cfb4302",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/analysis/profile-pair-parity.json",
+      "sha256": "3c606e65ce5bdb27366b5c5f3150b634e278e1ea3a6c5719895a002ba75bbfc8",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 4480,
+      "gitBlob": "9fdf51db7bc15d8d15082ddf747b6c814aacf159",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/batch-plan.json",
+      "sha256": "9a97f3853f8b786d2877a2b0e80bbdc128fc618878f21818abfdd9a81e0ab83b",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 8809,
+      "gitBlob": "b3a09c9005dce869f0ef3b5318d5b81738093d66",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/authentication-delta.patch",
+      "sha256": "497c2b002202def6d4d568c266b567397eddb7b402da3b1ec9ecd76a2dfdf874",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 23804,
+      "gitBlob": "ffd16f6bf4c704d01849950a44fc276f79fbe5c5",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/collect_raw_text.py",
+      "sha256": "ad570279beecc4cea11717ef456e78fb159bc3ac8ba488eadfbd9084cbd45a7f",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 30510,
+      "gitBlob": "f684a28d88968916460a9de6ff4ea15fdf229e32",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/collector-delta.patch",
+      "sha256": "ff7df95f6df37480e8304998410f959ba16d0497b3f3519c732c706f13b4efa0",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 3534,
+      "gitBlob": "dd955291e6bc3067d3a3cadc0cc1a902778785e3",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/original-reuse.json",
+      "sha256": "69dfef1d347cce50a67fc0a0a4173349553f0edb0f2c5b22215ebfa160cfd995",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 6659,
+      "gitBlob": "ba13ec861a5f005bf2d73dfc1219e1f30b116b79",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/plan.json",
+      "sha256": "6181e2b0b9974a5418c15eac3f361d73b82ec143565abe7287c06499f85c49a2",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 2794,
+      "gitBlob": "86e7da47e692600a59d14773a32e6ee8bcaee42a",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/reference-bindings.json",
+      "sha256": "e3f685a4c8421430ddd1ce79b999a992e27940af36768bbd38ae32e9649dc4fb",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 7354,
+      "gitBlob": "d6b6871cca4d37ee3f73f8e010aecd2afa74294f",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols/source-scope.json",
+      "sha256": "14715d5efb82e102bc92f8bb9dcfa70762d8906ce477b6a0c418c518a0d66d45",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 8803,
+      "gitBlob": "87847b98e8a7fea939a144e98685980579735c26",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/authentication-delta.patch",
+      "sha256": "d9e7b8e6eb6e74d8fb7596625f961ac9975c63e1aa336155dd0b569727cff246",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 23785,
+      "gitBlob": "21ec4bfbd7d9c76e76bfa53f0b09fec938e09f98",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/collect_raw_text.py",
+      "sha256": "2f7b7b256b7c455bf046b5638bc3d6aa4723f66ac79ffcb544c8e17502e7d1ef",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 30490,
+      "gitBlob": "5f5b45c8de8611abe29cf199ea45eaf42abf3734",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/collector-delta.patch",
+      "sha256": "250dd72ae21c2e6c94defc856666cc3b86a2a8d6a9b3f6e5113ecb60e7a86e39",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 3534,
+      "gitBlob": "d6dcd21df927d54047a906da24eae126a71bfc6a",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/original-reuse.json",
+      "sha256": "445149b7516f951c4af349f0a98d36dab5c7cd673cd4b16304033b5c9ad6b543",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 6648,
+      "gitBlob": "7964f3484e6fb371dfbac86fe1e8c6f4adb3c970",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/plan.json",
+      "sha256": "e558ce17ab07dace3679fbf64fa10b1c1e01244f3c4241d04123dcf7161f591a",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 2794,
+      "gitBlob": "86e7da47e692600a59d14773a32e6ee8bcaee42a",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/reference-bindings.json",
+      "sha256": "e3f685a4c8421430ddd1ce79b999a992e27940af36768bbd38ae32e9649dc4fb",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 7349,
+      "gitBlob": "a14c71dfab6f26a4acbdbc2164548d46b4a99908",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services/source-scope.json",
+      "sha256": "5d1251b24b2337af190cf7edeaa5b15ba3bd199c1a6464b9d8e1eec83637dc77",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 1145,
+      "gitBlob": "7c077609cdbe818cf6a6675ca915f376a4af90a9",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/qualification-binding.json",
+      "sha256": "b287677c1ce932a9daf992184425809aa0704387fa9ca6c1e22cce85d25fc8f8",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 3918,
+      "gitBlob": "1ece8e3feb15450ab544592f76ea109e07d3369a",
+      "path": "docs/runtime/linux/netbase-raw-text-source-20261209/manifest.json",
+      "sha256": "8567ed8f40a91b71f9cf95526e82dfeb4172f4b99dc5810c6706dc03a4c71871",
+      "worktreeEqualsGit": true
+    }
+  ],
+  "sourceTotalBytes": 225177
+}

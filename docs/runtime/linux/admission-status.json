@@ -1219,6 +1219,25 @@
       "unavailableHostSamples": 0,
       "workers": 1375
     },
+    "netbaseTwoRawTextSourcesQualified": {
+      "G0Approved": false,
+      "actualExecuted": false,
+      "authorizationPending": true,
+      "distributionAllowed": false,
+      "namedRefIsImmutableCommit": false,
+      "newCustodyRows": 0,
+      "observedAtUTC": "2026-12-09T04:53:22.669436+00:00",
+      "originalChecksumUniverse": 14,
+      "originalOuterPlanSHA256": "55477a5364e1612cc37d47a87f3d203946b16724fcc21cb6068d49d06e6cc1d1",
+      "recipeSHA512ContentPinsRequired": true,
+      "rootIntake": "docs/runtime/linux/netbase-raw-text-source-20261209/root-intake.json",
+      "selectedInputs": 2,
+      "sourceCommit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+      "sourceFiles": 23,
+      "sourceManifestSHA256": "8567ed8f40a91b71f9cf95526e82dfeb4172f4b99dc5810c6706dc03a4c71871",
+      "sourceOnly": true,
+      "sourceReviewSHA256": "65bb7ae555245694bc8af4031b46d332926fd932e60c4fa1ea0ce49a56ec4be4"
+    },
     "newUpstreamRelease": {
       "candidateChecks": 12,
       "fullSourceRebuild": false,
@@ -2370,7 +2389,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T04:48:33.602095+00:00",
+  "observedAtUTC": "2026-12-09T04:53:22.669436+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,

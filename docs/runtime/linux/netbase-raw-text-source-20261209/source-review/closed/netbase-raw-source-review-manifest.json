@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "bytes": 30045,
+      "path": "netbase-raw-source-review.json",
+      "sha256": "65bb7ae555245694bc8af4031b46d332926fd932e60c4fa1ea0ce49a56ec4be4"
+    },
+    {
+      "bytes": 6819,
+      "path": "../observations/01-source-intake.json",
+      "sha256": "f27c79e0a99102d651e5ad85acaa2f2d9819ffd7bc4bbf69f6d847a34644b7ca"
+    },
+    {
+      "bytes": 26568,
+      "path": "../observations/02-structural-and-recipe-bindings.json",
+      "sha256": "a49ce7a4528681345d54012e6656f117702f274c6221d96b34ea1ec77b0e449c"
+    },
+    {
+      "bytes": 13134,
+      "path": "../observations/03-qualification-references.json",
+      "sha256": "340d36827360a537fdc0fa89800da02c19dddf6304d6671421db7b4f3d6e6fda"
+    },
+    {
+      "bytes": 2181,
+      "path": "../readers/01-source-intake.py.txt",
+      "sha256": "9924ac478c009f086446f49dd3601e28098664dcc4931fe10744b6e3e22959f5"
+    },
+    {
+      "bytes": 1217,
+      "path": "../readers/02-read-collector-source.py.txt",
+      "sha256": "c13415af829ae05afa1495fe444a64e32fe8b4b88e5908defd7e7417079cca69"
+    },
+    {
+      "bytes": 940,
+      "path": "../readers/03-read-profile-metadata.py.txt",
+      "sha256": "7087d3cc01b5147b1100716fbcd33a959ac7f6d6ff8debc3e32868523694c285"
+    },
+    {
+      "bytes": 10935,
+      "path": "../readers/04-static-source-and-recipe-binding.py.txt",
+      "sha256": "c7596502d9859a62898d8b65d3d3f8683612f483fe19c7e610aa3c7383ab7d16"
+    },
+    {
+      "bytes": 1553,
+      "path": "../readers/05-read-qualification.py.txt",
+      "sha256": "14e6d2922f27b23858f2454f3abeed8ab7dd54a5418cefc9de54cc5ae3eafd34"
+    }
+  ],
+  "payloadBytes": 93392,
+  "payloadFiles": 9,
+  "schema": 1,
+  "scope": "Independent static source review only",
+  "sourceCommit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2"
+}

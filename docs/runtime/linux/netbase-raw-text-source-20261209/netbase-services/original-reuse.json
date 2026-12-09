@@ -1,0 +1,117 @@
+{
+  "archiveOnlyDefinitionsAbsent": [
+    "safe_name",
+    "safe_link",
+    "physical_tar_inventory",
+    "inspect_archive"
+  ],
+  "archiveOnlyImportsAbsent": [
+    "gzip",
+    "tarfile",
+    "tempfile",
+    "posixpath",
+    "PurePosixPath"
+  ],
+  "collectorImportsOrExecutions": 0,
+  "digestFileFlowEqualAfterCapNameAndErrorStringSpecialization": true,
+  "newCollector": {
+    "bytes": 23785,
+    "path": "collect_raw_text.py",
+    "sha256": "2f7b7b256b7c455bf046b5638bc3d6aa4723f66ac79ffcb544c8e17502e7d1ef"
+  },
+  "originalCollector": {
+    "bytes": 30028,
+    "gitBlobID": "3a51c5ba20d37f49a7fb4347628287435721eacd",
+    "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+    "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+  },
+  "originalMainExceptionFinallyReturnTailByteEqual": true,
+  "originalSourceUnchanged": true,
+  "schema": 1,
+  "sourceAndReceiptContractStructurallyChanged": true,
+  "status": "STATIC_SOURCE_COMPARISON_ONLY",
+  "tests": 0,
+  "transportFixedStringSubstitutions": [
+    {
+      "new": "HTTPSConnection('salsa.debian.org'",
+      "old": "HTTPSConnection('ftp.gnu.org'"
+    },
+    {
+      "new": "'text/plain, application/octet-stream'",
+      "old": "'application/gzip, application/octet-stream'"
+    },
+    {
+      "new": "'HTTP raw-text length outside cap'",
+      "old": "'HTTP archive length outside cap'"
+    },
+    {
+      "new": "'raw-body cap reached without exact declared completion'",
+      "old": "'compressed cap reached without exact declared completion'"
+    },
+    {
+      "new": "'incomplete HTTP raw-text body'",
+      "old": "'incomplete HTTP archive body'"
+    }
+  ],
+  "transportNonStringControlASTEqualAfterCOMPRESSED_CAPToBODY_CAP": true,
+  "transportPrefixExactAfterListedSubstitutions": true,
+  "unchangedAPIOrArchiveValidationClaimed": false,
+  "unchangedHelperCount": 9,
+  "unchangedHelpers": [
+    {
+      "byteAndASTEqual": true,
+      "bytes": 35,
+      "name": "Refusal",
+      "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+    },
+    {
+      "byteAndASTEqual": true,
+      "bytes": 86,
+      "name": "require",
+      "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+    },
+    {
+      "byteAndASTEqual": true,
+      "bytes": 79,
+      "name": "utc",
+      "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+    },
+    {
+      "byteAndASTEqual": true,
+      "bytes": 59,
+      "name": "sha",
+      "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+    },
+    {
+      "byteAndASTEqual": true,
+      "bytes": 107,
+      "name": "git_blob",
+      "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+    },
+    {
+      "byteAndASTEqual": true,
+      "bytes": 284,
+      "name": "git",
+      "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+    },
+    {
+      "byteAndASTEqual": true,
+      "bytes": 480,
+      "name": "read_blob",
+      "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+    },
+    {
+      "byteAndASTEqual": true,
+      "bytes": 306,
+      "name": "write_json",
+      "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+    },
+    {
+      "byteAndASTEqual": true,
+      "bytes": 810,
+      "name": "storage_observation",
+      "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+    }
+  ]
+}
