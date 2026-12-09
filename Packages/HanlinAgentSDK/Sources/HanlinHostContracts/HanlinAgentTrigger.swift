@@ -104,7 +104,10 @@ public struct HanlinAgentSchedule: Codable, Hashable, Sendable {
         case .calendar:
             guard let components, let zone = TimeZone(identifier: timeZoneIdentifier) else { throw HanlinHostError.invalidArguments }
             var calendar = Calendar(identifier: .gregorian); calendar.timeZone = zone
-            return calendar.nextDate(after: max(cursor, startAt.addingTimeInterval(-1)),
+            // Components has no nanoseconds, so Calendar matches whole-second instants.
+            let beforeStart = Date(timeIntervalSinceReferenceDate:
+                startAt.timeIntervalSinceReferenceDate.rounded(.up) - 1)
+            return calendar.nextDate(after: max(cursor, beforeStart),
                 matching: components.dateComponents, matchingPolicy: .nextTime,
                 repeatedTimePolicy: repeatedTimePolicy == .first ? .first : .last, direction: .forward)
         }
