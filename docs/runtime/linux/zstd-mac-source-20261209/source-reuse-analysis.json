@@ -1,0 +1,404 @@
+{
+  "ASTChangedStringConstants": [
+    {
+      "new": "docs/runtime/linux/zstd-mac-source-20261209",
+      "old": "docs/runtime/linux/zstd-gcp-source-20261209"
+    },
+    {
+      "new": "/Users/m1/builds/hanlin-linux-zstd-mac-source-ff770f81",
+      "old": "/mnt/development/projects/hanlin-linux-zstd-gcp-source-ff770f81"
+    },
+    {
+      "new": "/Users/m1/builds/hanlin-linux-zstd-mac-execution-ff770f81-r1",
+      "old": "/mnt/development/projects/hanlin-linux-zstd-archive-ff770f81-gcp-r1"
+    },
+    {
+      "new": "UNIT7_ZSTD_ORIGINAL_RELEASE_ARCHIVE_MAC_R1",
+      "old": "UNIT7_ZSTD_ORIGINAL_RELEASE_ARCHIVE_GCP_R1"
+    }
+  ],
+  "allNonStringASTEqual": true,
+  "archiveReadsOrParses": 0,
+  "authenticatorCalled": false,
+  "byteAndASTUnchangedDefinitions": [
+    {
+      "bytes": 35,
+      "gitBlobID": "ba689beb35387adddea591ee11ebe2aa63940823",
+      "name": "Refusal",
+      "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+    },
+    {
+      "bytes": 86,
+      "gitBlobID": "d93178127cb81db7c7734fd94d33ce07c0bf4d57",
+      "name": "require",
+      "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+    },
+    {
+      "bytes": 79,
+      "gitBlobID": "d5453f791889396695319bbb3fd3bb9f7e3e0ce5",
+      "name": "utc",
+      "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+    },
+    {
+      "bytes": 59,
+      "gitBlobID": "befe7a63f37a4c105c81835da13f49ad15f81280",
+      "name": "sha",
+      "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+    },
+    {
+      "bytes": 107,
+      "gitBlobID": "f42cb08bf9e4f7c1f56325451c5e65b3f08eb9a6",
+      "name": "git_blob",
+      "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+    },
+    {
+      "bytes": 284,
+      "gitBlobID": "30710afcc0af4a534ded91cbe0a27c5ba3c4c966",
+      "name": "git",
+      "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+    },
+    {
+      "bytes": 480,
+      "gitBlobID": "529a6eaacd8cfa8cba02ba46c3a29699e20b016b",
+      "name": "read_blob",
+      "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+    },
+    {
+      "bytes": 444,
+      "gitBlobID": "eb3748aaee39898a877ce14521c426b1c33f447c",
+      "name": "digest_file",
+      "sha256": "ddcb11c8a16a971379a5ba1adb3eea3755a8f6ce5705c6be71251c90ef3fa866"
+    },
+    {
+      "bytes": 306,
+      "gitBlobID": "92b87f9d7cdf64174b7abedf972dfe6b5c46b479",
+      "name": "write_json",
+      "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+    },
+    {
+      "bytes": 810,
+      "gitBlobID": "f655d16920f01c03b90949302c125054a62fb595",
+      "name": "storage_observation",
+      "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+    },
+    {
+      "bytes": 521,
+      "gitBlobID": "56bdb87a6dbf5e01ea3d2fcf084bc6db17725614",
+      "name": "safe_name",
+      "sha256": "5cb8b780b0d7d82dfa922a1cf062b4a0048338783f16a24dce82df8b7ee2c990"
+    },
+    {
+      "bytes": 457,
+      "gitBlobID": "0e98419eec07e727a2d7b43f7b037317b2953e9c",
+      "name": "safe_link",
+      "sha256": "91d751a45610b93b7d4496aade39f4ec73d232fbce4680fe2ab12620f7c0475a"
+    },
+    {
+      "bytes": 1719,
+      "gitBlobID": "9a9238a55b8c14caed5e1ffb2961b6200e6fed30",
+      "name": "physical_tar_inventory",
+      "sha256": "6236d7c6eb19be22420cc5d1201122fb7b79be508689dae7f9c9c00cef95e11d"
+    },
+    {
+      "bytes": 6061,
+      "gitBlobID": "35479431f66d5232d9696721f1783a751a9d8149",
+      "name": "inspect_archive",
+      "sha256": "b35a093c73ee521a78017b868c45fdf2d5870aa7d64758743f170c08dd0d618d"
+    },
+    {
+      "bytes": 9099,
+      "gitBlobID": "4e873ca730920a23b2fbd77546b398462b2722da",
+      "name": "authenticate_references",
+      "sha256": "6114edc5385dac5c3489ae6253e6795d353a4e0edb12f7224b073b2abbfaa6a5"
+    },
+    {
+      "bytes": 10498,
+      "gitBlobID": "4c3acbb3bc4bf9d443adcb009e404a98ef5772f8",
+      "name": "collect",
+      "sha256": "664488d52c82e171333dd8c127d0d2a1d7e23e2d4b41506db9059484fd0c65e9"
+    }
+  ],
+  "changedDefinitions": [
+    "main"
+  ],
+  "changedRuntimePlanKey": "outputDirectory equals the new literal OUTPUT; its original guard is preserved.",
+  "definitionCount": 17,
+  "fullReverseBytesEqual": true,
+  "fullReverseIdentity": {
+    "bytes": 38557,
+    "gitBlobID": "c6b51d7ec888b16cf4fea960dd7197d21dd7c129",
+    "sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152"
+  },
+  "futureOutputOrOuterProbes": 0,
+  "importsEqual": true,
+  "mainChange": "One receipt unit string only. Original argument, committed input, expected head, file, plan and failure checks remain exact.",
+  "newCollector": {
+    "bytes": 38541,
+    "gitBlobID": "d1c0cfb9bb5956c07b7736481f46e7d6248ee6d9",
+    "sha256": "71b486f1eb7ac77d74cee56e9266420ba8ca482be6aea6165890cb3ae46265db"
+  },
+  "numericConstantsEqual": true,
+  "originalCollector": {
+    "bytes": 38557,
+    "gitBlobID": "c6b51d7ec888b16cf4fea960dd7197d21dd7c129",
+    "sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152"
+  },
+  "originalCommit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+  "originalPrefix": "docs/runtime/linux/zstd-gcp-source-20261209",
+  "originalReferenceDocuments": 7,
+  "planChanges": [
+    {
+      "key": "automaticExecutionAfterAdaOutcome",
+      "new": false,
+      "newPresent": true,
+      "old": null,
+      "oldPresent": false
+    },
+    {
+      "key": "collectorSHA256",
+      "new": "71b486f1eb7ac77d74cee56e9266420ba8ca482be6aea6165890cb3ae46265db",
+      "newPresent": true,
+      "old": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152",
+      "oldPresent": true
+    },
+    {
+      "key": "expectedGCPRepository",
+      "new": null,
+      "newPresent": false,
+      "old": "/mnt/development/projects/hanlin-linux-zstd-gcp-source-ff770f81",
+      "oldPresent": true
+    },
+    {
+      "key": "expectedMacRepository",
+      "new": "/Users/m1/builds/hanlin-linux-zstd-mac-source-ff770f81",
+      "newPresent": true,
+      "old": null,
+      "oldPresent": false
+    },
+    {
+      "key": "futureMacOutputAndOuterProbed",
+      "new": false,
+      "newPresent": true,
+      "old": null,
+      "oldPresent": false
+    },
+    {
+      "key": "hostBindingScope",
+      "new": "Only repository, source prefix, future owned output and receipt unit literals change. All original authentication, transport, archive, storage, time and main identity predicates remain exact.",
+      "newPresent": true,
+      "old": null,
+      "oldPresent": false
+    },
+    {
+      "key": "hostRoutingIsNotRetryOrFallback",
+      "new": true,
+      "newPresent": true,
+      "old": null,
+      "oldPresent": false
+    },
+    {
+      "key": "noNewRuntimeOrHarness",
+      "new": true,
+      "newPresent": true,
+      "old": null,
+      "oldPresent": false
+    },
+    {
+      "key": "originalGCPPlanPath",
+      "new": "historical-gcp-plan.json",
+      "newPresent": true,
+      "old": null,
+      "oldPresent": false
+    },
+    {
+      "key": "originalGCPPlanSHA256",
+      "new": "63511a3cf4de9f8f5423f3ae36d790763bdcf11b6b2bff3701c75c7e3f6913bf",
+      "newPresent": true,
+      "old": null,
+      "oldPresent": false
+    },
+    {
+      "key": "originalGCPSourceCommit",
+      "new": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+      "newPresent": true,
+      "old": null,
+      "oldPresent": false
+    },
+    {
+      "key": "originalGCPSourceManifestSHA256",
+      "new": "7d064aa01d01fad73343e78a38b341c50ff7e3fbb31d4ac7f514dcf8c60f95cb",
+      "newPresent": true,
+      "old": null,
+      "oldPresent": false
+    },
+    {
+      "key": "originalMacInterpreter",
+      "new": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+      "newPresent": true,
+      "old": null,
+      "oldPresent": false
+    },
+    {
+      "key": "outputDirectory",
+      "new": "/Users/m1/builds/hanlin-linux-zstd-mac-execution-ff770f81-r1",
+      "newPresent": true,
+      "old": "/mnt/development/projects/hanlin-linux-zstd-archive-ff770f81-gcp-r1",
+      "oldPresent": true
+    },
+    {
+      "key": "owner",
+      "new": "/root/mac2_inventory",
+      "newPresent": true,
+      "old": "/root/upstream_gate",
+      "oldPresent": true
+    },
+    {
+      "key": "platformExecutionEquivalenceClaimed",
+      "new": false,
+      "newPresent": true,
+      "old": null,
+      "oldPresent": false
+    },
+    {
+      "key": "positiveMacReferenceAuthenticationForThisProfile",
+      "new": "NOT_RUN",
+      "newPresent": true,
+      "old": null,
+      "oldPresent": false
+    },
+    {
+      "key": "priorGCPActualProfileAttempts",
+      "new": 0,
+      "newPresent": true,
+      "old": null,
+      "oldPresent": false
+    },
+    {
+      "key": "proposedOuterDirectory",
+      "new": "/Users/m1/builds/hanlin-linux-zstd-mac-dispatch-ff770f81-r1",
+      "newPresent": true,
+      "old": "/mnt/development/projects/hanlin-linux-zstd-archive-dispatch-ff770f81-gcp-r1",
+      "oldPresent": true
+    },
+    {
+      "key": "prospectiveOperationRequiresSeparateRootDecision",
+      "new": true,
+      "newPresent": true,
+      "old": null,
+      "oldPresent": false
+    },
+    {
+      "key": "resourceAdmission",
+      "new": "Root separately owns Mac resource and owner admission, original fixed Xcode Python binding and any prospective operation. GCP preparations remain NOT_RUN.",
+      "newPresent": true,
+      "old": "Root separately controls target Git hydration, runtime/platform, coordination and fresh resource admission. No new allocation or target observation is granted.",
+      "oldPresent": true
+    },
+    {
+      "key": "sourceBaseCommit",
+      "new": "e9b97420db1a6a073ab0ad654fc8a5635f86251e",
+      "newPresent": true,
+      "old": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+      "oldPresent": true
+    },
+    {
+      "key": "sourceOnlyMacHostBinding",
+      "new": true,
+      "newPresent": true,
+      "old": null,
+      "oldPresent": false
+    },
+    {
+      "key": "sourcePrefix",
+      "new": "docs/runtime/linux/zstd-mac-source-20261209",
+      "newPresent": true,
+      "old": "docs/runtime/linux/zstd-gcp-source-20261209",
+      "oldPresent": true
+    },
+    {
+      "key": "state",
+      "new": "FROZEN_SOURCE_ONLY_PENDING_MAC_PROFILE_PEER_ORIGINAL_OUTER_AND_ROOT_ADMISSION",
+      "newPresent": true,
+      "old": "FROZEN_SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW_ROOT_ACCEPTANCE_AND_DISTINCT_TRANSFER",
+      "oldPresent": true
+    },
+    {
+      "key": "unit",
+      "new": "UNIT7_ZSTD_ORIGINAL_RELEASE_ARCHIVE_MAC_R1",
+      "newPresent": true,
+      "old": "UNIT7_ZSTD_ORIGINAL_RELEASE_ARCHIVE_GCP_R1",
+      "oldPresent": true
+    }
+  ],
+  "preservedPlanScopeKeys": [
+    "url",
+    "expectedSHA512",
+    "redirectPolicy",
+    "bounds",
+    "expectedRootDirectory",
+    "fixedSourcePolicySHA256",
+    "inheritedStrictPlanSHA256",
+    "current237Authority",
+    "declaredLocalInputsExcludedFromThisProfile",
+    "sourceTimeAcceptedRows",
+    "sourceTimeTotalRows",
+    "sourceTimeUnresolvedRows",
+    "wholeChecksumUniverseRows",
+    "rawRecipeSourceDeclaration",
+    "rawBuilddirDeclaration",
+    "installedPackagesInClosedLedger",
+    "acceptedLocalInputsNotRecounted",
+    "successfulReceiptStatus",
+    "storageDesign",
+    "aportsRevision",
+    "aportsRecipeSHA256",
+    "recipeEvidenceCommit",
+    "ledgerReference"
+  ],
+  "replacementCount": 4,
+  "requestsExecuted": 0,
+  "runtimeEquivalenceEstablished": false,
+  "runtimePlanDirectKeys": [
+    "expectedSHA512",
+    "outputDirectory",
+    "redirectPolicy",
+    "referenceBindingsSHA256",
+    "url"
+  ],
+  "schema": 1,
+  "scope": "FOUR_LITERAL_MAC_HOST_BINDING_SOURCE_ONLY",
+  "substitutions": [
+    {
+      "label": "repository",
+      "new": "/Users/m1/builds/hanlin-linux-zstd-mac-source-ff770f81",
+      "old": "/mnt/development/projects/hanlin-linux-zstd-gcp-source-ff770f81",
+      "sites": 1
+    },
+    {
+      "label": "source-prefix",
+      "new": "docs/runtime/linux/zstd-mac-source-20261209",
+      "old": "docs/runtime/linux/zstd-gcp-source-20261209",
+      "sites": 1
+    },
+    {
+      "label": "owned-output",
+      "new": "/Users/m1/builds/hanlin-linux-zstd-mac-execution-ff770f81-r1",
+      "old": "/mnt/development/projects/hanlin-linux-zstd-archive-ff770f81-gcp-r1",
+      "sites": 1
+    },
+    {
+      "label": "receipt-unit",
+      "new": "UNIT7_ZSTD_ORIGINAL_RELEASE_ARCHIVE_MAC_R1",
+      "old": "UNIT7_ZSTD_ORIGINAL_RELEASE_ARCHIVE_GCP_R1",
+      "sites": 1
+    }
+  ],
+  "targetImported": false,
+  "testsExecuted": 0,
+  "unchangedRuntimePlanKeys": [
+    "expectedSHA512",
+    "redirectPolicy",
+    "referenceBindingsSHA256",
+    "url"
+  ]
+}
