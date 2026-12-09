@@ -8,6 +8,7 @@ import HanlinLocalization
 
 import SwiftUI
 import HanlinChatUI
+import HanlinAgentActivityCore
 import HanlinAgentActivityUI
 import HanlinPresentationKit
 import HanlinRichUI
