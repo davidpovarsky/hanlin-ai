@@ -1,0 +1,760 @@
+{
+  "schema": "CI_PATTERN_MAJOR_CD_ACTUAL_METHOD_LEDGER_1",
+  "atUTC": "2026-12-09T21:22:08.631563+00:00",
+  "base": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+  "phase": "candidate-cd01",
+  "sourceSHA256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+  "testSHA256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9",
+  "selection": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/cd-binding01/SELECTION-CD.json",
+    "bytes": 10501,
+    "sha256": "47c2f8263da97b3e08039102fec9f43bbe979f71562e176fec268009ead1b2a3",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1954490,
+    "allocatedBytes": 12288
+  },
+  "provider": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/cd-admission01/PROVIDER-TERMINAL.json",
+    "bytes": 2606,
+    "sha256": "177c4eae20bba485df437087e3dbaf5103757f5183539d8b17f939e2347899a5",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1954544,
+    "allocatedBytes": 4096
+  },
+  "summary": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-cd01/SUMMARY.json",
+    "bytes": 1208,
+    "sha256": "74076523fb2ebb9abd1381bae5e3ac6aa22643e9cabe1a767daf2a1f331bcad1",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1954543,
+    "allocatedBytes": 4096
+  },
+  "commands": [
+    {
+      "name": "affected-validation-planner-c48",
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-cd01/affected-validation-planner-c48.json",
+        "bytes": 15516,
+        "sha256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+        "mode": 420,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 1954539,
+        "allocatedBytes": 16384
+      },
+      "pid": 3967943,
+      "pgid": 3967943,
+      "returncode": 0,
+      "elapsedSeconds": 30.793336105998605,
+      "unittestSeconds": 30.339,
+      "timedOut": false,
+      "signals": []
+    },
+    {
+      "name": "affected-validation-infrastructure22",
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-cd01/affected-validation-infrastructure22.json",
+        "bytes": 6395,
+        "sha256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+        "mode": 420,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 1954542,
+        "allocatedBytes": 8192
+      },
+      "pid": 3968095,
+      "pgid": 3968095,
+      "returncode": 0,
+      "elapsedSeconds": 2.924351756926626,
+      "unittestSeconds": 2.56,
+      "timedOut": false,
+      "signals": []
+    }
+  ],
+  "planned": 70,
+  "pass": 70,
+  "fail": 0,
+  "error": 0,
+  "skipped": 0,
+  "rows": [
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 1,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_nativescript_appearance_authoring_has_exact_owner",
+      "outcome": "PASS",
+      "rawLine": "test_nativescript_appearance_authoring_has_exact_owner (test_affected_validation.AffectedValidationPlannerTests.test_nativescript_appearance_authoring_has_exact_owner) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 2,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_nativescript_fixture_change",
+      "outcome": "PASS",
+      "rawLine": "test_nativescript_fixture_change (test_affected_validation.AffectedValidationPlannerTests.test_nativescript_fixture_change) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 3,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_nativescript_generic_wire_paths_accept_exact_native_selection_without_engine_rebuild",
+      "outcome": "PASS",
+      "rawLine": "test_nativescript_generic_wire_paths_accept_exact_native_selection_without_engine_rebuild (test_affected_validation.AffectedValidationPlannerTests.test_nativescript_generic_wire_paths_accept_exact_native_selection_without_engine_rebuild) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 4,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_nativescript_native_provider_change",
+      "outcome": "PASS",
+      "rawLine": "test_nativescript_native_provider_change (test_affected_validation.AffectedValidationPlannerTests.test_nativescript_native_provider_change) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 5,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_nativescript_runtime_change_receives_native_release_validation",
+      "outcome": "PASS",
+      "rawLine": "test_nativescript_runtime_change_receives_native_release_validation (test_affected_validation.AffectedValidationPlannerTests.test_nativescript_runtime_change_receives_native_release_validation) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 6,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_new_runtime_cases_route_to_their_exact_suite_without_full_or_native_rebuild",
+      "outcome": "PASS",
+      "rawLine": "test_new_runtime_cases_route_to_their_exact_suite_without_full_or_native_rebuild (test_affected_validation.AffectedValidationPlannerTests.test_new_runtime_cases_route_to_their_exact_suite_without_full_or_native_rebuild) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 7,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_original_source_amendment_routes_to_the_native_preservation_guard",
+      "outcome": "PASS",
+      "rawLine": "test_original_source_amendment_routes_to_the_native_preservation_guard (test_affected_validation.AffectedValidationPlannerTests.test_original_source_amendment_routes_to_the_native_preservation_guard) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 8,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_original_source_fixture_helper_keeps_the_exact_legacy_request",
+      "outcome": "PASS",
+      "rawLine": "test_original_source_fixture_helper_keeps_the_exact_legacy_request (test_affected_validation.AffectedValidationPlannerTests.test_original_source_fixture_helper_keeps_the_exact_legacy_request) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 9,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_original_source_fixture_helper_selects_its_existing_consumers",
+      "outcome": "PASS",
+      "rawLine": "test_original_source_fixture_helper_selects_its_existing_consumers (test_affected_validation.AffectedValidationPlannerTests.test_original_source_fixture_helper_selects_its_existing_consumers) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 10,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_original_widget_archives_select_their_existing_consumers",
+      "outcome": "PASS",
+      "rawLine": "test_original_widget_archives_select_their_existing_consumers (test_affected_validation.AffectedValidationPlannerTests.test_original_widget_archives_select_their_existing_consumers) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 11,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_original_widget_native_primitives_route_actual_consumers_and_packaging",
+      "outcome": "PASS",
+      "rawLine": "test_original_widget_native_primitives_route_actual_consumers_and_packaging (test_affected_validation.AffectedValidationPlannerTests.test_original_widget_native_primitives_route_actual_consumers_and_packaging) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 12,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_parent_suite_ai_hlytests_requires_runtimecore_host",
+      "outcome": "PASS",
+      "rawLine": "test_parent_suite_ai_hlytests_requires_runtimecore_host (test_affected_validation.AffectedValidationPlannerTests.test_parent_suite_ai_hlytests_requires_runtimecore_host) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 13,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_prepared_runtime_version_constructor_cases_have_a_focused_unit_route",
+      "outcome": "PASS",
+      "rawLine": "test_prepared_runtime_version_constructor_cases_have_a_focused_unit_route (test_affected_validation.AffectedValidationPlannerTests.test_prepared_runtime_version_constructor_cases_have_a_focused_unit_route) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 14,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_private_runtime_candidate_source_supports_focused_sdk_selection",
+      "outcome": "PASS",
+      "rawLine": "test_private_runtime_candidate_source_supports_focused_sdk_selection (test_affected_validation.AffectedValidationPlannerTests.test_private_runtime_candidate_source_supports_focused_sdk_selection) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 15,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_python_package_manager_isolated_fast_path",
+      "outcome": "PASS",
+      "rawLine": "test_python_package_manager_isolated_fast_path (test_affected_validation.AffectedValidationPlannerTests.test_python_package_manager_isolated_fast_path) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 16,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_routing_keeps_unsorted_duplicate_paths_and_component_reason_order",
+      "outcome": "PASS",
+      "rawLine": "test_routing_keeps_unsorted_duplicate_paths_and_component_reason_order (test_affected_validation.AffectedValidationPlannerTests.test_routing_keeps_unsorted_duplicate_paths_and_component_reason_order) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 17,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_component_manual_and_no_impact_precedence",
+      "outcome": "PASS",
+      "rawLine": "test_routing_preserves_component_manual_and_no_impact_precedence (test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_component_manual_and_no_impact_precedence) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 18,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_empty_input_and_empty_pattern_lists",
+      "outcome": "PASS",
+      "rawLine": "test_routing_preserves_empty_input_and_empty_pattern_lists (test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_empty_input_and_empty_pattern_lists) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 19,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_ordered_duplicate_unmapped_failure_before_overrides",
+      "outcome": "PASS",
+      "rawLine": "test_routing_preserves_ordered_duplicate_unmapped_failure_before_overrides (test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_ordered_duplicate_unmapped_failure_before_overrides) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 20,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_per_path_pattern_short_circuit_and_errors",
+      "outcome": "PASS",
+      "rawLine": "test_routing_preserves_per_path_pattern_short_circuit_and_errors (test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_per_path_pattern_short_circuit_and_errors) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 21,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_run_runtime_tooling_acceptance_script_change_routes_to_full_acceptance",
+      "outcome": "PASS",
+      "rawLine": "test_run_runtime_tooling_acceptance_script_change_routes_to_full_acceptance (test_affected_validation.AffectedValidationPlannerTests.test_run_runtime_tooling_acceptance_script_change_routes_to_full_acceptance) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 22,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_runtime_bundle_only_does_not_build_app_consumers",
+      "outcome": "PASS",
+      "rawLine": "test_runtime_bundle_only_does_not_build_app_consumers (test_affected_validation.AffectedValidationPlannerTests.test_runtime_bundle_only_does_not_build_app_consumers) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 23,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_runtime_bundle_only_rejects_conflicting_operator_requests",
+      "outcome": "PASS",
+      "rawLine": "test_runtime_bundle_only_rejects_conflicting_operator_requests (test_affected_validation.AffectedValidationPlannerTests.test_runtime_bundle_only_rejects_conflicting_operator_requests) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 24,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_runtime_center_view_change_routes_to_targeted_runtime_center_ui",
+      "outcome": "PASS",
+      "rawLine": "test_runtime_center_view_change_routes_to_targeted_runtime_center_ui (test_affected_validation.AffectedValidationPlannerTests.test_runtime_center_view_change_routes_to_targeted_runtime_center_ui) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 25,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_runtime_install_ui_test_file_direct_change_runs_class_level",
+      "outcome": "PASS",
+      "rawLine": "test_runtime_install_ui_test_file_direct_change_runs_class_level (test_affected_validation.AffectedValidationPlannerTests.test_runtime_install_ui_test_file_direct_change_runs_class_level) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 26,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_runtime_performance_test_change",
+      "outcome": "PASS",
+      "rawLine": "test_runtime_performance_test_change (test_affected_validation.AffectedValidationPlannerTests.test_runtime_performance_test_change) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 27,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_runtime_tooling_full_acceptance_deduplication_and_scoped_build",
+      "outcome": "PASS",
+      "rawLine": "test_runtime_tooling_full_acceptance_deduplication_and_scoped_build (test_affected_validation.AffectedValidationPlannerTests.test_runtime_tooling_full_acceptance_deduplication_and_scoped_build) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 28,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_runtime_tooling_target_builds_every_collected_suite_once",
+      "outcome": "PASS",
+      "rawLine": "test_runtime_tooling_target_builds_every_collected_suite_once (test_affected_validation.AffectedValidationPlannerTests.test_runtime_tooling_target_builds_every_collected_suite_once) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 29,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_scripting_compiler_only_change",
+      "outcome": "PASS",
+      "rawLine": "test_scripting_compiler_only_change (test_affected_validation.AffectedValidationPlannerTests.test_scripting_compiler_only_change) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 30,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_scripting_platform_routes_narrowed_unit_and_ui_suites",
+      "outcome": "PASS",
+      "rawLine": "test_scripting_platform_routes_narrowed_unit_and_ui_suites (test_affected_validation.AffectedValidationPlannerTests.test_scripting_platform_routes_narrowed_unit_and_ui_suites) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 31,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_scriptui_fixture_archive_change_selects_fixture_staging",
+      "outcome": "PASS",
+      "rawLine": "test_scriptui_fixture_archive_change_selects_fixture_staging (test_affected_validation.AffectedValidationPlannerTests.test_scriptui_fixture_archive_change_selects_fixture_staging) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 32,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_scriptui_test_file_change_selects_fixture_staging",
+      "outcome": "PASS",
+      "rawLine": "test_scriptui_test_file_change_selects_fixture_staging (test_affected_validation.AffectedValidationPlannerTests.test_scriptui_test_file_change_selects_fixture_staging) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 33,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_shared_dependency_expands_to_consumers",
+      "outcome": "PASS",
+      "rawLine": "test_shared_dependency_expands_to_consumers (test_affected_validation.AffectedValidationPlannerTests.test_shared_dependency_expands_to_consumers) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 34,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_swift_testing_empty_parentheses_are_preserved_in_method_selectors",
+      "outcome": "PASS",
+      "rawLine": "test_swift_testing_empty_parentheses_are_preserved_in_method_selectors (test_affected_validation.AffectedValidationPlannerTests.test_swift_testing_empty_parentheses_are_preserved_in_method_selectors) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 35,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_swift_testing_parameter_labels_are_preserved_without_argument_values",
+      "outcome": "PASS",
+      "rawLine": "test_swift_testing_parameter_labels_are_preserved_without_argument_values (test_affected_validation.AffectedValidationPlannerTests.test_swift_testing_parameter_labels_are_preserved_without_argument_values) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 36,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_system_surface_sources_use_the_original_split_owner",
+      "outcome": "PASS",
+      "rawLine": "test_system_surface_sources_use_the_original_split_owner (test_affected_validation.AffectedValidationPlannerTests.test_system_surface_sources_use_the_original_split_owner) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 37,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_test_only_change_targets_owning_suite",
+      "outcome": "PASS",
+      "rawLine": "test_test_only_change_targets_owning_suite (test_affected_validation.AffectedValidationPlannerTests.test_test_only_change_targets_owning_suite) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 38,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_ui_flow_source_change",
+      "outcome": "PASS",
+      "rawLine": "test_ui_flow_source_change (test_affected_validation.AffectedValidationPlannerTests.test_ui_flow_source_change) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 39,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_ui_performance_test_change",
+      "outcome": "PASS",
+      "rawLine": "test_ui_performance_test_change (test_affected_validation.AffectedValidationPlannerTests.test_ui_performance_test_change) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 40,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_unknown_path_fails_planner_without_full_fallback",
+      "outcome": "PASS",
+      "rawLine": "test_unknown_path_fails_planner_without_full_fallback (test_affected_validation.AffectedValidationPlannerTests.test_unknown_path_fails_planner_without_full_fallback) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 41,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_unknown_widget_archive_still_fails_closed",
+      "outcome": "PASS",
+      "rawLine": "test_unknown_widget_archive_still_fails_closed (test_affected_validation.AffectedValidationPlannerTests.test_unknown_widget_archive_still_fails_closed) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 42,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_unmapped_unit_suite_raises_routing_error",
+      "outcome": "PASS",
+      "rawLine": "test_unmapped_unit_suite_raises_routing_error (test_affected_validation.AffectedValidationPlannerTests.test_unmapped_unit_suite_raises_routing_error) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 43,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_unowned_source_fixture_helper_siblings_still_fail_closed",
+      "outcome": "PASS",
+      "rawLine": "test_unowned_source_fixture_helper_siblings_still_fail_closed (test_affected_validation.AffectedValidationPlannerTests.test_unowned_source_fixture_helper_siblings_still_fail_closed) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 44,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_unowned_widget_native_sibling_still_fails_closed",
+      "outcome": "PASS",
+      "rawLine": "test_unowned_widget_native_sibling_still_fails_closed (test_affected_validation.AffectedValidationPlannerTests.test_unowned_widget_native_sibling_still_fails_closed) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 45,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_unrelated_ui_change_skips_scriptui_fixture_staging",
+      "outcome": "PASS",
+      "rawLine": "test_unrelated_ui_change_skips_scriptui_fixture_staging (test_affected_validation.AffectedValidationPlannerTests.test_unrelated_ui_change_skips_scriptui_fixture_staging) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 46,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_unreviewed_long_running_fixture_siblings_still_fail_closed",
+      "outcome": "PASS",
+      "rawLine": "test_unreviewed_long_running_fixture_siblings_still_fail_closed (test_affected_validation.AffectedValidationPlannerTests.test_unreviewed_long_running_fixture_siblings_still_fail_closed) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 47,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_unreviewed_native_list_fixture_siblings_still_fail_closed",
+      "outcome": "PASS",
+      "rawLine": "test_unreviewed_native_list_fixture_siblings_still_fail_closed (test_affected_validation.AffectedValidationPlannerTests.test_unreviewed_native_list_fixture_siblings_still_fail_closed) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-planner-c48",
+      "order": 48,
+      "method": "test_affected_validation.AffectedValidationPlannerTests.test_unreviewed_system_surface_source_still_fails_closed",
+      "outcome": "PASS",
+      "rawLine": "test_unreviewed_system_surface_source_still_fails_closed (test_affected_validation.AffectedValidationPlannerTests.test_unreviewed_system_surface_source_still_fails_closed) ... ok",
+      "resultSHA256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+      "stderrSHA256": "afb48cc49b15e4aeed52b1325588ab40201d63a2f09204384ea7070dfa6b120c"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 1,
+      "method": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_a_docs_only_change",
+      "outcome": "PASS",
+      "rawLine": "test_a_docs_only_change (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_a_docs_only_change) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 2,
+      "method": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_b_focused_swift_change",
+      "outcome": "PASS",
+      "rawLine": "test_b_focused_swift_change (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_b_focused_swift_change) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 3,
+      "method": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_c_ui_change_without_device_build",
+      "outcome": "PASS",
+      "rawLine": "test_c_ui_change_without_device_build (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_c_ui_change_without_device_build) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 4,
+      "method": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_d_shared_dependency_expansion",
+      "outcome": "PASS",
+      "rawLine": "test_d_shared_dependency_expansion (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_d_shared_dependency_expansion) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 5,
+      "method": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_e_toolchain_mismatch_invalidation",
+      "outcome": "PASS",
+      "rawLine": "test_e_toolchain_mismatch_invalidation (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_e_toolchain_mismatch_invalidation) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 6,
+      "method": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_f_corrupt_cache_safe_fallback",
+      "outcome": "PASS",
+      "rawLine": "test_f_corrupt_cache_safe_fallback (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_f_corrupt_cache_safe_fallback) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 7,
+      "method": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_g_clean_evidence_reuse",
+      "outcome": "PASS",
+      "rawLine": "test_g_clean_evidence_reuse (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_g_clean_evidence_reuse) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 8,
+      "method": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_h_dependency_change_invalidates",
+      "outcome": "PASS",
+      "rawLine": "test_h_dependency_change_invalidates (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_h_dependency_change_invalidates) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 9,
+      "method": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_i_bounded_diagnostics_timeout",
+      "outcome": "PASS",
+      "rawLine": "test_i_bounded_diagnostics_timeout (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_i_bounded_diagnostics_timeout) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 10,
+      "method": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_j_deterministic_failure_handling",
+      "outcome": "PASS",
+      "rawLine": "test_j_deterministic_failure_handling (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_j_deterministic_failure_handling) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 11,
+      "method": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_k_exact_test_selector_isolates",
+      "outcome": "PASS",
+      "rawLine": "test_k_exact_test_selector_isolates (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_k_exact_test_selector_isolates) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 12,
+      "method": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_l_fake_pass_rejection",
+      "outcome": "PASS",
+      "rawLine": "test_l_fake_pass_rejection (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_l_fake_pass_rejection) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 13,
+      "method": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_m_simulator_configuration_selection",
+      "outcome": "PASS",
+      "rawLine": "test_m_simulator_configuration_selection (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_m_simulator_configuration_selection) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 14,
+      "method": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions",
+      "outcome": "PASS",
+      "rawLine": "test_n_workflow_safety_and_permissions (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 15,
+      "method": "test_affected_validation.TestDependencyLedgerTests.test_consumed_docs_not_treated_as_no_impact",
+      "outcome": "PASS",
+      "rawLine": "test_consumed_docs_not_treated_as_no_impact (test_affected_validation.TestDependencyLedgerTests.test_consumed_docs_not_treated_as_no_impact) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 16,
+      "method": "test_affected_validation.TestDependencyLedgerTests.test_evaluate_reuse_cli_roundtrip",
+      "outcome": "PASS",
+      "rawLine": "test_evaluate_reuse_cli_roundtrip (test_affected_validation.TestDependencyLedgerTests.test_evaluate_reuse_cli_roundtrip) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 17,
+      "method": "test_affected_validation.TestDependencyLedgerTests.test_ledger_accepts_docs_only_commit",
+      "outcome": "PASS",
+      "rawLine": "test_ledger_accepts_docs_only_commit (test_affected_validation.TestDependencyLedgerTests.test_ledger_accepts_docs_only_commit) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 18,
+      "method": "test_affected_validation.TestDependencyLedgerTests.test_ledger_accepts_identical_origin_and_target_sha",
+      "outcome": "PASS",
+      "rawLine": "test_ledger_accepts_identical_origin_and_target_sha (test_affected_validation.TestDependencyLedgerTests.test_ledger_accepts_identical_origin_and_target_sha) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 19,
+      "method": "test_affected_validation.TestDependencyLedgerTests.test_ledger_fails_closed_on_unknown_suite",
+      "outcome": "PASS",
+      "rawLine": "test_ledger_fails_closed_on_unknown_suite (test_affected_validation.TestDependencyLedgerTests.test_ledger_fails_closed_on_unknown_suite) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 20,
+      "method": "test_affected_validation.TestDependencyLedgerTests.test_ledger_invalidates_on_changed_shared_dependency",
+      "outcome": "PASS",
+      "rawLine": "test_ledger_invalidates_on_changed_shared_dependency (test_affected_validation.TestDependencyLedgerTests.test_ledger_invalidates_on_changed_shared_dependency) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 21,
+      "method": "test_affected_validation.TestDependencyLedgerTests.test_ledger_invalidates_on_changed_test_specific_dependency",
+      "outcome": "PASS",
+      "rawLine": "test_ledger_invalidates_on_changed_test_specific_dependency (test_affected_validation.TestDependencyLedgerTests.test_ledger_invalidates_on_changed_test_specific_dependency) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    },
+    {
+      "command": "affected-validation-infrastructure22",
+      "order": 22,
+      "method": "test_affected_validation.TestDependencyLedgerTests.test_ledger_rejects_non_passing_status",
+      "outcome": "PASS",
+      "rawLine": "test_ledger_rejects_non_passing_status (test_affected_validation.TestDependencyLedgerTests.test_ledger_rejects_non_passing_status) ... ok",
+      "resultSHA256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+      "stderrSHA256": "39452b0e05d769b7ba6029425a1b749068248cfc4d08dbda7a52db38748230d1"
+    }
+  ],
+  "remainingNotRun": [],
+  "remainingCount": 0,
+  "acceptedABLedger": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/CASE-LEDGER.json",
+    "bytes": 49715,
+    "sha256": "ab385418f8b1671ebb6a1b3565a620c06ec6e67a1dd678fc93d6fec49a70c231",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1954474,
+    "allocatedBytes": 53248
+  },
+  "acceptedABRoot": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-root-ab-review01.json",
+    "bytes": 2801,
+    "sha256": "ca9643f1e174778c8f017307e274538325a7c88d00e478f38d9dee9524b3477c",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1692860,
+    "allocatedBytes": 4096
+  },
+  "disjointUnionPass": 130,
+  "newFiveMethodsPass": [
+    "test_affected_validation.AffectedValidationPlannerTests.test_routing_keeps_unsorted_duplicate_paths_and_component_reason_order",
+    "test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_component_manual_and_no_impact_precedence",
+    "test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_empty_input_and_empty_pattern_lists",
+    "test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_ordered_duplicate_unmapped_failure_before_overrides",
+    "test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_per_path_pattern_short_circuit_and_errors"
+  ],
+  "reportingBoundary": "Two disjoint original unittest commands C48 and D22 passed. With the separately accepted AB60, all130 distinct methods have current PASS outcomes across four cohorts/two invocations. This is not a single full130-method run, standalone planner success, measured cache-cause proof, or native acceptance.",
+  "operationalBaseline": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-manual-validation-root-integration01/ci-plan01/RESULT.json",
+    "sha256": "d3dae9862124bfe2c0795f87c2863e7a7cc194911ddde9c1ae5a3697a3a0af56",
+    "outcome": "TIMEOUT_RETAINED"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "atUTC": "2026-12-09T20:26:15.074017+00:00",
+  "resultSHA256": "d3dae9862124bfe2c0795f87c2863e7a7cc194911ddde9c1ae5a3697a3a0af56",
+  "scope": "Separate later known PID/PGID and exact original input/metadata custody; not arbitrary descendants or global idle",
+  "samples": [
+    {
+      "atUTC": "2026-12-09T20:26:14.849655+00:00",
+      "pid": 3937206,
+      "pgid": 3937206,
+      "pidState": "ESRCH",
+      "pgidState": "ESRCH"
+    },
+    {
+      "atUTC": "2026-12-09T20:26:15.049886+00:00",
+      "pid": 3937206,
+      "pgid": 3937206,
+      "pidState": "ESRCH",
+      "pgidState": "ESRCH"
+    }
+  ],
+  "sixProtectedMetadataRecordsExact": true,
+  "twoDirectInputHashesExact": true,
+  "emptyRawLogsVerified": true,
+  "planProduced": false,
+  "originalOutcome": "FAILED_TIMEOUT_RETAINED",
+  "nativeOrWorkflowRun": false
+}

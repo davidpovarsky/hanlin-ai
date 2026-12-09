@@ -1,0 +1,144 @@
+{
+  "status": "CD70_COMPLETE_KNOWN_SCOPE_CLOSED_DISJOINT_CURRENT130_PASS",
+  "atUTC": "2026-12-09T21:23:22.626042+00:00",
+  "base": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+  "sourceSHA256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+  "testSHA256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9",
+  "provider": {
+    "jobID": "job_e2d5cd60f840",
+    "naturalExit": 0,
+    "durationSeconds": 35.3,
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/cd-admission01/PROVIDER-TERMINAL.json",
+    "sha256": "177c4eae20bba485df437087e3dbaf5103757f5183539d8b17f939e2347899a5"
+  },
+  "summary": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-cd01/SUMMARY.json",
+    "sha256": "74076523fb2ebb9abd1381bae5e3ac6aa22643e9cabe1a767daf2a1f331bcad1"
+  },
+  "commands": [
+    {
+      "name": "affected-validation-planner-c48",
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-cd01/affected-validation-planner-c48.json",
+        "bytes": 15516,
+        "sha256": "77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348",
+        "mode": 420,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 1954539,
+        "allocatedBytes": 16384
+      },
+      "pid": 3967943,
+      "pgid": 3967943,
+      "returncode": 0,
+      "elapsedSeconds": 30.793336105998605,
+      "unittestSeconds": 30.339,
+      "timedOut": false,
+      "signals": []
+    },
+    {
+      "name": "affected-validation-infrastructure22",
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-cd01/affected-validation-infrastructure22.json",
+        "bytes": 6395,
+        "sha256": "a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df",
+        "mode": 420,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 1954542,
+        "allocatedBytes": 8192
+      },
+      "pid": 3968095,
+      "pgid": 3968095,
+      "returncode": 0,
+      "elapsedSeconds": 2.924351756926626,
+      "unittestSeconds": 2.56,
+      "timedOut": false,
+      "signals": []
+    }
+  ],
+  "ledger": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/cd-custody01/CASE-LEDGER.json",
+    "sha256": "6fbf0557d20376792cd576fe3bab210987c3f9742ce4b90523f278295686f66f",
+    "pass": 70,
+    "fail": 0,
+    "error": 0,
+    "skip": 0
+  },
+  "acceptedPriorABLedger": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/CASE-LEDGER.json",
+    "bytes": 49715,
+    "sha256": "ab385418f8b1671ebb6a1b3565a620c06ec6e67a1dd678fc93d6fec49a70c231",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1954474,
+    "allocatedBytes": 53248
+  },
+  "acceptedPriorABRoot": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-root-ab-review01.json",
+    "bytes": 2801,
+    "sha256": "ca9643f1e174778c8f017307e274538325a7c88d00e478f38d9dee9524b3477c",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1692860,
+    "allocatedBytes": 4096
+  },
+  "disjointCurrentUnion": 130,
+  "newFiveMethodsPass": [
+    "test_affected_validation.AffectedValidationPlannerTests.test_routing_keeps_unsorted_duplicate_paths_and_component_reason_order",
+    "test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_component_manual_and_no_impact_precedence",
+    "test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_empty_input_and_empty_pattern_lists",
+    "test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_ordered_duplicate_unmapped_failure_before_overrides",
+    "test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_per_path_pattern_short_circuit_and_errors"
+  ],
+  "custody": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/cd-custody01/POSTRUN-CUSTODY.json",
+    "sha256": "2c6ecb4293c22485cbcb7d9bd070f271ac84bd7885882ac09761002c1aded8ba",
+    "knownScopeClosed": true,
+    "all6Inputs6Metadata2Tools": true,
+    "TMPDIRempty": true
+  },
+  "manifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/cd-custody01/MANIFEST.json",
+    "bytes": 8186,
+    "sha256": "892a5ede865fb087aef04fc3591877487bae466bce85db21af72586f1b872565"
+  },
+  "readback": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/cd-custody01/READBACK.json",
+    "bytes": 947,
+    "sha256": "8e2e937c7c43bc6b080568c5d40f5fe64279c052a4512e0837f9d5bf64506791"
+  },
+  "release": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/cd-custody01/RELEASE.json",
+    "bytes": 1409,
+    "sha256": "afd355e8738a88b8e363c4c903cc036d0aea7ec0d66e02fa23dfa493db5b16ce"
+  },
+  "releaseMessage": {
+    "ok": true,
+    "id": "msg-7ebf115e55784b6199f352496492cdc9",
+    "created_at": 1796851402,
+    "target": "all"
+  },
+  "limits": {
+    "childrenSeconds": 60,
+    "TERM": 5,
+    "KILL": 2,
+    "outerSeconds": 180,
+    "ownDiskBytes": 67108864,
+    "ASBytes": 268435456,
+    "perFileOutputBytes": 8388608
+  },
+  "limitations": [
+    "Current130 distinct methods passed across four cohorts/two original-controller invocations; no single130-method module run is claimed.",
+    "No standalone current-head planner execution or end-to-end speedup/cause is established; original d3dae986 timeout remains failed.",
+    "Only the two authenticated CD child PID/PGID pairs were observed here; prior AB closure is the separate accepted receipt.",
+    "No native/commit/push action performed. Root acceptance of CD and publication remain separate."
+  ],
+  "nextAuthorizedPreparationOnly": "Prepare compact source/test/peer/raw proof and local publication plan; do not commit."
+}

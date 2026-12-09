@@ -1,0 +1,166 @@
+{
+  "AB": [
+    {
+      "old": "/mnt/development/projects/worktrees/hanlin-media-replay-manual-validation-3be487f3",
+      "new": "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3",
+      "occurrences": 1
+    },
+    {
+      "old": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01",
+      "new": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01",
+      "occurrences": 1
+    },
+    {
+      "old": "sys.argv[1] in (\"remaining02\",)",
+      "new": "sys.argv[1] in (\"candidate-ab01\",)",
+      "occurrences": 1
+    },
+    {
+      "old": "f43a5753216da626774ee2b2d0b0b00b4d0852c0",
+      "new": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+      "occurrences": 1
+    },
+    {
+      "old": "expectedStatus=b\" M \"+owned[2].encode()+b\"\\0\" if phase==\"baseline01\" else b\"\".join(b\" M \"+p.encode()+b\"\\0\" for p in sorted(owned))",
+      "new": "expectedStatus=b\" M Scripts/CI/Tests/test_affected_validation.py\\0 M Scripts/CI/plan_affected_validation.py\\0\"",
+      "occurrences": 1
+    },
+    {
+      "old": "b1e8eec93f6e232b0dd70d77e7372abb3442b84f1a63361c4fd5154a06a88925",
+      "new": "d1c8e2c01194296038572b3e24819ccb4c76cec125c6c40469275184da0558b1",
+      "occurrences": 1
+    },
+    {
+      "old": "remaining-source02/SELECTION.json",
+      "new": "driver-source01/SELECTION-AB.UNBOUND.json",
+      "occurrences": 1
+    },
+    {
+      "old": "aa337b4c2401c2b7f53ccec5edbf774767a41738e2b45170a3b87346080f7e88",
+      "new": "cec4f7c12f478a6da730954684d32f206b9f936648043e0af11f3c867c3924c3",
+      "occurrences": 1
+    },
+    {
+      "old": "[43,22]",
+      "new": "[30,30]",
+      "occurrences": 2
+    },
+    {
+      "old": "selectedMethods=65",
+      "new": "selectedMethods=60",
+      "occurrences": 1
+    },
+    {
+      "old": "\"resourceCommit\":\"msg-2276775e76f14896ae3bb705266a4593\"",
+      "new": "\"resourceCommit\":None",
+      "occurrences": 1
+    },
+    {
+      "old": "original116TestMethodBodiesPreserved",
+      "new": "original125TestMethodBodiesPreserved",
+      "occurrences": 1
+    },
+    {
+      "old": "original116MethodBodiesPreserved",
+      "new": "original125MethodBodiesPreserved",
+      "occurrences": 1
+    },
+    {
+      "old": "priorWholeModuleResultSHA256",
+      "new": "previousResultSHA256",
+      "occurrences": 1
+    },
+    {
+      "old": "priorWholeModuleRemainsTimedOut",
+      "new": "operationalBaselineRemainsTimedOut",
+      "occurrences": 1
+    },
+    {
+      "old": "Remainder43+22 only; completed60 is separate actual evidence, not a single125PASS",
+      "new": "A30+B30 only; C48+D22 remain NOT_RUN until their separate admitted invocation. No single130-method module run is claimed.",
+      "occurrences": 1
+    }
+  ],
+  "CD": [
+    {
+      "old": "/mnt/development/projects/worktrees/hanlin-media-replay-manual-validation-3be487f3",
+      "new": "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3",
+      "occurrences": 1
+    },
+    {
+      "old": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01",
+      "new": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01",
+      "occurrences": 1
+    },
+    {
+      "old": "sys.argv[1] in (\"remaining02\",)",
+      "new": "sys.argv[1] in (\"candidate-cd01\",)",
+      "occurrences": 1
+    },
+    {
+      "old": "f43a5753216da626774ee2b2d0b0b00b4d0852c0",
+      "new": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+      "occurrences": 1
+    },
+    {
+      "old": "expectedStatus=b\" M \"+owned[2].encode()+b\"\\0\" if phase==\"baseline01\" else b\"\".join(b\" M \"+p.encode()+b\"\\0\" for p in sorted(owned))",
+      "new": "expectedStatus=b\" M Scripts/CI/Tests/test_affected_validation.py\\0 M Scripts/CI/plan_affected_validation.py\\0\"",
+      "occurrences": 1
+    },
+    {
+      "old": "b1e8eec93f6e232b0dd70d77e7372abb3442b84f1a63361c4fd5154a06a88925",
+      "new": "d1c8e2c01194296038572b3e24819ccb4c76cec125c6c40469275184da0558b1",
+      "occurrences": 1
+    },
+    {
+      "old": "remaining-source02/SELECTION.json",
+      "new": "driver-source01/SELECTION-CD.UNBOUND.json",
+      "occurrences": 1
+    },
+    {
+      "old": "aa337b4c2401c2b7f53ccec5edbf774767a41738e2b45170a3b87346080f7e88",
+      "new": "8a522525d7640f3086e8a5d180a05586b65d699a5a988ebb7da2e170d83f071d",
+      "occurrences": 1
+    },
+    {
+      "old": "[43,22]",
+      "new": "[48,22]",
+      "occurrences": 2
+    },
+    {
+      "old": "selectedMethods=65",
+      "new": "selectedMethods=70",
+      "occurrences": 1
+    },
+    {
+      "old": "\"resourceCommit\":\"msg-2276775e76f14896ae3bb705266a4593\"",
+      "new": "\"resourceCommit\":None",
+      "occurrences": 1
+    },
+    {
+      "old": "original116TestMethodBodiesPreserved",
+      "new": "original125TestMethodBodiesPreserved",
+      "occurrences": 1
+    },
+    {
+      "old": "original116MethodBodiesPreserved",
+      "new": "original125MethodBodiesPreserved",
+      "occurrences": 1
+    },
+    {
+      "old": "priorWholeModuleResultSHA256",
+      "new": "previousResultSHA256",
+      "occurrences": 1
+    },
+    {
+      "old": "priorWholeModuleRemainsTimedOut",
+      "new": "operationalBaselineRemainsTimedOut",
+      "occurrences": 1
+    },
+    {
+      "old": "Remainder43+22 only; completed60 is separate actual evidence, not a single125PASS",
+      "new": "C48+D22 only; A30+B30 are separate authentic execution evidence. No single130-method module run is claimed.",
+      "occurrences": 1
+    }
+  ]
+}

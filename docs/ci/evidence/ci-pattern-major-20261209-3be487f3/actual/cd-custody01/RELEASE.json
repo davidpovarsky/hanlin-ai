@@ -1,0 +1,26 @@
+{
+  "atUTC": "2026-12-09T21:23:22.587975+00:00",
+  "argv": [
+    "/usr/bin/python3",
+    "/opt/project-heartbeat/agent_inbox.py",
+    "send",
+    "--agent",
+    "agent-ba2fd4f17e2148db9585aa5634288be4",
+    "--to",
+    "all",
+    "--project",
+    "iTorahShortcutsKit",
+    "--kind",
+    "update",
+    "--subject",
+    "RELEASE P original CI candidate CD validation64MiB/256MiB",
+    "--body",
+    "Release only P actual CD reservation msg-a1fc1027f2cd436bac4d466277e26b15 after one natural0 job_e2d5cd60f840/35.3s. Original C48 and D22 each PASS,70 distinct outcomes including five new regressions; with acceptedAB60, disjoint130 current methods across four cohorts/two invocations. Separate actual3967943/3968095 PID+PGID each ESRCH twice; all6 source/6 metadata/2 tools and index/status exact, TMPDIR empty. Ledger6fbf0557/custody2c6ecb42. Original current-head planner60s failure remains failed; no standalone planner, fullmodule130 run, commit/push/native acceptance. No foreign release or physical-free credit.",
+    "--ref",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/cd-custody01/POSTRUN-CUSTODY.json"
+  ],
+  "returncode": 0,
+  "stdout": "{\"ok\": true, \"id\": \"msg-7ebf115e55784b6199f352496492cdc9\", \"created_at\": 1796851402, \"target\": \"all\"}\n",
+  "stderr": "",
+  "resourceCommit": "msg-a1fc1027f2cd436bac4d466277e26b15"
+}

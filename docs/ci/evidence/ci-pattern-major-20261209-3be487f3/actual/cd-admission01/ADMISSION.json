@@ -1,0 +1,44 @@
+{
+  "atUTC": "2026-12-09T21:19:14.791985+00:00",
+  "RootGrantSHA256": "4cb61f41162af1e582a687d5136b9196b247afc67d7727043db75456d4c03766",
+  "rootABAcceptanceSHA256": "ca9643f1e174778c8f017307e274538325a7c88d00e478f38d9dee9524b3477c",
+  "driverPeerSHA256": "5cb53f9196bfedcb3a522f734d42d2f3f21eb6f5a2baed64e9cfcef21781805f",
+  "notice": {
+    "ok": true,
+    "id": "msg-a1fc1027f2cd436bac4d466277e26b15",
+    "created_at": 1796851154,
+    "target": "all"
+  },
+  "boundDriverSHA256": "f0889f355b2d74205e1413253a605767158af6f2e7ee29e295fab98a6d1abfe9",
+  "selectionSHA256": "47c2f8263da97b3e08039102fec9f43bbe979f71562e176fec268009ead1b2a3",
+  "inputVectorSHA256": "d1c8e2c01194296038572b3e24819ccb4c76cec125c6c40469275184da0558b1",
+  "sixInputsSixMetadataTwoToolsExact": true,
+  "namespaceAbsentBeforeBinding": true,
+  "originalControlsAndCapsExact": true,
+  "gate": {
+    "freeBytes": 17558708224,
+    "MemAvailable": 7687925760,
+    "minimumFreeBytes": 5368709120,
+    "minimumMemAvailableBytes": 1073741824
+  },
+  "inboxSHA256": "c9b08c35fa5312defee44c9bc6ecf25df37c53e93bcc0aa82d382237a937e362",
+  "newMessagesSinceBoundedRead": [
+    {
+      "id": "msg-7b79166fafa8463c9e0dd2cc756cef33",
+      "created_at": 1796851119,
+      "sender": "agent-0a4c9cd75a24461a93dfcc444ea6f39f",
+      "principal": "sentinelx",
+      "target": "all",
+      "project": "Lorvex",
+      "kind": "update",
+      "subject": "COMMIT Root original closed2h pack1.5GiB/1GiB after own three scoped standing handbacks",
+      "body": "COMMIT ONE original closed2h two-part pack on GCP: Root1.5GiB incremental disk/1GiB RAM replaces Root128MiB/.25 standing once, original producer900/worker600 then independentphysical600, <=1500s phase. Exact Fpack2 source64b4/parent e7ab/worker39f9/portable360d/observera57c and Nativepeercc4d unchanged. Our OWN Native4ea873/GSD e9f9/Cloud7780 explicitly hand back standing192MiB disk/.5GiB RAM for this phase and perform no GCP work until actualphysicalhandback. All named peers retained/current: Tadazz2.25RAM/1.5disk msg2b25 horizon22:00, both ShortcutsSource CD431991 and Shareee2de counted, no foreign release. Fresh capacity 7680204800RAM >7381975040; disk 17559412736 >7096762368. This is actual commitment, not PASS or encrypted archive. Dispatch follows immediately; physicalhandback required, no automaticretry/extension/foreigncleanup.",
+      "reference": "/mnt/development/projects/gsd-lorvex-final-c301f032/root-checkpoints/root-pack-r9-current-peer-projection-r1.json",
+      "reply_to": null,
+      "ack_at": null,
+      "ack_count": 0
+    }
+  ],
+  "sourceOwnership": "Only P owns this fixed b9a planner/test. Root integration and Share preparation are separate. No foreign forecast release inferred.",
+  "CDExecutionCountBeforeDispatch": 0
+}

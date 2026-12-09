@@ -1,0 +1,178 @@
+{
+  "atUTC": "2026-12-09T20:23:19.010660+00:00",
+  "root": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "notice": {
+    "ok": true,
+    "id": "msg-90333fb42cd74cc180d1da220ec622af",
+    "created_at": 1796847798,
+    "target": "all"
+  },
+  "executionAuthorized": true,
+  "onceOnly": true,
+  "head": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+  "base": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+  "sourceManifestSHA256": "f0a741d0b009fe4d6d602e00138b07ed2a63aa3ad837ecc4797ec64ec3cff5ba",
+  "driverSHA256": "d3546cbdd6a2cf4dc18dd9145888b88358bbe99c6637e82c94ca9ed547a66f61",
+  "peerReviewSHA256": "46e7e81f885dbfe74abd9934e6e6555e6733f7a4ed99a642445a7ecd93c54e49",
+  "rootFullSourceBindingClosureAndForecastRead": true,
+  "protected": [
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-finite-openui-integration-3be487f3/index",
+      "bytes": 5010780,
+      "sha256": "91705aab2531328406d3948c39defc58537d82cae58af3a89dd133fff72a6b12",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "dev": 2049,
+      "inode": 5505085,
+      "mtimeNS": 1796847064148968944,
+      "ctimeNS": 1796847064149969047
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-finite-openui-integration-3be487f3/HEAD",
+      "bytes": 67,
+      "sha256": "07b9ebc45b71bfb9e737cfd1bd0d36b89c47e6a061a027552651b49c9c6882fb",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "dev": 2049,
+      "inode": 5621160,
+      "mtimeNS": 1796824514562172617,
+      "ctimeNS": 1796824514562172617
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-finite-openui-integration-3be487f3/info/sparse-checkout",
+      "bytes": 114594,
+      "sha256": "6beeff0312c4b0fe13ba4d9e468595b2e2478614cef91ae273d557627c8e4cce",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "dev": 2049,
+      "inode": 5505080,
+      "mtimeNS": 1796847062346782126,
+      "ctimeNS": 1796847062346782126
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3/.git",
+      "bytes": 112,
+      "sha256": "079570944f2bbb1436beae97acfd876c1ffc829ac356af82b04ab092c1577cf9",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "dev": 2049,
+      "inode": 6149375,
+      "mtimeNS": 1796824514527361149,
+      "ctimeNS": 1796824514527361149
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/config",
+      "bytes": 11593,
+      "sha256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+      "mode": 440,
+      "uid": 0,
+      "nlink": 1,
+      "dev": 2049,
+      "inode": 1314440,
+      "mtimeNS": 1796782796972975669,
+      "ctimeNS": 1796782796972975669
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/hanlin/finite-openui-integration-20261209-3be487f3",
+      "bytes": 41,
+      "sha256": "336c98521a6a8a8e98373327dce00962dade871b4ef748df65aa69b1908b35ae",
+      "mode": 432,
+      "uid": 0,
+      "nlink": 1,
+      "dev": 2049,
+      "inode": 4522020,
+      "mtimeNS": 1796847064453076839,
+      "ctimeNS": 1796847064457000875
+    }
+  ],
+  "directInputRows": [
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "physical": {
+        "path": "/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3/Scripts/CI/plan_affected_validation.py",
+        "bytes": 86963,
+        "sha256": "7df3dceeed65bb0fef4b70d4072dc9fcc0cdd33e275a0f740fe03d065181ca37",
+        "mode": 436,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 6029487,
+        "mtimeNS": 1796847063746927268
+      },
+      "gitBlob": "1ac1ab40175d8e192947c52e9d3a9929160c0e29",
+      "gitMode": "100644",
+      "oldBytes": 84434,
+      "oldSHA256": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+      "currentEqualsFixedGit": true
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "physical": {
+        "path": "/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3/Scripts/CI/affected-validation-map.json",
+        "bytes": 192084,
+        "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+        "mode": 436,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 6029486,
+        "mtimeNS": 1796847063743926957
+      },
+      "gitBlob": "8d58d482d5d3763724dbd73a4580513c80d67980",
+      "gitMode": "100644",
+      "oldBytes": 191690,
+      "oldSHA256": "617f3019afc98ddf32c8c65f4cfb3d0bdc6d8b8e8fd5e7148e5c14789abb5133",
+      "currentEqualsFixedGit": true
+    }
+  ],
+  "tools": [
+    {
+      "path": "/usr/bin/python3.12",
+      "bytes": 8025024,
+      "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+      "mode": 493,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4291,
+      "mtimeNS": 1795630396000000000
+    },
+    {
+      "path": "/usr/bin/git",
+      "bytes": 4066232,
+      "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a",
+      "mode": 493,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 64661,
+      "mtimeNS": 1796047321000000000
+    }
+  ],
+  "environmentAbsent": [
+    "GITHUB_EVENT_PATH",
+    "GITHUB_OUTPUT",
+    "GITHUB_STEP_SUMMARY",
+    "GITHUB_SHA",
+    "GITHUB_EVENT_NAME",
+    "GITHUB_REPOSITORY"
+  ],
+  "changedPaths": 1507,
+  "freeBytes": 17359839232,
+  "MemAvailableBytes": 8097599488,
+  "originalLimits": {
+    "childSeconds": 60,
+    "TERMDrain": 5,
+    "KILLWait": 2,
+    "childRAMBytes": 536870912,
+    "perFileBytes": 8388608,
+    "recordedDiskEnvelopeBytes": 33554432,
+    "aggregateDiskHardEnforcement": false
+  },
+  "toolRequestTimeoutSeconds": 120,
+  "separateLaterPhysicalCustodyRequired": true
+}

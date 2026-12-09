@@ -1,0 +1,64 @@
+{
+  "driver": {
+    "originalSHA256": "0a910841dec3428f8c68c5d7305526d6597efdd9cd74923af9673f8595055559",
+    "candidateSHA256": "630537d68321d375bf52aa4256de2c14a06f7c454a1b6897242adc6e31065d0e",
+    "operations": [
+      {
+        "old": "driver-source01/SELECTION-CD.UNBOUND.json",
+        "new": "cd-binding01/SELECTION-CD.json"
+      },
+      {
+        "old": "8a522525d7640f3086e8a5d180a05586b65d699a5a988ebb7da2e170d83f071d",
+        "new": "47c2f8263da97b3e08039102fec9f43bbe979f71562e176fec268009ead1b2a3"
+      }
+    ],
+    "wholeInverseExact": true
+  },
+  "selection": {
+    "originalSHA256": "8a522525d7640f3086e8a5d180a05586b65d699a5a988ebb7da2e170d83f071d",
+    "candidateSHA256": "47c2f8263da97b3e08039102fec9f43bbe979f71562e176fec268009ead1b2a3",
+    "operations": [
+      {
+        "path": [
+          "previousResult",
+          "sha256"
+        ],
+        "old": null,
+        "new": "364f838549580db9928892d021ace8b4cd327fb13cacac7d180eee1873bfd78d"
+      },
+      {
+        "path": [
+          "previousLedger",
+          "path"
+        ],
+        "old": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-ab01/CASE-LEDGER.json",
+        "new": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/CASE-LEDGER.json"
+      },
+      {
+        "path": [
+          "previousLedger",
+          "sha256"
+        ],
+        "old": null,
+        "new": "ab385418f8b1671ebb6a1b3565a620c06ec6e67a1dd678fc93d6fec49a70c231"
+      },
+      {
+        "path": [
+          "previousCustody",
+          "path"
+        ],
+        "old": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-ab01/POSTRUN-CUSTODY.json",
+        "new": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/POSTRUN-CUSTODY.json"
+      },
+      {
+        "path": [
+          "previousCustody",
+          "sha256"
+        ],
+        "old": null,
+        "new": "63425e7cf191ecbcdbc27f60635786c6f07d30971905f32932bf4516f6de3e8e"
+      }
+    ],
+    "wholeInverseExact": true
+  }
+}

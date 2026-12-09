@@ -1,0 +1,32 @@
+{
+  "recordedAtUTC": "2026-12-09T21:03:50.249973+00:00",
+  "recordedBy": "/root/presentation_sdk",
+  "authorityKind": "Parent collaboration authorization, retained verbatim; not a new self-issued Root grant",
+  "notice": {
+    "ok": true,
+    "id": "msg-bcb5f2f7d8914a0696e79b33c909a448",
+    "created_at": 1796850230,
+    "target": "all"
+  },
+  "sourceAcceptanceSHA256": "74a136330fc85a0101af5268d521745fab79b200e3975313259cbfc5e9411873",
+  "sourcePeerSHA256": "ee17790f8121ef71f2c363487ae75c287fd960558bb6f47a30bcd072eb0e8c8c",
+  "driverPeerSHA256": "1e2a452319b9f84e69799386dcf4423f1d6864745e593bf40846a6f60e734d43",
+  "driverManifestSHA256": "02d49888a153450305f6c7c93ff632d2d55090790c8393587b1fcd798a4a55f7",
+  "inputVectorSHA256": "d1c8e2c01194296038572b3e24819ccb4c76cec125c6c40469275184da0558b1",
+  "boundDriverSHA256": "5fabb378183a94050ce871eab4a723ba72b2db8df6142272730ee0538db60bd8",
+  "gate": {
+    "freeBytes": 17653305344,
+    "MemAvailable": 7196078080,
+    "minimumFreeBytes": 5368709120,
+    "minimumMemAvailableBytes": 1073741824
+  },
+  "sixInputRowsExact": true,
+  "sixProtectedMetadataExact": true,
+  "twoToolsExact": true,
+  "originalInboxReviewedSHA256": "0128711774dbfa0ff7a802332254cb2ff0dd2527904ab45b5dd19ce7f3b935c4",
+  "ownership": "No active overlapping writer observed; Share preparation and Root integration are distinct. No foreign reservation release inferred.",
+  "unboundArtifactsRetained": true,
+  "CDGranted": false,
+  "originalLoopAndCapsUnchanged": true,
+  "executionCountBeforeThisDispatch": 0
+}

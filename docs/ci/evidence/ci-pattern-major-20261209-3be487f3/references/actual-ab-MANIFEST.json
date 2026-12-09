@@ -1,0 +1,226 @@
+{
+  "schema": "CI_PATTERN_MAJOR_AB_ACTUAL_MANIFEST_1",
+  "atUTC": "2026-12-09T21:09:56.032782+00:00",
+  "base": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+  "scope": "Original AB admission, natural two-command output, raw method ledger and separate paired postrun custody only.",
+  "payloads": 26,
+  "payloadBytes": 226297,
+  "files": [
+    {
+      "path": "ab-admission01/ADMISSION.json",
+      "bytes": 1537,
+      "sha256": "c0681eee657fce8c795aac3224e3422a33cf666157612f2cdbd99f60f82ef3c4",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "ab-admission01/BINDING.patch",
+      "bytes": 2698,
+      "sha256": "7bd2423d9bd999aa2dead34182ccb5f86e65af080f56eedd177cd34d7f3b79f1",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "ab-admission01/DISPATCH-RESPONSE.json",
+      "bytes": 1696,
+      "sha256": "869fafb8e4ca712de33b9b6ec2d03bd29b26006ac4898badbcf4189ff9ce89d2",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "ab-admission01/DISPATCH.json",
+      "bytes": 564,
+      "sha256": "0ed5acd22f70b7d8283d3ad7676ae5ed3893cf3fedb7df1e7254ad552b43c71b",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "ab-admission01/DRIVER-PEER.json",
+      "bytes": 11737,
+      "sha256": "1e2a452319b9f84e69799386dcf4423f1d6864745e593bf40846a6f60e734d43",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "ab-admission01/INBOX-PREFLIGHT.json",
+      "bytes": 52259,
+      "sha256": "0128711774dbfa0ff7a802332254cb2ff0dd2527904ab45b5dd19ce7f3b935c4",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "ab-admission01/NOTICE.json",
+      "bytes": 102,
+      "sha256": "04d750b274371a519bb4ed54b910b989cedf9e1b0beb825ab866a81281024e40",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "ab-admission01/ONE-LEAF-INVERSE.json",
+      "bytes": 602,
+      "sha256": "2dc675a67eaf59fd39f9e775f8e32a06f8ed64bea970cd7c10214be10808bc0b",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "ab-admission01/PROVIDER-TERMINAL.json",
+      "bytes": 2598,
+      "sha256": "4d717dd8a7f02b9182d8921370a094697f996c195f307242ad8710f0496f4078",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "ab-admission01/ROOT-AUTHORIZATION-MESSAGE.txt",
+      "bytes": 1356,
+      "sha256": "a21391673dfe515920c29b8430486eea3e72840e0f11d2c7c162a60c4aab5147",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "ab-admission01/ROOT-SOURCE-ACCEPTANCE.json",
+      "bytes": 3115,
+      "sha256": "74a136330fc85a0101af5268d521745fab79b200e3975313259cbfc5e9411873",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "ab-admission01/RUN-AB.py",
+      "bytes": 8793,
+      "sha256": "5fabb378183a94050ce871eab4a723ba72b2db8df6142272730ee0538db60bd8",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "ab-custody01/CASE-LEDGER.json",
+      "bytes": 49715,
+      "sha256": "ab385418f8b1671ebb6a1b3565a620c06ec6e67a1dd678fc93d6fec49a70c231",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "ab-custody01/OBSERVATION-PROVIDER.json",
+      "bytes": 3892,
+      "sha256": "a4a4630fb271c7ec0fee6f391645fe8e76e2337e36a79a3aaff729c81fc97ae1",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "ab-custody01/POSTRUN-CUSTODY.json",
+      "bytes": 18686,
+      "sha256": "63425e7cf191ecbcdbc27f60635786c6f07d30971905f32932bf4516f6de3e8e",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "ab-custody01/READ-CUSTODY.py",
+      "bytes": 10623,
+      "sha256": "7b522571cb9016257a812ef9d67dab152318793e67ec9570282bfe8bb1fb0875",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "ab-custody01/RELEASE.json",
+      "bytes": 1460,
+      "sha256": "236f0ec6a1ada1bf42b5e292d147a4479de40b2dd2b5481a8016e71c287d2737",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "candidate-ab01/PRE.json",
+      "bytes": 13204,
+      "sha256": "0dbfd19f0b02204bb1fcb210cc9ade2af7a85d9b044d473a9f59d0ff74dc6f5e",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "candidate-ab01/RUN.py",
+      "bytes": 8793,
+      "sha256": "5fabb378183a94050ce871eab4a723ba72b2db8df6142272730ee0538db60bd8",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "candidate-ab01/SUMMARY.json",
+      "bytes": 1217,
+      "sha256": "364f838549580db9928892d021ace8b4cd327fb13cacac7d180eee1873bfd78d",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "candidate-ab01/affected-validation-planner-a30.json",
+      "bytes": 9876,
+      "sha256": "f4834fe0019c6dab2a1b78ce0531880690c90e7af160d0c73a3a57992cf20d0b",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "candidate-ab01/affected-validation-planner-a30.stderr",
+      "bytes": 5534,
+      "sha256": "ddc92680f2928223d8a7e987272938d48c824eb8bcfc6883cab1abc618760987",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "candidate-ab01/affected-validation-planner-a30.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "candidate-ab01/affected-validation-planner-b30.json",
+      "bytes": 10374,
+      "sha256": "7ca663d7ebe2283501f6bcf4c9aea8d91ff3242299ca0053615165ebd5c5cf6f",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "candidate-ab01/affected-validation-planner-b30.stderr",
+      "bytes": 5866,
+      "sha256": "39cb082a1d3c6beac3724f8df51f77cf571faf38902934d65fc7c2e16389f40b",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "candidate-ab01/affected-validation-planner-b30.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    }
+  ],
+  "unchangedSourceManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-source01/MANIFEST.json",
+    "sha256": "82db30ef0cbab6fa95fe7e9aa31c2ac9aad88dd717cd234f0bdf204a6b39eee8"
+  },
+  "unchangedDriverManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/MANIFEST.json",
+    "sha256": "02d49888a153450305f6c7c93ff632d2d55090790c8393587b1fcd798a4a55f7"
+  }
+}

@@ -1525,6 +1525,160 @@ class AffectedValidationPlannerTests(unittest.TestCase):
         )
 
 
+    def test_routing_keeps_unsorted_duplicate_paths_and_component_reason_order(self) -> None:
+        mapping = {
+            "components": {
+                "alpha": {
+                    "patterns": ["src/a.swift", "src/shared.swift"],
+                    "consumers": ["downstream"],
+                },
+                "zeta": {
+                    "patterns": ["src/z.swift", "src/shared.swift"],
+                    "consumers": ["downstream"],
+                },
+                "downstream": {"patterns": []},
+            },
+            "no_impact_patterns": ["docs/**"],
+            "validation_groups": {},
+        }
+        files = [
+            "src\\z.swift", "src/shared.swift", "src/a.swift",
+            "src/shared.swift", "docs/z.md", "docs/a.md", "docs/z.md",
+        ]
+        original_files = list(files)
+        original_mapping = json.dumps(mapping)
+        with unittest.mock.patch.object(self, "mapping_config", mapping):
+            plan = self.plan_files(files)
+        self.assertEqual(plan.changed_files, original_files)
+        self.assertEqual(files, original_files)
+        self.assertEqual(json.dumps(mapping), original_mapping)
+        self.assertEqual(list(plan.affected_components), ["zeta", "alpha", "downstream"])
+        self.assertEqual(plan.affected_components, {
+            "zeta": [
+                "directly modified: src\\z.swift",
+                "directly modified: src/shared.swift",
+                "directly modified: src/shared.swift",
+            ],
+            "alpha": [
+                "directly modified: src/shared.swift",
+                "directly modified: src/shared.swift",
+                "directly modified: src/a.swift",
+            ],
+            "downstream": ["consumes zeta", "consumes alpha"],
+        })
+        self.assertEqual(plan.no_impact_files, ["docs/z.md", "docs/a.md", "docs/z.md"])
+        self.assertFalse(plan.step_outputs["run_full_validation"])
+
+    def test_routing_preserves_component_manual_and_no_impact_precedence(self) -> None:
+        mapping = {
+            "components": {"source": {"patterns": ["shared/**"]}},
+            "no_impact_patterns": ["shared/**", "docs/**"],
+            "validation_groups": {},
+            "manual_validation_requirements": {
+                "fixture": {
+                    "job": "a2ui-media-replay-ui",
+                    "target_validation_group": "a2ui_media_replay_ui",
+                    "paths": ["shared/manual.swift", "manual/only.swift"],
+                },
+            },
+        }
+        files = [
+            "manual/only.swift", "shared/auto.swift", "docs/guide.md",
+            "shared/manual.swift", "manual/only.swift",
+        ]
+        with unittest.mock.patch.object(self, "mapping_config", mapping):
+            plan = self.plan_files(files)
+        self.assertEqual(plan.affected_components, {
+            "source": [
+                "directly modified: shared/auto.swift",
+                "directly modified: shared/manual.swift",
+            ],
+        })
+        self.assertEqual(plan.no_impact_files, ["docs/guide.md"])
+        self.assertEqual(plan.to_dict()["manual_validation_requirements"], [{
+            "job": "a2ui-media-replay-ui",
+            "target_validation_group": "a2ui_media_replay_ui",
+            "affected_files": ["manual/only.swift", "shared/manual.swift"],
+            "executionStatus": "NOT_RUN",
+        }])
+        self.assertFalse(plan.step_outputs["run_full_validation"])
+
+    def test_routing_preserves_ordered_duplicate_unmapped_failure_before_overrides(self) -> None:
+        mapping = {
+            "components": {"source": {"patterns": ["src/**"]}},
+            "no_impact_patterns": ["docs/**"],
+            "validation_groups": {},
+        }
+        files = ["unknown/z.swift", "docs/guide.md", "unknown/a.swift", "unknown/z.swift"]
+        for options in (
+            {},
+            {"full_validation": True},
+            {"exact_test_selector": "AI_HLYTests/AgentRoundPresentationTests"},
+        ):
+            with self.subTest(options=options):
+                with unittest.mock.patch.object(self, "mapping_config", mapping):
+                    with self.assertRaises(planner.UnmappedPathsError) as ctx:
+                        self.plan_files(files, **options)
+                self.assertEqual(
+                    ctx.exception.unmapped_paths,
+                    ["unknown/z.swift", "unknown/a.swift", "unknown/z.swift"],
+                )
+
+    def test_routing_preserves_empty_input_and_empty_pattern_lists(self) -> None:
+        for patterns in ([], [""]):
+            mapping = {
+                "components": {"source": {"patterns": patterns}},
+                "no_impact_patterns": patterns,
+                "validation_groups": {},
+            }
+            with self.subTest(patterns=patterns):
+                with unittest.mock.patch.object(self, "mapping_config", mapping):
+                    plan = self.plan_files([])
+                self.assertEqual(plan.changed_files, [])
+                self.assertEqual(plan.affected_components, {})
+                self.assertEqual(plan.no_impact_files, [])
+        mapping = {
+            "components": {"source": {"patterns": []}},
+            "no_impact_patterns": [],
+            "validation_groups": {},
+        }
+        with unittest.mock.patch.object(self, "mapping_config", mapping):
+            with self.assertRaises(planner.UnmappedPathsError) as ctx:
+                self.plan_files(["unknown/file.swift"])
+        self.assertEqual(ctx.exception.unmapped_paths, ["unknown/file.swift"])
+
+    def test_routing_preserves_per_path_pattern_short_circuit_and_errors(self) -> None:
+        mapping = {
+            "components": {"source": {"patterns": ["src/**", ""]}},
+            "no_impact_patterns": ["src/**", ""],
+            "validation_groups": {},
+        }
+        with unittest.mock.patch.object(self, "mapping_config", mapping):
+            plan = self.plan_files(["src/z.swift", "src/a.swift", "src/z.swift"])
+        self.assertEqual(plan.affected_components["source"], [
+            "directly modified: src/z.swift",
+            "directly modified: src/z.swift",
+            "directly modified: src/a.swift",
+        ])
+        for mapping in (
+            {"components": {"source": {"patterns": [""]}},
+             "no_impact_patterns": ["src/**"]},
+            {"components": {"source": {"patterns": ["src/**"]}},
+             "no_impact_patterns": [""]},
+            {"components": {}, "no_impact_patterns": [""],
+             "manual_validation_requirements": {"fixture": {
+                 "job": "a2ui-media-replay-ui",
+                 "target_validation_group": "a2ui_media_replay_ui",
+                 "paths": ["src/z.swift"],
+             }}},
+            {"components": {}, "no_impact_patterns": ["other/**", ""]},
+        ):
+            with self.subTest(mapping=mapping):
+                with unittest.mock.patch.object(self, "mapping_config", mapping):
+                    with self.assertRaisesRegex(ValueError, "empty pattern"):
+                        self.plan_files(["src/z.swift"])
+
+
 
 class TestDependencyLedgerTests(unittest.TestCase):
     def setUp(self) -> None:

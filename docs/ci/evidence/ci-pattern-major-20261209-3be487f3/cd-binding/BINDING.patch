@@ -1,0 +1,38 @@
+--- Original/RUN-CD.UNBOUND.py
++++ RUN-CD.RESOURCE-UNBOUND.py
+@@ -50,8 +50,8 @@
+ mem=int(next(l.split()[1] for l in pathlib.Path("/proc/meminfo").read_text().splitlines() if l.startswith("MemAvailable:")))*1024
+ free=shutil.disk_usage(W).free
+ assert free>=5*1024**3 and mem>=1024**3,(free,mem)
+-selectionBytes=(E/"driver-source01/SELECTION-CD.UNBOUND.json").read_bytes()
+-assert sha(selectionBytes)=='8a522525d7640f3086e8a5d180a05586b65d699a5a988ebb7da2e170d83f071d'
++selectionBytes=(E/"cd-binding01/SELECTION-CD.json").read_bytes()
++assert sha(selectionBytes)=='47c2f8263da97b3e08039102fec9f43bbe979f71562e176fec268009ead1b2a3'
+ selection=json.loads(selectionBytes)
+ assert selection["phase"]==phase and selection["inputPhase"]==inputPhase and selection["inputVectorSHA256"]==sha(vectorBytes)
+ for key in ["previousResult","previousLedger","previousCustody"]:
+--- Original/SELECTION-CD.UNBOUND.json
++++ SELECTION-CD.json
+@@ -6,17 +6,17 @@
+   "inputVectorSHA256": "d1c8e2c01194296038572b3e24819ccb4c76cec125c6c40469275184da0558b1",
+   "previousResult": {
+     "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-ab01/SUMMARY.json",
+-    "sha256": null,
++    "sha256": "364f838549580db9928892d021ace8b4cd327fb13cacac7d180eee1873bfd78d",
+     "scope": "Future authentic accepted AB summary; no actual supplied"
+   },
+   "previousLedger": {
+-    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-ab01/CASE-LEDGER.json",
+-    "sha256": null,
++    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/CASE-LEDGER.json",
++    "sha256": "ab385418f8b1671ebb6a1b3565a620c06ec6e67a1dd678fc93d6fec49a70c231",
+     "scope": "Future actual60 outcomes; no actual supplied"
+   },
+   "previousCustody": {
+-    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-ab01/POSTRUN-CUSTODY.json",
+-    "sha256": null,
++    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/POSTRUN-CUSTODY.json",
++    "sha256": "63425e7cf191ecbcdbc27f60635786c6f07d30971905f32932bf4516f6de3e8e",
+     "scope": "Future separately authenticated known pair/source custody; no actual supplied"
+   },
+   "commands": [

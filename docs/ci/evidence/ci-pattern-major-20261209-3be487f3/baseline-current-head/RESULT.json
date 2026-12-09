@@ -1,0 +1,51 @@
+{
+  "atUTC": "2026-12-09T20:23:45.268867+00:00",
+  "head": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "Scripts/CI/plan_affected_validation.py",
+    "--base-sha",
+    "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+    "--head-sha",
+    "b9a1eab8e564c3c705f78f294854eb87a86df153",
+    "--event-name",
+    "workflow_dispatch",
+    "--json-output",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-manual-validation-root-integration01/ci-plan01/CI-PLAN.json"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3",
+  "plannerSHA256": "7df3dceeed65bb0fef4b70d4072dc9fcc0cdd33e275a0f740fe03d065181ca37",
+  "purpose": "Original affected-validation planning only; no workflow dispatch or tests",
+  "limits": {
+    "seconds": 60,
+    "TERMDrain": 5,
+    "KILLWait": 2,
+    "childAddressSpaceBytes": 536870912,
+    "perFileBytes": 8388608,
+    "diskCapBytes": 33554432
+  },
+  "preflight": {
+    "freeBytes": 17468121088,
+    "availableRAMBytes": 7355830272
+  },
+  "endedUTC": "2026-12-09T20:24:45.277215+00:00",
+  "pid": 3937206,
+  "pgid": 3937206,
+  "returncode": -15,
+  "elapsedSeconds": 60.00715067295823,
+  "timedOut": true,
+  "signals": [
+    "TERM"
+  ],
+  "knownPostWaitClosure": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 0,
+  "stderrBytes": 0,
+  "rootHeadUnchanged": true,
+  "rootClean": true
+}
