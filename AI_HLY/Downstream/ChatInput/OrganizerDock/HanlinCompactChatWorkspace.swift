@@ -97,8 +97,10 @@ struct HanlinCompactChatWorkspace: View {
     @Environment(\.modelContext) private var modelContext
 
     @Namespace private var libraryZoom
+    @Namespace private var workspaceCoordinates
     @State private var dockHeight: CGFloat = 176
     @State private var workspaceSize: CGSize = .zero
+    @State private var navigationContentTop: CGFloat = 0
     @State private var keyboardOwner = HanlinCompactKeyboardOwner()
     @State private var keyboardOverlap: CGFloat = 0
     @State private var isComposerPanelInputFocused = false
@@ -298,6 +300,7 @@ struct HanlinCompactChatWorkspace: View {
             }
         }
         .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+        .coordinateSpace(name: workspaceCoordinates)
         // Both flexible slots accept the same keyboard-time proposal. The
         // outer effect keeps this exact subtree mounted while revealing History.
         .onGeometryChange(for: CGSize.self) { proxy in
@@ -312,14 +315,14 @@ struct HanlinCompactChatWorkspace: View {
     @ViewBuilder
     private func persistentComposer(insets: EdgeInsets) -> some View {
         if composerVisible {
-            // The reveal paints behind the status bar. Only the composer
-            // needs a smaller budget so its topmost attachment stays usable.
-            // Navigation still owns its native bar and bottom avoidance is
-            // already reflected in the measured workspace.
+            // The persistent dock is a sibling of NavigationStack. Reserve the
+            // active content's actual native navigation boundary, including its
+            // safe area, so a large-font draft cannot consume the bar's space.
+            // Keyboard avoidance is already reflected in the measured workspace.
             // Protect the controls beside a landscape camera cutout too.
             anchoredComposer(availableSize: CGSize(
                 width: max(0, workspaceSize.width - insets.leading - insets.trailing),
-                height: max(0, workspaceSize.height - insets.top)))
+                height: max(0, workspaceSize.height - max(insets.top, navigationContentTop))))
                 .padding(.leading, insets.leading)
                 .padding(.trailing, insets.trailing)
                 .onPreferenceChange(HanlinComposerFieldFocusPreferenceKey.self) { focused in
@@ -400,6 +403,13 @@ struct HanlinCompactChatWorkspace: View {
     private func navigationRoot(availableHeight: CGFloat) -> some View {
         NavigationStack(path: guardedPath) {
             compactHomeScreen(availableHeight: availableHeight)
+                .onGeometryChange(for: CGFloat.self) { proxy in
+                    path.isEmpty
+                        ? proxy.frame(in: .named(workspaceCoordinates)).minY + proxy.safeAreaInsets.top
+                        : 0
+                } action: { top in
+                    if path.isEmpty { observeNavigationContentTop(top) }
+                }
                 .compactWorkspaceGeometryProbe("home-navigation-content")
                 .navigationTitle(Text("Hanlin", bundle: HanlinLocalization.bundle))
                 .navigationBarTitleDisplayMode(.inline)
@@ -431,9 +441,21 @@ struct HanlinCompactChatWorkspace: View {
                 }
                 .navigationDestination(for: HanlinCompactWorkspaceRoute.self) { route in
                     destinationView(for: route)
+                        .onGeometryChange(for: CGFloat.self) { proxy in
+                            path.last == route
+                                ? proxy.frame(in: .named(workspaceCoordinates)).minY + proxy.safeAreaInsets.top
+                                : 0
+                        } action: { top in
+                            if path.last == route { observeNavigationContentTop(top) }
+                        }
                         .compactWorkspaceGeometryProbe("chat-navigation-content")
                 }
         }
+    }
+
+    private func observeNavigationContentTop(_ top: CGFloat) {
+        guard top.isFinite, top >= 0, abs(top - navigationContentTop) > 0.5 else { return }
+        navigationContentTop = top
     }
 
     @ViewBuilder

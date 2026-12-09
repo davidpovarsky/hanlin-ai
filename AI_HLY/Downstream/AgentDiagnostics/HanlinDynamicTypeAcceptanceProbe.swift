@@ -99,7 +99,8 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
                     return encode(["schema": 1, "status": "awaiting-window",
                                    "swiftUICategory": swiftUICategory])
                 }
-                let editors = descendants(of: window).compactMap { view -> [String: Any]? in
+                let mountedViews = descendants(of: window)
+                let editors = mountedViews.compactMap { view -> [String: Any]? in
                     guard let editor = view as? MultilineInnerTextView,
                           ["hanlin-chat-input", "hanlin-composer-surface"]
                             .contains(editor.accessibilityIdentifier ?? ""),
@@ -107,6 +108,7 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
                     let frame = screenFrame(of: editor, in: window)
                     var fields: [String: Any] = [
                         "identifier": editor.accessibilityIdentifier ?? "",
+                        "identity": String(describing: ObjectIdentifier(editor)),
                         "frame": rectangle(frame),
                         "visibleFrame": rectangle(visibleFrame),
                         "category": editor.traitCollection.preferredContentSizeCategory.rawValue,
@@ -126,6 +128,11 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
                     }
                     return fields
                 }
+                let navigationBars = mountedViews.compactMap { view -> [String: Double]? in
+                    guard let bar = view as? UINavigationBar,
+                          visibleFrame(of: bar, in: window) != nil else { return nil }
+                    return rectangle(screenFrame(of: bar, in: window))
+                }
                 return encode([
                     "schema": 1,
                     "status": "ready",
@@ -134,6 +141,7 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
                     "windowCategory": window.traitCollection.preferredContentSizeCategory.rawValue,
                     "windowFrame": rectangle(screenFrame(of: window, in: window)),
                     "keyboardFrame": rectangle(keyboardFrame),
+                    "navigationBars": navigationBars,
                     "editors": editors
                 ])
             }
