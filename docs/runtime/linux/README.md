@@ -8,6 +8,21 @@
 This is source-byte custody only. Complete corresponding source and notices, signatures, source-to-installed-build correspondence, licensing, device and product acceptance remain open. The HDR PAX comment does not authenticate a Git revision. Historical counts, failures, PENDING and NOT_RUN labels remain unchanged in their frozen records; this root receipt records the additive acceptance.
 <!-- CURRENT_SOURCE_CUSTODY_END -->
 
+## Closed failures, controlled coverage and finite-capacity continuations
+
+The source-custody count remains **237 of 266**, with **29 unresolved**. The [OpenSSL Location result](openssl-location-retention-results-20261209/root-intake.json) now has a completed independent retained-result review. Its original single request remains FAILED at HTTP 302, with zero follows or retries. It separately retained one complete 918-byte Location value privately. The raw signed URL, query, opaque path and operational records remain private. This retention grants no continuation or source acceptance.
+
+The [OpenSSL controlled result](openssl-location-retention-source-20261209/root-intake.json) records eight methods passing once without live network. Source and harness remained unchanged and their owned temporary directory was empty. These controlled cases cover the Location-retention behavior within their stated scope; injected cancellation is not an operating-system signal test, and the original reference authenticator was not executed by those fixtures.
+
+The original [Pip](py3-pip-redirect-results-20261209/root-intake.json), [llhttp](llhttp-redirect-results-20261209/root-intake.json) and [Node](nodejs-archive-results-20261209/root-intake.json) acquisition failures remain unchanged. Pip stopped with an eight-MiB partial body; llhttp and Node stopped on declared lengths before body reading or creation. Each adds zero custody.
+
+Distinct finite-capacity source successors, independent reviews and the original bound outers are retained for [Pip](py3-pip-archive-capacity-source-20261209/root-intake.json), [Node](nodejs-archive-capacity-source-20261209/root-intake.json) and [llhttp](llhttp-archive-capacity-source-20261209/root-intake.json). Each collector changes only three capacity literals and four identities. Sixteen definitions remain unchanged and full byte inverses are retained. Pip uses compressed/expanded/owned ceilings of 32/256/384 MiB; Node and llhttp use 160/1536/1792 MiB. The original separate 64 MiB free margin and all remaining transport, member, notice, path and deadline guards remain. These ceilings establish no measured fit.
+
+Pip's fresh 12:32 UTC resource admission was **NOT_ADMITTED**, before any collector launch or request, because measured disk availability did not cover the conservative shared allocation requirement. Memory, pressure and swap conditions passed. Existing host floors and other-owner claims remain preserved; saved allocation releases are being reconciled without cleanup or physical-free-space credit. No capacity successor has run at this checkpoint.
+
+Historical source-time counts, failures and PENDING/NOT_RUN labels remain unchanged; later root receipts provide additive closure. G0, G1, G6, complete corresponding source, notices, build matching, licensing, signatures, security, physical-device and full product acceptance remain open. Existing engine infrastructure and unrelated release work are preserved.
+
+
 
 ## SQLite archive result accepted:235 of266 source rows
 
