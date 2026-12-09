@@ -1,0 +1,73 @@
+{
+  "files": [
+    {
+      "bytes": 4643,
+      "path": "README.md",
+      "sha256": "3c24476a5eb172e4ac821a37b3b63b1877ed4ed97f792429f72567901dd0ae40"
+    },
+    {
+      "bytes": 9518,
+      "path": "authenticator-delta.patch",
+      "sha256": "3c962017c1522bb8fd17b8aca5f2d4b68f22f925573f652286b2de9d52078368"
+    },
+    {
+      "bytes": 38059,
+      "path": "collect_simdutf_source.py",
+      "sha256": "79cfa9c3f0fc4c9e225611d531b59dccfc556532cb4e58687a07629d9f9600e8"
+    },
+    {
+      "bytes": 13681,
+      "path": "collector-delta.patch",
+      "sha256": "34a6ad2e34660d731ac2e7f8e3a892feb82dbed975d4b9f41b186b76bd0037db"
+    },
+    {
+      "bytes": 2737,
+      "path": "controlled-fixture-reuse.json",
+      "sha256": "ad6c4c9f63b4a908c7770392139c8f27d75aa39af1e9981db0ebce8e940ccd8f"
+    },
+    {
+      "bytes": 2549,
+      "path": "fixed-source-policy.json",
+      "sha256": "484b10cbe3e5ef0b640353c9e974229d4afee09b4733401dacf59874d22dba9b"
+    },
+    {
+      "bytes": 5228,
+      "path": "historical-metadata.json",
+      "sha256": "bf754ac415883afe6a4ff23b563b86bc6beb0b52c16be72d3d62c16d6442d544"
+    },
+    {
+      "bytes": 15426,
+      "path": "inherited-strict-plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    {
+      "bytes": 8087,
+      "path": "plan.json",
+      "sha256": "4e2a8b4bb06dfaed480936b73859c5604035266ae8fe49d6990c22a7369ea591"
+    },
+    {
+      "bytes": 2725,
+      "path": "reference-bindings.json",
+      "sha256": "6cf78ee66b3f09884ae857b9cd8fc9bc6f06fd3f159f270bd62b43a59e670c70"
+    },
+    {
+      "bytes": 5471,
+      "path": "source-bindings.json",
+      "sha256": "3aafdd87968252de828d2a4bcb2b12901c2d7193d6a7426f81cf812102ba5346"
+    },
+    {
+      "bytes": 68789,
+      "path": "source-reuse-analysis.json",
+      "sha256": "47fe1054c1fa98d78a055e15a77e6297d38f5215d6becefe62d134853181015a"
+    },
+    {
+      "bytes": 4269,
+      "path": "source-scope.json",
+      "sha256": "fbd6d80768f78c1690ba23c5af8360aacc5c0dbafbabe72b1bd2e5d0c3ff32cb"
+    }
+  ],
+  "schema": 1,
+  "scope": "SIMDUTF_ORIGINAL_STRICT_GCP_SOURCE_ONLY",
+  "selfExcluded": true,
+  "sourceBaseCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163"
+}
