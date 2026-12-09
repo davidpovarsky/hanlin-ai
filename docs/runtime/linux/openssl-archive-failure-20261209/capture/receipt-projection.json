@@ -1,0 +1,92 @@
+{
+  "archiveGitRevisionAsserted": false,
+  "archiveMembersExtracted": 0,
+  "archiveOrNoticeBodyPublished": false,
+  "controllerCommit": "c1137cb81dfab203834797eefcb6953ef8f885f3",
+  "controllerSHA256": "a0fa30630324899c34903aeeb0e18a8030bfcf03021399efca4d76cd19256f3e",
+  "distributionAllowed": false,
+  "elapsedSeconds": 0.447785,
+  "errorBodyIsBoundedPrefix": false,
+  "failure": {
+    "message": "HTTP status refused without retry: 302",
+    "type": "Refusal"
+  },
+  "finishedUTC": "2026-12-09T08:02:50.763794+00:00",
+  "maximumRequests": 1,
+  "nativeExecutions": 0,
+  "observedHeadersAndVersionsExcluded": true,
+  "packageInstallations": 0,
+  "planSHA256": "732aa6ef89115f16bef4eb61bc8931891655674d440cb2240524dc8549cf55d2",
+  "productAcceptance": false,
+  "referenceAuthentication": {
+    "alreadyAcceptedLocalInputRecounted": false,
+    "aportsRevision": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+    "archiveRootObserved": false,
+    "auxiliaryABIVariableEvaluated": false,
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "5f4d05b707bfbf6769d8973b6ba9b80a912898ae8897d941baddc3a94e28208c",
+    "expectedArchiveRoot": "openssl-3.5.10",
+    "fixedBuilddirDeclaration": "builddir=\"$srcdir/openssl-$pkgver\"",
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "Apache-2.0",
+        "name": "libcrypto3",
+        "version": "3.5.10-r0"
+      },
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "Apache-2.0",
+        "name": "libssl3",
+        "version": "3.5.10-r0"
+      }
+    ],
+    "literalSubstitution": {
+      "archiveVersion": "3.5.10",
+      "operation": "Exactly two occurrences of the sole fixed literal pkgver=3.5.10 in the pinned original URL token. No shell evaluation, auxiliary-variable calculation or dynamic resolver.",
+      "pkgver": "3.5.10",
+      "resultURL": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+      "shellEvaluated": false,
+      "sourceURLTemplate": "https://github.com/openssl/openssl/releases/download/openssl-$pkgver/openssl-$pkgver.tar.gz"
+    },
+    "officialRecipeResponseSHA256": "000cdc3e4ab886c41b9fa3fe1b8d90a7122c345dc0735c3dad9743c8a3f59869",
+    "otherDeclaredInputCount": 1,
+    "otherDeclaredInputsNotCollected": [
+      {
+        "declaredSHA512": "b2541075148fd5af4552d34158deb1a325f5adced90626dc03fd126f47323cde949b15b2657523c34b26530b322312a43bd42ada7295b4f2dd1d3b5d11892c62",
+        "filename": "auxv.patch"
+      }
+    ],
+    "otherInputsNotCollectedMeansThisProfileOnly": true,
+    "recipeGitBlobID": "4c399bbf9d8400b6cd0c74f5d658be46dfd1a347",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "3.5.10",
+    "staticLocalInputCount": 1,
+    "vendorPatchesApplied": false
+  },
+  "requestCount": 1,
+  "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+  "requestStartedUTC": "2026-12-09T08:02:50.503187+00:00",
+  "retries": 0,
+  "schema": 1,
+  "scope": "Explicit safe field projection of the immutable original record; raw record remains private.",
+  "signatureVerified": false,
+  "sourceCustodyQualified": false,
+  "sourceGitRevision": null,
+  "sourceRecord": {
+    "bytes": 4917,
+    "logicalLabel": "receipt.json",
+    "sha256": "703bbce1af6bc8b19e2def58a3d25e5a2fc1434d693b7d3c9ffedebb81f8397c"
+  },
+  "sourceVersion": "3.5.10",
+  "startedUTC": "2026-12-09T08:02:50.316031+00:00",
+  "status": "FAILED",
+  "substitutions": 0,
+  "unit": "UNIT7_OPENSSL_ORIGINAL_SOURCE",
+  "workElapsedSeconds": 0.4463359579999999,
+  "workFinishedUTC": "2026-12-09T08:02:50.762315+00:00"
+}

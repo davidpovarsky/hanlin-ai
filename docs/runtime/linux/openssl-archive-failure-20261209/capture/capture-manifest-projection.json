@@ -1,0 +1,60 @@
+{
+  "acceptedRowsAdded": 0,
+  "archiveReceivedOrParsed": false,
+  "authorIndependentlyRehashedTextFiles": 4,
+  "authorReopenedZeroLengthArtifact": false,
+  "capturePayloadDisposition": {
+    "canonicalReferenceOnly": [
+      "frozen-plan.json",
+      "reference-bindings.json"
+    ],
+    "privateRecords": [
+      "one-request-marker.json",
+      "receipt.json"
+    ],
+    "privateZeroLengthArtifactIdentityOnly": [
+      "response-body.bin"
+    ]
+  },
+  "files": [
+    {
+      "bytes": 7566,
+      "path": "frozen-plan.json",
+      "sha256": "732aa6ef89115f16bef4eb61bc8931891655674d440cb2240524dc8549cf55d2"
+    },
+    {
+      "bytes": 247,
+      "path": "one-request-marker.json",
+      "sha256": "4adbf9eaa35547d6e9d987b6bf82f781b823b9e08f3c5761ae63edd8de3be31c"
+    },
+    {
+      "bytes": 4917,
+      "path": "receipt.json",
+      "sha256": "703bbce1af6bc8b19e2def58a3d25e5a2fc1434d693b7d3c9ffedebb81f8397c"
+    },
+    {
+      "bytes": 2706,
+      "path": "reference-bindings.json",
+      "sha256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614"
+    },
+    {
+      "bytes": 0,
+      "path": "response-body.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "originalHTTPStatus": 302,
+  "payloadBytes": 15436,
+  "payloadFiles": 5,
+  "redirectLocationValueRetainedOrInferred": false,
+  "responseBodyBytes": 0,
+  "rootOriginalCaptureFilesVerified": 5,
+  "schema": 1,
+  "scope": "Exact retained first failed openssl response and original metadata. No follow-up, body replay or archive operation.",
+  "sourceCustodyQualified": false,
+  "sourceRecord": {
+    "bytes": 1177,
+    "logicalLabel": "failed-capture-manifest.json",
+    "sha256": "87862e6d1b1099165ce1071e05cf48c2098c66b64142317a5eb463436d31c009"
+  }
+}
