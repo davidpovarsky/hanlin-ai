@@ -1,0 +1,24 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0fb8e71c6c49466fad02903a93d4e53c/script.py\"],\"output\":\"{\\\"worktreeAbsent\\\": true, \\\"showRef\\\": {\\\"returncode\\\": 128, \\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"fatal: 'refs/heads/hanlin/table-metadata-20261209-3be487f3' - not a valid ref\\\\n\\\"}, \\\"exactRefListing\\\": {\\\"returncode\\\": 0, \\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"\\\"}}\",\"duration\":0.35,\"returncode\":0}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0fb8e71c6c49466fad02903a93d4e53c/script.py"
+    ],
+    "output": "{\"worktreeAbsent\": true, \"showRef\": {\"returncode\": 128, \"stdout\": \"\", \"stderr\": \"fatal: 'refs/heads/hanlin/table-metadata-20261209-3be487f3' - not a valid ref\\n\"}, \"exactRefListing\": {\"returncode\": 0, \"stdout\": \"\", \"stderr\": \"\"}}",
+    "duration": 0.35,
+    "returncode": 0
+  },
+  "isError": false
+}

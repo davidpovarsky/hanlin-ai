@@ -1,0 +1,10 @@
+{
+  "sourceOnly": true,
+  "notes": [
+    "Initial optional model lookup used the wrong HanlinComponentKit folder; actual model is in HanlinPresentationKit and was then fully read. No product change followed from the failed lookup.",
+    "Fresh worktree setup first asserted an incorrect show-ref absent status (actual128); read-only for-each-ref confirmed absence before creating the new worktree.",
+    "The new no-checkout index initially had only the two selected files missing. Exact HEAD/index/branch/path checks preceded git restore of those two base files. The new worktree was then verified clean before source edits.",
+    "Source-level static reversal/count/diff verification is not Swift execution or a native test result.",
+    "The initial source-proof method counter matched only standalone func lines, omitting existing same-line @Test func methods. It failed before creating the immutable directory. The corrected source counter includes both original declaration styles; no product/test bytes changed and no Swift test ran."
+  ]
+}

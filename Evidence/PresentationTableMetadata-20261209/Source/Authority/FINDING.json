@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "owner": "/root/presentation_sdk",
+  "root": "/root",
+  "status": "READ_ONLY_GAP_IDENTIFIED_PROPOSAL_ONLY",
+  "title": "Expose the already-rendered original Table and child-only Col through existing component metadata",
+  "sourceCommit": "d78ad756534baa07a46c6b84e6f4c8f0922b96a2",
+  "observedRootHead": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "finding": "Table and Col are present in original/torah/native catalog lists, the original 0.18.9 schema and prompt, the shipping native Table mapping and the existing collections gallery example. Neither has a definition in the post-Tabs OpenUIComponentMetadata accessor. The existing gallery therefore displays metadata unavailable and cannot offer its onUseComponent design-reference action for these names. Studio's existing consumer already accepts exact versioned metadata and parent context.",
+  "authority": [
+    {
+      "task": "1221071215513385",
+      "sections": "B/E; W1/W3/W4/W5; acceptance table/list and implemented-component gallery",
+      "meaning": "Original source explicitly requests table/list rich capabilities and typed descriptors for the shared gallery/authoring workflow."
+    },
+    {
+      "task": "1221078484607767",
+      "sections": "Current description plus original consumer story 1221156422130766",
+      "meaning": "TableList, typed properties/availability and searchable native gallery are requested. The existing consumer retains a design reference and only explicit Continue enters the selected engine's original authoring path."
+    },
+    {
+      "task": "1221233946586333",
+      "sections": "A09/A11/A13/R1",
+      "meaning": "Canonical HanlinRichUI DataTable/Chart, existing catalog/adapter and original Studio own this work. No competing renderer or implied Snippet support."
+    },
+    {
+      "task": "1221071215513385",
+      "story": "1221154744329763",
+      "meaning": "The original accessor is descriptive metadata for reviewed bundle identities. It must not mutate catalog registration, serialized profiles, wire validation or execution authority."
+    }
+  ],
+  "exactOriginalContract": {
+    "package": "@openuidev/react-ui@0.18.9",
+    "Table": {
+      "source": "Table/index.tsx",
+      "signature": "Table(columns: Col[])",
+      "metadataProposal": "No resolved scalar properties; columns is the original list child slot. Original schema owns requiredness and Col topology."
+    },
+    "Col": {
+      "source": "Table/schema.ts and original-prompt.txt:67",
+      "signature": "Col(label: string, data: any, type?: \"string\" | \"number\" | \"action\")",
+      "metadataProposal": "Required label/data resolved properties, existing canonical .any for data, optional exact display-hint enum, label accessibility property, child-only parent context. Do not restrict data to a numeric/scalar array or represent it as a new row DTO."
+    },
+    "existingAny": "HanlinPlatformContracts/HanlinValue.swift already declares HanlinValueSchema.any; no contract enum/parser extension is needed.",
+    "originalMissingKeySemantics": "Retained installed zod4.6.7 source: $ZodAny is a pass-through with no optional marker; handlePropertyResult rejects a missing key for optin undefined. This is source interpretation, not execution.",
+    "actions": "Col.type == action is only the original display hint. Nested cell actions and bindings remain with the original evaluator/renderer. No new table action or binding is proposed.",
+    "localState": "Original React currentPage and native query/sort/pageIndex remain renderer-local. No model-writable selectedRow, search, page or sort property is added."
+  },
+  "proposedPaths": [
+    "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+    "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift"
+  ],
+  "proposedChange": "Add Table and Col descriptions using the existing definition helper, add only Col to childOnlyComponentNames, and append focused contract assertions in the original metadata suite. Proposed semantic references follow the existing family: hanlin.component.table@1 and hanlin.component.table-column@1; no matching current canonical Presentation source IDs were found. No catalog ID or version is added.",
+  "proposedOriginalTests": [
+    "Retain all post-Tabs seven methods/nine authored cases and all current 18 descriptions; update only exact aggregate expectations required by the two additions.",
+    "For original and torah, assert exact Table.columns list slot, Col child-only status, label/data requirements, .any data schema and exact optional string/number/action display hint.",
+    "Use original metadata validation APIs to cover representative null/scalar/array/rich resolved data without manufacturing execution or claiming native rendering parity.",
+    "Assert empty actions/bindings and no invented pagination/sort/query/selection state, while preserving all original resource tuples and catalog mapping."
+  ],
+  "profileAndEngineLimits": [
+    "ProfileResolver still intersects catalog targets with host/profile targets and host capabilities. Metadata cannot grant a target or capability.",
+    "Original A2UI Rich/Charts remains explicit hanlin.native-rich@1, Maps additionally @2, behind the existing app integration; standard/unassigned profiles retain original Basic/Media. This metadata change cannot activate those extensions.",
+    "Studio retains an OpenUI design reference and the user's selected engine. No automatic Expo/NativeScript conversion or TSX/Snippet support is asserted.",
+    "Schema says data:any and React asArray accepts a scalar/null; the native source explicitly projects array data. This proposal describes the original schema and does not claim or change cross-renderer scalar normalization."
+  ],
+  "preserve": [
+    "All 18 post-Tabs definition bodies/order",
+    "All four resource tuples and bundled assets",
+    "Original gallery/Studio code and actions",
+    "Original profile/catalog registration and resolver",
+    "Original native Table, projection, tests and row/cell identity",
+    "A2UI packet03 and every Mac control/admission"
+  ],
+  "ownership": {
+    "activeEdits": false,
+    "anticipatedOwner": "/root/presentation_sdk only after root approves the exact two-file scope",
+    "otherKnownLanes": "Source standalone SDK; Share separate Platform reader/runtime source. No overlapping writer reported in the existing coordination.",
+    "currentAuthority": "Read-only finding and proposed paths only."
+  },
+  "execution": {
+    "productEdits": 0,
+    "newTests": 0,
+    "testsRun": 0,
+    "SwiftCalls": 0,
+    "MacCalls": 0,
+    "packetWrites": 0,
+    "allocation": 0
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_398b5305d6804242860be10035358ff4/script.py\"],\"output\":\"Traceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_398b5305d6804242860be10035358ff4/script.py\\\", line 9, in <module>\\n    assert check.returncode==1,\\\"new branch must be absent\\\"\\n           ^^^^^^^^^^^^^^^^^^^\\nAssertionError: new branch must be absent\",\"duration\":0.32,\"returncode\":1,\"hub_request_id\":\"hreq_450090d894414e02\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_398b5305d6804242860be10035358ff4/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_398b5305d6804242860be10035358ff4/script.py\", line 9, in <module>\n    assert check.returncode==1,\"new branch must be absent\"\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError: new branch must be absent",
+    "duration": 0.32,
+    "returncode": 1,
+    "hub_request_id": "hreq_450090d894414e02"
+  },
+  "isError": false
+}
