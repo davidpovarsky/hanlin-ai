@@ -1,0 +1,503 @@
+{
+  "actualAttempts": [
+    {
+      "actualLimits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 2,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "cleanupScope": "Normal leader reap plus the saved later numeric PID absence and empty tmp directory only. No PID/start-time descendant sweep or host-wide clearance is inferred.",
+      "collectorSeconds": 1.08469175,
+      "decodedBytes": 659,
+      "jobID": "job_55e209c59a23",
+      "laterNumericPIDProbe": {
+        "exit": 1,
+        "stderr": "",
+        "stdout": ""
+      },
+      "normalLeaderReaped": true,
+      "outerSeconds": 1.300914125,
+      "profile": "npm",
+      "requests": 2,
+      "responseBytes": 1785,
+      "savedNumericPID": 23000,
+      "signals": [],
+      "sourceAndSpecUnchangedAsRecorded": true,
+      "sourceSHA256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79",
+      "specSHA256": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7",
+      "status": "ALL_2_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "stderrBytes": 0,
+      "stdoutJSONLRows": 3,
+      "summarySHA256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18",
+      "supervisorSeconds": 1.45,
+      "temporaryDirectoryEmptyAsRecorded": true,
+      "terminalEqualsDispatchIncludingEnvironment": true,
+      "terminalSHA256": "ed9b1f756711b6eb504b52d7b22a8c204bf34508d4bc0d9266f6241ac67fe4ac"
+    },
+    {
+      "actualLimits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 1,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "cleanupScope": "Normal leader reap plus the saved later numeric PID absence and empty tmp directory only. No PID/start-time descendant sweep or host-wide clearance is inferred.",
+      "collectorSeconds": 0.28876012500000003,
+      "decodedBytes": 14603,
+      "jobID": "job_1b3b7d99797f",
+      "laterNumericPIDProbe": {
+        "exit": 1,
+        "stderr": "",
+        "stdout": ""
+      },
+      "normalLeaderReaped": true,
+      "outerSeconds": 0.596401167,
+      "profile": "py3-pip",
+      "requests": 1,
+      "responseBytes": 19950,
+      "savedNumericPID": 23134,
+      "signals": [],
+      "sourceAndSpecUnchangedAsRecorded": true,
+      "sourceSHA256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb",
+      "specSHA256": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9",
+      "status": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "stderrBytes": 0,
+      "stdoutJSONLRows": 2,
+      "summarySHA256": "a70eb5767c25c929377d6f5ad2dfde84b237481e6c01b94644477a0cb864633c",
+      "supervisorSeconds": 0.76,
+      "temporaryDirectoryEmptyAsRecorded": true,
+      "terminalEqualsDispatchIncludingEnvironment": true,
+      "terminalSHA256": "c86388b71125826f38cf0fd7ac1720537cc6a8cc4e338527684e522d4983c7d2"
+    }
+  ],
+  "actualRows": [
+    {
+      "aportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "authenticationSHA256": "d7683b927c481096a4bfffb5d572f1cb013be754c00ffa9f046fbd595df4151f",
+      "bytes": 564,
+      "filename": "dont-check-for-last-version.patch",
+      "gitBlob": "69a9121013131b6e1b1508097165383ea88ccbaa",
+      "httpStatus": 200,
+      "origin": "npm",
+      "rawAPIBase64DecodeReplayed": false,
+      "recipeSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+      "requestDurationSeconds": 0.6262123749999999,
+      "requestNumber": 1,
+      "requestURL": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2Fdont-check-for-last-version.patch?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "responseBodyBytes": 1233,
+      "responseBodySHA256": "c1471b049a5f4ff166b58f571e528c8cc520fd0e955f75aaf29bf08f026db223",
+      "sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+      "sha512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3"
+    },
+    {
+      "aportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "authenticationSHA256": "773397bd7cbf10d0da84c87fbf40c9707ff1eca9638d40f051bde87bc815d52c",
+      "bytes": 95,
+      "filename": "npmrc",
+      "gitBlob": "31d30af64a31937eecdf62edcb8594ee73864189",
+      "httpStatus": 200,
+      "origin": "npm",
+      "rawAPIBase64DecodeReplayed": false,
+      "recipeSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+      "requestDurationSeconds": 0.318825833,
+      "requestNumber": 2,
+      "requestURL": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2Fnpmrc?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "responseBodyBytes": 552,
+      "responseBodySHA256": "d71aa48f16cd06eef8280cbeb03bdf1b407c700e90a3bda26d389a5ea59516d8",
+      "sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433",
+      "sha512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4"
+    },
+    {
+      "aportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "authenticationSHA256": "e86d7ecf10b385a64970d69814c0ea459a2a0d4e7996bf9afd70a565881a43f8",
+      "bytes": 14603,
+      "filename": "certifi-cacert-2026.10.23.patch",
+      "gitBlob": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+      "httpStatus": 200,
+      "origin": "py3-pip",
+      "rawAPIBase64DecodeReplayed": false,
+      "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+      "requestDurationSeconds": 0.15492174999999997,
+      "requestNumber": 1,
+      "requestURL": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpy3-pip%2Fcertifi-cacert-2026.10.23.patch?ref=f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "responseBodyBytes": 19950,
+      "responseBodySHA256": "dc6decb088fa78c0f0aaf6c6a383d18559ed984fcd78a8e8a0d35a38707ea9a3",
+      "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+      "sha512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4"
+    }
+  ],
+  "blockingFindings": [],
+  "byteIdentityQualification": {
+    "apiLastCommitMeaning": "last_commit_id is preserved API file-history metadata; the actual requested ref and commit_id match the pinned aports commit.",
+    "attestation": "Official HTTPS API byte/ref/content/Git-object custody plus original recipe checksum; no signed source attestation, binary reproduction or source-to-binary correspondence is claimed.",
+    "fieldsCrossMatched": [
+      "specification URL/path/filename/original recipe SHA512",
+      "pinned aports ref and commit_id",
+      "raw API response SHA256 and byte count",
+      "response metadata and safe identity headers",
+      "API content_sha256, size and blob_id",
+      "retained decoded text SHA256/SHA512 and Git blob",
+      "original authentication receipt",
+      "summary row and stdout cumulative counters",
+      "current ledger row and original unresolved recipe row"
+    ],
+    "inheritedOriginalDecode": "The original collector's decoded-source evidence is retained. The reviewer cross-matches its bytes/hashes and saved API metadata without replaying raw API base64 decoding."
+  },
+  "cleanup": {
+    "arbitraryDescendantOrHostClearance": false,
+    "numericPIDProbeReplayed": false,
+    "pidStartTimeDescendantSweepClaimed": false,
+    "reviewerCleanupOrProcessOperation": false,
+    "rootAcceptedForSerialNextDecisionIsProductAcceptance": false,
+    "scope": "Both saved operations have normal owned-leader reap, an empty temporary directory and one later numeric PID probe with exit 1 and empty stdout/stderr. No signal is recorded."
+  },
+  "conclusion": "The two saved serial collector operations support exactly three additional original local source-input custody rows: two npm files and one py3-pip patch. Their retained API, Git-object, SHA256 and original recipe SHA512 identities agree. The immutable result advances referenced literal-row custody from 114 to 117 of 266, with 149 unresolved; it does not establish complete corresponding source or product/legal/security acceptance.",
+  "coverage": {
+    "G0Approved": false,
+    "allThreeDistinctAndPreviouslyUnreferenced": true,
+    "archiveFilenameHintsStillWithoutCustody": 32,
+    "correspondingSourceComplete": false,
+    "distributionAllowed": false,
+    "excludedArchives": [
+      {
+        "archivePayloadOpened": false,
+        "archiveRequestPrepared": false,
+        "declaredSHA512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5",
+        "filename": "npm-12.2.3.tgz",
+        "originPackage": "npm",
+        "originalSourceFirstLine": "source=\"https://registry.npmjs.org/npm/-/npm-$pkgver.tgz",
+        "referencedCustodyEstablished": false
+      },
+      {
+        "archivePayloadOpened": false,
+        "archiveRequestPrepared": false,
+        "declaredSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+        "filename": "pip-26.2.1.tar.gz",
+        "originPackage": "py3-pip",
+        "originalSourceFirstLine": "source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz",
+        "referencedCustodyEstablished": false
+      }
+    ],
+    "fullNoticeInventory": false,
+    "legalClearance": false,
+    "newDistinctRows": 3,
+    "nowReferenced": 117,
+    "originalFrozenRowsWithReferencedCustody": 76,
+    "originalFrozenTotalRows": 266,
+    "originalLedger": {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b",
+      "unchanged": true
+    },
+    "packageScope": {
+      "npm": {
+        "missingArchiveRows": 1,
+        "total": 3,
+        "withReferencedCustody": 2
+      },
+      "py3-pip": {
+        "missingArchiveRows": 1,
+        "total": 2,
+        "withReferencedCustody": 1
+      }
+    },
+    "precedingDelta": {
+      "bytes": 13194,
+      "gitBlobID": "f615c9cde2290b02e49305c8e0b33254613fc275",
+      "gitCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/ledger-delta.json",
+      "sha256": "fc738e1bc54a16c51f1e5ca199e21c80a6e93b0346793e822120978beaf1137b"
+    },
+    "previouslyReferenced": 114,
+    "priorFullCustodyBinding": {
+      "bytes": 16931,
+      "gitBlobID": "8d99ac14c1d00243836e546047003b9a05c6275a",
+      "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+      "path": "docs/runtime/linux/npm-pip-local-source-20261209/cumulative-custody-binding.json",
+      "sha256": "7cb3f76b320be72ccfa10f5f50149216215e1af99006d5796117f976f4290e1c"
+    },
+    "productAcceptance": false,
+    "securityClearance": false,
+    "sourceToBinaryCorrespondence": false,
+    "targetSelectedBuildInputCompleteness": false,
+    "type": "Exact literal recipe-checksum row custody, not package count or full corresponding-source coverage",
+    "unresolved": 149
+  },
+  "cumulativeSetReconciliation": {
+    "added": 3,
+    "after": 117,
+    "allNewRowsUniqueAndPreviouslyUnreferenced": true,
+    "archiveFilenameHintsWithoutCustody": 32,
+    "before": 114,
+    "correspondingSourceCompleteness": false,
+    "excludedArchives": [
+      {
+        "archivePayloadOpened": false,
+        "archiveRequestPrepared": false,
+        "declaredSHA512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5",
+        "filename": "npm-12.2.3.tgz",
+        "originPackage": "npm",
+        "originalSourceFirstLine": "source=\"https://registry.npmjs.org/npm/-/npm-$pkgver.tgz",
+        "referencedCustodyEstablished": false
+      },
+      {
+        "archivePayloadOpened": false,
+        "archiveRequestPrepared": false,
+        "declaredSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+        "filename": "pip-26.2.1.tar.gz",
+        "originPackage": "py3-pip",
+        "originalSourceFirstLine": "source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz",
+        "referencedCustodyEstablished": false
+      }
+    ],
+    "missingAfter": 149,
+    "originalCustodyStatusCounts": {
+      "HISTORICAL_MANIFEST_REPRESENTATION_INHERITED_NOT_REHASHED": 44,
+      "HISTORICAL_VENDOR_PATCH_RECEIPT_INHERITED_NOT_REHASHED": 1,
+      "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE": 190,
+      "UNIT2_AUTHENTICATED_SOURCE_RECEIPT_INHERITED": 30,
+      "UNIT3_PRIVATE_ARCHIVE_AUTHENTICATION_INHERITED": 1
+    },
+    "originalLiteralRows": 266,
+    "originalReferenced": 76,
+    "savedPriorChain": [
+      {
+        "added": 1,
+        "after": 77,
+        "before": 76,
+        "referenceSHA256": "4227a5f964fa0069e3798450bf9be3e663210210c42f50e23f84a87dde36d039"
+      },
+      {
+        "added": 1,
+        "after": 78,
+        "before": 77,
+        "referenceSHA256": "0e5eec608a0860d43cbcf68f081070ed5408082999350c67683f75f1d3040b1f"
+      },
+      {
+        "added": 14,
+        "after": 92,
+        "before": 78,
+        "referenceSHA256": "90f7434b7e15b75411fda39577e8b12ed4e91223957966c605cd67ccc6ec647b"
+      },
+      {
+        "added": 1,
+        "after": 93,
+        "before": 92,
+        "referenceSHA256": "da57744376c892e9cd98a45eaccd503a8209b020f4c7507a6b607bf62853b37d"
+      },
+      {
+        "added": 4,
+        "after": 97,
+        "before": 93,
+        "referenceSHA256": "89a179220a1cd4ef41dedf421c89d57d557ac3e0727634df48e9c940530f1dca"
+      },
+      {
+        "added": 9,
+        "after": 106,
+        "before": 97,
+        "referenceSHA256": "f03bded1aac06391af2bad4307bf8cb9f6dd67b84f059601e76cd793e6c3950c"
+      },
+      {
+        "added": 8,
+        "after": 114,
+        "before": 106,
+        "referenceSHA256": "fc738e1bc54a16c51f1e5ca199e21c80a6e93b0346793e822120978beaf1137b"
+      }
+    ]
+  },
+  "disposition": "RETAINED_EXECUTION_EVIDENCE_CONSISTENT",
+  "executionInterpretation": {
+    "activeAndOuterBounds": "Original work/closeout bounds are 570 + 30 seconds; each original outer is 600 seconds with 10/5-second termination/kill grace. Saved Sentinel timeout is 660 seconds. These remain separate bounds.",
+    "alternateRequests": 0,
+    "automaticRetries": 0,
+    "collectorRequests": 3,
+    "decodedBytes": 15262,
+    "environment": "Retained dispatch maps are explicit and contain no credentials. Request records say no authorization/cookies, no redirects and no retries. This review does not inspect a live environment.",
+    "http200Responses": 3,
+    "ownershipScope": "The root authorization selects npm then pip once. The saved npm normal completion and later closeout precede the pip dispatch; each uses its own output root and temporary directory.",
+    "perRequestBounds": "Each request has a 20-second deadline; each response is capped at 2 MiB and each decoded file at 1 MiB. Aggregate caps are 16 MiB response, 8 MiB decoded and 64 MiB owned per profile. Recorded current response/decoded sizes and durations are within those caps.",
+    "rawAPIResponseBytes": 21735,
+    "stdout": "npm has two progress JSONL records and one final record; pip has one progress record and one final record. Both final rows bind the exact original summary hashes.",
+    "successfulProfiles": 2,
+    "terminal": "Both saved Sentinel outputs decode exactly to their dispatch-result records, including the explicit environment. Exit zero, succeeded, null error and untruncated outputs agree with the summaries.",
+    "timingsAreRuntimeBenchmark": false,
+    "versionedIdentity": "Both actual dispatches and captured markers bind the frozen a69f source, their distinct reviewed specifications and the attributed source-review hash."
+  },
+  "frozenEvidence": {
+    "allManifestFilesAndGitBlobsMatch": true,
+    "canonicalRootCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+    "closure": {
+      "bytes": 8630,
+      "path": "closure.json",
+      "sha256": "55798c50c223cdf805b4221a58816e408c1f8706c9807113d9332fb5b539d638"
+    },
+    "currentWorktreeHeadAssumed": false,
+    "exactBytesIncludingManifest": 162129,
+    "exactFilesIncludingManifest": 43,
+    "executedSourceCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+    "ledger": {
+      "bytes": 6661,
+      "path": "ledger-delta.json",
+      "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+    },
+    "manifest": {
+      "bytes": 7746,
+      "path": "manifest.json",
+      "sha256": "4a98a19b3260a526a2bc936f396469092bbb12c3690b6695c1198ce3e3e41769"
+    },
+    "manifestPayloadBytes": 154383,
+    "manifestPayloadFiles": 42,
+    "prefix": "docs/runtime/linux/npm-pip-local-results-20261209",
+    "repository": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+    "resultCommit": "872973f39cd81e480f87a6a770c5476479fd3a4f",
+    "sourceAndResultPrefixesRewritten": false
+  },
+  "limitations": [
+    "Only three declared local files are added: dont-check-for-last-version.patch, npmrc and certifi-cacert-2026.10.23.patch.",
+    "npm-12.2.3.tgz and pip-26.2.1.tar.gz remain explicitly uncollected by these operations.",
+    "117/266 is finite recipe-row custody accounting. It leaves 149 unresolved rows and 32 archive filename hints without custody; it is not full corresponding-source, build-input or notice completeness.",
+    "Original source-review conclusions and prior source-custody evidence are reused with their pinned identities, not recreated or promoted to binary or security acceptance.",
+    "No patch or certificate contents were applied or semantically evaluated; no package/runtime/security behavior was exercised by this review.",
+    "Saved cleanup is numeric-PID/normal-leader/tmp evidence, not complete descendant or host-wide absence.",
+    "The measured durations are custody-operation evidence, not runtime performance results.",
+    "Root alone owns canonical retention, replication and publication."
+  ],
+  "readerHistory": {
+    "currentIndependentReconciliationPassed": true,
+    "currentOwnerFirstClosureReaderPassed": true,
+    "currentOwnerReaderFailure": null,
+    "historicalEightInput640Vs660Failure": "The previous eight-input closure's original failed 640-second assumption is preserved only by its canonical reference. It is not a failure or retry of either current operation.",
+    "historicalReaderFailureReference": {
+      "bytes": 2154,
+      "gitBlobID": "6de877fcd512d66da7f8b4ffe8cb92529a9e4d50",
+      "gitCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/analysis/schema-reading-observation.json",
+      "sha256": "947d0517139d7f7cc46e91a7e4a02ba28ccfc372913bade9edbcdf534d98f7b0"
+    },
+    "originalSourceReviewNotRunFieldsPreserved": "The immutable source/specification preparation still says NOT_REQUESTED/PREPARED_NOT_REQUESTED. Actual custody is established only by these additive result records.",
+    "sourceOrResultReceiptsNormalized": false
+  },
+  "referenceReuse": {
+    "canonicalOriginalIdentityChecks": "Existing collector/specification/dispatcher/source-review Git blob and SHA identities were checked against saved capture manifests and dispatch records. Their source behavior was not audited again.",
+    "canonicalOriginalsRecopiedAsNewResult": false,
+    "canonicalPayloadReferences": 8,
+    "canonicalUniquePayloadBlobs": 7,
+    "captureManifestPayloads": 23,
+    "copyMapCountIncludingRetentionReader": 34,
+    "privateCustody": {
+      "bytes": 12618,
+      "path": "/Users/m1/builds/hanlin-linux-npm-pip-local-results-ff770f81/private-custody.json",
+      "privateRawRootRestattedByReviewer": false,
+      "scope": "The existing private-custody path/hash is referenced; the review directly verifies the immutable public text/Git copies and their canonical references.",
+      "sha256": "32a72463c6428a8c1dd142807fab0e9a8d5698ccd3332050e192ecf97b70cff5"
+    },
+    "publicRawTextCopies": 33,
+    "retentionReaderIsOriginalCollection": false
+  },
+  "retainedAtUTC": "2026-12-09T02:23:06.455483+00:00",
+  "retention": {
+    "laterRetention": "Observation/reader retention timestamps are separate from the saved original collection and terminal times.",
+    "manifestPath": "/Users/m1/builds/hanlin-linux-npm-pip-result-review-ff770f81/closed/manifest.json",
+    "relativeLayout": "closed report/manifest; ../observations; ../readers",
+    "reportPath": "/Users/m1/builds/hanlin-linux-npm-pip-result-review-ff770f81/closed/npm-pip-local-result-review.json",
+    "reviewRoot": "/Users/m1/builds/hanlin-linux-npm-pip-result-review-ff770f81",
+    "rootOwnsCanonicalPeerRetention": true,
+    "sourceOwnerRecordsUnchanged": true
+  },
+  "reviewObservations": [
+    {
+      "bytes": 31679,
+      "path": "/Users/m1/builds/hanlin-linux-npm-pip-result-review-ff770f81/observations/01-frozen-result-overview.json",
+      "sha256": "7c6c2ddd9e4b2b4df8cd26a33a00b4a7d0d4cd77e57a020359924f4c3f7eaf6d"
+    },
+    {
+      "bytes": 144230,
+      "path": "/Users/m1/builds/hanlin-linux-npm-pip-result-review-ff770f81/observations/02-frozen-payload-record-map.json",
+      "sha256": "ba02efce00433b05c0ae079723ed1e71eab77069839ba497608f941fec3cbbd4"
+    },
+    {
+      "bytes": 761938,
+      "path": "/Users/m1/builds/hanlin-linux-npm-pip-result-review-ff770f81/observations/03-canonical-and-ledger-reference-records.json",
+      "sha256": "7511d1c4dff13e87e8c5342b405c2fae91570aecfb9199d2a5e0a44b361db588"
+    },
+    {
+      "bytes": 40110,
+      "path": "/Users/m1/builds/hanlin-linux-npm-pip-result-review-ff770f81/observations/04-record-schema-and-exact-row-observation.json",
+      "sha256": "e04642e0b23fb6c91ceb533f2b0163a6f300329ed7c25988ed09bf243a8e6f68"
+    },
+    {
+      "bytes": 12596,
+      "path": "/Users/m1/builds/hanlin-linux-npm-pip-result-review-ff770f81/observations/05-independent-result-reconciliation.json",
+      "sha256": "21f956339680ad0f6b56926379c430e604d47697914b7d561aa63c9cf4110d04"
+    }
+  ],
+  "reviewer": {
+    "agent": "/root/quality_upstream",
+    "attribution": "Independent retained-record review; not a cryptographic signature, original source audit or new collection",
+    "parent": "/root"
+  },
+  "schema": 1,
+  "scope": {
+    "notPerformed": [
+      "Original collector import or execution",
+      "Network request, API retrieval or signature verification",
+      "Original source/patch behavior audit or evaluation",
+      "Source archive read, hash, parse, download or install",
+      "Live job/process/device/native/runtime query or test",
+      "Repeated original source-review analysis",
+      "Patch application, certificate trust change, security behavior or reproducer",
+      "Historical receipt or ledger rewrite"
+    ],
+    "operationsPerformed": [
+      "Read bounded fixed immutable Git text blobs and retain their original byte identities.",
+      "Parse saved JSON and JSONL records and cross-match exact fields.",
+      "Hash retained decoded text for SHA256, Git-blob and recipe-SHA512 custody without evaluating its contents.",
+      "Reconcile the three current rows against the frozen original ledger and saved prior cumulative set.",
+      "Write this attributed result review with original observations and reader sources."
+    ],
+    "originalSourceReview": {
+      "bytes": 17015,
+      "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+      "gitBlobID": "60881087f6bf9634043df1132fe4451d9bdb9e06",
+      "gitCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+      "independentStaticAuditRepeated": false,
+      "path": "docs/runtime/linux/npm-pip-local-source-20261209/source-review/closed/npm-pip-local-source-review.json",
+      "sha256": "616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da"
+    },
+    "rawAPIBase64DecodeReplayed": false,
+    "requested": "Review the frozen actual npm/pip result, exact rows, retained terminal/stdout/capture/source/spec/cleanup bindings, and additive ledger using saved text only."
+  },
+  "serialOrder": [
+    {
+      "closeout": "2026-12-09T02:08:32.147696+00:00",
+      "finish": "2026-12-09T02:08:01.356619+00:00",
+      "profile": "npm",
+      "start": "2026-12-09T02:08:00.055550+00:00"
+    },
+    {
+      "closeout": "2026-12-09T02:08:52.751415+00:00",
+      "finish": "2026-12-09T02:08:38.900647+00:00",
+      "profile": "py3-pip",
+      "start": "2026-12-09T02:08:38.304299+00:00"
+    }
+  ],
+  "title": "Independent retained-record review of three original npm/pip local source inputs"
+}

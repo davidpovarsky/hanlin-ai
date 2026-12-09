@@ -1,0 +1,45 @@
+{
+  "collectorOrOperationReplayed": false,
+  "currentReaderOnlyFailure": null,
+  "currentSentinelMarginSeconds": 660,
+  "firstClosureReaderAttemptPassed": true,
+  "historicalReaderFailureReattributedToCurrentOperation": false,
+  "initialSavedRecordSchemaReadPassed": true,
+  "laterNumericPIDProbeRequired": {
+    "exit": 1,
+    "stderr": "",
+    "stdout": ""
+  },
+  "legacyCloseoutBooleanFieldsAssumed": false,
+  "liveProcessQueryPerformed": false,
+  "newRootCloseoutFieldsBound": [
+    "acceptedForSerialNextDecision",
+    "arbitraryDescendantClearanceClaimed",
+    "authenticatedInputs",
+    "captureManifestSHA256",
+    "capturePayloadsVerified",
+    "closedUTC",
+    "collectorSeconds",
+    "decodedBytes",
+    "dispatchSHA256",
+    "jobID",
+    "laterNumericPIDProbe",
+    "normalLeaderReaped",
+    "profile",
+    "responseBytes",
+    "savedPID",
+    "sourceAndSpecUnchanged",
+    "summarySHA256",
+    "terminalSHA256",
+    "tmpEmpty"
+  ],
+  "priorEightReaderHistoryPreservedByReference": {
+    "bytes": 2154,
+    "gitBlobID": "6de877fcd512d66da7f8b4ffe8cb92529a9e4d50",
+    "gitCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+    "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/analysis/schema-reading-observation.json",
+    "sha256": "947d0517139d7f7cc46e91a7e4a02ba28ccfc372913bade9edbcdf534d98f7b0"
+  },
+  "schema": 1,
+  "serialAdmissionIsProductAcceptance": false
+}
