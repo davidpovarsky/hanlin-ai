@@ -13,9 +13,17 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
     }
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        ReadbackView(swiftUICategory: categoryName)
+        ReadbackView(swiftUICategory: categoryName,
+                     swiftUIReduceMotion: reduceMotion,
+                     swiftUIReduceTransparency: reduceTransparency,
+                     swiftUIVoiceOver: voiceOver,
+                     swiftUIColorScheme: colorScheme == .dark ? "dark" : "light")
             .frame(width: 1, height: 1)
             .allowsHitTesting(false)
             .accessibilityHidden(false)
@@ -41,20 +49,32 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
 
     private struct ReadbackView: UIViewRepresentable {
         let swiftUICategory: String
+        let swiftUIReduceMotion: Bool
+        let swiftUIReduceTransparency: Bool
+        let swiftUIVoiceOver: Bool
+        let swiftUIColorScheme: String
 
         func makeUIView(context: Context) -> ReadbackUIView {
             let view = ReadbackUIView()
-            view.swiftUICategory = swiftUICategory
+            updateUIView(view, context: context)
             return view
         }
 
         func updateUIView(_ uiView: ReadbackUIView, context: Context) {
             uiView.swiftUICategory = swiftUICategory
+            uiView.swiftUIReduceMotion = swiftUIReduceMotion
+            uiView.swiftUIReduceTransparency = swiftUIReduceTransparency
+            uiView.swiftUIVoiceOver = swiftUIVoiceOver
+            uiView.swiftUIColorScheme = swiftUIColorScheme
         }
     }
 
     private final class ReadbackUIView: UIView {
         var swiftUICategory = "unknown"
+        var swiftUIReduceMotion = false
+        var swiftUIReduceTransparency = false
+        var swiftUIVoiceOver = false
+        var swiftUIColorScheme = "unknown"
 
         init() {
             super.init(frame: .zero)
@@ -107,6 +127,7 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
                     let frame = screenFrame(of: editor, in: window)
                     var fields: [String: Any] = [
                         "identifier": editor.accessibilityIdentifier ?? "",
+                        "identity": String(describing: ObjectIdentifier(editor)),
                         "frame": rectangle(frame),
                         "visibleFrame": rectangle(visibleFrame),
                         "category": editor.traitCollection.preferredContentSizeCategory.rawValue,
@@ -132,6 +153,17 @@ struct HanlinDynamicTypeAcceptanceProbe: View {
                     "swiftUICategory": swiftUICategory,
                     "interfaceOrientation": window.windowScene?.effectiveGeometry.interfaceOrientation.rawValue ?? UIInterfaceOrientation.unknown.rawValue,
                     "windowCategory": window.traitCollection.preferredContentSizeCategory.rawValue,
+                    "accessibility": [
+                        "systemReduceMotion": UIAccessibility.isReduceMotionEnabled,
+                        "systemReduceTransparency": UIAccessibility.isReduceTransparencyEnabled,
+                        "systemVoiceOver": UIAccessibility.isVoiceOverRunning,
+                        "swiftUIReduceMotion": swiftUIReduceMotion,
+                        "swiftUIReduceTransparency": swiftUIReduceTransparency,
+                        "swiftUIVoiceOver": swiftUIVoiceOver,
+                        "swiftUIColorScheme": swiftUIColorScheme,
+                        "windowColorScheme": window.traitCollection.userInterfaceStyle == .dark ? "dark"
+                            : window.traitCollection.userInterfaceStyle == .light ? "light" : "unspecified"
+                    ],
                     "windowFrame": rectangle(screenFrame(of: window, in: window)),
                     "keyboardFrame": rectangle(keyboardFrame),
                     "editors": editors

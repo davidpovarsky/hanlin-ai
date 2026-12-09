@@ -12,6 +12,8 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
     private var savedEnvironment: [String: String] = [:]
     private var savedOrientation: UIDeviceOrientation = .unknown
     private var draftToRestore: String?
+    private var systemMotionBaseline: SystemAccessibilityReadback?
+    private var settingsWasNotRunning: Bool?
 
     @MainActor
     override func setUp() async throws {
@@ -22,6 +24,22 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
 
     @MainActor
     override func tearDown() async throws {
+        // Restore the real OS preference even when a configure/layout assertion
+        // failed. A failed restoration remains a failed test after app cleanup.
+        var restorationError: Error?
+        if let baseline = systemMotionBaseline {
+            do {
+                try setSystemReduceMotion(baseline.systemReduceMotion)
+                let restored = try observedSystemMotion(baseline.systemReduceMotion, preserving: baseline)
+                attach(restored, name: "Restored actual system accessibility and appearance")
+            } catch {
+                restorationError = error
+                attachRawRuntime(name: "Failed system accessibility restoration")
+            }
+            if settingsWasNotRunning == true {
+                XCUIApplication(bundleIdentifier: "com.apple.Preferences").terminate()
+            }
+        }
         if app.state == .runningForeground {
             capture("Final Dynamic Type application screen")
             attachRawRuntime(name: "Final actual Dynamic Type readback")
@@ -41,6 +59,7 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
         if savedOrientation != .unknown {
             XCUIDevice.shared.orientation = savedOrientation
         }
+        if let restorationError { throw restorationError }
     }
 
     func testEnglishObservedLargeTextKeyboardAndRotationPreserveDraft() throws {
@@ -49,6 +68,184 @@ final class HanlinDynamicTypeAcceptanceUITests: XCTestCase {
 
     func testHebrewObservedLargeTextKeyboardAndRotationPreserveDraft() throws {
         try exercise(language: "he", locale: "he_IL")
+    }
+
+    func testEnglishObservedSystemReduceMotionPreservesOriginalComposer() throws {
+        try exerciseSystemReduceMotion(language: "en", locale: "en_US")
+    }
+
+    func testHebrewObservedSystemReduceMotionPreservesOriginalComposer() throws {
+        try exerciseSystemReduceMotion(language: "he", locale: "he_IL")
+    }
+
+    private func exerciseSystemReduceMotion(language: String, locale: String) throws {
+        let cohort = try XCTUnwrap(ProcessInfo.processInfo.environment["HANLIN_SIM_ACCEPTANCE_LOCALE"])
+        try XCTSkipIf(cohort != language, "This fixed-language scenario requires the \(language) cohort.")
+        app.launchArguments = argumentsWithoutOwnedPreferences() + ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+        app.launchEnvironment = savedEnvironment
+        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
+        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
+        app.launchEnvironment["HANLIN_DOCK_ACCEPTANCE_FIXTURES"] = "1"
+        app.launchEnvironment["HANLIN_LIVE_GEMINI_ACCEPTANCE"] = "0"
+        app.launchEnvironment["HANLIN_DYNAMIC_TYPE_ACCEPTANCE_PROBE"] = "1"
+        app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
+        app.launch()
+
+        let input = HanlinSidebarAcceptanceNavigation(app: app).openSeededConversation()
+        let initial = try observedSystemMotion(nil)
+        let initialEditor = try XCTUnwrap(correlatedEditor(in: initial, input: input))
+        systemMotionBaseline = initial.accessibility
+        let originalDraft = initialEditor.isPlaceholder ? "" : try XCTUnwrap(input.value as? String)
+        draftToRestore = originalDraft
+        let draft = "Actual system motion — שלום \(UUID().uuidString)"
+        try replaceDraft(draft, in: input)
+        attach(initial, name: "\(language)-original-system-accessibility-and-appearance")
+
+        // Exercise both actual states and the live return to ordinary motion.
+        // No accessibility preference/environment is supplied to the app.
+        // Shimmer pixels and spoken VoiceOver remain separate acceptance gates.
+        for (index, enabled) in [false, true, false].enumerated() {
+            try setSystemReduceMotion(enabled)
+            let observed = try observedSystemMotion(enabled, preserving: initial.accessibility)
+            let editor = try XCTUnwrap(correlatedEditor(in: observed, input: input))
+            XCTAssertEqual(editor.identity, initialEditor.identity, "The original native editor must stay mounted.")
+            XCTAssertEqual(editor.category, initialEditor.category)
+            XCTAssertEqual(editor.fontPointSize, initialEditor.fontPointSize)
+            XCTAssertEqual(input.value as? String, draft)
+
+            let launcher = app.buttons["hanlin-composer-general-menu"].firstMatch
+            waitUntilReachable(launcher)
+            launcher.tap()
+            let panel = app.descendants(matching: .any)["morphing-action-panel"].firstMatch
+            waitUntilReachable(panel)
+            let panelRuntime = try observedSystemMotion(enabled, preserving: initial.accessibility)
+            assertInside(panel.frame, window: panelRuntime.windowFrame.rect, name: "Original system-motion panel")
+            XCTAssertEqual(input.value as? String, draft)
+            attach(panelRuntime, name: "\(language)-system-motion-\(index)-\(enabled)-panel-runtime")
+            capture("\(language)-system-motion-\(index)-\(enabled)-original-panel")
+
+            let close = app.buttons["composer-toolbar-close"].firstMatch
+            waitUntilReachable(close)
+            close.tap()
+            XCTAssertTrue(panel.waitForNonExistence(timeout: 10))
+            let closed = try observedSystemMotion(enabled, preserving: initial.accessibility)
+            XCTAssertEqual(try XCTUnwrap(correlatedEditor(in: closed, input: input)).identity, initialEditor.identity)
+            XCTAssertEqual(input.value as? String, draft)
+            capture("\(language)-system-motion-\(index)-\(enabled)-original-composer")
+        }
+        try replaceDraft(originalDraft, in: input)
+        draftToRestore = nil
+        // tearDown always configures and verifies the actual initial OS state,
+        // including when that state was already Reduce Motion enabled.
+    }
+
+    private func observedSystemMotion(_ enabled: Bool?, preserving baseline: SystemAccessibilityReadback? = nil) throws -> RuntimeReadback {
+        var result: RuntimeReadback?
+        let observed = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            guard let runtime = self.runtime(), runtime.status == "ready" else { return false }
+            let state = runtime.accessibility
+            guard state.systemReduceMotion == state.swiftUIReduceMotion,
+                  state.systemReduceTransparency == state.swiftUIReduceTransparency,
+                  state.systemVoiceOver == state.swiftUIVoiceOver,
+                  state.systemReduceMotion == UIAccessibility.isReduceMotionEnabled,
+                  state.systemReduceTransparency == UIAccessibility.isReduceTransparencyEnabled,
+                  state.systemVoiceOver == UIAccessibility.isVoiceOverRunning,
+                  ["light", "dark"].contains(state.windowColorScheme),
+                  state.swiftUIColorScheme == state.windowColorScheme else { return false }
+            if let enabled, state.systemReduceMotion != enabled { return false }
+            if let baseline {
+                guard state.systemReduceTransparency == baseline.systemReduceTransparency,
+                      state.systemVoiceOver == baseline.systemVoiceOver,
+                      state.swiftUIColorScheme == baseline.swiftUIColorScheme,
+                      state.windowColorScheme == baseline.windowColorScheme else { return false }
+            }
+            result = runtime
+            return true
+        }, object: app)
+        guard XCTWaiter.wait(for: [observed], timeout: 15) == .completed, let result else {
+            attachRawRuntime(name: "Unmatched actual system accessibility and appearance")
+            throw systemMotionFailure("Actual UIKit, mounted SwiftUI and unchanged host appearance did not agree.")
+        }
+        return result
+    }
+
+    private func setSystemReduceMotion(_ enabled: Bool) throws {
+        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        if settingsWasNotRunning == nil { settingsWasNotRunning = settings.state == .notRunning }
+        settings.activate()
+        defer { app.activate() }
+        // Original observed Settings identifiers from FINAL01 OSSETUP02/03;
+        // the English labels are the original MotionUI helper's fallback.
+        let switchMatch = NSPredicate(format: "identifier == %@ OR label == %@", "REDUCE_MOTION", "Reduce Motion")
+        let toggle = settings.switches.matching(switchMatch).firstMatch
+        if !toggle.waitForExistence(timeout: 2) {
+            let identified = settings.buttons["com.apple.settings.accessibility"].firstMatch
+            let labeled = settings.staticTexts["Accessibility"].firstMatch
+            for _ in 0..<6 {
+                if (identified.exists && identified.isHittable) || (labeled.exists && labeled.isHittable) { break }
+                if settings.tables.firstMatch.exists { settings.tables.firstMatch.swipeUp() }
+                else { settings.swipeUp() }
+            }
+            let accessibility = identified.exists && identified.isHittable ? identified : labeled
+            guard accessibility.exists && accessibility.isHittable else {
+                attachSystemSettings(settings, name: "Missing original Accessibility control")
+                throw systemMotionFailure("The original Settings Accessibility control was not reachable.")
+            }
+            accessibility.tap()
+            let identifiedMotion = settings.buttons["MOTION_TITLE"].firstMatch
+            let labeledMotion = settings.staticTexts["Motion"].firstMatch
+            let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                (identifiedMotion.exists && identifiedMotion.isHittable) || (labeledMotion.exists && labeledMotion.isHittable)
+            }, object: settings)
+            guard XCTWaiter.wait(for: [ready], timeout: 5) == .completed else {
+                throw systemMotionFailure("The original Settings Motion subsection was not reachable.")
+            }
+            (identifiedMotion.exists && identifiedMotion.isHittable ? identifiedMotion : labeledMotion).tap()
+        }
+        guard toggle.waitForExistence(timeout: 5), let initial = toggle.value as? String,
+              initial == "0" || initial == "1" else {
+            attachSystemSettings(settings, name: "Missing original Reduce Motion switch")
+            throw systemMotionFailure("Reduce Motion did not expose its real native 0/1 value.")
+        }
+        let expected = enabled ? "1" : "0"
+        attachSystemSettings(settings, name: "Actual Reduce Motion before request \(expected)")
+        if initial != expected {
+            let frame = toggle.frame
+            guard toggle.isHittable, frame.width.isFinite, frame.height.isFinite,
+                  frame.width > 0, frame.height > 0 else {
+                throw systemMotionFailure("The original Reduce Motion switch has no hittable frame.")
+            }
+            // The accepted original MotionUI route targets the trailing control,
+            // not the center of Settings' accessibility row. One tap only; the
+            // earlier FINAL01 unchanged-value failures must never become PASS.
+            let inset = min(frame.height, frame.width / 2)
+            toggle.coordinate(withNormalizedOffset: CGVector(dx: 1, dy: 0.5))
+                .withOffset(CGVector(dx: -inset, dy: 0)).tap()
+        }
+        let changed = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            toggle.value as? String == expected && UIAccessibility.isReduceMotionEnabled == enabled
+        }, object: toggle)
+        let outcome = XCTWaiter.wait(for: [changed], timeout: 10)
+        attachSystemSettings(settings, name: "Actual Reduce Motion after request \(expected)")
+        guard outcome == .completed else {
+            throw systemMotionFailure("Settings did not reach \(expected); actual value \(String(describing: toggle.value)), actual UIKit \(UIAccessibility.isReduceMotionEnabled).")
+        }
+    }
+
+    private func attachSystemSettings(_ settings: XCUIApplication, name: String) {
+        let hierarchy = XCTAttachment(string: settings.debugDescription)
+        hierarchy.name = name + " hierarchy"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+        let screenshot = XCTAttachment(screenshot: settings.screenshot())
+        screenshot.name = name
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+
+    private func systemMotionFailure(_ message: String) -> NSError {
+        NSError(domain: "HanlinSystemMotionAcceptance", code: 1,
+                userInfo: [NSLocalizedDescriptionKey: message])
     }
 
     private func exercise(language: String, locale: String) throws {
@@ -401,6 +598,7 @@ private struct RuntimeReadback: Codable {
     let swiftUICategory: String
     let interfaceOrientation: Int
     let windowCategory: String
+    let accessibility: SystemAccessibilityReadback
     let windowFrame: FrameReadback
     let keyboardFrame: FrameReadback
     let editors: [EditorReadback]
@@ -408,6 +606,7 @@ private struct RuntimeReadback: Codable {
 
 private struct EditorReadback: Codable {
     let identifier: String
+    let identity: String
     let frame: FrameReadback
     let visibleFrame: FrameReadback
     let category: String
@@ -421,6 +620,17 @@ private struct EditorReadback: Codable {
     let insetBottom: Double
     let fontPointSize: Double
     let fontLineHeight: Double
+}
+
+private struct SystemAccessibilityReadback: Codable {
+    let systemReduceMotion: Bool
+    let systemReduceTransparency: Bool
+    let systemVoiceOver: Bool
+    let swiftUIReduceMotion: Bool
+    let swiftUIReduceTransparency: Bool
+    let swiftUIVoiceOver: Bool
+    let swiftUIColorScheme: String
+    let windowColorScheme: String
 }
 
 private struct FrameReadback: Codable {
