@@ -1,0 +1,39 @@
+{
+  "purpose": "Original SDK component gate with a real application UIWindowScene; no product/full-app acceptance",
+  "fixture": "Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj",
+  "fixture_sha256": "9443466ee77dac5545cc112957379ccd1ccc116673571eeac4d767e29b2773a4",
+  "host_loading": "Original app target dependency, TEST_HOST and BUNDLE_LOADER retained with isolated names",
+  "platform": "iOS Simulator 27, arm64, Debug, Swift 6, original SDK with the explicit SwiftSoup 2.14.4 candidate",
+  "debug_architecture": "ONLY_ACTIVE_ARCH=YES; inspect Test-action settings for the actual selected destination",
+  "production_source_route": "Local original HanlinPresentationSDK with only its explicit SwiftSoup 2.14.4 dependency change; original production sources/resources",
+  "test_sources": [
+    {
+      "path": "Scripts/CI/ComposerValidation/native_host/ComposerNativeUnitHost.swift",
+      "sha256": "5e927de5426a858fc6faebed0556a4b8ede949ef3eb689b1f6d7f6173bf1a20e",
+      "target": "HanlinSwiftSoupCompatibilityNativeHost"
+    },
+    {
+      "path": "AI_HLYTests/HanlinRichMediaMetadataTests.swift",
+      "sha256": "7f3f6372f863d5d9a708000606a6e396db3936744db7b8e56254deb4cf2ea77c",
+      "target": "HanlinSwiftSoupCompatibilityNativeTests"
+    },
+    {
+      "path": "AI_HLYTests/HanlinRichMediaMetadataTransactionTests.swift",
+      "sha256": "388ce5b177c1be6d2832de23cb417bf4e33993ef81f19542115ed422b6eca94a",
+      "target": "HanlinSwiftSoupCompatibilityNativeTests"
+    },
+    {
+      "path": "AI_HLYTests/HanlinRichMediaRetiredTransactionTests.swift",
+      "sha256": "b6300b0dff6ddd0b19aff9260d8c81196d05db1f5352d0e46ff86f1c18765c73",
+      "target": "HanlinSwiftSoupCompatibilityNativeTests"
+    }
+  ],
+  "selected_suites": [
+    "HanlinRichMediaMetadataTests",
+    "HanlinRichMediaMetadataTransactionTests",
+    "HanlinRichMediaRetiredTransactionTests"
+  ],
+  "package_manifest_sha256": "5f0f12fa159842b94c624ebe6d3b2ae4f6661fcb371ae250cfeb245d5fc98576",
+  "generated_graph_sha256": "5ee6b30e388cafcb7d9471764c3e4affecc37188cc138021e1967377b4b5d205",
+  "test_status": "NOT_RUN"
+}
