@@ -53,6 +53,7 @@
 				"MARKETING_VERSION" = "1.0";
 				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"ONLY_ACTIVE_ARCH" = "YES";
 			};
 		};
 		"05D363D511BE89CCDE4181D9" = {
@@ -126,6 +127,7 @@
 				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/HanlinMediaPolicyNativeHost.app/HanlinMediaPolicyNativeHost";
 				"BUNDLE_LOADER" = "$(TEST_HOST)";
 				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks", );
+				"ONLY_ACTIVE_ARCH" = "YES";
 			};
 		};
 		"A6A07A58203B002F35019378" = {

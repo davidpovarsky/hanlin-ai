@@ -41,6 +41,10 @@ def generate():
         for key in objects[target["buildConfigurationList"]]["buildConfigurations"]:
             settings = objects[key]["buildSettings"]
             settings["PRODUCT_NAME"] = settings["PRODUCT_MODULE_NAME"] = name
+            # Match the original package products to the actual native simulator.
+            # The fixture default otherwise adds an x86_64 test slice on Apple Silicon.
+            if objects[key]["name"] == "Debug":
+                settings["ONLY_ACTIVE_ARCH"] = "YES"
             settings["PRODUCT_BUNDLE_IDENTIFIER"] = "com.itorah.hanlin.media-policy-native" + ("" if target is app else ".tests")
             if target is tests:
                 settings["TEST_HOST"] = "$(BUILT_PRODUCTS_DIR)/" + SCHEME + ".app/" + SCHEME
@@ -103,6 +107,7 @@ def generate():
         "fixture_sha256":hashlib.sha256((ORIGINAL/"project.pbxproj").read_bytes()).hexdigest(),
         "host_loading":"Original app target dependency, TEST_HOST and BUNDLE_LOADER retained with isolated names",
         "platform":"iOS Simulator 27, arm64, Debug, Swift 6, original package manifests unchanged",
+        "debug_architecture":"ONLY_ACTIVE_ARCH=YES; inspect Test-action settings for the actual selected destination",
         "production_source_route":"Local original HanlinPresentationSDK, unmodified original SPM graph/resources",
         "test_sources":inputs,
         "selected_suites":[Path(name).stem for name in FILES],
@@ -125,6 +130,8 @@ def generate():
             settings=built[key]["buildSettings"]
             assert settings["IPHONEOS_DEPLOYMENT_TARGET"]=="27.0"
             assert settings["SWIFT_VERSION"]=="6.0" and settings["ENABLE_TESTABILITY"]=="YES"
+            if built[key]["name"]=="Debug":
+                assert settings["ONLY_ACTIVE_ARCH"]=="YES"
     print(json.dumps(manifest,indent=2))
 
 if __name__=="__main__":
