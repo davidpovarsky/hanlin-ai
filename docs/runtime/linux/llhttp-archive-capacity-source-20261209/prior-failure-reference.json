@@ -1,0 +1,60 @@
+{
+  "archiveInspectionReached": false,
+  "bodyFileCreated": false,
+  "bodyIdentitySynthesized": false,
+  "canonicalRootIntake": {
+    "bytes": 9167,
+    "gitBlobID": "5f63141279b904a9445c450413ae902429d5588e",
+    "gitCommit": "f16766024dbfb4da8f7339764966d3b7bbfc01f4",
+    "path": "docs/runtime/linux/llhttp-redirect-results-20261209/root-intake.json",
+    "sha256": "78b65f419182c208271d530ed28f8b3f24980861bfe4a675c495c73c78221cfc"
+  },
+  "closedSafeLedger": {
+    "bytes": 1312,
+    "gitBlobID": "87ac5ec86d48489aa8c203b9c94e57ab570c21b9",
+    "gitCommit": "f16766024dbfb4da8f7339764966d3b7bbfc01f4",
+    "path": "docs/runtime/linux/llhttp-redirect-results-20261209/ledger-delta.json",
+    "sha256": "191f6b4f1317d3bd378232e49aa05d9180a393caab5b13b85660c0b5b62f9fbf"
+  },
+  "closedSafeOutcome": {
+    "bytes": 2748,
+    "gitBlobID": "6f62cd5c3160ee40b93a97fd7f54fe8f98c87076",
+    "gitCommit": "f16766024dbfb4da8f7339764966d3b7bbfc01f4",
+    "path": "docs/runtime/linux/llhttp-redirect-results-20261209/closure.json",
+    "sha256": "693afed62f7eacbe636fa568f4b7fff0f7a9202c03c661b70109c09e28a83374"
+  },
+  "collectorSHA256": "ecaa47808c58e23fd3cb10c6b30a92ae3819ddaa52252f437d88e6d9b86d89dd",
+  "completeBodyOrRecipeChecksumQualified": false,
+  "declaredContentLengthBytes": 141114614,
+  "declaredLengthIsNotMeasuredReceivedSize": true,
+  "exactPermittedFollows": 1,
+  "failure": {
+    "message": "HTTP archive length outside cap",
+    "type": "Refusal"
+  },
+  "historicalFirstAttemptAccepted": 235,
+  "historicalRedirectSourceAccepted": 235,
+  "httpStatuses": [
+    302,
+    200
+  ],
+  "independentResultPeerSHA256": "d1a832b4b9ceb1908a7d393c65a768e1af3941b045d44dcbde2dbd87fbcc4a28",
+  "memberOrNoticeOutput": false,
+  "originalCompressedCapBytes": 8388608,
+  "originalFailuresAndPendingFieldsUnchanged": true,
+  "originalRuntimeNumericTokens": "Not transcribed or reserialized here; existing safe result remains authoritative.",
+  "planSHA256": "6e061c1e45d252c464a1401f3eb3e8c2bad5d14e35cfc82080f0c358fc1c64e7",
+  "r2ActualAcceptedAfter": 237,
+  "r2ActualAcceptedBefore": 237,
+  "rawRecordsOrBodyReopened": false,
+  "requestAttempts": 2,
+  "responseBodyBytesRead": 0,
+  "retries": 0,
+  "rowsAdded": 0,
+  "schema": 1,
+  "scope": "Already accepted safe r2 header-stage refusal; no raw operation/body or original audit replay.",
+  "sourceCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+  "total": 266,
+  "unresolved": 29,
+  "wholeOriginalNodeCommitArchiveRequired": true
+}

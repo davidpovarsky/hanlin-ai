@@ -1,0 +1,9 @@
+# LLHTTP finite capacity source and original outer retained
+
+Root retains the exact sixteen-file source, two-file independent review and seven-file original outer binding. The collector changes three finite capacity assignments and four identity strings. Complete reversal restores the original strict-redirect collector. Sixteen definitions and imports remain byte-identical; main changes only its unit label. The original outer preserves process, environment, invocation and wait/cleanup behavior through twelve fixed bindings across thirteen string sites.
+
+The selected artifact is the whole Node commit archive for e9c277643b0249c50f6e6de5413be8a88ea11b6a. A Node release archive or separate llhttp subtree cannot substitute for it. Compressed, expanded and owned ceilings are 160, 1536 and 1792 MiB. Components total 1708 MiB, leaving 84 MiB inside the owned cap; the original 64 MiB free margin yields 1856 MiB. These are finite ceilings, not measured sizes or proof of fit.
+
+The original exact first-302 policy, at most two GET attempts and one follow, zero retries, shared request deadline and all other archive, notice, path and storage guards remain unchanged. Original source-time 235, accepted r2 failure at 237 and current 237/29 remain separate. The original declared 141114614-byte response was refused before body reading or file creation. No original body or operation is replayed.
+
+A root outer reader stopped on an omitted delta basename; the author supplied the saved exact locator and the corrected metadata read succeeded. This did not execute a collector or outer. Fresh shared-resource and input admission and a distinct root dispatch remain required. This intake adds zero custody: 237 of 266 remain accepted,29 unresolved. G0,G1,G6 and product, legal, security and distribution acceptance remain open.
