@@ -108,7 +108,7 @@ public final class HanlinAgentWorkflowCoordinator {
               try await store.load(run.id, namespace: namespace) == nil else { throw HanlinHostError.storeConflict }
         var run = run
         guard case .object(let supplied) = run.inputs else { throw HanlinHostError.invalidArguments }
-        run.inputs = .object(try .init(uniqueMembers: run.definition.defaultInputs.merging(supplied.map { ($0.key, $0.value) }, uniquingKeysWith: { _, supplied in supplied }).map { ($0.key, $0.value) }))
+        run.inputs = try mergingInputs(run.definition.defaultInputs.map { ($0.key, $0.value) }, with: supplied)
         try HanlinHostSchemaValidation(schemaJSON: run.definition.inputSchema.canonicalJSONData())
             .validate(argumentsJSON: resolved(run.inputs).canonicalJSONData())
         if let valueProtection { run = try valueProtection.protectSnapshot(run) }
@@ -184,9 +184,7 @@ public final class HanlinAgentWorkflowCoordinator {
                   case .object(let existing) = candidate.inputs, case .object(let patch) = inputs else {
                 throw HanlinHostError.invalidArguments
             }
-            let merged = Dictionary(uniqueKeysWithValues: existing.map { ($0.key, $0.value) })
-                .merging(patch.map { ($0.key, $0.value) }, uniquingKeysWith: { _, updated in updated })
-            candidate.inputs = .object(try .init(uniqueMembers: merged.map { ($0.key, $0.value) }))
+            candidate.inputs = try mergingInputs(existing.map { ($0.key, $0.value) }, with: patch)
             try HanlinHostSchemaValidation(schemaJSON: candidate.definition.inputSchema.canonicalJSONData())
                 .validate(argumentsJSON: resolved(candidate.inputs).canonicalJSONData())
             // These argument values were frozen BEFORE host admission and have no effect
@@ -397,9 +395,8 @@ public final class HanlinAgentWorkflowCoordinator {
                     guard case .object(let supplied) = try step.arguments.resolve(in: root) else {
                         throw HanlinHostError.invalidArguments
                     }
-                    let effective = definition.defaultInputs.merging(supplied.map { ($0.key, $0.value) },
-                        uniquingKeysWith: { _, supplied in supplied })
-                    subinputs = try resolved(.object(try .init(uniqueMembers: effective.map { ($0.key, $0.value) })))
+                    subinputs = try resolved(mergingInputs(definition.defaultInputs.map { ($0.key, $0.value) },
+                        with: supplied))
                 }
                 guard case .object = subinputs else { throw HanlinHostError.invalidArguments }
                 // Freeze effective inputs before any child can commit an effect.
@@ -465,6 +462,14 @@ public final class HanlinAgentWorkflowCoordinator {
                 ($0.key, .object(["state": .string($0.value.state.rawValue), "output": $0.value.output ?? .null]))
             }))
         ]))
+    }
+
+    private func mergingInputs(_ base: [(String, HanlinJSONValue)],
+                               with updates: HanlinObject<HanlinJSONValue>) throws -> HanlinJSONValue {
+        // Input objects identify keys by UTF-8 bytes, not String canonical equivalence.
+        let replacedKeys = Set(updates.map { Data($0.key.utf8) })
+        let retained = base.filter { !replacedKeys.contains(Data($0.0.utf8)) }
+        return .object(try .init(uniqueMembers: retained + updates.map { ($0.key, $0.value) }))
     }
 
     private func resolved(_ value: HanlinJSONValue) throws -> HanlinJSONValue {
