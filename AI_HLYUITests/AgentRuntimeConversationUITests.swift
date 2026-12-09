@@ -1820,6 +1820,44 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         tapElement(attachDocBtn)
         let composerDoc = app.descendants(matching: .any)["hanlin-composer-document-attachment"].firstMatch
         XCTAssertTrue(composerDoc.waitForExistence(timeout: 5), "Composer document attachment strip did not appear")
+
+        // The original attachment opens the shared native Quick Look preview without removing it.
+        let previewDoc = app.buttons["hanlin-preview-document-attachment"].firstMatch
+        XCTAssertTrue(previewDoc.waitForExistence(timeout: 5), "Document chip must expose its native preview action")
+        tapElement(previewDoc)
+        let closePreview = app.buttons["hanlin-file-quicklook-close"].firstMatch
+        XCTAssertTrue(closePreview.waitForExistence(timeout: 10), "Native Quick Look dismissal must appear")
+        let previewNavigationBar = app.navigationBars.containing(
+            .button, identifier: "hanlin-file-quicklook-close"
+        ).firstMatch
+        XCTAssertTrue(previewNavigationBar.waitForExistence(timeout: 5), "Quick Look must provide its native navigation bar")
+        let previewTitle = previewNavigationBar.staticTexts.matching(
+            NSPredicate(format: "label == %@ OR label == %@", "sample-attachment.txt", "sample-attachment")
+        ).firstMatch
+        XCTAssertTrue(
+            previewTitle.waitForExistence(timeout: 5)
+                || previewNavigationBar.identifier == "sample-attachment.txt"
+                || previewNavigationBar.identifier == "sample-attachment"
+                || previewNavigationBar.label == "sample-attachment.txt"
+                || previewNavigationBar.label == "sample-attachment",
+            "Quick Look must show the selected sample document title"
+        )
+        XCTAssertGreaterThan(
+            previewNavigationBar.frame.width, app.windows.firstMatch.frame.width * 0.9,
+            "Native document preview must occupy the full app width"
+        )
+        XCTAssertLessThan(
+            previewNavigationBar.frame.minY, app.windows.firstMatch.frame.minY + 100,
+            "Native document preview must start at the top of the app"
+        )
+        attachScreenshot("UI-06_NativeQuickLookDocumentPreview", in: app)
+        tapElement(closePreview)
+        XCTAssertTrue(closePreview.waitForNonExistence(timeout: 5), "Quick Look must dismiss using its native close action")
+        XCTAssertTrue(
+            composerDoc.waitForExistence(timeout: 5) && previewDoc.exists,
+            "Closing Quick Look must preserve the selected document attachment"
+        )
+
         let removeDoc = app.buttons["hanlin-remove-document-attachment"].firstMatch
         XCTAssertTrue(removeDoc.waitForExistence(timeout: 5))
         tapElement(removeDoc)
