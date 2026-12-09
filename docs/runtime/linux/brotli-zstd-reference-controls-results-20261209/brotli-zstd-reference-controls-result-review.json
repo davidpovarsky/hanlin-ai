@@ -1,0 +1,304 @@
+{
+  "acceptance": {
+    "actualTwoReferencePassesSupported": true,
+    "distributionAllowed": false,
+    "futureExecutionAuthorized": false,
+    "productAcceptance": false,
+    "retainedRecordsConsistent": true,
+    "rootSoleCanonicalRetentionAndDispatcher": true,
+    "sourceCustodyAdded": 0
+  },
+  "accounting": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "canonicalCountChangedByThisReview": false,
+    "newCustodyRows": 0,
+    "sourceCustodyAcceptedBefore": 237,
+    "totalRows": 266,
+    "unresolvedBefore": 29
+  },
+  "bindingChecks": {
+    "actualChildArgvEnvironmentAndCwdEqualFrozenInvocation": true,
+    "allNinePreparationAndPeerIdentitiesBeforeAfterEqualFrozenPlan": true,
+    "allSixteenSavedInputRecordsBytesAndHashesVerified": true,
+    "bothCompleteAuthenticationSummariesEqualExpectedMetadata": true,
+    "bothThreeInputSourceCheckpointsMatchFrozenHarnessPlan": true,
+    "exactClosedOuterPeerPresentInAuthorizationBindings": true,
+    "exactTwoProfilesOnly": true,
+    "normalSameSessionOwnedLeaderGroupMetadataConsistent": true,
+    "originalAdmissionCopyByteEqualToRootAuthorization": true,
+    "originalChildWaitAndCleanupLimitsMatchFrozenPlan": true,
+    "resultCaseAndStdoutRawIdentitiesIncludingTextGitBlobHashesMatch": true,
+    "rootAuthorizationBindsExactOuterHarnessPlansInvocationAndSourceTips": true,
+    "selectedChecksumAndWholeChecksumUniverseMetadataMatchPlan": true
+  },
+  "cases": [
+    {
+      "fullAuthenticationSummaryEqualsFrozenPlan": true,
+      "originalReferenceGitReads": 14,
+      "profile": "brotli",
+      "rawIdentity": {
+        "bytes": 5188,
+        "sha256": "954cae694f24fa81785233db14e943e7644819b6e36203b13b0fc54a836b4836"
+      },
+      "recordedWorktreeCleanBeforeAfter": true,
+      "repositoryAssignmentValuePreserving": true,
+      "sourceCommit": "6ff964b27e3aaac195b81af6e1ba8ca61b150e03",
+      "sourceInputsBeforeAfterIdentical": true,
+      "status": "ORIGINAL_REFERENCE_AUTHENTICATION_PASS_MAC_REPO_OVERRIDE_ONLY"
+    },
+    {
+      "fullAuthenticationSummaryEqualsFrozenPlan": true,
+      "originalReferenceGitReads": 14,
+      "profile": "zstd",
+      "rawIdentity": {
+        "bytes": 4967,
+        "sha256": "0fd8d33632f0ed0c9cfe1812d530bc0e91bec41b13733ca56a91b5b0274b5947"
+      },
+      "recordedWorktreeCleanBeforeAfter": true,
+      "repositoryAssignmentValuePreserving": true,
+      "sourceCommit": "cddc851f4ead9f43a48f3e1101f2efd71110cbf9",
+      "sourceInputsBeforeAfterIdentical": true,
+      "status": "ORIGINAL_REFERENCE_AUTHENTICATION_PASS_MAC_REPO_OVERRIDE_ONLY"
+    }
+  ],
+  "closedUTC": "2026-12-09T19:04:51.755160+00:00",
+  "conclusion": "BOTH_ORIGINAL_REFERENCE_CONTROL_RESULTS_CONSISTENT",
+  "disposition": "NO_BLOCKING_RESULT_FINDINGS",
+  "failureAndHistory": {
+    "allEarlierSourceAndOuterNOT_RUNAndPendingLabelsRetainedUnchanged": true,
+    "earlierFourProfileControlsNotReplayedOrTransferred": true,
+    "firstOriginalFailurePreservedField": false,
+    "harnessFirstFailure": null,
+    "interpretation": "False denotes that this actual run has no first failure to preserve. It does not mean an earlier failure was removed, overwritten or reclassified.",
+    "noReviewerReadOrValidationFailure": true,
+    "otherProfilesAndArchiveOutcomesNotPromoted": true,
+    "outerFirstFailure": null,
+    "thisResultIsAnAdditiveActualObservation": true
+  },
+  "findings": [],
+  "kind": "INDEPENDENT_SAVED_ORIGINAL_REFERENCE_CONTROLS_RESULT_REVIEW",
+  "observedOutcome": {
+    "actualHTTPRequests": 0,
+    "archiveBodiesRead": 0,
+    "archiveInspectorCalls": 0,
+    "assignmentValuePreservingForBothFrozenMacSources": true,
+    "authenticatorCalls": 2,
+    "checkpointGitReads": 20,
+    "collectCalls": 0,
+    "collectorMainCalls": 0,
+    "deniedProcessAttempts": 0,
+    "harnessFinishUTC": "2026-12-09T18:55:22.128981+00:00",
+    "harnessStartUTC": "2026-12-09T18:55:21.550177+00:00",
+    "harnessStatus": "BOTH_REAL_ORIGINAL_REFERENCES_AUTHENTICATED_OFFLINE",
+    "networkAttempts": 0,
+    "normalLeaderReaped": true,
+    "onlyCollectorGlobalAssigned": "REPO",
+    "originalOuterFinishUTC": "2026-12-09T18:55:23.315436+00:00",
+    "originalOuterStartUTC": "2026-12-09T18:55:20.275900+00:00",
+    "originalReferenceBytesModified": false,
+    "originalReferenceGitReads": 28,
+    "outerStatus": "PASS_ORIGINAL_REFERENCE_CONTROLS_ONLY",
+    "passingCases": 2,
+    "realOriginalReferencesUsed": true,
+    "returnCode": 0,
+    "signalsSent": 0,
+    "sourceRecipeAuthenticationMocked": false,
+    "timedOut": false,
+    "totalGitCalls": 48
+  },
+  "originalExecutionOwner": "/root",
+  "projection": {
+    "derivedMappings": 11,
+    "directTypedMappings": 206,
+    "exactNumericTokenMappings": 5,
+    "explicitWhitelistAndTypedCorrespondenceVerified": true,
+    "noRawStreamsOrOperationalValuesCopied": true,
+    "privateSourceRecords": 16,
+    "rawLocalPathsArgvEnvironmentPIDsProviderRecordsSamplesAndReadersRemainPrivate": true
+  },
+  "qualificationLimits": {
+    "archiveTransportOrParserQualified": false,
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "distributionAllowed": false,
+    "existingDeclaredPatchRowsNotRefetchedOrRecounted": true,
+    "futureGCPAcceptance": false,
+    "newArchiveChecksumQualified": false,
+    "noticeCompletenessEstablished": false,
+    "productAcceptance": false,
+    "qualified": "The two frozen Mac original-reference authenticators and their recorded offline reference checks.",
+    "rootPolicyCandidatesRemainUnobserved": true,
+    "signatureVerificationPerformed": false,
+    "sourceRootObserved": false,
+    "sourceToBinaryParityEstablished": false,
+    "vendorPatchesApplied": false
+  },
+  "reviewer": "/root/quality_upstream",
+  "reviewerActions": {
+    "HTTPRequests": 0,
+    "archiveBodyReadsHashesOrParses": 0,
+    "authenticatorCalls": 0,
+    "canonicalOrOriginalArtifactMutation": 0,
+    "liveProcessResourceDeviceJobRefQueries": 0,
+    "originalOperationReplays": 0,
+    "originalReferenceBodyReads": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "reviewerEvidence": {
+    "closedContextSnapshot": {
+      "bytes": 149707,
+      "sha256": "95920f81d5228d1045a58e4ce9dc141e66ba61b397be785b5c64383e6710a5cc"
+    },
+    "closedResultSnapshot": {
+      "bytes": 75838,
+      "sha256": "8a50e0179031d5c9f723dae4d3f1b3c344b0ea5286b607f052303f304d1ba8ba"
+    },
+    "independentValidation": {
+      "bytes": 7000,
+      "sha256": "d6b0c9e7e20ef9029f8ec2dd58e006194fdcbddba2ee932ac7719fa03553c0ba"
+    },
+    "method": "Read-only comparison of fixed saved result, case, plan, invocation, authorization and sample metadata. Original recipe/API/ledger bodies and target source implementations were not re-audited.",
+    "projectionValidation": {
+      "bytes": 491,
+      "sha256": "895a55591edf08369f5bf13cf6e18d0a552b178894678d4d04fd8b1ea927130e"
+    }
+  },
+  "savedAdmissionAndClosure": {
+    "actualTimelineWithinRecordedAuthorization": true,
+    "authorizationStatus": "AUTHORIZED_FOR_ONE_OFFLINE_REFERENCE_CONTROL",
+    "authorizedOnce": true,
+    "automaticRetryOrFallback": false,
+    "expiresUTC": "2026-12-09T18:59:27.097391+00:00",
+    "issuedUTC": "2026-12-09T18:54:27.097391+00:00",
+    "memoryMetricScope": "The original reported-RAM calculation uses hardware memory times memory_pressure free percentage; it is not a MemAvailable measurement.",
+    "noFutureOperationAdmissionGranted": true,
+    "noNewCapacityObservationOrOwnerInventoryClaim": true,
+    "normalLeaderReaped": true,
+    "ownedTemporaryRootEmpty": true,
+    "physicalObservations": [
+      {
+        "leaderAbsent": true,
+        "observedUTC": "2026-12-09T18:55:22.223982+00:00",
+        "ownedProcessGroupAbsent": true
+      },
+      {
+        "leaderAbsent": true,
+        "observedUTC": "2026-12-09T18:55:23.304815+00:00",
+        "ownedProcessGroupAbsent": true
+      }
+    ],
+    "physicalScope": "Two observations of only the saved leader and owned process group; no arbitrary-descendant or host-wide clearance.",
+    "recordedSampleFreshnessAndCommitmentAgeWithinSavedLimits": true,
+    "resourceValuesCommandsOwnerNamesAndCommitmentIdentifiersRemainPrivate": true,
+    "twoSavedDispatchSamplesMeetEverySavedThreshold": true
+  },
+  "schema": 1,
+  "state": "CLOSED_RETAINED_RESULT_PEER",
+  "subject": {
+    "brotliCase": {
+      "bytes": 5188,
+      "sha256": "954cae694f24fa81785233db14e943e7644819b6e36203b13b0fc54a836b4836"
+    },
+    "closedHarnessSourcePeer": {
+      "bytes": 21637,
+      "sha256": "ece109533ff2d28f3f719eab0d12810be2900cdd69f82159f105fb99206d8f45"
+    },
+    "closedOuterSourcePeer": {
+      "bytes": 12254,
+      "sha256": "dfcc8022847b0cff43d4c468bb919a50e3a6f5ed812f6bdeceb891dae8bce813"
+    },
+    "exactInvocation": {
+      "bytes": 1941,
+      "sha256": "2ec7055a7cbea951c063a276178bd3c05b1ff7d29c6cfdfa6b7a863a150905de"
+    },
+    "harnessPlan": {
+      "bytes": 26098,
+      "sha256": "13de2bf3c46f31d3524e3d5c261341183e81bbb4b0d8060dd697801daa22cf12"
+    },
+    "harnessResult": {
+      "bytes": 2023,
+      "sha256": "cfc5e13ff9b7a5c0feb905a25a972bcbc089cbac037d46dd914a5d1d33c75f78"
+    },
+    "originalHarnessSource": {
+      "bytes": 22060,
+      "sha256": "b812a5b5cb1f3cb9933b6c778e64bd30acbe69283eb8ce53084a2469d04b56f9"
+    },
+    "originalOuterSource": {
+      "bytes": 29464,
+      "sha256": "7f1f6dc44273ebaae2480eb59df9b5976718fae1b32be7cd21c04a84df44ad2a"
+    },
+    "originalSavedInvocationsReviewed": 1,
+    "outerPlan": {
+      "bytes": 9286,
+      "sha256": "c0554e89297b720879bef3d54c381925dcee4bd083a4069dc9c7026a62639ead"
+    },
+    "outerResult": {
+      "bytes": 6693,
+      "sha256": "6b51b7cf6273eb4c6ff200b22e3d83c44668f28306d3d4896bfafffe2d4784b4"
+    },
+    "profiles": [
+      "brotli",
+      "zstd"
+    ],
+    "rootAdmission": {
+      "bytes": 11790,
+      "sha256": "731dafd924df1706a42f64b86db76769e6b6317f593f9a285a52d7054f6fbcd1"
+    },
+    "safeOutcome": {
+      "bytes": 13014,
+      "sha256": "e848e670d0b600a78eb1f6de6ab060cde92c677045f8fefc8a55a289d2f76507"
+    },
+    "safeProvenance": {
+      "bytes": 47968,
+      "sha256": "5f36ee3afe35577c02aeb45ced909ac86fab4bbda880f0143c4141c2cab44f51"
+    },
+    "zstdCase": {
+      "bytes": 4967,
+      "sha256": "0fd8d33632f0ed0c9cfe1812d530bc0e91bec41b13733ca56a91b5b0274b5947"
+    }
+  },
+  "timingAndNumberPreservation": {
+    "KILLGraceSeconds": 2,
+    "TERMGraceSeconds": 5,
+    "absoluteChildEnvelopeSeconds": 127,
+    "allFiveTokensAppearUnchangedAsJSONNumbersInOutcome": true,
+    "harnessCloseoutSeconds": 30,
+    "harnessTotalSeconds": 120,
+    "harnessWorkSeconds": 90,
+    "metadataAndPairedPhysicalObservationsOutsideChildWaitEnvelope": true,
+    "originalNumericTokens": [
+      {
+        "sourceJSONPointer": "/elapsedSeconds",
+        "sourceRecord": "outerResult",
+        "token": "3.0393763750000002"
+      },
+      {
+        "sourceJSONPointer": "/childWaitAndCleanupElapsedSeconds",
+        "sourceRecord": "outerResult",
+        "token": "0.8827642080000002"
+      },
+      {
+        "sourceJSONPointer": "/elapsedSeconds",
+        "sourceRecord": "harnessResult",
+        "token": "0.578817792"
+      },
+      {
+        "sourceJSONPointer": "/elapsedSeconds",
+        "sourceRecord": "brotliCase",
+        "token": "0.290167375"
+      },
+      {
+        "sourceJSONPointer": "/elapsedSeconds",
+        "sourceRecord": "zstdCase",
+        "token": "0.28604941700000003"
+      }
+    ],
+    "originalUTF8HalfOpenTokenSpansRetainedInProvenance": true,
+    "outerChildWaitSeconds": 120,
+    "providerJobNotQueriedOrReplayed": true,
+    "rootExternalBudgetSeconds": 210
+  }
+}

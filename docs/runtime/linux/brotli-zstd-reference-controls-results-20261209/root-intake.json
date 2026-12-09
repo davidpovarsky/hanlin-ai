@@ -1,0 +1,101 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "currentCustodyAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+  "currentCustodyAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+  "custodyAccepted": 237,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "exactPrefixBlobIntakeOnly": true,
+  "existing1935Selector39CIInputsAndFiveProductScopesUnchangedByThisIntake": true,
+  "files": [
+    {
+      "bytes": 11602,
+      "origin": {
+        "commit": "d833ad6fd18ca66fa85c551d7a7fd2f0ec475344",
+        "gitBlobID": "e8b9085fafc83d53e24fe7de2ea03cf3f2c7c5f8"
+      },
+      "path": "docs/runtime/linux/brotli-zstd-reference-controls-results-20261209/brotli-zstd-reference-controls-result-review.json",
+      "sha256": "268c10eb54aa97692d58356c35007a4048f7dbf639ab46642aa5dc09b8ce1c76"
+    },
+    {
+      "bytes": 620,
+      "origin": {
+        "commit": "d833ad6fd18ca66fa85c551d7a7fd2f0ec475344",
+        "gitBlobID": "ed209f4ae29ab471c3af95a5371f0cdca824507d"
+      },
+      "path": "docs/runtime/linux/brotli-zstd-reference-controls-results-20261209/manifest.json",
+      "sha256": "1bdfd856ca4988c1fe376cf10fec7ad5b249b8350889589a415b461c2f16a9e1"
+    },
+    {
+      "bytes": 13014,
+      "origin": {
+        "commit": "d833ad6fd18ca66fa85c551d7a7fd2f0ec475344",
+        "gitBlobID": "f15aedaa5aa79fa3b74c853419251480dc4b8560"
+      },
+      "path": "docs/runtime/linux/brotli-zstd-reference-controls-results-20261209/outcome.json",
+      "sha256": "e848e670d0b600a78eb1f6de6ab060cde92c677045f8fefc8a55a289d2f76507"
+    },
+    {
+      "bytes": 47968,
+      "origin": {
+        "commit": "d833ad6fd18ca66fa85c551d7a7fd2f0ec475344",
+        "gitBlobID": "a2f5f02b430c8cb22e140b2f8568fd7de8a1ceaa"
+      },
+      "path": "docs/runtime/linux/brotli-zstd-reference-controls-results-20261209/provenance-mapping.json",
+      "sha256": "5f36ee3afe35577c02aeb45ced909ac86fab4bbda880f0143c4141c2cab44f51"
+    }
+  ],
+  "freshNetworkDeviceProcessOrArchiveBodyRequests": 0,
+  "full237SetReconstructed": false,
+  "fullAncestorIntake": false,
+  "historicalLabelsUnmodified": true,
+  "independentPeerSHA256": "268c10eb54aa97692d58356c35007a4048f7dbf639ab46642aa5dc09b8ce1c76",
+  "independentReviewFiles": 1,
+  "independentReviewIncludedInSourceFiles": true,
+  "newCustodyRows": 0,
+  "originalOperationsOrTestsReplayed": false,
+  "parentRootCommit": "b168fea6454bfeca1e7606cc8237f58ad493dff4",
+  "payloadBytes": 73204,
+  "payloadFiles": 4,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T19:22:17.969164+00:00",
+  "reviewFindings": [],
+  "rootCanonicalAdmissionStatusUnchanged": true,
+  "rootReadSafeResultAndIndependentPeerComplete": true,
+  "savedOutcome": {
+    "actualPositiveCases": 2,
+    "archiveReads": 0,
+    "authenticatorCalls": 2,
+    "checkpointGitReads": 20,
+    "collectorMainCalls": 0,
+    "derivedMappings": 11,
+    "directTypedMappings": 206,
+    "networkRequests": 0,
+    "newArchiveOrLegalAcceptance": false,
+    "normalLeaderReaped": true,
+    "originalInputIdentitiesUnchanged": true,
+    "originalNumericTokens": [
+      "3.0393763750000002",
+      "0.8827642080000002",
+      "0.578817792",
+      "0.290167375",
+      "0.28604941700000003"
+    ],
+    "originalReferenceGitReads": 28,
+    "pairedOwnedLeaderAndGroupAbsence": true,
+    "priorFourProfileActualNotReplayed": true,
+    "qualifiedScope": "Only two original-reference authentication controls on the frozen Mac sources",
+    "signalsSent": 0,
+    "sourceCustodyAdded": 0,
+    "totalGitReads": 48
+  },
+  "schema": 1,
+  "sourceCommit": "d833ad6fd18ca66fa85c551d7a7fd2f0ec475344",
+  "sourceDirectParent": "b168fea6454bfeca1e7606cc8237f58ad493dff4",
+  "sourceFiles": 4,
+  "status": "ROOT_ACCEPTED_TWO_ORIGINAL_BROTLI_ZSTD_REFERENCE_CONTROLS_ONLY",
+  "unresolved": 29
+}
