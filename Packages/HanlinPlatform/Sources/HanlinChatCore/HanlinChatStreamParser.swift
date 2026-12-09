@@ -105,6 +105,9 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
     // A Gemini candidate can be followed by usage or a provider error.
     // Only the live transport defers its success marker until normal EOF.
     private var pendingGeminiCompletion: HanlinChatStreamEvent?
+    // A Chat Completions choice can stop before the final usage chunk.
+    // The live stream completes at [DONE], or at its original normal EOF.
+    private var pendingOpenAICompletion: HanlinChatStreamEvent?
 
     public init(apiType: String? = "OpenAI") {
         self.apiType = (apiType ?? "OpenAI").lowercased()
@@ -164,7 +167,23 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
             }
             return event
         }
-        guard apiType == "anthropic" else { return parse(line: line) }
+        guard apiType == "anthropic" else {
+            guard var event = parse(line: line) else { return nil }
+            if event.isDone && event.finishReason == "stop" {
+                if pendingOpenAICompletion == nil {
+                    pendingOpenAICompletion = HanlinChatStreamEvent(
+                        finishReason: event.finishReason, isDone: true
+                    )
+                }
+                event.finishReason = nil
+                event.isDone = false
+            } else if event.isDone, let completion = pendingOpenAICompletion {
+                // [DONE] is the wire boundary, after any usage-only chunk.
+                pendingOpenAICompletion = nil
+                event.finishReason = completion.finishReason
+            }
+            return event
+        }
         let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
         if trimmed.hasPrefix("data:"),
            let data = trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces).data(using: .utf8),
@@ -180,9 +199,17 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
         return parse(line: line)
     }
 
-    /// Drains a live parser and publishes any deferred Gemini completion.
-    /// Gemini reaches this boundary only after a normal transport EOF.
+    /// Drains a live parser and publishes any deferred Chat Completions or Gemini completion.
+    /// Pending success reaches this boundary only after a normal transport EOF.
     func finishLive() -> HanlinChatStreamEvent? {
+        if var completion = pendingOpenAICompletion {
+            pendingOpenAICompletion = nil
+            if let tail = finish() {
+                completion.content = tail.content
+                completion.reasoning = tail.reasoning
+            }
+            return completion
+        }
         guard var completion = pendingGeminiCompletion else { return finish() }
         pendingGeminiCompletion = nil
         if let tail = finish() {
