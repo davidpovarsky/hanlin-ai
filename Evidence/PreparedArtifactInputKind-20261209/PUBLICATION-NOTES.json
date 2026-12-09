@@ -1,0 +1,56 @@
+{
+  "atUTC": "2026-12-09T02:19:38.576635+00:00",
+  "baseCommit": "ca1db73d3f93da56edf1f110700d39958755c902",
+  "branch": "hanlin/prepared-artifact-input-kind-20261209-3be487f3",
+  "sourceManifestSHA256": "cdf6b2794e7f1549a1aed72542a064319ec00384c9fbbd7227464545cc7f1302",
+  "sourceManifestHistoricalPeerPendingPreserved": true,
+  "independentPeer": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-prepared-artifact-input-kind-source01",
+    "reviewSHA256": "dbafc62f67ed86853f9e320e8113309f9da88bab322d6c889f2c299c881a3b5f",
+    "status": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+    "files": [
+      {
+        "path": "peer/REVIEW.json",
+        "bytes": 2913,
+        "sha256": "dbafc62f67ed86853f9e320e8113309f9da88bab322d6c889f2c299c881a3b5f",
+        "mode": "0644"
+      },
+      {
+        "path": "peer/INDEPENDENT-CHECKS.json",
+        "bytes": 2773,
+        "sha256": "6c935b839441adea3525ca24f47f6be750f219c300535407455ae8b76547ed20",
+        "mode": "0644"
+      },
+      {
+        "path": "peer/MANIFEST.json",
+        "bytes": 324,
+        "sha256": "2932593a8e194b83baee4e611db1c4e64202cbdbe9a693def2d91a86ca1c44bf",
+        "mode": "0644"
+      }
+    ]
+  },
+  "authoredTests": {
+    "originalMethods": 14,
+    "originalCases": 27,
+    "newMethods": 1,
+    "newCases": 2,
+    "candidateMethods": 15,
+    "candidateCases": 29,
+    "baseline": "NOT_RUN",
+    "candidate": "NOT_RUN",
+    "Darwin": "NOT_RUN",
+    "directoryCasesAreTimingOracle": false
+  },
+  "rawWhitespace": {
+    "productDiffcheck": 0,
+    "fullDiffcheck": 2,
+    "retainedWarnings": [
+      "ADDED-TESTS.swift final blank line",
+      "PRODUCT.patch original context line trailing whitespace"
+    ],
+    "evidenceRewritten": false
+  },
+  "rootAuthorization": "Normal scoped source/evidence commit and push after exact peer binding; root owns integration.",
+  "rootTreesAndNativeFixturesTouched": false,
+  "MacCalls": 0
+}

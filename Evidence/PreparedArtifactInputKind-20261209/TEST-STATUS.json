@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "suite": "HanlinPreparedRequestStorageBudgetTests",
+  "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift",
+  "baselineExecution": "NOT_RUN",
+  "candidateExecution": "NOT_RUN",
+  "reason": "No Swift/Darwin execution is admitted for this source-only task; no substitute harness or compiler installation.",
+  "original": {
+    "methods": 14,
+    "authoredCases": 27,
+    "entries": [
+      {
+        "name": "defaultsComeFromTheOriginalAppIntentAndCanonicalMapPolicies",
+        "argumentSourceTokens": null,
+        "authoredCaseCount": 1,
+        "execution": "NOT_RUN"
+      },
+      {
+        "name": "invalidHostBudgetsAreRejected",
+        "argumentSourceTokens": [
+          "\"negativeBytes\"",
+          "\"negativeCount\"",
+          "\"tooManyMembers\""
+        ],
+        "authoredCaseCount": 3,
+        "execution": "NOT_RUN"
+      },
+      {
+        "name": "independentStoreInstancesKeepOneChargeAndRejectNewGrowthWithoutTouchingGenericArtifacts",
+        "argumentSourceTokens": null,
+        "authoredCaseCount": 1,
+        "execution": "NOT_RUN"
+      },
+      {
+        "name": "concurrentNewRequestsCannotBothSpendTheLastAdmission",
+        "argumentSourceTokens": null,
+        "authoredCaseCount": 1,
+        "execution": "NOT_RUN"
+      },
+      {
+        "name": "concurrentIdenticalBytesAreMaterializedOnceAcrossStoreInstances",
+        "argumentSourceTokens": null,
+        "authoredCaseCount": 1,
+        "execution": "NOT_RUN"
+      },
+      {
+        "name": "aVerifiedLegacyArtifactIsFreeWithoutCreatingAccountingMetadata",
+        "argumentSourceTokens": null,
+        "authoredCaseCount": 1,
+        "execution": "NOT_RUN"
+      },
+      {
+        "name": "changingGenerationDoesNotResetTheInstalledPackageBudget",
+        "argumentSourceTokens": null,
+        "authoredCaseCount": 1,
+        "execution": "NOT_RUN"
+      },
+      {
+        "name": "anotherInstalledPackageHasItsOwnPreparedAdmissionBudget",
+        "argumentSourceTokens": null,
+        "authoredCaseCount": 1,
+        "execution": "NOT_RUN"
+      },
+      {
+        "name": "theCountLimitCanRejectGrowthBeforeTheByteLimit",
+        "argumentSourceTokens": null,
+        "authoredCaseCount": 1,
+        "execution": "NOT_RUN"
+      },
+      {
+        "name": "anOversizedExpectedArtifactFailsBeforeReadingOrChangingAccounting",
+        "argumentSourceTokens": [
+          "false",
+          "true"
+        ],
+        "authoredCaseCount": 2,
+        "execution": "NOT_RUN"
+      },
+      {
+        "name": "aPartiallyRemovedAccountingWitnessCannotResetAnExistingCharge",
+        "argumentSourceTokens": [
+          "\"ledger\"",
+          "\"directory\"",
+          "\"marker\""
+        ],
+        "authoredCaseCount": 3,
+        "execution": "NOT_RUN"
+      },
+      {
+        "name": "malformedAccountingFailsClosedEvenForVerifiedExistingBytes",
+        "argumentSourceTokens": [
+          "\"duplicateKey\"",
+          "\"schema\"",
+          "\"foreignReference\"",
+          "\"negativeBytes\"",
+          "\"sumOverflow\"",
+          "\"oversized\"",
+          "\"wrongExistingCount\"",
+          "\"noncanonical\""
+        ],
+        "authoredCaseCount": 8,
+        "execution": "NOT_RUN"
+      },
+      {
+        "name": "aRealArtifactWriteFailureRetainsItsReservationAcrossReopenAndExactRetry",
+        "argumentSourceTokens": null,
+        "authoredCaseCount": 1,
+        "execution": "NOT_RUN"
+      },
+      {
+        "name": "anInterruptedInitializationRequiresExplicitFutureReconciliation",
+        "argumentSourceTokens": [
+          "\"markerOnly\"",
+          "\"directoryOnly\""
+        ],
+        "authoredCaseCount": 2,
+        "execution": "NOT_RUN"
+      }
+    ]
+  },
+  "candidate": {
+    "methods": 15,
+    "authoredCases": 29,
+    "newEntries": [
+      {
+        "name": "directoryAccountingLeavesAreRejectedWithoutChangingRetainedRequests",
+        "argumentSourceTokens": [
+          "\"marker\"",
+          "\"ledger\""
+        ],
+        "authoredCaseCount": 2,
+        "execution": "NOT_RUN"
+      }
+    ]
+  },
+  "newCasePurpose": {
+    "marker": "A private fixture directory at the existing marker leaf is rejected by the existing regular-file contract, preserving both the directory sentinel and other accounting/request bytes.",
+    "ledger": "The same contract at the ledger leaf preserves marker and retained request bytes.",
+    "afterPrivateFixtureRestoration": "Exact saved ordinary bytes restore only the private test fixture; reuse under zero new budget succeeds and a new request still exceeds the prior one-artifact budget. No enqueue or receipt is produced."
+  },
+  "notClaimed": [
+    "A baseline test failure",
+    "A Darwin hang reproduction",
+    "A timing or FIFO oracle",
+    "A universal I/O deadline",
+    "New execution of any earlier suite or native fixture"
+  ],
+  "meaningfulExistingCoverageReview": "The original14 methods cover budgets, concurrency, legacy reuse, generation/package separation, size bounds, removed/malformed accounting, failed writes and interrupted initialization. They did not contain this marker-or-ledger directory-leaf plus retained accounting recovery contract.",
+  "originalAdditionalStoreAndSharedRequestTests": "Unchanged and not replayed",
+  "sourceComparisonIsNotSwiftAcceptance": true
+}

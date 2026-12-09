@@ -1,0 +1,104 @@
+{
+  "base": "ca1db73d3f93da56edf1f110700d39958755c902",
+  "branch": "hanlin/prepared-artifact-input-kind-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-prepared-artifact-input-kind-3be487f3",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "--git-dir",
+        "/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "-b",
+        "hanlin/prepared-artifact-input-kind-20261209-3be487f3",
+        "/mnt/development/projects/worktrees/hanlin-prepared-artifact-input-kind-3be487f3",
+        "ca1db73d3f93da56edf1f110700d39958755c902"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Preparing worktree (new branch 'hanlin/prepared-artifact-input-kind-20261209-3be487f3')\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-prepared-artifact-input-kind-3be487f3",
+        "config",
+        "--worktree",
+        "core.sparseCheckout",
+        "true"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-prepared-artifact-input-kind-3be487f3",
+        "config",
+        "--worktree",
+        "core.sparseCheckoutCone",
+        "false"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-prepared-artifact-input-kind-3be487f3",
+        "rev-parse",
+        "--git-path",
+        "info/sparse-checkout"
+      ],
+      "exit": 0,
+      "stdout": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-prepared-artifact-input-kind-3be487f3/info/sparse-checkout\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-prepared-artifact-input-kind-3be487f3",
+        "read-tree",
+        "-mu",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-prepared-artifact-input-kind-3be487f3",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "ca1db73d3f93da56edf1f110700d39958755c902\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-prepared-artifact-input-kind-3be487f3",
+        "status",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "originalFilesEqualFrozenReadset": true,
+  "rootAndOtherWorktreesUntouched": true
+}
