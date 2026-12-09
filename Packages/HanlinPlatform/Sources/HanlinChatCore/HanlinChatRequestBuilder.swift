@@ -38,22 +38,39 @@ public struct HanlinChatRequestBuilder: Sendable {
         if messagePayloads.isEmpty {
             messagePayloads.append(["role": "user", "content": "Hello"])
         }
-        return try buildRequest(
+        return try buildProviderRequest(
             formattedMessages: messagePayloads,
             configuration: configuration,
+            stream: stream,
             tools: tools,
             cacheScope: cacheScope
         )
     }
 
-    /// Builds a provider request from the production app's already-formatted
-    /// messages. This is the single request-format dispatch point used by both
-    /// APIManager and compact extension sessions.
+    /// Builds a streaming provider request from the production app's already-formatted
+    /// messages. Message-based callers can choose the response mode through the
+    /// overload that accepts `stream`.
     public static func buildRequest(
         formattedMessages: [[String: Any]],
         configuration: HanlinChatModelConfiguration,
         tools: [[String: Any]]? = nil,
         cacheScope: HanlinPromptCacheScope? = nil
+    ) throws -> URLRequest {
+        try buildProviderRequest(
+            formattedMessages: formattedMessages,
+            configuration: configuration,
+            stream: true,
+            tools: tools,
+            cacheScope: cacheScope
+        )
+    }
+
+    private static func buildProviderRequest(
+        formattedMessages: [[String: Any]],
+        configuration: HanlinChatModelConfiguration,
+        stream: Bool,
+        tools: [[String: Any]]?,
+        cacheScope: HanlinPromptCacheScope?
     ) throws -> URLRequest {
         if HanlinAISDKProviderFactory.descriptor(for: configuration).kind == .localLLM {
             throw HanlinAISDKError.nativeProviderInjectionRequired
@@ -63,6 +80,7 @@ public struct HanlinChatRequestBuilder: Sendable {
             return try buildAnthropicRequest(
                 formattedMessages: formattedMessages,
                 configuration: configuration,
+                stream: stream,
                 tools: tools,
                 cacheScope: cacheScope
             )
@@ -70,14 +88,21 @@ public struct HanlinChatRequestBuilder: Sendable {
             return try buildGeminiRequest(
                 formattedMessages: formattedMessages,
                 configuration: configuration,
+                stream: stream,
                 tools: tools,
                 cacheScope: cacheScope
             )
         default:
-            return try buildOpenAIRequest(
+            var requestBody = buildOpenAIBody(
                 formattedMessages: formattedMessages,
                 configuration: configuration,
                 tools: tools,
+                cacheScope: cacheScope
+            )
+            requestBody["stream"] = stream
+            return try buildOpenAIRequest(
+                requestBody: requestBody,
+                configuration: configuration,
                 cacheScope: cacheScope
             )
         }
@@ -221,6 +246,7 @@ public struct HanlinChatRequestBuilder: Sendable {
     private static func buildAnthropicRequest(
         formattedMessages: [[String: Any]],
         configuration: HanlinChatModelConfiguration,
+        stream: Bool,
         tools: [[String: Any]]?,
         cacheScope: HanlinPromptCacheScope? = nil
     ) throws -> URLRequest {
@@ -264,7 +290,7 @@ public struct HanlinChatRequestBuilder: Sendable {
 
         var body: [String: Any] = [
             "model": baseName,
-            "stream": true,
+            "stream": stream,
             "max_tokens": maxTokens,
             "messages": anthropicMessages
         ]
@@ -318,6 +344,7 @@ public struct HanlinChatRequestBuilder: Sendable {
     private static func buildGeminiRequest(
         formattedMessages: [[String: Any]],
         configuration: HanlinChatModelConfiguration,
+        stream: Bool,
         tools: [[String: Any]]?,
         cacheScope: HanlinPromptCacheScope? = nil
     ) throws -> URLRequest {
@@ -325,7 +352,30 @@ public struct HanlinChatRequestBuilder: Sendable {
         var endpointURL = configuration.endpoint
         let urlStr = endpointURL.absoluteString
 
-        if urlStr.contains(":streamGenerateContent") {
+        if !stream {
+            guard var components = URLComponents(url: endpointURL, resolvingAgainstBaseURL: false) else {
+                throw HanlinChatError.invalidRequest("Invalid Gemini endpoint.")
+            }
+            components.scheme = endpointURL.scheme ?? "https"
+            components.host = endpointURL.host ?? "generativelanguage.googleapis.com"
+            let streamingSuffix = ":streamGenerateContent"
+            if components.path.hasSuffix(streamingSuffix) {
+                components.path = String(components.path.dropLast(streamingSuffix.count)) + ":generateContent"
+            } else if !components.path.hasSuffix(":generateContent") {
+                components.path = "/v1beta/models/\(baseName):generateContent"
+            }
+            var items = (components.queryItems ?? []).filter {
+                !($0.name == "alt" && $0.value == "sse")
+            }
+            if !items.contains(where: { $0.name == "key" }) {
+                items.append(URLQueryItem(name: "key", value: configuration.apiKey))
+            }
+            components.queryItems = items
+            guard let url = components.url else {
+                throw HanlinChatError.invalidRequest("Invalid Gemini endpoint.")
+            }
+            endpointURL = url
+        } else if urlStr.contains(":streamGenerateContent") {
             var components = URLComponents(url: endpointURL, resolvingAgainstBaseURL: false)
             var items = components?.queryItems ?? []
             if !items.contains(where: { $0.name == "alt" }) {
