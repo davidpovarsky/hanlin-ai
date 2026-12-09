@@ -401,13 +401,14 @@ struct HanlinInlineMessageDocument: View {
 
     let parts: [Part]
     let messageText: String
+    var isStreaming = false
     var savePersonal: (@MainActor @Sendable (ChatTextQuote) -> Void)?
     var saveKnowledge: (@MainActor @Sendable (String) -> Void)?
     @Environment(\.hanlinRichMessageContext) private var context
 
     var body: some View {
         let document = compose(context: context)
-        ChatMarkdownView(text: messageText, messageText: messageText,
+        ChatMarkdownView(text: messageText, isStreaming: isStreaming, messageText: messageText,
             documentParts: document.parts, embeddedBlockRenderer: document.renderer,
             sourceBlockPrefixAliases: document.legacySourcePrefixes,
             savePersonal: savePersonal, saveKnowledge: saveKnowledge)

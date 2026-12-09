@@ -1,4 +1,6 @@
 import Foundation
+import HanlinChatUI
+import Observation
 import HanlinLocalization
 import SwiftStreamingMarkdown
 import SwiftUI
@@ -109,6 +111,135 @@ struct ChatMarkdownViewLifetimeTests {
         button?.sendActions(for: .touchUpInside)
         #expect(actions.calls == expectedActionCount, "The retained original control must not reach a retired renderer.")
         withExtendedLifetime((paragraph, originalAttachments, button)) {}
+    }
+
+
+    @Test(arguments: ["en", "he"])
+    func originalAppLiveStreamingMountsApprovedRendererAndRetiresForHistory(_ language: String) async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }.first { $0.activationState == .foregroundActive },
+            "The actual foreground App test-host scene is required.")
+        let previous = scene.windows.first { $0.isKeyWindow }
+        let prefix = language == "he" ? "שלום עולם" : "Hello world"
+        let suffix = language == "he" ? " זו תשובה חיה" : " this is a live answer"
+        let control = LiveAnswerControl(text: prefix)
+        let source = ChatExcerptSource(chatRecordID: UUID(), messageID: UUID(), groupID: UUID(),
+                                       runID: UUID(), title: "Original App streaming source")
+        let host = UIHostingController(rootView: LiveAnswerHost(control: control, source: source, language: language))
+        let window = UIWindow(windowScene: scene)
+        window.frame = scene.coordinateSpace.bounds
+        window.rootViewController = host
+        host.loadViewIfNeeded()
+        window.makeKeyAndVisible()
+        defer {
+            window.endEditing(true)
+            window.isHidden = true
+            window.rootViewController = nil
+            previous?.makeKey()
+        }
+        try #require(window.isKeyWindow && host.view.window === window)
+
+        // A loaded history document must remain the original selectable text,
+        // even when the independently chosen animation is word reveal.
+        try await awaitNativeDocument(in: host, window: window) {
+            self.liveAnswerElement(in: host.view) == nil
+                && self.textViews(in: host.view).contains { $0.textStorage.string.contains(prefix) }
+        }
+
+        // Exercise the actual App inline-document -> App Markdown adapter ->
+        // public SDK chain, not a replacement renderer or a source assertion.
+        control.isStreaming = true
+        try await awaitNativeDocument(in: host, window: window) {
+            self.liveAnswerElement(in: host.view)?.accessibilityLabel?.contains(prefix) == true
+        }
+        control.text += suffix
+        try await awaitNativeDocument(in: host, window: window) {
+            self.liveAnswerElement(in: host.view)?.accessibilityLabel?.contains(control.text) == true
+        }
+
+        control.reduceMotion = true
+        try await awaitNativeDocument(in: host, window: window) {
+            self.liveAnswerElement(in: host.view) == nil
+                && self.textViews(in: host.view).contains { $0.textStorage.string.contains(control.text) }
+        }
+        control.reduceMotion = false
+        try await awaitNativeDocument(in: host, window: window) {
+            self.liveAnswerElement(in: host.view) != nil
+        }
+
+        // Completion and cancellation use the same original response flag.
+        // Both retire the live renderer and leave native selectable Markdown.
+        control.isStreaming = false
+        try await awaitNativeDocument(in: host, window: window) {
+            self.liveAnswerElement(in: host.view) == nil
+                && self.textViews(in: host.view).contains { $0.textStorage.string.contains(control.text) }
+        }
+        #expect(window.isKeyWindow && host.view.window === window)
+    }
+
+    @MainActor @Observable
+    private final class LiveAnswerControl {
+        var text: String
+        var isStreaming = false
+        var reduceMotion = false
+        init(text: String) { self.text = text }
+    }
+
+    @MainActor
+    private struct LiveAnswerHost: View {
+        let control: LiveAnswerControl
+        let source: ChatExcerptSource
+        let language: String
+
+        var body: some View {
+            HanlinInlineMessageDocument(
+                parts: [.init(id: "answer", content: .markdown(text: control.text, sourcePrefix: ""))],
+                messageText: control.text, isStreaming: control.isStreaming
+            )
+            .environment(\.chatExcerptSource, source)
+            .environment(\.locale, Locale(identifier: language))
+            .environment(\.layoutDirection, language == "he" ? .rightToLeft : .leftToRight)
+            .environment(\.accessibilityReduceMotion, control.reduceMotion)
+            .hanlinResponseMotion(.init(streaming: .wordReveal))
+            .chatMotionPreferences()
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        }
+    }
+
+    private func awaitNativeDocument<Content: View>(in host: UIHostingController<Content>, window: UIWindow,
+        until predicate: @MainActor () -> Bool) async throws {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(4))
+        repeat {
+            window.layoutIfNeeded()
+            host.view.layoutIfNeeded()
+            if predicate() { return }
+            try await Task.sleep(for: .milliseconds(20))
+        } while ContinuousClock.now < deadline
+        try #require(predicate(), "The actual App Markdown consumer did not reach the required native state.")
+    }
+
+    private func liveAnswerElement(in root: NSObject) -> NSObject? {
+        var visited: Set<ObjectIdentifier> = []
+        func find(_ object: NSObject) -> NSObject? {
+            guard visited.insert(ObjectIdentifier(object)).inserted else { return nil }
+            if (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier
+                == "hanlin-ml231-original-answer" { return object }
+            if let view = object as? UIView {
+                for child in view.subviews { if let found = find(child) { return found } }
+            }
+            for child in (object.accessibilityElements ?? []) + (object.automationElements ?? []) {
+                if let child = child as? NSObject, let found = find(child) { return found }
+            }
+            let count = object.accessibilityElementCount()
+            if count != NSNotFound, count > 0 {
+                for index in 0..<count {
+                    if let child = object.accessibilityElement(at: index) as? NSObject,
+                       let found = find(child) { return found }
+                }
+            }
+            return nil
+        }
+        return find(root)
     }
 
     private func installOriginalWrapper(

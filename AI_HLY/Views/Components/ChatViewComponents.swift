@@ -1537,11 +1537,17 @@ struct ChatBubbleView: View {
     }
     #endif
 
+    /// A conversation-wide busy flag cannot animate earlier rows in the same
+    /// assistant group. The original row identity selects the one growing answer.
+    private var isStreamingAnswer: Bool {
+        role == "assistant" && isResponding && isLastAssistant
+    }
+
     @ViewBuilder
     private var existingAssistantMarkdown: some View {
         if !text.isEmpty {
             HanlinInlineMessageDocument(parts: [.init(id: "answer", content: .markdown(text: text, sourcePrefix: ""))],
-                messageText: text,
+                messageText: text, isStreaming: isStreamingAnswer,
                 savePersonal: { savePersonalExcerpt($0.text, selection: $0) },
                 saveKnowledge: { createAndSaveKnowledgeRecord(with: $0) })
             .padding(.vertical, 4)
@@ -1597,7 +1603,7 @@ struct ChatBubbleView: View {
             
             #if HANLIN_A2UI_POC
             if let projection = orderedModelContent {
-                HanlinChatContentView(projection: projection,
+                HanlinChatContentView(projection: projection, isStreaming: isStreamingAnswer,
                     savePersonal: { savePersonalExcerpt($0.text, selection: $0) },
                     saveKnowledge: { createAndSaveKnowledgeRecord(with: $0) })
                     .environment(\.chatMessageLongPressPreview, { source, point in
