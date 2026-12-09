@@ -1,0 +1,54 @@
+{
+  "actions": [],
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/remaining53-local-source-20261209/openssl/collect_support.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "5773ba9be29a93161c055f54b399319abdff7986",
+    "--expected-spec-sha256",
+    "cf4de551386ccf78462b42cb146be57b3697099401669e3107fbe717f41a1f7e"
+  ],
+  "collector.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "collector.stdout": {
+    "bytes": 507,
+    "sha256": "2e56ca95c74108666984be20eb452d5fa19c044ee2c6770b052221fc16818332"
+  },
+  "collectorSHA256": "6035eb29c75f5667b8d9ce346dc80c5ab24d0be8bef119ba549f7244f9db7688",
+  "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+  "elapsedSeconds": 0.625599416,
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-openssl-local-inputs-dispatch-ff770f81/tmp"
+  },
+  "exitCode": 0,
+  "expectedCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+  "finishedUTC": "2026-12-09T03:55:33.090518+00:00",
+  "independentSourceReviewSHA256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "ownedLeaderExited": true,
+  "pgid": 60991,
+  "pid": 60991,
+  "retryCount": 0,
+  "schema": 1,
+  "sourceUnchangedAfter": true,
+  "specSHA256": "cf4de551386ccf78462b42cb146be57b3697099401669e3107fbe717f41a1f7e",
+  "specUnchangedAfter": true,
+  "startedUTC": "2026-12-09T03:55:32.464798+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "ORIGINAL_OPENSSL_LOCAL_INPUTS_PROFILE"
+}

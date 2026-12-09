@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+  "expectedPath": "main/gcc/0015-ada-fix-shared-linking.patch",
+  "expectedRecipeSHA512": "2c91a1eadf7236efff42eb53037862a342807596e37c6cc3c270d25c2d89078bf8db68bb2e93e57a8ad39b3af825e33db72e2f48a6311951fff53776933bc48c",
+  "method": "GET",
+  "number": 15,
+  "origin": "gcc",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:54:03.871278+00:00",
+  "startedMonotonic": 3.410775666,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0015-ada-fix-shared-linking.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+}

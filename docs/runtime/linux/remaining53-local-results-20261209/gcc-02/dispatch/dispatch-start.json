@@ -1,0 +1,38 @@
+{
+  "actions": [],
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/remaining53-local-source-20261209/gcc-02/collect_support.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "5773ba9be29a93161c055f54b399319abdff7986",
+    "--expected-spec-sha256",
+    "ecda786254d762ef4ec74a21770ee28666514661cd7264ed89438ca9619b55c2"
+  ],
+  "collectorSHA256": "3b2fb566eb2ebb550edc660bb00be7d49e46dc32da77b3362e08d932f45640cd",
+  "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-dispatch-ff770f81/tmp"
+  },
+  "expectedCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+  "independentSourceReviewSHA256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "retryCount": 0,
+  "schema": 1,
+  "specSHA256": "ecda786254d762ef4ec74a21770ee28666514661cd7264ed89438ca9619b55c2",
+  "startedUTC": "2026-12-09T03:54:44.516003+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "ORIGINAL_GCC-02_LOCAL_INPUTS_PROFILE"
+}

@@ -1,0 +1,101 @@
+{
+  "files": [
+    {
+      "bytes": 30908,
+      "path": "collector.py",
+      "sha256": "f33dca96a2f8c06b41bcbded12dd6be5e9d2fdeadf86016826b5afadcba9d062"
+    },
+    {
+      "bytes": 1530,
+      "path": "one-campaign-marker.json",
+      "sha256": "b160aadced388a8a25fffb1a987f2ec0e7be4958dbb7e0a1c11b027303694f7d"
+    },
+    {
+      "bytes": 1512,
+      "path": "requests/01-bashrc/authenticated-source.json",
+      "sha256": "642f4cd4690c519e6aa93e69487308f4d0056ebb15e923642fa400740f3b7b7b"
+    },
+    {
+      "bytes": 265,
+      "path": "requests/01-bashrc/decoded-source.txt",
+      "sha256": "ff75bd25a858d543a9a42089dccabcd2e27778e786b4bcb35ae2a376201fef03"
+    },
+    {
+      "bytes": 826,
+      "path": "requests/01-bashrc/request.json",
+      "sha256": "6b7a6cac262c076bcde07fe1112cdfeed1ab28eaee60af0c8281cf3a56b3f0aa"
+    },
+    {
+      "bytes": 2061,
+      "path": "requests/01-bashrc/response-receipt.json",
+      "sha256": "55d85cb07f70cb9b00d5e5345006ce987fcf85c4e05e1cb0c9c63d17969364ff"
+    },
+    {
+      "bytes": 779,
+      "path": "requests/01-bashrc/response.body",
+      "sha256": "15ba9ac6b8d2daebf64035028f2620004eed349e43127cf634d5db04965c245f"
+    },
+    {
+      "bytes": 1556,
+      "path": "requests/02-bash-noinfo.patch/authenticated-source.json",
+      "sha256": "1e484c5438f72a8c6a8acfc9c0be4bcd4d46b4e5707fb81d0118c2a92d5d364f"
+    },
+    {
+      "bytes": 393,
+      "path": "requests/02-bash-noinfo.patch/decoded-source.txt",
+      "sha256": "d821496623974e1930dab5f9c11e82f7d4d92c5d6005a2b28a9da62bc6a0699d"
+    },
+    {
+      "bytes": 848,
+      "path": "requests/02-bash-noinfo.patch/request.json",
+      "sha256": "6e21e86628e9ab70c7ce8d99372677996a6c44df39021cd9079d99f2a0aae2fd"
+    },
+    {
+      "bytes": 2096,
+      "path": "requests/02-bash-noinfo.patch/response-receipt.json",
+      "sha256": "7a653cea4af17f9fffcbb2bdc196ee5820366f79e14c96a7be51b5948295e24d"
+    },
+    {
+      "bytes": 969,
+      "path": "requests/02-bash-noinfo.patch/response.body",
+      "sha256": "917bd73d0a9e3399f75c1d4f675f0b56e00fe9ae07d765cddb4f73fb00b6a503"
+    },
+    {
+      "bytes": 1556,
+      "path": "requests/03-profile-bashrc.sh/authenticated-source.json",
+      "sha256": "af74a3b35ce209a8ee3346ea38d844331bf17a0c089915a3d228f39a496d3b48"
+    },
+    {
+      "bytes": 402,
+      "path": "requests/03-profile-bashrc.sh/decoded-source.txt",
+      "sha256": "92995ce139ad668bf9e70b9246cee6cdd080942d9a13fdcfbbe1cdaaacdfd9a8"
+    },
+    {
+      "bytes": 848,
+      "path": "requests/03-profile-bashrc.sh/request.json",
+      "sha256": "2ebafed5e25cd462bdc4d7f7d7275dbfe4c86122d3e1ffbb7251f4d00ecd39e2"
+    },
+    {
+      "bytes": 2090,
+      "path": "requests/03-profile-bashrc.sh/response-receipt.json",
+      "sha256": "43676e26a789e6e43307afccd887ef5445ab0e7e38b7b8a8496e34d949f413ae"
+    },
+    {
+      "bytes": 981,
+      "path": "requests/03-profile-bashrc.sh/response.body",
+      "sha256": "dcdb474639bb9ef6e01ac913885a158cb745632d797253a1bceed2620cf87756"
+    },
+    {
+      "bytes": 2240,
+      "path": "specification.json",
+      "sha256": "7bd3caa7da35c377a783e7f20c6e1754f1bbdda4043fbdfa16d874d25785555a"
+    },
+    {
+      "bytes": 3816,
+      "path": "summary.json",
+      "sha256": "334fc9517487c6ab13ff893551f2cf69cdfe0252db06707f5179e2770a3dd495"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact declared local source text/API custody only; no patch application, behavior test, archive fetch or execution"
+}

@@ -1,0 +1,38 @@
+{
+  "actions": [],
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/remaining53-local-source-20261209/ada/collect_support.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "5773ba9be29a93161c055f54b399319abdff7986",
+    "--expected-spec-sha256",
+    "84995713ed8e9d64fceb8305eb6f04a0254efe42de782d4c199f4b5b6306b1fd"
+  ],
+  "collectorSHA256": "d9691c7f5acb1d207b1df26d76415d3e91c3aef7ee0f2dfe434797aef207c063",
+  "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-ada-local-inputs-dispatch-ff770f81/tmp"
+  },
+  "expectedCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+  "independentSourceReviewSHA256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "retryCount": 0,
+  "schema": 1,
+  "specSHA256": "84995713ed8e9d64fceb8305eb6f04a0254efe42de782d4c199f4b5b6306b1fd",
+  "startedUTC": "2026-12-09T03:53:04.336520+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "ORIGINAL_ADA_LOCAL_INPUTS_PROFILE"
+}

@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+  "expectedPath": "main/bash/bash-noinfo.patch",
+  "expectedRecipeSHA512": "9d8845491d0fe335bdd8e9a2bd98bda54bfed2ae3c35b2196c6d5a38bdf96c4d97572ba7d6b19ab605ef4e8f001f64cf3312f87dedebb9e37a95ad2c44e33cdb",
+  "method": "GET",
+  "number": 2,
+  "origin": "bash",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:53:32.097273+00:00",
+  "startedMonotonic": 0.643927875,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbash%2Fbash-noinfo.patch?ref=052899da729dfcd14a202ddd63e5d5cc5e2fb533"
+}

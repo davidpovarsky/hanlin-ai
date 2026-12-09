@@ -1,0 +1,89 @@
+{
+  "boundSavedRootCloseoutFields": [
+    "acceptedForSerialNextDecision",
+    "arbitraryDescendantClearanceClaimed",
+    "authenticatedInputs",
+    "captureManifestSHA256",
+    "capturePayloadsVerified",
+    "closedUTC",
+    "collectorSeconds",
+    "decodedBytes",
+    "dispatchSHA256",
+    "jobID",
+    "laterNumericPIDProbe",
+    "normalLeaderReaped",
+    "profile",
+    "responseBytes",
+    "savedPID",
+    "sourceAndSpecUnchanged",
+    "summarySHA256",
+    "terminalSHA256",
+    "tmpEmpty"
+  ],
+  "collectorOrOperationReplayed": false,
+  "currentResultReaderAttemptNumber": 1,
+  "currentResultReaderHistory": [],
+  "currentSentinelMarginSeconds": 660,
+  "duplicateGCCArchiveExclusionCountedOnce": true,
+  "gccOriginalOriginSeparateFromProfile": true,
+  "historicalReaderOrAuthorFailureReattributedToActualCollection": false,
+  "laterNumericPIDProbeRequired": {
+    "exit": 1,
+    "stderr": "",
+    "stdout": ""
+  },
+  "legacyCloseoutBooleanFieldsAssumed": false,
+  "liveProcessQueryPerformed": false,
+  "priorReaderMetadataHistoryPreservedByReference": {
+    "bytes": 3080,
+    "gitBlobID": "b013660c5655bd0f74e657bf643e41d92a21ed2e",
+    "gitCommit": "b8b14d4c57571406a65121ca63f596809ca3d45e",
+    "path": "docs/runtime/linux/baselayout-icu-node-local-results-20261209/analysis/schema-reading-observation.json",
+    "sha256": "5de2496cda692b53030ace6afefe8f4954f65909c9299daf08ade03e638d64f8"
+  },
+  "schema": 1,
+  "serialAdmissionIsProductAcceptance": false,
+  "sourceAdaptationHistory": {
+    "cause": "Two authoring anchors assumed two leading spaces in one-space-indented dictionary fields",
+    "collectorOrRequestReplay": false,
+    "correction": "Use the exact retained keys and anchored block boundaries independent of leading whitespace",
+    "initialExactStringAssertionFailed": true,
+    "phase": "Local authoring only, before any result-reader execution or result writes",
+    "resultReaderReplayedForThisCorrection": false,
+    "sourceAuthoringFailureCount": 2
+  },
+  "sourceAuthoringHistoryPreservedByReference": {
+    "currentAuthorAttempt": 1,
+    "localGeneratorDelimiterFailureWasNotACollectorAttempt": true,
+    "preparation": {
+      "bytes": 9366,
+      "gitBlobID": "19cb9ed9e12f74f2319c12ff388bf0724ec5551b",
+      "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+      "path": "docs/runtime/linux/remaining53-local-source-20261209/preparation.json",
+      "sha256": "2affbcb9d85fde4e7ecb8ba3e65cf470778534d818af47f2c03ad1e2554cd826"
+    },
+    "priorMetadataFailuresReattributedToCurrentCollection": false,
+    "references": [
+      {
+        "bytes": 1889,
+        "gitBlobID": "08306d82371abf0a9d467500cfe1918fba71fbb3",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/authoring-history-reference.json",
+        "sha256": "fd9c2c4c5867295b53aab4b9a7b3b1cce66e12f49a547472f14d82378837e3b4"
+      },
+      {
+        "bytes": 1772,
+        "gitBlobID": "72bcbb47f9dd5488ee16220bba2d8b906748fa2c",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/prior-authoring-history-reference.json",
+        "sha256": "6d26f8ca1b177039ecc83679b80aeb5ed0860dfbd6a1acf7371a8f9ca3200574"
+      }
+    ],
+    "sourceFreezeFormattingDisposition": {
+      "bytes": 5679,
+      "meaning": "Preserved unified-diff blank-context formatting warning; no source or collector change",
+      "path": "/Users/m1/builds/hanlin-linux-remaining53-source-preparation-ff770f81/freeze-formatting-disposition.json",
+      "sha256": "e6efa9e85d518c5594f6b5c54155330699fcc278ab45a8b1977dd56a3d753de1"
+    }
+  }
+}

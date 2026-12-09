@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+  "expectedPath": "main/git/git-daemon.confd",
+  "expectedRecipeSHA512": "fbf1f425206a76e2a8f82342537ed939ff7e623d644c086ca2ced5f69b36734695f9f80ebda1728f75a94d6cd2fcb71bf845b64239368caab418e4d368c141ec",
+  "method": "GET",
+  "number": 2,
+  "origin": "git",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:55:08.914678+00:00",
+  "startedMonotonic": 0.933521916,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgit%2Fgit-daemon.confd?ref=f2a107417b574d025cbde2a6631fbc54017d6a85"
+}

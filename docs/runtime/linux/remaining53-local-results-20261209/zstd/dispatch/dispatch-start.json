@@ -1,0 +1,38 @@
+{
+  "actions": [],
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/remaining53-local-source-20261209/zstd/collect_support.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "5773ba9be29a93161c055f54b399319abdff7986",
+    "--expected-spec-sha256",
+    "67d5012d8730c1626d35eb390ce9b6052526a08bcee269f17488ba0547174389"
+  ],
+  "collectorSHA256": "cdc7e543333158af9f2cf95102acbe0e14ba23dbfc349032e3cd872ebc38d97a",
+  "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-zstd-local-inputs-dispatch-ff770f81/tmp"
+  },
+  "expectedCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+  "independentSourceReviewSHA256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "retryCount": 0,
+  "schema": 1,
+  "specSHA256": "67d5012d8730c1626d35eb390ce9b6052526a08bcee269f17488ba0547174389",
+  "startedUTC": "2026-12-09T03:55:53.650493+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "ORIGINAL_ZSTD_LOCAL_INPUTS_PROFILE"
+}
