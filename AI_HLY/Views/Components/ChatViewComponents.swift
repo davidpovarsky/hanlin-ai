@@ -55,6 +55,7 @@ struct ChatBubbleView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.openWindow) private var openWindow
     @Environment(\.chatExcerptSource) private var excerptSource
+    @Environment(\.chatAttachReplyQuote) private var attachReplyQuote
     @Environment(\.chatSourceDestination) private var selectionSourceDestination
     @Environment(\.locale) private var previewLocale
     @Environment(\.layoutDirection) private var previewLayoutDirection
@@ -307,6 +308,7 @@ struct ChatBubbleView: View {
         .sheet(isPresented: $translatedTextSelectionSheetPresented) {
             TextSelectionView(text: translatedText,
                 savePersonal: { savePersonalExcerpt($0.text, markdown: translatedText, selection: $0) })
+                .environment(\.chatAttachReplyQuote, nil)
                 .environment(\.chatSourceDestination, savedSourceSurface == .translation ? selectionSourceDestination : nil)
         }
         .sheet(isPresented: $isKnowledgeWritingSheetPresented) {
@@ -1509,7 +1511,7 @@ struct ChatBubbleView: View {
     }
 
     private var originalMessageActions: HanlinMessageActions {
-        .init(copy: copyToClipboard,
+        var actions = HanlinMessageActions(copy: copyToClipboard,
               select: { isTextSelectionSheetPresented = true },
               speech: {
                   tts.setContextIfNeeded(modelContext)
@@ -1522,6 +1524,10 @@ struct ChatBubbleView: View {
               saveKnowledge: { createAndSaveKnowledgeRecord(with: text) },
               delete: onDelete == nil ? nil : { showDeleteConfirmation = true },
               retry: onRetry, continueResponse: onContinue)
+        if role == "assistant", attachReplyQuote != nil {
+            actions.quote = { quoteFullResponse() }
+        }
+        return actions
     }
 
     // MARK: - AI 助手消息内容
@@ -2078,9 +2084,42 @@ struct ChatBubbleView: View {
         }
     }
 
+    private func renderedAnswerClipboard() async -> HanlinRenderedClipboardPayload {
+        if role == "user" { return HanlinRenderedMessageClipboard.selection(text) }
+        let identity = richMessageContext?.state.identity ?? PresentationMessageIdentity(
+            appID: "hanlin.app", conversationID: excerptSource?.chatRecordID ?? id, messageID: id)
+        let parts = OpenUIInlineParts.split(text, identity: identity,
+            catalogs: richMessageContext?.state.profile.catalogs.map(\.reference) ?? [], isStreaming: false)
+        let citations = HanlinMessageCitations(messageID: id, evidence: agentRun?.evidenceItems ?? [],
+            transcript: agentRun?.transcriptItems ?? [], resources: resources ?? [], isComplete: !isResponding)
+        var labels: [String: String] = [:]
+        let projected = parts.map { part -> MessageRichPart in
+            guard case .markdown(let markdown) = part.payload else { return part }
+            let projection = citations.projection(for: markdown, partID: part.id)
+            for group in projection.groups {
+                labels[group.url.absoluteString] = group.sources.map(\.title).joined(separator: ", ")
+            }
+            return .init(id: part.id, identity: part.identity, streamOrder: part.streamOrder,
+                catalogVersions: part.catalogVersions, payload: .markdown(projection.markdown), isComplete: part.isComplete)
+        }
+        return await HanlinRenderedMessageClipboard.payload(parts: projected, citationLabels: labels,
+            renderedRichText: richMessageContext?.state.renderedClipboardText(for: parts) ?? [:])
+    }
+
     private func copyToClipboard() {
-        UIPasteboard.general.string = markdownToPlainText(text)
-        messageCopyFeedback.recordCopy()
+        Task { @MainActor in
+            let payload = await renderedAnswerClipboard()
+            if HanlinRenderedMessageClipboard.copy(payload) { messageCopyFeedback.recordCopy() }
+        }
+    }
+
+    private func quoteFullResponse() {
+        guard role == "assistant", let attachReplyQuote else { return }
+        Task { @MainActor in
+            let payload = await renderedAnswerClipboard()
+            guard !payload.isEmpty else { return }
+            attachReplyQuote(payload.plainText, nil)
+        }
     }
 }
 
@@ -2680,8 +2719,11 @@ struct TextSelectionView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var writingRequest: WritingRequest?
     @State private var selectedText: String?
+    @State private var selectedReplyQuote: ChatTextQuote?
+    @Environment(\.chatAttachReplyQuote) private var attachReplyQuote
+    @Environment(\.chatExcerptSource) private var excerptSource
     @Environment(\.modelContext) private var modelContext
-    @State private var isCopy: Bool = false      // 复制按钮状态：true 表示复制成功
+    @State private var copyFeedback = HanlinMessageCopyFeedback()
     @State private var isSaved: Bool = false       // 存为知识按钮状态：true 表示保存成功
     @State private var shouldSelectAll: Bool = false // 全选触发状态
     @State private var showErrorAlert = false
@@ -2694,22 +2736,36 @@ struct TextSelectionView: View {
     @ScaledMetric(relativeTo: .body) var size_16: CGFloat = 16
     private let buttonSize: CGFloat = 36
 
+    private var selectableMarkdown: String {
+        guard attachReplyQuote != nil else { return text }
+        let identity = PresentationMessageIdentity(appID: "hanlin.app",
+            conversationID: excerptSource?.chatRecordID ?? UUID(),
+            messageID: excerptSource?.messageID ?? UUID())
+        return OpenUIInlineParts.split(text, identity: identity, catalogs: [], isStreaming: false)
+            .compactMap { part in
+                if case .markdown(let markdown) = part.payload { return markdown }
+                return nil
+            }.joined(separator: "\n\n")
+    }
+
     var body: some View {
-        HanlinMessageSelectionView(text: text, shouldSelectAll: $shouldSelectAll,
-            isCopied: isCopy, isSaved: isSaved,
+        HanlinMessageSelectionView(text: selectableMarkdown, shouldSelectAll: $shouldSelectAll,
+            isCopied: copyFeedback.isCopied, isSaved: isSaved,
             writingActions: WritingTool.allCases.map { tool in
                 .init(id: tool.rawValue, title: tool.title, symbol: "wand.and.stars") {
                     let selection = selectedText.flatMap { $0.isEmpty ? nil : $0 } ?? text
                     writingRequest = WritingRequest(tool: tool, text: selection)
                 }
-            }, saveKnowledge: saveKnowledge, copy: copyToClipboard) {
-            ChatMarkdownView(text: text,
+            }, saveKnowledge: saveKnowledge, copy: copyToClipboard,
+            quote: replySelectionAction, canQuote: selectedReplyQuote != nil) {
+            ChatMarkdownView(text: selectableMarkdown, messageText: text,
                 savePersonal: savePersonal,
                 saveKnowledge: { selection in
                     selectedText = selection
                     saveKnowledge()
                 }, documentSelectionMode: true,
                 onSelectionChanged: { selection in
+                    selectedReplyQuote = selection.text.isEmpty ? nil : selection
                     let next = selection.text.isEmpty ? nil : selection.text
                     if selectedText != next { selectedText = next }
                 }, selectAllRequest: $shouldSelectAll)
@@ -2752,13 +2808,29 @@ struct TextSelectionView: View {
     }
 
     // 复制操作：复制后状态切换2秒后恢复
+    private var replySelectionAction: (() -> Void)? {
+        guard let attachReplyQuote else { return nil }
+        return {
+            guard let selection = selectedReplyQuote else { return }
+            let scoped = ChatTextQuote(text: selection.text, renderedText: selection.renderedText,
+                range: selection.range, sourceBlockID: selection.sourceBlockID.map { "hanlin-message:" + $0 })
+            attachReplyQuote(selection.text, scoped)
+            dismiss()
+        }
+    }
+
     private func copyToClipboard() {
-        UIPasteboard.general.string = selectedText ?? text
-        isCopy = true
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-            withAnimation {
-                isCopy = false
+        Task { @MainActor in
+            let payload: HanlinRenderedClipboardPayload
+            if let selectedText, !selectedText.isEmpty {
+                payload = HanlinRenderedMessageClipboard.selection(selectedText)
+            } else {
+                let identity = PresentationMessageIdentity(appID: "hanlin.app",
+                    conversationID: excerptSource?.chatRecordID ?? UUID(),
+                    messageID: excerptSource?.messageID ?? UUID())
+                payload = await HanlinRenderedMessageClipboard.payload(markdown: text, identity: identity)
             }
+            if HanlinRenderedMessageClipboard.copy(payload) { copyFeedback.recordCopy() }
         }
     }
     

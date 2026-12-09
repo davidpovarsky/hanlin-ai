@@ -742,6 +742,42 @@ struct NativeOpenUINode: View {
         return data[row]
     }
 
+    /// Export completed read-only native trees through the same typed display
+    /// projections, without inspecting arbitrary props, forms, bindings or actions.
+    static func renderedClipboardText(_ value: PresentationValue) -> String {
+        if let values = value.array {
+            return values.map(renderedClipboardText).filter { !$0.isEmpty }.joined(separator: "\n")
+        }
+        guard let node = value.object else { return dataTableCell(value).searchText }
+        guard let type = node["typeName"]?.string, let p = node["props"]?.object else { return "" }
+        switch type {
+        case "Stack", "Card":
+            return renderedClipboardText(p["children"] ?? .null)
+        case "Table":
+            let input = dataTableInput(columns: p["columns"]?.array ?? [],
+                                       tableID: node["id"]?.string ?? "clipboard")
+            let header = input.columns.map(\.title).joined(separator: "\t")
+            return ([header] + input.rows.map { $0.cells.map(\.searchText).joined(separator: "\t") })
+                .filter { !$0.isEmpty }.joined(separator: "\n")
+        case "LineChart", "BarChart", "HorizontalBarChart", "PieChart":
+            guard let chart = HanlinDataChartProjection(openUITypeName: type, properties: p) else { return "" }
+            let rows = chart.points.compactMap { point -> String? in
+                guard let number = point.value else { return nil }
+                return [point.seriesLabel, point.label, PresentationValue.number(number).displayText]
+                    .filter { !$0.isEmpty }.joined(separator: "\t")
+            }
+            return ([p["title"]?.string ?? ""] + rows).filter { !$0.isEmpty }.joined(separator: "\n")
+        case "Steps":
+            return (p["items"]?.array ?? []).enumerated().map { index, item in
+                let props = item.object?["props"]?.object ?? [:]
+                return "\(index + 1). " + (props["title"]?.string ?? "") + "\n"
+                    + renderedClipboardText(props["subtitle"] ?? props["details"] ?? .null)
+            }.joined(separator: "\n")
+        default:
+            return dataTableCell(value).searchText
+        }
+    }
+
     /// Index only the original renderer's known, visible text properties. Never
     /// search a serialized node, hidden field value, URL, binding or action payload.
     static func dataTableCell(_ value: PresentationValue) -> HanlinDataTableCell {

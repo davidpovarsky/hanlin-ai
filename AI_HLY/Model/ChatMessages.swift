@@ -10,6 +10,7 @@ import Foundation
 import SwiftData
 import PhotosUI
 import HanlinPlatformContracts
+import HanlinPresentationKit
 
 // 资源数据结构体
 public struct Resource: Codable, Sendable {
@@ -116,6 +117,13 @@ class ChatMessages {
     /// Optional additive storage keeps old conversations readable. Values are
     /// copied at send time; a later draft cannot mutate a historical selection.
     var capabilityAttachmentsData: Data? = nil
+
+    /// Optional immutable reply excerpts; old history has no quote payload.
+    var quoteAttachmentsData: Data? = nil
+    var replyQuotes: [HanlinMessageQuote] {
+        guard let data = quoteAttachmentsData else { return [] }
+        return (try? JSONDecoder().decode([HanlinMessageQuote].self, from: data)) ?? []
+    }
 
     var capabilityAttachments: [HanlinCapabilityAttachment] {
         (try? decodedCapabilityAttachments()) ?? []

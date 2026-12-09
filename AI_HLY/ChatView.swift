@@ -270,7 +270,19 @@ struct ChatView: View {
     @State private var selectedURLs: [String] = []          // 解析出的 URL 列表
     @State private var isMultiSelectMode: Bool = false      // 是否开启多选模式
     @State private var selectedMessageIDs: Set<UUID> = []   // 选中的消息 ID 集合
-    @Environment(\.chatSourceDestination) private var sourceDestination
+    @Environment(\.chatSourceDestination) private var inheritedSourceDestination
+    @State private var replyQuoteDestination: ChatSourceDestination?
+    private var sourceDestination: ChatSourceDestination? {
+        if let replyQuoteDestination, replyQuoteDestination.chatRecordID == effectiveChatSessionID {
+            return replyQuoteDestination
+        }
+        return inheritedSourceDestination
+    }
+    private func openReplyQuote(_ quote: HanlinMessageQuote) {
+        guard ownsCurrentMutationOrigin, quote.conversationID == effectiveChatSessionID,
+              let row = allMessages.first(where: { $0.id == quote.messageID && $0.role == "assistant" }) else { return }
+        replyQuoteDestination = .init(replyQuote: quote, markdown: row.text ?? "")
+    }
     @State private var nativeSelectionIDs: Set<UUID> = []
     @State private var pendingSourceScroll: UUID?
     @State private var sourceScrollTask: Task<Void, Never>?
@@ -279,7 +291,7 @@ struct ChatView: View {
     @State private var sourceScrollNeedsCorrection = false
     @State private var revealedSourceRequest: UUID?
     private var effectiveMatchedMessageID: UUID? {
-        if let sourceDestination, sourceDestination.chatRecordID == chatRecord.id { return sourceDestination.messageID }
+        if let sourceDestination, sourceDestination.chatRecordID == effectiveChatSessionID { return sourceDestination.messageID }
         return matchedMessageID
     }
     var matchedMessageID: UUID?                             // 匹配的消息 ID
@@ -1698,6 +1710,10 @@ struct ChatView: View {
                 traceAutoFollowPosition("jump-request", significant: true)
                 resumeFollowingLatest(using: scrollViewProxy)
             }
+            .environment(\.chatSourceDestination, sourceDestination)
+            .onChange(of: composerDraft.quoteNavigationRequest?.id) { _, _ in
+                if let request = composerDraft.quoteNavigationRequest { openReplyQuote(request.quote) }
+            }
             .task(id: sourceDestination?.id) {
                 revealMatchedSource(using: scrollViewProxy)
             }
@@ -2259,6 +2275,11 @@ struct ChatView: View {
         if msg.role == "user", !msg.capabilityAttachments.isEmpty {
             HanlinCapabilityAttachmentSummary(attachments: msg.capabilityAttachments)
         }
+        if msg.role == "user" {
+            ForEach(msg.replyQuotes.filter { $0.conversationID == effectiveChatSessionID }) { quote in
+                HanlinMessageQuoteView(quote: quote, onOpen: { openReplyQuote(quote) })
+            }
+        }
         ChatBubbleView(
             temporaryRecord: TemporaryRecord,
             containerWidth: chatContainerWidth,
@@ -2322,6 +2343,7 @@ struct ChatView: View {
         ))
         .environment(\.hanlinRichMessageContext, richContext)
         .hanlinPresentationProfileStyle(rowStyle.profile)
+        .environment(\.chatAttachReplyQuote, replyQuoteAction(for: msg))
         .environment(\.chatExcerptSource, ChatExcerptSource(
             chatRecordID: chatRecord.id, messageID: msg.id, groupID: msg.groupID,
             runID: activityRun?.id, title: chatRecord.name ?? String(localized: "Conversation", bundle: HanlinLocalization.bundle)
@@ -2536,6 +2558,22 @@ struct ChatView: View {
     }
 
     // 处理消息发送
+    private func replyQuoteAction(for row: ChatMessages) -> (@MainActor @Sendable (String, ChatTextQuote?) -> Void)? {
+        guard row.role == "assistant" else { return nil }
+        let conversationID = effectiveChatSessionID
+        let rowID = row.id
+        let origin = currentMutationOrigin
+        return { text, selection in
+            guard ownsCurrentMutationOrigin, admitsCurrentExecutionScene,
+                  currentMutationOrigin == origin, effectiveChatSessionID == conversationID,
+                  allMessages.contains(where: { $0.id == rowID && $0.role == "assistant" }),
+                  let quote = HanlinMessageQuote(conversationID: conversationID, messageID: rowID,
+                    text: text, sourceBlockID: selection?.sourceBlockID,
+                    renderedText: selection?.renderedText, range: selection?.range) else { return }
+            _ = composerDraft.attachQuote(quote)
+        }
+    }
+
     private func handleMessageSending(ifObservingMode: Bool, continuationText: String? = nil, richInteraction: HanlinHostInteractionRequest? = nil) {
         guard ownsCurrentMutationOrigin else { return }
         guard admitsCurrentExecutionScene else {
@@ -2585,7 +2623,11 @@ struct ChatView: View {
 
         let capabilityAttachments: [HanlinCapabilityAttachment]
         let capabilityData: Data?
+        let quoteData: Data?
         do {
+            let capturedQuotes = nativeInteraction == nil && !ifObservingMode && continuationText == nil && !isRetry
+                ? composerDraft.quoteSnapshot.filter { $0.conversationID == effectiveChatSessionID } : []
+            quoteData = capturedQuotes.isEmpty ? nil : try JSONEncoder().encode(capturedQuotes)
             if nativeInteraction != nil || ifObservingMode || continuationText != nil {
                 capabilityAttachments = []
             } else if isRetry {
@@ -2639,11 +2681,12 @@ struct ChatView: View {
                 row.promptUse = selectedPrompts.map { PromptCard(name: $0.name ?? "无名称", content: $0.content ?? "无内容") }
             }
             row.capabilityAttachmentsData = capabilityData
+            row.quoteAttachmentsData = quoteData
             userMessage = row
         }
         let requestHistory = retryMessagesOverride ?? (chatTemps + [userMessage].compactMap { $0 })
         let messagesToSend = HanlinConversationStreamProjection.requestMessages(
-            from: requestHistory, limit: maxMessagesNum)
+            from: requestHistory, limit: maxMessagesNum, conversationID: originalConversationID)
 
         let thisGroupID = UUID()
         // 创建助手消息占位符，并保存引用以便后续高效更新
@@ -2687,7 +2730,10 @@ struct ChatView: View {
         if !ifObservingMode {
             if !isRetry && continuationText == nil {
                 message = ""
-                if nativeInteraction == nil { composerDraft.clearCapabilities() }
+                if nativeInteraction == nil {
+                    composerDraft.clearCapabilities()
+                    composerDraft.clearQuotes()
+                }
                 selectedImages.removeAll()
                 selectedDocumentURLs = []
                 isInputActive = false

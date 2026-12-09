@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import HanlinPlatformContracts
+import HanlinPresentationKit
 
 #if canImport(UIKit)
 /// The original Hanlin draft owner shared by the app and independently embedded composers.
@@ -10,6 +11,16 @@ import HanlinPlatformContracts
 public final class HanlinComposerDraft {
     public private(set) var snapshot: NativeMultilineTextEditor.TextState
     public var capabilityAttachments: [HanlinCapabilityAttachment]
+    public private(set) var quotes: [HanlinMessageQuote] = []
+    public struct QuoteNavigationRequest: Equatable, Sendable {
+        public let id = UUID()
+        public let quote: HanlinMessageQuote
+    }
+    public private(set) var quoteNavigationRequest: QuoteNavigationRequest?
+    public func requestQuoteNavigation(_ quote: HanlinMessageQuote) {
+        guard quotes.contains(where: { $0.id == quote.id }) else { return }
+        quoteNavigationRequest = .init(quote: quote)
+    }
 
     public var text: String {
         get { snapshot.text }
@@ -50,6 +61,19 @@ public final class HanlinComposerDraft {
             $0.id != attachment.id && $0.selectionKey == attachment.selectionKey
         }
     }
+
+    /// Quotes are a separate typed attachment, never injected into editable text.
+    public var quoteSnapshot: [HanlinMessageQuote] { quotes }
+
+    @discardableResult
+    public func attachQuote(_ quote: HanlinMessageQuote) -> Bool {
+        guard !quote.text.isEmpty, !quotes.contains(where: { $0.sameSelection(as: quote) }) else { return false }
+        quotes.append(quote)
+        return true
+    }
+
+    public func removeQuote(id: UUID) { quotes.removeAll { $0.id == id } }
+    public func clearQuotes() { quotes.removeAll() }
 
     public func clearCapabilities() {
         capabilityAttachments.removeAll()

@@ -11,6 +11,7 @@ import HanlinPlatformContracts
 import HanlinAgentActivityCore
 import HanlinAgentActivityUI
 import HanlinRichUI
+import SwiftStreamingMarkdown
 import HanlinA2UI
 
 enum LabShimmerStyle: String, CaseIterable, Sendable {
@@ -21,6 +22,7 @@ struct LabMessage: Identifiable {
     let id = UUID()
     let isUser: Bool
     var text: String
+    var quotes: [HanlinMessageQuote] = []
     var selections: [LabPluginSelection] = []
     var selectedConfigurations: [HanlinCapabilityAttachment] = []
     var inferenceSettings: LabInferenceSnapshot? = nil
@@ -46,6 +48,7 @@ struct LabMessage: Identifiable {
 @MainActor @Observable
 final class LabSession {
     let draft = HanlinComposerDraft()
+    var highlightedQuote: HanlinMessageQuote?
     let plugins = LabPluginStore()
     static let photoLimit = 10
     var images: [LabImageAttachment] = []
@@ -65,7 +68,7 @@ final class LabSession {
         files.removeAll()
     }
     var canSendDraft: Bool {
-        !draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !images.isEmpty || !files.isEmpty
+        !draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !images.isEmpty || !files.isEmpty || !draft.quotes.isEmpty
     }
 
     func retireTranscriptAttachments() {
@@ -259,10 +262,15 @@ final class LabSession {
         pendingSendUserID == nil && !(responseFixture?.activityScenario != nil && isResponseActive) && fixture.activityScenario == nil
     }
 
-    func copyMessage(_ id: UUID, text: String) {
-        guard let index = messages.firstIndex(where: { $0.id == id }) else { return }
-        UIPasteboard.general.string = text
+    func copyMessage(_ id: UUID, payload: HanlinRenderedClipboardPayload) {
+        guard let index = messages.firstIndex(where: { $0.id == id }),
+              HanlinRenderedMessageClipboard.copy(payload) else { return }
         messages[index].messageCopyFeedback.recordCopy()
+    }
+
+    func addQuote(_ quote: HanlinMessageQuote) {
+        guard quote.conversationID == conversationID, messages.contains(where: { $0.id == quote.messageID && !$0.isUser }) else { return }
+        draft.attachQuote(quote)
     }
 
     func deleteMessage(_ id: UUID) {
@@ -452,22 +460,24 @@ final class LabSession {
     func sendDraft(deferResponse: Bool = false) { send(draft.text, deferResponse: deferResponse) }
     func send(_ raw: String, deferResponse: Bool = false) {
         let value = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard (!value.isEmpty || !images.isEmpty || !files.isEmpty), !isResponseActive else { return }
+        guard (!value.isEmpty || !images.isEmpty || !files.isEmpty || !draft.quotes.isEmpty), !isResponseActive else { return }
         let chosen = plugins.selected
         let configurations = plugins.attachments
         let inference = plugins.inferenceSnapshot
         let sentImages = images
         let sentFiles = files
+        let sentQuotes = draft.quoteSnapshot.filter { $0.conversationID == conversationID }
         let pluginNames = chosen.map { $0.title + " — " + $0.mode(true) }.joined(separator: "\n- ")
         let answer = chosen.isEmpty
             ? "זוהי תשובת הדגמה מקומית של Hanlin SDK. אפשר לבחור Plugin, Skill או כלי באמצעות הכפתור בתחתית הצ׳אט או באמצעות @."
             : "### היכולות שצירפת\n\n- " + pluginNames + "\n\nהבחירה נשמרה בהודעה. זוהי הדגמת ממשק בלבד; לא הופעלו כלים או חיבורים חיצוניים."
         draft.text = ""
+        draft.clearQuotes()
         plugins.clear()
         // Ownership transfers to the sent message. Clearing the draft must
         // NOT delete the local copies or evict their thumbnail cache.
         clearMedia(retireFiles: false)
-        begin(user: .init(isUser: true, text: value, selections: chosen,
+        begin(user: .init(isUser: true, text: value, quotes: sentQuotes, selections: chosen,
                          selectedConfigurations: configurations, inferenceSettings: inference,
                          imageAttachments: sentImages, fileAttachments: sentFiles),
               answer: answer, fixture: nil, chunks: .words, interval: 45,
@@ -933,6 +943,8 @@ private struct LabExperimentRoot: View {
     @State private var showsLauncherLab = false
     @State private var showsPluginCenter = false
     @State private var showsMotionCatalog = false
+    @State private var externalAIActivity: HanlinExternalAIActivityState = .active
+    @State private var externalAIUsesPurple = false
     @State private var columnVisibility: NavigationSplitViewVisibility = .automatic
     @State private var compactColumn: NavigationSplitViewColumn = .detail
 
@@ -1021,6 +1033,14 @@ private struct LabExperimentRoot: View {
                         Text("ML-231 Original").tag(HanlinStreamingAnimation.wordReveal)
                     }
                     Toggle(hebrew ? "עברית ו־RTL" : "Hebrew / RTL", isOn: $hebrew)
+                    Picker(hebrew ? "AI חיצוני — הדגמה" : "External AI — demo", selection: $externalAIActivity) {
+                        Text(hebrew ? "מנותק" : "Disconnected").tag(HanlinExternalAIActivityState.disconnected)
+                        Text(hebrew ? "מחובר" : "Connected").tag(HanlinExternalAIActivityState.connected)
+                        Text(hebrew ? "פעיל" : "Active").tag(HanlinExternalAIActivityState.active)
+                    }
+                    .accessibilityIdentifier("lab-external-ai-state")
+                    Toggle(hebrew ? "צבע מארח סגול" : "Purple host accent", isOn: $externalAIUsesPurple)
+                        .accessibilityIdentifier("lab-external-ai-host-accent")
                 }
                 Section {
                     Text(hebrew ? "סביבת ניסוי של Hanlin SDK. נתוני דוגמה בלבד." : "Hanlin SDK experiment. Local sample data only.")
@@ -1070,6 +1090,11 @@ private struct LabExperimentRoot: View {
         .hanlinChatAppearance(session.demoAppearance)
         .hanlinChatMotion(session.demoReduce ? .none : .relaxed)
         .preferredColorScheme(session.demoScheme)
+        .tint(externalAIUsesPurple ? .purple : .accentColor)
+        .hanlinExternalAIActivityGlow(
+            externalAIActivity,
+            tint: externalAIUsesPurple ? .purple : session.demoAppearance.resolvedComposerControlAccent()
+        )
         .task {
             #if targetEnvironment(simulator)
             if ProcessInfo.processInfo.arguments.contains("-LabSentLTR") { hebrew = false }
@@ -1223,6 +1248,13 @@ private struct LabChat: View {
             let text = message.text.trimmingCharacters(in: .whitespacesAndNewlines)
             return .init(id: message.id,preview: text.isEmpty ? (hebrew ? "קבצים מצורפים" : "Attachments") : String(text.prefix(140)))
         }
+    }
+
+    private func navigateToQuote(_ quote: HanlinMessageQuote) {
+        guard quote.conversationID == session.conversationID,
+              session.messages.contains(where: { $0.id == quote.messageID }) else { return }
+        session.highlightedQuote = quote
+        navigateToMessage(quote.messageID)
     }
 
     private func navigateToMessage(_ id: UUID) {
@@ -1689,6 +1721,7 @@ private struct LabChat: View {
                                     LabMessageRow(message: message, session: session,
                                                   containerWidth: max(1, min(820, geo.size.width) - 32),
                                                   onOpenAttachment: openAttachment,
+                                                  onOpenQuote: navigateToQuote,
                                                   sendFrameStore: message.id == sendAnchorID ? sendFrames : nil)
                                 }
                             }
@@ -1846,6 +1879,18 @@ private struct LabChat: View {
                         }
                     } input: {
                         VStack(alignment: .leading, spacing: 2) {
+                            if !session.draft.quotes.isEmpty {
+                                ScrollView {
+                                    VStack(spacing: 5) {
+                                        ForEach(session.draft.quotes) { quote in
+                                            HanlinMessageQuoteView(quote: quote, onOpen: { navigateToQuote(quote) },
+                                                onRemove: { session.draft.removeQuote(id: quote.id) })
+                                        }
+                                    }
+                                }
+                                .frame(maxHeight: min(CGFloat(session.draft.quotes.count) * 76, 152))
+                                .accessibilityIdentifier("lab-draft-quotes")
+                            }
                             if let query, !isExpanded { suggestions(query) }
                                 NativeMultilineTextEditor(
                                     text: draft, textHeight: $editorHeight,
@@ -2087,6 +2132,7 @@ private struct LabMessageRow: View {
     let session: LabSession
     let containerWidth: CGFloat
     let onOpenAttachment: (LabAttachmentPreview) -> Void
+    var onOpenQuote: (HanlinMessageQuote) -> Void = { _ in }
     var sendFrameStore: HanlinSendFrameStore? = nil
     @Environment(\.locale) private var locale
     @Environment(\.layoutDirection) private var direction
@@ -2097,7 +2143,7 @@ private struct LabMessageRow: View {
     @State private var isActivityExpanded = false
     @State private var isSelecting = false
     @State private var selectAll = false
-    @State private var selectedText: String?
+    @State private var selectedQuote: HanlinMessageQuote?
 
     private var sources: [HanlinSourceReference] {
         var seen = Set<String>()
@@ -2118,9 +2164,74 @@ private struct LabMessageRow: View {
             namespace: namespace, isComplete: !session.isCurrent(message.id))
     }
 
+    private var identity: PresentationMessageIdentity {
+        message.activityState?.identity ?? .init(appID: "hanlin.sdk.lab",
+            conversationID: session.conversationID, messageID: message.id)
+    }
+
+    private var markdownParts: [(id: String, text: String)] {
+        OpenUIInlineParts.split(message.text, identity: identity, catalogs: [], isStreaming: session.isCurrent(message.id))
+            .compactMap { part in
+                if case .markdown(let text) = part.payload { return (message.activityState == nil ? "answer" : part.id, text) }
+                return nil
+            }
+    }
+
+    private var quoteMenuItems: [TextContextMenuItem] {
+        guard !message.isUser else { return [] }
+        return [.init(id: "hanlin.quote", title: HanlinQuoteCopyStrings.quote, image: UIImage(systemName: "quote.bubble"))]
+    }
+
+    private func quoteSelection(_ selection: MarkdownTextSelection, part: String?) {
+        guard let quote = HanlinMessageQuote(conversationID: session.conversationID,
+            messageID: message.id, selection: selection, sourcePartID: part) else { return }
+        session.addQuote(quote)
+    }
+
+    private func clipboardPayload() async -> HanlinRenderedClipboardPayload {
+        if message.isUser { return HanlinRenderedMessageClipboard.selection(message.text) }
+        // Apply the same citation projection that supplies the visible renderer.
+        var labels: [String: String] = [:]
+        let parts = OpenUIInlineParts.split(message.text, identity: identity,
+            catalogs: message.activityState?.profile.catalogs.map(\.reference) ?? [], isStreaming: false)
+        let projected = parts.map { part -> MessageRichPart in
+            guard case .markdown(let text) = part.payload else { return part }
+            let projection = citationProjection(text, namespace: message.activityState == nil ? "answer" : part.id)
+            for group in projection.groups {
+                labels[group.url.absoluteString] = group.sources.map(\.title).joined(separator: ", ")
+            }
+            return .init(id: part.id, identity: part.identity, streamOrder: part.streamOrder,
+                catalogVersions: part.catalogVersions, payload: .markdown(projection.markdown), isComplete: part.isComplete)
+        }
+        return await HanlinRenderedMessageClipboard.payload(parts: projected,
+            citationLabels: labels, renderedRichText: message.activityState?.renderedClipboardText(for: parts) ?? [:])
+    }
+
+    private func copyFullMessage() {
+        Task { @MainActor in
+            session.copyMessage(message.id, payload: await clipboardPayload())
+        }
+    }
+
+    private func quoteFullMessage() {
+        Task { @MainActor in
+            let payload = await clipboardPayload()
+            guard let quote = HanlinMessageQuote(conversationID: session.conversationID,
+                messageID: message.id, text: payload.plainText) else { return }
+            session.addQuote(quote)
+        }
+    }
+
     @ViewBuilder private func answerMarkdown(_ text: String, namespace: String = "answer", complete: Bool = false) -> some View {
         let projection = citationProjection(text, namespace: namespace)
         HanlinMessageMarkdownView(text: projection.markdown, citationGroups: projection.groups,
+            contextMenuItems: quoteMenuItems,
+            onSelectionAction: { id, selection in
+                if id == "hanlin.quote" { quoteSelection(selection, part: namespace) }
+            },
+            highlight: session.highlightedQuote.flatMap { quote in
+                quote.messageID == message.id && quote.sourcePartID == namespace ? quote.selectionHighlight : nil
+            },
             isStreaming: !complete && session.isCurrent(message.id) && (session.isStreaming || session.demoStepping) && !message.isThinking,
             isLiveResponse: !complete && session.isCurrent(message.id) && !message.isThinking,
             retentionID: message.id.uuidString + ":" + namespace)
@@ -2153,11 +2264,13 @@ private struct LabMessageRow: View {
     }
 
     private var actions: HanlinMessageActions {
-        .init(copy: {
-            session.copyMessage(message.id, text: message.text)
-        }, select: { isSelecting = true }, delete: {
-            session.deleteMessage(message.id)
-        })
+        var result = HanlinMessageActions(copy: { copyFullMessage() },
+            select: { selectedQuote = nil; isSelecting = true },
+            delete: { session.deleteMessage(message.id) })
+        if !message.isUser {
+            result.quote = { quoteFullMessage() }
+        }
+        return result
     }
 
     private var right: HorizontalAlignment { direction == .rightToLeft ? .leading : .trailing }
@@ -2174,6 +2287,10 @@ private struct LabMessageRow: View {
         Group {
             if message.isUser {
                 VStack(alignment: right, spacing: 7) {
+                    ForEach(message.quotes) { quote in
+                        HanlinMessageQuoteView(quote: quote, onOpen: { onOpenQuote(quote) })
+                            .frame(maxWidth: min(420, containerWidth * 0.85))
+                    }
                     if !message.selections.isEmpty {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 5) {
@@ -2271,14 +2388,40 @@ private struct LabMessageRow: View {
                     openURL(url)
                 }
         }
+        .task(id: session.highlightedQuote?.id) {
+            guard let quote = session.highlightedQuote, quote.messageID == message.id else { return }
+            try? await Task.sleep(for: .seconds(4))
+            if !Task.isCancelled && session.highlightedQuote?.id == quote.id { session.highlightedQuote = nil }
+        }
+        .background {
+            if let quote = session.highlightedQuote, quote.messageID == message.id,
+               quote.selectionHighlight == nil {
+                RoundedRectangle(cornerRadius: 10).fill(Color.accentColor.opacity(0.08))
+            }
+        }
         .sheet(isPresented: $isSelecting) {
-            HanlinMessageSelectionView(text: message.text, shouldSelectAll: $selectAll,
+            let parts = markdownParts
+            let source = parts.map(\.text).joined(separator: "\n\n")
+            HanlinMessageSelectionView(text: source, shouldSelectAll: $selectAll,
                 isCopied: message.isCopied, copy: {
-                    session.copyMessage(message.id, text: selectedText ?? message.text)
-                }) {
-                HanlinMessageMarkdownView(text: message.text,
+                    if let selection = selectedQuote {
+                        session.copyMessage(message.id, payload: HanlinRenderedMessageClipboard.selection(selection.text))
+                    } else { copyFullMessage() }
+                }, quote: message.isUser ? nil : {
+                    if let selection = selectedQuote { session.addQuote(selection); isSelecting = false }
+                }, canQuote: selectedQuote != nil) {
+                HanlinMessageMarkdownView(text: source,
+                    contextMenuItems: quoteMenuItems,
+                    onSelectionAction: { id, selection in
+                        if id == "hanlin.quote" {
+                            quoteSelection(selection, part: parts.count == 1 ? parts.first?.id : nil)
+                            isSelecting = false
+                        }
+                    },
                     onSelectionChanged: { selection in
-                        selectedText = selection.text.isEmpty ? nil : selection.text
+                        selectedQuote = HanlinMessageQuote(conversationID: session.conversationID,
+                            messageID: message.id, selection: selection,
+                            sourcePartID: parts.count == 1 ? parts.first?.id : nil)
                     }, documentSelectionMode: true, selectAllRequest: $selectAll)
             }
         }

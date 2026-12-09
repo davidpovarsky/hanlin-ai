@@ -24,6 +24,7 @@ let package = Package(
         .package(path: "../HanlinAgentSDK"),
         .package(url: "https://github.com/davidpovarsky/hanlin-streaming-markdown",
                  revision: "104aebfa14f30c6e516fff446e39d4e9d5ebd04b"),
+        .package(url: "https://github.com/swiftlang/swift-markdown.git", exact: "0.7.3"),
         .package(url: "https://github.com/a2ui-project/a2ui",
                  revision: "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"),
         .package(url: "https://github.com/scinfu/SwiftSoup",
@@ -66,7 +67,8 @@ let package = Package(
         .target(name: "HanlinChatUI", dependencies: ["HanlinPresentationKit", "HanlinRichUI", "HanlinLocalization",
                 .product(name: "HanlinPlatformContracts", package: "HanlinPlatform"),
                 .product(name: "SwiftStreamingMarkdown", package: "hanlin-streaming-markdown",
-                         condition: .when(platforms: [.iOS, .macCatalyst]))],
+                         condition: .when(platforms: [.iOS, .macCatalyst])),
+                .product(name: "Markdown", package: "swift-markdown", condition: .when(platforms: [.iOS, .macCatalyst]))],
                 resources: [
                     .copy("CodeFences/Resources/HanlinCodeFenceAssets.json"),
                     .copy("CodeFences/Resources/HanlinCodeFenceRenderer.js"),

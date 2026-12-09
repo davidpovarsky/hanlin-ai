@@ -81,15 +81,15 @@ struct ReferenceConsumerTests {
     @Test func copyResetsAndSecondTapOwnsDeadline() async throws {
         let session = LabSession()
         let id = try #require(session.messages.first?.id)
-        session.copyMessage(id, text: "First")
+        session.copyMessage(id, payload: HanlinRenderedMessageClipboard.selection("First"))
         #expect(session.messages[0].isCopied)
         let firstPulse = session.messages[0].copyFeedback
         try await Task.sleep(for: .milliseconds(500))
-        session.copyMessage(id, text: "Second")
+        session.copyMessage(id, payload: HanlinRenderedMessageClipboard.selection("Second"))
         #expect(session.messages[0].copyFeedback != firstPulse)
-        try await Task.sleep(for: .milliseconds(2700))
+        try await Task.sleep(for: .milliseconds(1000))
         #expect(session.messages[0].isCopied)
-        try await Task.sleep(for: .milliseconds(500))
+        try await Task.sleep(for: .milliseconds(700))
         #expect(!session.messages[0].isCopied)
     }
 }

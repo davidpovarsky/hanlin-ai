@@ -36,16 +36,15 @@ private struct HanlinBridgeHostChrome: ViewModifier {
     func body(content: Content) -> some View {
         content
             .safeAreaInset(edge: .top, spacing: 0) {
-                VStack(alignment: .trailing, spacing: 0) {
-                    if settingsPlacement == .topInset {
-                        HanlinBridgeSettingsButton(openSettings: openSettings)
-                            .padding(.horizontal)
-                            .padding(.vertical, 8)
-                            .frame(maxWidth: .infinity, alignment: .trailing)
-                    }
-                    HanlinBridgeStatusStrip(snapshot: scene.snapshot, appearance: appearance,
-                                           openSettings: openSettings)
+                if settingsPlacement == .topInset {
+                    HanlinBridgeSettingsButton(openSettings: openSettings)
+                        .padding(.horizontal)
+                        .padding(.vertical, 8)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
                 }
+            }
+            .overlay {
+                HanlinBridgeEdgeActivityOverlay(snapshot: scene.snapshot, appearance: appearance)
             }
             .toolbar {
                 if settingsPlacement == .toolbar {

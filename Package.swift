@@ -81,6 +81,7 @@ let package = Package(
         .package(url: "https://github.com/phosphor-icons/swift", exact: "2.1.0"),
         .package(url: "https://github.com/davidpovarsky/swift-ai-sdk.git", revision: "abf0921c6e89e6521cc2b510ff11016b45a0ef08"),
         .package(url: "https://github.com/apple/swift-log.git", revision: "96a2f8a0fa41e9e09af4585e2724c4e825410b91"),
+        .package(url: "https://github.com/swiftlang/swift-markdown.git", exact: "0.7.3"),
         .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", revision: "a0ae212ebf6eab5f754c3129608bc5557637e605"),
         .package(url: "https://github.com/tree-sitter/swift-tree-sitter", revision: "08ef81eb8620617b55b08868126707ad72bf754f"),
         .package(url: "https://github.com/scinfu/SwiftSoup", revision: "bba848db50462894e7fc0891d018dfecad4ef11e"),
@@ -268,7 +269,7 @@ let package = Package(
         ),
         .target(
             name: "HanlinExternalBridgeUI",
-            dependencies: [.target(name: "HanlinExternalBridge")],
+            dependencies: [.target(name: "HanlinExternalBridge"), .target(name: "HanlinPresentationKit")],
             path: "Packages/HanlinExternalBridge/Sources/HanlinExternalBridgeUI",
             resources: [.process("Resources")]
         ),
@@ -533,7 +534,7 @@ let package = Package(
         ),
         .target(
             name: "HanlinChatUI",
-            dependencies: [.target(name: "HanlinPresentationKit"), .target(name: "HanlinRichUI"), .target(name: "HanlinLocalization"), .target(name: "HanlinPlatformContracts"), .product(name: "SwiftStreamingMarkdown", package: "hanlin-streaming-markdown", condition: .when(platforms: [.iOS, .macCatalyst]))],
+            dependencies: [.target(name: "HanlinPresentationKit"), .target(name: "HanlinRichUI"), .target(name: "HanlinLocalization"), .target(name: "HanlinPlatformContracts"), .product(name: "SwiftStreamingMarkdown", package: "hanlin-streaming-markdown", condition: .when(platforms: [.iOS, .macCatalyst])), .product(name: "Markdown", package: "swift-markdown", condition: .when(platforms: [.iOS, .macCatalyst]))],
             path: "Packages/HanlinPresentationSDK/Sources/HanlinChatUI",
             resources: [.copy("CodeFences/Resources/HanlinCodeFenceAssets.json"), .copy("CodeFences/Resources/HanlinCodeFenceRenderer.js"), .copy("CodeFences/Resources/HanlinCodeFenceRenderer.css"), .copy("CodeFences/Resources/HanlinCodeFenceRenderer.js.LEGAL.txt"), .copy("CodeFences/Resources/HanlinCodeFenceThirdPartyLicenses.txt")]
         ),

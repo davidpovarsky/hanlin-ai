@@ -859,7 +859,7 @@ struct ChatViewBottom: View {
 
     private var hasComposerAccessories: Bool {
         !selectedImages.isEmpty || !selectedDocumentURLs.isEmpty || !selectedURLs.isEmpty
-            || !selectedPrompts.isEmpty || !attachedCapabilities.isEmpty
+            || !selectedPrompts.isEmpty || !attachedCapabilities.isEmpty || !(capabilityDraft?.quotes.isEmpty ?? true)
             || !capabilityConfigurationsAreValid || !filteredCapabilitySuggestions.isEmpty
             || (showModelSuggestions && !filteredModels.isEmpty)
     }
@@ -1086,6 +1086,12 @@ struct ChatViewBottom: View {
     // downstream composer host can position them without copying their state.
     private var composerInputAccessories: some View {
         VStack(spacing: 6) {
+            if let draft = capabilityDraft {
+                ForEach(draft.quotes) { quote in
+                    HanlinMessageQuoteView(quote: quote, onOpen: { draft.requestQuoteNavigation(quote) },
+                        onRemove: { draft.removeQuote(id: quote.id) })
+                }
+            }
             imagePreviewSection
             documentPreviewSection
             linkPreviewSection
@@ -1531,7 +1537,7 @@ struct ChatViewBottom: View {
                         selectedImagesCount: selectedImages.count,
                         selectedDocumentsCount: selectedDocumentURLs.count,
                         selectedPromptsCount: selectedPrompts.count,
-                        selectedCapabilitiesCount: attachedCapabilities.count,
+                        selectedCapabilitiesCount: attachedCapabilities.count + (capabilityDraft?.quotes.count ?? 0),
                         isResponding: isResponding
                     ) && capabilityConfigurationsAreValid { onSendUser() }
                 },
@@ -1765,13 +1771,14 @@ struct ChatViewBottom: View {
                         || !selectedDocumentURLs.isEmpty
                         || !selectedPrompts.isEmpty
                         || !attachedCapabilities.isEmpty
+                        || !(capabilityDraft?.quotes.isEmpty ?? true)
                         || !message.isEmpty {
                 let sendEnabled = Self.shouldEnableSend(
                     message: message,
                     selectedImagesCount: selectedImages.count,
                     selectedDocumentsCount: selectedDocumentURLs.count,
                     selectedPromptsCount: selectedPrompts.count,
-                    selectedCapabilitiesCount: attachedCapabilities.count,
+                    selectedCapabilitiesCount: attachedCapabilities.count + (capabilityDraft?.quotes.count ?? 0),
                     isResponding: isResponding
                 ) && capabilityConfigurationsAreValid
                 Button(action: onSendUser) {

@@ -1,13 +1,12 @@
 import Foundation
 import HanlinExternalBridge
+import HanlinPresentationKit
 import SwiftUI
 
 /// Place this view in the host's normal layout above its content, never as an overlay.
 /// Its three-pixel visual line owns a reserved 44-point button row while connected.
 public struct HanlinBridgeStatusStrip: View {
     @Environment(\.locale) private var locale
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.displayScale) private var displayScale
 
     private let snapshot: HanlinBridgeConnectionSnapshot
     private let appearance: HanlinBridgeAppearance
@@ -28,11 +27,10 @@ public struct HanlinBridgeStatusStrip: View {
             let presentation = BridgePresentation(snapshot: snapshot, now: max(timeline.date, .now))
             if presentation.showsStrip {
                 Button(action: openSettings) {
-                    BridgeActivityLine(
-                        appearance: appearance,
-                        animates: presentation.animates(reduceMotion: reduceMotion)
+                    HanlinExternalAIActivityGlow(
+                        state: presentation.isBusy ? .active : .connected,
+                        tint: appearance.tint, secondaryTint: appearance.secondaryTint
                     )
-                    .frame(height: 3 / max(displayScale, 1))
                     .frame(maxWidth: .infinity)
                     .frame(height: 44, alignment: .top)
                     .contentShape(Rectangle())
@@ -74,28 +72,21 @@ struct BridgeLeaseSchedule: TimelineSchedule {
     }
 }
 
-private struct BridgeActivityLine: View {
+/// Window-root chrome derives the state from the original lease and snapshot.
+struct HanlinBridgeEdgeActivityOverlay: View {
+    let snapshot: HanlinBridgeConnectionSnapshot
     let appearance: HanlinBridgeAppearance
-    let animates: Bool
 
     var body: some View {
-        if animates {
-            TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
-                let phase = (sin(timeline.date.timeIntervalSinceReferenceDate * .pi / 1.4) + 1) / 2
-                gradient(phase: phase)
-            }
-        } else {
-            gradient(phase: 0.5)
+        TimelineView(BridgeLeaseSchedule(expiry: snapshot.leaseExpiresAt)) { timeline in
+            let presentation = BridgePresentation(snapshot: snapshot, now: max(timeline.date, .now))
+            Color.clear
+                .hanlinExternalAIActivityGlow(
+                    presentation.showsStrip ? (presentation.isBusy ? .active : .connected) : .disconnected,
+                    tint: appearance.tint, secondaryTint: appearance.secondaryTint
+                )
         }
-    }
-
-    private func gradient(phase: Double) -> some View {
-        Rectangle()
-            .fill(LinearGradient(
-                colors: [appearance.secondaryTint, appearance.tint, appearance.secondaryTint],
-                startPoint: UnitPoint(x: phase - 0.5, y: 0),
-                endPoint: UnitPoint(x: phase + 0.5, y: 0)
-            ))
-            .accessibilityHidden(true)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
