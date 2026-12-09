@@ -1,0 +1,84 @@
+{
+  "allProductFlagsRemainFalse": true,
+  "auditAtUTC": "2026-12-09T03:35:22.942460+00:00",
+  "auditIdentity": {
+    "bytes": 156481,
+    "rawContentIncluded": false,
+    "record": "publication-audit",
+    "sha256": "9774603e664e6cdd2197d0da2f11a2db6ce821f0f50c8534bee38e9502651d13"
+  },
+  "auditedIncrement": {
+    "allUTF8AndNULFree": true,
+    "bytes": 3902869,
+    "deletedPaths": 0,
+    "documentationOnlyAsRecorded": true,
+    "privateAncestorAbsentAsRecorded": true,
+    "textFiles": 354
+  },
+  "closedSourceReconciliation": {
+    "actualCLIExecution": false,
+    "conditionalFetchCountAsRecorded": 1,
+    "entireHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "entireHostTreeEqual": true,
+    "liveRefQueriesByOriginalReader": 0,
+    "manifest": {
+      "bytes": 19191,
+      "rawContentIncluded": false,
+      "record": "reconciliation-manifest",
+      "sha256": "14f070eb9725f3bdb64dc121a2e7831320a1560ab58e978097d695be7af3ce58"
+    },
+    "observedRevision": "3717cb0f5717e52983e36635a51e740339785aa1",
+    "oldQualifiedRevision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+    "parentCaptureUTC": "2026-12-09T03:29:32.691594+00:00",
+    "report": {
+      "bytes": 23383,
+      "rawContentIncluded": false,
+      "record": "reconciliation",
+      "sha256": "1608354d19d3ee4ef295af3a83c6b255410ff0d97e413080e8d3b01916aee4e0"
+    },
+    "runtimeAcceptanceTransferred": false,
+    "selectedFilesPresentAndByteEqual": 6,
+    "sourceRestaging": false,
+    "status": "SOURCE_RECONCILIATION_CLOSED",
+    "testsExecuted": 0
+  },
+  "head": "8a1b6d61a2cba0393b91bfa096ac7fe7fdc99bfb",
+  "historicalCIReuse": {
+    "attempt": 1,
+    "newCICoverageClaimed": false,
+    "runID": 48150539677,
+    "unchangedConsumedFiles": 39,
+    "wholeRuntimeTreeEqualityClaimed": false
+  },
+  "limits": [
+    "The 39-file CI input equality does not assert equality of the whole Runtime tree.",
+    "The source reconciliation qualifies preserved Host/input bytes; it does not execute or relabel the historical desktop tests.",
+    "Publication and source custody do not grant product, device, security, licensing, corresponding-source or distribution acceptance."
+  ],
+  "monitorPayloadSHA256Unchanged": true,
+  "oldPublishedHead": "db97a082004248672ec99e5380e43da5590c5527",
+  "originalInventory": {
+    "R4SelectorCorrectionRetained": true,
+    "fiveExplicitInputBlobsUnchanged": true,
+    "inventorySourceHead": "82b485c3a96feb708811d2b9c670e8979455ff87",
+    "newInventoryOrTestExecutionByThisClosure": false,
+    "originalExclusionsApplied": true,
+    "pathsAndGitBlobsUnchanged": 1935
+  },
+  "ownedPathComparison": {
+    "allOwnedPathsCompared": 8121,
+    "captureFinishedUTC": "2026-12-09T03:29:32.691594+00:00",
+    "captureReusedWithoutNewQueryByAcceptedAudit": true,
+    "capturedRevision": "3717cb0f5717e52983e36635a51e740339785aa1",
+    "changedOwnerPaths": 457,
+    "historicalBaselineRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "newRuntimeCoverageClaimed": false,
+    "otherOwnerChangesIntegrated": false,
+    "overlapWithAllOwnedPaths": 0,
+    "overlapWithPublicationIncrement": 0,
+    "publicationIncrementPathsCompared": 354
+  },
+  "protectedProductScopeCountEqualToApp160": 5,
+  "publishedFieldInOriginalAudit": false,
+  "schema": 1
+}

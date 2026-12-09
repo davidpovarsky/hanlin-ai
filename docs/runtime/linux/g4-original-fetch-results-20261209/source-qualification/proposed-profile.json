@@ -1,0 +1,25 @@
+{
+  "currentQualifiedHostRevision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "declaredNode2450Acceptance": false,
+  "expectedPass": 2,
+  "files": [
+    {
+      "path": "Tests/fetch-compatibility.test.mjs",
+      "sha256": "72b68cd74580c9bac8f48f01eb38dec4c8e1ca1541f57191dad29eae9041b7f5"
+    }
+  ],
+  "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "mcpEvidence": false,
+  "names": [
+    "Fetch transport follows actual WebAssembly availability",
+    "real JITless Node supports Fetch request, streaming, clone, redirects, gzip, multipart and abort"
+  ],
+  "pattern": null,
+  "probeContractCount": 11,
+  "sourceReviewBytes": 15587,
+  "sourceReviewKind": "RETAINED_SOURCE_QUALIFICATION_NOT_EXECUTION_AUTHORIZATION",
+  "sourceReviewPath": "/Users/m1/builds/hanlin-linux-g4-next-host-functional-source-review-ff770f81/closed/qualification.json",
+  "sourceReviewSHA256": "952faa4192e5ecd23ee7d0875fd62608e132fe1896cb623181fbf98887531cd2",
+  "stem": "g4-node-fetch-compatibility",
+  "topLevelTestCount": 2
+}
