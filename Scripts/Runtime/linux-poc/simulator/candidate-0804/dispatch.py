@@ -29,7 +29,7 @@ REPO = POC_SOURCE.parent.parent.parent
 REVISION = "12384d711b95fce50da5ec43acba78e3be45c0b6"
 UPSTREAM = "https://github.com/swipt-automation/SwiptermKit.git"
 UPSTREAM_MANIFEST = "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf"
-WORKSPACE = "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4"
+WORKSPACE = "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5"
 CHECKS = ["rootfs_hash", "jitless", "rootfs_install", "native_boot", "process_pty_exit", "file_roundtrip",
           "host_mount_boundary", "cancel_process", "suspend_resume", "shutdown", "simulator_poc"]
 UUID_RE = re.compile(r"[0-9A-F]{8}(?:-[0-9A-F]{4}){3}-[0-9A-F]{12}")
@@ -113,12 +113,13 @@ def git_read(directory, args, env):
 def validate_source(spec_path, controller, work):
     require(re.fullmatch(r"[0-9a-f]{40}", controller), "full frozen controller commit required")
     spec = read_json(spec_path, 128 * 1024)
-    require(spec.get("schema") == 4 and spec.get("purpose") == "root-owned-original-simulator-0804-r4-dispatch" and
+    require(spec.get("schema") == 5 and spec.get("purpose") == "root-owned-original-simulator-0804-r5-dispatch" and
             spec.get("workspace") == WORKSPACE and str(work) == WORKSPACE and
-            spec.get("packageRevision") == REVISION and spec.get("attempt") == 4,
+            spec.get("packageRevision") == REVISION and spec.get("attempt") == 5,
             "explicit frozen source/workspace/pin/attempt required")
     require(spec.get("limits") == {"campaign_seconds": 650, "active_seconds": 600, "cleanup_seconds": 45,
             "resolver_seconds": 120, "readiness_seconds": 240, "test_seconds": 300,
+            "device_probe_seconds": 5,
             "xctest_seconds": 90, "jobs": 2, "workspace_allocated_bytes": 2 * GiB,
             "simulator_allocated_bytes": 2 * GiB, "owned_group_rss_bytes": 4 * GiB,
             "host_free_disk_bytes": 6 * GiB}, "fixed operation limits changed")
@@ -148,7 +149,7 @@ def validate_source(spec_path, controller, work):
             base["candidate"]["originalManifestSHA256"] == UPSTREAM_MANIFEST, "original preparation identity changed")
     require(digest(HERE.parent / "Package.swift") == base["baselinePackageManifestSHA256"] and
             digest(HERE.parent / "Package.resolved") == base["baselineResolvedSHA256"], "historical0801 manifest/lock changed")
-    # The original preparation and prior receipts stay historical. Both R4 argv
+    # The original preparation and prior receipts stay historical. Both R5 argv
     # lists are explicit and bound to the new workspace, never inherited with
     # prior output paths. No alternate resolver or fallback is selected.
     resolver = ["/usr/bin/xcrun", "swift", "package", "--package-path", WORKSPACE,
@@ -161,7 +162,7 @@ def validate_source(spec_path, controller, work):
                 "--resolver-fingerprint-checking", "strict", "--enable-signature-validation",
                 "--verbose", "-j", "2", "resolve"]
     test = [value.replace(base["workspace"], WORKSPACE) for value in base["commandsNotExecuted"]["test"]]
-    require(spec.get("commands") == {"resolve": resolver, "test": test}, "exact R4 resolver/test argv differs")
+    require(spec.get("commands") == {"resolve": resolver, "test": test}, "exact R5 resolver/test argv differs")
     require("--disable-sandbox" not in resolver and "/usr/bin/sandbox-exec" not in resolver,
             "original SwiftPM sandbox must remain enabled without an extra outer profile")
     network = spec.get("networkScope", {})
@@ -191,7 +192,7 @@ class Operation:
         self.device_observation_at = 0.0
         self.state = {"schema": 1, "status": "FAILED", "purpose": spec["purpose"], "started_at": started_at,
                       "source": source_proof, "workspace": str(work), "controller_pid": os.getpid(),
-                      "package_revision": REVISION, "attempt": 4, "automatic_retry": False,
+                      "package_revision": REVISION, "attempt": 5, "automatic_retry": False,
                       "physical_device_acceptance": False, "product_acceptance": False,
                       "G0_accepted": False, "G1_accepted": False, "security_clearance": False,
                       "distribution_allowed": False, "network_scope": spec["networkScope"]}
@@ -256,8 +257,10 @@ class Operation:
         if self.cancel: return self.cancel
         if time.monotonic() >= self.deadline: return "campaign_deadline"
         if self.device_path is not None and time.monotonic() >= self.device_observation_at:
+            remaining = self.deadline - time.monotonic()
+            if remaining <= 0: return "campaign_deadline"
             result = subprocess.run(["/usr/bin/du", "-sk", str(self.device_path)], capture_output=True,
-                                    text=True, timeout=3, env=self.env)
+                                    text=True, timeout=min(self.spec["limits"]["device_probe_seconds"], remaining), env=self.env)
             require(result.returncode == 0 and re.match(r"^\d+\s", result.stdout), "owned Simulator allocation unavailable")
             allocated = int(result.stdout.split()[0]) * 1024
             with (self.work / "receipts/owned-device-resources.jsonl").open("a") as stream:
@@ -266,6 +269,9 @@ class Operation:
             if allocated > self.spec["limits"]["simulator_allocated_bytes"]:
                 self.state["supplemental_stop_reason"] = "owned_simulator_storage_limit"
                 return True
+            # Do not clear a cancellation or deadline reached during the probe.
+            if self.cancel: return self.cancel
+            if time.monotonic() >= self.deadline: return "campaign_deadline"
         return None
 
     def guarded(self, command, stem, seconds):

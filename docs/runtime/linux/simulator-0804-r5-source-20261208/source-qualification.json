@@ -1,0 +1,103 @@
+{
+  "actualR5Execution": "NOT_RUN",
+  "actualR5Preflight": "NOT_RUN",
+  "baselineController": "a47de6b69c79f71b592ea8a8fe9b34d2ad4aa14a",
+  "baselineDispatcherSHA256": "caef5811bfe5e53701f5f2f246b80d6e038d5d0ebff16446d48e52d7634a9db8",
+  "changedFunctionASTs": [
+    "__init__",
+    "cancellation",
+    "validate_source"
+  ],
+  "cleanupAndFinalThreeSecondMeasurementASTUnchanged": true,
+  "existingLimitsUnchanged": true,
+  "independentR5SourceReview": "PENDING",
+  "networkScopeUnchanged": true,
+  "newDispatcherSHA256": "a6ec6c697a9733f89ea80639d4e0ebaddc857e5c20528ac7ce60f7b1951155cc",
+  "newExplicitProbeLimit": {
+    "device_probe_seconds": 5,
+    "previousSourceLiteral": 3
+  },
+  "newSpecificationSHA256": "8ebae96babb18c98d0320f9561bf19622aa65a9c1a44905aab66b3a38ceb91f6",
+  "newTimeoutAST": "Call(func=Name(id='min', ctx=Load()), args=[Subscript(value=Subscript(value=Attribute(value=Name(id='self', ctx=Load()), attr='spec', ctx=Load()), slice=Constant(value='limits'), ctx=Load()), slice=Constant(value='device_probe_seconds'), ctx=Load()), Name(id='remaining', ctx=Load())], keywords=[])",
+  "newTimeoutExpression": "min(self.spec['limits']['device_probe_seconds'], remaining)",
+  "originalSingleDuInvocationCount": 1,
+  "phaseDeadlineAndObserverJoinGuarantee": "No hard observer-join guarantee inferred; existing closed-thread/cleanup gates remain required.",
+  "priorR4SpecSHA256Unchanged": "9db808f2270e692b4548545a8ce78fd0eb10203f10756075c85e47d25190e3f9",
+  "readinessCreateAndBootASTUnchanged": true,
+  "resolverAndTestArgvOnlyFreshPathDifference": true,
+  "reversingOnlyDeclaredSubstitutionsRecoversEntireR4Source": true,
+  "schema": 1,
+  "scope": "Local source/AST/spec comparisons only; dispatcher and helpers were not imported or invoked, no measurement/control/native/help/network operation.",
+  "sharedGuardSourceUnchanged": true,
+  "sourceInputs": {
+    "Scripts/Runtime/linux-poc/candidate_identity.py": {
+      "bytes": 11363,
+      "changed": false,
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+    },
+    "Scripts/Runtime/linux-poc/rehearsal_driver.py": {
+      "bytes": 18624,
+      "changed": false,
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+    },
+    "Scripts/Runtime/linux-poc/run_poc.py": {
+      "bytes": 25105,
+      "changed": false,
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+    },
+    "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift": {
+      "bytes": 8721,
+      "changed": false,
+      "sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d"
+    },
+    "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/Resources/README.md": {
+      "bytes": 101,
+      "changed": false,
+      "sha256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7"
+    },
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift": {
+      "bytes": 736,
+      "changed": false,
+      "sha256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673"
+    },
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py": {
+      "bytes": 48500,
+      "changed": true,
+      "sha256": "a6ec6c697a9733f89ea80639d4e0ebaddc857e5c20528ac7ce60f7b1951155cc"
+    },
+    "Scripts/Runtime/linux-poc/vmm_driver.py": {
+      "bytes": 35819,
+      "changed": false,
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+    }
+  },
+  "unchangedFunctionASTs": [
+    "check_time",
+    "cleanup",
+    "command",
+    "consumed",
+    "copy",
+    "create_and_boot",
+    "digest",
+    "git_read",
+    "guarded",
+    "json_bytes",
+    "list_devices",
+    "main",
+    "minimal_env",
+    "no_duplicate_keys",
+    "read_json",
+    "regular",
+    "require",
+    "run",
+    "save",
+    "select_own",
+    "snapshot_inputs",
+    "stage",
+    "utc",
+    "validate_results",
+    "verify_fixed_staged",
+    "within"
+  ],
+  "unchangedFunctionCount": 26
+}
