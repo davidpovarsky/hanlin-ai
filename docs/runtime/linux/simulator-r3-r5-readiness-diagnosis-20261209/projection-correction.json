@@ -1,0 +1,25 @@
+{
+  "actualWorkloadOrCaptureRepeated": false,
+  "correctedField": "R4.resource.readiness.error_rows",
+  "exactInput": {
+    "bytes": 4682,
+    "path": "docs/runtime/linux/simulator-0804-attempt-r4-20261208/inner/receipts/simulator-readiness-resources.jsonl",
+    "revision": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+    "sha256": "859883196718b4dc9ce9c665437f1f6b2c177d4e11395c6c1fcfa71d185728cb"
+  },
+  "initialAnalysisSHA256": "2029a00e2f8966f763225152da28fc3562cd21d8b9e390b8119e90f990f10dee",
+  "initialManifestSHA256": "165a231788ee2f066c0e2b9a51e20863a9ad0250fccebdb5d319e93d4803e1b5",
+  "initialPrivateProjection": "/Users/m1/builds/hanlin-linux-sim-r3-r5-diagnosis-preparation-ff770f81/closed",
+  "initialProjectorSHA256": "3799cc2f535a0e61012c5a0bf2384c757f1a5c3a593748c8749f4137f84a0444",
+  "interpretation": "This earlier three-second ps telemetry observation recovered; the separate later du callback failure remains the recorded stop. No causal relation between them is established.",
+  "issue": "Initial generic error_rows projection checked literal key error and omitted the differently named R4 telemetry_error field. Counts already retained6 raw/5 successful and the separate callback error.",
+  "otherCalculatedFieldsChanged": false,
+  "retainedTelemetryRows": [
+    {
+      "at": "2026-12-08T23:33:48.271633+00:00",
+      "telemetry_error": "Command '['/bin/ps', '-axo', 'pid=,ppid=,pgid=,rss=,lstart=,command=']' timed out after 3 seconds"
+    }
+  ],
+  "schema": 1,
+  "scope": "Narrow saved-text projection correction only, not a repeated native run or capture"
+}

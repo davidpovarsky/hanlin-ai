@@ -1,0 +1,245 @@
+{
+  "R3": {
+    "active_seconds": 600,
+    "cancellation": "def cancellation(self):\n        if self.cancel: return self.cancel\n        if time.monotonic() >= self.deadline: return \"campaign_deadline\"\n        if self.device_path is not None and time.monotonic() >= self.device_observation_at:\n            result = subprocess.run([\"/usr/bin/du\", \"-sk\", str(self.device_path)], capture_output=True,\n                                    text=True, timeout=3, env=self.env)\n            require(result.returncode == 0 and re.match(r\"^\\d+\\s\", result.stdout), \"owned Simulator allocation unavailable\")\n            allocated = int(result.stdout.split()[0]) * 1024\n            with (self.work / \"receipts/owned-device-resources.jsonl\").open(\"a\") as stream:\n                stream.write(json.dumps({\"at\": utc(), \"udid\": self.udid, \"allocated_bytes\": allocated}) + \"\\n\")\n            self.device_observation_at = time.monotonic() + 5\n            if allocated > self.spec[\"limits\"][\"simulator_allocated_bytes\"]:\n                self.state[\"supplemental_stop_reason\"] = \"owned_simulator_storage_limit\"\n                return True\n        return None",
+    "controller": "ea6c895fca54ada0509859e9acfc695f1d0dde79",
+    "create_and_boot": "def create_and_boot(self):\n        self.phase = \"owned-simulator-create\"\n        before = self.list_devices(\"simulator-availability\")\n        model = self.base[\"newSimulator\"][\"deviceTypeExpectedFromPriorFixture\"]\n        runtime = self.base[\"newSimulator\"][\"runtimeIdentifierExpectedFromPriorFixture\"]\n        require(any(r.get(\"identifier\") == runtime and r.get(\"isAvailable\") is True for r in before.get(\"runtimes\", [])) and\n                any(d.get(\"identifier\") == model for d in before.get(\"devicetypes\", [])), \"exact installed runtime/device type unavailable\")\n        all_devices = [d for devices in before.get(\"devices\", {}).values() for d in devices]\n        require(all(d.get(\"name\") != self.device_name for d in all_devices), \"owned new device name already exists\")\n        self.devices_before = {d[\"udid\"] for d in all_devices}\n        save(self.work / \"receipts/owned-device-intent.json\", {\"name\": self.device_name, \"runtime\": runtime,\n             \"device_type\": model, \"preexisting_udids\": sorted(self.devices_before), \"creation_requested_at\": utc()})\n        self.state[\"device_creation_requested\"] = True\n        _, out, _ = self.command([\"/usr/bin/xcrun\", \"simctl\", \"create\", self.device_name, model, runtime], \"simulator-create\", 20)\n        udid = out.decode().strip()\n        require(UUID_RE.fullmatch(udid) and udid not in self.devices_before, \"create did not return a unique owned UDID\")\n        self.udid = udid\n        device = self.select_own(self.list_devices(\"simulator-created-identity\"))\n        require(device.get(\"state\") == \"Shutdown\" and device.get(\"isAvailable\") is True, \"new Simulator not initially available and shut down\")\n        self.device_path = Path(os.environ[\"HOME\"]) / \"Library/Developer/CoreSimulator/Devices\" / udid\n        require(self.device_path.is_dir() and not self.device_path.is_symlink(), \"owned device data path unavailable\")\n        self.state[\"owned_device\"] = {\"udid\": udid, \"name\": self.device_name, \"runtime\": runtime, \"path\": str(self.device_path)}\n        save(self.work / \"receipts/owned-device.json\", self.state[\"owned_device\"])\n        self.phase = \"single-owned-simulator-boot\"\n        # The original documented -b operation boots once if required and waits\n        # for that device only. Never -c, reboot, erase, delete or another target.\n        self.guarded([\"/usr/bin/xcrun\", \"simctl\", \"bootstatus\", udid, \"-b\"], \"simulator-readiness\", 120)\n        require(self.select_own(self.list_devices(\"simulator-ready-identity\")).get(\"state\") == \"Booted\", \"owned Simulator did not reach Booted\")",
+    "dispatcher_sha256": "7ff3983fc51390488b47846e11f32d4ab5b3cae2ff992328067f8ff77b3d1128",
+    "guarded": "def guarded(self, command, stem, seconds):\n        self.check_time()\n        return self.guard.guarded_invoke([\"/usr/bin/nice\", \"-n\", \"19\"] + command, self.work, self.env,\n                    min(seconds, max(0.1, self.deadline - time.monotonic())), stem,\n                    limits={\"maximum_owned_allocated_bytes\": 2 * GiB, \"maximum_owned_group_rss_bytes\": 4 * GiB,\n                            \"minimum_host_free_disk_bytes\": 6 * GiB}, cancellation_requested=self.cancellation)",
+    "readiness_seconds": 120,
+    "runtime_device_probe_max_seconds": 3
+  },
+  "R4": {
+    "active_seconds": 600,
+    "cancellation": "def cancellation(self):\n        if self.cancel: return self.cancel\n        if time.monotonic() >= self.deadline: return \"campaign_deadline\"\n        if self.device_path is not None and time.monotonic() >= self.device_observation_at:\n            result = subprocess.run([\"/usr/bin/du\", \"-sk\", str(self.device_path)], capture_output=True,\n                                    text=True, timeout=3, env=self.env)\n            require(result.returncode == 0 and re.match(r\"^\\d+\\s\", result.stdout), \"owned Simulator allocation unavailable\")\n            allocated = int(result.stdout.split()[0]) * 1024\n            with (self.work / \"receipts/owned-device-resources.jsonl\").open(\"a\") as stream:\n                stream.write(json.dumps({\"at\": utc(), \"udid\": self.udid, \"allocated_bytes\": allocated}) + \"\\n\")\n            self.device_observation_at = time.monotonic() + 5\n            if allocated > self.spec[\"limits\"][\"simulator_allocated_bytes\"]:\n                self.state[\"supplemental_stop_reason\"] = \"owned_simulator_storage_limit\"\n                return True\n        return None",
+    "controller": "a47de6b69c79f71b592ea8a8fe9b34d2ad4aa14a",
+    "create_and_boot": "def create_and_boot(self):\n        self.phase = \"owned-simulator-create\"\n        before = self.list_devices(\"simulator-availability\")\n        model = self.base[\"newSimulator\"][\"deviceTypeExpectedFromPriorFixture\"]\n        runtime = self.base[\"newSimulator\"][\"runtimeIdentifierExpectedFromPriorFixture\"]\n        require(any(r.get(\"identifier\") == runtime and r.get(\"isAvailable\") is True for r in before.get(\"runtimes\", [])) and\n                any(d.get(\"identifier\") == model for d in before.get(\"devicetypes\", [])), \"exact installed runtime/device type unavailable\")\n        all_devices = [d for devices in before.get(\"devices\", {}).values() for d in devices]\n        require(all(d.get(\"name\") != self.device_name for d in all_devices), \"owned new device name already exists\")\n        self.devices_before = {d[\"udid\"] for d in all_devices}\n        save(self.work / \"receipts/owned-device-intent.json\", {\"name\": self.device_name, \"runtime\": runtime,\n             \"device_type\": model, \"preexisting_udids\": sorted(self.devices_before), \"creation_requested_at\": utc()})\n        self.state[\"device_creation_requested\"] = True\n        _, out, _ = self.command([\"/usr/bin/xcrun\", \"simctl\", \"create\", self.device_name, model, runtime], \"simulator-create\", 20)\n        udid = out.decode().strip()\n        require(UUID_RE.fullmatch(udid) and udid not in self.devices_before, \"create did not return a unique owned UDID\")\n        self.udid = udid\n        device = self.select_own(self.list_devices(\"simulator-created-identity\"))\n        require(device.get(\"state\") == \"Shutdown\" and device.get(\"isAvailable\") is True, \"new Simulator not initially available and shut down\")\n        self.device_path = Path(os.environ[\"HOME\"]) / \"Library/Developer/CoreSimulator/Devices\" / udid\n        require(self.device_path.is_dir() and not self.device_path.is_symlink(), \"owned device data path unavailable\")\n        self.state[\"owned_device\"] = {\"udid\": udid, \"name\": self.device_name, \"runtime\": runtime, \"path\": str(self.device_path)}\n        save(self.work / \"receipts/owned-device.json\", self.state[\"owned_device\"])\n        self.phase = \"single-owned-simulator-boot\"\n        # The original documented -b operation boots once if required and waits\n        # for that device only. Never -c, reboot, erase, delete or another target.\n        self.guarded([\"/usr/bin/xcrun\", \"simctl\", \"bootstatus\", udid, \"-b\"], \"simulator-readiness\", 240)\n        require(self.select_own(self.list_devices(\"simulator-ready-identity\")).get(\"state\") == \"Booted\", \"owned Simulator did not reach Booted\")",
+    "dispatcher_sha256": "caef5811bfe5e53701f5f2f246b80d6e038d5d0ebff16446d48e52d7634a9db8",
+    "guarded": "def guarded(self, command, stem, seconds):\n        self.check_time()\n        return self.guard.guarded_invoke([\"/usr/bin/nice\", \"-n\", \"19\"] + command, self.work, self.env,\n                    min(seconds, max(0.1, self.deadline - time.monotonic())), stem,\n                    limits={\"maximum_owned_allocated_bytes\": 2 * GiB, \"maximum_owned_group_rss_bytes\": 4 * GiB,\n                            \"minimum_host_free_disk_bytes\": 6 * GiB}, cancellation_requested=self.cancellation)",
+    "readiness_seconds": 240,
+    "runtime_device_probe_max_seconds": 3
+  },
+  "R5": {
+    "active_seconds": 600,
+    "cancellation": "def cancellation(self):\n        if self.cancel: return self.cancel\n        if time.monotonic() >= self.deadline: return \"campaign_deadline\"\n        if self.device_path is not None and time.monotonic() >= self.device_observation_at:\n            remaining = self.deadline - time.monotonic()\n            if remaining <= 0: return \"campaign_deadline\"\n            result = subprocess.run([\"/usr/bin/du\", \"-sk\", str(self.device_path)], capture_output=True,\n                                    text=True, timeout=min(self.spec[\"limits\"][\"device_probe_seconds\"], remaining), env=self.env)\n            require(result.returncode == 0 and re.match(r\"^\\d+\\s\", result.stdout), \"owned Simulator allocation unavailable\")\n            allocated = int(result.stdout.split()[0]) * 1024\n            with (self.work / \"receipts/owned-device-resources.jsonl\").open(\"a\") as stream:\n                stream.write(json.dumps({\"at\": utc(), \"udid\": self.udid, \"allocated_bytes\": allocated}) + \"\\n\")\n            self.device_observation_at = time.monotonic() + 5\n            if allocated > self.spec[\"limits\"][\"simulator_allocated_bytes\"]:\n                self.state[\"supplemental_stop_reason\"] = \"owned_simulator_storage_limit\"\n                return True\n            # Do not clear a cancellation or deadline reached during the probe.\n            if self.cancel: return self.cancel\n            if time.monotonic() >= self.deadline: return \"campaign_deadline\"\n        return None",
+    "controller": "f85b80ef69daf6dad2ec0786eb342ce9d08ccefc",
+    "create_and_boot": "def create_and_boot(self):\n        self.phase = \"owned-simulator-create\"\n        before = self.list_devices(\"simulator-availability\")\n        model = self.base[\"newSimulator\"][\"deviceTypeExpectedFromPriorFixture\"]\n        runtime = self.base[\"newSimulator\"][\"runtimeIdentifierExpectedFromPriorFixture\"]\n        require(any(r.get(\"identifier\") == runtime and r.get(\"isAvailable\") is True for r in before.get(\"runtimes\", [])) and\n                any(d.get(\"identifier\") == model for d in before.get(\"devicetypes\", [])), \"exact installed runtime/device type unavailable\")\n        all_devices = [d for devices in before.get(\"devices\", {}).values() for d in devices]\n        require(all(d.get(\"name\") != self.device_name for d in all_devices), \"owned new device name already exists\")\n        self.devices_before = {d[\"udid\"] for d in all_devices}\n        save(self.work / \"receipts/owned-device-intent.json\", {\"name\": self.device_name, \"runtime\": runtime,\n             \"device_type\": model, \"preexisting_udids\": sorted(self.devices_before), \"creation_requested_at\": utc()})\n        self.state[\"device_creation_requested\"] = True\n        _, out, _ = self.command([\"/usr/bin/xcrun\", \"simctl\", \"create\", self.device_name, model, runtime], \"simulator-create\", 20)\n        udid = out.decode().strip()\n        require(UUID_RE.fullmatch(udid) and udid not in self.devices_before, \"create did not return a unique owned UDID\")\n        self.udid = udid\n        device = self.select_own(self.list_devices(\"simulator-created-identity\"))\n        require(device.get(\"state\") == \"Shutdown\" and device.get(\"isAvailable\") is True, \"new Simulator not initially available and shut down\")\n        self.device_path = Path(os.environ[\"HOME\"]) / \"Library/Developer/CoreSimulator/Devices\" / udid\n        require(self.device_path.is_dir() and not self.device_path.is_symlink(), \"owned device data path unavailable\")\n        self.state[\"owned_device\"] = {\"udid\": udid, \"name\": self.device_name, \"runtime\": runtime, \"path\": str(self.device_path)}\n        save(self.work / \"receipts/owned-device.json\", self.state[\"owned_device\"])\n        self.phase = \"single-owned-simulator-boot\"\n        # The original documented -b operation boots once if required and waits\n        # for that device only. Never -c, reboot, erase, delete or another target.\n        self.guarded([\"/usr/bin/xcrun\", \"simctl\", \"bootstatus\", udid, \"-b\"], \"simulator-readiness\", 240)\n        require(self.select_own(self.list_devices(\"simulator-ready-identity\")).get(\"state\") == \"Booted\", \"owned Simulator did not reach Booted\")",
+    "dispatcher_sha256": "a6ec6c697a9733f89ea80639d4e0ebaddc857e5c20528ac7ce60f7b1951155cc",
+    "guarded": "def guarded(self, command, stem, seconds):\n        self.check_time()\n        return self.guard.guarded_invoke([\"/usr/bin/nice\", \"-n\", \"19\"] + command, self.work, self.env,\n                    min(seconds, max(0.1, self.deadline - time.monotonic())), stem,\n                    limits={\"maximum_owned_allocated_bytes\": 2 * GiB, \"maximum_owned_group_rss_bytes\": 4 * GiB,\n                            \"minimum_host_free_disk_bytes\": 6 * GiB}, cancellation_requested=self.cancellation)",
+    "readiness_seconds": 240,
+    "runtime_device_probe_max_seconds": 5
+  },
+  "originalInvoke": "def invoke(command, workspace, environment, timeout, stem, *, on_start=None):\n    receipts = workspace / \"receipts\"\n    started = utc_now()\n    clock = time.monotonic()\n    timed_out = False\n    with (receipts / (stem + \".stdout.log\")).open(\"wb\") as output, (receipts / (stem + \".stderr.log\")).open(\"wb\") as errors:\n        process = subprocess.Popen(command, cwd=workspace, env=environment, stdout=output, stderr=errors, start_new_session=True)\n        write_json(receipts / (stem + \"-running.json\"), {\"started_at\": started, \"owned_pid\": process.pid,\n                   \"owned_process_group\": process.pid, \"command\": command, \"timeout_seconds\": timeout})\n        try:\n            if on_start is not None:\n                on_start(process)\n            process.wait(timeout=timeout)\n        except subprocess.TimeoutExpired:\n            timed_out = True\n            os.killpg(process.pid, signal.SIGKILL)\n            process.wait(timeout=5)\n        except BaseException:\n            if process.poll() is None:\n                os.killpg(process.pid, signal.SIGKILL)\n                process.wait(timeout=5)\n            raise\n    result = {\n        \"command\": command,\n        \"owned_pid\": process.pid,\n        \"owned_process_group\": process.pid,\n        \"started_at\": started,\n        \"finished_at\": utc_now(),\n        \"duration_seconds\": time.monotonic() - clock,\n        \"exit\": process.returncode,\n        \"timed_out\": timed_out,\n        \"timeout_seconds\": timeout,\n        \"stdout_sha256\": digest(receipts / (stem + \".stdout.log\")),\n        \"stderr_sha256\": digest(receipts / (stem + \".stderr.log\")),\n    }\n    write_json(receipts / (stem + \".json\"), result)\n    if process.returncode != 0:\n        raise RuntimeError(\"{} failed: exit={}, timed_out={}; see {}\".format(stem, process.returncode, timed_out, receipts))\n    return result",
+  "schema": 1,
+  "scope": "Exact frozen authored control source excerpts; never imported or executed.",
+  "sharedGuardSelectedLines": [
+    {
+      "line": 88,
+      "text": "    return spec"
+    },
+    {
+      "line": 89,
+      "text": ""
+    },
+    {
+      "line": 90,
+      "text": ""
+    },
+    {
+      "line": 91,
+      "text": "def allocated_bytes(root):"
+    },
+    {
+      "line": 92,
+      "text": "    total = 0"
+    },
+    {
+      "line": 93,
+      "text": "    for directory, _, files in os.walk(root, followlinks=False):"
+    },
+    {
+      "line": 94,
+      "text": "        for name in files:"
+    },
+    {
+      "line": 95,
+      "text": "            path = Path(directory) / name"
+    },
+    {
+      "line": 96,
+      "text": "            try:"
+    },
+    {
+      "line": 97,
+      "text": "                info = path.lstat()"
+    },
+    {
+      "line": 98,
+      "text": "            except FileNotFoundError:"
+    },
+    {
+      "line": 344,
+      "text": "                    state[\"samples\"] += 1"
+    },
+    {
+      "line": 345,
+      "text": "                    if cancellation_requested is not None:"
+    },
+    {
+      "line": 346,
+      "text": "                        try:"
+    },
+    {
+      "line": 347,
+      "text": "                            request = cancellation_requested()"
+    },
+    {
+      "line": 348,
+      "text": "                            require(request is None or type(request) is bool or"
+    },
+    {
+      "line": 349,
+      "text": "                                    (type(request) is str and request in (\"SIGTERM\", \"campaign_deadline\")),"
+    },
+    {
+      "line": 350,
+      "text": "                                    \"invalid caller cancellation callback result\")"
+    },
+    {
+      "line": 351,
+      "text": "                            if request:"
+    },
+    {
+      "line": 352,
+      "text": "                                sample[\"caller_cancellation_request\"] = request"
+    },
+    {
+      "line": 353,
+      "text": "                                state[\"caller_cancellation_request\"] = request"
+    },
+    {
+      "line": 354,
+      "text": "                                state[\"reason\"] = state[\"reason\"] or \"caller_cancellation_requested\""
+    },
+    {
+      "line": 355,
+      "text": "                        except BaseException as error:"
+    },
+    {
+      "line": 356,
+      "text": "                            sample[\"caller_cancellation_callback_error\"] = type(error).__name__ + \": \" + str(error)[:512]"
+    },
+    {
+      "line": 357,
+      "text": "                            state[\"caller_cancellation_callback_error\"] = sample[\"caller_cancellation_callback_error\"]"
+    },
+    {
+      "line": 358,
+      "text": "                            state[\"reason\"] = state[\"reason\"] or \"caller_cancellation_callback_error\""
+    },
+    {
+      "line": 359,
+      "text": "                except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:"
+    },
+    {
+      "line": 360,
+      "text": "                    failures += 1"
+    },
+    {
+      "line": 361,
+      "text": "                    sample[\"telemetry_error\"] = str(error)"
+    },
+    {
+      "line": 362,
+      "text": "                    if failures >= 2:"
+    },
+    {
+      "line": 363,
+      "text": "                        state[\"reason\"] = \"two_consecutive_resource_telemetry_failures\""
+    },
+    {
+      "line": 377,
+      "text": "                            on_start=lambda process: launched.__setitem__(\"process\", process))"
+    },
+    {
+      "line": 378,
+      "text": "    finally:"
+    },
+    {
+      "line": 379,
+      "text": "        stopped.set()"
+    },
+    {
+      "line": 380,
+      "text": "        thread.join(timeout=16)"
+    },
+    {
+      "line": 381,
+      "text": "        state[\"thread_closed\"] = not thread.is_alive()"
+    },
+    {
+      "line": 382,
+      "text": "        try:"
+    },
+    {
+      "line": 383,
+      "text": "            if state[\"thread_closed\"] and state[\"owned_identity\"]:"
+    },
+    {
+      "line": 384,
+      "text": "                remaining = owned_descendants(processes(), state[\"owned_identity\"], state[\"known_descendants\"])"
+    },
+    {
+      "line": 385,
+      "text": "                if remaining:"
+    },
+    {
+      "line": 386,
+      "text": "                    state[\"reason\"] = state[\"reason\"] or \"owned_descendants_remaining_after_launcher_exit\""
+    },
+    {
+      "line": 387,
+      "text": "                    state[\"remaining_before_cleanup\"] = remaining"
+    },
+    {
+      "line": 388,
+      "text": "                    if \"cleanup\" not in state:"
+    },
+    {
+      "line": 392,
+      "text": "            state[\"cleanup_error\"] = str(error)"
+    },
+    {
+      "line": 393,
+      "text": "        state[\"samples_sha256\"] = poc.digest(samples_path)"
+    },
+    {
+      "line": 394,
+      "text": "        poc.write_json(work / \"receipts\" / (stem + \"-resource-summary.json\"), state)"
+    },
+    {
+      "line": 395,
+      "text": "    require(not state[\"reason\"] and state[\"thread_closed\"] and state[\"samples\"] > 0, \"resource watchdog did not close with available evidence\")"
+    },
+    {
+      "line": 396,
+      "text": "    require(allocated_bytes(work) <= limits[\"maximum_owned_allocated_bytes\"] and"
+    },
+    {
+      "line": 397,
+      "text": "            shutil.disk_usage(work).free >= limits[\"minimum_host_free_disk_bytes\"], \"final storage reserve exceeded\")"
+    },
+    {
+      "line": 398,
+      "text": "    return result"
+    },
+    {
+      "line": 399,
+      "text": ""
+    },
+    {
+      "line": 400,
+      "text": ""
+    }
+  ]
+}
