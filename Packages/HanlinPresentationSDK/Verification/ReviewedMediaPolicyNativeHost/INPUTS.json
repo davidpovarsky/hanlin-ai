@@ -1,0 +1,79 @@
+{
+  "reviewed_base": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a",
+  "production_contribution": "51e2b2a3e8a9a024aaadfa0ab5d61fbcede68f08",
+  "fixture_recipe_source": "4c82825f28eb539fa2ce22885dc9ac5c72aa935d",
+  "case_inventory": {
+    "whole_suites": 5,
+    "declarations": 36,
+    "expected_invocations": 59,
+    "basis": "All @Test declarations/arguments equal the original4c cohort; four whole files byte-identical. LocalPreview retains the previously documented Main-API applicability delta only.",
+    "actual_runtime": "NOT_RUN; actual case identities and arguments must reconcile before acceptance"
+  },
+  "consumer_source_selection": "Original owner direction pending; no Notebook pin change or activation",
+  "prior_test_action_is_main_runtime_acceptance": false,
+  "visual_followup": {
+    "source": "4c82825f28eb539fa2ce22885dc9ac5c72aa935d",
+    "before": "51e source predates the later original screenshot/foreground helper; preparation review caught this before any native execution",
+    "retained": "Both original recordMediaSurface callsites and its entire helper are byte-identical to4c; real visible key foreground scene, nonzero bounds, completed drawHierarchy and three original surfaces remain required",
+    "production_unchanged_from": "51e2b2a3e8a9a024aaadfa0ab5d61fbcede68f08"
+  },
+  "purpose": "Original SDK component gate with a real application UIWindowScene; no product/full-app acceptance",
+  "fixture": "Scripts/CI/ComposerValidation/native_host/review/ComposerNativeHost.xcodeproj",
+  "fixture_sha256": "9443466ee77dac5545cc112957379ccd1ccc116673571eeac4d767e29b2773a4",
+  "host_loading": "Original app target dependency, TEST_HOST and BUNDLE_LOADER retained with isolated names",
+  "platform": "iOS Simulator 27, arm64, Debug, Swift 6; actual original SDK manifest bound below",
+  "debug_architecture": "ONLY_ACTIVE_ARCH=YES; inspect Test-action settings for the actual selected destination",
+  "signing_route": "Original Xcode Automatic simulator signing; no review-only NO overrides; verify actual app and test bundle before native launch",
+  "production_source_route": "Local original HanlinPresentationSDK products and resources; resolved dependency identity recorded separately",
+  "test_sources": [
+    {
+      "path": "Scripts/CI/ComposerValidation/native_host/ComposerNativeUnitHost.swift",
+      "sha256": "5e927de5426a858fc6faebed0556a4b8ede949ef3eb689b1f6d7f6173bf1a20e",
+      "target": "HanlinReviewedMediaPolicyNativeHost"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "sha256": "762498a79dd8557a4af613474ee7eb2853ce1bc6940060f6d099fbed081a006c",
+      "target": "HanlinReviewedMediaPolicyNativeTests"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentMountedInputTests.swift",
+      "sha256": "5f11b00fb0663d31d146b74bbddb6385e94e08b12ca844cdad372ff5f37d766b",
+      "target": "HanlinReviewedMediaPolicyNativeTests"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIInputCommitPublicTests.swift",
+      "sha256": "2a629896a1cb67086c0c413339916ac2415f7a79ee4392b3c770d62cbd998c88",
+      "target": "HanlinReviewedMediaPolicyNativeTests"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIActionCompletionTests.swift",
+      "sha256": "2e1872d07b08ca00101fb623d3bec769213ab4df62abc3770617ba63aeaa7287",
+      "target": "HanlinReviewedMediaPolicyNativeTests"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIToolInvocationWebKitTests.swift",
+      "sha256": "aaf0017926528bdde8569d091ab91d7591d893020f166eea152495e95fa8aaf7",
+      "target": "HanlinReviewedMediaPolicyNativeTests"
+    }
+  ],
+  "selected_suites": [
+    "OpenUILocalPreviewTests",
+    "HanlinRichDocumentMountedInputTests",
+    "OpenUIInputCommitPublicTests",
+    "OpenUIActionCompletionTests",
+    "OpenUIToolInvocationWebKitTests"
+  ],
+  "package_manifest_sha256": "e2a79259a6ee8c8fcab7462bb5d76f1039d1cc771be4bdb289f509ff65cb760c",
+  "generated_graph_sha256": "251758e5946a46ee6892d00ff43926bd52b3b1d692c340c57547ebd8d14a599a",
+  "generated_scheme_sha256": "8f4d413fe96f176d6f6ba6f320a4e2d246fff2cebcfe43948ca3bfd85a76ddcc",
+  "qualified_original_test_action": {
+    "revision": "c806e88d37dee6667a5a23d173e22004f5a257c9",
+    "published_revision": "e3a9e1f656647fb6c3f9608617e90df87569188a",
+    "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+    "selectedDebuggerIdentifier": "Xcode.DebuggerFoundation.Debugger.LLDB",
+    "selectedLauncherIdentifier": "Xcode.DebuggerFoundation.Launcher.LLDB",
+    "shouldUseLaunchSchemeArgsEnv": "NO"
+  },
+  "test_status": "NOT_RUN"
+}

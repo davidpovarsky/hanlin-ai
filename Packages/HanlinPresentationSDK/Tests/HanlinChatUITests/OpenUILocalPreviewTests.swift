@@ -659,6 +659,7 @@ struct OpenUILocalPreviewTests {
             #expect(output.document.snapshot.values["$draft"] == .string(text))
             #expect(!field.isFirstResponder && field.markedTextRange == nil)
             #expect(output.changes > 0 && output.actions == 0 && !controller.hasPendingChanges)
+            try recordMediaSurface(useEditor ? "original-editor-input" : "original-view-input", in: host.view)
             try await Task.sleep(for: .milliseconds(300))
             #expect(images.count(deniedURL) == 0 && images.connections == 0)
         }
@@ -697,6 +698,7 @@ struct OpenUILocalPreviewTests {
                 const image = document.querySelector('img[src="image-placeholder.svg"]');
                 return image && image.complete && image.naturalWidth === 32;
                 """)
+            try recordMediaSurface("original-react-bundled-image", in: host.view)
             _ = try await web.callAsyncJavaScript("""
                 window.__mediaViolations = [];
                 document.addEventListener('securitypolicyviolation', e => {
@@ -783,6 +785,23 @@ struct OpenUILocalPreviewTests {
         #expect(bounded.enabled && !bounded.fullscreenViewerEnabled)
         #expect(bounded.allowedImageTypes == [.assetCatalog, .bundledResource])
         #expect(HanlinMarkdownView.permittedImageConfiguration(.disabled, policy: .bundledOnly) == .disabled)
+    }
+
+    private func recordMediaSurface(_ name: String, in view: UIView) throws {
+        let window = try #require(view.window)
+        try #require(window.isKeyWindow && !window.isHidden && window.alpha > 0)
+        try #require(window.windowScene?.activationState == .foregroundActive)
+        try #require(window.bounds.width > 0 && window.bounds.height > 0)
+        var complete = false
+        let data = UIGraphicsImageRenderer(bounds: window.bounds).pngData { _ in
+            complete = window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+        }
+        try #require(complete, "Native evidence requires the actual mounted original surface")
+        let directory = FileManager.default.temporaryDirectory.appending(path: "HanlinMediaPolicyEvidence", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let file = directory.appending(path: name + ".png")
+        try data.write(to: file, options: .atomic)
+        print("HANLIN_MEDIA_POLICY_SCREENSHOT " + file.lastPathComponent)
     }
 
     private func mediaWebViews(in view: UIView) -> [WKWebView] {

@@ -1,0 +1,16 @@
+{
+  "status": "VISUAL_ASSERTIONS_RESTORED_NATIVE_NOT_RUN",
+  "observed_at_utc": "2026-12-09T02:56:00.653645+00:00",
+  "prior_snapshot": "51e2b2a3e8a9a024aaadfa0ab5d61fbcede68f08",
+  "original_fixture_source": "4c82825f28eb539fa2ce22885dc9ac5c72aa935d",
+  "test_path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+  "before_sha256": "731027368e72fa0ddd83f30d6c0b461d9919bccafe6f64f62400cfbf890a097d",
+  "after_sha256": "762498a79dd8557a4af613474ee7eb2853ce1bc6940060f6d099fbed081a006c",
+  "original4c_sha256": "60fc6cfe4696d1732f74568beb3822b957c4a36f4f746e903a47579b925fafe9",
+  "original_helper_sha256": "7a380f1438f2411100553b798d10ebd24d1b73bcae8450dd7bb60e0f0c2d10a1",
+  "original_helper_exact": true,
+  "original_calls_exact": true,
+  "production_source_changed": false,
+  "remaining_test_delta": "Only documented Main-API applicability: absent bundledPreviewImage constructor callback/spy; original empty exact image-map assertion substituted. No other test difference versus4c.",
+  "qualification": "Source review only; compile, actual59 invocations and actual screenshots remain NOT_RUN."
+}

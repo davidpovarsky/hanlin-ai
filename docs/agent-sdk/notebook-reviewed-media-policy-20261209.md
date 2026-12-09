@@ -19,3 +19,16 @@ This is an API applicability change, not a native PASS or a substitute zero-acti
 ## Review and ownership
 
 Verification/NotebookReviewedMediaPolicy/PORT-REVIEW.json records per-file preimages/postimages, the source patch digest, unchanged contract digests and the test delta. Root alone owns this new contribution worktree/branch; B independently reviewed the narrow policy propagation and identified the unavailable callback before execution. No active owner branch/worktree, Notebook candidate, release source, entitlement or security permission was modified. Standard simulator signing and original input/ownership guards remain mandatory.
+
+
+## Additional original native fixture follow-up
+
+The later native preparation retains the original4c five-suite application-host
+recipe, standard Automatic signing and actual LLDB TestAction, with distinct
+fixture identifiers. During independent preparation review, A identified that
+the51e test snapshot predates4c's two recordMediaSurface calls and their helper.
+Those exact original assertions and screenshot writes are now restored; real
+visible key foreground windows and successful native drawing remain required.
+The unchanged original51e PORT-REVIEW is historical provenance, not the digest
+of this later test-only follow-up. NATIVE-FIXTURE-REVIEW.json records before/after
+digests and the correction. No native job or product activation is claimed.

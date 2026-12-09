@@ -1,0 +1,50 @@
+# Reviewed original Main media-policy UIKit gate
+
+This additional isolated fixture uses the exact original native app-host recipe
+from4c82825 and references the reviewed Main contribution51e2b2a, based ona1fd228f.
+It does not consume UI-lab production sources or change Notebook's current pin.
+The original Main template, SwiftUI application host, package products/resources,
+TEST_HOST/BUNDLE_LOADER and LLDB route are retained. Names and bundle identifiers
+are distinct from the existing frozen4c qualification. Standard Xcode Automatic
+simulator signing is required; no signing-disable or platform-permission override
+is added. Strict app/test signatures and the unmodified generated descriptor are
+mandatory before native execution.
+
+The five whole original source test files contain36 declarations with59 expected
+invocations. Their test declarations and argument lists are byte-identical to the
+original4c cohort. Four files are byte-identical in full. OpenUILocalPreviewTests
+keeps only the already documented51e API-applicability difference: reviewed Main
+has no e3 bundledPreviewImage callback, so that callback spy is not introduced;
+all real network positives/denials, native input/ACK/commit and original six new
+methods/ten invocations remain. Verification/NotebookReviewedMediaPolicy/PORT-REVIEW.json
+records that independent source review. No original test or implementation file
+is changed by preparing this additional fixture.
+
+Do not copy the4c lock or runtime acceptance onto this graph: Main retains its
+original streaming-Markdown pina5b5448 and the scoped SwiftSoup2.14.4 change.
+Resolve the real original graph, preserve resolver differences and record every
+checkout identity before compiler admission. Reuse generated artifacts only when
+the original generator, schema inputs, outputs and toolchain match exactly.
+No new native job or GUI/cache lease is allocated by fixture generation.
+
+All native compilation, signatures and59 actual invocations are NOT_RUN for
+this reviewed Main source. Reconcile the real xcresult identities and parameter
+arguments, preserve all failures and exclude no assertion. This additional gate
+does not replace the current4c gate, qualify original Hanlin's main app, enable
+Notebook's renderer, provide its missing shared conversation factory or establish
+real Notebook save/reopen/device/distribution acceptance. Consumer source choice
+remains coordinated with the original owner.
+
+
+## Source review correction before native execution
+
+Independent preparation review found that the51e snapshot, ported frombb2,
+predated the later4c recordMediaSurface helper and its two callsites. Equal test
+declaration counts did not imply equal foreground/visual assertions. This
+follow-up restores both callsites and the entire helper byte-for-byte from4c:
+a real visible key foreground UIWindowScene, nonzero dimensions, successful
+native drawHierarchy and actual original editor/view/React screenshots are
+required. Nothing was run or passed against the incomplete preparation.
+The raw51e snapshot and its original PORT-REVIEW receipt remain in history.
+NATIVE-FIXTURE-REVIEW.json records this correction separately. The sole remaining
+test-file delta against4c is the documented absent legacy callback API.
