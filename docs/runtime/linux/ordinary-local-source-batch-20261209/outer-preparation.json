@@ -1,0 +1,63 @@
+{
+  "baseline": {
+    "bytes": 4117,
+    "gitBlobID": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+    "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+  },
+  "deferredReason": "Execution HEAD and new attributed review hash do not exist before source freeze/review; do not invent them or relabel old approval.",
+  "networkRequests": 0,
+  "newExecutor": false,
+  "outputOrOuterDirectoriesCreated": false,
+  "perProfileOriginalOuterCopyMustBeReviewedBeforeRootDispatch": true,
+  "profiles": [
+    {
+      "expectedHead": null,
+      "expectedReview": null,
+      "expectedSource": "078d002e3dc4b6b25a749aff4ae949a60c60c1f5cbcbcd5f44ef2d129eee9cc0",
+      "expectedSpec": "668f60cb120f4f0b74afc46ed9d508c269508ffa7953602e46ab562783c3668e",
+      "identityBindingStatus": "PENDING_NEW_FROZEN_HEAD_AND_NEW_ATTRIBUTED_REVIEW",
+      "oldReviewMustNotBeRelabeled": true,
+      "originalControlASTMustRemainUnchanged": true,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-bzip2-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-bzip2-local-inputs-ff770f81-r1",
+      "profile": "bzip2",
+      "reviewPath": null,
+      "sourcePath": "docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2/collect_support.py",
+      "specPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2/specification.json"
+    },
+    {
+      "expectedHead": null,
+      "expectedReview": null,
+      "expectedSource": "694c1759ba50a6d2f7d4744e3c5ff1076473baab801211e8f3a194e709738e95",
+      "expectedSpec": "8f2ef2f6c1e0f19d57732f3dd49dc253004b085ecf68b70e40238a60a9d01964",
+      "identityBindingStatus": "PENDING_NEW_FROZEN_HEAD_AND_NEW_ATTRIBUTED_REVIEW",
+      "oldReviewMustNotBeRelabeled": true,
+      "originalControlASTMustRemainUnchanged": true,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-ncurses-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-ncurses-local-inputs-ff770f81-r1",
+      "profile": "ncurses",
+      "reviewPath": null,
+      "sourcePath": "docs/runtime/linux/ordinary-local-source-batch-20261209/ncurses/collect_support.py",
+      "specPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/ncurses/specification.json"
+    },
+    {
+      "expectedHead": null,
+      "expectedReview": null,
+      "expectedSource": "d0edee3a90fc7b6e8c0a43baafa97a39d712b676644010099c0ab5141e9ab875",
+      "expectedSpec": "78a32ae608569040fbed07d7cf7d9eea96ec89558977009d19b93af7e730c939",
+      "identityBindingStatus": "PENDING_NEW_FROZEN_HEAD_AND_NEW_ATTRIBUTED_REVIEW",
+      "oldReviewMustNotBeRelabeled": true,
+      "originalControlASTMustRemainUnchanged": true,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-readline-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-readline-local-inputs-ff770f81-r1",
+      "profile": "readline",
+      "reviewPath": null,
+      "sourcePath": "docs/runtime/linux/ordinary-local-source-batch-20261209/readline/collect_support.py",
+      "specPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/readline/specification.json"
+    }
+  ],
+  "schema": 1,
+  "status": "PREPARED_IDENTITY_MAP_NOT_EXECUTABLE_DISPATCH"
+}
