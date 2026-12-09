@@ -5,6 +5,11 @@ public enum AgentActivityCompositionPolicy {
         if step.kind == .progress || step.kind == .planning {
             return AgentActivityTitleBuilder.semanticSummary(for: step) != nil
         }
+        // A local, stable receipt ID is sufficient for a genuinely attributed
+        // public reasoning summary. Do not require a provider's tool/event ID
+        // for thinking that was never a tool invocation.
+        if step.kind == .reasoning,
+           AgentActivityTitleBuilder.semanticSummary(for: step) != nil { return true }
         return AgentActivityVisibilityPolicy.showsActivity(kind: step.kind.rawValue,
             toolName: step.subtitle,
             hasIdentity: step.externalID?.isEmpty == false)

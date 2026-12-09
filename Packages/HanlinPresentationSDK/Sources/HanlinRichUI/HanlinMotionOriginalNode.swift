@@ -1,0 +1,166 @@
+#if canImport(SwiftUI)
+import SwiftUI
+import HanlinPresentationKit
+import HanlinLocalization
+
+/// Adapter for the exact, provenance-pinned SwiftUI Motion Library source.
+/// Every animated/rendering implementation is the original MotionLab code.
+/// Only presentation properties, bounds, labels and original bridge actions
+/// are adapted here. Invalid or incomplete model data is not rendered.
+@MainActor struct HanlinMotionOriginalNode: View {
+    let element: OpenUINativeElement
+    let actions: OpenUINativeActions
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    static let names: Set<String> = [
+        "MotionNumber","MotionGauge","MotionTicker","MotionBars","MotionLine",
+        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan"
+    ]
+
+    private var p: [String: PresentationValue] { element.properties }
+    private func text(_ key: String, maxLength: Int = 160) -> String? {
+        guard let value = p[key]?.string, value.count <= maxLength else { return nil }
+        return value
+    }
+    private func number(_ key: String, in range: ClosedRange<Double> = -1e12...1e12) -> Double? {
+        bounded(p[key]?.number, range)
+    }
+    private func bounded(_ value: Double?, _ range: ClosedRange<Double>) -> Double? {
+        guard let value, value.isFinite, range.contains(value) else { return nil }
+        return value
+    }
+    private func integer(_ value: Double?, _ range: ClosedRange<Int>) -> Int? {
+        guard let n = bounded(value, Double(range.lowerBound)...Double(range.upperBound)),
+              n.rounded(.towardZero) == n else { return nil }
+        return Int(n)
+    }
+    private var digits: Int { integer(p["fractionDigits"]?.number, 0...4) ?? 0 }
+    private func series(nonnegative: Bool) -> [Double]? {
+        guard let values = p["values"]?.array, (2...64).contains(values.count) else { return nil }
+        let range: ClosedRange<Double> = nonnegative ? 0...1e12 : -1e12...1e12
+        let numbers = values.compactMap { bounded($0.number, range) }
+        return numbers.count == values.count ? numbers : nil
+    }
+
+    @ViewBuilder private func caption(_ value: String?) -> some View {
+        if let value, !value.isEmpty { Text(value).font(HanlinTypography.subheadline).foregroundStyle(.secondary) }
+    }
+    @ViewBuilder private var unavailable: some View {
+        Text("—").foregroundStyle(.secondary)
+            .accessibilityLabel(Text("Preview unavailable", tableName: "AgentPresentation", bundle: HanlinLocalization.bundle))
+    }
+
+    var body: some View {
+        Group {
+            switch element.typeName {
+            case "MotionNumber":
+                if let value = number("value") {
+                    VStack(alignment: .leading, spacing: 4) {
+                        caption(text("label"))
+                        RollingNumber(value: value, format: .number.precision(.fractionLength(digits)),
+                                      animation: reduceMotion ? .linear(duration: 0) : .snappy)
+                            .font(HanlinTypography.largeTitle.weight(.semibold))
+                            .minimumScaleFactor(0.6).lineLimit(1)
+                    }
+                } else { unavailable }
+            case "MotionGauge":
+                if let value = number("value", in: 0...1) {
+                    NeedleGauge(value: value, colors: [.accentColor.opacity(0.45), .accentColor],
+                                label: text("label"))
+                        .frame(maxWidth: 220).frame(height: 170)
+                } else { unavailable }
+            case "MotionTicker":
+                if let value = number("value") {
+                    PriceTicker(value: value, fractionDigits: integer(p["fractionDigits"]?.number, 0...4) ?? 2,
+                                prefix: text("prefix", maxLength: 12) ?? "")
+                        .font(HanlinTypography.title2.weight(.semibold))
+                } else { unavailable }
+            case "MotionBars":
+                if let values = series(nonnegative: true) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        caption(text("label"))
+                        GrowingBarChart(values: values).frame(height: 126)
+                    }
+                } else { unavailable }
+            case "MotionLine":
+                if let values = series(nonnegative: false) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        caption(text("label"))
+                        DrawingLineChart(values: values).frame(height: 126)
+                    }
+                } else { unavailable }
+            case "MotionRating":
+                if let maximum = integer(p["maximum"]?.number, 1...7), let _ = text("name", maxLength: 80) {
+                    StarRating(rating: Binding(get: {
+                        integer(actions.value(fallback: p["currentValue"])?.number, 0...maximum)
+                        ?? integer(p["defaultValue"]?.number, 0...maximum) ?? 0
+                    }, set: { value in
+                        guard element.isEnabled, (0...maximum).contains(value) else { return }
+                        actions.setValue(.number(Double(value)))
+                    }), maximum: maximum, color: .accentColor, size: 24)
+                    .disabled(!element.isEnabled)
+                } else { unavailable }
+            case "MotionCheck":
+                if let checked = p["checked"]?.bool {
+                    HStack(spacing: 12) {
+                        AnimatedCheckmark(isChecked: checked).frame(width: 40, height: 40)
+                        caption(text("label"))
+                    }
+                } else { unavailable }
+            case "MotionBoard":
+                if let value = text("text", maxLength: 12), !value.isEmpty {
+                    ViewThatFits(in: .horizontal) {
+                        SplitFlapText(value, size: 22)
+                        SplitFlapText(value, size: 15)
+                        SplitFlapText(value, size: 10)
+                    }
+                } else { unavailable }
+            case "MotionMorphText":
+                if let words = p["words"]?.array?.compactMap(\.string), !words.isEmpty, words.count <= 5,
+                   words.count == p["words"]?.array?.count, words.allSatisfy({ $0.count <= 36 }),
+                   let index = integer(p["selectedIndex"]?.number, 0...(words.count - 1)) {
+                    MorphingText(words, color: .primary, selectedIndex: index)
+                        .font(HanlinTypography.title2.weight(.medium))
+                        .accessibilityLabel(words[index])
+                } else { unavailable }
+            case "MotionDownload":
+                if let label = text("label", maxLength: 30), p["progress"] == .null || number("progress", in: 0...1) != nil {
+                    DownloadButton(label, progress: number("progress", in: 0...1)) {
+                        guard element.isEnabled, p["hasAction"] == .bool(true) else { return }
+                        actions.performAction()
+                    }
+                    .disabled(!element.isEnabled || p["hasAction"] != .bool(true))
+                } else { unavailable }
+            case "MotionFan":
+                if let items = fanItems, let spread = p["spread"]?.bool {
+                    FanStack(items, isSpread: spread, angle: 8, spacing: 28) { item in
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(item.title).font(HanlinTypography.caption).foregroundStyle(.secondary).lineLimit(2)
+                            Text(item.value).font(HanlinTypography.title3.weight(.semibold)).lineLimit(2)
+                        }
+                        .padding(12).frame(width: 104, height: 112, alignment: .leading)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+                        .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(.secondary.opacity(0.18)) }
+                    }
+                    .frame(maxWidth: .infinity).frame(height: 156)
+                } else { unavailable }
+            default: unavailable
+            }
+        }
+    }
+
+    private struct FanItem: Identifiable {
+        let id: Int; let title: String; let value: String
+    }
+    private var fanItems: [FanItem]? {
+        guard let array = p["items"]?.array, (1...5).contains(array.count) else { return nil }
+        let items = array.enumerated().compactMap { index, item -> FanItem? in
+            guard let object = item.object, let title = object["title"]?.string,
+                  let value = object["value"]?.string, title.count <= 50, value.count <= 30 else { return nil }
+            return .init(id: index, title: title, value: value)
+        }
+        return items.count == array.count ? items : nil
+    }
+}
+#endif

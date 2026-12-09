@@ -359,7 +359,7 @@ final class HanlinAppRichPresentation {
                 return AnyView(ChatMarkdownView(text: element.properties["text"]?.string
                     ?? element.properties["textMarkdown"]?.string ?? "", messageText: messageText,
                     savePersonal: savePersonal, saveKnowledge: saveKnowledge))
-            })
+            }, editorialStyle: base.editorialStyle, bundledPreviewImage: base.bundledPreviewImage)
         return HanlinOpenUIComponentOverride.applying(.suiss, to: configuration)
     }
 
@@ -481,7 +481,8 @@ struct HanlinInlineMessageDocument: View {
     private func openUIBlock(_ part: MessageRichPart, context: HanlinRichMessageContext) -> some View {
         OpenUIBlock(part: part, state: context.state,
             configuration: HanlinAppRichPresentation.rendererConfiguration(
-                messageText: messageText, savePersonal: savePersonal, saveKnowledge: saveKnowledge),
+                messageText: messageText, savePersonal: savePersonal, saveKnowledge: saveKnowledge,
+                base: .init(editorialStyle: true)),
             perform: context.perform)
     }
 }

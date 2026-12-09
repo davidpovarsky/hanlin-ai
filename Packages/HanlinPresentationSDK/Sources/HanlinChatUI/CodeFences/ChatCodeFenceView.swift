@@ -27,6 +27,7 @@ public struct ChatCodeFenceView: View {
     @State private var failed = false
     @State private var requiresRestart = false
     @State private var retry = 0
+    @State private var completedRequest: Request?
 
     private struct Request: Hashable {
         let source: String
@@ -40,6 +41,13 @@ public struct ChatCodeFenceView: View {
         let _ = dynamicTypeSize
         return Request(source: source, kind: kind, dark: colorScheme == .dark,
                        fontSize: Double(UIFont.preferredFont(forTextStyle: .callout).pointSize), split: split, retry: retry)
+    }
+
+    private var visiblePayload: ChatCodeFencePayload? {
+        let current = request
+        if completedRequest == current, let payload { return payload }
+        return ChatCodeFenceEngine.shared.cachedResult(kind: current.kind, source: current.source,
+            dark: current.dark, fontSize: current.fontSize, split: current.split)
     }
 
     public var body: some View {
@@ -64,7 +72,7 @@ public struct ChatCodeFenceView: View {
             }
             if showsSource || failed {
                 sourcePreview
-            } else if let payload {
+            } else if let payload = visiblePayload {
                 ChatCodeFenceWebView(payload: payload)
                     .frame(height: min(480, max(120, payload.height + 8)))
                     .environment(\.layoutDirection, .leftToRight)
@@ -93,16 +101,21 @@ public struct ChatCodeFenceView: View {
         }
         .task(id: request) {
             let current = request
-            payload = nil
-            failed = false
+            if completedRequest == current, payload != nil || failed { return }
+            if completedRequest != current { failed = false }
+            if let cached = visiblePayload {
+                payload = cached
+                completedRequest = current
+                return
+            }
             do {
-                try await Task.sleep(for: .milliseconds(250))
                 let started = ContinuousClock.now
                 let result = try await ChatCodeFenceEngine.shared.render(kind: current.kind, source: current.source,
                     dark: current.dark, fontSize: current.fontSize, split: current.split)
                 try Task.checkCancellation()
                 guard current == request else { return }
                 payload = result
+                completedRequest = current
                 let elapsed = started.duration(to: .now)
                 onTrace?("chat_code_fence_rendered", ["kind": kind, "blockID": blockID,
                     "sourceBytes": source.utf8.count, "elapsed": String(describing: elapsed),
@@ -110,6 +123,7 @@ public struct ChatCodeFenceView: View {
             } catch is CancellationError { } catch {
                 guard !Task.isCancelled, current == request else { return }
                 failed = true
+                completedRequest = current
                 requiresRestart = ChatCodeFenceEngine.shared.requiresRestart
                 // Record the boundary that failed without copying user source,
                 // JavaScript exception messages, URLs or rendered markup.
@@ -126,12 +140,12 @@ public struct ChatCodeFenceView: View {
         .sheet(isPresented: $expanded) {
             NavigationStack {
                 Group {
-                    if showsSource || failed || payload == nil {
+                    if showsSource || failed || visiblePayload == nil {
                         ScrollView([.horizontal, .vertical]) {
                             Text(source).font(HanlinTypography.callout.monospaced()).textSelection(.enabled)
                                 .fixedSize(horizontal: true, vertical: true).padding()
                         }
-                    } else if let payload {
+                    } else if let payload = visiblePayload {
                         ChatCodeFenceWebView(payload: payload)
                     }
                 }

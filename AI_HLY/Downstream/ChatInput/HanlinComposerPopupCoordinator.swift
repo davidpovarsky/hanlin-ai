@@ -125,12 +125,18 @@ final class HanlinComposerPopupCoordinator {
         modelFrameExpanded
     }
 
+    /// Optional host policy: keep a single native popover size across
+    /// compact/catalog navigation, with internal scrolling on each page.
+    let fixedModelPopoverSize: CGSize?
+
     var modelPopoverSize: CGSize {
-        responsiveSize(target: modelFrameExpanded
-            ? CGSize(width: 344, height: 472) : CGSize(width: 286, height: 324))
+        responsiveSize(target: fixedModelPopoverSize ?? (modelFrameExpanded
+            ? CGSize(width: 344, height: 472) : CGSize(width: 286, height: 324)))
     }
 
-    init() {}
+    init(fixedModelPopoverSize: CGSize? = nil) {
+        self.fixedModelPopoverSize = fixedModelPopoverSize
+    }
 
     // MARK: - Independent model presentation and drawer navigation
 

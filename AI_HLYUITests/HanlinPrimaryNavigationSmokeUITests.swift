@@ -149,4 +149,26 @@ final class HanlinPrimaryNavigationSmokeUITests: XCTestCase {
         missingCompanion.buttons["OK"].tap()
         assertWorkspaceAndDraft(draft)
     }
+
+
+    func testComposeToolbarCreatesAnotherConversationWithoutClearingOriginal() throws {
+        let navigation = HanlinSidebarAcceptanceNavigation(app: app)
+        let input = navigation.openSeededConversation()
+        let draft = "TOOLBAR_PRESERVE_" + UUID().uuidString
+        input.tap()
+        input.typeText(draft)
+        XCTAssertEqual(input.value as? String, draft)
+        let more = item("hanlin-chat-more-menu")
+        XCTAssertTrue(more.waitForExistence(timeout: 10))
+        XCTAssertFalse(item("hanlin-temporary-chat-toggle").exists,
+                       "Secondary mode action must not occupy the chat toolbar")
+        tap("hanlin-chat-compose-new")
+        let changed = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            navigation.editor.exists && navigation.editor.isEnabled &&
+                navigation.editor.value as? String != draft
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [changed], timeout: 15), .completed)
+        _ = navigation.openSeededConversation()
+        assertWorkspaceAndDraft(draft)
+    }
 }

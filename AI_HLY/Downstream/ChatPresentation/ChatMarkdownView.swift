@@ -40,7 +40,10 @@ struct ChatMarkdownView: View {
             onSelectionChanged: selectionChangedHandler,
             onTrace: { event, fields in NativeToolTraceLogger.shared.log(event, fields) },
             highlight: highlight, documentSelectionMode: documentSelectionMode,
-            selectAllRequest: selectAllRequest)
+            selectAllRequest: selectAllRequest,
+            retentionID: documentSelectionMode ? nil : source.map {
+                "app:" + $0.messageID.uuidString + ":" + (selectionPartID?.uuidString ?? "document")
+            })
             // The original host keeps its own navigation and persisted source policy.
             .modifier(ChatLinkPresentation(citationGroups: input.groups))
             .task(id: destination?.id) { await updateHighlightLifetime() }

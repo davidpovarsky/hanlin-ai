@@ -128,13 +128,12 @@ struct ChatBubbleView: View {
     @State private var isTextSelectionSheetPresented: Bool = false // 文本选择
     @State private var translatedTextSelectionSheetPresented: Bool = false // 翻译文本选择
     @StateObject private var tts = TextToSpeech() // 持续保留实例
-    @State private var isCopy: Bool = false // 是否复制
+    @State private var messageCopyFeedback = HanlinMessageCopyFeedback()
     @State private var translated: Bool = false // 是否翻译
     @State private var isTranslating: Bool = false // 是否翻译中
     @State private var showErrorAlert: Bool = false // 显示错误提示
     @State private var errorMessage: String = "" // 错误信息
     @State private var translatedText: String = "" // 翻译后的文本
-    @State private var isSuccess = false // 是否需要震动
     @State private var isFeedBack = false // 是否需要震动
     @State var showDeleteConfirmation: Bool = false //删除确认框
     // 保存知识相关
@@ -1502,7 +1501,7 @@ struct ChatBubbleView: View {
     }
 
     private var originalMessageActionState: HanlinMessageActionState {
-        .init(isCopied: isCopy, copyFeedback: isSuccess,
+        .init(isCopied: messageCopyFeedback.isCopied, copyFeedback: messageCopyFeedback.feedbackPulse,
               isSpeechPreparing: tts.isAsking, isSpeaking: tts.isSpeaking,
               isTranslating: isTranslating, isTranslated: translated,
               isPersonallySaved: isPersonallySaved, canSavePersonal: excerptSource != nil,
@@ -2081,11 +2080,7 @@ struct ChatBubbleView: View {
 
     private func copyToClipboard() {
         UIPasteboard.general.string = markdownToPlainText(text)
-        isCopy = true
-        isSuccess.toggle()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-            isCopy = false
-        }
+        messageCopyFeedback.recordCopy()
     }
 }
 

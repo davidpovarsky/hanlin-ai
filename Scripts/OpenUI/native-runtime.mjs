@@ -111,7 +111,13 @@ export class NativeRuntime {
     }
     this.fields.clear(); this.actions.clear();
     const root = evaluateRoot(this.result, this.evalContext);
-    this.onTree?.(this.visit(root, 'root', null));
+    const tree = this.visit(root, 'root', null);
+    const readOnly = !this.stream && !this.fields.size && !this.actions.size &&
+      !Object.keys(this.result.stateDeclarations ?? {}).length &&
+      !this.result.queryStatements?.length && !this.result.mutationStatements?.length;
+    this.onTree?.(tree, {
+      complete: !this.stream, valid: !(this.result.meta.errors?.length), readOnly,
+    });
     if (!this.stream && this.result.meta.errors?.length) this.onError?.(this.result.meta.errors.map(e => e.message).join('\n'));
   }
 
@@ -133,7 +139,7 @@ export class NativeRuntime {
       for (const [key, prop] of Object.entries(el.props)) {
         if (key === 'action') {
           this.actions.set(id, { action: prop, formName: form, label: el.props.label ?? el.props.title ?? el.props.name ?? '',
-            primaryButton: el.typeName === 'Button' && (el.props.variant ?? 'primary') === 'primary' });
+            primaryButton: (el.typeName === 'Button' || el.typeName === 'MotionDownload') && (el.props.variant ?? 'primary') === 'primary' });
           props.hasAction = true; continue;
         }
         props[key] = this.visit(prop, `${id}/${key}`, form);
@@ -142,7 +148,7 @@ export class NativeRuntime {
         this.actions.set(id, { action: undefined, formName: form, label: el.props.label ?? '',
           primaryButton: (el.props.variant ?? 'primary') === 'primary' });
       }
-      const fieldTypes = ['Input', 'TextArea', 'Select', 'DatePicker', 'Slider', 'CheckBoxGroup', 'RadioGroup', 'SwitchGroup', 'Chips', 'OptionCards', 'EditableTable'];
+      const fieldTypes = ['Input', 'TextArea', 'Select', 'DatePicker', 'Slider', 'CheckBoxGroup', 'RadioGroup', 'SwitchGroup', 'Chips', 'OptionCards', 'EditableTable', 'MotionRating'];
       if (fieldTypes.includes(el.typeName)) {
         const field = resolveStateField(el.props.name ?? id, el.props.value, this.store, this.context,
           name => unwrap(form ? this.store.get(form)?.[name] : this.store.get(name)),

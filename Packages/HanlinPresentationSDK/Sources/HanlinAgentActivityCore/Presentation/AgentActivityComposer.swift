@@ -161,6 +161,13 @@ public enum AgentActivityComposer {
     let candidate = reasoning.isEmpty
       ? (storedOutput.isEmpty ? activity.outputPreview : storedOutput) : reasoning
     if let display = ProgressSummarySanitizer.sanitizeProviderReasoningDisplay(candidate) { return display }
+    // A reasoning step can carry a public, attributed summary without a
+    // separate reasoning-text delta. Preserve that summary in history.
+    if let summary = run.steps.filter({ stepIDs.contains($0.id) })
+        .sorted(by: { $0.sequence > $1.sequence })
+        .lazy.compactMap(AgentActivityTitleBuilder.semanticSummary).first {
+        return summary
+    }
     guard activity.title != String(localized: "Thinking", bundle: HanlinLocalization.bundle),
       activity.title != String(localized: "Reasoning", bundle: HanlinLocalization.bundle)
     else { return "" }

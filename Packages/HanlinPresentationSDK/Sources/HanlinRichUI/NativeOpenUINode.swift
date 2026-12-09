@@ -14,6 +14,7 @@ struct NativeOpenUINode: View {
     @State private var accordionSelection = AccordionSelection()
     @State private var galleryMount: GalleryMount?
     @State private var selectedGalleryImage: GalleryPreview?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// Local state of the original Tabs view, scoped like React's keyed renderer.
     /// The content sizes come from the existing JS evaluator, before projection.
@@ -130,7 +131,11 @@ struct NativeOpenUINode: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
         Group {
-            if configuration.policy == .live, let custom = configuration.nativeComponent?(
+            if HanlinMotionOriginalNode.names.contains(type) {
+                HanlinMotionOriginalNode(element: .init(id: id, typeName: type, properties: props, isEnabled: enabled),
+                    actions: .init(read: { runtime.value(for: id, fallback: $0) },
+                        write: { runtime.field(id, value: $0) }, trigger: { runtime.action(id) }))
+            } else if configuration.policy == .live, let custom = configuration.nativeComponent?(
                 .init(id: id, typeName: type, properties: props, isEnabled: enabled),
                 .init(read: { runtime.value(for: id, fallback: $0) },
                       write: { runtime.field(id, value: $0) }, trigger: { runtime.action(id) })) {
@@ -162,16 +167,32 @@ struct NativeOpenUINode: View {
         switch type {
         case "Stack", "Card":
             Group {
-                if text("direction") == "row" {
+                if text("direction") == "row" && configuration.editorialStyle {
+                    let nodes = array("children")
+                    let imageTextPair = nodes.count == 2 &&
+                        nodes[0].object?["typeName"]?.string == "Image" &&
+                        nodes[1].object?["typeName"]?.string == "Stack"
+                    HanlinEditorialRowLayout(spacing: max(12, gap),
+                        minimumCellWidth: dynamicTypeSize.isAccessibilitySize ? 340 : 174,
+                        imageTextPair: imageTextPair) {
+                        children(props["children"])
+                    }
+                } else if text("direction") == "row" {
                     ViewThatFits(in: .horizontal) {
                         HStack(alignment: .top, spacing: gap) { children(props["children"]) }
                         VStack(alignment: .leading, spacing: gap) { children(props["children"]) }
                     }
                 } else { VStack(alignment: .leading, spacing: gap) { children(props["children"]) } }
             }
-            .padding(type == "Card" && text("variant") != "clear" ? 12 : 0)
-            .background(type == "Card" && text("variant") != "clear" ? Color.secondary.opacity(0.08) : .clear,
+            .frame(maxWidth: configuration.editorialStyle ? .infinity : nil, alignment: .leading)
+            .padding(type == "Card" && text("variant") != "clear" ? (configuration.editorialStyle ? 16 : 12) : 0)
+            .background(type == "Card" && text("variant") != "clear" && !configuration.editorialStyle ? Color.secondary.opacity(0.08) : .clear,
                         in: RoundedRectangle(cornerRadius: 14))
+            .overlay {
+                if configuration.editorialStyle && type == "Card" && text("variant") != "clear" {
+                    RoundedRectangle(cornerRadius: 14).strokeBorder(.primary.opacity(0.10), lineWidth: 1)
+                }
+            }
         case "Form":
             VStack(alignment: .leading, spacing: 14) { children(props["fields"]); children(props["buttons"]) }
         case "FormControl":
@@ -457,10 +478,26 @@ struct NativeOpenUINode: View {
             }
         case "Title": Text(text("text")).font(HanlinTypography.title2.weight(.semibold)).textSelection(.enabled)
         case "Conclusion": markdown(text("text")).font(HanlinTypography.body.weight(.medium)).textSelection(.enabled)
-        case "TextContent", "MarkDownRenderer", "Paragraph": markdown(text("text", fallback: text("textMarkdown"))).textSelection(.enabled)
+        case "TextContent", "MarkDownRenderer", "Paragraph":
+            if configuration.editorialStyle {
+                markdown(text("text", fallback: text("textMarkdown")))
+                    .font(editorialTextFont)
+                    .foregroundStyle(text("size") == "small" ? Color.secondary : Color.primary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .textSelection(.enabled)
+            } else {
+                markdown(text("text", fallback: text("textMarkdown"))).textSelection(.enabled)
+            }
         case "Text", "BoldText":
-            VStack(alignment: .leading) {
-                Text(text("value")).fontWeight(type == "BoldText" ? .semibold : .regular)
+            VStack(alignment: .leading, spacing: 5) {
+                if configuration.editorialStyle {
+                    Text(text("value"))
+                        .font(text("variant") == "number" ? HanlinTypography.title2 : HanlinTypography.body)
+                        .fontWeight(type == "BoldText" ? .semibold : .regular)
+                        .monospacedDigit().fixedSize(horizontal: false, vertical: true)
+                } else {
+                    Text(text("value")).fontWeight(type == "BoldText" ? .semibold : .regular)
+                }
                 if !text("subtext").isEmpty { Text(text("subtext")).font(HanlinTypography.caption).foregroundStyle(.secondary) }
             }.textSelection(.enabled)
         case "Label": Text(text("text")).font(HanlinTypography.subheadline)
@@ -494,7 +531,7 @@ struct NativeOpenUINode: View {
         case "Table":
             let sourceColumns = array("columns")
             let input = Self.dataTableInput(columns: sourceColumns, tableID: id)
-            HanlinDataTable(columns: input.columns, rows: input.rows) { row, column in
+            HanlinDataTable(columns: input.columns, rows: input.rows, editorialStyle: configuration.editorialStyle) { row, column in
                 children(Self.dataTableValue(columns: sourceColumns, row: row.sourceIndex, column: column.sourceIndex))
             }
         case "ImageGallery":
@@ -603,13 +640,23 @@ struct NativeOpenUINode: View {
         } else if let projection = HanlinDataChartProjection(openUITypeName: type, properties: props) {
             HanlinDataChart(kind: projection.kind, points: projection.sourcePoints,
                             title: text("title"), height: number("height", fallback: 220),
-                            isDonut: text("variant") == "donut")
+                            isDonut: text("variant") == "donut", editorialStyle: configuration.editorialStyle,
+                            xLabel: text("xLabel"), yLabel: text("yLabel"))
         }
     }
 
     private func text(_ key: String, fallback: String = "") -> String { props[key]?.string ?? fallback }
     private func number(_ key: String, fallback: Double) -> Double { props[key]?.number ?? fallback }
     private func array(_ key: String) -> [PresentationValue] { props[key]?.array ?? [] }
+    private var editorialTextFont: Font {
+        switch text("size") {
+        case "small": HanlinTypography.caption
+        case "small-heavy": HanlinTypography.caption.weight(.semibold)
+        case "large": HanlinTypography.title3
+        case "large-heavy": HanlinTypography.headline
+        default: HanlinTypography.body
+        }
+    }
     private var gap: CGFloat { ["none": 0, "xs": 4, "s": 8, "m": 12, "l": 16, "xl": 24, "2xl": 32][text("gap")] ?? 12 }
     private var stringBinding: Binding<String> {
         Binding(get: { text("currentValue", fallback: text("defaultValue")) }, set: { runtime.field(id, value: .string($0)) })
@@ -730,15 +777,37 @@ struct NativeOpenUINode: View {
     }
 
 
+    private struct StableChild: Identifiable {
+        let id: String
+        let value: PresentationValue
+    }
+    private func stableChildren(_ values: [PresentationValue]) -> [StableChild] {
+        var occurrences: [String:Int] = [:]
+        return values.enumerated().map { index, value in
+            let node = value.object
+            let base = node?["id"]?.string.map { "node:" + (node?["typeName"]?.string ?? "") + ":" + $0 } ?? "scalar:" + String(index)
+            let occurrence = occurrences[base, default: 0]
+            occurrences[base] = occurrence + 1
+            return .init(id: base + "#" + String(occurrence), value: value)
+        }
+    }
+
     @ViewBuilder private func children(_ value: PresentationValue?) -> some View {
         if let values = value?.array {
-            ForEach(Array(values.enumerated()), id: \.offset) { _, child in
+            ForEach(stableChildren(values)) { entry in
+                let child = entry.value
                 if child.object?["typeName"] != nil {
                     AnyView(NativeOpenUINode(value: child, runtime: runtime, configuration: configuration))
-                } else if child != .null { Text(child.displayText).textSelection(.enabled) }
+                } else if child != .null { scalarText(child).textSelection(.enabled) }
             }
         } else if let value, value.object?["typeName"] != nil { AnyView(NativeOpenUINode(value: value, runtime: runtime, configuration: configuration)) }
-        else if let value, value != .null { Text(value.displayText).textSelection(.enabled) }
+        else if let value, value != .null { scalarText(value).textSelection(.enabled) }
+    }
+    private func scalarText(_ value: PresentationValue) -> Text {
+        if configuration.editorialStyle, let number = value.number {
+            return Text(number, format: .number.precision(.fractionLength(0...3)))
+        }
+        return Text(value.displayText)
     }
     private func markdown(_ source: String) -> Text {
         guard configuration.policy == .localPreview else { return Text(.init(source)) }
@@ -757,8 +826,35 @@ struct NativeOpenUINode: View {
                                    previewIdentifier: String? = nil,
                                    openPreview: (@MainActor (Image) -> Void)? = nil) -> some View {
         if configuration.policy == .localPreview {
-            // No URL is resolved or loaded in preview, including local file URLs.
-            Text(alt).foregroundStyle(.secondary).accessibilityLabel(alt)
+            // Exact allowlisted local asset, owned by the host. No network/file
+            // acquisition based on model-supplied URLs is enabled here.
+            if let local = configuration.bundledPreviewImage?(url) {
+                RoundedRectangle(cornerRadius: 12).fill(.secondary.opacity(0.08))
+                    .aspectRatio(16.0 / 9.0, contentMode: .fit)
+                    .overlay { local.resizable().scaledToFit() }
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(verbatim: alt))
+                    .accessibilityAddTraits(.isImage)
+                    .accessibilityIdentifier("hanlin-editorial-photo")
+            } else {
+                Text(alt).foregroundStyle(.secondary).accessibilityLabel(alt)
+            }
+        } else if configuration.editorialStyle && openPreview == nil {
+            RoundedRectangle(cornerRadius: 12).fill(.secondary.opacity(0.08))
+                .aspectRatio(16.0 / 9.0, contentMode: .fit)
+                .overlay {
+                    AsyncImage(url: URL(string: url)) { phase in
+                        if let image = phase.image { image.resizable().scaledToFit() }
+                        else if phase.error != nil {
+                            Text(alt).font(HanlinTypography.caption).foregroundStyle(.secondary).padding(8)
+                        } else { ProgressView().accessibilityHidden(true) }
+                    }
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(verbatim: alt))
+                .accessibilityAddTraits(.isImage)
         } else {
             AsyncImage(url: URL(string: url)) { phase in
                 if let image = phase.image {

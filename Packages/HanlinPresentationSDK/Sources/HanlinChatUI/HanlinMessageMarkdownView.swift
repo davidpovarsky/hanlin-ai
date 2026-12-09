@@ -10,6 +10,9 @@ import HanlinPresentationKit
 @MainActor
 public struct HanlinMessageMarkdownView: View {
     private let text: String
+    private let isStreaming: Bool
+    private let isLiveResponse: Bool
+    private let retentionID: String?
     private let imageConfig: ImageConfig
     private let citationGroups: [HanlinCitationGroup]
     private let contextMenuItems: [TextContextMenuItem]
@@ -37,8 +40,11 @@ public struct HanlinMessageMarkdownView: View {
                 onTrace: HanlinPresentationTraceHandler? = nil,
                 highlight: MarkdownSelectionHighlight? = nil,
                 documentSelectionMode: Bool = false,
-                selectAllRequest: Binding<Bool>? = nil) {
-        self.text = text; self.imageConfig = imageConfig
+                selectAllRequest: Binding<Bool>? = nil, isStreaming: Bool = false, isLiveResponse: Bool? = nil,
+                retentionID: String? = nil) {
+        self.text = text; self.imageConfig = imageConfig; self.isStreaming = isStreaming
+        self.isLiveResponse = isLiveResponse ?? isStreaming
+        self.retentionID = retentionID
         self.citationGroups = citationGroups; self.contextMenuItems = contextMenuItems
         self.documentParts = documentParts; self.embeddedBlockRenderer = embeddedBlockRenderer
         self.onRendered = onRendered; self.onSelectionAction = onSelectionAction
@@ -66,7 +72,9 @@ public struct HanlinMessageMarkdownView: View {
         HanlinMarkdownView(text: text, imageConfig: imageConfig,
                            citationGroups: citationGroups, contextMenuItems: contextMenuItems,
                            onRendered: onRendered, onSelectionAction: onSelectionAction,
-                           documentParts: documentParts)
+                           documentParts: documentParts, isStreaming: isStreaming && !documentSelectionMode,
+                           isLiveResponse: isLiveResponse && !documentSelectionMode,
+                           retentionID: documentSelectionMode ? nil : retentionID)
             .markdownCodeBlockRenderer(codeBlockRenderer)
             .markdownSelectionHighlight(highlight)
             .markdownSelectionActivity { [onSelectionActivity] id, active in onSelectionActivity?(id, active) }

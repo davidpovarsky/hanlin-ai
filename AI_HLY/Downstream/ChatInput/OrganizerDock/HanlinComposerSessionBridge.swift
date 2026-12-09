@@ -29,11 +29,22 @@ private struct HanlinExternalDockHeightKey: EnvironmentKey {
     static let defaultValue: CGFloat = 0
 }
 
+/// The containing workspace owns creation and routing. In a standalone
+/// consumer without this callback, no destructive substitute is offered.
+private struct HanlinStartNewConversationKey: EnvironmentKey {
+    static let defaultValue: (@MainActor @Sendable () -> Void)? = nil
+}
+
 private struct HanlinComposerSessionBridgeKey: EnvironmentKey {
     static let defaultValue: HanlinActiveComposerSessionBridge? = nil
 }
 
 extension EnvironmentValues {
+    var hanlinStartNewConversation: (@MainActor @Sendable () -> Void)? {
+        get { self[HanlinStartNewConversationKey.self] }
+        set { self[HanlinStartNewConversationKey.self] = newValue }
+    }
+
     var hanlinExternalCompactComposerHost: Bool {
         get { self[HanlinExternalCompactComposerHostKey.self] }
         set { self[HanlinExternalCompactComposerHostKey.self] = newValue }
