@@ -311,6 +311,29 @@
         "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/SkillL10n.swift",
         "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings"
       ]
+    },
+    {
+      "selector": "AI_HLYUITests/AgentRuntimeConversationUITests/testUI06ComposerMultilineAttachmentsModelSelectorNoOverlap",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "en"
+      ],
+      "coverage_tags": [
+        "keyboard",
+        "gestures",
+        "transitions",
+        "attachment_preview",
+        "composer_geometry"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/ChatView.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinFileQuickLook.swift"
+      ]
     }
   ]
 }
