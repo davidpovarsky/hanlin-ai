@@ -1,0 +1,31 @@
+{
+  "kind": "ORIGINAL_TS_SERVICE_JSON_SNAPSHOT_FOCUSED_TESTS",
+  "scope": "Directly affected original TypeScript service/test file plus four new synthetic regression methods; original oneRequest transport helper. Not native Swift/Expo execution.",
+  "startUTC": "2026-12-09T00:52:06.600849+00:00",
+  "elapsedSeconds": 0.29564634000416845,
+  "argv": [
+    "/usr/local/bin/node",
+    "--test",
+    "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-expo-action-json-snapshot-3be487f3",
+  "nodeVersion": "v24.22.0",
+  "exitCode": 0,
+  "files": [
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "sha256": "0c0c5d4c481a2e87aa04795d41916475bf24341f1028148522e28463e109bc6a"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "sha256": "501b4f831da0d8ebd158aea06f199ee11ef431b42937794fe8e35f502bedced6"
+    }
+  ],
+  "sourcesUnchangedDuringRun": true,
+  "sameBaselineTests": true,
+  "stdoutSHA256": "821df30844d0df7356e0d0e7137dd4455766c8700a7e540f1e530f2eaa1fb798",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "nativeSwift": "NOT_RUN",
+  "externalService": false,
+  "timeoutOccurred": false
+}

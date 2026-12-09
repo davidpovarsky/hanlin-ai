@@ -1,0 +1,88 @@
+{
+  "worktree": "/mnt/development/projects/worktrees/hanlin-expo-action-json-snapshot-3be487f3",
+  "branch": "hanlin/expo-action-json-snapshot-20261209-3be487f3",
+  "base": "78e3b6f7ccc9e4616176543cd1a394e7ebb9c982",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "--git-dir",
+        "/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "-b",
+        "hanlin/expo-action-json-snapshot-20261209-3be487f3",
+        "/mnt/development/projects/worktrees/hanlin-expo-action-json-snapshot-3be487f3",
+        "78e3b6f7ccc9e4616176543cd1a394e7ebb9c982"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Preparing worktree (new branch 'hanlin/expo-action-json-snapshot-20261209-3be487f3')\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-expo-action-json-snapshot-3be487f3",
+        "sparse-checkout",
+        "init",
+        "--no-cone"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-expo-action-json-snapshot-3be487f3",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-expo-action-json-snapshot-3be487f3",
+        "ls-files"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-expo-action-json-snapshot-3be487f3",
+        "read-tree",
+        "-mu",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-expo-action-json-snapshot-3be487f3",
+        "status",
+        "--porcelain=v1"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "initialClean": true
+}

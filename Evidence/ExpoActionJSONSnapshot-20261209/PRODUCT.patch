@@ -1,0 +1,127 @@
+diff --git a/Packages/HanlinExpoUI/src/miniapp-actions.ts b/Packages/HanlinExpoUI/src/miniapp-actions.ts
+index ec2af30b441..17ab33bfb7a 100644
+--- a/Packages/HanlinExpoUI/src/miniapp-actions.ts
++++ b/Packages/HanlinExpoUI/src/miniapp-actions.ts
+@@ -13,22 +13,26 @@ export type MiniAppActionHandler = (invocation: MiniAppActionInvocation) => Mini
+ export type MiniAppActionHandlers = Readonly<Record<string, MiniAppActionHandler>>;
+ export type MiniAppInvoke = <T>(operation: string, payload: unknown) => Promise<T>;
+ 
+-function assertJSONValue(value: unknown, ancestors = new Set<object>()): asserts value is MiniAppJSONValue {
+-  if (value === null || typeof value === 'string' || typeof value === 'boolean') return;
++function snapshotJSONValue(value: unknown, ancestors = new Set<object>()): MiniAppJSONValue {
++  if (value === null || typeof value === 'string' || typeof value === 'boolean') return value;
+   if (typeof value === 'number') {
+     if (!Number.isFinite(value)) throw new Error('Action result contains a non-finite number.');
+-    return;
++    return value;
+   }
+   if (typeof value !== 'object') throw new Error('Action result contains a non-JSON value.');
+   if (ancestors.has(value)) throw new Error('Action result contains a cycle.');
+   ancestors.add(value);
+   try {
+     if (Array.isArray(value)) {
+-      for (const item of value) assertJSONValue(item, ancestors);
++      const snapshot: MiniAppJSONValue[] = [];
++      for (const item of value) snapshot.push(snapshotJSONValue(item, ancestors));
++      return snapshot;
+     } else {
+       const prototype = Object.getPrototypeOf(value);
+       if (prototype !== Object.prototype && prototype !== null) throw new Error('Action result must contain plain JSON objects.');
+-      for (const item of Object.values(value)) assertJSONValue(item, ancestors);
++      const snapshot: Record<string, MiniAppJSONValue> = Object.create(null);
++      for (const [key, item] of Object.entries(value)) snapshot[key] = snapshotJSONValue(item, ancestors);
++      return snapshot;
+     }
+   } finally { ancestors.delete(value); }
+ }
+@@ -55,8 +59,9 @@ export async function serveMiniAppActions(invoke: MiniAppInvoke, handlers: MiniA
+       if (value === undefined) throw new Error('An action must return a JSON value (use null for no result).');
+       // Verify the result before claiming success; cyclic and non-JSON data
+       // must not leave the native invocation awaiting an impossible response.
+-      assertJSONValue(value);
+-      const encoded = JSON.stringify(value);
++      // Serialize only the checked snapshot, never re-read source getters or toJSON.
++      const snapshot = snapshotJSONValue(value);
++      const encoded = JSON.stringify(snapshot);
+       if (encoded === undefined) throw new Error('Action result is not JSON serializable.');
+       response = { id: request.id, value: JSON.parse(encoded) as MiniAppJSONValue };
+     } catch (error) {
+diff --git a/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs b/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs
+index c18cbea11cf..c006a0ac283 100644
+--- a/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs
++++ b/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs
+@@ -266,3 +266,74 @@ test('an unversioned request cannot accept an unsolicited cancellation acknowled
+     /Invalid action completion acknowledgement/);
+   assert.equal(reads, 1);
+ });
++
++test('action result snapshot captures each getter once', async () => {
++  let reads = 0;
++  const value = {
++    get count() {
++      reads++;
++      return reads === 1 ? 7 : NaN;
++    }
++  };
++  const ops = await oneRequest(() => value);
++  const completion = ops.find(x => x.operation === 'actions.complete').payload;
++  assert.deepEqual(completion, { id: 'request-1', value: { count: 7 } });
++  assert.equal(reads, 1);
++});
++
++test('action result snapshot ignores hidden serialization hooks', async () => {
++  let calls = 0;
++  const value = { count: 7 };
++  Object.defineProperty(value, 'toJSON', {
++    value() {
++      calls++;
++      return { count: NaN };
++    }
++  });
++  const ops = await oneRequest(() => value);
++  const completion = ops.find(x => x.operation === 'actions.complete').payload;
++  assert.deepEqual(completion, { id: 'request-1', value: { count: 7 } });
++  assert.equal(calls, 0);
++});
++
++test('snapshot walk preserves null-prototype objects, shared values and own special keys', async () => {
++  const shared = { count: 7, text: 'שלום🙂' };
++  const value = Object.create(null);
++  value.left = shared;
++  value.right = shared;
++  value.constructor = 'ordinary JSON data';
++  Object.defineProperty(value, '__proto__', { value: { safe: true }, enumerable: true });
++  const ops = await oneRequest(() => value);
++  const completion = ops.find(x => x.operation === 'actions.complete').payload;
++  const expected = JSON.parse('{"left":{"count":7,"text":"שלום🙂"},"right":{"count":7,"text":"שלום🙂"},"constructor":"ordinary JSON data","__proto__":{"safe":true}}');
++  assert.equal(completion.id, 'request-1');
++  assert.deepEqual(completion.value, expected);
++  assert.equal(Object.hasOwn(completion.value, '__proto__'), true);
++  assert.equal(Object.getPrototypeOf(completion.value), Object.prototype);
++  assert.equal(Object.getPrototypeOf(value), null);
++  assert.equal(value.left, shared);
++  assert.equal(value.right, shared);
++});
++
++test('snapshot walk preserves original rejection rules for nested and non-plain values', async () => {
++  const sparse = new Array(1);
++  const cyclic = []; cyclic.push(cyclic);
++  const inherited = Object.create({ inherited: true }); inherited.count = 7;
++  const invalid = [
++    ['nested non-finite', { value: [NaN] }],
++    ['nested undefined', { value: [undefined] }],
++    ['sparse array', sparse],
++    ['cyclic array', cyclic],
++    ['non-plain object', inherited],
++    ['date instance', new Date(0)],
++    ['function', { value() {} }],
++    ['symbol', { value: Symbol('synthetic') }],
++  ];
++  for (const [label, value] of invalid) {
++    const ops = await oneRequest(() => value);
++    const completion = ops.find(x => x.operation === 'actions.complete').payload;
++    assert.equal(completion.id, 'request-1', label);
++    assert.equal(typeof completion.error, 'string', label);
++    assert.equal(Object.hasOwn(completion, 'value'), false, label);
++  }
++});

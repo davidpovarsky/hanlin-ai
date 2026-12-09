@@ -1,0 +1,63 @@
+{
+  "schema": "EXPO-JSON-SNAPSHOT-TEST-LEDGER01",
+  "baseCommit": "78e3b6f7ccc9e4616176543cd1a394e7ebb9c982",
+  "originalTopLevelMethods": [
+    "registers handlers and returns the actual awaited result with the same invocation id",
+    "handler rejection is a failed reply and does not claim a successful value",
+    "non-JSON and cyclic results are explicit failures rather than lossy successes",
+    "a cancelled delivered invocation is acknowledged and the same service handles the next request",
+    "the original loop awaits both its one handler and its completion ACK before reading again",
+    "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements",
+    "transport, authorization and native identity errors are never treated as cancellation",
+    "a token-aware handler failure remains a failed reply and the next request is serviced",
+    "an invalid delivery token fails before invoking the handler or sending completion",
+    "an unversioned request cannot accept an unsolicited cancellation acknowledgement"
+  ],
+  "newTopLevelMethods": [
+    "action result snapshot captures each getter once",
+    "action result snapshot ignores hidden serialization hooks",
+    "snapshot walk preserves null-prototype objects, shared values and own special keys",
+    "snapshot walk preserves original rejection rules for nested and non-plain values"
+  ],
+  "allOriginalTestBytesUnchanged": true,
+  "exactPrefixBytes": 11073,
+  "addedBytes": 2881,
+  "baseline": {
+    "sourceSHA256": "a846e4ee89935b6ce4b66871286271ae34fc3e30b2da5b8b6f6c4465a83de40f",
+    "testsSHA256": "501b4f831da0d8ebd158aea06f199ee11ef431b42937794fe8e35f502bedced6",
+    "selectedIDs": [
+      "action result snapshot captures each getter once",
+      "action result snapshot ignores hidden serialization hooks"
+    ],
+    "reportedTests": 2,
+    "pass": 0,
+    "fail": 2,
+    "failure": "Both checked count7 results became successful count:null at the original actions.complete boundary.",
+    "receiptSHA256": "0b887d1c82ee30c0ff52e51a8394f28af2d8c4e253650c400535af405efc762d"
+  },
+  "candidate": {
+    "sourceSHA256": "0c0c5d4c481a2e87aa04795d41916475bf24341f1028148522e28463e109bc6a",
+    "testsSHA256": "501b4f831da0d8ebd158aea06f199ee11ef431b42937794fe8e35f502bedced6",
+    "topLevelMethods": 14,
+    "reportedNodeOutcomes": 30,
+    "pass": 30,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "nodeVersion": "v24.22.0",
+    "elapsedSeconds": 0.29564634000416845,
+    "receiptSHA256": "d2c2c0b38fbe509b7e3dd1df3f9175b58850f86b313bce6f28f6aebf060fd3f2",
+    "completeDirectlyAffectedOriginalFileExecuted": true
+  },
+  "counting": "Node reports 14 top-level methods plus 16 original nested subtest results. The eight input variants in the last new method remain assertions within one method, not eight separately reported tests.",
+  "boundaries": {
+    "oneRequestTransportFixture": "original unchanged",
+    "actualTypeScriptService": true,
+    "SwiftExpoNative": "NOT_RUN",
+    "externalService": false,
+    "deliveryIDACKCancellationSourceSuffix": "byte-exact",
+    "originalNoTokenAndTokenProtocolTests": "included in this actual complete file run",
+    "frozenBroker78e3": "unchanged"
+  }
+}

@@ -1,0 +1,41 @@
+✔ registers handlers and returns the actual awaited result with the same invocation id (4.941254ms)
+✔ handler rejection is a failed reply and does not claim a successful value (0.736599ms)
+✔ non-JSON and cyclic results are explicit failures rather than lossy successes (3.241305ms)
+✔ a cancelled delivered invocation is acknowledged and the same service handles the next request (0.959024ms)
+✔ the original loop awaits both its one handler and its completion ACK before reading again (0.572967ms)
+▶ a token-aware completion rejects malformed, unrelated or mismatched acknowledgements
+  ✔ wrong invocation (0.552672ms)
+  ✔ wrong delivery (0.307631ms)
+  ✔ missing delivery (0.387405ms)
+  ✔ unknown disposition (0.288672ms)
+  ✔ negative ACK (0.423793ms)
+  ✔ legacy ACK for a token-aware delivery (0.169357ms)
+  ✔ null ACK (0.181985ms)
+  ✔ string ACK (0.145908ms)
+✔ a token-aware completion rejects malformed, unrelated or mismatched acknowledgements (4.394188ms)
+▶ transport, authorization and native identity errors are never treated as cancellation
+  ✔ unknownInvocation (0.37824ms)
+  ✔ invalid invocation id (0.152661ms)
+  ✔ unauthorized (0.123963ms)
+  ✔ transport disconnected (0.107132ms)
+✔ transport, authorization and native identity errors are never treated as cancellation (1.286076ms)
+✔ a token-aware handler failure remains a failed reply and the next request is serviced (0.479289ms)
+▶ an invalid delivery token fails before invoking the handler or sending completion
+  ✔ null (0.317547ms)
+  ✔ "" (0.24903ms)
+  ✔ 4 (0.371522ms)
+  ✔ false (0.154148ms)
+✔ an invalid delivery token fails before invoking the handler or sending completion (1.957191ms)
+✔ an unversioned request cannot accept an unsolicited cancellation acknowledgement (0.447589ms)
+✔ action result snapshot captures each getter once (0.520623ms)
+✔ action result snapshot ignores hidden serialization hooks (0.445036ms)
+✔ snapshot walk preserves null-prototype objects, shared values and own special keys (0.719595ms)
+✔ snapshot walk preserves original rejection rules for nested and non-plain values (1.509113ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 217.570848
