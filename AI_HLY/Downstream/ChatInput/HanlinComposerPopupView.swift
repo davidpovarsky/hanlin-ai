@@ -887,57 +887,41 @@ struct HanlinComposerGeneralActionsView: View {
 
             HanlinComposerPageScroll(intrinsic: embeddedInMorph, showsIndicators: true) {
                 VStack(alignment: .leading, spacing: 14) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        HStack {
-                            Text(String(localized: "Creativity (Temperature)", bundle: HanlinLocalization.bundle))
-                                .font(HanlinTypography.caption.weight(.semibold))
-                            Spacer()
-                            Text(String(format: "%.2f", temperature))
-                                .font(HanlinTypography.caption.monospacedDigit())
-                                .foregroundStyle(accentColor)
-                        }
-                        Slider(value: $temperature, in: 0.0...2.0, step: 0.1)
-                            .tint(accentColor)
-                            .onChange(of: temperature) { _, _ in onSaveParameters() }
-                            .accessibilityIdentifier("hanlin-param-temperature-slider")
-                    }
+                    HanlinInferenceValueControl(
+                        String(localized: "Creativity (Temperature)", bundle: HanlinLocalization.bundle),
+                        value: $temperature,
+                        spec: HanlinInferenceParameterSpec(minimum: 0, maximum: 2,
+                            step: 0.1, defaultValue: 0.8),
+                        accent: accentColor,
+                        format: { String(format: "%.2f", $0) }
+                    )
+                    .onChange(of: temperature) { _, _ in onSaveParameters() }
+                    .accessibilityIdentifier("hanlin-param-temperature-slider")
 
-                    VStack(alignment: .leading, spacing: 4) {
-                        HStack {
-                            Text(String(localized: "Sampling Range (Top-P)", bundle: HanlinLocalization.bundle))
-                                .font(HanlinTypography.caption.weight(.semibold))
-                            Spacer()
-                            Text(String(format: "%.2f", topP))
-                                .font(HanlinTypography.caption.monospacedDigit())
-                                .foregroundStyle(accentColor)
-                        }
-                        Slider(value: $topP, in: 0.1...1.0, step: 0.05)
-                            .tint(accentColor)
-                            .onChange(of: topP) { _, _ in onSaveParameters() }
-                            .accessibilityIdentifier("hanlin-param-topp-slider")
-                    }
+                    HanlinInferenceValueControl(
+                        String(localized: "Sampling Range (Top-P)", bundle: HanlinLocalization.bundle),
+                        value: $topP,
+                        spec: HanlinInferenceParameterSpec(minimum: 0.1, maximum: 1,
+                            step: 0.05, defaultValue: 0.9),
+                        accent: accentColor,
+                        format: { String(format: "%.2f", $0) }
+                    )
+                    .onChange(of: topP) { _, _ in onSaveParameters() }
+                    .accessibilityIdentifier("hanlin-param-topp-slider")
 
-                    VStack(alignment: .leading, spacing: 4) {
-                        HStack {
-                            Text(String(localized: "Max Output Length (Max Tokens)", bundle: HanlinLocalization.bundle))
-                                .font(HanlinTypography.caption.weight(.semibold))
-                            Spacer()
-                            Text("\(maxTokens)", bundle: HanlinLocalization.bundle)
-                                .font(HanlinTypography.caption.monospacedDigit())
-                                .foregroundStyle(accentColor)
-                        }
-                        Slider(
-                            value: Binding(
-                                get: { Double(maxTokens) },
-                                set: { maxTokens = Int($0) }
-                            ),
-                            in: 512...16384,
-                            step: 512
-                        )
-                        .tint(accentColor)
-                        .onChange(of: maxTokens) { _, _ in onSaveParameters() }
-                        .accessibilityIdentifier("hanlin-param-maxtokens-slider")
-                    }
+                    HanlinInferenceValueControl(
+                        String(localized: "Max Output Length (Max Tokens)", bundle: HanlinLocalization.bundle),
+                        value: Binding(
+                            get: { Double(maxTokens) },
+                            set: { maxTokens = Int($0) }
+                        ),
+                        spec: HanlinInferenceParameterSpec(minimum: 512, maximum: 16384,
+                            step: 512, defaultValue: 2048),
+                        accent: accentColor,
+                        format: { String(Int($0)) }
+                    )
+                    .onChange(of: maxTokens) { _, _ in onSaveParameters() }
+                    .accessibilityIdentifier("hanlin-param-maxtokens-slider")
 
                     VStack(alignment: .leading, spacing: 4) {
                         HStack {
