@@ -141,7 +141,7 @@ enum OpenUIComponentMetadataSource {
             schemaVersion: 1, catalog: reference,
             sourcePackages: manifest.packages, resourceSHA256: hashes,
             definitions: definitions,
-            childOnlyComponentNames: ["CheckBoxItem", "RadioItem", "SelectItem", "SwitchItem"]
+            childOnlyComponentNames: ["CheckBoxItem", "RadioItem", "SelectItem", "SwitchItem", "TabItem"]
                 .filter { name in definitions.contains { $0.mapping.typeName == name } }.sorted(),
             unavailableComponentNames: catalog.components.filter { name in
                 !definitions.contains { $0.mapping.typeName == name }
@@ -227,6 +227,16 @@ enum OpenUIComponentMetadataSource {
         }
 
         return [
+            // Original react-ui 0.18.9 owns the item/content schemas and
+            // selection lifecycle. A TabItem value is identity, not a $binding.
+            definition("Tabs", semanticID: "hanlin.component.tabs",
+                properties: [:], children: [.init(property: "items", cardinality: .list)],
+                interactive: true),
+            definition("TabItem", semanticID: "hanlin.component.tab-item",
+                properties: ["value": string, "trigger": string], required: ["value", "trigger"],
+                examples: ["value": .string("first"), "trigger": .string("First")],
+                children: [.init(property: "content", cardinality: .list)],
+                label: .property("trigger")),
             definition("Input", semanticID: "hanlin.component.text-input",
                 properties: fieldProperties([
                     "placeholder": optional(string),

@@ -1,0 +1,58 @@
+{
+  "sourceDirectory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-tabs-metadata-source01/immutable01",
+  "sourceManifestSHA256": "6087e46e7135f6389c7616f093b6b8b7e07e66ae054f8009e02df7d56874fa45",
+  "read": [
+    "Full two-file candidate and originals; full PRODUCT.patch, PLAN, README and four reversal operations",
+    "Full original0.18.9 Tabs schema/index and ContentChildUnion; retained upstream package/lock source provenance",
+    "Original metadata validation boundary in HanlinComponentDefinition.swift; original gallery componentDetails callback and Tabs example; retained exact Studio callback lines196–221",
+    "Current original/torah/native catalog membership; immutable837 source manifest and authored14 SOURCE-FILES inventory"
+  ],
+  "consumerFiles": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift",
+      "bytes": 21047,
+      "sha256": "a6e988af55c3647820493cb3c3103a2522d2e502ac328c0b635e4d54493d6f46",
+      "commit": "ca1db73d3f93da56edf1f110700d39958755c902"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinComponentDefinition.swift",
+      "bytes": 13273,
+      "sha256": "8e71d75966cda8b7d0133cf6f9959f03908a7f0baba5892d3087c6b9d76b5b23",
+      "commit": "ca1db73d3f93da56edf1f110700d39958755c902"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/catalog-manifest.json",
+      "bytes": 7006,
+      "sha256": "5885a97a3f91d88b9b5047b5662f1108103597885ab10ea9475f6f7b1033940c",
+      "commit": "ca1db73d3f93da56edf1f110700d39958755c902"
+    }
+  ],
+  "upstreamFiles": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-tabs-metadata-source01/immutable01/upstream/ContentChildUnion.ts",
+      "bytes": 2796,
+      "sha256": "9b9514dd7cfad10b32a281f79bc1b98ceeed856fad3076fbe2bde7a55d2f6eed"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-tabs-metadata-source01/immutable01/upstream/Tabs-index.tsx",
+      "bytes": 2821,
+      "sha256": "8a62154aa2f291a16377c82f5cbb77cf880f22677c6686fc60fe4540a2ed62d6"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-tabs-metadata-source01/immutable01/upstream/Tabs-schema.ts",
+      "bytes": 203,
+      "sha256": "6348710b7a241e7e3a17791850d5a1474c91fc6a6f2f3a5599d934bc6c70996f"
+    }
+  ],
+  "sourceTestsReadNotRun": {
+    "producerSourceChecksSHA256": "57a1a72eb20b2038e1994c513ad43f91db03a6a5c5764ab971fee3864cbca959",
+    "allSwift": "NOT_RUN",
+    "sourceCheckerReplayed": false
+  },
+  "auditReferences": {
+    "directory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-tabs-metadata-gap-audit01",
+    "manifestSHA256": "e1dc1bee7f8ac20a2675f04d6a045f7f8dde0fc3cb6cb2635524a5e6abf5dcd5",
+    "readsetSHA256": "980a46fa9db6c4e6c75e18acc370e6ad632bf5b666110638f3cc818652b6394a",
+    "findingSHA256": "e4899ee5338f9a9d4791e01edb30adae28328fecc6b8c9cec54dc605e2d5f426"
+  }
+}

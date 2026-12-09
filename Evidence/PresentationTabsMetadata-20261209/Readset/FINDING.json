@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "conclusion": "SOURCE_CONFIRMED_METADATA_INTEGRATION_GAP",
+  "commit": "ca1db73d3f93da56edf1f110700d39958755c902",
+  "summary": "Original Tabs/TabItem are present in both catalogs, native allowlist, renderer and live gallery example, but missing from the existing immutable metadata. The original gallery therefore cannot offer its design-reference callback for them, although the current Studio consumer can accept that existing metadata contract.",
+  "originalDefinitionCount": 16,
+  "originalDefinitions": [
+    {
+      "typeName": "Input",
+      "semanticID": "hanlin.component.text-input"
+    },
+    {
+      "typeName": "TextArea",
+      "semanticID": "hanlin.component.text-area"
+    },
+    {
+      "typeName": "Select",
+      "semanticID": "hanlin.component.select"
+    },
+    {
+      "typeName": "SelectItem",
+      "semanticID": "hanlin.component.select-item"
+    },
+    {
+      "typeName": "Slider",
+      "semanticID": "hanlin.component.slider"
+    },
+    {
+      "typeName": "Button",
+      "semanticID": "hanlin.component.button"
+    },
+    {
+      "typeName": "Buttons",
+      "semanticID": "hanlin.component.buttons"
+    },
+    {
+      "typeName": "Form",
+      "semanticID": "hanlin.component.form"
+    },
+    {
+      "typeName": "FormControl",
+      "semanticID": "hanlin.component.form-control"
+    },
+    {
+      "typeName": "Label",
+      "semanticID": "hanlin.component.label"
+    },
+    {
+      "typeName": "CheckBoxGroup",
+      "semanticID": "hanlin.component.checkbox-group"
+    },
+    {
+      "typeName": "CheckBoxItem",
+      "semanticID": "hanlin.component.checkbox-item"
+    },
+    {
+      "typeName": "SwitchGroup",
+      "semanticID": "hanlin.component.switch-group"
+    },
+    {
+      "typeName": "SwitchItem",
+      "semanticID": "hanlin.component.switch-item"
+    },
+    {
+      "typeName": "RadioGroup",
+      "semanticID": "hanlin.component.radio-group"
+    },
+    {
+      "typeName": "RadioItem",
+      "semanticID": "hanlin.component.radio-item"
+    }
+  ],
+  "proposedProductPaths": [
+    "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+    "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift"
+  ],
+  "proposedContract": {
+    "Tabs": {
+      "resolvedDataProperties": [],
+      "childSlots": [
+        {
+          "property": "items",
+          "cardinality": "list"
+        }
+      ],
+      "bindings": [],
+      "actions": [],
+      "childOnly": false
+    },
+    "TabItem": {
+      "resolvedDataProperties": {
+        "value": "required string; original item identity",
+        "trigger": "required string; original label"
+      },
+      "childSlots": [
+        {
+          "property": "content",
+          "cardinality": "list"
+        }
+      ],
+      "bindings": [],
+      "actions": [],
+      "childOnly": true
+    },
+    "notes": [
+      "Child slots describe shape only. Existing original schema retains child types, requiredness, uniqueness description, limits and topology.",
+      "activeTab, selectedValue, userHasInteracted and tabContentSizes are not authored data or bindings.",
+      "Both mappings reuse original openui.original@1 / hanlin.torah@1 and shared existing semantic descriptor mechanisms. No catalog registration/version/engine change."
+    ]
+  },
+  "consumerEvidence": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift",
+      "lines": "66–90, 291–331",
+      "claim": "Gallery has the original Tabs chart composition; definition presence controls metadata display and Use as design reference."
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "lines": "16–119, 196–221, 390–438, 522–537",
+      "claim": "Original consumer binds exact selected metadata, source packages, resource tuple and child-only flag; explicit Continue retains design reference with chosen-engine authoring request."
+    }
+  ],
+  "preserved": [
+    "All original16 definitions",
+    "Four complete reviewed resource tuples and matching/cache",
+    "Original six test methods/seven authored cases, except exact child-only set gains the newly described TabItem",
+    "Original resources, renderers, selection lifecycle, profile/catalog IDs",
+    "Gallery and Studio source",
+    "A2UI packet03"
+  ],
+  "ownership": {
+    "rootAuthorizesExactTwoFiles": true,
+    "sourceSiblingNoOverlap": true,
+    "shareSiblingScope": "ScriptExtensionStore final-leaf read and original storage-budget tests; separate",
+    "externalOwnerConclusion": "No active conflicting writer observed in current readset; historical FINAL01 source custody remains explicit, not an owner-wide idle claim"
+  },
+  "validation": {
+    "currentAudit": "source read/static comparison only",
+    "swiftTests": "NOT_RUN",
+    "nativeUI": "NOT_RUN",
+    "snippetOrTSXSupport": "NOT_CLAIMED",
+    "macAllocationBytes": 0
+  },
+  "next": "Root authorized isolated branch from published ca1db after this readset freeze; implement only the two existing files and obtain independent source peer before integration."
+}
+

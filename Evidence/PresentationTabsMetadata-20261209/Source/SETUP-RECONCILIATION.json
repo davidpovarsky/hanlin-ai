@@ -1,0 +1,51 @@
+{
+  "before": {
+    "head": "ca1db73d3f93da56edf1f110700d39958755c902",
+    "indexEntries": 0,
+    "rootEntries": [
+      ".git"
+    ],
+    "trackedPaths": 24679,
+    "status": {
+      "bytes": 2691217,
+      "sha256": "6f7e80b743557e3138b36e2ffbd914552285bcb85d9617d563cad2e5217394bd"
+    },
+    "explanation": "New --no-checkout worktree; sparse policy installed before index population, no product file or deletion existed."
+  },
+  "after": {
+    "head": "ca1db73d3f93da56edf1f110700d39958755c902",
+    "sourceRows": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+        "bytes": 18172,
+        "sha256": "448986a60cddc80a668ee25bd38094ba752dbea847fb53c2dd8c0843d50237b3"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+        "bytes": 12747,
+        "sha256": "9b00d6349889c3d7dbf1d6e9bb1ad898798b5a136dddd90286997148cbf48b7a"
+      }
+    ],
+    "trackedIndexEntries": 24679,
+    "clean": true,
+    "scopedSparse": "/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift\n/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift\n/Evidence/PresentationTabsMetadata-20261209/\n",
+    "noOtherWorktreeMutation": true
+  },
+  "originalFailure": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_24be33c6f68b428cbe72c716a1bdab4b/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_24be33c6f68b428cbe72c716a1bdab4b/script.py\", line 13, in <module>\n    status=run(['git','-C',str(W),'status','--porcelain=v1']);assert status==''\n                                                                     ^^^^^^^^^^\nAssertionError",
+    "duration": 1.24,
+    "returncode": 1,
+    "hub_request_id": "hreq_8347c2e99a6e4916"
+  },
+  "rawStatusPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-tabs-metadata-source01/setup/before-status.raw"
+}
