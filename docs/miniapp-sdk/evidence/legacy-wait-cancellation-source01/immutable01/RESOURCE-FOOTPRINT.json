@@ -1,0 +1,19 @@
+{
+  "budgets": {
+    "diskBytes": 16777216,
+    "ramBytes": 134217728
+  },
+  "thisFreezeRSS": {
+    "selfMaxRSSBytes": 18313216,
+    "childMaxRSSBytes": 44425216
+  },
+  "thisFreezeConservativeRSS": 62738432,
+  "maximumRetainedSetupConservativeRSS": 95485952,
+  "allocated": {
+    "worktreeBytes": 65536,
+    "gitMetadataBytes": 4919296,
+    "evidenceBytesBeforeFinalReceipts": 1355776
+  },
+  "allocatedTotalBeforeFinalReceipts": 6340608,
+  "scope": "Only metadata/source and Git checks; no compiler/Swift/product tests/producer/native."
+}

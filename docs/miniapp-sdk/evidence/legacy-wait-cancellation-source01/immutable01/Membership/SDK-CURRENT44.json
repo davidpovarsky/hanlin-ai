@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "kind": "SOURCE_ONLY_EXPECTED_CURRENT44_NOT_MATERIALIZATION",
+  "sourceCommit": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+  "sourceTree": "c40f4536797146d5c939c4e136a654263bd45fd3",
+  "baselineSourceCommit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+  "baselineSourceManifestSHA256": "9846b205ea7c3cf981bd504622af1c09c29fbb47d406100b7e0f5fe48762f29a",
+  "files": [
+    {
+      "path": "Examples/ActionsLab/Group.entitlements",
+      "bytes": 296,
+      "sha256": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "3c6c91362e29af0add8950a92f3a67fb5f1c5403",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Examples/ActionsLab/Info.plist",
+      "bytes": 1161,
+      "sha256": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "be7e9fd74be7317e792562e72cb8b06816d23d9b",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Examples/ActionsLab/Sources/ActionsChecks.swift",
+      "bytes": 18514,
+      "sha256": "74856720624eeb903370d0e06c1933ab35e512b8326d852cface65f634bec27c",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "e4f620db6d17b7695f5635ebdd098ff9193d5b71",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Examples/ActionsLab/Sources/ActionsLabApp.swift",
+      "bytes": 2051,
+      "sha256": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "dbf720edc909f87d6af34ce4397d9c0a68a1f491",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Examples/ActionsLab/SystemTests/ActionsSystemTests.swift",
+      "bytes": 4028,
+      "sha256": "9da9e922c1309d19c5d110ce4f94f212d2bb05fe041ea4fd21282c67b9d8cdc3",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "00ef0cf9bfe791a551d8d4458eb42908391c0128",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Examples/ActionsLab/generate.py",
+      "bytes": 2381,
+      "sha256": "d093200aafa579bde9ef909eec96bd13e1dc33a27de01b9e1d98487fe3bfb704",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "d8f19d9609dac0a0660d0217d30776cda50be1d9",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Examples/ActionsLab/project.yml",
+      "bytes": 3646,
+      "sha256": "ae9a07730d2af59ff43f27cba01d3d1bf484851e55d4b3f33fd5e9d4e711fabe",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "540f0b736dfb9a8fa3a2cc52d563e2c906bb2318",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "HostIntegration/Compose.swift.template",
+      "bytes": 1878,
+      "sha256": "da93f2678261f15ea1028ae8b434a4da98029623eead0832cf30f9d908b1ad9a",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "65222b8a8a5badc9771cde2764207e3ce5e0148d",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "HostIntegration/Devices.swift.template",
+      "bytes": 4801,
+      "sha256": "01d4eb0e894d0d27d7ebccfb0feaf8a338bf04d6e181fc2b1677ad1268a7e77c",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "0aab921aae17a1114c1ce0580afc24cfa9da4dea",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "HostIntegration/Diagnostics.swift.template",
+      "bytes": 1101,
+      "sha256": "75ab859fbac405174c77819a2d3f4b28051bad1920b95b5e5f7ccee349dcaca1",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "1d20fda04d3596b18c25be45f8069b10683cc21b",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "HostIntegration/Extensions/AIComposeActionViewController.swift.template",
+      "bytes": 7481,
+      "sha256": "7cb90f6346cf2ad80c50232b62b4dbe584f41c5290ec2af8430553f6805ad5e7",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "eca1e32193126a3b1aa12c5c2722c910a5de2a06",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "HostIntegration/Extensions/AIComposeShareViewController.swift.template",
+      "bytes": 2415,
+      "sha256": "eeb937ab1facd91ebce299abb1b4fc1ad2a44b9daf3965f88474adf8179e709b",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "aa9b13e4712361912b7400fc5fd20355edaeae14",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "HostIntegration/Extensions/ComposeAction-Info.plist",
+      "bytes": 1921,
+      "sha256": "317354b1552ee378b69541451eefb7dc33f00956a179482c27b3160564755ecb",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "acf6a80a413f4c32bf61916ef1bdcae617204b2b",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "HostIntegration/Extensions/ComposeShare-Info.plist",
+      "bytes": 1916,
+      "sha256": "c3a2021543eb95b9847301218286a59de21de3ad5ec06f7fb72a5f798d700717",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "f4485e8819b4b70e0efaebe6a6f35dda839db6ab",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "HostIntegration/Extensions/SpotlightPreview-Info.plist",
+      "bytes": 1444,
+      "sha256": "9f6c765665a818cbb80dfaeb59637a43b7b22c73bcad3041e09cbc2ecc7e1243",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "87fca085e9ec6c0439a427d5e2e2995cc6b515bb",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "HostIntegration/Extensions/SpotlightPreviewViewController.swift.template",
+      "bytes": 2446,
+      "sha256": "1f6c90042fa119039b24ec0a07061c6f3aa34b7b7b8ceb24a99a0a7698c5e781",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "3a6e745e7120d8ee40d7da859879e9ecca84c83a",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "HostIntegration/HostBindings.swift.template",
+      "bytes": 28571,
+      "sha256": "c7e97a487dbdfa57d93b01497dfdf13b9714e700bdbd9076f1e145e8a1678dc7",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "25025c00e20403f24e8d0545288a55b9f120735d",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "HostIntegration/Localization/he.lproj/Localizable.strings",
+      "bytes": 4086,
+      "sha256": "54cf14936f7c221b47218c6597c063edf306db552d1c70dea89b7163b9bbcc0f",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "5d9bcec12e80c5d566b3dfd134d1d7a7f64a02a0",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "HostIntegration/NativeData.swift.template",
+      "bytes": 5026,
+      "sha256": "fc523611d9f3bea13248f7b667a557653bfd63da991c79b84fc7c621ac0a372b",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "fefc7fc2c7cd539f70d5710d8d8d46c83e1c2c76",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "HostIntegration/Pickers.swift.template",
+      "bytes": 9534,
+      "sha256": "9a0d16a718423b378c70c015eb900b5fe18c57e328e27c26331565e07468f71b",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "392e008bef59b2b0916a7bac276724ea278c63dc",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "HostIntegration/Snippets.swift.template",
+      "bytes": 4693,
+      "sha256": "20b0cfbb75c61bb538b0b87902acc6e021768f40fa0ee8d9b3c8e2a95fa756fd",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "46ad85c6a1626a45671031e0a7ebb1da101d7648",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "HostIntegration/Spotlight.swift.template",
+      "bytes": 1185,
+      "sha256": "a680792ed1c96f57dd89a5395b21daa2de3a1532de0a44066dd09f8078cbd712",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "b615aa027c35f19877b67538a5359dadfd768a5c",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "HostIntegration/install.py",
+      "bytes": 1994,
+      "sha256": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "526c6ded500150988cb556b817f1931b8a890b08",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Package.swift",
+      "bytes": 539,
+      "sha256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "3bbef116b038d81a7a5550fa6fe35db09e3a7e13",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/AIComposeInputController.swift",
+      "bytes": 12248,
+      "sha256": "fa9361f16b73bb08f14d39fe747dbcf5c4bae52f5bce8ba3ba3db138a9ddcbb1",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "7809c9fb52950cf7a2a255fde7eecac735137a2b",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/ActionDiagnostics.swift",
+      "bytes": 2300,
+      "sha256": "94ea559f1e7f444dfb8d68e93d6a431b9b647e576e6dec2561f6ac1fb575937b",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "c4b923a23f8c2d00a4a010db0f43a7d0c57e6a08",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/ActionStorage.swift",
+      "bytes": 8427,
+      "sha256": "0029ec60b049ff42fdd6561025b9ea8db798004fc7219a3c4266c5aa15545f22",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "4bb0e58ed5a27967a3b5d74f90c1650344e1aada",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/ConnectedDeviceCollector.swift",
+      "bytes": 11682,
+      "sha256": "f6cefb7dd203e7204ff93f41be13deb35a7be869da0ff2c1f6760cd67c552b41",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "ffa88b008606d49f2cbff6b65b8bd4b7bb2ee734",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/ConnectedDeviceRecord.swift",
+      "bytes": 1929,
+      "sha256": "0c6ff050071cb6b7c608aaf4bbcb22ae73809a11c01df18e4fe34b97249eec6c",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "a256f30c019e9f13ce40cd53e3513e1042f59ed6",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/MixedMenuIconRenderer.swift",
+      "bytes": 2910,
+      "sha256": "aa2562ef16c14a2499098b5dcabb901dc761dc6c444ca00f70d4598fd30c1e76",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "dba002da46e445ba20a1355abc62838c1b789f02",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/MixedMenuParser.swift",
+      "bytes": 7687,
+      "sha256": "0c0e9e546192f7498dcb124d5e7384029277c0e3c6c818cce1eabcc64877db1e",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "a605dd23dd2ec8e677a2deb33c08966a5400cd8e",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/MixedMenuVCardBuilder.swift",
+      "bytes": 3030,
+      "sha256": "ec58a643b753cdbbcad4e5bbda997cd0127df58ff13f56378a4730146980daf8",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "ebf3c9862a309697de2c6bcb05b76b26780a628a",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/NativeData.swift",
+      "bytes": 7613,
+      "sha256": "92d595ffecc279a0439baeef14672d5c79caacfc2755a1b0778ccdb3573e44dd",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "f53f8cc93e66c17b3c85694617b3babeaa1b733c",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/PickerEngine.swift",
+      "bytes": 8546,
+      "sha256": "d7f70411acf717361eb789f6873da8656a3bf6f0715142bcee47f78e7384e7e0",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "33aa35764b6539676854298d21bf7061e3e1ea35",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/Presentation.swift",
+      "bytes": 4437,
+      "sha256": "2fa51b5cee1e77af902d1c419c356dd398418a988ab42cd8fd05644435f171c4",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "dee72369c41494c29227a84cd29339d3ac141c55",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/SharedComposeStore.swift",
+      "bytes": 9493,
+      "sha256": "8ce2a165e71fa69d37ad8d1cf4a729fd746ddaac0e385454c626c79e74b7e556",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "50b30c3fc8439a93e21d8d466220c87d5cef15eb",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/Spotlight.swift",
+      "bytes": 4237,
+      "sha256": "28dda9aa4cfd9e969f6fde2726d5da1ea1269276b826da9d7cee4f16e400c795",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "deffb04f0e5964614f5107c165f2d637486941f9",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/UnifiedPickerParser.swift",
+      "bytes": 10689,
+      "sha256": "631b3e4746d64d90f47522a41a09ccc02e6843871187d9fcd21cadb5923ed6a1",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "9e0e6cad5024f2ef51d16365600f4adc4af029b8",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsKit/Bridge.swift",
+      "bytes": 16657,
+      "sha256": "10d8f80134f1e4c88108b6577bcbe9ada62e91de7c4c434ce3dcf705e21f1270",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "ebdf90cd76108f74f53c5b4f09bf95472ab8c737",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsKit/DiagnosticsView.swift",
+      "bytes": 3733,
+      "sha256": "3359713db2c906590d0477ca8a886b6db8c0534404a48143edcfd732e16bf607",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "5ea581b0ffea248a5266ba5c42840a1dbef46683",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsKit/Models.swift",
+      "bytes": 14332,
+      "sha256": "958d31e2b1ad5fa1b8d7254c23aebaf55856f984921a99b7276f59c490222dd0",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "2af862d86864316eaab0653e897372d71eaa7665",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsKit/Resources/en.lproj/Localizable.strings",
+      "bytes": 8276,
+      "sha256": "458e26532b27739d9a26a6f0b8f35d2322710eb38f37d792fdf976a786691575",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "6868f0c07e380bf41a6af0f307120f4f5370b469",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsKit/Resources/he.lproj/Localizable.strings",
+      "bytes": 9629,
+      "sha256": "2d13185d1032969608f17865806f0e5a8879190f5b7912f96e4e6a1bae1e2982",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "57b4754b5bcf235d4ec398de0a48982a10900b5d",
+      "mutableByOriginalGenerator": false
+    },
+    {
+      "path": "Sources/iTorahShortcutsKit/Storage.swift",
+      "bytes": 9580,
+      "sha256": "9a5d4f31a67fc2ded7f7094c0ea751b4dad0b5bd2280d558272bebf07c5e4610",
+      "mode": 420,
+      "gitMode": "100644",
+      "gitBlob": "6b2fdc5e45195ad106cd6c188b5fc5d47cd09730",
+      "mutableByOriginalGenerator": false
+    }
+  ],
+  "counts": {
+    "files": 44,
+    "sourceBytes": 270543,
+    "immutableFiles": 44
+  },
+  "sourceTransitionAccepted": false,
+  "actualSourceManifestPath": null,
+  "actualSourceManifestSHA256": null,
+  "actualSourceTransitionReceiptSHA256": null,
+  "nativeBuildAuthorized": false
+}

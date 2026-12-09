@@ -1,0 +1,18 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_3880a3d1737447098a47c6308f2e3e1f/script.py",
+    "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01",
+    "/mnt/development/projects/git-mirrors/hanlin-ai.git"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_3880a3d1737447098a47c6308f2e3e1f/script.py\", line 53, in <module>\n    assert normal==oldbody and sha(normal)=='bc17fae6d063bcb7e73ab4ae5aa03a9d7c96399fc35591f5a5d692cd14f62315'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "duration": 0.77,
+  "returncode": 1,
+  "hub_request_id": "hreq_fd2ecd119f994b34"
+}

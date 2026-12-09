@@ -1,0 +1,32 @@
+{
+  "WCIOrOtherOwnedPathsMutated": false,
+  "authorManifestSHA256": "2ee990d9b4722ca3b9fe5c5f1e890316e82b23ac1b878f3c95f827d2e08803d5",
+  "authorization": "Root f92a permits only this local source/proof commit after resource04 handoff; no tests/native/public push.",
+  "base": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+  "boundedPublicationFiles": 2,
+  "branch": "fix/legacy-wait-cancellation-20261209-3be487f3",
+  "budgets": {
+    "diskBytes": 16777216,
+    "ramBytes": 134217728
+  },
+  "exactProofCopies": 63,
+  "expectedChangedPaths": 67,
+  "historicalDiagnosticsPreserved": true,
+  "membership": "837/14/44 disjoint; fixed9d0 P1551 includes both paths and is not relabeled current. Original inventory/reachability impact remains Root integration work, not qualified by disjoint packet membership.",
+  "native": "NOT_RUN",
+  "producer": "NOT_RUN",
+  "productPaths": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift"
+  ],
+  "push": false,
+  "rootReviewSHA256": "f92a2fb33935060abd7ea2deb6a4fa35e5f53aaffbb06017c13705277f70f5f9",
+  "schema": "LEGACY_WAIT_LOCAL_PUBLICATION_SCOPE_1",
+  "sourcePeerSHA256": "939ea235a611d0a3bf8a03d28d5f731ff800935604bf2c434137f09aa0342c9c",
+  "tests": {
+    "cases": 19,
+    "methods": 10,
+    "status": "ALL_NOT_RUN"
+  },
+  "worktree": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3"
+}

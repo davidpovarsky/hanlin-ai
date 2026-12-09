@@ -1,0 +1,19 @@
+{
+  "normalizedFullOriginalBodySHA256": "bc17fae6d063bcb7e73ab4ae5aa03a9d7c96399fc35591f5a5d692cd14f62315",
+  "normalizedCurrentBodySHA256": "bc17fae6d063bcb7e73ab4ae5aa03a9d7c96399fc35591f5a5d692cd14f62315",
+  "wholeOriginalRestored": true,
+  "unchangedBeforeWaitType": true,
+  "unchangedPrivateErrorSuffix": true,
+  "normalizations": [
+    "Remove only the added stored.cancelled branch",
+    "Restore String return to original result+Snippet expression for body comparison"
+  ],
+  "performOwns": [
+    "UUID validation",
+    "default store creation",
+    "exact existing result+Snippet wrapper"
+  ],
+  "internalHelperUsedByProduction": true,
+  "publicAPIAdded": false,
+  "newRuntimeOrStore": false
+}

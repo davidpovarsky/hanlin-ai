@@ -1,0 +1,42 @@
+{
+  "utc": "2026-12-09T16:30:30.603780+00:00",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "verdict": "SOURCE_REVIEW_ACCEPTED_FOR_SCOPED_LOCAL_COMMIT",
+  "base": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+  "manifestSHA256": "2ee990d9b4722ca3b9fe5c5f1e890316e82b23ac1b878f3c95f827d2e08803d5",
+  "peerSHA256": "939ea235a611d0a3bf8a03d28d5f731ff800935604bf2c434137f09aa0342c9c",
+  "verified": {
+    "payloads": 43,
+    "bytes": 894214,
+    "origins": 33,
+    "peerPayloads": 13,
+    "sourceFullInverse": true,
+    "testFullInverse": true,
+    "livePatchExact": true,
+    "cachedDiffEmpty": true
+  },
+  "sourceAssessment": [
+    "Only stored cancelled classification changes to CancellationError on the original Wait intent.",
+    "Production perform invokes the same-type internal helper containing the original polling body.",
+    "UUID/default AppGroup store/result+Snippet wrapper and metadata/openAppWhenRun=true preserved.",
+    "Success remains before expiry; cancellationRequested does not override committed success; all String/base64/canonicalJSON conversions preserved.",
+    "Real queued cancellation plus other-ID success and historical claimed success cases use original enqueue/claim/requestCancellation/complete APIs; no fake result store or timing sleep introduced."
+  ],
+  "limits": [
+    "10 methods/19 authored cases ALL NOT_RUN; source-only, no compiler or Apple result.",
+    "Nil/error/polling preservation established by complete inverse, not new execution.",
+    "837/14/44 zero membership does not establish reachability producer independence; audit input impact pending.",
+    "P1551 metadata stays fixed9d0, includes both paths; no relabeling."
+  ],
+  "commitScope": {
+    "productPaths": [
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift"
+    ],
+    "proofs": "Exact frozen author43+manifest, custody, independently frozen Source13+manifest/readback, this root receipt; no new unrelated source.",
+    "localCommit": true,
+    "push": false,
+    "testOrProducerExecution": false
+  },
+  "WCIOrNativeMutation": false
+}

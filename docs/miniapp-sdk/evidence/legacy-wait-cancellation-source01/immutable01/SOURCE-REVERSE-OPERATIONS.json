@@ -1,0 +1,31 @@
+{
+  "base": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+  "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+  "oldSHA256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10",
+  "newSHA256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097",
+  "forwardOperations": [
+    {
+      "label": "Return the original String from the extracted body",
+      "old": "                return .result(value: result, snippetIntent: HanlinInvocationSnippetIntent(invocationID: id))",
+      "new": "                return result",
+      "oldSHA256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10",
+      "newSHA256": "14d43ffe4f0991383c70d1018c1c62c261650067c32e465f9dc190f6386c46fe"
+    },
+    {
+      "label": "Keep perform wrapper and extract the real body on the existing intent",
+      "old": "        let store = try HanlinScriptExtensionStore()\n        guard let command = try store.command(for: id) else {",
+      "new": "        let store = try HanlinScriptExtensionStore()\n        let result = try await Self.waitForResult(id, from: store)\n        return .result(value: result, snippetIntent: HanlinInvocationSnippetIntent(invocationID: id))\n    }\n\n    static func waitForResult(_ id: UUID, from store: HanlinScriptExtensionStore) async throws -> String {\n        guard let command = try store.command(for: id) else {",
+      "oldSHA256": "14d43ffe4f0991383c70d1018c1c62c261650067c32e465f9dc190f6386c46fe",
+      "newSHA256": "feee55e75d19edb46d693e1f51592dddc54341f9e7217f5c1c249d179c29dd38"
+    },
+    {
+      "label": "Preserve the stored cancellation error classification",
+      "old": "                try await Task.sleep(for: .milliseconds(100))\n            default:",
+      "new": "                try await Task.sleep(for: .milliseconds(100))\n            case .cancelled:\n                throw CancellationError()\n            default:",
+      "oldSHA256": "feee55e75d19edb46d693e1f51592dddc54341f9e7217f5c1c249d179c29dd38",
+      "newSHA256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097"
+    }
+  ],
+  "reverseOrder": "reverse array order; replace exact new with old once",
+  "wholeOriginalRestored": true
+}

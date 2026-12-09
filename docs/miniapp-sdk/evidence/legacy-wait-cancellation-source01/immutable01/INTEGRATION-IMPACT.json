@@ -1,0 +1,38 @@
+{
+  "candidateBase": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+  "paths": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "baseSHA256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10",
+      "candidateSHA256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097",
+      "candidateBytes": 8951,
+      "physicalMode": 436,
+      "physicalNlink": 1,
+      "gitMode": "100644",
+      "fixed9d0SHA256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10",
+      "fixed9d0Bytes": 8677
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "baseSHA256": "54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a",
+      "candidateSHA256": "6fedf53f4bb85fb2cf21fc93d7e25cc09ae663e4263cbc0208be18c8f5e073ce",
+      "candidateBytes": 17672,
+      "physicalMode": 436,
+      "physicalNlink": 1,
+      "gitMode": "100644",
+      "fixed9d0SHA256": "cfa49ffd9f28597e00e90cd05cc3a3097dedb69ac32f090101cb3e204667407d",
+      "fixed9d0Bytes": 11525
+    }
+  ],
+  "canonical1551": {
+    "fixedCommit": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+    "membershipBasis": "P and Root reported both paths selected; this cut does not requalify/copy that vector. Root will record the actual integration delta.",
+    "reportedMembershipCount": 2,
+    "current1551Claim": false
+  },
+  "frozenMembership837_14_44": 0,
+  "publicAPIAdded": false,
+  "packageGraphPinChanges": false,
+  "producerExecuted": false,
+  "nativeQualification": false
+}

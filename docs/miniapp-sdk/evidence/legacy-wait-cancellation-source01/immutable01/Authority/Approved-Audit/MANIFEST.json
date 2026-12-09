@@ -1,0 +1,198 @@
+{
+  "schema": "SHARE_LEGACY_WAIT_AUDIT_MANIFEST_1",
+  "state": "READ_ONLY_PROPOSAL",
+  "sourceCommit": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+  "files": [
+    {
+      "path": "Authority/ARCH-task-bounded.json",
+      "bytes": 17210,
+      "sha256": "f97959ef21906e88d8b70279020d902f6b7ffefefbabe0fd38a862863e6fdc87",
+      "mode": 420
+    },
+    {
+      "path": "Authority/INBOX-CHECK.json",
+      "bytes": 41210,
+      "sha256": "3b109255c895a0e6c47b6815f3289f3ef3bf9122aa730e88e7739f206ebc0631",
+      "mode": 420
+    },
+    {
+      "path": "Authority/PREVIOUS-AUDIT-REPORT.json",
+      "bytes": 11482,
+      "sha256": "79648114fb925919e0fcb94743f0821d7ca14733e370c2a9e7ff68e7cbde991b",
+      "mode": 420
+    },
+    {
+      "path": "Authority/Runtime-task-bounded.json",
+      "bytes": 20247,
+      "sha256": "2f859765db69c53bbf59d2098090a19a473b8dad9fd9818bd18fbd69216efd9e",
+      "mode": 420
+    },
+    {
+      "path": "Authority/Share-task-bounded.json",
+      "bytes": 18925,
+      "sha256": "e9dad09ce9cb5508118eb2cf63f7613fcd982430156b96ff0684da16d5da6ad1",
+      "mode": 420
+    },
+    {
+      "path": "Diagnostics/PARSE861.json",
+      "bytes": 166,
+      "sha256": "d4777aa01189592ceae242af92a0059d1fea8d6690d7995a8391e56b1908a453",
+      "mode": 420
+    },
+    {
+      "path": "Diagnostics/PROJECTION866.json",
+      "bytes": 297,
+      "sha256": "1fb2bafc761b8fa77f1ce1f8d60e55e1af0a87e016a44d3e1db133099707b2f3",
+      "mode": 420
+    },
+    {
+      "path": "Diagnostics/TRUNCATED-TRANSPORT861.json",
+      "bytes": 256791,
+      "sha256": "365a430902566ee77d774e719838e332cab4a64e6098858b0a8dcd94c16f3b5a",
+      "mode": 420
+    },
+    {
+      "path": "Membership/A2UI-837.json",
+      "bytes": 353575,
+      "sha256": "5ee48eaa35c325a789e1205d887468d282265b7e1bf9632c1b82b20921a2e08b",
+      "mode": 420
+    },
+    {
+      "path": "Membership/A2UI-AUTHORED14.json",
+      "bytes": 4679,
+      "sha256": "818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4",
+      "mode": 420
+    },
+    {
+      "path": "Membership/CHECK.json",
+      "bytes": 2182,
+      "sha256": "56a1963dfaa9b319ada89cf3e65fff818c7ffb5f9ca5d659e7642295e10f4015",
+      "mode": 420
+    },
+    {
+      "path": "Membership/SDK-CURRENT44.json",
+      "bytes": 15338,
+      "sha256": "e8917a48f7abba35b5e25c5210b64563f14873a8f2c4126a50e6070e9c132bae",
+      "mode": 420
+    },
+    {
+      "path": "PROPOSAL.json",
+      "bytes": 4168,
+      "sha256": "e6ed12df9dbe59081415db31184ad048a93d18e102f27d1afbf4a29c436e0148",
+      "mode": 420
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 6499,
+      "sha256": "34ff256cddac7ee822577204991726d8eceff748168e7672b1135a65b4848b3a",
+      "mode": 420
+    },
+    {
+      "path": "RESOURCE.json",
+      "bytes": 827,
+      "sha256": "36799e04750666d27255bcebe7dda753c142441c804dc5e080eaaf3035482bdd",
+      "mode": 420
+    },
+    {
+      "path": "Reads/CORRECTED-READ862.json",
+      "bytes": 43660,
+      "sha256": "249b9c284aaecb155de463d7e9eb1c3e65051ce38450a1c25e4f5f00aaed18ba",
+      "mode": 420
+    },
+    {
+      "path": "Reads/QUEUE-HISTORICAL-FIXTURE865.json",
+      "bytes": 4928,
+      "sha256": "2b66a469d09d87c1b15054cb1e70af28a01eb2fd8b21b8e71ad5a4ea52838089",
+      "mode": 420
+    },
+    {
+      "path": "Reads/WAIT-CONSUMER-SEARCH.json",
+      "bytes": 4908,
+      "sha256": "be77911487fd1f55a1edee88ae05ea71376e2168693a31b6bcd4d18d6ac285ef",
+      "mode": 420
+    },
+    {
+      "path": "Readset/HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "bytes": 15888,
+      "sha256": "ebc3c904d7af55086a8454974308be30926fedf94b3121b477a96d2913a0a4ca",
+      "mode": 420
+    },
+    {
+      "path": "Readset/HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift",
+      "bytes": 11575,
+      "sha256": "f5d10d9cfe428a1be99f9c9314820de9484100ea3ab752c82134f562e74f46dd",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "bytes": 6692,
+      "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "bytes": 1461,
+      "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift",
+      "bytes": 4806,
+      "sha256": "1556c903faaa930c34b657e494763f726f210dab39a7026ae77136b843e146be",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "bytes": 6454,
+      "sha256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "bytes": 18267,
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "bytes": 3619,
+      "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "bytes": 8677,
+      "sha256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "bytes": 71534,
+      "sha256": "274faf160f86410a5c321eb5e26e32f849d84653671ea66698a52916b9aa280d",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "bytes": 13732,
+      "sha256": "54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift",
+      "bytes": 14103,
+      "sha256": "e4acf2a9cd912da798de1c4c8b884fe67c23c07c23bde973f0a090416a54f730",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-IDENTITIES.json",
+      "bytes": 6463,
+      "sha256": "3b661293c235788714604b71f208c7a32953ccb5bd1a2c737bdc335d3c20dfe8",
+      "mode": 420
+    }
+  ],
+  "payloadCount": 31,
+  "payloadBytes": 990363,
+  "productEdits": 0,
+  "testsRun": 0,
+  "nativeRun": 0
+}

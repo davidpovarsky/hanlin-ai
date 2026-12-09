@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-09T16:16:10.555426+00:00",
+  "scope": {
+    "base": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+    "branch": "fix/legacy-wait-cancellation-20261209-3be487f3",
+    "worktree": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+    "originWorktree": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+    "evidence": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01",
+    "paths": [
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift"
+    ]
+  },
+  "candidateRows": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "bytes": 8951,
+      "sha256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097",
+      "physicalMode": "0o664",
+      "nlink": 1
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "bytes": 17672,
+      "sha256": "6fedf53f4bb85fb2cf21fc93d7e25cc09ae663e4263cbc0208be18c8f5e073ce",
+      "physicalMode": "0o664",
+      "nlink": 1
+    }
+  ],
+  "patchSHA256": "ab9e48df2451e6e7865308220a76b38461e9ad23c55f9f631acd7ec9c50db386",
+  "patchBytes": 6682,
+  "productDiffCheckExit": 0,
+  "status": " M Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift\n M Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\n",
+  "testCases": "10methods/19cases ALL NOT_RUN",
+  "selfMaxRSSBytes": 17264640,
+  "childMaxRSSBytes": 36945920
+}
