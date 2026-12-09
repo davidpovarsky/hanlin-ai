@@ -141,11 +141,13 @@ class HostLinkOwnershipTests(unittest.TestCase):
                 item = generate_manifest.filesystem_dependency(value, ".")
                 generate_manifest.add_filesystem_dependency(retained_dependencies, item)
         retained, edge_count = generate_manifest.retained_package_manifests(retained_dependencies, target_names)
-        self.assertEqual(set(retained_dependencies), {"hanlinexponativecore", "hanlinnodebridge"})
-        self.assertEqual(edge_count, 4)
+        self.assertEqual(set(retained_dependencies), {"hanlinexponativecore", "hanlinnodebridge",
+                                                       "hanlinnativescriptcoresupport"})
+        self.assertEqual(edge_count, 5)
         nested_targets = [name for package in retained for name in package["targets"]]
         self.assertEqual(set(nested_targets), {"HanlinExpoNativeAPICore", "HanlinExpoWorklets",
-                                               "Libffi", "HanlinNodeBridge", "NodeMobile"})
+                                               "Libffi", "HanlinNodeBridge", "NodeMobile",
+                                               "HanlinNativeScriptCoreSupport", "TNSWidgets", "NSCWinterTC"})
         self.assertEqual(len(nested_targets), len(set(nested_targets)))
         self.assertFalse(target_names & set(nested_targets))
         self.assertIn("AI_Hanlin", target_names)
@@ -157,41 +159,51 @@ class HostLinkOwnershipTests(unittest.TestCase):
         self.assertEqual(definition["module"], "AI_Hanlin")
         self.assertEqual(len(definition["products"]), len({(item["package"], item["product"])
                           for item in definition["products"]}))
-        app_packages = {item["url"].rstrip("/").removesuffix(".git").rsplit("/", 1)[-1].lower()
-                        for item in definition.get("externalPackages", [])}
         app_target = next(target for target in manifest["targets"] if target["name"] == "AI_Hanlin")
         self.assertIn({"product": ["HanlinNodeBridge", "HanlinNodeBridge", None, None]},
                       app_target["dependencies"])
         self.assertNotIn("Downstream/RuntimeCore/Node/Package.swift", app_target["sources"])
         self.assertIn("Downstream/RuntimeCore/Node/Native/NodeRuntimeBridge.swift", app_target["sources"])
+        canonical_products = {product["name"]: product["targets"] for product in manifest["products"]}
+        direct_local = {value[0] for dependency in app_target["dependencies"]
+                        for kind, value in dependency.items() if kind in {"target", "byName"}}
+        direct_remote = {(dependency["product"][0], dependency["product"][1].lower())
+                         for dependency in app_target["dependencies"] if "product" in dependency}
         for entry in definition["products"]:
-            if entry["package"].lower() in app_packages:
-                # New app-owned libraries are linked by the canonical SDK target,
-                # never duplicated on the thin Xcode host.
-                self.assertTrue(any("product" in dependency
-                                    and dependency["product"][0] == entry["product"]
-                                    and dependency["product"][1].lower() == entry["package"].lower()
-                                    for dependency in app_target["dependencies"]), entry)
-                continue
+            # Every original product must remain in the actual Application
+            # graph. Thin Xcode hosts do not need dead objects for each SDK module.
+            if entry["package"] == "HanlinSDK":
+                self.assertIn(entry["product"], closure[0])
+                self.assertTrue(set(canonical_products[entry["product"]]) <= direct_local, entry)
+            else:
+                edge = (entry["product"], entry["package"].lower())
+                self.assertIn(edge, closure[1])
+                self.assertIn(edge, direct_remote)
             matches = [obj for obj in objects.values()
                        if obj.get("isa") == "XCSwiftPackageProductDependency"
                        and obj["productName"] == entry["product"]
-                       and (entry["package"] == "HanlinSDK"
-                            or objects[obj["package"]].get("repositoryURL", "").rstrip("/").removesuffix(".git").rsplit("/", 1)[-1] == entry["package"])]
+                       and ((entry["package"] == "HanlinSDK" and obj.get("package") == update_project.ROOT_PACKAGE)
+                            or (entry["package"] != "HanlinSDK"
+                                and objects[obj["package"]].get("repositoryURL", "").rstrip("/").removesuffix(".git")
+                                    .rsplit("/", 1)[-1].lower() == entry["package"].lower()))]
             if entry["product"] in {"HanlinChatPresentation", "HanlinAgentTestingUI",
                                     "HanlinExternalBridge", "HanlinExternalBridgeUI"}:
-                # Internal SDK dependencies are owned directly by AI_Hanlin.
-                # Neither product acquires a second link edge in the thin hosts.
                 self.assertEqual(entry["package"], "HanlinSDK")
-                self.assertIn(entry["product"], closure[0])
-                self.assertTrue(any(value[0] == entry["product"]
-                                    for dependency in app_target["dependencies"]
-                                    for kind, value in dependency.items()
-                                    if kind in {"target", "byName"}), entry)
                 self.assertFalse(matches)
-            else:
-                self.assertTrue(matches, entry)
+            if entry["product"] == "SwiftStreamingMarkdown":
+                self.assertEqual(entry["package"], "hanlin-streaming-markdown")
+                self.assertFalse(matches)
             self.assertTrue(all(update_project.product_is_covered(obj, objects, closure) for obj in matches), entry)
+        streaming = [item for dependency in manifest["dependencies"]
+                     for item in dependency.get("sourceControl", [])
+                     if item["identity"] == "hanlin-streaming-markdown"]
+        self.assertEqual(len(streaming), 1)
+        self.assertEqual(streaming[0]["requirement"],
+                         {"revision": ["104aebfa14f30c6e516fff446e39d4e9d5ebd04b"]})
+        self.assertFalse(any(obj.get("isa") == "XCRemoteSwiftPackageReference"
+                             and obj.get("repositoryURL", "").rstrip("/").removesuffix(".git")
+                                 == "https://github.com/davidpovarsky/hanlin-streaming-markdown"
+                             for obj in objects.values()))
         self.assertFalse(update_project.product_is_covered(
             {"productName": "IndependentHostLibrary", "package": "separate"},
             {"separate": {"isa": "XCRemoteSwiftPackageReference",
@@ -271,6 +283,69 @@ class HostLinkOwnershipTests(unittest.TestCase):
                 after = parse_project(update_project.update())["objects"]
         self.assertIn(product, after[app_id]["packageProductDependencies"])
         self.assertIn(build, after[phase]["files"])
+
+    def legacy_streaming_reference_fixture(self):
+        text = self.text
+        root = self.project["rootObject"]
+        package, product, build = ("C60000000000000000000003",
+                                   "C60000000000000000000002", "C60000000000000000000001")
+        bodies = [
+            ("XCRemoteSwiftPackageReference", package,
+             '            isa = XCRemoteSwiftPackageReference;\n'
+             '            repositoryURL = "https://github.com/davidpovarsky/hanlin-streaming-markdown";\n'
+             '            requirement = { kind = revision; revision = a5b5448cbc375089618cf7d465c456501c759481; };\n'),
+            ("XCSwiftPackageProductDependency", product,
+             f'            isa = XCSwiftPackageProductDependency;\n            package = {package};\n'
+             '            productName = SwiftStreamingMarkdown;\n'),
+            ("PBXBuildFile", build,
+             f'            isa = PBXBuildFile;\n            productRef = {product};\n'),
+        ]
+        for section, key, body in bodies:
+            if key not in parse_project(text)["objects"]:
+                text = update_project.insert_object(text, section, key, body)
+            # Reproduce the original space-indented legacy object headers.
+            text = text.replace("\t\t" + key, "        " + key)
+        refs = list(self.project["objects"][root]["packageReferences"])
+        if package not in refs:
+            refs.append(package)
+        text = update_project.edit_object(text, root,
+            lambda block: update_project.replace_list(block, "packageReferences", refs))
+        return text, package, product, build
+
+    def test_unused_legacy_streaming_chain_does_not_change_any_live_project_object(self):
+        text, package, product, build = self.legacy_streaming_reference_fixture()
+        before = parse_project(text)
+        closure = (set(), {("SwiftStreamingMarkdown", "hanlin-streaming-markdown")})
+        rendered = update_project.prune_unused_sdk_streaming_reference(text, closure)
+        after = parse_project(rendered)
+        expected = parse_project(text)
+        for key in (package, product, build):
+            del expected["objects"][key]
+        root = expected["rootObject"]
+        expected["objects"][root]["packageReferences"].remove(package)
+        self.assertEqual(after, expected)
+        self.assertEqual(len(before["objects"]) - len(after["objects"]), 3)
+        self.assertEqual(update_project.prune_unused_sdk_streaming_reference(rendered, closure), rendered)
+
+    def test_legacy_streaming_cleanup_refuses_live_declaration_and_framework_edges(self):
+        text, _, product, build = self.legacy_streaming_reference_fixture()
+        objects = parse_project(text)["objects"]
+        app_id = next(key for key, obj in objects.items()
+                      if obj.get("isa") == "PBXNativeTarget" and obj.get("name") == "HanlinMiniApps")
+        app = objects[app_id]
+        phase = next(key for key in app["buildPhases"] if objects[key]["isa"] == "PBXFrameworksBuildPhase")
+        closure = (set(), {("SwiftStreamingMarkdown", "hanlin-streaming-markdown")})
+        for owner, field, reference in ((app_id, "packageProductDependencies", product), (phase, "files", build)):
+            with self.subTest(owner=owner):
+                live = update_project.edit_object(text, owner, lambda block: update_project.replace_list(
+                    block, field, objects[owner][field] + [reference]))
+                with self.assertRaisesRegex(ValueError, "live consumer"):
+                    update_project.prune_unused_sdk_streaming_reference(live, closure)
+
+    def test_legacy_streaming_cleanup_requires_original_sdk_ownership(self):
+        text, _, _, _ = self.legacy_streaming_reference_fixture()
+        with self.assertRaisesRegex(ValueError, "SDK must own streaming"):
+            update_project.prune_unused_sdk_streaming_reference(text, (set(), set()))
 
     def test_canonical_seed_rejects_missing_ambiguous_recursive_and_duplicate_dependencies(self):
         valid = [{"product": "SharedUI", "package": "HanlinSDK"},

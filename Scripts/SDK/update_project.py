@@ -61,7 +61,8 @@ class Span:
     def group(self):return self.text[self.left:self.right]
 
 def object_span(text,key):
-    pattern=r'(?m)^\t\t"?'+re.escape(key)+r'"?(?: /\*.*?\*/)? = \{'
+    # Accept both original top-level styles without matching nested target attributes.
+    pattern=r'(?m)^(?:\t\t| {8})"?'+re.escape(key)+r'"?(?: /\*.*?\*/)? = \{'
     match=re.search(pattern,text)
     if not match:raise ValueError("Missing project object "+key)
     index=match.end();depth=1;quoted=False
@@ -148,6 +149,56 @@ def product_is_covered(product, objects, closure):
         return (product["productName"], identity) in closure[1]
     return False
 
+
+
+def prune_unused_sdk_streaming_reference(text, closure):
+    """Drop only the obsolete direct streaming requirement after SDK ownership."""
+    project = parse_project(text)
+    objects = project["objects"]
+    identity = "hanlin-streaming-markdown"
+    url = "https://github.com/davidpovarsky/" + identity
+    references = [key for key, value in objects.items()
+                  if value.get("isa") == "XCRemoteSwiftPackageReference"
+                  and value.get("repositoryURL", "").rstrip("/").removesuffix(".git") == url]
+    if not references:
+        return text
+    root_id = project["rootObject"]
+    root = objects[root_id]
+    if (ROOT_PACKAGE not in root.get("packageReferences", [])
+            or objects.get(ROOT_PACKAGE, {}).get("relativePath") != "."
+            or not any(package == identity for _, package in closure[1])):
+        raise ValueError("The original SDK must own streaming before removing its legacy reference")
+
+    def contains_reference(value, keys):
+        if isinstance(value, str):
+            return value in keys
+        if isinstance(value, dict):
+            return any(contains_reference(key, keys) or contains_reference(item, keys)
+                       for key, item in value.items())
+        if isinstance(value, list):
+            return any(contains_reference(item, keys) for item in value)
+        return False
+
+    for reference in references:
+        products = {key for key, value in objects.items()
+                    if value.get("isa") == "XCSwiftPackageProductDependency"
+                    and value.get("package") == reference}
+        builds = {key for key, value in objects.items()
+                  if value.get("isa") == "PBXBuildFile" and value.get("productRef") in products}
+        obsolete = {reference} | products | builds
+        retained = [key for key in root["packageReferences"] if key != reference]
+        for key, value in objects.items():
+            if key in obsolete:
+                continue
+            inspected = {**value, "packageReferences": retained} if key == root_id else value
+            if contains_reference(inspected, obsolete):
+                raise ValueError("Legacy streaming reference still has a live consumer: " + key)
+        text = edit_object(text, root_id, lambda block: replace_list(block, "packageReferences", retained))
+        for key in sorted(obsolete):
+            text = edit_object(text, key, lambda _: "")
+            del objects[key]
+        root["packageReferences"] = retained
+    return text
 
 
 def wire_miniapps_hosted_test_link_ownership(text):
@@ -665,6 +716,7 @@ def update(package=None):
     text = wire_miniapps_ios_system_resources(text)
     text = wire_original_source_fixtures(text)
     text = wire_miniapps_hosted_test_link_ownership(text)
+    text = prune_unused_sdk_streaming_reference(text, closure)
     parse_project(text)
     return text
 

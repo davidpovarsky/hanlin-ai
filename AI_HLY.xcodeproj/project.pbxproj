@@ -19,7 +19,6 @@
 		AC1500000000000000000006 /* HanlinAgentCore in Frameworks */ = {isa = PBXBuildFile; productRef = AC1500000000000000000003 /* HanlinAgentCore */; };
 		AC1500000000000000000007 /* HanlinPersistenceAdapters in Frameworks */ = {isa = PBXBuildFile; productRef = AC1500000000000000000004 /* HanlinPersistenceAdapters */; };
 		AC1500000000000000000008 /* HanlinAgentCore in Test Frameworks */ = {isa = PBXBuildFile; productRef = AC1500000000000000000003 /* HanlinAgentCore */; };
-        C60000000000000000000001 /* SwiftStreamingMarkdown in Frameworks */ = {isa = PBXBuildFile; productRef = C60000000000000000000002 /* SwiftStreamingMarkdown */; };
 		E3A100000000000000000003 /* HanlinExpoWidgetNative in Test Frameworks */ = {isa = PBXBuildFile; productRef = E3A100000000000000000004 /* HanlinExpoWidgetNative */; };
 		E3A100000000000000000001 /* HanlinExpoWidgetNative in Frameworks */ = {isa = PBXBuildFile; productRef = E3A100000000000000000002 /* HanlinExpoWidgetNative */; };
 		A10000000000000000000001 /* MCP in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000011 /* MCP */; };
@@ -3802,7 +3801,6 @@
 				"D7D5EE402DD58D3800B89AAD" ,
 				"D7D5EE462DD58D7F00B89AAD" ,
 				"D7D5EE492DD590A100B89AAD" ,
-				"C60000000000000000000003" ,
 				"D7D5EE4C2DD590C500B89AAD" ,
 				"D786F6AE2E63DE70004DAC20" ,
 				"AC1900000000000000000001" ,
@@ -5784,11 +5782,6 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-        C60000000000000000000003 /* XCRemoteSwiftPackageReference "hanlin-streaming-markdown" */ = {
-            isa = XCRemoteSwiftPackageReference;
-            repositoryURL = "https://github.com/davidpovarsky/hanlin-streaming-markdown";
-            requirement = { kind = revision; revision = a5b5448cbc375089618cf7d465c456501c759481; };
-        };
 		A10000000000000000000040 /* XCRemoteSwiftPackageReference "swift-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/modelcontextprotocol/swift-sdk.git";
@@ -5883,11 +5876,6 @@
 		AC1500000000000000000002 /* HanlinHostContracts */ = {isa = XCSwiftPackageProductDependency; package = AC1900000000000000000001 /* HanlinSDK */; productName = HanlinHostContracts; };
 		AC1500000000000000000003 /* HanlinAgentCore */ = {isa = XCSwiftPackageProductDependency; package = AC1900000000000000000001 /* HanlinSDK */; productName = HanlinAgentCore; };
 		AC1500000000000000000004 /* HanlinPersistenceAdapters */ = {isa = XCSwiftPackageProductDependency; package = AC1900000000000000000001 /* HanlinSDK */; productName = HanlinPersistenceAdapters; };
-        C60000000000000000000002 /* SwiftStreamingMarkdown */ = {
-            isa = XCSwiftPackageProductDependency;
-            package = C60000000000000000000003;
-            productName = SwiftStreamingMarkdown;
-        };
 		E3A100000000000000000004 /* HanlinExpoWidgetNative */ = {isa = XCSwiftPackageProductDependency; package = AC1900000000000000000001 /* HanlinSDK */; productName = HanlinExpoWidgetNative; };
 		E3A100000000000000000002 /* HanlinExpoWidgetNative */ = {
 			isa = XCSwiftPackageProductDependency;
