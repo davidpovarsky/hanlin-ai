@@ -1,0 +1,1171 @@
+{
+  "subjectManifest": {
+    "schemaVersion": 1,
+    "kind": "RadialChart frozen source before peer and commit",
+    "base": "1ce285f3b9e18c9387588aba888b5ca21c0882d2",
+    "payloadCount": 21,
+    "payloadBytes": 461268,
+    "rows": [
+      {
+        "path": "EDIT-OPERATIONS.json",
+        "bytes": 4133,
+        "sha256": "c3e1ef9454af19f0b377fe0d382ee9a7dd9ed903ebdf36a15cbe9336c78c0bb1",
+        "mode": "0644"
+      },
+      {
+        "path": "PLAN.json",
+        "bytes": 3628,
+        "sha256": "dca7ff4ffffabace0b4deaa92a8d3d37172087b20c4fb21935b68bb6e209aaf6",
+        "mode": "0644"
+      },
+      {
+        "path": "PRODUCT.patch",
+        "bytes": 5132,
+        "sha256": "b7675edf321d036f895d7e9029b959165c0ee892f584460d03b7acb324959c4a",
+        "mode": "0644"
+      },
+      {
+        "path": "README.md",
+        "bytes": 3772,
+        "sha256": "4bb8edf480481e432b42a8af35adcaf01a11834fed83b4e5e0e84fbfd680e54d",
+        "mode": "0644"
+      },
+      {
+        "path": "SOURCE-CHECKS-ATTEMPT01.json",
+        "bytes": 2424,
+        "sha256": "a819af682b8e4ed09f1547e5190903af16e68c30978dd7806470806a74481673",
+        "mode": "0644"
+      },
+      {
+        "path": "SOURCE-CHECKS.json",
+        "bytes": 3811,
+        "sha256": "42db1fcee56e5eb31f3e0aa906a224303304f07c3c458160a198e85d6b757649",
+        "mode": "0644"
+      },
+      {
+        "path": "TEST-LEDGER.json",
+        "bytes": 2848,
+        "sha256": "74df943e865b964973e3bb6d7f9e0fa1d45a31138a0a724dfac426328d7499b5",
+        "mode": "0644"
+      },
+      {
+        "path": "WORKTREE-CREATION.json",
+        "bytes": 626,
+        "sha256": "28a9db1abaef2b56fad35b1d49310e4675a22c6c8a184fdf37437ace2178054d",
+        "mode": "0644"
+      },
+      {
+        "path": "readset/AGENTS.md",
+        "bytes": 14136,
+        "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+        "mode": "0644"
+      },
+      {
+        "path": "readset/MANIFEST.json",
+        "bytes": 1990,
+        "sha256": "69a0a33121827b338db5eefdce71bc93aa386d82acc051c9bd36d0dfb4f3fe83",
+        "mode": "0644"
+      },
+      {
+        "path": "readset/PROVENANCE.json",
+        "bytes": 2553,
+        "sha256": "3ef64c6bd32b483c498cff0b361d80e84e3e7697fc77fb4f55e23906b24cc1e4",
+        "mode": "0644"
+      },
+      {
+        "path": "readset/ROOT-SCOPE.json",
+        "bytes": 1225,
+        "sha256": "556575331d07bf203986b48c4a368505fd073c27db10406db7ce3d57e023c6dc",
+        "mode": "0644"
+      },
+      {
+        "path": "readset/inventory/AUTHORITY.json",
+        "bytes": 82644,
+        "sha256": "338bdee534f9bb9075cf4fe422a798dc5c4c9754160cee9c7e5747bf699c1536",
+        "mode": "0644"
+      },
+      {
+        "path": "readset/inventory/FINDING.json",
+        "bytes": 18257,
+        "sha256": "086bde0fe45c4c25879238c49e55f5e3146fd76baf7d871760e0f8bfe1772e28",
+        "mode": "0644"
+      },
+      {
+        "path": "readset/inventory/SOURCE-READS.json",
+        "bytes": 213483,
+        "sha256": "62e181dd44a4cc9a9ed72943edd56660e720da479b9496c58d2e892a6b9aae3d",
+        "mode": "0644"
+      },
+      {
+        "path": "readset/original/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+        "bytes": 20635,
+        "sha256": "0084331b033dbbefb4dd73943f92ee5bf27efc34222bfc0e8033a7a54155d649",
+        "mode": "0644"
+      },
+      {
+        "path": "readset/original/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+        "bytes": 23465,
+        "sha256": "6d485f552364a6b77ad5bd5cea6858c1ea9b36b8b10f550d8fc439429e3dede9",
+        "mode": "0644"
+      },
+      {
+        "path": "readset/upstream/package.json",
+        "bytes": 7842,
+        "sha256": "2c243c08ccdfeccab5fa89d2cafcf809e892ff3eaa2b509cac9d08084209fa18",
+        "mode": "0644"
+      },
+      {
+        "path": "readset/upstream/src/genui-lib/Charts/RadialChart.ts",
+        "bytes": 1407,
+        "sha256": "d1e8330957f09123a4cf90db6a2e2f5d09b3a7e71381242e7bc903c84e750de6",
+        "mode": "0644"
+      },
+      {
+        "path": "source/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+        "bytes": 21216,
+        "sha256": "b13ee23abe995f2b797742a8a90039913bebe2599da337ebb224d882f327f530",
+        "mode": "0664"
+      },
+      {
+        "path": "source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+        "bytes": 26041,
+        "sha256": "4198a1725b03cf75e9a3691323d9452e410b6159e472c530bb41d22dd771c311",
+        "mode": "0664"
+      }
+    ],
+    "swift": "NOT_RUN",
+    "native": "NOT_RUN",
+    "macCalls": 0
+  },
+  "sourceReadsetBinding": "readset/inventory/SOURCE-READS.json SHA62e181dd44a4cc9a9ed72943edd56660e720da479b9496c58d2e892a6b9aae3d",
+  "consumerSections": {
+    "packageVersion": "0.18.9",
+    "consumers": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUIPolarChart.swift",
+        "sha256": "2fa936c25e5c4261b9c930a4e07afaebfc0c8e9e197ce1713832a4fdc7b38691",
+        "scopedLines": [
+          {
+            "start": 1,
+            "end": 115,
+            "text": "import HanlinLocalization\n#if canImport(SwiftUI) && (canImport(UIKit) || canImport(AppKit))\nimport SwiftUI\nimport Foundation\nimport HanlinPresentationKit\n\n/// Data projection only. The original OpenUI evaluator supplies all properties.\n/// Partial or unsupported numeric data retains its complete native data table;\n/// it never becomes a sample series or a fabricated zero.\nstruct NativeOpenUIPolarChartData {\n    enum Kind: String {\n        case radar = \"RadarChart\"\n        case radial = \"RadialChart\"\n    }\n\n    struct Series: Identifiable {\n        let id: Int\n        let name: String\n        let values: [PresentationValue]\n    }\n\n    struct Row: Identifiable {\n        let id: Int\n        let label: String\n        let values: [PresentationValue?]\n    }\n\n    let kind: Kind\n    let labels: [PresentationValue]\n    let series: [Series]\n    let validSeriesShape: Bool\n\n    init(kind: Kind, properties: [String: PresentationValue]) {\n        self.kind = kind\n        labels = properties[\"labels\"]?.array ?? []\n        if kind == .radial {\n            series = [.init(id: 0, name: \"\", values: properties[\"values\"]?.array ?? [])]\n            validSeriesShape = properties[\"values\"]?.array != nil\n        } else {\n            let items = properties[\"series\"]?.array ?? []\n            series = items.enumerated().map { index, item in\n                let props = item.object?[\"props\"]?.object ?? [:]\n                return .init(id: index, name: props[\"category\"]?.string ?? \"\",\n                             values: props[\"values\"]?.array ?? [])\n            }\n            validSeriesShape = properties[\"series\"]?.array != nil && items.allSatisfy {\n                $0.object?[\"typeName\"]?.string == \"Series\" &&\n                $0.object?[\"props\"]?.object?[\"category\"]?.string != nil &&\n                $0.object?[\"props\"]?.object?[\"values\"]?.array != nil\n            }\n        }\n    }\n\n    var isEmpty: Bool {\n        labels.isEmpty && series.allSatisfy { $0.values.isEmpty }\n    }\n\n    var canPlot: Bool {\n        guard validSeriesShape, !labels.isEmpty, !series.isEmpty,\n              labels.allSatisfy({ $0.string != nil }),\n              series.allSatisfy({ $0.values.count == labels.count &&\n                  $0.values.allSatisfy { value in\n                      guard let number = value.number else { return false }\n                      return number.isFinite && number >= 0\n                  }\n              }) else { return false }\n        if kind == .radar {\n            return labels.count >= 3 && Set(series.map(\\.name)).count == series.count\n        }\n        return true\n    }\n\n    var rows: [Row] {\n        let count = max(labels.count, series.map { $0.values.count }.max() ?? 0)\n        return (0..<count).map { index in\n            .init(id: index, label: labels.indices.contains(index) ? labels[index].displayText : \"\",\n                  values: series.map { $0.values.indices.contains(index) ? $0.values[index] : nil })\n        }\n    }\n\n    /// Changes to values preserve the user's local legend choices. A different\n    /// set of axes/series resets only that presentation state, never form state.\n    var identity: [String] { [kind.rawValue] + labels.map(\\.displayText) + series.map(\\.name) }\n\n    func radarMaximum(excluding hidden: Set<Int>) -> Double {\n        series.filter { !hidden.contains($0.id) }.flatMap(\\.values)\n            .compactMap(\\.number).filter(\\.isFinite).max() ?? 0\n    }\n\n    func radialFractions(excluding hidden: Set<Int>) -> [(index: Int, fraction: Double)] {\n        guard canPlot, kind == .radial else { return [] }\n        let values = series[0].values\n        let indices = values.indices.filter { !hidden.contains($0) }\n        let maximum = indices.compactMap { values[$0].number }.max() ?? 0\n        return indices.map { ($0, maximum > 0 ? (values[$0].number ?? 0) / maximum : 0) }\n    }\n\n    /// Use the view's actual locale and preserve finite magnitudes. Scientific\n    /// notation bounds the text length outside the ordinary decimal range.\n    /// Missing and nonnumeric values retain their existing representation.\n    static func displayValue(_ value: PresentationValue?, locale: Locale) -> String {\n        guard let value else { return \"—\" }\n        guard let number = value.number, number.isFinite else { return value.displayText }\n        var style = FloatingPointFormatStyle<Double>(locale: locale)\n            .precision(.significantDigits(1...17))\n        let magnitude = abs(number)\n        if magnitude > 0 && (magnitude < 0.0001 || magnitude >= 1e12) {\n            style = style.notation(.scientific)\n        }\n        return number.formatted(style)\n    }\n\n    static func radarVertices(values: [Double], maximum: Double, size: CGSize) -> [CGPoint] {\n        guard !values.isEmpty, values.allSatisfy(\\.isFinite),\n              maximum.isFinite, size.width.isFinite, size.height.isFinite else { return [] }"
+          },
+          {
+            "start": 160,
+            "end": 265,
+            "text": "                    .frame(maxWidth: 360)\n                    .transaction { $0.animation = nil }\n                    .accessibilityElement(children: .ignore)\n                    .accessibilityLabel(Text(title))\n                    .accessibilityIdentifier(\"openui-native-\\(kind.rawValue)-plot\")\n                    legend\n                } else {\n                    Text(String(localized: \"These values are shown as data because this chart cannot plot them.\",\n                                table: \"OpenUINativeComponents\", bundle: HanlinLocalization.bundle))\n                        .font(HanlinTypography.callout).foregroundStyle(.secondary)\n                        .accessibilityIdentifier(\"openui-native-\\(kind.rawValue)-data-fallback\")\n                }\n                DisclosureGroup(isExpanded: $showsData) {\n                    dataTable\n                } label: {\n                    Text(String(localized: \"Chart data\", table: \"OpenUINativeComponents\",\n                                bundle: HanlinLocalization.bundle))\n                }\n                .accessibilityIdentifier(\"openui-native-\\(kind.rawValue)-data\")\n            }\n        }\n        .onChange(of: data.identity) { _, _ in hidden.removeAll() }\n    }\n\n    @ViewBuilder private func radar(size: CGSize) -> some View {\n        let center = CGPoint(x: size.width / 2, y: size.height / 2)\n        let axes = NativeOpenUIPolarChartData.radarVertices(\n            values: Array(repeating: 1, count: data.labels.count), maximum: 1, size: size)\n        ZStack {\n            ForEach(1...4, id: \\.self) { level in\n                polygon(NativeOpenUIPolarChartData.radarVertices(\n                    values: Array(repeating: Double(level) / 4, count: data.labels.count),\n                    maximum: 1, size: size))\n                    .stroke(.secondary.opacity(0.25), lineWidth: 1)\n            }\n            ForEach(Array(axes.enumerated()), id: \\.offset) { index, point in\n                Path { path in path.move(to: center); path.addLine(to: point) }\n                    .stroke(.secondary.opacity(0.25), lineWidth: 1)\n                Text(String(index + 1)).font(HanlinTypography.caption)\n                    .position(x: center.x + (point.x - center.x) * 1.15,\n                              y: center.y + (point.y - center.y) * 1.15)\n            }\n            ForEach(data.series.filter { !hidden.contains($0.id) }) { series in\n                let points = NativeOpenUIPolarChartData.radarVertices(\n                    values: series.values.compactMap(\\.number),\n                    maximum: data.radarMaximum(excluding: hidden), size: size)\n                polygon(points).fill(color(series.id).opacity(0.12))\n                polygon(points).stroke(color(series.id), lineWidth: 2)\n                ForEach(Array(points.enumerated()), id: \\.offset) { _, point in\n                    Circle().fill(color(series.id)).frame(width: 5, height: 5).position(point)\n                }\n            }\n        }\n    }\n\n    @ViewBuilder private func radial(size: CGSize) -> some View {\n        let rings = data.radialFractions(excluding: hidden)\n        let radius = max(0, min(size.width, size.height)) * 0.42\n        let inner = radius * 0.25\n        let thickness = (radius - inner) / CGFloat(max(rings.count, 1))\n        ZStack {\n            ForEach(rings.indices, id: \\.self) { offset in\n                let ring = rings[offset]\n                let diameter = (inner + (CGFloat(offset) + 0.5) * thickness) * 2\n                Circle().stroke(.secondary.opacity(0.12), lineWidth: max(1, thickness * 0.72))\n                    .frame(width: diameter, height: diameter)\n                Circle().trim(from: 0, to: CGFloat(ring.fraction))\n                    .stroke(color(ring.index), style: StrokeStyle(lineWidth: max(1, thickness * 0.72),\n                                                                 lineCap: .round))\n                    .rotationEffect(.degrees(-90))\n                    .frame(width: diameter, height: diameter)\n            }\n        }\n        .frame(width: size.width, height: size.height)\n    }\n\n    private var legend: some View {\n        VStack(alignment: .leading, spacing: 4) {\n            if kind == .radar {\n                ForEach(data.series) { series in\n                    legendButton(index: series.id, label: series.name)\n                }\n            } else {\n                ForEach(data.rows) { row in\n                    let value = row.values.first ?? nil\n                    legendButton(index: row.id, label: row.label,\n                                 value: value.map { NativeOpenUIPolarChartData.displayValue($0, locale: locale) })\n                }\n            }\n        }\n    }\n\n    private func legendButton(index: Int, label: String, value: String? = nil) -> some View {\n        Button {\n            if hidden.contains(index) { hidden.remove(index) }\n            else { hidden.insert(index) }\n        } label: {\n            HStack {\n                Image(systemName: hidden.contains(index) ? \"circle\" : \"checkmark.circle.fill\")\n                    .foregroundStyle(color(index))\n                Text(label).multilineTextAlignment(.leading)\n                if let value { Spacer(minLength: 8); Text(value).monospacedDigit() }\n            }\n            .frame(maxWidth: .infinity, minHeight: HanlinControlMetrics.minimumHitTarget, alignment: .leading)\n        }\n        .buttonStyle(.borderless)"
+          },
+          {
+            "start": 300,
+            "end": 323,
+            "text": "                }\n            }\n            .font(HanlinTypography.callout)\n            .textSelection(.enabled)\n            .padding(.top, 8)\n        }\n        .accessibilityElement(children: .contain)\n    }\n\n    private func polygon(_ points: [CGPoint]) -> Path {\n        Path { path in\n            guard let first = points.first else { return }\n            path.move(to: first)\n            for point in points.dropFirst() { path.addLine(to: point) }\n            path.closeSubpath()\n        }\n    }\n\n    private func color(_ index: Int) -> Color {\n        let colors: [Color] = [.accentColor, .orange, .green, .purple, .cyan, .pink, .indigo]\n        return colors[index % colors.count]\n    }\n}\n#endif"
+          }
+        ]
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift",
+        "bytes": 44150,
+        "sha256": "a70284c95a4ac21d6821a0fa5481be49bd5480aee5cc169e21687c724d06c02c",
+        "lines": [
+          {
+            "line": 1,
+            "text": "import HanlinLocalization"
+          },
+          {
+            "line": 2,
+            "text": "#if canImport(SwiftUI) && canImport(Charts) && (canImport(UIKit) || canImport(AppKit))"
+          },
+          {
+            "line": 3,
+            "text": "import SwiftUI"
+          },
+          {
+            "line": 4,
+            "text": "import Charts"
+          },
+          {
+            "line": 5,
+            "text": "import HanlinPresentationKit"
+          },
+          {
+            "line": 6,
+            "text": ""
+          },
+          {
+            "line": 7,
+            "text": "/// Rendering only: all expressions, $bindings and action plans come from the"
+          },
+          {
+            "line": 8,
+            "text": "/// original lang-core evaluator. The catalog prompt lists these actual mappings."
+          },
+          {
+            "line": 9,
+            "text": "struct NativeOpenUINode: View {"
+          },
+          {
+            "line": 10,
+            "text": "    let value: PresentationValue"
+          },
+          {
+            "line": 11,
+            "text": "    let runtime: OpenUIBridgeModel"
+          },
+          {
+            "line": 12,
+            "text": "    let configuration: OpenUIRendererConfiguration"
+          },
+          {
+            "line": 140,
+            "text": "            case \"Stack\", \"Card\", \"Form\", \"FormControl\", \"Buttons\", \"FollowUps\", \"Tabs\", \"Accordion\", \"Carousel\":"
+          },
+          {
+            "line": 141,
+            "text": "                layout.accessibilityElement(children: .contain)"
+          },
+          {
+            "line": 142,
+            "text": "            case \"Input\", \"TextArea\", \"Select\", \"DatePicker\", \"Slider\", \"CheckBoxGroup\", \"RadioGroup\", \"SwitchGroup\", \"Chips\", \"OptionCards\", \"Button\":"
+          },
+          {
+            "line": 143,
+            "text": "                control"
+          },
+          {
+            "line": 144,
+            "text": "            case \"BarChart\", \"LineChart\", \"AreaChart\", \"HorizontalBarChart\", \"PieChart\", \"ScatterChart\", \"RadarChart\", \"RadialChart\":"
+          },
+          {
+            "line": 145,
+            "text": "                chart"
+          },
+          {
+            "line": 146,
+            "text": "            case \"Table\", \"EntityList\", \"ListBlock\", \"Steps\", \"ImageGallery\", \"Comparison\", \"Sources\":"
+          },
+          {
+            "line": 147,
+            "text": "                collection.accessibilityElement(children: .contain)"
+          },
+          {
+            "line": 148,
+            "text": "            default:"
+          },
+          {
+            "line": 149,
+            "text": "                textOrMedia"
+          },
+          {
+            "line": 150,
+            "text": "            }"
+          },
+          {
+            "line": 151,
+            "text": "            }"
+          },
+          {
+            "line": 152,
+            "text": "        }"
+          },
+          {
+            "line": 153,
+            "text": "        .accessibilityIdentifier(\"openui-native-\\(type)-\\(text(\"name\", fallback: id))\")"
+          },
+          {
+            "line": 596,
+            "text": "            VStack(alignment: .leading) { Text(position.object?[\"title\"]?.string ?? \"\").font(HanlinTypography.headline); Text(position.object?[\"text\"]?.string ?? \"\") }.padding(8)"
+          },
+          {
+            "line": 597,
+            "text": "        }"
+          },
+          {
+            "line": 598,
+            "text": "    }"
+          },
+          {
+            "line": 599,
+            "text": ""
+          },
+          {
+            "line": 600,
+            "text": "    @ViewBuilder private var chart: some View {"
+          },
+          {
+            "line": 601,
+            "text": "        if type == \"RadarChart\" || type == \"RadialChart\" {"
+          },
+          {
+            "line": 602,
+            "text": "            NativeOpenUIPolarChart(kind: type == \"RadarChart\" ? .radar : .radial, properties: props)"
+          },
+          {
+            "line": 603,
+            "text": "        } else if let projection = HanlinDataChartProjection(openUITypeName: type, properties: props) {"
+          },
+          {
+            "line": 604,
+            "text": "            HanlinDataChart(kind: projection.kind, points: projection.sourcePoints,"
+          },
+          {
+            "line": 605,
+            "text": "                            title: text(\"title\"), height: number(\"height\", fallback: 220),"
+          },
+          {
+            "line": 606,
+            "text": "                            isDonut: text(\"variant\") == \"donut\")"
+          },
+          {
+            "line": 607,
+            "text": "        }"
+          },
+          {
+            "line": 608,
+            "text": "    }"
+          },
+          {
+            "line": 609,
+            "text": ""
+          },
+          {
+            "line": 610,
+            "text": "    private func text(_ key: String, fallback: String = \"\") -> String { props[key]?.string ?? fallback }"
+          },
+          {
+            "line": 611,
+            "text": "    private func number(_ key: String, fallback: Double) -> Double { props[key]?.number ?? fallback }"
+          },
+          {
+            "line": 612,
+            "text": "    private func array(_ key: String) -> [PresentationValue] { props[key]?.array ?? [] }"
+          }
+        ],
+        "readScope": "ONLY_RECORDED_LINES",
+        "fullFileHashRecorded": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift",
+        "bytes": 21047,
+        "sha256": "a6e988af55c3647820493cb3c3103a2522d2e502ac328c0b635e4d54493d6f46",
+        "lines": [
+          {
+            "line": 16,
+            "text": "    static func example(for component: String) -> Self? {"
+          },
+          {
+            "line": 17,
+            "text": "        guard let example = all.first(where: { $0.components.contains(component) }) else {"
+          },
+          {
+            "line": 18,
+            "text": "            return nil"
+          },
+          {
+            "line": 19,
+            "text": "        }"
+          },
+          {
+            "line": 20,
+            "text": "        // A selected chart is the visible root. The Tabs example still owns"
+          },
+          {
+            "line": 21,
+            "text": "        // the multi-chart composition; selecting Radar must not open Bar."
+          },
+          {
+            "line": 22,
+            "text": "        let chartRoots = [\"BarChart\": \"bar\", \"LineChart\": \"line\","
+          },
+          {
+            "line": 23,
+            "text": "                          \"RadarChart\": \"radar\", \"RadialChart\": \"radial\"]"
+          },
+          {
+            "line": 24,
+            "text": "        guard let root = chartRoots[component] else { return example }"
+          },
+          {
+            "line": 25,
+            "text": "        return .init(id: example.id, components: [component], program: chartProgram(root: root))"
+          },
+          {
+            "line": 26,
+            "text": "    }"
+          },
+          {
+            "line": 27,
+            "text": ""
+          },
+          {
+            "line": 28,
+            "text": "    // Signatures come from the bundled original-prompt and the original native"
+          },
+          {
+            "line": 29,
+            "text": "    // selection/Boolean fixtures. All data is explicitly local demonstration data."
+          },
+          {
+            "line": 30,
+            "text": "    static let all: [Self] = ["
+          },
+          {
+            "line": 31,
+            "text": "        .init(id: \"form\", components: [\"Form\", \"FormControl\", \"Input\", \"TextArea\", \"Select\", \"SelectItem\", \"Slider\"], program: \"\"\""
+          },
+          {
+            "line": 32,
+            "text": "        $name = \"Example · דוגמה\""
+          },
+          {
+            "line": 33,
+            "text": "        $notes = \"\""
+          },
+          {
+            "line": 62,
+            "text": "        switches = SwitchGroup(\"switches\", [sfirst, ssecond], \"clear\", $switches)"
+          },
+          {
+            "line": 63,
+            "text": "        submit = Button(\"Use local values · שימוש בערכים\", @ToAssistant(\"Local Boolean example\", {example: \"booleans\", checks: $checks, switches: $switches}))"
+          },
+          {
+            "line": 64,
+            "text": "        root = Stack([checks, switches, Buttons([submit])])"
+          },
+          {
+            "line": 65,
+            "text": "        \"\"\"),"
+          },
+          {
+            "line": 66,
+            "text": "        .init(id: \"charts\", components: [\"BarChart\", \"LineChart\", \"RadarChart\", \"RadialChart\", \"Series\", \"Tabs\", \"TabItem\"],"
+          },
+          {
+            "line": 67,
+            "text": "            program: chartProgram(root: \"tabs\")),"
+          },
+          {
+            "line": 68,
+            "text": "        .init(id: \"collections\", components: [\"Card\", \"CardHeader\", \"Table\", \"Col\", \"Carousel\", \"TextContent\", \"Stack\", \"Button\", \"Buttons\"], program: \"\"\""
+          },
+          {
+            "line": 69,
+            "text": "        table = Table([Col(\"Example · דוגמה\", [\"First · ראשון\", \"Second · שני\"]), Col(\"Value · ערך\", [10, 20], \"number\")])"
+          },
+          {
+            "line": 70,
+            "text": "        first = CardHeader(\"First · ראשון\", \"Local example · דוגמה מקומית\")"
+          },
+          {
+            "line": 71,
+            "text": "        second = CardHeader(\"Second · שני\", \"Local example · דוגמה מקומית\")"
+          },
+          {
+            "line": 72,
+            "text": "        firstText = TextContent(\"Editable local source · מקור מקומי ניתן לעריכה\")"
+          },
+          {
+            "line": 73,
+            "text": "        secondText = TextContent(\"Original native components · רכיבים מקוריים\")"
+          },
+          {
+            "line": 74,
+            "text": "        cards = Carousel([[first, firstText], [second, secondText]], \"card\")"
+          },
+          {
+            "line": 75,
+            "text": "        submit = Button(\"Use local collection · שימוש באוסף\", @ToAssistant(\"Local collection example\", {example: \"collections\"}))"
+          },
+          {
+            "line": 76,
+            "text": "        root = Stack([Card([table]), cards, Buttons([submit])])"
+          },
+          {
+            "line": 77,
+            "text": "        \"\"\")"
+          },
+          {
+            "line": 78,
+            "text": "    ]"
+          },
+          {
+            "line": 79,
+            "text": ""
+          },
+          {
+            "line": 80,
+            "text": "    private static func chartProgram(root: String) -> String {"
+          },
+          {
+            "line": 81,
+            "text": "        \"\"\""
+          },
+          {
+            "line": 82,
+            "text": "        series = [Series(\"Example A · דוגמה א\", [10, 0, 5]), Series(\"Example B · דוגמה ב\", [2, 4, 6])]"
+          },
+          {
+            "line": 83,
+            "text": "        labels = [\"First · ראשון\", \"Second · שני\", \"Third · שלישי\"]"
+          },
+          {
+            "line": 84,
+            "text": "        bar = BarChart(labels, series, \"grouped\")"
+          },
+          {
+            "line": 85,
+            "text": "        line = LineChart(labels, series, \"linear\")"
+          },
+          {
+            "line": 86,
+            "text": "        radar = RadarChart(labels, series)"
+          },
+          {
+            "line": 87,
+            "text": "        radial = RadialChart(labels, [25, 50, 0])"
+          },
+          {
+            "line": 88,
+            "text": "        tabs = Tabs([TabItem(\"bar\", \"Bar · עמודות\", [bar]), TabItem(\"line\", \"Line · קו\", [line]), TabItem(\"radar\", \"Radar · מכ״ם\", [radar]), TabItem(\"radial\", \"Radial · מעגלי\", [radial])])"
+          },
+          {
+            "line": 89,
+            "text": "        submit = Button(\"Use local chart · שימוש בגרף\", @ToAssistant(\"Local chart example\", {example: \"charts\", values: [10, 0, 5]}))"
+          },
+          {
+            "line": 90,
+            "text": "        root = Stack([\\(root), Buttons([submit])])"
+          },
+          {
+            "line": 91,
+            "text": "        \"\"\""
+          },
+          {
+            "line": 92,
+            "text": "    }"
+          },
+          {
+            "line": 93,
+            "text": "}"
+          },
+          {
+            "line": 94,
+            "text": ""
+          },
+          {
+            "line": 95,
+            "text": "enum HanlinComponentPreviewError: LocalizedError {"
+          },
+          {
+            "line": 96,
+            "text": "    case unavailable"
+          },
+          {
+            "line": 97,
+            "text": "    var errorDescription: String? {"
+          },
+          {
+            "line": 156,
+            "text": ""
+          },
+          {
+            "line": 157,
+            "text": "@MainActor"
+          },
+          {
+            "line": 158,
+            "text": "struct HanlinComponentPreviewCatalogSection: View {"
+          },
+          {
+            "line": 159,
+            "text": "    let query: String"
+          },
+          {
+            "line": 160,
+            "text": "    let onUseComponent: (@MainActor (OpenUIComponentMetadata, HanlinComponentDefinition) -> Void)?"
+          },
+          {
+            "line": 161,
+            "text": "    let catalogs: [ComponentCatalogDescriptor]"
+          },
+          {
+            "line": 162,
+            "text": "    let loadError: String?"
+          },
+          {
+            "line": 163,
+            "text": ""
+          },
+          {
+            "line": 164,
+            "text": "    var body: some View {"
+          },
+          {
+            "line": 165,
+            "text": "        Group {"
+          },
+          {
+            "line": 166,
+            "text": "            if let loadError {"
+          },
+          {
+            "line": 167,
+            "text": "                Section { Text(loadError).foregroundStyle(.secondary) }"
+          },
+          {
+            "line": 168,
+            "text": "            }"
+          },
+          {
+            "line": 176,
+            "text": "                    Section {"
+          },
+          {
+            "line": 177,
+            "text": "                        ForEach(names, id: \\.self) { name in"
+          },
+          {
+            "line": 178,
+            "text": "                            NavigationLink {"
+          },
+          {
+            "line": 179,
+            "text": "                                HanlinComponentPreviewDetail(catalog: catalog, component: name,"
+          },
+          {
+            "line": 180,
+            "text": "                                    onUseComponent: onUseComponent)"
+          },
+          {
+            "line": 181,
+            "text": "                            } label: {"
+          },
+          {
+            "line": 182,
+            "text": "                                HStack {"
+          },
+          {
+            "line": 183,
+            "text": "                                    Text(verbatim: name)"
+          },
+          {
+            "line": 184,
+            "text": "                                    Spacer()"
+          },
+          {
+            "line": 185,
+            "text": "                                    if HanlinComponentPreviewExample.example(for: name) == nil {"
+          },
+          {
+            "line": 186,
+            "text": "                                        catalogText(\"Preview unavailable\")"
+          },
+          {
+            "line": 187,
+            "text": "                                            .font(HanlinTypography.caption)"
+          },
+          {
+            "line": 188,
+            "text": "                                            .foregroundStyle(.secondary)"
+          },
+          {
+            "line": 204,
+            "text": "@MainActor"
+          },
+          {
+            "line": 205,
+            "text": "private struct HanlinComponentPreviewDetail: View {"
+          },
+          {
+            "line": 206,
+            "text": "    let catalog: ComponentCatalogDescriptor"
+          },
+          {
+            "line": 207,
+            "text": "    let component: String"
+          },
+          {
+            "line": 208,
+            "text": "    let onUseComponent: (@MainActor (OpenUIComponentMetadata, HanlinComponentDefinition) -> Void)?"
+          },
+          {
+            "line": 209,
+            "text": "    @State private var source = \"\""
+          },
+          {
+            "line": 210,
+            "text": "    @State private var session: HanlinComponentPreviewSession?"
+          },
+          {
+            "line": 211,
+            "text": "    @State private var loadError: String?"
+          },
+          {
+            "line": 212,
+            "text": "    @State private var metadata: OpenUIComponentMetadata?"
+          },
+          {
+            "line": 213,
+            "text": "    @State private var metadataLoaded = false"
+          },
+          {
+            "line": 214,
+            "text": ""
+          },
+          {
+            "line": 215,
+            "text": "    private var example: HanlinComponentPreviewExample? {"
+          },
+          {
+            "line": 216,
+            "text": "        HanlinComponentPreviewExample.example(for: component)"
+          },
+          {
+            "line": 289,
+            "text": "    }"
+          },
+          {
+            "line": 290,
+            "text": ""
+          },
+          {
+            "line": 291,
+            "text": "    private var componentDetails: some View {"
+          },
+          {
+            "line": 292,
+            "text": "        DisclosureGroup {"
+          },
+          {
+            "line": 293,
+            "text": "            if let metadata, let definition = metadata.definition(named: component) {"
+          },
+          {
+            "line": 294,
+            "text": "                if metadata.childOnlyComponentNames.contains(component) {"
+          },
+          {
+            "line": 295,
+            "text": "                    catalogText(\"This option is rendered inside its original parent control.\")"
+          },
+          {
+            "line": 296,
+            "text": "                        .font(HanlinTypography.caption).foregroundStyle(.secondary)"
+          },
+          {
+            "line": 297,
+            "text": "                }"
+          },
+          {
+            "line": 298,
+            "text": "                code(HanlinComponentPreviewSession.json(definition))"
+          },
+          {
+            "line": 299,
+            "text": "                    .accessibilityIdentifier(\"hanlin-catalog-component-metadata\")"
+          },
+          {
+            "line": 300,
+            "text": "                catalogText(\"Descriptive properties. The original renderer validates inputs and actions.\")"
+          },
+          {
+            "line": 301,
+            "text": "                    .font(HanlinTypography.caption).foregroundStyle(.secondary)"
+          },
+          {
+            "line": 302,
+            "text": "                if let onUseComponent, metadata.catalog == catalog.reference {"
+          },
+          {
+            "line": 303,
+            "text": "                    Button {"
+          },
+          {
+            "line": 304,
+            "text": "                        // Re-read the current loaded metadata at activation."
+          },
+          {
+            "line": 305,
+            "text": "                        // A previous detail's selection is never a fallback."
+          },
+          {
+            "line": 306,
+            "text": "                        guard let currentMetadata = self.metadata,"
+          },
+          {
+            "line": 307,
+            "text": "                              currentMetadata.catalog == catalog.reference,"
+          },
+          {
+            "line": 308,
+            "text": "                              let selectedDefinition = currentMetadata.definition(named: component) else { return }"
+          },
+          {
+            "line": 309,
+            "text": "                        onUseComponent(currentMetadata, selectedDefinition)"
+          },
+          {
+            "line": 310,
+            "text": "                    } label: {"
+          },
+          {
+            "line": 311,
+            "text": "                        Label {"
+          },
+          {
+            "line": 312,
+            "text": "                            catalogText(\"Use as design reference\")"
+          },
+          {
+            "line": 313,
+            "text": "                                .fixedSize(horizontal: false, vertical: true)"
+          },
+          {
+            "line": 314,
+            "text": "                        } icon: {"
+          },
+          {
+            "line": 315,
+            "text": "                            Image(systemName: \"doc.badge.plus\")"
+          },
+          {
+            "line": 316,
+            "text": "                        }"
+          },
+          {
+            "line": 317,
+            "text": "                        .frame(minHeight: HanlinControlMetrics.minimumHitTarget)"
+          }
+        ],
+        "readScope": "ONLY_RECORDED_LINES",
+        "fullFileHashRecorded": true
+      },
+      {
+        "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+        "bytes": 88648,
+        "sha256": "1e496b17b7d962c7187d0e52223a330c2d499c92b32c089dff26d53f2c5bd19d",
+        "lines": [
+          {
+            "line": 23,
+            "text": "    let catalogID: String"
+          },
+          {
+            "line": 24,
+            "text": "    let catalogVersion: Int"
+          },
+          {
+            "line": 25,
+            "text": "    let sourcePackages: [String: String]"
+          },
+          {
+            "line": 26,
+            "text": "    let resourceSHA256: [String: String]"
+          },
+          {
+            "line": 27,
+            "text": "    let requiresParent: Bool"
+          },
+          {
+            "line": 28,
+            "text": "    let definitionJSON: String"
+          },
+          {
+            "line": 29,
+            "text": ""
+          },
+          {
+            "line": 30,
+            "text": "    enum Failure: LocalizedError, Sendable {"
+          },
+          {
+            "line": 31,
+            "text": "        case unavailable"
+          },
+          {
+            "line": 32,
+            "text": "        nonisolated var errorDescription: String? {"
+          },
+          {
+            "line": 33,
+            "text": "            studioText(\"The design reference could not be restored. Remove it or choose it again.\")"
+          },
+          {
+            "line": 34,
+            "text": "        }"
+          },
+          {
+            "line": 35,
+            "text": "    }"
+          },
+          {
+            "line": 36,
+            "text": ""
+          },
+          {
+            "line": 96,
+            "text": ""
+          },
+          {
+            "line": 97,
+            "text": "    private func validate() throws {"
+          },
+          {
+            "line": 98,
+            "text": "        let mapping: DefinitionIdentity.Mapping"
+          },
+          {
+            "line": 99,
+            "text": "        do {"
+          },
+          {
+            "line": 100,
+            "text": "            mapping = try JSONDecoder().decode(DefinitionIdentity.self, from: Data(definitionJSON.utf8)).mapping"
+          },
+          {
+            "line": 101,
+            "text": "        } catch {"
+          },
+          {
+            "line": 102,
+            "text": "            throw Failure.unavailable"
+          },
+          {
+            "line": 103,
+            "text": "        }"
+          },
+          {
+            "line": 104,
+            "text": "        guard schemaVersion == 1, catalogVersion > 0,"
+          },
+          {
+            "line": 105,
+            "text": "              !componentName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,"
+          },
+          {
+            "line": 106,
+            "text": "              !catalogID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,"
+          },
+          {
+            "line": 107,
+            "text": "              !sourcePackages.isEmpty,"
+          },
+          {
+            "line": 108,
+            "text": "              sourcePackages.allSatisfy({ !$0.key.isEmpty && !$0.value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }),"
+          },
+          {
+            "line": 193,
+            "text": "        } message: { Text(referenceError ?? \"\") }"
+          },
+          {
+            "line": 194,
+            "text": "    }"
+          },
+          {
+            "line": 195,
+            "text": ""
+          },
+          {
+            "line": 196,
+            "text": "    private var componentCatalog: some View {"
+          },
+          {
+            "line": 197,
+            "text": "        HanlinComponentCatalogView(onUseComponent: { metadata, definition in"
+          },
+          {
+            "line": 198,
+            "text": "            do {"
+          },
+          {
+            "line": 199,
+            "text": "                // The callback belongs to the original gallery and carries"
+          },
+          {
+            "line": 200,
+            "text": "                // only its bundled metadata, never edited preview source/state."
+          },
+          {
+            "line": 201,
+            "text": "                guard metadata.schemaVersion == 1,"
+          },
+          {
+            "line": 202,
+            "text": "                      definition.mapping.format == .openUI,"
+          },
+          {
+            "line": 203,
+            "text": "                      definition.mapping.catalog == metadata.catalog,"
+          },
+          {
+            "line": 204,
+            "text": "                      metadata.definition(named: definition.mapping.typeName) == definition else {"
+          },
+          {
+            "line": 205,
+            "text": "                    throw MiniAppsStudioDesignReference.Failure.unavailable"
+          },
+          {
+            "line": 206,
+            "text": "                }"
+          },
+          {
+            "line": 207,
+            "text": "                let encoder = JSONEncoder()"
+          },
+          {
+            "line": 208,
+            "text": "                encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]"
+          },
+          {
+            "line": 209,
+            "text": "                let reference = MiniAppsStudioDesignReference("
+          },
+          {
+            "line": 210,
+            "text": "                    schemaVersion: 1, id: UUID(),"
+          },
+          {
+            "line": 211,
+            "text": "                    componentName: definition.mapping.typeName,"
+          },
+          {
+            "line": 212,
+            "text": "                    catalogID: metadata.catalog.id, catalogVersion: metadata.catalog.version,"
+          },
+          {
+            "line": 213,
+            "text": "                    sourcePackages: metadata.sourcePackages, resourceSHA256: metadata.resourceSHA256,"
+          },
+          {
+            "line": 214,
+            "text": "                    requiresParent: metadata.childOnlyComponentNames.contains(definition.mapping.typeName),"
+          },
+          {
+            "line": 215,
+            "text": "                    definitionJSON: String(decoding: try encoder.encode(definition), as: UTF8.self))"
+          },
+          {
+            "line": 216,
+            "text": "                _ = try reference.encoded()"
+          },
+          {
+            "line": 217,
+            "text": "                creationReference = reference"
+          },
+          {
+            "line": 218,
+            "text": "            } catch {"
+          },
+          {
+            "line": 219,
+            "text": "                referenceError = error.localizedDescription"
+          },
+          {
+            "line": 220,
+            "text": "            }"
+          },
+          {
+            "line": 221,
+            "text": "        })"
+          },
+          {
+            "line": 222,
+            "text": "    }"
+          },
+          {
+            "line": 223,
+            "text": "}"
+          },
+          {
+            "line": 413,
+            "text": "                           value: reference.catalogID + \"@\" + String(reference.catalogVersion))"
+          },
+          {
+            "line": 414,
+            "text": "                .accessibilityIdentifier(\"miniapps-creation-reference-catalog\")"
+          },
+          {
+            "line": 415,
+            "text": "            Text(studioText(\"The component guides the design. Hanlin AI will use the selected engine's SDK.\"))"
+          },
+          {
+            "line": 416,
+            "text": "                .font(.caption).foregroundStyle(.secondary)"
+          },
+          {
+            "line": 417,
+            "text": "            if reference.requiresParent {"
+          },
+          {
+            "line": 418,
+            "text": "                Text(studioText(\"This component belongs inside its original parent control.\"))"
+          },
+          {
+            "line": 419,
+            "text": "                    .font(.caption).foregroundStyle(.secondary)"
+          },
+          {
+            "line": 420,
+            "text": "            }"
+          },
+          {
+            "line": 421,
+            "text": "            DisclosureGroup(studioText(\"Source information\")) {"
+          },
+          {
+            "line": 422,
+            "text": "                ForEach(reference.sourcePackages.keys.sorted(), id: \\.self) { package in"
+          },
+          {
+            "line": 423,
+            "text": "                    LabeledContent(package, value: reference.sourcePackages[package] ?? \"\")"
+          },
+          {
+            "line": 424,
+            "text": "                }"
+          },
+          {
+            "line": 425,
+            "text": "                Text(reference.definitionJSON).font(.caption.monospaced()).textSelection(.enabled)"
+          },
+          {
+            "line": 426,
+            "text": "                ForEach(reference.resourceSHA256.keys.sorted(), id: \\.self) { resource in"
+          },
+          {
+            "line": 427,
+            "text": "                    VStack(alignment: .leading) {"
+          },
+          {
+            "line": 428,
+            "text": "                        Text(verbatim: resource)"
+          },
+          {
+            "line": 429,
+            "text": "                        Text(verbatim: reference.resourceSHA256[resource] ?? \"\")"
+          },
+          {
+            "line": 430,
+            "text": "                            .font(.caption.monospaced()).textSelection(.enabled)"
+          },
+          {
+            "line": 431,
+            "text": "                    }"
+          },
+          {
+            "line": 432,
+            "text": "                }"
+          },
+          {
+            "line": 433,
+            "text": "            }"
+          }
+        ],
+        "readScope": "ONLY_RECORDED_LINES",
+        "fullFileHashRecorded": true
+      }
+    ]
+  },
+  "operationalSourcePrefix": "import CryptoKit\nimport Foundation\nimport HanlinPlatformContracts\nimport HanlinPresentationKit\n\n/// An on-demand description of the original bundled renderer. This value does\n/// not register a catalog, change persisted profiles, validate wire programs,\n/// install an implementation or grant permission to execute an action.\npublic struct OpenUIComponentMetadata: Encodable, Hashable, Sendable {\n    public let schemaVersion: Int\n    public let catalog: PresentationReference\n    public let sourcePackages: [String: String]\n    public let resourceSHA256: [String: String]\n    public let definitions: [HanlinComponentDefinition]\n    /// These option nodes are rendered through their original parent controls,\n    /// not as standalone cards. Context only; the original protocol admits topology.\n    public let childOnlyComponentNames: [String]\n    /// A missing definition is explicit; a catalog name alone is not a claim\n    /// that its metadata or every renderer variant has been reviewed.\n    public let unavailableComponentNames: [String]\n\n    public func definition(named typeName: String) -> HanlinComponentDefinition? {\n        definitions.first { $0.mapping.typeName == typeName }\n    }\n}\n\n/// Only immutable bundled descriptions are cached. This is not a form or\n/// conversation store. Unknown catalog references cannot grow the cache.\nactor OpenUIComponentMetadataBundleCache {\n    static let shared = OpenUIComponentMetadataBundleCache()\n    private var requests: [PresentationReference: Task<OpenUIComponentMetadata?, any Error>] = [:]\n\n    func metadata(for reference: PresentationReference) async throws -> OpenUIComponentMetadata? {\n        guard reference == .init(\"openui.original\", version: 1)\n                || reference == .init(\"hanlin.torah\", version: 1) else { return nil }\n        if let request = requests[reference] { return try await request.value }\n        // Resource reads and SHA-256 of the bundled interpreter must not block\n        // the main actor when a native catalogue detail first appears.\n        let request = Task.detached(priority: .utility) {\n            guard let directory = OpenUICatalogs.resourceDirectory else { throw CocoaError(.fileNoSuchFile) }\n            return try OpenUIComponentMetadataSource.load(catalog: reference, resourceDirectory: directory)\n        }\n        requests[reference] = request\n        do { return try await request.value }\n        catch {\n            requests[reference] = nil\n            throw error\n        }\n    }\n}\n\n/// These descriptions follow the original wire property names after binding\n/// resolution. Runtime-only currentValue/validationError projections are not a\n/// second public schema. The original parser, form store and action planner\n/// remain authoritative, including rules, aggregate values and child topology.\nenum OpenUIComponentMetadataSource {\n    private struct Manifest: Decodable {\n        struct Catalog: Decodable {\n            let id: String\n            let version: Int\n            let components: [String]\n        }\n        let original: Catalog\n        let torah: Catalog\n        let native: [String]\n        let packages: [String: String]\n    }\n\n    // Each entry is one authenticated original build, never independent file\n    // allowlists. Successors retain the same component schemas and prompts.\n    // Older bundled consumers remain valid.\n    private static let reviewedResourceTuples: [[String: String]] = [\n        [\n            \"catalog-manifest.json\": \"96e45bc8bbcef66e46acaf96afc516545001cca4250d5f3d2c06b1ea5ab92b5d\",\n            \"original-prompt.txt\": \"8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678\",\n            \"torah-prompt.txt\": \"f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781\",\n            \"bridge.js\": \"0648b7da23b307d60a6c8e7d4836af0ca732dd9c37264bc9f7939eafe33ea59f\"\n        ],\n        [\n            \"catalog-manifest.json\": \"702df002d69ae1bdae1d2f96df6a49dcfc7ac14bec500d8cba5e4346e7bf5156\",\n            \"original-prompt.txt\": \"8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678\",\n            \"torah-prompt.txt\": \"f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781\",\n            \"bridge.js\": \"af79240479c3af2d89027f542df77b0a3926dbff78f64613558fd3cff2979073\"\n        ],\n        [\n            \"catalog-manifest.json\": \"f06fdf5ce0e873fe092272bd0fd10e97f4638d236b49966c8a326ec863b89b30\",\n            \"original-prompt.txt\": \"8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678\",\n            \"torah-prompt.txt\": \"f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781\",\n            \"bridge.js\": \"f1bc06127ba28fca8d9800a70635b0edc0716ad62b1f9786849818d3d1cdb4c9\"\n        ],\n        [\n            \"catalog-manifest.json\": \"5885a97a3f91d88b9b5047b5662f1108103597885ab10ea9475f6f7b1033940c\",\n            \"original-prompt.txt\": \"8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678\",\n            \"torah-prompt.txt\": \"f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781\",\n            \"bridge.js\": \"9622f65f3a02e63780fd8bf17758a194d12d1ac33d94cce5005f4fda7f413510\"\n        ]\n    ]\n\n    /// The manifest, selected catalog's prompt and interpreter must come from\n    /// the same reviewed build. Incomplete or mixed receipts are unavailable.\n    static func isReviewedResourceTuple(_ hashes: [String: String]) -> Bool {\n        guard hashes.count == 3, hashes[\"catalog-manifest.json\"] != nil,\n              hashes[\"bridge.js\"] != nil,\n              hashes[\"original-prompt.txt\"] != nil || hashes[\"torah-prompt.txt\"] != nil else {\n            return false\n        }\n        return reviewedResourceTuples.contains { tuple in\n            hashes.allSatisfy { tuple[$0.key] == $0.value }\n        }\n    }\n\n    static func load(\n        catalog reference: PresentationReference, resourceDirectory: URL\n    ) throws -> OpenUIComponentMetadata? {\n        let manifestData = try Data(contentsOf: resourceDirectory.appending(path: \"catalog-manifest.json\"))\n        let manifest = try JSONDecoder().decode(Manifest.self, from: manifestData)\n        let catalog: Manifest.Catalog\n        let prompt: String\n        if reference == .init(manifest.original.id, version: manifest.original.version) {\n            catalog = manifest.original\n            prompt = \"original-prompt.txt\"\n        } else if reference == .init(manifest.torah.id, version: manifest.torah.version) {\n            catalog = manifest.torah\n            prompt = \"torah-prompt.txt\"\n        } else {\n            return nil\n        }\n\n        // A future asset or catalog version needs its own reviewed mapping.\n        // Never attach these descriptions to a different bundled interpreter.\n        var hashes = [\"catalog-manifest.json\": digest(manifestData)]\n        for resource in [prompt, \"bridge.js\"] {\n            hashes[resource] = digest(try Data(contentsOf: resourceDirectory.appending(path: resource)))\n        }\n        guard isReviewedResourceTuple(hashes) else { return nil }\n\n        let available = Set(catalog.components).intersection(manifest.native)\n        let definitions = definitions(catalog: reference).filter { available.contains($0.mapping.typeName) }\n        for definition in definitions { try definition.validateMetadata() }\n        return .init(\n            schemaVersion: 1, catalog: reference,\n            sourcePackages: manifest.packages, resourceSHA256: hashes,\n            definitions: definitions,\n            childOnlyComponentNames: [\"CheckBoxItem\", \"Col\", \"RadioItem\", \"SelectItem\", \"Series\", \"SwitchItem\", \"TabItem\"]\n                .filter { name in definitions.contains { $0.mapping.typeName == name } }.sorted(),\n            unavailableComponentNames: catalog.components.filter { name in\n                !definitions.contains { $0.mapping.typeName == name }\n            }.sorted()\n        )\n    }\n\n    private static func digest(_ data: Data) -> String {\n        SHA256.hash(data: data).map { String(format: \"%02x\", $0) }.joined()\n    }\n\n    private static let string: HanlinValueSchema = .string(minLength: nil, maxLength: nil, pattern: nil)\n    private static let number: HanlinValueSchema = .number(minimum: nil, maximum: nil)\n    private static let rules: HanlinValueSchema = .object(\n        properties: [\n            \"required\": .boolean, \"email\": .boolean, \"url\": .boolean, \"numeric\": .boolean,\n            \"min\": number, \"max\": number, \"minLength\": number, \"maxLength\": number,\n            \"pattern\": string\n        ], required: [], additionalProperties: false\n    )\n\n    private static func optional(_ schema: HanlinValueSchema) -> HanlinValueSchema {\n        .oneOf([schema, .null])\n    }\n\n    private static func values(_ strings: [String]) -> HanlinValueSchema {\n        .enumeration(strings.map(HanlinValue.string))\n    }\n\n    private static func array(_ schema: HanlinValueSchema) -> HanlinValueSchema {\n        .array(items: schema, minItems: nil, maxItems: nil)\n    }\n\n    private static func definitions(catalog: PresentationReference) -> [HanlinComponentDefinition] {\n        let fieldBinding = HanlinComponentBindingDefinition(\n            property: \"value\", access: .readWrite, fieldIdentityProperty: \"name\"\n        )\n        let textValue = optional(string)\n        let numericValues = optional(array(number))\n        // HanlinValueSchema can describe the aggregate object shape, but does\n        // not have typed additionalProperties. The original Boolean-group\n        // schema still owns each declared key's Boolean value and defaults.\n        let aggregate = optional(HanlinValueSchema.object(\n            properties: [:], required: [], additionalProperties: true\n        ))\n        let commonField: [String: HanlinValueSchema] = [\n            \"name\": string, \"rules\": optional(rules), \"value\": textValue\n        ]\n\n        func fieldProperties(_ extras: [String: HanlinValueSchema]) -> [String: HanlinValueSchema] {\n            commonField.merging(extras) { _, new in new }\n        }\n\n        func definition(\n            _ name: String, semanticID: String,\n            properties: [String: HanlinValueSchema],\n            required: Set<String> = [],\n            examples: [String: PresentationValue] = [:],\n            bindings: [HanlinComponentBindingDefinition] = [],\n            actions: [HanlinComponentActionDefinition] = [],\n            children: [HanlinComponentChildSlotDefinition] = [],\n            label: HanlinComponentAccessibilityRequirements.LabelSource = .hostProvided,\n            value: String? = nil, interactive: Bool = false\n        ) -> HanlinComponentDefinition {\n            .init(\n                reference: .init(semanticID, version: 1),\n                mapping: .init(format: .openUI, catalog: catalog, typeName: name),\n                usage: .responseContent,\n                resolvedPropertySchema: .object(\n                    properties: properties, required: required, additionalProperties: false\n                ),\n                exampleProperties: examples, bindings: bindings, actions: actions, childSlots: children,\n                requirements: .init(\n                    platforms: [.iOS, .macOS], renderTargets: [.swiftui, .react],\n                    width: .containerWidth,\n                    minimumHitTargetPoints: interactive ? 44 : nil,\n                    accessibility: .init(\n                        labelSource: label, valueProperty: value,\n                        requiredBehaviors: [.dynamicType, .rightToLeft, .reduceMotion, .reduceTransparency]\n                    )\n                )\n            )\n        }\n\n        return [\n            // Original 0.18.9 radial data uses two arrays, without child nodes.\n            // Legend and data visibility remain local to the renderer.\n            definition(\"RadialChart\", semanticID: \"hanlin.component.radial-chart\",\n                properties: [\"labels\": array(string), \"values\": array(number)],\n                required: [\"labels\", \"values\"],\n                examples: [\"labels\": .array([.string(\"First\"), .string(\"Second\"), .string(\"Third\")]),\n                    \"values\": .array([.number(25), .number(50), .number(0)])],\n                interactive: true),\n"
+}

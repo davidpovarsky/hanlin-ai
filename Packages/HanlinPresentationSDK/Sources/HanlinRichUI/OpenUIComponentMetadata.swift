@@ -227,6 +227,14 @@ enum OpenUIComponentMetadataSource {
         }
 
         return [
+            // Original 0.18.9 radial data uses two arrays, without child nodes.
+            // Legend and data visibility remain local to the renderer.
+            definition("RadialChart", semanticID: "hanlin.component.radial-chart",
+                properties: ["labels": array(string), "values": array(number)],
+                required: ["labels", "values"],
+                examples: ["labels": .array([.string("First"), .string("Second"), .string("Third")]),
+                    "values": .array([.number(25), .number(50), .number(0)])],
+                interactive: true),
             // Original 0.18.9 chart data uses a child-only Series list.
             // Legend choices and data fallback remain local to the renderer.
             definition("RadarChart", semanticID: "hanlin.component.radar-chart",

@@ -185,7 +185,7 @@ struct OpenUIComponentMetadataTests {
             "Input", "TextArea", "Select", "SelectItem", "Slider", "Button", "Buttons",
             "Form", "FormControl", "Label", "CheckBoxGroup", "CheckBoxItem",
             "SwitchGroup", "SwitchItem", "RadioGroup", "RadioItem", "Tabs", "TabItem", "Table", "Col",
-            "RadarChart", "Series"
+            "RadarChart", "Series", "RadialChart"
         ])
         let tabs = try #require(metadata.definition(named: "Tabs"))
         let item = try #require(metadata.definition(named: "TabItem"))
@@ -404,6 +404,52 @@ struct OpenUIComponentMetadataTests {
         #expect(!additionalProperties)
         #expect(restored.bindings.isEmpty)
         #expect(restored.actions.isEmpty)
+    }
+
+    @Test(arguments: ["original", "torah"])
+    func radialMetadataPreservesOriginalArraysAndLocalStateBoundaries(_ key: String) async throws {
+        let catalog = try key == "torah" ? OpenUICatalogs.torah() : OpenUICatalogs.original()
+        let metadata = try await requiredMetadata(catalog.reference)
+        let radial = try #require(metadata.definition(named: "RadialChart"))
+        #expect(radial.reference == .init("hanlin.component.radial-chart"))
+
+        let string: HanlinValueSchema = .string(minLength: nil, maxLength: nil, pattern: nil)
+        let number: HanlinValueSchema = .number(minimum: nil, maximum: nil)
+        #expect(radial.resolvedPropertySchema == .object(
+            properties: [
+                "labels": .array(items: string, minItems: nil, maxItems: nil),
+                "values": .array(items: number, minItems: nil, maxItems: nil)
+            ], required: ["labels", "values"], additionalProperties: false
+        ))
+        #expect(radial.childSlots.isEmpty)
+        #expect(radial.bindings.isEmpty)
+        #expect(radial.actions.isEmpty)
+        #expect(radial.requirements.accessibility.labelSource == .hostProvided)
+        #expect(radial.requirements.accessibility.valueProperty == nil)
+        #expect(radial.requirements.minimumHitTargetPoints == 44)
+        #expect(radial.mapping.catalog == catalog.reference)
+        #expect(!metadata.childOnlyComponentNames.contains("RadialChart"))
+        #expect(!metadata.unavailableComponentNames.contains("RadialChart"))
+
+        // Metadata preserves supplied numbers and array lengths. Plot eligibility
+        // and complete-data fallback remain with the original renderer.
+        let data: [String: PresentationValue] = [
+            "labels": .array([.string("First"), .string("Second")]),
+            "values": .array([.number(-5), .number(0), .number(1e20)])
+        ]
+        let example = HanlinComponentDefinition(
+            reference: radial.reference, mapping: radial.mapping, usage: radial.usage,
+            resolvedPropertySchema: radial.resolvedPropertySchema,
+            exampleProperties: data, bindings: radial.bindings, actions: radial.actions,
+            childSlots: radial.childSlots, requirements: radial.requirements
+        )
+        try radial.validateMetadata()
+        try example.validateMetadata()
+        let restored = try JSONDecoder().decode(
+            HanlinComponentDefinition.self, from: JSONEncoder().encode(example)
+        )
+        #expect(restored == example)
+        #expect(restored.exampleProperties == data)
     }
 
 }

@@ -1,0 +1,11 @@
+{
+  "kind": "REVIEWER_CHILD_LIST_SELECTOR_CORRECTION",
+  "originalCheck": "Full source reversal already proved preservation, but the supplemental displayed selector chose the public property declaration rather than the assignment. This addendum selects only the quoted literal assignment.",
+  "originalRawRetained": true,
+  "sourceBytesChanged": false,
+  "candidateExecuted": false,
+  "originalAssignment": "childOnlyComponentNames: [\"CheckBoxItem\", \"Col\", \"RadioItem\", \"SelectItem\", \"Series\", \"SwitchItem\", \"TabItem\"]",
+  "candidateAssignment": "childOnlyComponentNames: [\"CheckBoxItem\", \"Col\", \"RadioItem\", \"SelectItem\", \"Series\", \"SwitchItem\", \"TabItem\"]",
+  "assignmentSHA256": "8c10f642fc2afafbbe538a630e2c2a38410a94eaa46bbc5906ca13c174b0f53f",
+  "equal": true
+}

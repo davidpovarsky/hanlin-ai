@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "base": "1ce285f3b9e18c9387588aba888b5ca21c0882d2",
+  "branch": "hanlin/radial-metadata-20261209-3be487f3",
+  "frozenManifestSHA256": "b1155ee7c634e63bec8f4b0f9e67e4656920791a9df0ac84ed79dad03751530d",
+  "peerReviewSHA256": "c3b452c8e650fc67bc5cd5aa0ea2765a9dc0e946dabae5cd4d1369ea9a9eb742",
+  "entries": [
+    {
+      "role": "existingProduct",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/source/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "destination": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "action": "Verified existing working source; no product write",
+      "gitMode": "100644",
+      "bytes": 21216,
+      "sha256": "b13ee23abe995f2b797742a8a90039913bebe2599da337ebb224d882f327f530",
+      "physicalMode": "0664"
+    },
+    {
+      "role": "existingProduct",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "destination": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "action": "Verified existing working source; no product write",
+      "gitMode": "100644",
+      "bytes": 26041,
+      "sha256": "4198a1725b03cf75e9a3691323d9452e410b6159e472c530bb41d22dd771c311",
+      "physicalMode": "0664"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/EDIT-OPERATIONS.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/EDIT-OPERATIONS.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 4133,
+      "sha256": "c3e1ef9454af19f0b377fe0d382ee9a7dd9ed903ebdf36a15cbe9336c78c0bb1",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/PLAN.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/PLAN.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 3628,
+      "sha256": "dca7ff4ffffabace0b4deaa92a8d3d37172087b20c4fb21935b68bb6e209aaf6",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/PRODUCT.patch",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/PRODUCT.patch",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 5132,
+      "sha256": "b7675edf321d036f895d7e9029b959165c0ee892f584460d03b7acb324959c4a",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/README.md",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/README.md",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 3772,
+      "sha256": "4bb8edf480481e432b42a8af35adcaf01a11834fed83b4e5e0e84fbfd680e54d",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/SOURCE-CHECKS-ATTEMPT01.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/SOURCE-CHECKS-ATTEMPT01.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 2424,
+      "sha256": "a819af682b8e4ed09f1547e5190903af16e68c30978dd7806470806a74481673",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/SOURCE-CHECKS.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/SOURCE-CHECKS.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 3811,
+      "sha256": "42db1fcee56e5eb31f3e0aa906a224303304f07c3c458160a198e85d6b757649",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/TEST-LEDGER.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/TEST-LEDGER.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 2848,
+      "sha256": "74df943e865b964973e3bb6d7f9e0fa1d45a31138a0a724dfac426328d7499b5",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/WORKTREE-CREATION.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/WORKTREE-CREATION.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 626,
+      "sha256": "28a9db1abaef2b56fad35b1d49310e4675a22c6c8a184fdf37437ace2178054d",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/readset/AGENTS.md",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/readset/AGENTS.md",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 14136,
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/readset/MANIFEST.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/readset/MANIFEST.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 1990,
+      "sha256": "69a0a33121827b338db5eefdce71bc93aa386d82acc051c9bd36d0dfb4f3fe83",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/readset/PROVENANCE.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/readset/PROVENANCE.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 2553,
+      "sha256": "3ef64c6bd32b483c498cff0b361d80e84e3e7697fc77fb4f55e23906b24cc1e4",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/readset/ROOT-SCOPE.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/readset/ROOT-SCOPE.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 1225,
+      "sha256": "556575331d07bf203986b48c4a368505fd073c27db10406db7ce3d57e023c6dc",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/readset/inventory/AUTHORITY.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/readset/inventory/AUTHORITY.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 82644,
+      "sha256": "338bdee534f9bb9075cf4fe422a798dc5c4c9754160cee9c7e5747bf699c1536",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/readset/inventory/FINDING.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/readset/inventory/FINDING.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 18257,
+      "sha256": "086bde0fe45c4c25879238c49e55f5e3146fd76baf7d871760e0f8bfe1772e28",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/readset/inventory/SOURCE-READS.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/readset/inventory/SOURCE-READS.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 213483,
+      "sha256": "62e181dd44a4cc9a9ed72943edd56660e720da479b9496c58d2e892a6b9aae3d",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/readset/original/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/readset/original/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 20635,
+      "sha256": "0084331b033dbbefb4dd73943f92ee5bf27efc34222bfc0e8033a7a54155d649",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/readset/original/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/readset/original/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 23465,
+      "sha256": "6d485f552364a6b77ad5bd5cea6858c1ea9b36b8b10f550d8fc439429e3dede9",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/readset/upstream/package.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/readset/upstream/package.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 7842,
+      "sha256": "2c243c08ccdfeccab5fa89d2cafcf809e892ff3eaa2b509cac9d08084209fa18",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/readset/upstream/src/genui-lib/Charts/RadialChart.ts",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/readset/upstream/src/genui-lib/Charts/RadialChart.ts",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 1407,
+      "sha256": "d1e8330957f09123a4cf90db6a2e2f5d09b3a7e71381242e7bc903c84e750de6",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/source/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/source/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 21216,
+      "sha256": "b13ee23abe995f2b797742a8a90039913bebe2599da337ebb224d882f327f530",
+      "physicalMode": "0664"
+    },
+    {
+      "role": "frozenPayload",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 26041,
+      "sha256": "4198a1725b03cf75e9a3691323d9452e410b6159e472c530bb41d22dd771c311",
+      "physicalMode": "0664"
+    },
+    {
+      "role": "frozenManifest",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01/MANIFEST.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FrozenSource/MANIFEST.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 4357,
+      "sha256": "b1155ee7c634e63bec8f4b0f9e67e4656920791a9df0ac84ed79dad03751530d",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "frozenCustody",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/FROZEN-TRANSFER.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/FROZEN-TRANSFER.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 4828,
+      "sha256": "07bf911fa3312b4b82296cdd5aecb214b1ecba111f5d2cf2a4bbbf688c7e77b8",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "independentPeer",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-radial-metadata-source01/CHILD-LIST-ADDENDUM-RAW.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/Peer/CHILD-LIST-ADDENDUM-RAW.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 2610,
+      "sha256": "34a03738916af1295cae2d8a167a9b7cf38281238b5502f229a049c4e07d3754",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "independentPeer",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-radial-metadata-source01/CHILD-LIST-ADDENDUM.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/Peer/CHILD-LIST-ADDENDUM.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 796,
+      "sha256": "c370002f9dec154f14c0a739dbe42d84eb050a456fc2a5c1d2f5b5ad359c1f75",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "independentPeer",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-radial-metadata-source01/INDEPENDENT-CHECKS.py",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/Peer/INDEPENDENT-CHECKS.py",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 6246,
+      "sha256": "d7bdf942670782f96ebc8bbf54ddaffa2d4b49607e5767203115e6828b374e0b",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "independentPeer",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-radial-metadata-source01/INDEPENDENT-CHECKS01-RAW.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/Peer/INDEPENDENT-CHECKS01-RAW.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 9808,
+      "sha256": "a8b402cda6759f6f024ddafb8b8996030164c59714e509d6379df8d0f7fef836",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "independentPeer",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-radial-metadata-source01/INDEPENDENT-CHECKS01.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/Peer/INDEPENDENT-CHECKS01.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 4509,
+      "sha256": "e8ef25d6a882ff26499b9e4ced7092fe7c1df75641cc491ce978b778d621b40d",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "independentPeer",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-radial-metadata-source01/MANIFEST.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/Peer/MANIFEST.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 1337,
+      "sha256": "1b91a46640092b8c69c5b597fcf26ee7cf9fc9f93e2247ce7808e92ba68ea42b",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "independentPeer",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-radial-metadata-source01/READ-SCOPE.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/Peer/READ-SCOPE.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 61631,
+      "sha256": "eb09b195dfe03b52938ff7f5bbaa2a3e07f9beef734c5661771c8fe06226a1ab",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "independentPeer",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-radial-metadata-source01/REVIEW.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/Peer/REVIEW.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 6723,
+      "sha256": "c3b452c8e650fc67bc5cd5aa0ea2765a9dc0e946dabae5cd4d1369ea9a9eb742",
+      "physicalMode": "0644"
+    },
+    {
+      "role": "independentPeer",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-radial-metadata-source01/TRANSFER.json",
+      "destination": "Evidence/PresentationRadialMetadata-20261209/Peer/TRANSFER.json",
+      "action": "Byte-and-physical-mode exact copy",
+      "gitMode": "100644",
+      "bytes": 272,
+      "sha256": "1ed4484129f5ca217cda54b33bf0c4a91ea6e697ccf0ae03424aa48ddc0676d7",
+      "physicalMode": "0644"
+    }
+  ],
+  "newPublicationOnlyFiles": [
+    "Evidence/PresentationRadialMetadata-20261209/README.md",
+    "Evidence/PresentationRadialMetadata-20261209/SOURCE-COPY-MAP.json"
+  ],
+  "swiftMethods": 12,
+  "swiftAuthoredCases": 24,
+  "swiftStatus": "ALL_NOT_RUN",
+  "sourceModes": "0664 retained; Git100644"
+}
