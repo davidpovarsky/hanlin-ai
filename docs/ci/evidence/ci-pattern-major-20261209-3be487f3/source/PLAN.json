@@ -1,0 +1,69 @@
+{
+  "scope": "Source-only pattern-major traversal candidate; execution and performance qualification remain pending.",
+  "owner": "/root/presentation_sdk",
+  "reviewer": "/root/shortcuts_source",
+  "base": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3",
+  "branch": "fix/ci-pattern-major-20261209-3be487f3",
+  "productPaths": [
+    "Scripts/CI/plan_affected_validation.py",
+    "Scripts/CI/Tests/test_affected_validation.py"
+  ],
+  "authorization": {
+    "parent": "/root",
+    "sourceOnly": true,
+    "scope": "Only pattern-major helper, original file-major reconstruction, and append-only order/precedence/duplicate/unknown regressions. No test/planner run, commit, push, generator or Mac."
+  },
+  "actualBlocker": {
+    "resultPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-manual-validation-root-integration01/ci-plan01/RESULT.json",
+    "resultSHA256": "d3dae9862124bfe2c0795f87c2863e7a7cc194911ddde9c1ae5a3697a3a0af56",
+    "outcome": "FAILED_TIMEOUT_RETAINED",
+    "seconds": 60.00715067295823,
+    "childReturncode": -15,
+    "signals": [
+      "TERM"
+    ],
+    "noPlanProduced": true,
+    "independentClosurePath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-manual-validation-root-integration01/ci-plan01/POSTRUN-CUSTODY.json",
+    "independentClosureSHA256": "13e0134d94c0f79fb3bcfe89f3dad84b6620fb0f088b580abfacd219c8139c54",
+    "oldRawLogs": "Original empty stdout/stderr remain in the Root phase; not relabeled or rerun."
+  },
+  "design": {
+    "helper": "_matching_paths",
+    "helperBehavior": "Deduplicate raw path values in first-occurrence order, then process each original pattern across still-unmatched paths using the unchanged match_pattern. Remove a path only after its first match. Return membership only.",
+    "classification": "Precompute one membership set per original component and one no-impact set; reconstruct through the original outer changed_files loop and original component iteration.",
+    "preserved": [
+      "Original match_pattern bytes and imports",
+      "Original map bytes and all 125 test methods/five helpers",
+      "Original raw paths, input lists and component order",
+      "Duplicate reason appends and first-insertion file grouping",
+      "No-impact duplicate ordering",
+      "Component/manual/no-impact precedence and manual NOT_RUN metadata",
+      "Ordered unknown-path guard before full/exact/manual overrides",
+      "All subsequent group, output and reason logic",
+      "Whole evaluate_test_reuse and both matcher comprehensions",
+      "Original drivers, environment controls, caps and native separation"
+    ],
+    "cost": "Worst-case matching remains O(number of distinct raw paths × pattern slots). Helper scratch is linear in path count; component membership storage is bounded by components × distinct paths. No persistent cache or replacement matcher.",
+    "inference": "The installed pathlib default 128-entry pattern cache can be revisited by file-major traversal of 1,575 fallback slots. Pattern-major traversal improves locality by source reasoning only. No profiling, speedup, CPU, RSS or deadline-fit result is claimed.",
+    "limits": "Malformed reached empty patterns still raise and per-path matched prefixes skip later patterns. Configured current map entries are all nonempty strings. Tests cover original per-path short circuit and empty inputs; no candidate execution or general result parity claim has occurred."
+  },
+  "tests": {
+    "originalMethodCount": 125,
+    "appendedMethodCount": 5,
+    "candidateMethodCount": 130,
+    "newAuthoredScenarios": 13,
+    "status": "NOT_RUN on candidate source",
+    "historicalOriginal125": "Historical preceding source has 60+43+22 explicit outcomes across partitioned runs; its original whole-module 60s timeout stays failed. No transfer to candidate source."
+  },
+  "resource": {
+    "notice": "msg-c1459a33c98c4cecb6f51b60a44f8fe3",
+    "diskCapBytes": 16777216,
+    "addressSpaceCapBytes": 134217728,
+    "minimumHostFreeBytes": 5368709120,
+    "minimumMemAvailableBytes": 1073741824,
+    "initialActualAllocatedBytes": 5365760,
+    "sourceOnly": true
+  },
+  "next": "Independent frozen source review and Root acceptance. Any later existing unittest cohorts/current-head planner execution requires concrete binding to exact bytes, real dependency closure, unchanged original caps and independent known-scope closure."
+}

@@ -1,0 +1,38 @@
+{
+  "atUTC": "2026-12-09T21:06:50.462402+00:00",
+  "head": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+  "phase": "candidate-ab01",
+  "originalCommands": 2,
+  "selectedMethods": 60,
+  "operationalBaselineRemainsTimedOut": true,
+  "reportingBoundary": "A30+B30 only; C48+D22 remain NOT_RUN until their separate admitted invocation. No single130-method module run is claimed.",
+  "records": [
+    {
+      "name": "affected-validation-planner-a30",
+      "resultSHA256": "f4834fe0019c6dab2a1b78ce0531880690c90e7af160d0c73a3a57992cf20d0b",
+      "returncode": 0,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    },
+    {
+      "name": "affected-validation-planner-b30",
+      "resultSHA256": "7ca663d7ebe2283501f6bcf4c9aea8d91ff3242299ca0053615165ebd5c5cf6f",
+      "returncode": 0,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    }
+  ],
+  "success": true,
+  "all6InputsUnchangedDuringCommand": true,
+  "indexAndProtectedMetadataUnchanged": true,
+  "original125MethodBodiesPreserved": true,
+  "temporaryRootEmpty": true,
+  "allocatedAfterBytes": 7389184,
+  "maxChildRSSKiB": 33484,
+  "driverPeakRSSKiB": 30172,
+  "nativeAcceptance": "NOT_INFERRED"
+}

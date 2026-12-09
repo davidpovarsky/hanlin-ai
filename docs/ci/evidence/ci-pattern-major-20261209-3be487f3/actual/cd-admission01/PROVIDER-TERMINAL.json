@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_e2d5cd60f840\",\"type\":\"job_result\",\"source\":\"script_run@host_d9371d7904a92eba\",\"severity\":\"info\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"status\":\"succeeded\",\"exit_code\":0,\"created_at\":1796851173.5760279,\"started_at\":\"2026-12-09T21:19:33.696749+00:00\",\"finished_at\":\"2026-12-09T21:20:08.993803+00:00\",\"duration_s\":35.3,\"error\":null,\"output_truncated\":false,\"timeout_s\":180,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"name\\\": \\\"affected-validation-planner-c48\\\", \\\"returncode\\\": 0, \\\"elapsedSeconds\\\": 30.793336105998605, \\\"resultSHA256\\\": \\\"77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348\\\", \\\"stdout\\\": \\\"\\\"}\\n{\\\"name\\\": \\\"affected-validation-infrastructure22\\\", \\\"returncode\\\": 0, \\\"elapsedSeconds\\\": 2.924351756926626, \\\"resultSHA256\\\": \\\"a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df\\\", \\\"stdout\\\": \\\"\\\"}\\n{\\\"summarySHA256\\\": \\\"74076523fb2ebb9abd1381bae5e3ac6aa22643e9cabe1a767daf2a1f331bcad1\\\", \\\"phase\\\": \\\"candidate-cd01\\\", \\\"success\\\": true}\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_e2d5cd60f840",
+      "type": "job_result",
+      "source": "script_run@host_d9371d7904a92eba",
+      "severity": "info",
+      "tool": "script_run",
+      "host": "host_d9371d7904a92eba",
+      "status": "succeeded",
+      "exit_code": 0,
+      "created_at": 1796851173.5760279,
+      "started_at": "2026-12-09T21:19:33.696749+00:00",
+      "finished_at": "2026-12-09T21:20:08.993803+00:00",
+      "duration_s": 35.3,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 180,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"name\": \"affected-validation-planner-c48\", \"returncode\": 0, \"elapsedSeconds\": 30.793336105998605, \"resultSHA256\": \"77f71b514396d7b3dce7d963deddb88797bd4d361f4621ce9f0538ae8c75e348\", \"stdout\": \"\"}\n{\"name\": \"affected-validation-infrastructure22\", \"returncode\": 0, \"elapsedSeconds\": 2.924351756926626, \"resultSHA256\": \"a31be0a6799f57c93fc1dfe2ed6aef459e10984f555ec375c0eb5d496d9f84df\", \"stdout\": \"\"}\n{\"summarySHA256\": \"74076523fb2ebb9abd1381bae5e3ac6aa22643e9cabe1a767daf2a1f331bcad1\", \"phase\": \"candidate-cd01\", \"success\": true}"
+    }
+  },
+  "isError": false
+}

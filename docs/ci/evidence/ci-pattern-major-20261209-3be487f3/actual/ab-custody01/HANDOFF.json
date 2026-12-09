@@ -1,0 +1,115 @@
+{
+  "status": "AB_COMPLETE_KNOWN_SCOPE_CLOSED_60_PASS",
+  "atUTC": "2026-12-09T21:09:56.037434+00:00",
+  "base": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+  "product": {
+    "planner": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+    "test": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9"
+  },
+  "provider": {
+    "jobID": "job_6d22df3b3ca4",
+    "naturalExit": 0,
+    "durationSeconds": 47.32,
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-admission01/PROVIDER-TERMINAL.json",
+    "sha256": "4d717dd8a7f02b9182d8921370a094697f996c195f307242ad8710f0496f4078"
+  },
+  "summary": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-ab01/SUMMARY.json",
+    "sha256": "364f838549580db9928892d021ace8b4cd327fb13cacac7d180eee1873bfd78d"
+  },
+  "commands": [
+    {
+      "name": "affected-validation-planner-a30",
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-ab01/affected-validation-planner-a30.json",
+        "bytes": 9876,
+        "sha256": "f4834fe0019c6dab2a1b78ce0531880690c90e7af160d0c73a3a57992cf20d0b",
+        "mode": 420,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 1954462,
+        "allocatedBytes": 12288
+      },
+      "pid": 3961343,
+      "pgid": 3961343,
+      "returncode": 0,
+      "elapsedSeconds": 19.130295337061398,
+      "unittestSeconds": 18.764,
+      "timedOut": false,
+      "signals": []
+    },
+    {
+      "name": "affected-validation-planner-b30",
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-ab01/affected-validation-planner-b30.json",
+        "bytes": 10374,
+        "sha256": "7ca663d7ebe2283501f6bcf4c9aea8d91ff3242299ca0053615165ebd5c5cf6f",
+        "mode": 420,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 1954468,
+        "allocatedBytes": 12288
+      },
+      "pid": 3961409,
+      "pgid": 3961409,
+      "returncode": 0,
+      "elapsedSeconds": 27.622221961966716,
+      "unittestSeconds": 27.253,
+      "timedOut": false,
+      "signals": []
+    }
+  ],
+  "ledger": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/CASE-LEDGER.json",
+    "sha256": "ab385418f8b1671ebb6a1b3565a620c06ec6e67a1dd678fc93d6fec49a70c231",
+    "pass": 60,
+    "fail": 0,
+    "error": 0,
+    "skip": 0
+  },
+  "custody": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/POSTRUN-CUSTODY.json",
+    "sha256": "63425e7cf191ecbcdbc27f60635786c6f07d30971905f32932bf4516f6de3e8e",
+    "knownScopeClosed": true,
+    "all6InputsAnd6MetadataAnd2Tools": true,
+    "TMPDIRempty": true
+  },
+  "manifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/MANIFEST.json",
+    "bytes": 6681,
+    "sha256": "23279e2339ce58560b9f28b48e88ed125133cb4abc38a562cedea766cba1b291"
+  },
+  "readback": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/READBACK.json",
+    "bytes": 1088,
+    "sha256": "e602d072f766a8cc5497e24f77e2c81051dde3fe7cbf909910f2732402722aed"
+  },
+  "resourceRelease": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/RELEASE.json",
+    "bytes": 1460,
+    "sha256": "236f0ec6a1ada1bf42b5e292d147a4479de40b2dd2b5481a8016e71c287d2737"
+  },
+  "releaseMessage": {
+    "ok": true,
+    "id": "msg-20499c122c504cd8a163d6d9ba038b7c",
+    "created_at": 1796850596,
+    "target": "all"
+  },
+  "remaining": {
+    "C48": "NOT_RUN_NOT_AUTHORIZED",
+    "D22": "NOT_RUN_NOT_AUTHORIZED",
+    "new5Methods": "NOT_RUN",
+    "standalonePlanner": "NOT_RUN",
+    "native": "NOT_RUN",
+    "commit": "NOT_CREATED",
+    "push": "NOT_PERFORMED"
+  },
+  "limitations": [
+    "No single130-method module PASS is claimed.",
+    "Original current-head60s planner timeout d3dae986 remains failed.",
+    "No measured cache-cause or end-to-end planner speedup is established by these tests.",
+    "Closure covers only the two authenticated original child PID/PGID pairs and provider natural terminal, not arbitrary descendants or foreign processes."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d777c8bc4b2e4082b5dd1aeafed09a51/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d777c8bc4b2e4082b5dd1aeafed09a51/script.py\", line 49, in <module>\n    assert check.returncode==0\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "duration": 0.65,
+  "returncode": 1,
+  "hub_request_id": "hreq_042f002df4354982"
+}

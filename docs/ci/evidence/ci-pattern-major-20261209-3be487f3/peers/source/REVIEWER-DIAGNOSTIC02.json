@@ -1,0 +1,7 @@
+{
+  "scope": "REVIEWER_ONLY_HASH_RANGE_ASSERTION",
+  "ok": false,
+  "returncode": 1,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_612835d749264997bf271df1f238d4de/script.py\", line 27, in <module>\n    assert all(a['oldTestsAndHelpersExact'][r['identity']]==r['sha256'] for r in p['originalTests']['rows'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "productOrTestExecution": false
+}

@@ -1,0 +1,71 @@
+{
+  "atUTC": "2026-12-09T21:12:40.304378+00:00",
+  "verdict": "ACCEPT_ACTUAL_AB_60_DISTINCT_PASS_ONLY",
+  "reviewer": "/root",
+  "sourceBase": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+  "candidatePlannerSHA256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+  "candidateTestSHA256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9",
+  "manifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/MANIFEST.json",
+    "sha256": "23279e2339ce58560b9f28b48e88ed125133cb4abc38a562cedea766cba1b291",
+    "payloads": 26,
+    "bytes": 226297
+  },
+  "independentRawASTReconciliation": {
+    "planned": 60,
+    "actualDistinctPASS": 60,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "remainingNotRun": 70,
+    "all130ASTMembershipExact": true
+  },
+  "commands": [
+    {
+      "name": "affected-validation-planner-a30",
+      "count": 30,
+      "resultSHA256": "f4834fe0019c6dab2a1b78ce0531880690c90e7af160d0c73a3a57992cf20d0b",
+      "stderrSHA256": "ddc92680f2928223d8a7e987272938d48c824eb8bcfc6883cab1abc618760987",
+      "startedUTC": "2026-12-09T21:06:03.574862+00:00",
+      "endedUTC": "2026-12-09T21:06:22.705153+00:00",
+      "elapsedSeconds": 19.130295337061398,
+      "pid": 3961343,
+      "pgid": 3961343,
+      "exit": 0,
+      "signals": []
+    },
+    {
+      "name": "affected-validation-planner-b30",
+      "count": 30,
+      "resultSHA256": "7ca663d7ebe2283501f6bcf4c9aea8d91ff3242299ca0053615165ebd5c5cf6f",
+      "stderrSHA256": "39cb082a1d3c6beac3724f8df51f77cf571faf38902934d65fc7c2e16389f40b",
+      "startedUTC": "2026-12-09T21:06:22.705885+00:00",
+      "endedUTC": "2026-12-09T21:06:50.328103+00:00",
+      "elapsedSeconds": 27.622221961966716,
+      "pid": 3961409,
+      "pgid": 3961409,
+      "exit": 0,
+      "signals": []
+    }
+  ],
+  "provider": {
+    "id": "job_6d22df3b3ca4",
+    "started_at": "2026-12-09T21:06:03.158367+00:00",
+    "finished_at": "2026-12-09T21:06:50.478147+00:00",
+    "duration_s": 47.32,
+    "exit_code": 0
+  },
+  "custody": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/POSTRUN-CUSTODY.json",
+    "sha256": "63425e7cf191ecbcdbc27f60635786c6f07d30971905f32932bf4516f6de3e8e",
+    "knownPIDPGIDPairsAbsentTwice": true,
+    "sixCurrentInputsSixMetadataTwoToolsExact": true,
+    "privateTmpEmpty": true,
+    "scope": "Only the authenticated two original children, no arbitrary descendants or global idle claim"
+  },
+  "wholeSingleLeafDriverInverse": true,
+  "currentStandalonePlanner": "NOT_RUN; previous b9a d3dae986 FAILED_TIMEOUT retained",
+  "newFiveMethods": "NOT_RUN_IN_AB",
+  "CDExecutionGrant": false,
+  "nativeAcceptance": false
+}

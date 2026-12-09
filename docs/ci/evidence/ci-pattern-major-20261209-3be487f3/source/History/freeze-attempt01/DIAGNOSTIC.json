@@ -1,0 +1,10 @@
+{
+  "firstDiffCheck": "DIFF-CHECK.json",
+  "returncode": 128,
+  "stderr": "fatal: unable to create threaded lstat: Resource temporarily unavailable",
+  "cause": "The bookkeeping diff-check argv omitted the original constrained Git options, including core.preloadIndex=false. No product source, tests or planner ran.",
+  "correction": "Use the already-established constrained Git argv for the read-only diff check. No cap or config change.",
+  "firstTestPlanSHA256": "322371262b49431d84aecebedd1f9c8b544d740efae2e9a2e1f3cc47fc240c27",
+  "currentTestPlanSHA256": "4234930caaf7446a8c251e338a52fedef1e2c144dbb1b4f10ab5483004fef31e",
+  "testPlanChange": "Root chose one complete130 coverage in disjoint30+30+48+22 cohorts across two sequential original two-command invocations, and no redundant baseline."
+}

@@ -1,0 +1,33 @@
+{
+  "counts": {
+    "components": 118,
+    "validationGroups": 25,
+    "componentPatternSlots": 473,
+    "noImpactPatternSlots": 1246,
+    "totalPatternSlots": 1719,
+    "uniquePatterns": 1710,
+    "plainDirectoryFastPathSlots": 144,
+    "fallbackPatternSlots": 1575,
+    "currentChangedPaths": 1507,
+    "worstCaseChecks": 2590533
+  },
+  "sourceFacts": {
+    "pathlibCompileCacheDefault": 128,
+    "fnmatchCompileCacheSize": 32768
+  },
+  "claim": "Static source facts and upper bounds only; no actual hot-loop calls, cache misses, profiling or speedup were measured.",
+  "originalReferences": [
+    {
+      "path": "/usr/lib/python3.12/pathlib.py",
+      "sha256": "b43e134bf7479759838b4ecec3d78e0e67fdfde2d671c5c2d7886a47da93885d"
+    },
+    {
+      "path": "/usr/lib/python3.12/fnmatch.py",
+      "sha256": "6683da36e47af523f3f41e18ad244d837783e19e98911cc0b7415dea81494ebc"
+    },
+    {
+      "path": "/usr/lib/python3.12/functools.py",
+      "sha256": "cca971c456e1bec8b751aecdf41466f34dbf72321ee0840627280ba2ccf9d033"
+    }
+  ]
+}

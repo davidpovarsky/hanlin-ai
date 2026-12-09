@@ -1,0 +1,29 @@
+{
+  "atUTC": "2026-12-09T21:09:56.019271+00:00",
+  "argv": [
+    "/usr/bin/python3",
+    "/opt/project-heartbeat/agent_inbox.py",
+    "send",
+    "--agent",
+    "agent-ba2fd4f17e2148db9585aa5634288be4",
+    "--to",
+    "all",
+    "--project",
+    "iTorahShortcutsKit",
+    "--kind",
+    "update",
+    "--subject",
+    "RELEASE P original CI candidate AB validation64MiB/256MiB",
+    "--body",
+    "P releases only msg-bcb5f2f7d8914a0696e79b33c909a448 after one AB run job_6d22df3b3ca4 naturally exited0 (47.32s), exact A30+B30 60PASS. Actual child PID/PGID3961343 and3961409 each ESRCH twice; all six source inputs/six protected metadata/two tools unchanged, own TMPDIR empty. Ledger ab385418 and paired custody63425e7c are preserved. Current source7976/testa566 remains uncommitted; CD70, standalone planner and native are NOT_RUN. No foreign forecast or retained physical bytes are released/deleted.",
+    "--ref",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/POSTRUN-CUSTODY.json"
+  ],
+  "returncode": 0,
+  "stdout": "{\"ok\": true, \"id\": \"msg-20499c122c504cd8a163d6d9ba038b7c\", \"created_at\": 1796850596, \"target\": \"all\"}\n",
+  "stderr": "",
+  "resourceCommit": "msg-bcb5f2f7d8914a0696e79b33c909a448",
+  "custodySHA256": "63425e7cf191ecbcdbc27f60635786c6f07d30971905f32932bf4516f6de3e8e",
+  "ownDiskReservationBytes": 67108864,
+  "ownRAMReservationBytes": 268435456
+}

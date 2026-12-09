@@ -1,0 +1,25 @@
+{
+  "atUTC": "2026-12-09T21:09:56.037120+00:00",
+  "manifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/MANIFEST.json",
+    "bytes": 6681,
+    "sha256": "23279e2339ce58560b9f28b48e88ed125133cb4abc38a562cedea766cba1b291"
+  },
+  "allPayloadsExact": true,
+  "payloads": 26,
+  "payloadBytes": 226297,
+  "allocatedByRoot": {
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01": 1753088,
+    "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3": 696320,
+    "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-pattern-major-3be487f3": 5054464
+  },
+  "allocatedTotalBytes": 7503872,
+  "release": {
+    "ok": true,
+    "id": "msg-20499c122c504cd8a163d6d9ba038b7c",
+    "created_at": 1796850596,
+    "target": "all"
+  },
+  "postrunCustodySHA256": "63425e7cf191ecbcdbc27f60635786c6f07d30971905f32932bf4516f6de3e8e",
+  "rawLedgerSHA256": "ab385418f8b1671ebb6a1b3565a620c06ec6e67a1dd678fc93d6fec49a70c231"
+}

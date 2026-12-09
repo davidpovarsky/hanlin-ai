@@ -83,6 +83,25 @@ def match_pattern(path_str: str, pattern: str) -> bool:
     return False
 
 
+def _matching_paths(file_paths: List[str], patterns: List[str]) -> Set[str]:
+    """Match patterns in batches while retaining each path's first-match stop."""
+    pending = list(dict.fromkeys(file_paths))
+    matched: Set[str] = set()
+    if not pending:
+        return matched
+    for pattern in patterns:
+        remaining: List[str] = []
+        for file_path in pending:
+            if match_pattern(file_path, pattern):
+                matched.add(file_path)
+            else:
+                remaining.append(file_path)
+        pending = remaining
+        if not pending:
+            break
+    return matched
+
+
 def run_git(args: List[str], cwd: pathlib.Path) -> str:
     """Run a git command and return stripped stdout."""
     result = subprocess.run(
@@ -632,18 +651,22 @@ def plan_affected_validation(
             })
             manual_input_files.update(affected_files)
 
+    # Batch each pattern's matches, then reconstruct the original file order.
+    component_matches = {
+        comp_name: _matching_paths(changed_files, comp_info.get("patterns", []))
+        for comp_name, comp_info in components.items()
+    }
+    no_impact_matches = _matching_paths(changed_files, no_impact_patterns)
+
     # Map every changed file
     for file_path in changed_files:
         matched_components: List[str] = []
         for comp_name, comp_info in components.items():
-            patterns: List[str] = comp_info.get("patterns", [])
-            if any(match_pattern(file_path, pat) for pat in patterns):
+            if file_path in component_matches[comp_name]:
                 matched_components.append(comp_name)
                 file_to_components[file_path].append(comp_name)
 
-        is_no_impact = any(
-            match_pattern(file_path, pat) for pat in no_impact_patterns
-        )
+        is_no_impact = file_path in no_impact_matches
         if is_no_impact and not matched_components and file_path not in manual_input_files:
             no_impact_files.append(file_path)
 

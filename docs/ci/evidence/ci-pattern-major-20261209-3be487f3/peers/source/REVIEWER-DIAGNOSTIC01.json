@@ -1,0 +1,7 @@
+{
+  "scope": "REVIEWER_ONLY_METADATA_SEARCH",
+  "ok": false,
+  "returncode": 1,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b22c1dc3c12947fa971fd132c5e8d670/script.py\", line 4, in <module>\n    q=subprocess.run(['rg','-n','match_pattern|no_impact|manual_validation|for file|for pattern',str(P)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=10);assert q.returncode in (0,1)\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: 'rg'",
+  "productOrTestExecution": false
+}
