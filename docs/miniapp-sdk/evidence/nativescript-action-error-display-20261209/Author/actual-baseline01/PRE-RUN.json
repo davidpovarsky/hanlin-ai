@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/opt/nodejs/bin/node",
+    "--test",
+    "--test-name-pattern=non-string handler error messages|unprintable handler rejections",
+    "Scripts/NativeScript/host-service-actions.test.mjs"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-nativescript-action-error-display-3be487f3",
+  "sourceSHA256": "f64b50721b12af6c527c0015a52ba9387ad07e62da6da40de0f9181c326c439f",
+  "generatedSHA256": "9a08a9d4bd13dedce0ff0446739a89155f3a9b610067fb1fe27361147deb3399",
+  "testSHA256": "e9c34c46e265bcb55d2d540a21e7f519c6a35cd0c57f367f2a479d26aacd8157",
+  "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+  "at": "2026-12-09T07:17:21.170886+00:00",
+  "freeBytes": 18299990016,
+  "memAvailableBytes": 9488367616,
+  "deadlineSeconds": 60,
+  "drainSeconds": 5
+}

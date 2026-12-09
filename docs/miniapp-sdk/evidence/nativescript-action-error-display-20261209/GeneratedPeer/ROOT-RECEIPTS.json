@@ -1,0 +1,365 @@
+[
+  {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/ROOT-PREAPPLY.json",
+    "bytes": 7948,
+    "sha256": "c599ce97866d493e03149423fd483e8d9473a168a15c0043990b0679810426b0",
+    "mode": "0o644",
+    "value": {
+      "utc": "2026-12-09T07:42:32.214396+00:00",
+      "head": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+      "peerSHA256": "280f81ada7ed408a828cb9fda1c74e320e3c9abaad25c0bd3be45d1ef588920b",
+      "manifestSHA256": "df8bcd60e5c16f922bab7efd2557fbee9056dfded44a09a07e4b5f3104f4bd27",
+      "sourceInverseChecks": [
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+          "beforeSHA256": "ab2fb5e77dff9ebfba65dc211d7183e1b0ffe0f38225e290cc48c87cbdfd8873",
+          "candidateSHA256": "de88661fd744b0ac27f78f0dd3afeff9b3048d693e2ba3ab61de427219c6b659",
+          "inverseExact": true
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+          "beforeSHA256": "c441ab83a115394d1c21524114d013b4589ede9de48052bd42eac92735e4a0f1",
+          "candidateSHA256": "0b80fa6b6a187b7603fae34651a158fe6d85f17c1c1f57e1666a476a626ea72b",
+          "inverseExact": true
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+          "beforeSHA256": "8c4e05c05db18c094fd6a58dfa471ad0971856a17711bea577091ccb92f59628",
+          "candidateSHA256": "f7aa6eb5ea202986c60231b57b963a1868d39701d5bcb78a085a8e2eb155b464",
+          "inverseExact": true
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+          "beforeSHA256": "c74b210d8aa5cfc2ff3b22461e9d14901b4a0d0f141a0d28d429d1f0e25964df",
+          "candidateSHA256": "f5a2388f878d4cbc93e17cfc13a8e08d769ed1421b58dc9d5fc343404d70768f",
+          "inverseExact": true
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+          "beforeSHA256": "9a08a9d4bd13dedce0ff0446739a89155f3a9b610067fb1fe27361147deb3399",
+          "candidateSHA256": "f400910c1cd2a452dbe4bcde3a9ea2982fd1d6b80e8c9c5c5ae64efecdaffa52",
+          "inverseExact": true
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+          "beforeSHA256": "99bbd9064883c32761286630e9cc4fe39a314e6d706b0a90dae9f674367bc625",
+          "candidateSHA256": "1eedb7db75c895e85b0e284969a1fbbf1ba87c2b5f471c8b1b8801988ac375f7",
+          "inverseExact": true
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+          "beforeSHA256": "0a18d99b1fa993bc6899413af48f7fe803567541d1612c4f12a1c6709713a271",
+          "candidateSHA256": "5ca079cb432f0048ab1e7e575e0e7310085b1d7d36a43f080b0b54e2c056a49a",
+          "inverseExact": true
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+          "beforeSHA256": "5b4dbd93c313cb0eff2dc9425fd1a239887b4de54ff8d46a715fb877a2e7a9bf",
+          "candidateSHA256": "54602493f4f4e34c83a9fb48e0d7f1f2d2316b7c17b22e985ca9f2f7f2587f32",
+          "inverseExact": true
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+          "beforeSHA256": "714c15df829da564d16539a56cbf6672b9f172d5b2900249b8893aa3221cb03b",
+          "candidateSHA256": "8b3c5b6aa94dc9116524522d189cbff7e8ab8f2478b015761a5de0659f3586fd",
+          "inverseExact": true
+        },
+        {
+          "path": "Scripts/NativeScript/host-service-actions.test.mjs",
+          "beforeSHA256": "50aeb5deb5080898a3dbbac6dc248c18e89831aa31c16782de5ef12744d59538",
+          "candidateSHA256": "e9c34c46e265bcb55d2d540a21e7f519c6a35cd0c57f367f2a479d26aacd8157",
+          "inverseExact": true
+        },
+        {
+          "path": "Scripts/NativeScript/host-services.ts",
+          "beforeSHA256": "f64b50721b12af6c527c0015a52ba9387ad07e62da6da40de0f9181c326c439f",
+          "candidateSHA256": "272a289c0b8dec5754447eb525df702543fc21f3cccacdeb01fcf9320da41e26",
+          "inverseExact": true
+        }
+      ],
+      "currentOriginalInputs": 31,
+      "foreignUnstaged": {
+        "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/data.0~gWoJh-5ldUkjWYpUBpdCNof0uMcqg4IaooFilIjegxgjytpgKvPxQf0PCCvPW7wKeIly8lryKi-Vvs1ylDEqXA==": {
+          "status": " D",
+          "exists": false
+        },
+        "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/data.0~lIQrhu_z_8HrNbQoKkEDu8rzRdtOR260Rpjwo_rVghA0X862Z5FRNPNQYZPQJcm-1bG2kYwqOeiQBxkpfe8_Nw==": {
+          "status": " D",
+          "exists": false
+        },
+        "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/data.0~vp_jo7LheE5py1XElum53Ns9lJv_V5luhH4bsgJ84TLI7UnA5QnzrF9lDw76FV2-rQsL9sDR-fvIDQeZwdSbow==": {
+          "status": " D",
+          "exists": false
+        },
+        "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/refs.0~gWoJh-5ldUkjWYpUBpdCNof0uMcqg4IaooFilIjegxgjytpgKvPxQf0PCCvPW7wKeIly8lryKi-Vvs1ylDEqXA==": {
+          "status": " D",
+          "exists": false
+        },
+        "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/refs.0~lIQrhu_z_8HrNbQoKkEDu8rzRdtOR260Rpjwo_rVghA0X862Z5FRNPNQYZPQJcm-1bG2kYwqOeiQBxkpfe8_Nw==": {
+          "status": " D",
+          "exists": false
+        },
+        "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/refs.0~vp_jo7LheE5py1XElum53Ns9lJv_V5luhH4bsgJ84TLI7UnA5QnzrF9lDw76FV2-rQsL9sDR-fvIDQeZwdSbow==": {
+          "status": " D",
+          "exists": false
+        },
+        "Evidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Info.plist": {
+          "status": " D",
+          "exists": false
+        },
+        "docs/miniapp-sdk/evidence/primary-live-activity-mainactor-observation-attempt19-20261125/raw/build/primary-control/focused19-v1/native-result/paired-prefix/AIBuild.xcresult/Info.plist": {
+          "status": " D",
+          "exists": false
+        },
+        "docs/miniapp-sdk/evidence/primary-live-activity-mainactor-observation-attempt19-20261125/raw/build/primary-control/focused19-v1/native-result/paired-prefix/MiniBuild.xcresult/Info.plist": {
+          "status": " D",
+          "exists": false
+        },
+        "docs/miniapp-sdk/evidence/primary-notification-delegate-build-attempt14-20261125/raw/raw/build/primary-control/paired52-continuation-v1/evidence/paired-product/MiniBuild.xcresult/Info.plist": {
+          "status": " D",
+          "exists": false
+        },
+        "docs/miniapp-sdk/evidence/primary-repair-import-lifetime-attempt19-20261125/raw-case/native-result/paired-prefix/FocusedRepair1.xcresult/Info.plist": {
+          "status": " D",
+          "exists": false
+        },
+        "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source-run03/Scripts/SDK/native_artifacts.py": {
+          "status": " M",
+          "sha256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334",
+          "mode": 493,
+          "uid": 0,
+          "inode": 7888347,
+          "mtimeNs": 1795973750887692500,
+          "size": 50426,
+          "nlink": 63
+        },
+        "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source/Scripts/SDK/native_artifacts.py": {
+          "status": " M",
+          "sha256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334",
+          "mode": 493,
+          "uid": 0,
+          "inode": 7888347,
+          "mtimeNs": 1795973750887692500,
+          "size": 50426,
+          "nlink": 63
+        }
+      },
+      "indexEmpty": true,
+      "attributionOfPreexistingMissingFiles": "UNKNOWN; no restore, deletion or staging authorized by this operation."
+    }
+  },
+  {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/ROOT-APPLIED.json",
+    "bytes": 1733,
+    "sha256": "09fea560f1472018208857b858db25eec979a0ff0a2e1c7af83036917a58db08",
+    "mode": "0o644",
+    "value": {
+      "utc": "2026-12-09T07:42:32.273337+00:00",
+      "productPaths": [
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+        "Scripts/NativeScript/host-service-actions.test.mjs",
+        "Scripts/NativeScript/host-services.ts"
+      ],
+      "current31InputsExactToActual11Pass": true,
+      "sourceInverseOperations": 12,
+      "sourceInverseFiles": 11,
+      "foreignUnstagedPathsPreserved": 13,
+      "sourceOnlyApply": true,
+      "testsReplayed": false,
+      "auditRefresh": "PENDING",
+      "native": "NOT_RUN",
+      "committed": false
+    }
+  },
+  {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/PRE.json",
+    "bytes": 1261,
+    "sha256": "e001f13ce09411a2b656b40d301b36a148159122d7e1420de62b11340349d647",
+    "mode": "0o644",
+    "value": {
+      "utc": "2026-12-09T07:43:44.124487+00:00",
+      "head": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+      "beforeOutputs": {
+        "docs/miniapp-sdk/source-inventory.json": "f4c90eea1eeb971a35c470c022d508856bf9515be628f4815881dbd59d84cf1f",
+        "docs/miniapp-sdk/MANIFEST_REFERENCE.md": "0eaa08963dd833c4b6c888874d876a48d13053ac9a78a0368182e8e5b436473d",
+        "docs/miniapp-sdk/extension-reachability.json": "277e323212276772a840be12b09ca9b0deafe9f2bb475bd3dab4e77358268bac",
+        "docs/miniapp-sdk/extension-reachability.md": "985ed74b2a459cc9091384192b5f80f755c203ae03652dca892b2368fea4e02a"
+      },
+      "freeBytes": 18172542976,
+      "memAvailable": "MemAvailable:    9225344 kB",
+      "compilerAlias": {
+        "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "sha256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+        "version": "6.0.2"
+      },
+      "reportedCompiler": {
+        "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-6.0.3/lib/typescript.js",
+        "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+        "version": "6.0.3"
+      },
+      "noInstall": true,
+      "nativeExecuted": false
+    }
+  },
+  {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/SUMMARY.json",
+    "bytes": 1361,
+    "sha256": "faafb9badcb1c8201bffd603663287abc73a472a4cf6656e2272ee6f57f4f9f3",
+    "mode": "0o644",
+    "value": {
+      "beforeOutputs": {
+        "docs/miniapp-sdk/source-inventory.json": "f4c90eea1eeb971a35c470c022d508856bf9515be628f4815881dbd59d84cf1f",
+        "docs/miniapp-sdk/MANIFEST_REFERENCE.md": "0eaa08963dd833c4b6c888874d876a48d13053ac9a78a0368182e8e5b436473d",
+        "docs/miniapp-sdk/extension-reachability.json": "277e323212276772a840be12b09ca9b0deafe9f2bb475bd3dab4e77358268bac",
+        "docs/miniapp-sdk/extension-reachability.md": "985ed74b2a459cc9091384192b5f80f755c203ae03652dca892b2368fea4e02a"
+      },
+      "afterOutputs": {
+        "docs/miniapp-sdk/source-inventory.json": "efaa6b889459d8ba4494c511f99310309701caa2d77e7ee4a22cd2229832bf1a",
+        "docs/miniapp-sdk/MANIFEST_REFERENCE.md": "0eaa08963dd833c4b6c888874d876a48d13053ac9a78a0368182e8e5b436473d",
+        "docs/miniapp-sdk/extension-reachability.json": "1a0b1ef6cd4637ab02553139cde0c02f50164b32b2d697f8e99091d0374f4793",
+        "docs/miniapp-sdk/extension-reachability.md": "b7090e45ce79cf99fe9d0bbeac6e6f4165403c5359ba0a1958c80ece15478f1f"
+      },
+      "changedOutputs": [
+        "docs/miniapp-sdk/source-inventory.json",
+        "docs/miniapp-sdk/extension-reachability.json",
+        "docs/miniapp-sdk/extension-reachability.md"
+      ],
+      "originalCommands": 4,
+      "success": true,
+      "testsReplayed": false,
+      "nativeAcceptance": "NOT_INFERRED",
+      "original11CaseReceipt": "8887766cbd140dc9fb268e6a4ff9b95d233e39eaadf5dcdc58ebee038900063d"
+    }
+  },
+  {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/source-inventory-write.json",
+    "bytes": 942,
+    "sha256": "9644e89d40adfb54b28875953582721abd0c4437e40fc8e4f129342b66f89db6",
+    "mode": "0o644",
+    "value": {
+      "argv": [
+        "/opt/nodejs/bin/node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--write"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+      "startedUTC": "2026-12-09T07:43:44.162784+00:00",
+      "endedUTC": "2026-12-09T07:43:45.203606+00:00",
+      "elapsedSeconds": 1.040820975904353,
+      "pid": 3545208,
+      "pgid": 3545208,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      },
+      "returncode": 0,
+      "timedOut": false,
+      "signals": [],
+      "stdoutSHA256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "Wrote source inventory: 104 sources, 223 local public exports; E2E not inferred.\n",
+      "stderr": ""
+    }
+  },
+  {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/source-inventory-check.json",
+    "bytes": 938,
+    "sha256": "f896fe49f80eeeaca37d3553de44b36426a335503abeac67af2398479bec4cee",
+    "mode": "0o644",
+    "value": {
+      "argv": [
+        "/opt/nodejs/bin/node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--check"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+      "startedUTC": "2026-12-09T07:43:57.284339+00:00",
+      "endedUTC": "2026-12-09T07:43:57.991016+00:00",
+      "elapsedSeconds": 0.706682572956197,
+      "pid": 3545276,
+      "pgid": 3545276,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      },
+      "returncode": 0,
+      "timedOut": false,
+      "signals": [],
+      "stdoutSHA256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "PASS: SDK source inventory matches 104 sources and 223 local public exports.\n",
+      "stderr": ""
+    }
+  },
+  {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/reachability-write.json",
+    "bytes": 823,
+    "sha256": "b2bf3ea5a46ce65130fe49c68edd228d3ca50f6625807ba56558dd0eb1ba4386",
+    "mode": "0o644",
+    "value": {
+      "argv": [
+        "python3",
+        "Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+      "startedUTC": "2026-12-09T07:43:45.203925+00:00",
+      "endedUTC": "2026-12-09T07:43:57.283893+00:00",
+      "elapsedSeconds": 12.079977990011685,
+      "pid": 3545243,
+      "pgid": 3545243,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      },
+      "returncode": 0,
+      "timedOut": false,
+      "signals": [],
+      "stdoutSHA256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "Wrote 100 canonical Host-runtime reachability cells plus separate original-library and local-presentation records; no physical/E2E pass inferred.\n",
+      "stderr": ""
+    }
+  },
+  {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/reachability-check.json",
+    "bytes": 764,
+    "sha256": "dde395ce46cff6a9f5c09b13063dcb261361ecb8d9830292ce9e30e87467cdd9",
+    "mode": "0o644",
+    "value": {
+      "argv": [
+        "python3",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+      "startedUTC": "2026-12-09T07:43:57.991478+00:00",
+      "endedUTC": "2026-12-09T07:44:07.967033+00:00",
+      "elapsedSeconds": 9.975561117986217,
+      "pid": 3545287,
+      "pgid": 3545287,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      },
+      "returncode": 0,
+      "timedOut": false,
+      "signals": [],
+      "stdoutSHA256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "PASS: 100 unique source-backed reachability cells; no E2E pass inferred.\n",
+      "stderr": ""
+    }
+  }
+]

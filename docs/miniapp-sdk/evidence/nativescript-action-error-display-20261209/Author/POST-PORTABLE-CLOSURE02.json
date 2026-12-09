@@ -1,0 +1,34 @@
+{
+  "schema": "NATIVESCRIPT-PORTABLE-CLOSURE-CORRECTION-2",
+  "observationAt": "2026-12-09T07:20:35.011676+00:00",
+  "originalReceiptSHA256": "7b2d7aa18e1ee47032c907bac8a33da5a501732e7fcd6908e34345b5463a4711",
+  "correction": "Receipt01 used the same pid/pgid keys for numbers and statuses, so numeric fields were overwritten by statuses. Exact recorded numbers are reattached from the immutable actual RESULT receipts; the existing observations are unchanged. This correction is not a repeated test or new observation.",
+  "observations": [
+    {
+      "phase": "actual-baseline01",
+      "recordedPID": 3536328,
+      "recordedPGID": 3536328,
+      "pidStatus": "ESRCH",
+      "pgidStatus": "ESRCH",
+      "resultSHA256": "1ddba2158449287c008366b1cea2ca03a2a9438a80718a6aa5d2d8988321b1f5"
+    },
+    {
+      "phase": "actual-generator-write01",
+      "recordedPID": 3536665,
+      "recordedPGID": 3536665,
+      "pidStatus": "ESRCH",
+      "pgidStatus": "ESRCH",
+      "resultSHA256": "abe67a23d08e1876e6622ed0aef9a181cbf1812ab1a6990151b0ab37c73e7782"
+    },
+    {
+      "phase": "actual-candidate-check01",
+      "recordedPID": 3536974,
+      "recordedPGID": 3536974,
+      "pidStatus": "ESRCH",
+      "pgidStatus": "ESRCH",
+      "resultSHA256": "8887766cbd140dc9fb268e6a4ff9b95d233e39eaadf5dcdc58ebee038900063d"
+    }
+  ],
+  "knownOnly": true,
+  "nativeActions": false
+}

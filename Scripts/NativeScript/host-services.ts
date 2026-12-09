@@ -252,7 +252,14 @@ export function createHostServicesForBridge(bridge: NativeRuntimeBridge) {
           return encoded;
         }).then(
           encoded => reply(encoded, null),
-          error => reply(null, error instanceof Error ? error.message : String(error)),
+          error => {
+            let message = 'Action failed.';
+            try {
+              const display = error instanceof Error ? error.message : String(error);
+              if (typeof display === 'string') message = display;
+            } catch {}
+            reply(null, message);
+          },
         );
       });
     },

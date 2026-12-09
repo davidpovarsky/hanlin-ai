@@ -1,0 +1,62 @@
+{
+  "schema": "INDEPENDENT-PEER-READBACK-1",
+  "at": "2026-12-09T07:31:56.633954+00:00",
+  "manifestSHA256": "c12ee5b02922fb8de8d04fba733384ac6bb707ddcf91c8141b1b771d534395ed",
+  "manifestBytes": 1459,
+  "payloadCount": 7,
+  "payloadBytes": 161569,
+  "rows": [
+    {
+      "path": "COMPILER-CUSTODY-CHECK.json",
+      "bytes": 32401,
+      "sha256": "b5920d80321dcb62f10a692136b72a212903a2a5d3cdb466e67e81aee6a75e8e",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "COMPILER-CUSTODY-CHECK.py",
+      "bytes": 3884,
+      "sha256": "7de59d7827e68d6ea2e4020d7dc5064d945886545d75c9e605fc6949891231ae",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "INDEPENDENT-CHECKS.json",
+      "bytes": 48482,
+      "sha256": "71503f434ae1bc99ac01a3d9426b32e4a6ba7e50b5493ffd03a7926a5dfede77",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "INDEPENDENT-CHECKS.py",
+      "bytes": 10972,
+      "sha256": "2b89a7daabcf4e21b836f36de79f249bec0a680aef86fd282452161ffa8eab55",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "NATIVE-CONSUMER-READSET.json",
+      "bytes": 49606,
+      "sha256": "60d1c33484159fe32251e78c3115c1b7eb8f3f8be5256da87eee610d7a1defd5",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "REVIEW.json",
+      "bytes": 15537,
+      "sha256": "280f81ada7ed408a828cb9fda1c74e320e3c9abaad25c0bd3be45d1ef588920b",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "REVIEWER-DIAGNOSTICS.json",
+      "bytes": 687,
+      "sha256": "38b9093b09e0751594c5cf0b57358a187b6110003190d20f38b2d35cc9e1e103",
+      "mode": 420,
+      "verified": true
+    }
+  ],
+  "reviewSHA256": "280f81ada7ed408a828cb9fda1c74e320e3c9abaad25c0bd3be45d1ef588920b",
+  "status": "EXACT_BYTE_MODE_READBACK",
+  "noOperationalExecution": true
+}

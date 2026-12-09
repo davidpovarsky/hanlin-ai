@@ -1,0 +1,78 @@
+{
+  "schema": "SHARE_INTERFACE_RESULT_AUDIT04",
+  "utc": "2026-12-09T07:02:56.545120+00:00",
+  "base": "b4f82c2e981882056aa0c1df8a41323673d33480",
+  "frozenPinDelta": {
+    "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/hanlin-shortcuts-sdk-b4c-alignment-source01",
+    "manifest": "081bb2611c633025e722348a35b27e142d0ae17279b59c67970fa5383a0c62fa",
+    "scope": "Only SDK JSON/PBX; none of this report's result-route sources changes."
+  },
+  "finding": {
+    "finding": "The original NativeScript registerRequestHandler rejection callback evaluates error instanceof Error ? error.message : String(error) before invoking reply. If the display conversion throws, the void promise chain rejects without calling the original native completion. If an Error has a non-string message, the callback also fails its declared string|null error contract. The native completion consumer has no formatter around this JavaScript expression.",
+    "sourceInferenceOnly": true,
+    "nativeObserved": false,
+    "smallestFix": "Guard only the existing rejection-display conversion, preserving ordinary Error/string formatting and supplying a fixed actual-string failure if formatting throws or returns a non-string. Call the original reply exactly once outside the conversion guard. No new helper export, transport, handler registry or completion type.",
+    "authoredPaths": [
+      "Scripts/NativeScript/host-services.ts",
+      "Scripts/NativeScript/host-service-actions.test.mjs"
+    ],
+    "generator": "Scripts/NativeScript/build-host-services.mjs --write / --check with the original retained TypeScript5.9.3 via --typescript-module",
+    "generatedScope": "The original producer banners all eight emitted JS/declaration files and workspace-types.mjs with one combined source hash. Only index.mjs has a functional emitted-body change; eight other files must be header-only if source/api preservation succeeds. package.json remains exact.",
+    "preserve": [
+      "current provider/caller/action/capability binding",
+      "original JSON parse/serialization and successful reply",
+      "original native per-invocation completion and cancellation winner",
+      "transport/native reply failures outside the formatting guard",
+      "all four original action-test bodies and original file-test source",
+      "public declaration bodies",
+      "frozen SDK alignment/A2UI04/S3 packets"
+    ],
+    "proposedCases": [
+      "non-string Error.message produces one failed string reply, then a valid request still works on the same provider",
+      "rejection display conversion failure reaches one failed reply, without replay or alternate transport",
+      "ordinary Error and string rejection formatting remains exact and provider isolation retained"
+    ],
+    "runtimeLimits": "Portable source/facade tests only. No NativeScript VM, Swift, Mac, OS readiness, deadline or cancellation race claim."
+  },
+  "exactOriginalConsumer": {
+    "facade": "Scripts/NativeScript/host-services.ts:registerRequestHandler",
+    "declaration": "NativeRuntimeBridge reply(result:string|null,error:string|null)",
+    "native": "NativeScriptHostServicesAdapter.invokeRegisteredAction creates one HanlinMiniAppActionCompletion per invocation, installs continuation, invokes the registered provider-bound block and resolves only callback or cancellation. It does not evaluate or guard JS display conversion.",
+    "completion": "HanlinMiniAppActionCompletion.resolve keeps first terminal result; unchanged and no proposed native edit."
+  },
+  "taskAuthority": {
+    "original": "INT02 requires original shared runtime, errors forwarded, exact session identity and cancellation. MiniApps SDK/typing and concurrency tasks require existing engine and scoped provider callbacks; historical native results retain original input scope.",
+    "latestWindows": "Fresh parent/ARCH/Share/MiniApps/Studio updates and related tasks are preserved in Authority. Historical OPEN/NOT_IMPLEMENTED wording is not taken as proof that completed source is missing."
+  },
+  "implementedChecked": [
+    "exact-ID receipt retrieval through Get Invocation Result and original receipt/file helper",
+    "Expo captured delivered invocation ID and token/cancellation ACK",
+    "Expo one-snapshot JSON and guarded handler-error display",
+    "Share rich Form validation after original commit ACK",
+    "External MiniApp generation/immutable request-ID fences and durable winner",
+    "Six-module SDK alignment remains separate; Compose/snippets excluded"
+  ],
+  "dismissedLeads": [
+    {
+      "lead": "Unknown explicit status/operation defaulted to success",
+      "reason": "completeJSON inserts defaults only when absent, then uses the original strict MiniAppResult decoder."
+    },
+    {
+      "lead": "Generic complete callback loses arbitrary object output",
+      "reason": "The current concrete compiled TextStudio caller passes .string(text). Broader arbitrary-object semantics were not established; not proposed as a defect."
+    },
+    {
+      "lead": "Share wait can present during pending cancellation",
+      "reason": "The current production single-session/actor route and original pre-wait cancellation test do not establish a new reachable defect; no change proposed."
+    }
+  ],
+  "acceptanceBoundary": "This report establishes source reasoning only. Existing portable outcomes remain bound to their exact source; no new tests or native invocation. Native end-to-end Share/Shortcuts/result/old callback scenarios remain NOT_RUN where recorded.",
+  "diagnostics": [
+    {
+      "kind": "source-locator",
+      "path": "Tests/CrossAppMiniAppBridgeTests.swift",
+      "result": "Git path absent; no source/test failure. Actual original is HanlinMiniAppsTests/CrossAppInvocationTests.swift and is retained."
+    }
+  ],
+  "next": "Implement only root-authorized narrow facade rejection guard in new isolated worktree after ownership announcement; preserve baseline failure and same regression bytes through original producer/harness. No commit/push/native."
+}

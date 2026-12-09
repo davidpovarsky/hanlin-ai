@@ -1,0 +1,14 @@
+{
+  "schema": "REVIEWER-ORCHESTRATION-DIAGNOSTICS-1",
+  "items": [
+    {
+      "status": "REVIEWER_OUTPUT_JSON_PARSE_FAILED",
+      "message": "Bad control character in string literal at position 70495",
+      "outputLength": 117532,
+      "sourceOrTestExecuted": false,
+      "toolResultStore": "nsErrorPeerNativeConsumerLocators14",
+      "cause": "Sentinel response inserted an explicit output-truncation marker in a large fixed-Git locator output; the JSON output was incomplete.",
+      "recovery": "Used bounded exact NativeServices source filenames and selected consumer sections, then read complete completion class. No repeated test or operational code invocation."
+    }
+  ]
+}

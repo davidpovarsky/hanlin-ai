@@ -1,0 +1,7 @@
+{
+  "stage": "functions.exec JavaScript orchestration parse before any nested tool call",
+  "error": "SyntaxError Unexpected identifier Action caused by Markdown backticks inside a JavaScript raw template",
+  "remoteInvoked": false,
+  "sourceOrIndexChanged": false,
+  "correction": "Remove those inline Markdown delimiters from the same README text; no producer/test replay."
+}

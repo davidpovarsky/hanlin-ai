@@ -1,8 +1,10 @@
 {
-  "sourceCommit": "202e9c2564e0398e97dbdc21a86bfde7d4babda1",
+  "sourceCommit": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
   "uncommittedSourcePaths": [
-    "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
-    "Scripts/Audit/miniapp-expo-operations.mjs"
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+    "Scripts/NativeScript/host-service-actions.test.mjs",
+    "Scripts/NativeScript/host-services.ts"
   ],
   "schemaVersion": 1,
   "auditParser": {
@@ -16463,11 +16465,11 @@
     },
     {
       "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
-      "sha256": "c74b210d8aa5cfc2ff3b22461e9d14901b4a0d0f141a0d28d429d1f0e25964df"
+      "sha256": "f5a2388f878d4cbc93e17cfc13a8e08d769ed1421b58dc9d5fc343404d70768f"
     },
     {
       "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
-      "sha256": "9a08a9d4bd13dedce0ff0446739a89155f3a9b610067fb1fe27361147deb3399"
+      "sha256": "f400910c1cd2a452dbe4bcde3a9ea2982fd1d6b80e8c9c5c5ae64efecdaffa52"
     },
     {
       "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/package.json",
@@ -16643,11 +16645,11 @@
     },
     {
       "path": "Scripts/NativeScript/host-service-actions.test.mjs",
-      "sha256": "50aeb5deb5080898a3dbbac6dc248c18e89831aa31c16782de5ef12744d59538"
+      "sha256": "e9c34c46e265bcb55d2d540a21e7f519c6a35cd0c57f367f2a479d26aacd8157"
     },
     {
       "path": "Scripts/NativeScript/host-services.ts",
-      "sha256": "f64b50721b12af6c527c0015a52ba9387ad07e62da6da40de0f9181c326c439f"
+      "sha256": "272a289c0b8dec5754447eb525df702543fc21f3cccacdeb01fcf9320da41e26"
     },
     {
       "path": "Scripts/NativeScript/metadata_public_headers.py",

@@ -1,0 +1,37 @@
+✖ non-string handler error messages fail once and retain the provider for the next request (4.887292ms)
+✖ unprintable handler rejections fail once while ordinary strings and later requests remain usable (5.598395ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.312673
+
+✖ failing tests:
+
+test at Scripts/NativeScript/host-service-actions.test.mjs:95:1
+✖ non-string handler error messages fail once and retain the provider for the next request (4.887292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + null
+  - 'Action failed.'
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-action-error-display-3be487f3/Scripts/NativeScript/host-service-actions.test.mjs:107:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'Action failed.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/host-service-actions.test.mjs:119:1
+✖ unprintable handler rejections fail once while ordinary strings and later requests remain usable (5.598395ms)
+  TypeError [Error]: Cannot convert object to primitive value
+      at String (<anonymous>)
+      at file:///mnt/development/projects/worktrees/hanlin-nativescript-action-error-display-3be487f3/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs:210:120

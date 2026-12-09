@@ -91,3 +91,55 @@ test('untyped invalid output is rejected at the existing native JSON boundary', 
   assert.match(reply.error, /must return a JSON value/);
   assert.equal(reply.replies.length, 1);
 });
+
+test('non-string handler error messages fail once and retain the provider for the next request', async () => {
+  const owner = provider();
+  const failure = new Error('synthetic rejection');
+  failure.message = null;
+  let calls = 0;
+  createHostServicesForBridge(owner).registerRequestHandler('probe', 'inter-app.share', request => {
+    calls += 1;
+    if (request.parameters.reject) throw failure;
+    return {caller: request.caller, parameters: request.parameters};
+  });
+  const rejected = await invoke(owner, 'probe', '{"reject":true}');
+  assert.equal(rejected.value, null);
+  assert.equal(rejected.error, 'Action failed.');
+  await Promise.resolve();
+  assert.equal(rejected.replies.length, 1);
+  const next = await invoke(owner, 'probe', '{"nonce":"after-non-string","nested":[true,null,3]}');
+  assert.equal(next.error, null);
+  assert.deepEqual(JSON.parse(next.value), {caller: 'hanlin.host',
+    parameters: {nonce: 'after-non-string', nested: [true, null, 3]}});
+  assert.equal(next.replies.length, 1);
+  assert.equal(rejected.replies.length, 1);
+  assert.equal(calls, 2);
+});
+
+test('unprintable handler rejections fail once while ordinary strings and later requests remain usable', async () => {
+  const owner = provider();
+  const unprintable = Object.create(null);
+  let calls = 0;
+  createHostServicesForBridge(owner).registerRequestHandler('probe', 'inter-app.share', async request => {
+    calls += 1;
+    if (request.parameters.reject === 'unprintable') throw unprintable;
+    if (request.parameters.reject === 'string') throw 'ordinary rejection';
+    return {caller: request.caller, parameters: request.parameters};
+  });
+  const rejected = await invoke(owner, 'probe', '{"reject":"unprintable"}');
+  assert.equal(rejected.value, null);
+  assert.equal(rejected.error, 'Action failed.');
+  await Promise.resolve();
+  assert.equal(rejected.replies.length, 1);
+  const ordinary = await invoke(owner, 'probe', '{"reject":"string"}');
+  assert.equal(ordinary.value, null);
+  assert.equal(ordinary.error, 'ordinary rejection');
+  assert.equal(ordinary.replies.length, 1);
+  const next = await invoke(owner, 'probe', '{"nonce":"after-unprintable"}');
+  assert.equal(next.error, null);
+  assert.deepEqual(JSON.parse(next.value), {caller: 'hanlin.host', parameters: {nonce: 'after-unprintable'}});
+  assert.equal(next.replies.length, 1);
+  assert.equal(rejected.replies.length, 1);
+  assert.equal(ordinary.replies.length, 1);
+  assert.equal(calls, 3);
+});

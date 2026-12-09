@@ -1,0 +1,123 @@
+{
+  "schema": "NATIVESCRIPT-ACTION-ERROR-CASE-LEDGER-1",
+  "sameTestSHA256": "e9c34c46e265bcb55d2d540a21e7f519c6a35cd0c57f367f2a479d26aacd8157",
+  "oldActionNames": [
+    "workspace facade retains its native provider and does not retry an acknowledged publication",
+    "bound action handlers retain their provider across overlapping async results",
+    "malformed input and synchronous or asynchronous handler failures return one owned error",
+    "untyped invalid output is rejected at the existing native JSON boundary"
+  ],
+  "newActionNames": [
+    "non-string handler error messages fail once and retain the provider for the next request",
+    "unprintable handler rejections fail once while ordinary strings and later requests remain usable"
+  ],
+  "unchangedFileNames": [
+    "files transport retains original wire operations, areas and missing versus empty bytes",
+    "files transport captures independent providers across reverse-order completion",
+    "files transport propagates actual native errors without retry or a fallback route",
+    "files transport rejects missing, malformed or false read/write/delete/list receipts",
+    "files transport reports a write only after the original operation acknowledges it"
+  ],
+  "actual": {
+    "actual-baseline01": {
+      "receiptSHA256": "1ddba2158449287c008366b1cea2ca03a2a9438a80718a6aa5d2d8988321b1f5",
+      "stdoutSHA256": "5ec516d59e7f0de0e78c11fb36f8b7807c3b1e0547589234fe23a6e35ab80757",
+      "counts": {
+        "tests": 2,
+        "suites": 0,
+        "pass": 0,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "outcomes": [
+        {
+          "name": "non-string handler error messages fail once and retain the provider for the next request",
+          "outcome": "FAIL",
+          "durationMilliseconds": 4.887292
+        },
+        {
+          "name": "unprintable handler rejections fail once while ordinary strings and later requests remain usable",
+          "outcome": "FAIL",
+          "durationMilliseconds": 5.598395
+        }
+      ]
+    },
+    "actual-candidate-check01": {
+      "receiptSHA256": "8887766cbd140dc9fb268e6a4ff9b95d233e39eaadf5dcdc58ebee038900063d",
+      "stdoutSHA256": "ad2f2803f64febe442610dde9ca70ff0b0d29e63ab97c9e06127642ea35ecd84",
+      "counts": {
+        "tests": 11,
+        "suites": 0,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "outcomes": [
+        {
+          "name": "workspace facade retains its native provider and does not retry an acknowledged publication",
+          "outcome": "PASS",
+          "durationMilliseconds": 6.928779
+        },
+        {
+          "name": "bound action handlers retain their provider across overlapping async results",
+          "outcome": "PASS",
+          "durationMilliseconds": 1.426628
+        },
+        {
+          "name": "malformed input and synchronous or asynchronous handler failures return one owned error",
+          "outcome": "PASS",
+          "durationMilliseconds": 1.53761
+        },
+        {
+          "name": "untyped invalid output is rejected at the existing native JSON boundary",
+          "outcome": "PASS",
+          "durationMilliseconds": 0.95726
+        },
+        {
+          "name": "non-string handler error messages fail once and retain the provider for the next request",
+          "outcome": "PASS",
+          "durationMilliseconds": 0.859263
+        },
+        {
+          "name": "unprintable handler rejections fail once while ordinary strings and later requests remain usable",
+          "outcome": "PASS",
+          "durationMilliseconds": 1.200816
+        },
+        {
+          "name": "files transport retains original wire operations, areas and missing versus empty bytes",
+          "outcome": "PASS",
+          "durationMilliseconds": 6.233366
+        },
+        {
+          "name": "files transport captures independent providers across reverse-order completion",
+          "outcome": "PASS",
+          "durationMilliseconds": 0.618294
+        },
+        {
+          "name": "files transport propagates actual native errors without retry or a fallback route",
+          "outcome": "PASS",
+          "durationMilliseconds": 1.394462
+        },
+        {
+          "name": "files transport rejects missing, malformed or false read/write/delete/list receipts",
+          "outcome": "PASS",
+          "durationMilliseconds": 1.74191
+        },
+        {
+          "name": "files transport reports a write only after the original operation acknowledges it",
+          "outcome": "PASS",
+          "durationMilliseconds": 0.612797
+        }
+      ]
+    }
+  },
+  "countsAreTopLevelNodeMethods": true,
+  "nestedSubtests": 0,
+  "internalLoopVariantsNotAdditionalTestMethods": true,
+  "native": "NOT_RUN",
+  "writeInvocation": "Original --write ran its original TypeScript fixtures and emission only; no Node test methods."
+}
