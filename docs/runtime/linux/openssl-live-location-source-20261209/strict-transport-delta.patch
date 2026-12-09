@@ -1,0 +1,87 @@
+--- a/fd8/collect-function.py
++++ b/live-location/collect-function.py
+@@ -1,5 +1,7 @@
+ def collect(plan, bindings, receipt, deadline):
+     receipt['referenceAuthentication'] = authenticate_references(bindings)
++    baseline = load_live_policy_baseline()
++    receipt['liveLocationPolicyBaseline'] = baseline['safeIdentity']
+     require(not OUTPUT.exists() and not OUTPUT.is_symlink(), 'one-run output path already exists')
+     require(OUTPUT.parent.resolve() == OUTPUT.parent, 'owned output parent is a symlink')
+     free = os.statvfs(OUTPUT.parent).f_bavail * os.statvfs(OUTPUT.parent).f_frsize
+@@ -7,7 +9,10 @@
+     OUTPUT.mkdir(mode=0o700)
+     receipt['outputCreatedByThisInvocation'] = True
+     write_json(OUTPUT / 'one-request-marker.json', {'startedUTC': receipt['startedUTC'],
+-               'url': URL, 'maximumRequests': MAX_GET_ATTEMPTS, 'controllerCommit': receipt['controllerCommit']})
++               'url': URL, 'initialRecipeURL': URL, 'privateOnly': True,
++               'maximumRequests': MAX_GET_ATTEMPTS, 'maximumRedirects': MAX_REDIRECTS,
++               'followTargetSource': 'NEW_COMPLETE_LOCATION_AFTER_FIXED_POLICY_ADMISSION',
++               'controllerCommit': receipt['controllerCommit']})
+     write_json(OUTPUT / 'frozen-plan.json', plan)
+     write_json(OUTPUT / 'reference-bindings.json', bindings)
+     receipt['freeDiskBytesBefore'] = free
+@@ -15,6 +20,7 @@
+     request_deadline = min(deadline, time.monotonic() + REQUEST_SECONDS)
+     hops = []
+     connection = None
++    qualified_location = None
+     request_host, request_path, request_url = 'github.com', HTTP_PATH, URL
+     receipt['redirectsFollowed'] = 0
+     receipt['maximumRedirects'] = MAX_REDIRECTS
+@@ -35,6 +41,8 @@
+                 connection = http.client.HTTPSConnection(
+                     request_host, timeout=max(0.001, request_deadline - time.monotonic()),
+                     context=ssl.create_default_context())
++                if hop_index == 1:
++                    require_live_location_window(qualified_location, request_deadline)
+                 connection.request('GET', request_path, headers={
+                     'Accept': 'application/gzip, application/octet-stream',
+                     'Accept-Encoding': 'identity', 'User-Agent': 'Hanlin-Source-Custody/1',
+@@ -59,6 +67,14 @@
+                     hop['locationSHA256'] = sha(location_bytes)
+                     if len(location_bytes) <= LOCATION_CAP:
+                         hop['privateLocationValue'] = locations[0]
++                        location_name = 'location-hop-' + str(hop_index) + '.private.json'
++                        hop['locationEvidenceIdentity'] = dict(write_json(OUTPUT / location_name, {
++                            'schema': 1, 'privateOnly': True, 'hopIndex': hop_index,
++                            'responseStatus': response.status, 'completeValueRetained': True,
++                            'valueEncoding': 'UTF-8 of the unchanged getheaders string; not wire bytes',
++                            'privateLocationValue': locations[0],
++                            'logicalUTF8Bytes': len(location_bytes), 'sha256': sha(location_bytes)}),
++                            logicalName=location_name, privateOnly=True)
+                     else:
+                         hop['privateLocationValueOmittedAboveCap'] = True
+                 receipt['http'] = {
+@@ -80,11 +96,13 @@
+                     hop['decision'] = 'REFUSE_LOCATION_VALUE'
+                     require(bool(location) and location.isascii(), 'Location must be nonempty ASCII')
+                     require(len(location.encode('ascii')) <= LOCATION_CAP, 'Location exceeds fixed cap')
+-                    require(location in REDIRECT_TARGETS, 'Location is outside the exact fixed policy')
++                    qualified_location = qualify_new_release_location(location, baseline, request_deadline)
++                    hop['newLocationQualification'] = qualified_location['safeSummary']
++                    hop['privateDeclaredTimes'] = qualified_location['privateDeclaredTimes']
+                     require(time.monotonic() < request_deadline, 'shared transport deadline exceeded')
+                     request_host, request_path, request_url = (
+-                        'codeload.github.com', REDIRECT_TARGETS[location], location)
+-                    hop['decision'] = 'ALLOW_EXACT_LOCATION_FOR_NEXT_ATTEMPT'
++                        SAVED_TARGET_HOST, qualified_location['requestPath'], location)
++                    hop['decision'] = 'ALLOW_NEW_LOCATION_AFTER_FIXED_ASSET_QUERY_TIME_POLICY'
+                     hop['redirectBodyDisposition'] = 'NOT_READ'
+                     continue
+                 if response.status != 200:
+@@ -149,7 +167,8 @@
+         summary_keys = ('index', 'requestStartedUTC', 'responseReceivedUTC', 'finishedUTC',
+                         'elapsedSeconds', 'status', 'responseReceived', 'decision', 'failureType',
+                         'requestURLSHA256', 'headersSHA256', 'locationFieldCount',
+-                        'locationBytes', 'locationSHA256', 'retainedBodyBytes')
++                        'locationBytes', 'locationSHA256', 'retainedBodyBytes',
++                        'locationEvidenceIdentity', 'newLocationQualification')
+         receipt['httpHopSummaries'] = [{key: hop[key] for key in summary_keys if key in hop}
+                                        for hop in hops]
+     identity = digest_file(raw)
+@@ -161,4 +180,4 @@
+     receipt['recipeArchiveSHA512Verified'] = True
+     inspect_archive(archive, receipt)
+     receipt['sourceCustodyQualified'] = True
+-    receipt['status'] = 'ORIGINAL_HDRHISTOGRAM_C_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
++    receipt['status'] = 'ORIGINAL_OPENSSL_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'

@@ -1,0 +1,38 @@
+{
+  "attemptCounterScope": "requestCount and redirectsFollowed are attempt-entry counters and can advance before the immediately pre-second-GET time check. They do not assert server receipt.",
+  "blockedCollector": {
+    "bytes": 58310,
+    "sha256": "98751b2282e72f4de42797f403ea1363a57e475ed38d994197842a0874dde3be"
+  },
+  "blockedCommit": "a4d8ccb1e0f45df53387891f5bad1cb79272bc7c",
+  "change": "Only collector main changes: freeze the actual policy file, bind its complete hash/value and code constants, remove obsolete exact-Location-table admission.",
+  "finding": "Inherited main expected absent redirectPolicy and obsolete REDIRECT_TARGETS, so frozen a4d8 would stop before collect/network.",
+  "fixtureOnlySuccessor": {
+    "actualDestinationProbes": 0,
+    "allTwelveTestMethodsByteUnchanged": true,
+    "change": "Remove the one OUTPUT patch. Preserve the real frozen output identity with collect mocked and outputCreatedByThisInvocation absent; original main therefore never probes or writes that destination.",
+    "collectorChanged": false,
+    "finding": "run_main_entry replaced OUTPUT but retained the real frozen plan, so original main would reject plan identity before the policy controls.",
+    "newTargetImports": 0,
+    "onlyChangedHarnessFunction": "run_main_entry",
+    "preservedParent": "0824efe03582b5686a2ad4a8f776a6ece9932375",
+    "requests": 0,
+    "schema": 1,
+    "status": "HARNESS_ONLY_SOURCE_CORRECTION_NOT_RUN",
+    "testsExecuted": 0
+  },
+  "harnessInputBinding": "Root supplies exact frozen plan SHA256; collector bytes/SHA are pinned. Four real frozen source/plan/reference/policy byte strings are copied into an owned temporary Git-view fixture. Git/collect/signals/umask are mocked; original main admission runs only in future authorized controls.",
+  "mainEntryControls": [
+    "test_11_main_accepts_real_frozen_plan_and_policy_before_controlled_collect_boundary",
+    "test_12_main_refuses_policy_hash_embedded_value_and_constant_mismatch_before_collect"
+  ],
+  "originalSourceAndNOT_RUNHistoryPreserved": true,
+  "originalTenMethodsByteUnchanged": true,
+  "preSecondGETTimeRecheckScope": "Placement is source-reviewed; existing delayed-write fixture exercises shared-deadline refusal before qualification, not a separate proof of that final placement.",
+  "requestedByRoot": "Add real frozen-plan main admission and policy-mismatch refusal controls, author only.",
+  "requests": 0,
+  "schema": 1,
+  "status": "SOURCE_CORRECTION_ONLY_NOT_RUN",
+  "targetImports": 0,
+  "testsExecuted": 0
+}

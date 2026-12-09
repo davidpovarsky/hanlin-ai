@@ -1,0 +1,75 @@
+--- a/a4d8/collect_openssl_source.py
++++ b/corrected/collect_openssl_source.py
+@@ -958,7 +958,7 @@
+         require(not git('status', '--porcelain').strip(), 'controller worktree is not clean')
+         script = Path(__file__).resolve()
+         require(script == REPO / PREFIX / 'collect_openssl_source.py', 'unexpected controller path')
+-        for name in ('collect_openssl_source.py', 'plan.json', 'reference-bindings.json'):
++        for name in ('collect_openssl_source.py', 'plan.json', 'reference-bindings.json', 'live-location-policy.json'):
+             actual = (script.parent / name).read_bytes()
+             committed = git('cat-file', 'blob', args.expected_commit + ':' + PREFIX + '/' + name)
+             require(actual == committed, 'frozen controller input changed: ' + name)
+@@ -970,14 +970,55 @@
+         bindings = json.loads(bindings_bytes)
+         require(plan['url'] == URL and plan['expectedSHA512'] == EXPECTED_SHA512
+                 and plan['outputDirectory'] == str(OUTPUT), 'plan identity mismatch')
+-        require(plan['redirectPolicy']['initialURL'] == URL
+-                and plan['redirectPolicy']['allowedRedirectStatus'] == 302
+-                and plan['redirectPolicy']['maximumGETAttempts'] == MAX_GET_ATTEMPTS
+-                and plan['redirectPolicy']['maximumRedirects'] == MAX_REDIRECTS
+-                and plan['redirectPolicy']['maximumLocationBytes'] == LOCATION_CAP
+-                and plan['redirectPolicy']['sharedTransportSeconds'] == REQUEST_SECONDS
+-                and plan['redirectPolicy']['allowedNextLocations'] == list(REDIRECT_TARGETS),
+-                'fixed redirect plan mismatch')
++        policy_bytes = (script.parent / 'live-location-policy.json').read_bytes()
++        require(sha(policy_bytes) == plan['liveLocationPolicySHA256'],
++                'live Location policy SHA256 mismatch')
++        live_policy = json.loads(policy_bytes)
++        require(live_policy == plan['liveLocationPolicy'],
++                'embedded live Location policy differs from frozen policy file')
++        require(type(live_policy['schema']) is int and live_policy['schema'] == 1
++                and live_policy['state'] == 'SOURCE_POLICY_ONLY_NOT_AUTHORIZATION'
++                and live_policy['initialRecipeURL'] == URL
++                and live_policy['initialHost'] == 'github.com'
++                and live_policy['allowedInitialStatuses'] == [200, 302]
++                and live_policy['maximumGETAttempts'] == MAX_GET_ATTEMPTS
++                and live_policy['maximumRedirects'] == MAX_REDIRECTS
++                and live_policy['completeNewLocationMaximumUTF8Bytes'] == LOCATION_CAP
++                and live_policy['sharedOriginalTransportSeconds'] == REQUEST_SECONDS
++                and live_policy['retries'] == 0 and live_policy['fallbacks'] == 0
++                and live_policy['newBudgetPerHop'] is False
++                and live_policy['followOnlyAfterNewInitial302'] is True
++                and live_policy['rawLocationNormalizationOrReencoding'] is False,
++                'fixed live Location transport policy mismatch')
++        require(live_policy['fixedFollowAuthority'] == {
++                    'scheme': 'https', 'host': SAVED_TARGET_HOST,
++                    'userinfo': False, 'explicitPort': False, 'fragment': False}
++                and live_policy['assetPath']['bytes'] == SAVED_ASSET_PATH_BYTES
++                and live_policy['assetPath']['sha256'] == SAVED_ASSET_PATH_SHA256
++                and live_policy['assetPath']['byteEqualToSavedPathRequired'] is True,
++                'fixed live Location authority or asset policy mismatch')
++        query_policy = live_policy['querySchema']
++        require(query_policy['orderedKeys'] == list(QUERY_KEYS)
++                and query_policy['keyCount'] == len(QUERY_KEYS)
++                and set(query_policy['variableRoles']) == set(QUERY_VARIABLE_KEYS)
++                and [row['key'] for row in query_policy['rawFixedValues']] == list(QUERY_FIXED_KEYS)
++                and query_policy['duplicatesAllowed'] is False
++                and query_policy['blankValuesAllowed'] is False
++                and query_policy['exactKeyOrderAndFixedRawEncodingRequired'] is True,
++                'fixed live Location query policy mismatch')
++        token_policy = live_policy['jwtStructure']
++        require(token_policy['header'] == {'alg': 'HS256', 'typ': 'JWT'}
++                and token_policy['claimKeys'] == list(JWT_CLAIM_KEYS)
++                and [row['key'] for row in token_policy['fixedClaimIdentities']] == list(JWT_FIXED_CLAIMS)
++                and token_policy['variableTimeClaims'] == ['nbf', 'exp']
++                and token_policy['signatureDecodedBytes'] == 32
++                and token_policy['signatureCryptographicallyVerified'] is False
++                and token_policy['duplicateJSONKeysAllowed'] is False
++                and token_policy['unknownHeaderOrClaimKeysAllowed'] is False
++                and live_policy['timePolicy']['maximumJWTIntervalSeconds'] == MAX_JWT_INTERVAL_SECONDS
++                and live_policy['timePolicy']['maximumDelegationIntervalSeconds'] == MAX_SAS_INTERVAL_SECONDS
++                and live_policy['timePolicy']['declaredTimesCryptographicallyAuthenticated'] is False,
++                'fixed live Location token/time policy mismatch')
+         receipt['controllerSHA256'] = sha(script.read_bytes())
+         receipt['planSHA256'] = sha(plan_bytes)
+         receipt['pythonVersion'] = sys.version
