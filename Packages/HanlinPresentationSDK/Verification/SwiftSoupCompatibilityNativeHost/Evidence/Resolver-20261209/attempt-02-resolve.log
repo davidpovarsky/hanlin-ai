@@ -1,0 +1,119 @@
+{"managed_build": {"workspace": "/Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/source", "workspace_lock_key": "b1c87b63ea174679f3ff48fc.workspace.lock", "project": "HanlinPresentationSDK", "profile": "ios-swiftsoup-compat-xcode27.2-f19b6fc7", "job_key": "decb6fc9724e272f3afde850", "package_key": "fc7cf0fbbc99d35312e96fe4", "derived": "/Users/m1/caches/managed/derived/decb6fc9724e272f3afde850", "sources": "/Users/m1/caches/managed/sources/decb6fc9724e272f3afde850", "packages": "/Users/m1/caches/managed/packages/fc7cf0fbbc99d35312e96fe4"}, "available_bytes": 22104506368}
+Command line invocation:
+    /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project /Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/source/Packages/HanlinPresentationSDK/Verification/SwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeHost.xcodeproj -scheme HanlinSwiftSoupCompatibilityNativeHost -configuration Debug -destination "generic/platform=iOS Simulator" -skipPackageUpdates -jobs 2 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -derivedDataPath /Users/m1/caches/managed/derived/decb6fc9724e272f3afde850 -clonedSourcePackagesDirPath /Users/m1/caches/managed/sources/decb6fc9724e272f3afde850 -packageCachePath /Users/m1/caches/managed/packages/fc7cf0fbbc99d35312e96fe4
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+
+Resolve Package Graph
+
+Creating working copy of package ‘ZIPFoundation’
+
+Checking out 0.9.21 of package ‘ZIPFoundation’
+
+Creating working copy of package ‘highlightswift’
+
+Checking out 99c431b38a1444a5fd6a4978307fbbefe3a7af53 of package ‘highlightswift’
+
+Creating working copy of package ‘SwiftUI-Shimmer’
+
+Checking out 1.5.1 of package ‘SwiftUI-Shimmer’
+
+Creating working copy of package ‘uim-swift’
+
+Checking out c43082ca764fae39e3b4ebae644d93aa23a5070b of package ‘uim-swift’
+
+Creating working copy of package ‘equatable’
+
+Checking out 1.4.1 of package ‘equatable’
+
+Creating working copy of package ‘SwiftyJSON’
+
+Checking out 5.0.1 of package ‘SwiftyJSON’
+
+Creating working copy of package ‘iosMath’
+
+Checking out ba9ab7729b151329c54fd895a7c1859981d9484c of package ‘iosMath’
+
+Creating working copy of package ‘swift-json-schema’
+
+Checking out 0.13.2 of package ‘swift-json-schema’
+
+Creating working copy of package ‘swift-cmark’
+
+Checking out 0.9.0 of package ‘swift-cmark’
+
+Creating working copy of package ‘swift-argument-parser’
+
+Checking out 1.8.2 of package ‘swift-argument-parser’
+
+Creating working copy of package ‘swift-syntax’
+
+Checking out 603.0.2 of package ‘swift-syntax’
+
+Creating working copy of package ‘swift-markdown’
+
+Checking out 0.7.3 of package ‘swift-markdown’
+
+Creating working copy of package ‘swift-ai-sdk’
+
+Checking out abf0921c6e89e6521cc2b510ff11016b45a0ef08 of package ‘swift-ai-sdk’
+
+Creating working copy of package ‘swift-atomics’
+
+Checking out 1.3.1 of package ‘swift-atomics’
+
+Creating working copy of package ‘swift-collections’
+
+Checking out 1.7.7 of package ‘swift-collections’
+
+Creating working copy of package ‘swift’
+
+Checking out 2.1.0 of package ‘swift’
+
+Creating working copy of package ‘a2ui’
+
+Checking out 3ed9601862ecc78027e20ac80ad8b1b98a5d9079 of package ‘a2ui’
+
+Creating working copy of package ‘hanlin-streaming-markdown’
+
+Checking out 104aebfa14f30c6e516fff446e39d4e9d5ebd04b of package ‘hanlin-streaming-markdown’
+
+Creating working copy of package ‘SwiftSoup’
+
+Checking out 2.14.4 of package ‘SwiftSoup’
+
+Creating working copy of package ‘opentelemetry-swift-core’
+
+Checking out 2.6.0 of package ‘opentelemetry-swift-core’
+
+Downloading package prebuilt https://download.swift.org/prebuilts/swift-syntax/603.0.2/swiftlang-6.4.2.1.9-macosx27.2-MacroSupport.zip
+
+failed to retrieve search paths with pkg-config; maybe pkg-config is not installedcouldn't find pc file for sqlite3
+Resolved source packages:
+  SwiftyJSON: https://github.com/SwiftyJSON/SwiftyJSON.git @ 5.0.1
+  swift-json-schema: https://github.com/ajevans99/swift-json-schema @ 0.13.2
+  opentelemetry-swift-core: https://github.com/open-telemetry/opentelemetry-swift-core.git @ 2.6.0
+  A2UISwiftCore: https://github.com/a2ui-project/a2ui @ 3ed9601
+  Equatable: https://github.com/ordo-one/equatable @ 1.4.1
+  cmark-gfm: https://github.com/swiftlang/swift-cmark.git @ 0.9.0
+  swift-markdown: https://github.com/swiftlang/swift-markdown.git @ 0.7.3
+  SwiftUI-Shimmer: https://github.com/markiv/SwiftUI-Shimmer @ 1.5.1
+  swift-syntax: https://github.com/swiftlang/swift-syntax.git @ 603.0.2
+  swift-argument-parser: https://github.com/apple/swift-argument-parser @ 1.8.2
+  HanlinPlatform: /Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/source/Packages/HanlinPlatform @ local
+  EsuissUI: file:///Users/m1/builds/hanlin-notebook-media-policy-f19b6fc7/dependency-recovery/uim-swift.git @ c43082c
+  swift-collections: https://github.com/apple/swift-collections.git @ 1.7.7
+  SwiftStreamingMarkdown: https://github.com/davidpovarsky/hanlin-streaming-markdown @ 104aebf
+  swift-atomics: https://github.com/apple/swift-atomics.git @ 1.3.1
+  PhosphorSwift: https://github.com/phosphor-icons/swift @ 2.1.0
+  SwiftAISDK: https://github.com/davidpovarsky/swift-ai-sdk.git @ abf0921
+  HighlightSwift: https://github.com/appstefan/highlightswift @ 99c431b
+  HanlinPresentationSDK: /Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/source/Packages/HanlinPresentationSDK @ local
+  iosMath: https://github.com/junyan72/iosMath @ ba9ab77
+  ZIPFoundation: https://github.com/weichsel/ZIPFoundation.git @ 0.9.21
+  SwiftSoup: https://github.com/scinfu/SwiftSoup @ 2.14.4
+  HanlinAgentSDK: /Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/source/Packages/HanlinAgentSDK @ local
+
+resolved source packages: SwiftyJSON, swift-json-schema, opentelemetry-swift-core, A2UISwiftCore, Equatable, cmark-gfm, swift-markdown, SwiftUI-Shimmer, swift-syntax, swift-argument-parser, HanlinPlatform, EsuissUI, swift-collections, SwiftStreamingMarkdown, swift-atomics, PhosphorSwift, SwiftAISDK, HighlightSwift, HanlinPresentationSDK, iosMath, ZIPFoundation, SwiftSoup, HanlinAgentSDK
