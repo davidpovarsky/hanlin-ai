@@ -1,0 +1,338 @@
+{
+  "accounting": {
+    "acceptedBefore": 237,
+    "allCountsAreForThisOneSavedInvocation": true,
+    "checkpointGitReads": 20,
+    "newCustodyRows": 0,
+    "outerCustodyAdded": 0,
+    "sourceCustodyAfterThisOperationOnly": 237,
+    "totalRows": 266,
+    "unresolvedAfterThisOperationOnly": 29,
+    "unresolvedBefore": 29
+  },
+  "cases": [
+    {
+      "additionalSummaryFieldPaths": [],
+      "afterCheckFailure": null,
+      "authenticatedMetadata": {
+        "aportsRevision": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+        "archiveRootObserved": false,
+        "buildInputCompletenessEstablished": false,
+        "conditionalRecipeScopeEvaluated": false,
+        "exactRecipeSHA256": "b68a1b2d744a902cf296a641631f013d172a3dee2ec78c324e9ec73031a7d2ad",
+        "expectedArchiveRoot": "libpsl-0.21.5",
+        "expectedRootPolicyBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+        "fixedBuilddirDeclaration": null,
+        "installedPackagesInClosedLedger": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "libpsl",
+            "version": "0.21.5-r3"
+          }
+        ],
+        "officialRecipeResponseSHA256": "149eac6e99ec55562996d7a70cbae618e854c367fea8c7d1e11ed8112732b2c0",
+        "otherDeclaredInputCount": 0,
+        "otherDeclaredInputsNotCollected": [],
+        "recipeBuilddirDeclared": false,
+        "recipeGitBlobID": "6102c2ba86d7ed7182873631307be5f8501f90ae",
+        "referenceDocuments": 7,
+        "shellEvaluated": false,
+        "signatureVerificationPerformed": false,
+        "sourceGitRevisionAsserted": false,
+        "sourceVersion": "0.21.5",
+        "staticLocalInputCount": 0,
+        "vendorPatchesApplied": false
+      },
+      "authenticatorCalled": true,
+      "commit": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+      "elapsedSeconds": 0.343510542,
+      "finishedUTC": "2026-12-09T19:34:47.268953+00:00",
+      "inputCheckpointAfterEqualsBefore": true,
+      "inputCheckpointBefore": {
+        "head": "e4daad2f8c17eed1e2ca37ad30f5012af60085be",
+        "inputs": [
+          {
+            "bytes": 30884,
+            "gitBlobID": "d12038fe633b008a9338f36f1866743e4ec43bdd",
+            "name": "collect_libpsl_source.py",
+            "sha256": "ad2b56857beb26dc9fe35f0531c021874e18ddcd790d90a1b4b9dd64d4286146"
+          },
+          {
+            "bytes": 7481,
+            "gitBlobID": "f3e1933f72b10be1411b12877e575f5f8710044d",
+            "name": "plan.json",
+            "sha256": "e183adf4a6603de77a40fb0915277af47653d96d89eb260fe36fa63ffad3e101"
+          },
+          {
+            "bytes": 2672,
+            "gitBlobID": "79c5a7af5443afc6a26381ede1c75eaac1f23997",
+            "name": "reference-bindings.json",
+            "sha256": "8c6465f7b2b11bd47ee2d3aa44f3912bf511e26b776ff2f973bbbaa003c5027d"
+          }
+        ],
+        "worktreeClean": true
+      },
+      "originalComparatorAllowsAdditionalDictionaryFields": true,
+      "originalReferenceGitCalls": 14,
+      "profile": "libpsl",
+      "repositoryAssignmentPreservesSameValue": true,
+      "requiredSummaryFieldsMatchFrozenPlan": true,
+      "selectedChecksum": {
+        "declaredSHA512": "c14d575cecc0f1693894dd79565b6b9220084ddfa43b908a1cefe16d147cdd5ec47796eb0c2135e2f829a951abaf39d8a371ab5c1352f57b36e610e25adf91f5",
+        "filename": "libpsl-0.21.5.tar.gz"
+      },
+      "startedUTC": "2026-12-09T19:34:46.925471+00:00",
+      "status": "ORIGINAL_REFERENCE_AUTHENTICATION_PASS_MAC_REPO_OVERRIDE_ONLY",
+      "wholeChecksumUniverseCount": 1
+    },
+    {
+      "additionalSummaryFieldPaths": [],
+      "afterCheckFailure": null,
+      "authenticatedMetadata": {
+        "aportsRevision": "863067b6a03960f8a8c52f4b8f668f71601ea706",
+        "archiveRootObserved": false,
+        "buildInputCompletenessEstablished": false,
+        "conditionalRecipeScopeEvaluated": false,
+        "exactRecipeSHA256": "c15c4c8efe5fad0961f612cffb05f8ab8848ce1e3c108b65af25377b86807c40",
+        "expectedArchiveRoot": "c-ares-1.34.9",
+        "expectedRootPolicyBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+        "fixedBuilddirDeclaration": null,
+        "installedPackagesInClosedLedger": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "MIT",
+            "name": "c-ares",
+            "version": "1.34.9-r0"
+          }
+        ],
+        "officialRecipeResponseSHA256": "02f9ea6a4aeed247442def6543e9f0834a76a3980ff8de262c36add8bc813050",
+        "otherDeclaredInputCount": 0,
+        "otherDeclaredInputsNotCollected": [],
+        "recipeBuilddirDeclared": false,
+        "recipeGitBlobID": "f3effc25ea65407d517e69bcf6fd835722691425",
+        "referenceDocuments": 7,
+        "shellEvaluated": false,
+        "signatureVerificationPerformed": false,
+        "sourceGitRevisionAsserted": false,
+        "sourceVersion": "1.34.9",
+        "staticLocalInputCount": 0,
+        "vendorPatchesApplied": false
+      },
+      "authenticatorCalled": true,
+      "commit": "38af208b585dfd306df0d37a58057eb094eab176",
+      "elapsedSeconds": 0.30584783300000007,
+      "finishedUTC": "2026-12-09T19:34:47.575552+00:00",
+      "inputCheckpointAfterEqualsBefore": true,
+      "inputCheckpointBefore": {
+        "head": "38af208b585dfd306df0d37a58057eb094eab176",
+        "inputs": [
+          {
+            "bytes": 30872,
+            "gitBlobID": "65e7fb0fa396cc8ac0e2d5a18090a5dcbbdc2a11",
+            "name": "collect_c_ares_source.py",
+            "sha256": "31ba566a0a8ce8aecf7aaa7f5a83178c22731f9a2accfdeb2164a2455bb0525c"
+          },
+          {
+            "bytes": 7669,
+            "gitBlobID": "bb68e1e6b738817be4632b0ae9050abc04d5415f",
+            "name": "plan.json",
+            "sha256": "b6c36a31adb5194c847268a0559f26c7148dac78509d84ca276654acaed6c56a"
+          },
+          {
+            "bytes": 2692,
+            "gitBlobID": "b48117319582ecfbc21f957b697b7457f16903ba",
+            "name": "reference-bindings.json",
+            "sha256": "fabc4c0c2585e20ff13dab6d6f40928e1842b4bef69ffef891d4cefc28164706"
+          }
+        ],
+        "worktreeClean": true
+      },
+      "originalComparatorAllowsAdditionalDictionaryFields": true,
+      "originalReferenceGitCalls": 14,
+      "profile": "c-ares",
+      "repositoryAssignmentPreservesSameValue": true,
+      "requiredSummaryFieldsMatchFrozenPlan": true,
+      "selectedChecksum": {
+        "declaredSHA512": "f4be5818d14cec48e96cc66d3f7dea3de60e3ae3d990972cf2e055140ad995a3bbf38f2a6ffd5c671f04b5f105f28ef022af721477a2d126be0803355c7c297a",
+        "filename": "c-ares-1.34.9.tar.gz"
+      },
+      "startedUTC": "2026-12-09T19:34:47.269743+00:00",
+      "status": "ORIGINAL_REFERENCE_AUTHENTICATION_PASS_MAC_REPO_OVERRIDE_ONLY",
+      "wholeChecksumUniverseCount": 1
+    }
+  ],
+  "closure": {
+    "normalLeaderReaped": true,
+    "ownedProcessScopeClosed": true,
+    "physicalClosureScope": "Two observations of only the saved child leader PID and owned process group; no arbitrary descendant-clearance claim",
+    "processObservations": [
+      {
+        "leaderAbsent": true,
+        "observedUTC": "2026-12-09T19:34:47.675755+00:00",
+        "ownedProcessGroupAbsent": true
+      },
+      {
+        "leaderAbsent": true,
+        "observedUTC": "2026-12-09T19:34:48.716117+00:00",
+        "ownedProcessGroupAbsent": true
+      }
+    ],
+    "temporaryRootEmpty": true,
+    "temporaryRootWasNotAddedToFrozenChildEnvironment": true
+  },
+  "failureInterpretation": {
+    "firstOriginalFailurePreserved": false,
+    "meaning": "False records that this actual run had no first failure. Both original first-failure fields are null; no earlier failed operation or historical label is erased."
+  },
+  "gates": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "actualCollectorAcceptance": false,
+    "distributionAllowed": false,
+    "futureGCPAcceptance": false,
+    "productAcceptance": false
+  },
+  "harness": {
+    "actualCollectorAcceptance": false,
+    "actualHTTPRequests": 0,
+    "archiveBodiesRead": 0,
+    "archiveInspectorCalls": 0,
+    "authenticatorCalls": 2,
+    "collectCalls": 0,
+    "deniedProcessAttempts": 0,
+    "distributionAllowed": false,
+    "elapsedSeconds": 0.651681,
+    "finishedUTC": "2026-12-09T19:34:47.576145+00:00",
+    "firstFailure": null,
+    "futureGCPAcceptance": false,
+    "gitCalls": 48,
+    "mainCalls": 0,
+    "networkAttempts": 0,
+    "onlyCollectorGlobalOverridden": "REPO",
+    "originalReferenceBytesModified": false,
+    "originalReferenceGitCalls": 28,
+    "passedPositiveChecks": 2,
+    "productAcceptance": false,
+    "requestedPositiveChecks": 2,
+    "schema": 1,
+    "scope": "MAC_OFFLINE_ORIGINAL_REFERENCE_AUTHENTICATION_ONLY",
+    "sourceRecipeAuthenticationMocked": false,
+    "startedUTC": "2026-12-09T19:34:46.924476+00:00",
+    "status": "BOTH_REAL_ORIGINAL_REFERENCES_AUTHENTICATED_OFFLINE",
+    "transportOrParserAcceptanceAdded": false
+  },
+  "kind": "SAFE_ORIGINAL_REFERENCE_CONTROL_OUTCOME",
+  "limitations": [
+    "The result qualifies only the two frozen original-reference authenticator calls on the recorded Mac sources.",
+    "No collector main, transport, archive inspector, archive bytes, checksum over a newly downloaded archive, source-root observation, notice completeness, license/distribution or product acceptance follows.",
+    "Expected archive roots and declared archive checksums remain source-policy and recipe metadata; no archive was requested or inspected.",
+    "Physical closure covers only the saved leader and owned process group at the two recorded observations; it does not establish arbitrary-descendant or host-wide clearance.",
+    "All earlier source-stage NOT_RUN/PENDING labels and the prior R1 resource precheck NOT_ADMITTED remain historical and unchanged; this additive result applies only to the two Libpsl/C-ares reference controls.",
+    "The original typed comparator requires the expected dictionary fields, list lengths, types and scalar values; it permits additional dictionary fields. The saved cases contain no additional summary fields, but complete-summary equality is not the acceptance rule.",
+    "The 237 accepted/29 unresolved accounting is the source-custody checkpoint at this actual. These reference controls add zero rows and do not represent the latest independent root intake."
+  ],
+  "outer": {
+    "KILLGraceSeconds": 2,
+    "TERMGraceSeconds": 5,
+    "childWaitAndCleanupBudgetSeconds": 127,
+    "childWaitAndCleanupElapsedSeconds": 0.98321975,
+    "elapsedSeconds": 3.105344625,
+    "finishedUTC": "2026-12-09T19:34:48.720826+00:00",
+    "firstOuterFailure": null,
+    "metadataSamplingAndPhysicalClosureAreOutsideChildWaitBudget": true,
+    "normalLeaderReaped": true,
+    "operation": "LIBPSL_C_ARES_REAL_ORIGINAL_REFERENCE_CONTROLS_MAC_R1",
+    "outerWaitSeconds": 120,
+    "returncode": 0,
+    "schema": 1,
+    "signalsSent": [],
+    "sourcePeerSHA256": "7b14880b3f07e25c69a3278a5116e5b2ed73f34d2964de129bb84a14dd2c1650",
+    "sourceTips": {
+      "c-ares": "38af208b585dfd306df0d37a58057eb094eab176",
+      "libpsl": "e4daad2f8c17eed1e2ca37ad30f5012af60085be"
+    },
+    "startedUTC": "2026-12-09T19:34:45.615317+00:00",
+    "status": "PASS_ORIGINAL_REFERENCE_CONTROLS_ONLY",
+    "timedOut": false
+  },
+  "savedAdmission": {
+    "actualCollectorOperationAuthorized": false,
+    "authorizedOnce": true,
+    "automaticRetryOrFallback": false,
+    "bothRecordedSamplesMeetSavedThresholds": true,
+    "exactInvocationSHA256": "9ff45fdbb8f8c839be6e8b2f7fa5d84243c08b25018c1fc5c7ca0c80a9c24dd0",
+    "expiresUTC": "2026-12-09T19:39:26.487894+00:00",
+    "externalSeconds": 210,
+    "harnessPlanSHA256": "c9246a1df1cc5cf85d575360774c5a14b179d4b30ff734ca672773103b5a01d7",
+    "harnessSHA256": "7c0bdb142eb5112645e012bb3ab5f7c17d5a32600e07ced5f6c240c18398a665",
+    "issuedUTC": "2026-12-09T19:34:26.487894+00:00",
+    "networkOperationsAuthorized": 0,
+    "operation": "LIBPSL_C_ARES_REAL_ORIGINAL_REFERENCE_CONTROLS_MAC_R1",
+    "outerPlanSHA256": "5146af052e96c88dabf03fdf470e9de7f4d4e6599011d50dd259084f1f0ac4a7",
+    "pairedDispatchStatus": "ADMITTED",
+    "runnerSHA256": "e92ef4fd37633c871f816f612056006b40bbde076f14b0cb9c1b7254ba6cfb4a",
+    "sampleTimes": [
+      "2026-12-09T19:34:45.625349+00:00",
+      "2026-12-09T19:34:46.686684+00:00"
+    ],
+    "schema": 1,
+    "scope": "Historical saved authorization and sampled observations only; this result grants no current or future capacity.",
+    "sourcePeerSHA256": "7b14880b3f07e25c69a3278a5116e5b2ed73f34d2964de129bb84a14dd2c1650",
+    "status": "AUTHORIZED_FOR_ONE_OFFLINE_REFERENCE_CONTROL"
+  },
+  "schema": 1,
+  "scope": "TWO_MAC_ORIGINAL_REFERENCE_AUTHENTICATORS_ONLY",
+  "sourceAndPreparationCustody": {
+    "allNineAfterIdentitiesEqualBeforeAndPlan": true,
+    "bothCaseInputCheckpointsUnchanged": true,
+    "nineFrozenInputs": [
+      {
+        "bytes": 3049,
+        "role": "README.md",
+        "sha256": "aee0bbcfb09887211e9c8f5105878f39031bbe791a44279dae15e5bd127eec93"
+      },
+      {
+        "bytes": 1955,
+        "role": "exact-invocation.json",
+        "sha256": "9ff45fdbb8f8c839be6e8b2f7fa5d84243c08b25018c1fc5c7ca0c80a9c24dd0"
+      },
+      {
+        "bytes": 6527,
+        "role": "freeze.json",
+        "sha256": "b999d00db8455015a69139879c9b5dc089547cc6fea4e33840495b3d990e4160"
+      },
+      {
+        "bytes": 1213,
+        "role": "manifest.json",
+        "sha256": "97d879b7342c263ea094b20c4101fcbdf732158d01f3edaee14a0f503de0966e"
+      },
+      {
+        "bytes": 22183,
+        "role": "offline-authentication-controls.py",
+        "sha256": "7c0bdb142eb5112645e012bb3ab5f7c17d5a32600e07ced5f6c240c18398a665"
+      },
+      {
+        "bytes": 16739,
+        "role": "peer/libpsl-c-ares-reference-controls-source-review.json",
+        "sha256": "7b14880b3f07e25c69a3278a5116e5b2ed73f34d2964de129bb84a14dd2c1650"
+      },
+      {
+        "bytes": 282,
+        "role": "peer/manifest.json",
+        "sha256": "523e5db698ca50808277c625cb652a36b1740d484b72f3793d2b94955a4e1693"
+      },
+      {
+        "bytes": 26122,
+        "role": "plan.json",
+        "sha256": "c9246a1df1cc5cf85d575360774c5a14b179d4b30ff734ca672773103b5a01d7"
+      },
+      {
+        "bytes": 6579,
+        "role": "source-preparation.json",
+        "sha256": "be2ab2e62db416dd8f5d05cc35126f4e042056e18858374a740e4434a09ad2a8"
+      }
+    ]
+  }
+}
