@@ -1,0 +1,23 @@
+{
+  "kind": "ROOT_ACCEPTED_ORIGINAL_22_GRAPH_METHODS",
+  "sourceCommit": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "testSourceSHA256": "fa83591696980221556f0ae86575f756a8848127752ece28e6a050d4137d5182",
+  "manifestSHA256": "9e0de489cb9de1b556dcb51f6ca0eb1e4d0df7657a324bd85c18d24b5e4cab02",
+  "resultSHA256": "a9bbd2da5369c21345a05b3ee922b688cae4a0647a7cee1a6341c93b6353ca91",
+  "summarySHA256": "3cb0d931ca60794a53682a068ee93b9d31cfeb82a185b42ab93cfa4ec27be39a",
+  "rootClosureSHA256": "1e930caeb43148a6687f4b151ebd85e622f8a7dda6c40af82f95dccf2d8dddcc",
+  "passed": 22,
+  "replayedPreviousTwo": false,
+  "sourceFiles": 797,
+  "sourceBytes": 9442155,
+  "originalUnittestSeconds": 2.39,
+  "childWallSeconds": 2.7382335730362684,
+  "nativeAcceptance": "NOT_RUN",
+  "limits": [
+    "Selected original source-graph tests, not full CI execution",
+    "Exact input-closure snapshot, not compilation of Swift sources",
+    "No original tests/assertions changed",
+    "Current later fixture edits are not part of this tested HEAD"
+  ],
+  "atUTC": "2026-12-09T18:54:34.092395+00:00"
+}

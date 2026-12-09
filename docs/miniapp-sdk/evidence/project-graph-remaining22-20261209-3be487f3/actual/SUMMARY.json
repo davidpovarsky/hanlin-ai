@@ -1,0 +1,25 @@
+{
+  "atUTC": "2026-12-09T18:48:44.214541+00:00",
+  "sourceCommit": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "success": true,
+  "selectedMethods": 22,
+  "originalCommands": 1,
+  "priorTwoReplayed": false,
+  "records": [
+    {
+      "name": "project-graph-remaining22",
+      "resultSHA256": "a9bbd2da5369c21345a05b3ee922b688cae4a0647a7cee1a6341c93b6353ca91",
+      "returncode": 0,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    }
+  ],
+  "all797InputsUnchangedDuringCommand": true,
+  "snapshotManifestSHA256": "9e0de489cb9de1b556dcb51f6ca0eb1e4d0df7657a324bd85c18d24b5e4cab02",
+  "allocatedAfterBytes": 12349440,
+  "maxChildRSSKiB": 36484,
+  "driverPeakRSSKiB": 26720,
+  "nativeAcceptance": "NOT_RUN"
+}

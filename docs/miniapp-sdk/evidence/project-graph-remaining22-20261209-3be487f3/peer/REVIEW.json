@@ -1,0 +1,179 @@
+{
+  "schema": "INDEPENDENT_SAVED_PROJECT_GRAPH_REMAINING22_QA_REVIEW",
+  "reviewer": "/root/shortcuts_source",
+  "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+  "verdict": "NO_BLOCKING_FINDING_IN_THE_SAVED_PORTABLE_22_METHOD_EVIDENCE",
+  "scope": "Independent source, fixed-Git input, saved-run and known-scope closure review. No reviewed test, producer, compiler, native or process observer was invoked by this reviewer.",
+  "testedCommit": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "primary": {
+    "directory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/project-graph-remaining22-source01",
+    "sourceManifest": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/project-graph-remaining22-source01/SOURCE-MANIFEST.json",
+      "sha256": "9e0de489cb9de1b556dcb51f6ca0eb1e4d0df7657a324bd85c18d24b5e4cab02",
+      "bytes": 254477
+    },
+    "test": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/project-graph-remaining22-source01/source/Scripts/CI/IntegrationValidation/test_project_graph.py",
+      "sha256": "fa83591696980221556f0ae86575f756a8848127752ece28e6a050d4137d5182",
+      "bytes": 16147
+    },
+    "result": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/project-graph-remaining22-source01/actual01/project-graph-remaining22.json",
+      "sha256": "a9bbd2da5369c21345a05b3ee922b688cae4a0647a7cee1a6341c93b6353ca91",
+      "bytes": 6040
+    },
+    "summary": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/project-graph-remaining22-source01/actual01/SUMMARY.json",
+      "sha256": "3cb0d931ca60794a53682a068ee93b9d31cfeb82a185b42ab93cfa4ec27be39a",
+      "bytes": 744
+    },
+    "rawStderr": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/project-graph-remaining22-source01/actual01/project-graph-remaining22.stderr",
+      "sha256": "804dffd5bdf0ce04acc1d87bf42199cb603a20a71cb00df88c969bce5839c79f",
+      "bytes": 3251
+    },
+    "provider": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/project-graph-remaining22-source01/PROVIDER-RESULT.json",
+      "sha256": "5448b9dba80f6bb0aff4610a095c4bdc48b874b0ea597c807aa047ea619211d2",
+      "bytes": 3533
+    },
+    "checks": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-project-graph-remaining22-source01/CHECKS.json",
+      "sha256": "a14dd47f1bc99dce474f323f775f63b4eb03e15a21ae83b8c15f6f6cb613d092",
+      "bytes": 12053
+    }
+  },
+  "inputClosure": {
+    "payloadCount": 797,
+    "payloadBytes": 9442155,
+    "independentProof": "Every snapshot file was read and compared to its manifest, original PRE hash/size/mode/inode/mtime and exact fixed-commit Git mode/object/body. Full snapshot membership equals the original manifest. No byte, mode, object or physical PRE identity discrepancy was found.",
+    "completeness": "The set was independently rederived from fixed 0ea Git: all 763 tracked AI_HLY Swift files, all 14 extension Info.plist/entitlements, the application Info.plist, the original 15 input/provenance paths and four canonical sibling Package.swift/Package.resolved files. Their unique union is exactly 797.",
+    "original15": "All 15 original vector rows remain exact except the intentionally accepted provider JSON at eaeacb1d3c3f100da1c212a21a7e3214c81037f47f545d0d02f5465299baff57; that candidate is the actual fixed-0ea Git blob. The earlier vector's different worktree physical 0664 mode is not relabeled as this fresh Git-derived 0644 snapshot mode.",
+    "consumerReasoning": [
+      {
+        "source": "Scripts/CI/IntegrationValidation/project_graph.py",
+        "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+        "finding": "validate_agent_sdk_linkage scans the complete AI_HLY *.swift set, reads root Package.swift, requires the real native-adapter file and the four canonical sibling manifest/lock files, then compares actual PBX declaration/framework ownership. Those reads are represented by the snapshot."
+      },
+      {
+        "source": "Scripts/CI/IntegrationValidation/test_project_graph.py",
+        "sha256": "fa83591696980221556f0ae86575f756a8848127752ece28e6a050d4137d5182",
+        "finding": "The unchanged native-surface method reads seven extension Info.plist/entitlement pairs plus the application Info.plist. The original test root derives from the actual test location and resolves to this complete snapshot."
+      },
+      {
+        "source": "Scripts/CI/IntegrationValidation/extract_target.py",
+        "sha256": "5842d5b3004d266bd40607cfe4bd44a9a076908efae42534d385554b6eddecf3",
+        "finding": "For this wired provider the unchanged extraction test expects the real-project rejection before configuration/project output writes. It does not establish a successful extracted build; the later workflow/scheme reads in the unused extraction branch are not claimed executed."
+      },
+      {
+        "source": "Scripts/CI/IntegrationValidation/verify_results.py",
+        "sha256": "db7b48737b06cd1b5857bf41f7705cc0a89262968e45e3d317576cc9e9f1a28e",
+        "finding": "The unchanged verifier test checks original synthetic result nodes and rejection cases. It is not an actual Apple test-result receipt."
+      }
+    ],
+    "noSnapshotSubstitutions": true,
+    "sourceBodiesCopiedByReviewer": 0
+  },
+  "selection": {
+    "originalMethods": 24,
+    "selectedRemainingMethods": 22,
+    "excludedPreviouslyValidated": [
+      "test_registered_graph",
+      "test_reject_declared_but_unlinked_product"
+    ],
+    "proof": "The test file equals fixed Git fa835. Static AST method order minus exactly these two names equals all 22 manifest selectors, the one recorded unittest argv, and the 22 raw stderr ok lines. No old test body, assertion, selector, dependency or mock was changed.",
+    "clarification": "These are 22 top-level unittest methods. Existing subTest loops and existing unittest.mock.patch negative-manifest fixtures remain original; no new mocks were introduced and no invented aggregate authored-subcase count is asserted."
+  },
+  "execution": {
+    "job": "job_e6c9b8553907",
+    "providerStatus": "succeeded",
+    "providerExitCode": 0,
+    "providerStartedUTC": "2026-12-09T18:48:40.675145+00:00",
+    "providerFinishedUTC": "2026-12-09T18:48:44.244652+00:00",
+    "providerDurationSeconds": 3.57,
+    "childStartedUTC": "2026-12-09T18:48:41.198698+00:00",
+    "childEndedUTC": "2026-12-09T18:48:43.936939+00:00",
+    "childElapsedSeconds": 2.7382335730362684,
+    "frameworkReportedSeconds": 2.39,
+    "pid": 3875511,
+    "pgid": 3875511,
+    "returncode": 0,
+    "timedOut": false,
+    "signals": [],
+    "stdoutBytes": 0,
+    "rawResult": "22 ok lines; Ran 22 tests in 2.390s; OK",
+    "driver": "The original 1,639-byte process-control loop from driver 4002156666527dcc814e7b7a4dc093d87ed0301e8e86971fb66ecde9cdbe6f8c is byte-exact in the new snapshot driver and its actual run copy. The loop hash is e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603. Task preflight, exact snapshot assertions and selector argv surround that existing loop.",
+    "limits": {
+      "childSeconds": 60,
+      "termDrainSeconds": 5,
+      "killWaitSeconds": 2,
+      "outerSeconds": 180,
+      "sourceGateFreeBytes": 5368709120,
+      "sourceGateAvailableRAMBytes": 1073741824,
+      "actualPreFreeBytes": 20852973568,
+      "actualPreAvailableRAMBytes": 7591235584,
+      "driverAddressSpaceBytes": 268435456,
+      "ownedDiskBytes": 67108864,
+      "perOutputFileBytes": 8388608
+    },
+    "observed": {
+      "allocatedAfterBytes": 12349440,
+      "maxChildRSSKiB": 36484,
+      "driverPeakRSSKiB": 26720
+    },
+    "pythonSHA256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "providerBoundary": "The saved provider result is structured tool output. Its job status, natural exit, timestamps, output hashes and nontruncation join the original raw command receipt. It is not relabeled as an independent native receipt."
+  },
+  "closure": {
+    "original": "The original runner recorded one post-wait ESRCH observation for each known PID and PGID.",
+    "separateRootReceipt": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/project-graph-remaining22-source01/ROOT-KNOWN-CLOSURE.json",
+      "sha256": "1e930caeb43148a6687f4b151ebd85e622f8a7dda6c40af82f95dccf2d8dddcc",
+      "bytes": 393
+    },
+    "laterPairedTimesUTC": [
+      "2026-12-09T18:51:35.061656+00:00",
+      "2026-12-09T18:51:35.261863+00:00"
+    ],
+    "later": "Both later Root observations record ESRCH for the same 3875511 PID/PGID. They are retained as separate later evidence, not retroactively attributed to the original loop. No signals, arbitrary-descendant closure or global idle claim.",
+    "currentTemporaryDirectory": "The exact own temporary directory was empty on this metadata review.",
+    "reviewerProcessProbes": 0,
+    "resourceRelease": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/project-graph-remaining22-source01/RESOURCE-RELEASE.json",
+      "sha256": "69b2418f90822db62bbeefe77ccb120064047f2c42be1bab6b0932f1f0497427",
+      "messageID": "msg-7594fd2786b6480b9e772f8351549924",
+      "limit": "This is the saved send acknowledgment; no physical reclaimed-byte claim is derived."
+    }
+  },
+  "laterIntegration": {
+    "donor": "1df2efec2c63c9785122a7093bd2198a3521a763",
+    "rootMerge": "f43a5753216da626774ee2b2d0b0b00b4d0852c0",
+    "changedPaths": 41,
+    "inputIntersection": [],
+    "proof": "The 41 accepted donor paths and the exact 0ea-to-f43 Git changed-path set match and have zero membership intersection with all 797 tested inputs. Actual test provenance remains 0ea; no full-tree equivalence or test replay at f43 is claimed."
+  },
+  "limitsAndFindings": {
+    "blockingFindings": [],
+    "nativeAcceptance": "NOT_RUN",
+    "excludedClaims": [
+      "Apple compilation or runtime acceptance",
+      "full CI acceptance",
+      "all 24 methods freshly run in one suite",
+      "successful target extraction",
+      "unchanged current entire repository",
+      "arbitrary-descendant or host-wide closure"
+    ],
+    "reviewerDiagnostics": "A saved metadata verification transport returned Internal error. A bounded read found the peer directory absent; the later metadata-only verification completed. A Heartbeat call used invalid state running, then was corrected to working. Two source displays exceeded the presentation token budget; full structured results remained stored and relevant consumers were read. These do not alter source or execution evidence."
+  },
+  "reviewerActions": {
+    "testRuns": 0,
+    "producerOrHelperCalls": 0,
+    "compilerCalls": 0,
+    "nativeCalls": 0,
+    "sourceWrites": 0,
+    "worktreeIndexOrRefWrites": 0,
+    "originalEvidenceChanges": 0,
+    "ownPeerMetadataOnly": true
+  },
+  "reviewedAtUTC": "2026-12-09T19:12:37.804487+00:00"
+}
