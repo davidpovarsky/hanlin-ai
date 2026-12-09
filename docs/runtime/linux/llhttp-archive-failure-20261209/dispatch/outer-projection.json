@@ -1,0 +1,35 @@
+{
+  "actions": [],
+  "collector.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "collector.stdout": {
+    "bytes": 4496,
+    "sha256": "0244e1667457acccbdfd1f383bf9b144a3086f09e0edcdd86ec5625de259308a"
+  },
+  "collectorSHA256": "c87ddf4ecdb3cd50e5654038111c64460def414499f7bc90f5d068cc5eb08967",
+  "elapsedSeconds": 0.889730375,
+  "exitCode": 1,
+  "expectedCommit": "a4085a642ba1b407a4203fdd179619a1dbe8b621",
+  "finishedUTC": "2026-12-09T08:45:42.612287+00:00",
+  "killGraceSeconds": 5,
+  "observedCommandEnvironmentAndProcessIdentitiesExcluded": true,
+  "outerProcessDeadlineSeconds": 600,
+  "ownedLeaderExited": true,
+  "planSHA256": "c16b5e4662a6c7ea28e4b882a83e7a41c68df689e66461d53b6ba5659428316f",
+  "planUnchangedAfter": true,
+  "retryCount": 0,
+  "rootReviewSHA256": "4a6a74d34fffdd1485a653f9741349f5b7cf983787a5e11378d8138b171539ad",
+  "schema": 1,
+  "scope": "Explicit safe field projection of the immutable original record; raw record remains private.",
+  "sourceRecord": {
+    "bytes": 1955,
+    "logicalLabel": "dispatch-result.json",
+    "sha256": "0819e3b5e4ce3673759082a35a58898fe23b5dfbb18ae829b2823b405b202ef2"
+  },
+  "sourceUnchangedAfter": true,
+  "startedUTC": "2026-12-09T08:45:41.722311+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "UNIT7_LLHTTP_ORIGINAL_SOURCE"
+}
