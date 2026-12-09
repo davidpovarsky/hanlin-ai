@@ -1,0 +1,44 @@
+{
+  "authorHistory": [
+    {
+      "correction": "The private author source was passed as a literal using the existing structured tool route.",
+      "finding": "Unavailable local encoding helper stopped before a remote call.",
+      "originalOperationReplayed": false,
+      "scope": "author orchestration only"
+    },
+    {
+      "correction": "Used the retained area plus relative path schema; the initial stop occurred before reading the first capture payload.",
+      "finding": "Capture paths were initially treated as absolute.",
+      "originalOperationReplayed": false,
+      "scope": "private saved-record reader only"
+    },
+    {
+      "correction": "Used the exact canonical source-manifest bytes, verified against the closed source peer. The historical manifest basename was correct; two already saved canonical records were reused.",
+      "finding": "An owner-source commit lookup was unavailable in the canonical repository.",
+      "originalOperationReplayed": false,
+      "scope": "private canonical metadata reader only"
+    }
+  ],
+  "historicalOriginal302FailurePreserved": true,
+  "newAttemptFailurePreserved": true,
+  "noBodyReadHashDecodeOrParse": true,
+  "noLiveJobProcessResourceOrNetworkQuery": true,
+  "noOriginalOperationReplay": true,
+  "noTargetImportTestsNativeOrProductChange": true,
+  "privateOnly": [
+    "Raw response headers and observed Location",
+    "Raw receipt, authorization, terminal and job records",
+    "Environment, argv, process identifiers and private paths",
+    "Raw hop trace, ownership markers and reader histories",
+    "Raw stdout/stderr and full root closeout"
+  ],
+  "publicBoundary": "Explicit projections and cryptographic identities only; no exact raw operational text is copied.",
+  "publicDeclaredLengthException": {
+    "bytes": 141114614,
+    "meaning": "Saved Content-Length declaration only; zero body bytes were read and no body file was created."
+  },
+  "schema": 1,
+  "sourceRootAndNodeCommit": {
+    "meaning": "Fixed recipe metadata only; no archive member, subtree or remote commit was observed by this failed operation."
+  }
+}
