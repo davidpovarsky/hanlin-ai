@@ -1,0 +1,254 @@
+{
+  "buildInputCompletenessEstablished": false,
+  "completeCorrespondingSource": false,
+  "declaredRecipeRowCoverageAfterThisLocalInputCustody": {
+    "brotli": {
+      "missingArchiveRows": 1,
+      "total": 3,
+      "withReferencedCustody": 2
+    },
+    "libffi": {
+      "missingArchiveRows": 1,
+      "total": 4,
+      "withReferencedCustody": 3
+    },
+    "python3": {
+      "missingArchiveRows": 1,
+      "total": 4,
+      "withReferencedCustody": 3
+    }
+  },
+  "distributionAllowed": false,
+  "excludedUncollectedArchiveCount": 3,
+  "excludedUncollectedArchives": [
+    {
+      "archivePayloadOpened": false,
+      "archiveRequestPrepared": false,
+      "declaredSHA512": "35e863cb05ee0a36ac8ecaea1754be7931ed41da3b43f1b65e36abc0581de3cd4b0a020b78d20283502acd6d34385584f8bb5d15d94422c2bab444982b957af6",
+      "filename": "libffi-3.8.2.tar.gz",
+      "originPackage": "libffi",
+      "originalSourceFirstLine": "source=\"https://github.com/libffi/libffi/releases/download/v$pkgver/libffi-$pkgver.tar.gz",
+      "referencedCustodyEstablished": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "archiveRequestPrepared": false,
+      "declaredSHA512": "730ea64f7e8815a5e1a4280b1205d77719875de630e6807b3140987b44e7b91215918cf75ed77250cf6feb5de98ff4175555cbba96eaf32564d2f421e723994a",
+      "filename": "Python-3.14.10.tar.xz",
+      "originPackage": "python3",
+      "originalSourceFirstLine": "source=\"https://www.python.org/ftp/python/$pkgver/Python-$pkgver.tar.xz",
+      "referencedCustodyEstablished": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "archiveRequestPrepared": false,
+      "declaredSHA512": "460591287d428c8b5a8a2766b5b424d14501fcda12c7118b8f3cc4bfae44b90ac75ca156557f07b6e22542612724d904533e5f70019be07dbbb604c46f03ab69",
+      "filename": "brotli-1.2.1.tar.gz",
+      "originPackage": "brotli",
+      "originalSourceFirstLine": "source=\"$pkgname-$pkgver.tar.gz::https://github.com/google/brotli/archive/refs/tags/v$pkgver.tar.gz",
+      "referencedCustodyEstablished": false
+    }
+  ],
+  "literalChecksumRowAccountingOnly": {
+    "archiveFilenameHintsWithoutCustodyAfter": 32,
+    "archiveFilenameHintsWithoutCustodyBefore": 32,
+    "originalFrozenWithReferencedCustody": 76,
+    "total": 266,
+    "withReferencedCustodyAfter": 114,
+    "withReferencedCustodyBefore": 106,
+    "withoutReferencedCustodyAfter": 152,
+    "withoutReferencedCustodyBefore": 160
+  },
+  "newDistinctRows": 8,
+  "noticeInventoryComplete": false,
+  "originalSourceLedger": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "originalUnresolvedRowsMatchedExactly": true,
+  "precedingAdditiveDelta": {
+    "bytes": 13378,
+    "gitBlobID": "6fdfcabc8fe74d31bc486c28893e5b60588b9ba6",
+    "gitCommit": "f398587cb0a065e1fd2ad9c0f2e50216b7dfcf92",
+    "path": "docs/runtime/linux/ordinary-local-source-results-20261209/ledger-delta.json",
+    "sha256": "f03bded1aac06391af2bad4307bf8cb9f6dd67b84f059601e76cd793e6c3950c"
+  },
+  "previousFullCustodyBinding": {
+    "bytes": 15436,
+    "gitBlobID": "a8f77bc7837736c92d1524b793c406e00f435533",
+    "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+    "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/cumulative-custody-binding.json",
+    "sha256": "1949d355374c629cb73a164599e5a245a591cba19eb1df8b3dc98958e6fe7406"
+  },
+  "priorSnapshotModified": false,
+  "productAcceptance": false,
+  "rows": [
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+      "bytes": 783,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "fix-tests-fortify.patch",
+      "declaredSHA512": "8575b74cca8838a36e7a286d478de5d6c7887fde7a8aacc284ee2754e953122e4558bec1c0c833a448220d1dd1977ebc5991a1c289bbe221197b3f713a05bd2f",
+      "gitBlob": "793a0a36dbb06e17b214ddb9986333526e8f27be",
+      "originPackage": "libffi",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "7617e4bfccd3eb287d097e8e0c46950547156b43d6a4819ac2e6c09b304e2c1f",
+      "retainedAuthentication": "libffi/capture/requests/01-fix-tests-fortify.patch/authenticated-source.json",
+      "retainedDecodedText": "libffi/capture/requests/01-fix-tests-fortify.patch/decoded-source.txt",
+      "sha256": "3b4481a269c79b8e8d89bb5b4c85db622691680d7230361e37f1ee842bbcbe8f",
+      "summary": {
+        "bytes": 4134,
+        "path": "libffi/capture/summary.json",
+        "sha256": "157749622e779ebe29cdf89b45e6d756ede1188ebff2fdb0766939294ae28f78"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+      "bytes": 3805,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "LoongArch-align-the-by-value-aggregate-arguments-wit.patch",
+      "declaredSHA512": "29db8f49cc346d3bff1e76f4621dd64b1e70d714d17b541fca8d1faad991c3efc05cff30c175617606983d8f18985db0fae599a234393cdbfb5b0f92ca22c64d",
+      "gitBlob": "d323f8a29a1c9e4b9d90c22f6a0555674b538f72",
+      "originPackage": "libffi",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "7617e4bfccd3eb287d097e8e0c46950547156b43d6a4819ac2e6c09b304e2c1f",
+      "retainedAuthentication": "libffi/capture/requests/02-LoongArch-align-the-by-value-aggregate-arguments-wit.patch/authenticated-source.json",
+      "retainedDecodedText": "libffi/capture/requests/02-LoongArch-align-the-by-value-aggregate-arguments-wit.patch/decoded-source.txt",
+      "sha256": "adbc6f643e23e0e56fb9f9e98c210b111e8004533c5bf3f205daa7047cd59c58",
+      "summary": {
+        "bytes": 4134,
+        "path": "libffi/capture/summary.json",
+        "sha256": "157749622e779ebe29cdf89b45e6d756ede1188ebff2fdb0766939294ae28f78"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+      "bytes": 1105,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "test-cls-struct-overaligned.patch",
+      "declaredSHA512": "5813df66ee7b4f0e0b265821f41cd2fd8b3661054fd93214fc675b46518880cb541046cf0db55714b647b5a3fe534289f0f81be7ee9b5365c0396a4d58146684",
+      "gitBlob": "c4a0dc89884969c739dc29e514fab8b714efc09c",
+      "originPackage": "libffi",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "7617e4bfccd3eb287d097e8e0c46950547156b43d6a4819ac2e6c09b304e2c1f",
+      "retainedAuthentication": "libffi/capture/requests/03-test-cls-struct-overaligned.patch/authenticated-source.json",
+      "retainedDecodedText": "libffi/capture/requests/03-test-cls-struct-overaligned.patch/decoded-source.txt",
+      "sha256": "1e49289639318513a1af39a0d0aba9f2d88c8b9a086097131fa611bc410f0956",
+      "summary": {
+        "bytes": 4134,
+        "path": "libffi/capture/summary.json",
+        "sha256": "157749622e779ebe29cdf89b45e6d756ede1188ebff2fdb0766939294ae28f78"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+      "bytes": 348,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "idle.desktop",
+      "declaredSHA512": "f1ecb004871dc7e0c794eebe94ca1084b211924ecc97edc57f32a7c8df5d572e9ca6cdc45d6fc08009e480eb9a2c9f3d359d46989dc72c03679eb94ad97a2916",
+      "gitBlob": "24f08549474d8d55d63e2be91b8784ab89321e36",
+      "originPackage": "python3",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "0163243dd05588f9bb74f4c61c8aee0a4b0ae0fab218389d07f0a8009ce07297",
+      "retainedAuthentication": "python3/capture/requests/01-idle.desktop/authenticated-source.json",
+      "retainedDecodedText": "python3/capture/requests/01-idle.desktop/decoded-source.txt",
+      "sha256": "3954890455adcba7f0183136e33b9064a34d4af2e2f5d8e00b925cd2aa76f78d",
+      "summary": {
+        "bytes": 3888,
+        "path": "python3/capture/summary.json",
+        "sha256": "d431a06d7e5c49fe1a516c3541d8a57d741c7feb1d5fd1749b741c820a85051a"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+      "bytes": 647,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "externally-managed",
+      "declaredSHA512": "46dd8230ee2ab66e9c4157c10b2bd9c414fd7f30be0bee73e21a9eea88f63fff362d47828e0fc77ddc59df097b414b21505f8b5f98bc866381115c58ae3f4862",
+      "gitBlob": "b13f594df8c13a7e116637bb7ef7f38c9f006ccf",
+      "originPackage": "python3",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "0163243dd05588f9bb74f4c61c8aee0a4b0ae0fab218389d07f0a8009ce07297",
+      "retainedAuthentication": "python3/capture/requests/02-externally-managed/authenticated-source.json",
+      "retainedDecodedText": "python3/capture/requests/02-externally-managed/decoded-source.txt",
+      "sha256": "b7dfbb20d125c63c9ddfe7e1e3ce3d340eac751af599fcfaee4693c89ec15c55",
+      "summary": {
+        "bytes": 3888,
+        "path": "python3/capture/summary.json",
+        "sha256": "d431a06d7e5c49fe1a516c3541d8a57d741c7feb1d5fd1749b741c820a85051a"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+      "bytes": 1817,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "musl-find_library.patch",
+      "declaredSHA512": "ab8eaa2858d5109049b1f9f553198d40e0ef8d78211ad6455f7b491af525bffb16738fed60fc84e960c4889568d25753b9e4a1494834fea48291b33f07000ec2",
+      "gitBlob": "7899abb7360307209a1e3aa71ff28c6bcf8c63d7",
+      "originPackage": "python3",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "0163243dd05588f9bb74f4c61c8aee0a4b0ae0fab218389d07f0a8009ce07297",
+      "retainedAuthentication": "python3/capture/requests/03-musl-find_library.patch/authenticated-source.json",
+      "retainedDecodedText": "python3/capture/requests/03-musl-find_library.patch/decoded-source.txt",
+      "sha256": "83fd071bc556d4e88373a35fde74cb9c464ee4b8e95e5583b55f2e36d4f33cf2",
+      "summary": {
+        "bytes": 3888,
+        "path": "python3/capture/summary.json",
+        "sha256": "d431a06d7e5c49fe1a516c3541d8a57d741c7feb1d5fd1749b741c820a85051a"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+      "bytes": 1474,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "optimize-mips.patch",
+      "declaredSHA512": "73b1fc67d7680d9841d90be020d224b158bab047e0641d129ce3f9cafe0d39a375b803ace3b3e0e0dc94b982dc566367b2c1407c120edaa32ab8f3bdf83740d7",
+      "gitBlob": "e8a5bfb3708641b3aa0fba14d0bb5471b703835f",
+      "originPackage": "brotli",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "f9a8f0e7a72518e32c90098916a889a18469aa0148fa0c088be4e4c5d9473f29",
+      "retainedAuthentication": "brotli/capture/requests/01-optimize-mips.patch/authenticated-source.json",
+      "retainedDecodedText": "brotli/capture/requests/01-optimize-mips.patch/decoded-source.txt",
+      "sha256": "b30d0c6164132d2e7d76f0229e941f51660816af3af1f0edd47640f1f74a7f53",
+      "summary": {
+        "bytes": 2918,
+        "path": "brotli/capture/summary.json",
+        "sha256": "b9db0c7693dfbef13d29bd55a2449c6ec240cc20fe53a919e5d3786ab78edf59"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+      "bytes": 1630,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "fix-lp64.patch",
+      "declaredSHA512": "6fa19d521a50ba473be2b2cd6b13c3f9b9b988420b51a515823bd61db1b5142b51d2043c394feb815ba3ddab6e6cdc7b9c49acfe6efab59a58714cf29532fe6d",
+      "gitBlob": "55daa5421eec8c56aed36c8d7fe90e94834ff59c",
+      "originPackage": "brotli",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "f9a8f0e7a72518e32c90098916a889a18469aa0148fa0c088be4e4c5d9473f29",
+      "retainedAuthentication": "brotli/capture/requests/02-fix-lp64.patch/authenticated-source.json",
+      "retainedDecodedText": "brotli/capture/requests/02-fix-lp64.patch/decoded-source.txt",
+      "sha256": "5e8d058bc4a37b06f36004e9b0d890978059f598abd6855dbce9a82a61617857",
+      "summary": {
+        "bytes": 2918,
+        "path": "brotli/capture/summary.json",
+        "sha256": "b9db0c7693dfbef13d29bd55a2449c6ec240cc20fe53a919e5d3786ab78edf59"
+      }
+    }
+  ],
+  "schema": 1,
+  "sourceCodeBehaviorAnalyzed": false,
+  "sourceDeclarationsReparsedOrEvaluated": false,
+  "type": "eight_additive_original_local_source_custody_rows"
+}

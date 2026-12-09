@@ -1,0 +1,44 @@
+{
+  "archivePayloadOperations": 0,
+  "baseHead": "964d79ac701676fb11605236c7fb8b24806e3b09",
+  "collectorImportsOrCalls": 0,
+  "finishedAtUTC": "2026-12-09T01:54:15.148777+00:00",
+  "networkRequests": 0,
+  "newFunctionDefinitions": 0,
+  "outerIdentityMapPendingNewReview": true,
+  "perProfileChangedDefinitions": [
+    "validate_spec",
+    "run"
+  ],
+  "perProfileUnchangedDefinitions": 18,
+  "priorFilesChanged": false,
+  "profiles": [
+    {
+      "aportsRevision": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "collectorSHA256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79",
+      "inputCount": 2,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-npm-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1",
+      "planSHA256": "3dacbc286df83fc8bcedca9df598bae9d8be9a6f7aa92257c4737be20937af1d",
+      "profile": "npm",
+      "recipeSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+      "specificationSHA256": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7"
+    },
+    {
+      "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "collectorSHA256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb",
+      "inputCount": 1,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-ff770f81-r1",
+      "planSHA256": "7d19858d2b561fc16a6216978e6c1cb9f0e4c83799f9c664ae914e34e2923602",
+      "profile": "py3-pip",
+      "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+      "specificationSHA256": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9"
+    }
+  ],
+  "retainedReferenceCount": 10,
+  "schema": 1,
+  "sourceOnly": true,
+  "sourceOnlyAuthoringScriptSHA256": "86fe99f7afcc61e8e57a272bcecb588493d439478ae16dd8e77a5f443b82c813",
+  "testsExecuted": 0
+}

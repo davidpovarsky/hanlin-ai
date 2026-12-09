@@ -1,0 +1,43 @@
+{
+  "allImportsUnchanged": true,
+  "authenticationTransportPredecodeBoundsAndDeadlinesUnchanged": true,
+  "baseline": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "changeScope": "Fixed recipe identity, initial source/checksum allowlist, counts, output paths and labels only.",
+  "changedDefinitions": [
+    "validate_spec",
+    "run"
+  ],
+  "collectorCalls": 0,
+  "collectorImports": 0,
+  "collectorSHA256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb",
+  "definitionsUnchangedInASTAndBytes": [
+    "StopOperation",
+    "DeadlineExceeded",
+    "require",
+    "sha",
+    "now",
+    "encoded",
+    "unique_json",
+    "EvidenceWriter",
+    "save",
+    "url_for",
+    "NoRedirect",
+    "deadline_signal",
+    "cancellation_signal",
+    "arm",
+    "immutable_blob",
+    "authenticate_api",
+    "request_once",
+    "main"
+  ],
+  "networkRequests": 0,
+  "runControlStructureUnchangedExceptStringLiterals": true,
+  "schema": 1,
+  "testsExecuted": 0
+}

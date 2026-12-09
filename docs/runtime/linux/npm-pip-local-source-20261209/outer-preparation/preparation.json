@@ -1,0 +1,82 @@
+{
+  "archivePayloadOperations": 0,
+  "batchOwnedPlusMarginBytes": 201326592,
+  "batchPlanSHA256": "20045109fca21f5f5f15c6a7afc10307e0d4d697c5cb6abe48538e00cb9035a4",
+  "capacityObservedHere": false,
+  "collectorImportsOrExecutions": 0,
+  "expectedCleanControllerCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+  "expectedCleanControllerCommitMeaning": "Exact future expected clean source HEAD; actual operation remains NOT_RUN.",
+  "fixedOrder": [
+    "npm",
+    "py3-pip"
+  ],
+  "maximumRequestsIfAllPredecessorsPass": 3,
+  "networkRequests": 0,
+  "newBatchRunnerOrDispatcher": false,
+  "originalChildDeadlineSeconds": 600,
+  "originalCredentialFreeEnvironmentAndNice19Unchanged": true,
+  "originalKillGraceSeconds": 5,
+  "originalOuterSHA256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e",
+  "originalTerminationGraceSeconds": 10,
+  "ownedStoragePerProfileBytes": 67108864,
+  "preparedUTC": "2026-12-09T02:06:03.336837+00:00",
+  "profileCloseoutSeconds": 30,
+  "profileRequestSeconds": 20,
+  "profileWorkSeconds": 570,
+  "profiles": [
+    {
+      "bytes": 4160,
+      "deltaSHA256": "8170d2c0ab8008315c1284dbe89a45901b22f8a10e017b1a717ef1b7f4c2398f",
+      "outerRoot": "/Users/m1/builds/hanlin-linux-npm-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1",
+      "path": "/Users/m1/builds/hanlin-linux-npm-pip-local-outer-preparation-ff770f81/npm-dispatch.py",
+      "plan": {
+        "bindingScope": "Immutable reviewed plan and preparation map; unchanged original outer directly guards HEAD/source/spec/review.",
+        "bytes": 5094,
+        "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "path": "docs/runtime/linux/npm-pip-local-source-20261209/npm/plan.json",
+        "sha256": "3dacbc286df83fc8bcedca9df598bae9d8be9a6f7aa92257c4737be20937af1d"
+      },
+      "profile": "npm",
+      "proofSHA256": "1fbcdf378f608fde8068c34ff6484a88adc83fccb2870d37c0b58310c9d7fd12",
+      "sha256": "b77c68a97b044bbe6ff7d47b088ac553b7b3197aa03fa68ff083451e391f1f5a",
+      "sourceCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+      "sourceSHA256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79",
+      "specSHA256": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7"
+    },
+    {
+      "bytes": 4180,
+      "deltaSHA256": "ba66d8ce04c89a65585347e1eacdb8212c323c6f3c0db7aea010fbbb227d47e6",
+      "outerRoot": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-ff770f81-r1",
+      "path": "/Users/m1/builds/hanlin-linux-npm-pip-local-outer-preparation-ff770f81/py3-pip-dispatch.py",
+      "plan": {
+        "bindingScope": "Immutable reviewed plan and preparation map; unchanged original outer directly guards HEAD/source/spec/review.",
+        "bytes": 4594,
+        "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "path": "docs/runtime/linux/npm-pip-local-source-20261209/py3-pip/plan.json",
+        "sha256": "7d19858d2b561fc16a6216978e6c1cb9f0e4c83799f9c664ae914e34e2923602"
+      },
+      "profile": "py3-pip",
+      "proofSHA256": "c9eaba8fe04b31edc0824d1e5f14d8100a516f0b4a11ad55242925fe827392ef",
+      "sha256": "f16d215816cc36a2c467249d5e7a3319c83a0242642698d3c83b097ed14fabfa",
+      "sourceCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+      "sourceSHA256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb",
+      "specSHA256": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9"
+    }
+  ],
+  "proposedSentinelSubmissionTimeoutSeconds": 660,
+  "reviewBytes": 17015,
+  "reviewCopyPerformed": false,
+  "reviewExistenceAndHashGateOwner": "/root",
+  "reviewFileSuppliedByRoot": true,
+  "reviewSHA256": "616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da",
+  "reviewTarget": "/Users/m1/builds/hanlin-linux-npm-pip-local-source-review-ff770f81/closed/npm-pip-local-source-review.json",
+  "rootAloneDispatches": true,
+  "schema": 1,
+  "serialStopOnFirstNonAcceptingOrUnknown": true,
+  "sourceFilesWritten": false,
+  "sourceManifestSHA256": "cfcc17793b632c1dfdeb509d2ad13b5f02fe12996824806f05a2b6b08ead2574",
+  "status": "PREPARED_NOT_DISPATCHED",
+  "testsExecuted": 0
+}

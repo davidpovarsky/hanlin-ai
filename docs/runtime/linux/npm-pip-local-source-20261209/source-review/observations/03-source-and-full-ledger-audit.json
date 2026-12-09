@@ -1,0 +1,2911 @@
+{
+  "checks": [
+    {
+      "check": "Exact frozen source manifest digest",
+      "passed": true
+    },
+    {
+      "check": "All manifest paths match frozen21 excludingmanifest",
+      "passed": true
+    },
+    {
+      "check": "All manifest payload sizes and hashes match Git bytes",
+      "passed": true
+    },
+    {
+      "check": "npm:same20definitions and18byte/AST-identical helpers",
+      "passed": true
+    },
+    {
+      "check": "npm:original imports unchanged",
+      "passed": true
+    },
+    {
+      "check": "npm:run differs only in string literals",
+      "passed": true
+    },
+    {
+      "check": "npm:validate_spec control structure differs only in scalar literals",
+      "passed": true
+    },
+    {
+      "check": "npm:onlyqualified integer count changes",
+      "passed": true
+    },
+    {
+      "check": "npm:only fixed identity/count/allowlist module assignments change",
+      "passed": true
+    },
+    {
+      "check": "npm:no new executable module statement",
+      "passed": true
+    },
+    {
+      "check": "npm:unchanged fixed API origin and route",
+      "passed": true
+    },
+    {
+      "check": "npm:RECIPE_PATH exactoriginalreference",
+      "passed": true
+    },
+    {
+      "check": "npm:LEXICAL_PATH exactoriginalreference",
+      "passed": true
+    },
+    {
+      "check": "npm:AUTHENTICATION_PATH exactoriginalreference",
+      "passed": true
+    },
+    {
+      "check": "npm:RECIPE_SHA exactoriginaldigest",
+      "passed": true
+    },
+    {
+      "check": "npm:LEXICAL_SHA exactoriginaldigest",
+      "passed": true
+    },
+    {
+      "check": "npm:AUTHENTICATION_SHA exactoriginaldigest",
+      "passed": true
+    },
+    {
+      "check": "npm:recipe/authenticatedpath/ref/bytes/blobidentity",
+      "passed": true
+    },
+    {
+      "check": "npm:retained original request binds recipe route",
+      "passed": true
+    },
+    {
+      "check": "npm:literal pkgname",
+      "passed": true
+    },
+    {
+      "check": "npm:literal pkgver",
+      "passed": true
+    },
+    {
+      "check": "npm:literal pkgrel",
+      "passed": true
+    },
+    {
+      "check": "npm:onecomplete retained source block",
+      "passed": true
+    },
+    {
+      "check": "npm:exact initial localnames/order and excluded archive URL",
+      "passed": true
+    },
+    {
+      "check": "npm:literalchecksum set unique and complete",
+      "passed": true
+    },
+    {
+      "check": "npm:specexactpath/ref/hash/order/unknownbytes",
+      "passed": true
+    },
+    {
+      "check": "npm:specsourcehash/maxrequests/fixedoutput",
+      "passed": true
+    },
+    {
+      "check": "npm:fixedsourceprofilepath",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:same20definitions and18byte/AST-identical helpers",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:original imports unchanged",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:run differs only in string literals",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:validate_spec control structure differs only in scalar literals",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:onlyqualified integer count changes",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:only fixed identity/count/allowlist module assignments change",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:no new executable module statement",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:unchanged fixed API origin and route",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:RECIPE_PATH exactoriginalreference",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:LEXICAL_PATH exactoriginalreference",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:AUTHENTICATION_PATH exactoriginalreference",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:RECIPE_SHA exactoriginaldigest",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:LEXICAL_SHA exactoriginaldigest",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:AUTHENTICATION_SHA exactoriginaldigest",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:recipe/authenticatedpath/ref/bytes/blobidentity",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:retained original request binds recipe route",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:literal pkgname",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:literal pkgver",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:literal pkgrel",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:onecomplete retained source block",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:exact initial localnames/order and excluded archive URL",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:literalchecksum set unique and complete",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:specexactpath/ref/hash/order/unknownbytes",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:specsourcehash/maxrequests/fixedoutput",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:fixedsourceprofilepath",
+      "passed": true
+    },
+    {
+      "check": "unique original row ada/ada-4.1.1.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row ada/use-any-simdjson-version.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-baselayout/crontab",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-baselayout/color_prompt.sh.disabled",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-baselayout/20locale.sh",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-baselayout/usr_merge_nag.sh",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-baselayout/aliases.conf",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-baselayout/blacklist.conf",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-baselayout/i386.conf",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-baselayout/group",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-baselayout/inittab",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-baselayout/passwd",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-baselayout/profile",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-baselayout/protocols-6.4",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-baselayout/services-6.4",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-baselayout/hier.7",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-616adfeb.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-5243ef4b.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-60ac2099.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-616db30d.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row alpine-keys/alpine-devel@lists.alpinelinux.org-66ba20fe.rsa.pub",
+      "passed": true
+    },
+    {
+      "check": "unique original row apk-tools/apk-tools-v3.0.11.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row apk-tools/repo-hash-sha1.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row bash/bash-5.3-1.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row bash/bashrc",
+      "passed": true
+    },
+    {
+      "check": "unique original row bash/bash-noinfo.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row bash/profile-bashrc.sh",
+      "passed": true
+    },
+    {
+      "check": "unique original row bash/bash53-001",
+      "passed": true
+    },
+    {
+      "check": "unique original row bash/bash53-002",
+      "passed": true
+    },
+    {
+      "check": "unique original row bash/bash53-003",
+      "passed": true
+    },
+    {
+      "check": "unique original row bash/bash53-004",
+      "passed": true
+    },
+    {
+      "check": "unique original row bash/bash53-005",
+      "passed": true
+    },
+    {
+      "check": "unique original row bash/bash53-006",
+      "passed": true
+    },
+    {
+      "check": "unique original row bash/bash53-007",
+      "passed": true
+    },
+    {
+      "check": "unique original row bash/bash53-008",
+      "passed": true
+    },
+    {
+      "check": "unique original row bash/bash53-009",
+      "passed": true
+    },
+    {
+      "check": "unique original row brotli/brotli-1.2.1.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row brotli/optimize-mips.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row brotli/fix-lp64.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/busybox-1.38.0.tar.bz2",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0001-ash-exec-busybox.static.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0002-awk-fix-handling-of-literal-backslashes-in-replaceme.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0003-blkdiscard-ship-link-to-sbin-instead-of-usr-bin.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0004-hexdump-fix-regression-with-n4-e-u.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0005-init-add-support-for-separate-reboot-action.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0006-mount-fix-parsing-proc-mounts-with-long-lines.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0007-tar-fix-TOCTOU-symlink-race-condition.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0008-tunctl-fix-segfault-on-ioctl-failure.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0009-wget-add-header-Accept.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0010-adduser-default-to-sbin-nologin-as-shell-for-system-.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0011-ash-add-built-in-BB_ASH_VERSION-variable.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0012-Avoid-redefined-warnings-when-buiding-with-utmps.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0013-libbb-sockaddr2str-ensure-only-printable-characters-.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0014-modinfo-add-k-option-for-kernel-version.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0015-nologin-Install-applet-to-sbin-instead-of-usr-sbin.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0016-pgrep-add-support-for-matching-against-UID-and-RUID.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0017-properly-fix-wget-https-support.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0018-fsck-resolve-LABEL-.-UUID-.-spec-to-device.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0019-nslookup-sanitize-all-printed-strings-with-printable.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0020-app-location-for-cpio-vi-and-lspci.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0021-udhcpc-set-default-discover-retries-to-5.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0022-ping-make-ping-work-without-root-privileges.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0023-fbsplash-support-console-switching.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0024-fbsplash-support-image-and-bar-alignment-and-positio.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0025-depmod-support-generating-kmod-binary-index-files.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0026-Add-flag-for-not-following-symlinks-when-recursing.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0027-udhcpc-Don-t-background-if-n-is-given.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0028-tests-fix-tarball-creation.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0029-tests-musl-doesn-t-seem-to-recognize-UTC0-as-a-timez.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0030-Hackfix-to-disable-HW-acceleration-for-MD5-SHA1-on-x.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0031-umount-Implement-O-option-to-unmount-by-mount-option.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0032-find-fix-xdev-depth-and-delete.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0033-awk.c-fix-CVE-2023-42366-bug-15874.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0034-awk-Mark-test-for-handling-of-start-of-word-pattern-.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0035-syslogd-fix-wrong-OPT_locallog-flag-detection.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0036-Fix-CVE-2024-58251-sanitize-process-names-when-calli.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0037-Skip-additional-hexdump-test-on-big-endian-systems.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0038-ash-clear-bb_got_signal-for-non-interactive-shell.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0039-Install-lsblk-to-bin-instead-of-usr-bin.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0041-less-Support-the-T-option.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/0042-modprobe-Check-for-ELF-header-to-determine-if-module.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/acpid.logrotate",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/busyboxconfig",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/busyboxconfig-extras",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/bbsuid.c",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/dad.if-up",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/ssl_client.c",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/default.script",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/udhcpc.conf",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/securetty",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/acpid-poweroff.sh",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/acpid.initd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/crond.confd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/crond.initd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/klogd.confd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/klogd.initd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/ntpd.confd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/ntpd.initd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/rdate.confd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/rdate.initd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/syslog.confd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/syslog.initd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/loadkmap.confd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/loadkmap.initd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/watchdog.confd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/watchdog.initd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/mdev.initd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/dnsd.initd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/httpd.confd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/httpd.initd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/inetd.initd",
+      "passed": true
+    },
+    {
+      "check": "unique original row busybox/udhcpd.initd",
+      "passed": true
+    },
+    {
+      "check": "unique original row bzip2/bzip2-1.0.8.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row bzip2/bzip2-1.0.4-makefile-CFLAGS.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row bzip2/bzip2-1.0.4-man-links.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row bzip2/bzip2-1.0.2-progress.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row bzip2/bzip2-1.0.3-no-test.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row bzip2/saneso.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row bzip2/bzip2.pc.in",
+      "passed": true
+    },
+    {
+      "check": "unique original row c-ares/c-ares-1.34.9.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row ca-certificates/ca-certificates-20261020.tar.bz2",
+      "passed": true
+    },
+    {
+      "check": "unique original row curl/curl-8.23.0.tar.xz",
+      "passed": true
+    },
+    {
+      "check": "unique original row expat/expat-2.11.0.tar.xz",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/gcc-15.2.0.tar.xz",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0001-posix_memalign.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0002-gcc-poison-system-directories.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0003-specs-turn-on-Wl-z-now-by-default.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0006-Enable-Wformat-and-Wformat-security-by-default.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0007-Enable-Wtrampolines-by-default.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0008-gcc-disable-SSP-on-ffreestanding-nostdlib-and-nodefa.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0009-gcc-params-set-default-ssp-buffer-size-to-4.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0010-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0011-Don-t-declare-asprintf-if-defined-as-a-macro.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0012-libiberty-copy-PIC-objects-during-build-process.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0013-libgcc_s.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0014-nopie.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0015-ada-fix-shared-linking.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0016-build-fix-CXXFLAGS_FOR_BUILD-passing.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0017-add-fortify-headers-paths.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0019-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0020-aarch64-disable-multilib-support.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0021-s390x-disable-multilib-support.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0022-ppc64-le-disable-multilib-support.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0023-x86_64-disable-multilib-support.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0024-riscv-disable-multilib-support.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0025-always-build-libgcc_eh.a.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0026-ada-libgnarl-remove-use-of-glibc-specific-pthread_rw.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0027-ada-libgnarl-use-posix_openpt-instead-of-glibc-speci.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0028-ada-libgnarl-adaint-fix-sched.h-inclusion-for-musl.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0029-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0030-configure-fix-detection-of-atomic-builtins-in-libato.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0032-gdc-unconditionally-link-libgphobos-against-libucont.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0033-druntime-link-against-libucontext-on-all-platforms.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0035-libphobos-do-not-use-LFS64-symbols.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0036-libgo-fix-lfs64-use.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0037-loongarch-disable-multilib-support.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0038-static-PIE-ensure-static-reaches-the-linker.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0042-libsanitizer-struct_sock_fprog_sz.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row gcc/0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row git/git-2.56.1.tar.xz",
+      "passed": true
+    },
+    {
+      "check": "unique original row git/git-daemon.initd",
+      "passed": true
+    },
+    {
+      "check": "unique original row git/git-daemon.confd",
+      "passed": true
+    },
+    {
+      "check": "unique original row hdrhistogram-c/HdrHistogram_c-0.12.1.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row icu/icu4c-78.3-sources.tgz",
+      "passed": true
+    },
+    {
+      "check": "unique original row icu/icu4c-78.3-data.zip",
+      "passed": true
+    },
+    {
+      "check": "unique original row icu/icu4c-78.3-data-bin-b.zip",
+      "passed": true
+    },
+    {
+      "check": "unique original row icu/icu4c-78.3-data-bin-l.zip",
+      "passed": true
+    },
+    {
+      "check": "unique original row icu/standardize-vtzone-output.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row icu/pc.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row icu/data-filter-en.yml",
+      "passed": true
+    },
+    {
+      "check": "unique original row icu/fix-32-bit-test.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row libffi/libffi-3.8.2.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row libffi/fix-tests-fortify.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row libffi/LoongArch-align-the-by-value-aggregate-arguments-wit.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row libffi/test-cls-struct-overaligned.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row libidn2/libidn2-2.3.8.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row libpsl/libpsl-0.21.5.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row libunistring/libunistring-1.4.2.tar.xz",
+      "passed": true
+    },
+    {
+      "check": "unique original row llhttp/nodejs-e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row mpdecimal/mpdecimal-4.0.1.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row musl/musl-1.2.6.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row musl/handle-aux-at_base.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row musl/0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row musl/0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row musl/fix-loongarch64-zero-len-extcontext.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row musl/CVE-2026-6042.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row musl/CVE-2026-40200.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row musl/fstatat-null.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row musl/adjust-paths.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row musl/CVE-2026-107891.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row musl/ldconfig",
+      "passed": true
+    },
+    {
+      "check": "unique original row musl/__stack_chk_fail_local.c",
+      "passed": true
+    },
+    {
+      "check": "unique original row musl/getconf.c",
+      "passed": true
+    },
+    {
+      "check": "unique original row musl/getent.c",
+      "passed": true
+    },
+    {
+      "check": "unique original row musl/iconv.c",
+      "passed": true
+    },
+    {
+      "check": "unique original row ncurses/ncurses-6.6-20261114.tgz",
+      "passed": true
+    },
+    {
+      "check": "unique original row ncurses/cleanup-pkgconfig-ldflags.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row nghttp2/nghttp2-1.71.0.tar.xz",
+      "passed": true
+    },
+    {
+      "check": "unique original row nodejs/node-v26.13.1.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row nodejs/remove-unused-openssl-config.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row nodejs/fix-shared-simdutf.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row nodejs/ppc64le-adjust-gcc-toc-flags.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row nodejs/crates-auditable.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row nodejs/install-no-build.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row nodejs/v8-riscv-trap-handler.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row nodejs/v8-no-static-zlib.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row nodejs/v8-disable-trap-handler-on-riscv-sv39.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row nodejs/v8-ppc_vsx-inl.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row nodejs/v8-x86_mm_cvtsi128_si64.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row nodejs/v8-yield-processor.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row nodejs/v8-armhf_fixedtag.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row nodejs/v8-s390x_mmap.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row nodejs/v8-maglev-ir-riscv.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row nodejs/v8-temporal-zoneinfo64-length.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row nodejs/nodejs.pc.in",
+      "passed": true
+    },
+    {
+      "check": "unique original row npm/npm-12.2.3.tgz",
+      "passed": true
+    },
+    {
+      "check": "unique original row npm/dont-check-for-last-version.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row npm/npmrc",
+      "passed": true
+    },
+    {
+      "check": "unique original row openssl/openssl-3.5.10.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row openssl/auxv.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row pax-utils/pax-utils-1.3.11.tar.xz",
+      "passed": true
+    },
+    {
+      "check": "unique original row pcre2/pcre2-10.49.tar.bz2",
+      "passed": true
+    },
+    {
+      "check": "unique original row py3-pip/pip-26.2.1.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row py3-pip/certifi-cacert-2026.10.23.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row python3/Python-3.14.10.tar.xz",
+      "passed": true
+    },
+    {
+      "check": "unique original row python3/idle.desktop",
+      "passed": true
+    },
+    {
+      "check": "unique original row python3/externally-managed",
+      "passed": true
+    },
+    {
+      "check": "unique original row python3/musl-find_library.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row readline/readline-8.3.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row readline/fix-ncurses-underlinking.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row readline/inputrc",
+      "passed": true
+    },
+    {
+      "check": "unique original row readline/readline83-001.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row readline/readline83-002.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row readline/readline83-003.patch",
+      "passed": true
+    },
+    {
+      "check": "unique original row simdjson/simdjson-5.2.0.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row simdutf/simdutf-9.4.0.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row sqlite/sqlite-autoconf-3540100.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row sqlite/sqlite-src-3540100.zip",
+      "passed": true
+    },
+    {
+      "check": "unique original row xz/xz-5.8.5.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row zlib/zlib-1.4.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row zstd/zstd-1.6.0.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "unique original row zstd/fix-32bit-multithread-tests_patch",
+      "passed": true
+    },
+    {
+      "check": "fulloriginal266/76ledger counts",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('zlib', 'zlib-1.4.tar.gz')",
+      "passed": true
+    },
+    {
+      "check": "saved cumulative rows equal actual delta docs/runtime/linux/zlib-source-unit4-20261208/execution/ledger-delta.json",
+      "passed": true
+    },
+    {
+      "check": "saved cumulative accounting docs/runtime/linux/zlib-source-unit4-20261208/execution/ledger-delta.json",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('musl', 'musl-1.2.6.tar.gz')",
+      "passed": true
+    },
+    {
+      "check": "saved cumulative rows equal actual delta docs/runtime/linux/musl-source-unit5-20261208/execution/ledger-delta.json",
+      "passed": true
+    },
+    {
+      "check": "saved cumulative accounting docs/runtime/linux/musl-source-unit5-20261208/execution/ledger-delta.json",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('musl', 'handle-aux-at_base.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('musl', '0001-add-stub-for-pthread_mutexattr_setprioceiling.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('musl', '0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('musl', 'fix-loongarch64-zero-len-extcontext.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('musl', 'CVE-2026-6042.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('musl', 'CVE-2026-40200.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('musl', 'fstatat-null.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('musl', 'adjust-paths.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('musl', 'CVE-2026-107891.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('musl', 'ldconfig')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('musl', '__stack_chk_fail_local.c')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('musl', 'getconf.c')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('musl', 'getent.c')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('musl', 'iconv.c')",
+      "passed": true
+    },
+    {
+      "check": "saved cumulative rows equal actual delta docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/ledger-delta.json",
+      "passed": true
+    },
+    {
+      "check": "saved cumulative accounting docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/ledger-delta.json",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('readline', 'readline-8.3.tar.gz')",
+      "passed": true
+    },
+    {
+      "check": "saved cumulative rows equal actual delta docs/runtime/linux/readline-source-unit7-20261208/execution/ledger-delta.json",
+      "passed": true
+    },
+    {
+      "check": "saved cumulative accounting docs/runtime/linux/readline-source-unit7-20261208/execution/ledger-delta.json",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('libidn2', 'libidn2-2.3.8.tar.gz')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('mpdecimal', 'mpdecimal-4.0.1.tar.gz')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('bzip2', 'bzip2-1.0.8.tar.gz')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('ncurses', 'ncurses-6.6-20261114.tgz')",
+      "passed": true
+    },
+    {
+      "check": "saved cumulative rows equal actual delta docs/runtime/linux/ordinary-gzip-source-results-20261209/ledger-delta.json",
+      "passed": true
+    },
+    {
+      "check": "saved cumulative accounting docs/runtime/linux/ordinary-gzip-source-results-20261209/ledger-delta.json",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('bzip2', 'bzip2-1.0.4-makefile-CFLAGS.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('bzip2', 'bzip2-1.0.4-man-links.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('bzip2', 'bzip2-1.0.2-progress.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('bzip2', 'bzip2-1.0.3-no-test.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('bzip2', 'saneso.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('bzip2', 'bzip2.pc.in')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('ncurses', 'cleanup-pkgconfig-ldflags.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('readline', 'fix-ncurses-underlinking.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('readline', 'inputrc')",
+      "passed": true
+    },
+    {
+      "check": "saved cumulative rows equal actual delta docs/runtime/linux/ordinary-local-source-results-20261209/ledger-delta.json",
+      "passed": true
+    },
+    {
+      "check": "saved cumulative accounting docs/runtime/linux/ordinary-local-source-results-20261209/ledger-delta.json",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('libffi', 'fix-tests-fortify.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('libffi', 'LoongArch-align-the-by-value-aggregate-arguments-wit.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('libffi', 'test-cls-struct-overaligned.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('python3', 'idle.desktop')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('python3', 'externally-managed')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('python3', 'musl-find_library.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('brotli', 'optimize-mips.patch')",
+      "passed": true
+    },
+    {
+      "check": "delta exact original unresolved and distinct ('brotli', 'fix-lp64.patch')",
+      "passed": true
+    },
+    {
+      "check": "saved cumulative rows equal actual delta docs/runtime/linux/libffi-python-brotli-results-20261209/ledger-delta.json",
+      "passed": true
+    },
+    {
+      "check": "saved cumulative accounting docs/runtime/linux/libffi-python-brotli-results-20261209/ledger-delta.json",
+      "passed": true
+    },
+    {
+      "check": "complete114referencedrows",
+      "passed": true
+    },
+    {
+      "check": "exactdeclaredchain76to114",
+      "passed": true
+    },
+    {
+      "check": "three selected identities distinct and original unresolved",
+      "passed": true
+    },
+    {
+      "check": "cumulative proposed rows exact",
+      "passed": true
+    },
+    {
+      "check": "batchhypotheticalcountsnotactual",
+      "passed": true
+    },
+    {
+      "check": "batchboundedserialfirstfailure",
+      "passed": true
+    },
+    {
+      "check": "npm:batchsource/spec/input/recipe binding",
+      "passed": true
+    },
+    {
+      "check": "py3-pip:batchsource/spec/input/recipe binding",
+      "passed": true
+    },
+    {
+      "check": "outernewreviewandexecutionbindingremainpending",
+      "passed": true
+    }
+  ],
+  "failedChecks": [],
+  "ledger": {
+    "actualAddedRowsByThisPreparation": 0,
+    "chain": [
+      {
+        "added": 1,
+        "after": 77,
+        "before": 76,
+        "reference": {
+          "bytes": 1869,
+          "gitBlobID": "ef90b0f003863b68055c451b6a5475eb9d172dc6",
+          "gitCommit": "1720a5845275112ebffe46b0b8ee45f06c21373a",
+          "path": "docs/runtime/linux/zlib-source-unit4-20261208/execution/ledger-delta.json",
+          "sha256": "4227a5f964fa0069e3798450bf9be3e663210210c42f50e23f84a87dde36d039"
+        },
+        "rows": [
+          {
+            "declaredSHA512": "13f02285da85956ff722d814695b96807aff7a511ebf4b6d98cf708c353920666093cc18b6653cd7992c8e75c103f7b4baf2de3a105c2db9dcd62bab2c940859",
+            "filename": "zlib-1.4.tar.gz",
+            "origin": "zlib"
+          }
+        ]
+      },
+      {
+        "added": 1,
+        "after": 78,
+        "before": 77,
+        "reference": {
+          "bytes": 5331,
+          "gitBlobID": "53603fe61470c572a494a9805c035dbe70ede8d2",
+          "gitCommit": "43b7d71862120b3a7bfcb1f510f710a5bca437dd",
+          "path": "docs/runtime/linux/musl-source-unit5-20261208/execution/ledger-delta.json",
+          "sha256": "0e5eec608a0860d43cbcf68f081070ed5408082999350c67683f75f1d3040b1f"
+        },
+        "rows": [
+          {
+            "declaredSHA512": "1adad96eddb3a2eb0cacb3e363b0046568925fcdd75cf8b0503f2139df1f693d64730779ca0ce8131b7624ab2d37f4247bb1d3393c523de6e30d2b1d7732555c",
+            "filename": "musl-1.2.6.tar.gz",
+            "origin": "musl"
+          }
+        ]
+      },
+      {
+        "added": 14,
+        "after": 92,
+        "before": 78,
+        "reference": {
+          "bytes": 9468,
+          "gitBlobID": "3459a8fd0ef315680c78126eb3e1230dd29e6643",
+          "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+          "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/ledger-delta.json",
+          "sha256": "90f7434b7e15b75411fda39577e8b12ed4e91223957966c605cd67ccc6ec647b"
+        },
+        "rows": [
+          {
+            "declaredSHA512": "a76f79b801497ad994746cf82bb6eaf86f9e1ae646e6819fbae8532a7f4eee53a96ac1d4e789ec8f66aea2a68027b0597f7a579b3369e01258da8accfce41370",
+            "filename": "handle-aux-at_base.patch",
+            "origin": "musl"
+          },
+          {
+            "declaredSHA512": "83ec0f774dbb5d4f4d4b917d149ea0ef609d028d18ae7624e90fedda6e3174c91ade93751bfd376adfa2848155110fc4dd02b6790363b98e5395c4787e8731e8",
+            "filename": "0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+            "origin": "musl"
+          },
+          {
+            "declaredSHA512": "9ef51d5ac37fb24cdd0a86952d88c9f0dcbb318a71762ac0cee44db8c35b5197fd14d5b61059a476d46da79389f002ba29ab5ab2773c4fe256efb1ea6616b448",
+            "filename": "0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+            "origin": "musl"
+          },
+          {
+            "declaredSHA512": "6eae45aa82db69bc96386aedf3d1bfe83dfa0a7b4b824326c1c7e1bab31100d635ed0e8930c26a1694697fad59167a42e2b5f3a2ac51b07e36d85f047e268cff",
+            "filename": "fix-loongarch64-zero-len-extcontext.patch",
+            "origin": "musl"
+          },
+          {
+            "declaredSHA512": "f7849abeab0e4eab992a80464afa07b9c8aae5cee76040523b9dbc0931435f28ea8f5792b8a4a0cd6d608ac2f37e3225e89afcb3171a0a6df44450ed57cee83b",
+            "filename": "CVE-2026-6042.patch",
+            "origin": "musl"
+          },
+          {
+            "declaredSHA512": "a64ab7688d1a85e560b5687783df482d2467a79a74400da5a1601382847d6b4e6a79b7529a8dc80c46ddda8dc2a812f2261557fc8ee98dc3bdf7322761bd6d9c",
+            "filename": "CVE-2026-40200.patch",
+            "origin": "musl"
+          },
+          {
+            "declaredSHA512": "f30b0c54150d71ef3250d9683c33447777a1853d61e32f2bff8bb506a11f74c2afab46f17f977de216197f5268dd931c722447e086d6c8967113fab6be18fe75",
+            "filename": "fstatat-null.patch",
+            "origin": "musl"
+          },
+          {
+            "declaredSHA512": "639bc8d43e063460e0f7316e3e8239453ceaec5ad1d3f72c997c351c32aedffa16026f7e1d8ce692ebc3df96f3b53dee40ed36f8db2231f4843bb1099fbbe949",
+            "filename": "adjust-paths.patch",
+            "origin": "musl"
+          },
+          {
+            "declaredSHA512": "df73a35b9da531021ad5b1a6aad12b9d8d69de2bed7fc91b1156d9727476ab25c0d3c2341d60488152ee8ccbddb83786e91fff950cdb177b9b04673da98fdc4e",
+            "filename": "CVE-2026-107891.patch",
+            "origin": "musl"
+          },
+          {
+            "declaredSHA512": "29da5e89358103846a42987c2a5ff26ec131e29a6a7a714cd0e2941baf1f1e5cd9b1ee66f488c8e222135031bf2de507d7d05b037ab65c30482147dba63d2e52",
+            "filename": "ldconfig",
+            "origin": "musl"
+          },
+          {
+            "declaredSHA512": "062bb49fa54839010acd4af113e20f7263dde1c8a2ca359b5fb2661ef9ed9d84a0f7c3bc10c25dcfa10bb3c5a4874588dff636ac43d5dbb3d748d75400756d0b",
+            "filename": "__stack_chk_fail_local.c",
+            "origin": "musl"
+          },
+          {
+            "declaredSHA512": "0d80f37b34a35e3d14b012257c50862dfeb9d2c81139ea2dfa101d981d093b009b9fa450ba27a708ac59377a48626971dfc58e20a3799084a65777a0c32cbc7d",
+            "filename": "getconf.c",
+            "origin": "musl"
+          },
+          {
+            "declaredSHA512": "48732b0a4eac10446321f285767e1d9a1ae8ff71b934333408f12c7347e3c4640956dacaf7c018134659f68e2431283b900cc89481d8cd7fb1a8dfdccea35811",
+            "filename": "getent.c",
+            "origin": "musl"
+          },
+          {
+            "declaredSHA512": "9d42d66fb1facce2b85dad919be5be819ee290bd26ca2db00982b2f8e055a0196290a008711cbe2b18ec9eee8d2270e3b3a4692c5a1b807013baa5c2b70a2bbf",
+            "filename": "iconv.c",
+            "origin": "musl"
+          }
+        ]
+      },
+      {
+        "added": 1,
+        "after": 93,
+        "before": 92,
+        "reference": {
+          "bytes": 3598,
+          "gitBlobID": "ca11b01b07fb9942c05b8ac68c84fca157320277",
+          "gitCommit": "2e8158935368738ae91c80e6e504ed0c61aa917c",
+          "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/ledger-delta.json",
+          "sha256": "da57744376c892e9cd98a45eaccd503a8209b020f4c7507a6b607bf62853b37d"
+        },
+        "rows": [
+          {
+            "declaredSHA512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344",
+            "filename": "readline-8.3.tar.gz",
+            "origin": "readline"
+          }
+        ]
+      },
+      {
+        "added": 4,
+        "after": 97,
+        "before": 93,
+        "reference": {
+          "bytes": 8991,
+          "gitBlobID": "2b71c40e18c919ca5aa57af96e6aa43b357e3dbf",
+          "gitCommit": "edcd0866ce8e72822978a5ce52d34b57c796be1f",
+          "path": "docs/runtime/linux/ordinary-gzip-source-results-20261209/ledger-delta.json",
+          "sha256": "89a179220a1cd4ef41dedf421c89d57d557ac3e0727634df48e9c940530f1dca"
+        },
+        "rows": [
+          {
+            "declaredSHA512": "4d8427c0f115268132f7544e80a808c883ab1406338f6c529b1a586b016d57aedb0857f66166eb8d9f37d70efc9dccf907b673b43b17bcf258c8797db1e829ce",
+            "filename": "libidn2-2.3.8.tar.gz",
+            "origin": "libidn2"
+          },
+          {
+            "declaredSHA512": "431fa8ab90d6b8cdecc38b1618fd89d040185dec3c1150203e20f40f10a16160058f6b8abddd000f6ecb74f4dc42d9fef8111444f1496ab34c34f6b814ed32b7",
+            "filename": "mpdecimal-4.0.1.tar.gz",
+            "origin": "mpdecimal"
+          },
+          {
+            "declaredSHA512": "083f5e675d73f3233c7930ebe20425a533feedeaaa9d8cc86831312a6581cefbe6ed0d08d2fa89be81082f2a5abdabca8b3c080bf97218a1bd59dc118a30b9f3",
+            "filename": "bzip2-1.0.8.tar.gz",
+            "origin": "bzip2"
+          },
+          {
+            "declaredSHA512": "5bb8693961b049a3287d7b422f2021e6b754356507d024a7efd638b7ff46009551cc0d29bb5dcabb87cdd5521d44be9acdef99a0cd616358d3ce82561fa78cd8",
+            "filename": "ncurses-6.6-20261114.tgz",
+            "origin": "ncurses"
+          }
+        ]
+      },
+      {
+        "added": 9,
+        "after": 106,
+        "before": 97,
+        "reference": {
+          "bytes": 13378,
+          "gitBlobID": "6fdfcabc8fe74d31bc486c28893e5b60588b9ba6",
+          "gitCommit": "f398587cb0a065e1fd2ad9c0f2e50216b7dfcf92",
+          "path": "docs/runtime/linux/ordinary-local-source-results-20261209/ledger-delta.json",
+          "sha256": "f03bded1aac06391af2bad4307bf8cb9f6dd67b84f059601e76cd793e6c3950c"
+        },
+        "rows": [
+          {
+            "declaredSHA512": "d0430ae96d7a2d4e658a101c84262ba11048e3e3110ae9d7855b36792abc7827c0daba3cdcdec629130a9d3beb128052de458242e494a35962e903e50eddfe45",
+            "filename": "bzip2-1.0.4-makefile-CFLAGS.patch",
+            "origin": "bzip2"
+          },
+          {
+            "declaredSHA512": "2d9a306bc0f552a58916ebc702d32350a225103c487e070d2082121a54e07f1813d3228f43293cc80a4bee62053fd597294c99a1751b1685cd678f4e5c6a2fe7",
+            "filename": "bzip2-1.0.4-man-links.patch",
+            "origin": "bzip2"
+          },
+          {
+            "declaredSHA512": "b6810c73428f17245e0d7c2decd00c88986cd8ad1cfe4982defe34bdab808d53870ed92cb513b2d00c15301747ceb6ca958fb0e0458d0663b7d8f7c524f7ba4e",
+            "filename": "bzip2-1.0.2-progress.patch",
+            "origin": "bzip2"
+          },
+          {
+            "declaredSHA512": "aefcafaaadc7f19b20fe023e0bd161127b9f32e0cd364621f6e5c03e95fb976e7e69e354ec46673a554392519532a3bfe56d982a5cde608c10e0b18c3847a030",
+            "filename": "bzip2-1.0.3-no-test.patch",
+            "origin": "bzip2"
+          },
+          {
+            "declaredSHA512": "dd624110ce06426d2990ad1de96f5b6a2790c599030fb8848e26b64aa847cf956806f7a539fe61c6005d99bfc135920fc704f274862d2557ab1861adb7391d45",
+            "filename": "saneso.patch",
+            "origin": "bzip2"
+          },
+          {
+            "declaredSHA512": "e17c6f8f88a89d38667a68cd1397c863663c7996a9f18481f3f6ed35902044220c01e5fe19f114159fceac068a4dd32c2ddc903f0d0901cdf722c841dd9f2b93",
+            "filename": "bzip2.pc.in",
+            "origin": "bzip2"
+          },
+          {
+            "declaredSHA512": "201ef1876655101cedabc83a0ce46f75079b08f565ca8de4cf96fd69e41332a2d0597b77fe360dc58b10772586fa39bd52ac9ee670a912fef84840278356065a",
+            "filename": "cleanup-pkgconfig-ldflags.patch",
+            "origin": "ncurses"
+          },
+          {
+            "declaredSHA512": "3fa096385feee5f6c01866ef220a92ba646dcebf59c6bba701bc5a3d234df899c37c8f7954b900aa2738c70697b7444da2c9b76dc64ba33c68dec02ac2244371",
+            "filename": "fix-ncurses-underlinking.patch",
+            "origin": "readline"
+          },
+          {
+            "declaredSHA512": "5dbe872e94166aaed7ca2edec5a34ef9b13b254381e252cc6d851877b461579903cbb5b5dc588eabececcf1ebe636f6cb4da406cd01b64757f8c7e7f62e9a276",
+            "filename": "inputrc",
+            "origin": "readline"
+          }
+        ]
+      },
+      {
+        "added": 8,
+        "after": 114,
+        "before": 106,
+        "reference": {
+          "bytes": 13194,
+          "gitBlobID": "f615c9cde2290b02e49305c8e0b33254613fc275",
+          "gitCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+          "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/ledger-delta.json",
+          "sha256": "fc738e1bc54a16c51f1e5ca199e21c80a6e93b0346793e822120978beaf1137b"
+        },
+        "rows": [
+          {
+            "declaredSHA512": "8575b74cca8838a36e7a286d478de5d6c7887fde7a8aacc284ee2754e953122e4558bec1c0c833a448220d1dd1977ebc5991a1c289bbe221197b3f713a05bd2f",
+            "filename": "fix-tests-fortify.patch",
+            "origin": "libffi"
+          },
+          {
+            "declaredSHA512": "29db8f49cc346d3bff1e76f4621dd64b1e70d714d17b541fca8d1faad991c3efc05cff30c175617606983d8f18985db0fae599a234393cdbfb5b0f92ca22c64d",
+            "filename": "LoongArch-align-the-by-value-aggregate-arguments-wit.patch",
+            "origin": "libffi"
+          },
+          {
+            "declaredSHA512": "5813df66ee7b4f0e0b265821f41cd2fd8b3661054fd93214fc675b46518880cb541046cf0db55714b647b5a3fe534289f0f81be7ee9b5365c0396a4d58146684",
+            "filename": "test-cls-struct-overaligned.patch",
+            "origin": "libffi"
+          },
+          {
+            "declaredSHA512": "f1ecb004871dc7e0c794eebe94ca1084b211924ecc97edc57f32a7c8df5d572e9ca6cdc45d6fc08009e480eb9a2c9f3d359d46989dc72c03679eb94ad97a2916",
+            "filename": "idle.desktop",
+            "origin": "python3"
+          },
+          {
+            "declaredSHA512": "46dd8230ee2ab66e9c4157c10b2bd9c414fd7f30be0bee73e21a9eea88f63fff362d47828e0fc77ddc59df097b414b21505f8b5f98bc866381115c58ae3f4862",
+            "filename": "externally-managed",
+            "origin": "python3"
+          },
+          {
+            "declaredSHA512": "ab8eaa2858d5109049b1f9f553198d40e0ef8d78211ad6455f7b491af525bffb16738fed60fc84e960c4889568d25753b9e4a1494834fea48291b33f07000ec2",
+            "filename": "musl-find_library.patch",
+            "origin": "python3"
+          },
+          {
+            "declaredSHA512": "73b1fc67d7680d9841d90be020d224b158bab047e0641d129ce3f9cafe0d39a375b803ace3b3e0e0dc94b982dc566367b2c1407c120edaa32ab8f3bdf83740d7",
+            "filename": "optimize-mips.patch",
+            "origin": "brotli"
+          },
+          {
+            "declaredSHA512": "6fa19d521a50ba473be2b2cd6b13c3f9b9b988420b51a515823bd61db1b5142b51d2043c394feb815ba3ddab6e6cdc7b9c49acfe6efab59a58714cf29532fe6d",
+            "filename": "fix-lp64.patch",
+            "origin": "brotli"
+          }
+        ]
+      }
+    ],
+    "currentMissingRows": 152,
+    "currentReferencedRows": 114,
+    "hypotheticalMissingAfter": 149,
+    "hypotheticalReferencedIfAllThreeLaterQualify": 117,
+    "initialReferencedRows": 76,
+    "originalRows": 266,
+    "referencedIdentities": [
+      {
+        "declaredSHA512": "2da8d8057f88363665732ec8091bb76fc4d6f032a1b9d8931e9c9cb18ea447da5ae9be88dfc2be1654639c897b3d5578d4eabdcf4e26baf72f3146798786b99b",
+        "filename": "apk-tools-v3.0.11.tar.gz",
+        "origin": "apk-tools"
+      },
+      {
+        "declaredSHA512": "6f6442d73d994964d78f06433a611902cbb066a457f3532544278b1422aa0aa276ccec1f2438ea7e93a8a048d3fdbf72ccd9a79d210f44870fda467bc43cb9fd",
+        "filename": "repo-hash-sha1.patch",
+        "origin": "apk-tools"
+      },
+      {
+        "declaredSHA512": "6fa19d521a50ba473be2b2cd6b13c3f9b9b988420b51a515823bd61db1b5142b51d2043c394feb815ba3ddab6e6cdc7b9c49acfe6efab59a58714cf29532fe6d",
+        "filename": "fix-lp64.patch",
+        "origin": "brotli"
+      },
+      {
+        "declaredSHA512": "73b1fc67d7680d9841d90be020d224b158bab047e0641d129ce3f9cafe0d39a375b803ace3b3e0e0dc94b982dc566367b2c1407c120edaa32ab8f3bdf83740d7",
+        "filename": "optimize-mips.patch",
+        "origin": "brotli"
+      },
+      {
+        "declaredSHA512": "3e56f8854b64a32621757492b3c8170ba33b07084f4bbfed2c0921fd474d87925899a5781366a97a289e71ef393458f5c033055d5ff503ac236f958662463de5",
+        "filename": "0001-ash-exec-busybox.static.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "f33ebf9cc7c002bcac9679a1525baad77eff5ba8e7a6ea9e25818de10285ca3fffd268a4f9ae797a016260acd0bf1f79b1d0d38c42ff2c133411ae3ccb9b257e",
+        "filename": "0002-awk-fix-handling-of-literal-backslashes-in-replaceme.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "d837429bd3058fe2d3b09be845787154ccef8f8ffb1347ff338e8a73d5b17dcc5e4d5550fa23a6deb31ae798613a3064f955b84bceec58b1bb9c9f2434f28df6",
+        "filename": "0003-blkdiscard-ship-link-to-sbin-instead-of-usr-bin.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "b0d99e46b350287bb2ca2c8ac0b0cb5e1d7b8070ab67932da3fde32c1219808e599dfe2acf7eee235f1f8fe5d371d66769fb182fdd37b165d889f8c6aa60d796",
+        "filename": "0004-hexdump-fix-regression-with-n4-e-u.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "b23f11208704a9f3535cbee1df7a18d59f1c15fc941a2e4dbbb477bf8123bd02dbb4ca21c3688c3d0eb2cfc6bc9fd509b5035f8c6aa90a8af164ffa7139e99cf",
+        "filename": "0005-init-add-support-for-separate-reboot-action.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "c4e96396e8874899bd301305169902d6f28b9f40623526e048c2c55374a565c500f420e41967263b6501ee479e2b21492e1c89f1c2bab53db85d8412604e0cbd",
+        "filename": "0006-mount-fix-parsing-proc-mounts-with-long-lines.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "35fc444eeed26c3a70c1abbe3b8a7ba0c7f737a5460245314c0be268f0dfcf21bc81fd083ce3bf854f04ee83836279bb53f516214243448224298f18a67a6241",
+        "filename": "0007-tar-fix-TOCTOU-symlink-race-condition.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "b23decc42b67941fb4166f29f28eff6e7a9837e42d3486f575216a55c4782b4209286e3dfadae7ea7a69ec690dcb9ce5dda59691a0e7d4fd71fcf514b6f44f1a",
+        "filename": "0008-tunctl-fix-segfault-on-ioctl-failure.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "4a6a0b065e65210dae1214bf9311efcf4aa0174a7fb28cb0a746aadefd06d52a5e1defb0e2cecc22ea4a5989a5f9cf42baa9cab9f56a000bea67effa771429ed",
+        "filename": "0009-wget-add-header-Accept.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "785d231f28cc476116d633b52dfd49f66ccd0c50fff28e4baaf0fad202504341563f201f33b58c0d55d8394e0ae7c02cb76e92b797815e88b72d18b0b9773611",
+        "filename": "0010-adduser-default-to-sbin-nologin-as-shell-for-system-.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "1f3a18b5fa772b011990a280c023be3b8de67c712424488daaa2ef45f64d2dc61d17b2de8de33263dd118bf018aae4823750375927aa2aa24a758bd8a2a33178",
+        "filename": "0011-ash-add-built-in-BB_ASH_VERSION-variable.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "e285112252dd6b7e20fa324490c989b186fff38731375aff8bcf4b45daca3f4c60bc66c2600b7381df1c3c45036290698bb0ed708eca07e1d792fb676f307f95",
+        "filename": "0012-Avoid-redefined-warnings-when-buiding-with-utmps.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "a3a6b77e5ee76183cae230d3e9b6abc0e23d11b7967f0b4b8146c09e76ae8ef1986abf6dd07bd1050f67b67e08534623589ae25a942255c6b9eeb390ff8829f2",
+        "filename": "0013-libbb-sockaddr2str-ensure-only-printable-characters-.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "d39f55e0b629fa0ef5668d4ba8f1758fd9fb3fec4137102f0e72f4dc69daf30c352ab5751689f478277a4c8704b98b6ed9a9615df187124e945171a6071b8d31",
+        "filename": "0014-modinfo-add-k-option-for-kernel-version.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "b50ae37eba3fe06368fae49a053796156a4e8f1ecc775bf3328d8105fca1ba2ae10246146ce92b44df845b4250660aca3e613177dda8330b7b6621a2a8017362",
+        "filename": "0015-nologin-Install-applet-to-sbin-instead-of-usr-sbin.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "b434b370937768c08c723fe025269f17eecc84780d931718ec43c1064c9068fb99b453062a4532e573f4869db98dcc0a9902580148d3901e3ef629a779cae68f",
+        "filename": "0016-pgrep-add-support-for-matching-against-UID-and-RUID.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "697ece602ed3252a50c7185ed2432059fd1cd777cd280e8b3026ea2f25c303e6833cce1e7db0f075227aeddbc99223b1fa9aab61fb35e0ece44290a397b16553",
+        "filename": "0017-properly-fix-wget-https-support.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "4209527e55975eeadde8328ccb5b0d131e4ae058db375aaaa7614308edc0995561ef3115550ea8b39a7b334de557d5efc811aa0decd80893fe22c71290b1fea0",
+        "filename": "0018-fsck-resolve-LABEL-.-UUID-.-spec-to-device.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "c22f3c8fafdae6bb84e896122cb5ad2c066fe47bcbaf739588467f274b68ba7a4969d1dab76f24fac6e2be2448758847a8fcf8d84ef07f318a2f264e560d6a46",
+        "filename": "0019-nslookup-sanitize-all-printed-strings-with-printable.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "a3813834ab36d080ca4de1bb1f8a59f53951f0cfdcf68684d8eb1b73f6de353170d804207e96d1fc1a8694447ac6a27672baf22132ee0f65485f14b238346040",
+        "filename": "0020-app-location-for-cpio-vi-and-lspci.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "07ca83a30987dfd2d9975453ffd7db1fbf7df676fbc77bd2d827f206c2d1502b41e0e4a9bc603213a7f4a9942bfddf09015ac9889499c24db2ea63e86df7fb2f",
+        "filename": "0021-udhcpc-set-default-discover-retries-to-5.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "97c8a257d4788399f709a18e7c824f3fd95b8f389b42a91bc757b098264865f91b83639d79444f4d7679cdd5ac58e9f70f7b1bedb8d5934d092ee7fd114664de",
+        "filename": "0022-ping-make-ping-work-without-root-privileges.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "6d8e3c061e6f276cb1054a673c1634ecbeecd5c40a692b39452a8351fdf21e04a07f42c365b8aec44a16cd7d47993c20c6410631f16f014b3cc0dc50d02eed80",
+        "filename": "0023-fbsplash-support-console-switching.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "cee1fd91286b610a2340dc6cb780b4d4868b8c65e28c7447b0881bebd50453b06595c73020b09a9658dc1c1dec13f3b2234f1f3d2e393326b8dbc369eb838955",
+        "filename": "0024-fbsplash-support-image-and-bar-alignment-and-positio.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "618de33cbc2931e302c9edc6e2b2ea619869e3d4928e4a0c1055d58b6143522f77f61e42ab54870191c9b27abe971d5c69dd8636995237196ab0efbe8f599792",
+        "filename": "0025-depmod-support-generating-kmod-binary-index-files.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "14461300e96d4dae6e84d35b95bf8a579c6226de55d724103b9a4b2d844bb187b65920af8c81297a4af442eb6c718ec3e97b8640df1aded9ccb6e5bfa88a0fb8",
+        "filename": "0026-Add-flag-for-not-following-symlinks-when-recursing.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "66493b2b13864879fe74fa717085e50d36d691ac1ef84a6c2f2d77604ec40e420a850ce3bb145b16dcfd7a7a7c81f2ed3eb9534986edf52abe1b6af152ecf940",
+        "filename": "0027-udhcpc-Don-t-background-if-n-is-given.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "00f9ac92ea49ca23b817100234d299bc307e28425292063bf2501fd53f7d67b3c0b441a6f4320a4bda8620cb7c978d67f5f65fc8b9d4fb9cbcdbba640e9f4ac4",
+        "filename": "0028-tests-fix-tarball-creation.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "2265f53109de032cd3e14f15394169a0545e1f22a0e2e6213a4dd1a91f122feb74e0aa887bdaf3347ede5d5c427c85f3f11a6f9efc2a8403d97f291d041b1762",
+        "filename": "0029-tests-musl-doesn-t-seem-to-recognize-UTC0-as-a-timez.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "33f560f8d7bff95b9d1c4db6fb61d786269bc884e6ced2ee740c1ce783d66666a6f61cc7dcba9b7373b17e882a8921c8a0a0eff528d2eb3a5d1170626c05846e",
+        "filename": "0030-Hackfix-to-disable-HW-acceleration-for-MD5-SHA1-on-x.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "cc97840ca1b3f04c253ae9dde543f703841cf982570565f3c2d0ea47346531d99993f6508d0bf1c3f54a60b3730226af77a2142fb47b5ea01c180a13b19afa68",
+        "filename": "0031-umount-Implement-O-option-to-unmount-by-mount-option.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "6d5ad2dad11382cba30e53bfe1be64407e3d7056a49b0ca9ed73117b9de21112753f88600ea93977fbf8b32a22983590e614b566f43a2cacc27fd41e3fb77fa7",
+        "filename": "0032-find-fix-xdev-depth-and-delete.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "076171546f488e59c069ea49512d2851d3401cb9af624139b62432d4218e1ed5fc6d9dbbab6c3273a79965ee8bf09afd5deba1444fda6bd34875596aeedd5150",
+        "filename": "0033-awk.c-fix-CVE-2023-42366-bug-15874.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "788d17e524d95c9f52cc67a3357d457f196cd3a9bf24a45f16a5e1ac9931c878d300aa65d35bf0751367f7540a17e4ced73e9adc683924783e998c0788f4daa6",
+        "filename": "0034-awk-Mark-test-for-handling-of-start-of-word-pattern-.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "bb97a718e4882a6c87a32b63feab352e443c43b958c9f996b1df4e37f71177d5ef9651e096eb4456d395f48d7b3746d4dfd9a8a472d6edc3c6e0c21ac6dd932a",
+        "filename": "0035-syslogd-fix-wrong-OPT_locallog-flag-detection.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "871f38ad67c6a98237687bc8c8f3b2eacafa1e8d8483c9fda9ebe1c0ca33941881c3b991ef7ddfb5c787ea71cea76ee9f978f78109e4f5d6df95c730d5767c20",
+        "filename": "0036-Fix-CVE-2024-58251-sanitize-process-names-when-calli.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "567bf9e57f7c4cc5731d50af7726501f27afe9b56dc3a2793b694e831cc2ebe964dc3b7986dfc1e8bcc6746f6f3adac7f7078a17783a9af80fb27164182eecb9",
+        "filename": "0037-Skip-additional-hexdump-test-on-big-endian-systems.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "91d3575ea87ff93de50c79268753136780b1796b5c6dabc61bfec292f50621a4013513d66ca92390d3205e39f4cacdea8a713ce64168f0bae19559b6bf5e0cda",
+        "filename": "0038-ash-clear-bb_got_signal-for-non-interactive-shell.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "46bcad2d297847cf3c2be3f49b85502bb643fa1aebe4eefd064b2f077da8b990e7a136b8af8a73e8a694fc2e0945849c7fdeb60b76d1b3325a286775a29a355c",
+        "filename": "0039-Install-lsblk-to-bin-instead-of-usr-bin.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "c06c83698e54a62ba9bc4ecedfaf9a7bf4794d870d2c9d5e649e4b190b69bfc8e25fdb35deb2ecd376d8d74b9e62ec3ee8ea9817d8faaeb93c02b6cb7c9643bf",
+        "filename": "0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "7aaefe3b78756a130d9efdc4c6045655e73f047e9b5c31726ca6c34b783df03294e81302a82a715ae3b32ad6bea07d22db47f9e1218b91f14ea7271af4103844",
+        "filename": "0041-less-Support-the-T-option.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "e00589e1de81af7a64c5716a376b14cbb4a693128aedb04995a01ea07dfdfaa941f201747f897bc91c4786e799418f7bf1c1014e2af70f46bab07eb24c4b9e9a",
+        "filename": "0042-modprobe-Check-for-ELF-header-to-determine-if-module.patch",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "95187d7f4f91a1be353d9c5922238da6ff1f688a1a7366678c10163c683ba7fd82b3fecc71e86e04197aa322322e0152a3cf86b4ceca19dd04e9a9c763fede2f",
+        "filename": "acpid-poweroff.sh",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "fcb532233fd7ba8cad302d037b88cff00ee8b96b37c90b34fc823479208cf7cdda48818c972ce2c4703b7283fd58e99ba8a724818f884f3b09eaa7e2d6ffad21",
+        "filename": "acpid.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "aa93095e20de88730f526c6f463cef711b290b9582cdbd8c1ba2bd290019150cbeaa7007c2e15f0362d5b9315dd63f60511878f0ea05e893f4fdfb4a54af3fb1",
+        "filename": "acpid.logrotate",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "0becc2186d6c32fb0c401cf7bc0e46268b38ce8892db33be1daf40273024c1c02d518283f44086a313a2ccef34230a1d945ec148cc173f26e6aa9d88a7426e54",
+        "filename": "bbsuid.c",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "ba3866f0a9ceabafe8c4d43afaf031bc5554742903b3d08e59a8592351dc09c6e091bb0cd2852b3ed1e79e841de871bac4dc48d9bb1cef9309c3f8495aba0d00",
+        "filename": "busybox-1.38.0.tar.bz2",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "d84416b9f78c82f389ff0e810187083b11a632b081265fa63eda264296c90b87e77d5b6f2b3344bb37e67e690b5fcbcf28e119cd637b5a58cc9c77e48ffb145a",
+        "filename": "busyboxconfig",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "33dbba1a23ae4f15a1c778f7cdbe2edb1d8ac39d6617ce4d2421237fe87ec2facba7ad45716ffb6ebaf12c99bd6ee216d2ea1be101aa7a973a92dd140baecfa6",
+        "filename": "busyboxconfig-extras",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "34c6f3197064bb91619b899b28a201bd4d920b18bded3845440b2cb36dc6f16cabf447c96878349b16e46c30184cbe48bac00a01c5f7cf1be038c0b7136064c5",
+        "filename": "crond.confd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "0e8266b1bf1d533de7531f32b27c815db00378df6e9ee98232ba3b9cb4f3e1770db65290d338ac0745aca52dd99c3c128dde3fa81ed110dd02c4a298a2f62b1b",
+        "filename": "crond.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "afc27da5f95bec3e3ccb5b1fcb5bd80a8317d8753e6c70cc0750d0875313e44bf2e487472c8499d7bbe5afba3e583c75548ccdcff4dcadc94bb791f53fb77ba3",
+        "filename": "dad.if-up",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "6a34185447d48537317379181abc703f47f93f6a5399d8dcb33fcb0d9247c8659ef739b011ec9e16052505d9a5e4950d557d7f5a8236f5744be0b206390e9a10",
+        "filename": "default.script",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "8af4a5652c418274c3f9ea2698d5026ebea78cd6cbd78e7779125d039aa5807fe92a44e70062b53fe6b830c3fe479f0e6d6ee4a61f37cf4814e895cf1b6ea215",
+        "filename": "dnsd.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "814f7fd5bae85881f28c928c68d508abea863689c12b9a003ccd4b7e9994f0bea7744ae3bf84b5932e6d8bc8e9ad1325a56a484ce80e2ac451faf79a960228e1",
+        "filename": "httpd.confd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "e1f7a53923858ff4ce0c2ef2cee7b2f48362c03cc4afb99f546d002ff92509c8dc61cb38a1a307394fdb8f4263ace6e0dc6d2a2acf11860301965d0c5f1b3b0d",
+        "filename": "httpd.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "7b286eaba66a4c86366eec38cd94d8547a15bff72923456edf8c683d4e02bf55d85628adbdb7c1c44f3b16b545ea0ca238afa14a73fc1ade0c33ed7e9fcf2b49",
+        "filename": "inetd.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "f9bf43b72142bbb4c0665c1268a3d91586ef8a057dfe64c53b6923815d2db1f669b8080a38311ad89cda0b783a8628700fc5414d834a21d8e48515760bb910f7",
+        "filename": "klogd.confd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "50b975ac94722e8584249a73b7f36134cb954ad19716b7f3437a6e2cde2a81465ef153b04a0b8e734fc7971320df71cd8c75e669bb4da86233c1991bc516260f",
+        "filename": "klogd.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "acbba3385fb2c416362eb9176f24146b617a2e394ee0e00b9eff89350f82468a5ab8396f4f52b0aaf03d341ac6150c73182e808fa3f29a2dc71c69271cdfb811",
+        "filename": "loadkmap.confd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "d01dcfcf721cd6cd7ec13c53108745f55c9d3427a6d5b394dd047d2327f48fd145c8364deaff24005723b168b5a33b6528abbcd5d1d8d2e61b37de78133ee4d7",
+        "filename": "loadkmap.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "6ce0b2a8fe69cc7ea657c5b9076aba51c8f0beeaafa4a887d8673bcc9f9cf8ee40f4b07d2d901ec7a1a1e4f29c150c496559559e803595d0bd487dec56b530a2",
+        "filename": "mdev.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "b0ba67585f39d83320ed6de183d7463a0e163807b9f3dc6f0baa212236056f22aeb2c5399dfdcd54929eb5ae06a15714c2fed133b5888869ed9d9cf589cef843",
+        "filename": "ntpd.confd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "49d3b84e7f3fde1fe4f8d38e74fa175c55e6edd1c82e3e41c5ea368abdeea359207c984c644550bc6f96949e09cd4a8da6a473c495287a163a0248a9bb452411",
+        "filename": "ntpd.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "11b2a71c38c87d95cd19307481b5f05d9aa980f1ee8348a90b14d698a78b5d0109974fef782ae6538177bcf8bb9fc9cd6f8e4a368ff6b6266276745f1394c2e0",
+        "filename": "rdate.confd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "a95d03564712803fc58c48534f2fbbf23dd8418ffd3a6a06f840e969627892eea518b4fe17f059850665fc056cedf972c26aee52c309805987fb5c59a710bd30",
+        "filename": "rdate.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "38d6ce0dfff65ce7ec644f5d7aca70de943f4d5fb8820c772f5d945926b678de280f19831d3f3d0dc0dcda16812841748b57eaa745b784a5e216a59657afbd71",
+        "filename": "securetty",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "1c7c78afb274d1316725b22585452efd7de9a80ad326f099f25e34d0877c5d81ced579e2dc795314221e316f58071374f61ee22c6ffd34072266525f65d3614c",
+        "filename": "ssl_client.c",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "bf8173ee33a5d2b61cbdbc1b070e599a17a21e5433a0d8aa9beef71e4ac831304076af8e7e58dc594cdee61562329793afdc57af91e5496bf5fffb9b734a3d9c",
+        "filename": "syslog.confd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "a13a6add6f7fb10a3a2563391b6f8b68161249147e9f50e6d857c5689123f6d974368ce4f13b8d93312fa38d05f604d67c4c976d8a7eef301af50a3a6ad50c23",
+        "filename": "syslog.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "5f9ff70f99a970e88460c0de81a6637d8a82252fba6715e259833f16ed8cbfc3440972b1fa454eb77dbbcd1e244774c96b4eef96f71a2b67a9039a0dd5e6fc1e",
+        "filename": "udhcpc.conf",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "4a8d1e924284fca730a262fedc3cb76b4f4689a6c650b0c5544b65eeab6cfd9e8eb91f448d9ebbba6efbb056695428c1b26e5eaeb7233bae090676d1789954cc",
+        "filename": "udhcpd.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "359af0a4a1841dd6557eaf3e71d39f0d7a2687bad6a8fc6ef436eccf72a40f85c6400a3b7880c7f64d8e460b6af8a0ff3dd5ffc3a4b1aa8eb0d8f7eaf99ee3e4",
+        "filename": "watchdog.confd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "53d19009e571dcd3920890c88da815709bfadfffc6946e2dec347d80291622475381a61e9b5cccc15f69f15c0778c192c0112a9f70f379205490b1924ad44a20",
+        "filename": "watchdog.initd",
+        "origin": "busybox"
+      },
+      {
+        "declaredSHA512": "b6810c73428f17245e0d7c2decd00c88986cd8ad1cfe4982defe34bdab808d53870ed92cb513b2d00c15301747ceb6ca958fb0e0458d0663b7d8f7c524f7ba4e",
+        "filename": "bzip2-1.0.2-progress.patch",
+        "origin": "bzip2"
+      },
+      {
+        "declaredSHA512": "aefcafaaadc7f19b20fe023e0bd161127b9f32e0cd364621f6e5c03e95fb976e7e69e354ec46673a554392519532a3bfe56d982a5cde608c10e0b18c3847a030",
+        "filename": "bzip2-1.0.3-no-test.patch",
+        "origin": "bzip2"
+      },
+      {
+        "declaredSHA512": "d0430ae96d7a2d4e658a101c84262ba11048e3e3110ae9d7855b36792abc7827c0daba3cdcdec629130a9d3beb128052de458242e494a35962e903e50eddfe45",
+        "filename": "bzip2-1.0.4-makefile-CFLAGS.patch",
+        "origin": "bzip2"
+      },
+      {
+        "declaredSHA512": "2d9a306bc0f552a58916ebc702d32350a225103c487e070d2082121a54e07f1813d3228f43293cc80a4bee62053fd597294c99a1751b1685cd678f4e5c6a2fe7",
+        "filename": "bzip2-1.0.4-man-links.patch",
+        "origin": "bzip2"
+      },
+      {
+        "declaredSHA512": "083f5e675d73f3233c7930ebe20425a533feedeaaa9d8cc86831312a6581cefbe6ed0d08d2fa89be81082f2a5abdabca8b3c080bf97218a1bd59dc118a30b9f3",
+        "filename": "bzip2-1.0.8.tar.gz",
+        "origin": "bzip2"
+      },
+      {
+        "declaredSHA512": "e17c6f8f88a89d38667a68cd1397c863663c7996a9f18481f3f6ed35902044220c01e5fe19f114159fceac068a4dd32c2ddc903f0d0901cdf722c841dd9f2b93",
+        "filename": "bzip2.pc.in",
+        "origin": "bzip2"
+      },
+      {
+        "declaredSHA512": "dd624110ce06426d2990ad1de96f5b6a2790c599030fb8848e26b64aa847cf956806f7a539fe61c6005d99bfc135920fc704f274862d2557ab1861adb7391d45",
+        "filename": "saneso.patch",
+        "origin": "bzip2"
+      },
+      {
+        "declaredSHA512": "29db8f49cc346d3bff1e76f4621dd64b1e70d714d17b541fca8d1faad991c3efc05cff30c175617606983d8f18985db0fae599a234393cdbfb5b0f92ca22c64d",
+        "filename": "LoongArch-align-the-by-value-aggregate-arguments-wit.patch",
+        "origin": "libffi"
+      },
+      {
+        "declaredSHA512": "8575b74cca8838a36e7a286d478de5d6c7887fde7a8aacc284ee2754e953122e4558bec1c0c833a448220d1dd1977ebc5991a1c289bbe221197b3f713a05bd2f",
+        "filename": "fix-tests-fortify.patch",
+        "origin": "libffi"
+      },
+      {
+        "declaredSHA512": "5813df66ee7b4f0e0b265821f41cd2fd8b3661054fd93214fc675b46518880cb541046cf0db55714b647b5a3fe534289f0f81be7ee9b5365c0396a4d58146684",
+        "filename": "test-cls-struct-overaligned.patch",
+        "origin": "libffi"
+      },
+      {
+        "declaredSHA512": "4d8427c0f115268132f7544e80a808c883ab1406338f6c529b1a586b016d57aedb0857f66166eb8d9f37d70efc9dccf907b673b43b17bcf258c8797db1e829ce",
+        "filename": "libidn2-2.3.8.tar.gz",
+        "origin": "libidn2"
+      },
+      {
+        "declaredSHA512": "431fa8ab90d6b8cdecc38b1618fd89d040185dec3c1150203e20f40f10a16160058f6b8abddd000f6ecb74f4dc42d9fef8111444f1496ab34c34f6b814ed32b7",
+        "filename": "mpdecimal-4.0.1.tar.gz",
+        "origin": "mpdecimal"
+      },
+      {
+        "declaredSHA512": "83ec0f774dbb5d4f4d4b917d149ea0ef609d028d18ae7624e90fedda6e3174c91ade93751bfd376adfa2848155110fc4dd02b6790363b98e5395c4787e8731e8",
+        "filename": "0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+        "origin": "musl"
+      },
+      {
+        "declaredSHA512": "9ef51d5ac37fb24cdd0a86952d88c9f0dcbb318a71762ac0cee44db8c35b5197fd14d5b61059a476d46da79389f002ba29ab5ab2773c4fe256efb1ea6616b448",
+        "filename": "0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+        "origin": "musl"
+      },
+      {
+        "declaredSHA512": "df73a35b9da531021ad5b1a6aad12b9d8d69de2bed7fc91b1156d9727476ab25c0d3c2341d60488152ee8ccbddb83786e91fff950cdb177b9b04673da98fdc4e",
+        "filename": "CVE-2026-107891.patch",
+        "origin": "musl"
+      },
+      {
+        "declaredSHA512": "a64ab7688d1a85e560b5687783df482d2467a79a74400da5a1601382847d6b4e6a79b7529a8dc80c46ddda8dc2a812f2261557fc8ee98dc3bdf7322761bd6d9c",
+        "filename": "CVE-2026-40200.patch",
+        "origin": "musl"
+      },
+      {
+        "declaredSHA512": "f7849abeab0e4eab992a80464afa07b9c8aae5cee76040523b9dbc0931435f28ea8f5792b8a4a0cd6d608ac2f37e3225e89afcb3171a0a6df44450ed57cee83b",
+        "filename": "CVE-2026-6042.patch",
+        "origin": "musl"
+      },
+      {
+        "declaredSHA512": "062bb49fa54839010acd4af113e20f7263dde1c8a2ca359b5fb2661ef9ed9d84a0f7c3bc10c25dcfa10bb3c5a4874588dff636ac43d5dbb3d748d75400756d0b",
+        "filename": "__stack_chk_fail_local.c",
+        "origin": "musl"
+      },
+      {
+        "declaredSHA512": "639bc8d43e063460e0f7316e3e8239453ceaec5ad1d3f72c997c351c32aedffa16026f7e1d8ce692ebc3df96f3b53dee40ed36f8db2231f4843bb1099fbbe949",
+        "filename": "adjust-paths.patch",
+        "origin": "musl"
+      },
+      {
+        "declaredSHA512": "6eae45aa82db69bc96386aedf3d1bfe83dfa0a7b4b824326c1c7e1bab31100d635ed0e8930c26a1694697fad59167a42e2b5f3a2ac51b07e36d85f047e268cff",
+        "filename": "fix-loongarch64-zero-len-extcontext.patch",
+        "origin": "musl"
+      },
+      {
+        "declaredSHA512": "f30b0c54150d71ef3250d9683c33447777a1853d61e32f2bff8bb506a11f74c2afab46f17f977de216197f5268dd931c722447e086d6c8967113fab6be18fe75",
+        "filename": "fstatat-null.patch",
+        "origin": "musl"
+      },
+      {
+        "declaredSHA512": "0d80f37b34a35e3d14b012257c50862dfeb9d2c81139ea2dfa101d981d093b009b9fa450ba27a708ac59377a48626971dfc58e20a3799084a65777a0c32cbc7d",
+        "filename": "getconf.c",
+        "origin": "musl"
+      },
+      {
+        "declaredSHA512": "48732b0a4eac10446321f285767e1d9a1ae8ff71b934333408f12c7347e3c4640956dacaf7c018134659f68e2431283b900cc89481d8cd7fb1a8dfdccea35811",
+        "filename": "getent.c",
+        "origin": "musl"
+      },
+      {
+        "declaredSHA512": "a76f79b801497ad994746cf82bb6eaf86f9e1ae646e6819fbae8532a7f4eee53a96ac1d4e789ec8f66aea2a68027b0597f7a579b3369e01258da8accfce41370",
+        "filename": "handle-aux-at_base.patch",
+        "origin": "musl"
+      },
+      {
+        "declaredSHA512": "9d42d66fb1facce2b85dad919be5be819ee290bd26ca2db00982b2f8e055a0196290a008711cbe2b18ec9eee8d2270e3b3a4692c5a1b807013baa5c2b70a2bbf",
+        "filename": "iconv.c",
+        "origin": "musl"
+      },
+      {
+        "declaredSHA512": "29da5e89358103846a42987c2a5ff26ec131e29a6a7a714cd0e2941baf1f1e5cd9b1ee66f488c8e222135031bf2de507d7d05b037ab65c30482147dba63d2e52",
+        "filename": "ldconfig",
+        "origin": "musl"
+      },
+      {
+        "declaredSHA512": "1adad96eddb3a2eb0cacb3e363b0046568925fcdd75cf8b0503f2139df1f693d64730779ca0ce8131b7624ab2d37f4247bb1d3393c523de6e30d2b1d7732555c",
+        "filename": "musl-1.2.6.tar.gz",
+        "origin": "musl"
+      },
+      {
+        "declaredSHA512": "201ef1876655101cedabc83a0ce46f75079b08f565ca8de4cf96fd69e41332a2d0597b77fe360dc58b10772586fa39bd52ac9ee670a912fef84840278356065a",
+        "filename": "cleanup-pkgconfig-ldflags.patch",
+        "origin": "ncurses"
+      },
+      {
+        "declaredSHA512": "5bb8693961b049a3287d7b422f2021e6b754356507d024a7efd638b7ff46009551cc0d29bb5dcabb87cdd5521d44be9acdef99a0cd616358d3ce82561fa78cd8",
+        "filename": "ncurses-6.6-20261114.tgz",
+        "origin": "ncurses"
+      },
+      {
+        "declaredSHA512": "46dd8230ee2ab66e9c4157c10b2bd9c414fd7f30be0bee73e21a9eea88f63fff362d47828e0fc77ddc59df097b414b21505f8b5f98bc866381115c58ae3f4862",
+        "filename": "externally-managed",
+        "origin": "python3"
+      },
+      {
+        "declaredSHA512": "f1ecb004871dc7e0c794eebe94ca1084b211924ecc97edc57f32a7c8df5d572e9ca6cdc45d6fc08009e480eb9a2c9f3d359d46989dc72c03679eb94ad97a2916",
+        "filename": "idle.desktop",
+        "origin": "python3"
+      },
+      {
+        "declaredSHA512": "ab8eaa2858d5109049b1f9f553198d40e0ef8d78211ad6455f7b491af525bffb16738fed60fc84e960c4889568d25753b9e4a1494834fea48291b33f07000ec2",
+        "filename": "musl-find_library.patch",
+        "origin": "python3"
+      },
+      {
+        "declaredSHA512": "3fa096385feee5f6c01866ef220a92ba646dcebf59c6bba701bc5a3d234df899c37c8f7954b900aa2738c70697b7444da2c9b76dc64ba33c68dec02ac2244371",
+        "filename": "fix-ncurses-underlinking.patch",
+        "origin": "readline"
+      },
+      {
+        "declaredSHA512": "5dbe872e94166aaed7ca2edec5a34ef9b13b254381e252cc6d851877b461579903cbb5b5dc588eabececcf1ebe636f6cb4da406cd01b64757f8c7e7f62e9a276",
+        "filename": "inputrc",
+        "origin": "readline"
+      },
+      {
+        "declaredSHA512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344",
+        "filename": "readline-8.3.tar.gz",
+        "origin": "readline"
+      },
+      {
+        "declaredSHA512": "13f02285da85956ff722d814695b96807aff7a511ebf4b6d98cf708c353920666093cc18b6653cd7992c8e75c103f7b4baf2de3a105c2db9dcd62bab2c940859",
+        "filename": "zlib-1.4.tar.gz",
+        "origin": "zlib"
+      }
+    ],
+    "selectedDistinctNewIdentities": [
+      {
+        "declaredSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+        "filename": "dont-check-for-last-version.patch",
+        "origin": "npm"
+      },
+      {
+        "declaredSHA512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+        "filename": "npmrc",
+        "origin": "npm"
+      },
+      {
+        "declaredSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+        "filename": "certifi-cacert-2026.10.23.patch",
+        "origin": "py3-pip"
+      }
+    ]
+  },
+  "observedUTC": "2026-12-09T02:01:48.540232+00:00",
+  "profiles": [
+    {
+      "changedDefinitions": [
+        "validate_spec",
+        "run"
+      ],
+      "changedTopAssignments": [
+        "LEXICAL_PATH",
+        "LEXICAL_SHA",
+        "AUTHENTICATION_PATH",
+        "AUTHENTICATION_SHA",
+        "RECIPE_PATH",
+        "RECIPE_SHA",
+        "RECIPE_BLOB",
+        "APORTS_COMMIT",
+        "PREFIX",
+        "OUTPUT",
+        "MAX_REQUESTS",
+        "ALLOWED_FILES"
+      ],
+      "collectorSHA256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79",
+      "excludedArchive": {
+        "declaredSHA512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5",
+        "filename": "npm-12.2.3.tgz"
+      },
+      "integerCountDeltas": [
+        [
+          15,
+          3
+        ],
+        [
+          14,
+          2
+        ]
+      ],
+      "limits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 2,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "profile": "npm",
+      "qualifiedInputs": [
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+          "filename": "dont-check-for-last-version.patch",
+          "path": "community/npm/dont-check-for-last-version.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2Fdont-check-for-last-version.patch?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9"
+        },
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+          "filename": "npmrc",
+          "path": "community/npm/npmrc",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2Fnpmrc?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9"
+        }
+      ],
+      "recipeAuthenticationReference": {
+        "bytes": 1340,
+        "gitBlobID": "81c88d10b62d1cc79bc64405567fb3366e261986",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/authenticated-source.json",
+        "sha256": "1d2ab260e15ecde671903792a2bdc11071985828cb1919d364dbbc344950b3e9"
+      },
+      "recipeReference": {
+        "bytes": 2979,
+        "gitBlobID": "b5d2a4fb98dce46ba1999419f9fb23e0e3317528",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/APKBUILD",
+        "sha256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8"
+      },
+      "requestReference": {
+        "bytes": 703,
+        "gitBlobID": "9223684d8bd9780ecb47f7a8ed527137f7f6e766",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/request.json",
+        "sha256": "d01dcf07d4d62b55dfb9f1d64f5641ed156232f797611d75686603e610e0f698"
+      },
+      "runLiteralDeltas": [
+        {
+          "after": "npm",
+          "before": "musl",
+          "kind": "literal",
+          "path": ".body[18].body[4].body[2].value.values[0]",
+          "type": "str"
+        },
+        {
+          "after": "Exact 2-file completion required",
+          "before": "Exact14-file completion required",
+          "kind": "literal",
+          "path": ".body[18].body[5].value.args[1]",
+          "type": "str"
+        },
+        {
+          "after": "ALL_2_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "before": "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "kind": "literal",
+          "path": ".body[18].body[7].value",
+          "type": "str"
+        },
+        {
+          "after": "ALL_2_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "before": "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "kind": "literal",
+          "path": ".body[19].value.test.comparators[0]",
+          "type": "str"
+        }
+      ],
+      "specSHA256": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7",
+      "unchangedDefinitions": [
+        "StopOperation",
+        "DeadlineExceeded",
+        "require",
+        "sha",
+        "now",
+        "encoded",
+        "unique_json",
+        "EvidenceWriter",
+        "save",
+        "url_for",
+        "NoRedirect",
+        "deadline_signal",
+        "cancellation_signal",
+        "arm",
+        "immutable_blob",
+        "authenticate_api",
+        "request_once",
+        "main"
+      ],
+      "validateLiteralDeltas": [
+        {
+          "after": "exact-npm-local-input-custody-profile",
+          "before": "exact-musl-local-input-custody-unit6",
+          "kind": "literal",
+          "path": ".body[9].value.args[0].values[0].comparators[0]",
+          "type": "str"
+        },
+        {
+          "after": "community/npm/APKBUILD",
+          "before": "main/musl/APKBUILD",
+          "kind": "literal",
+          "path": ".body[15].value.args[0].values[1].comparators[0]",
+          "type": "str"
+        },
+        {
+          "after": "npm",
+          "before": "musl",
+          "kind": "literal",
+          "path": ".body[17].iter.elts[0].elts[1]",
+          "type": "str"
+        },
+        {
+          "after": "12.2.3",
+          "before": "1.2.6",
+          "kind": "literal",
+          "path": ".body[17].iter.elts[1].elts[1]",
+          "type": "str"
+        },
+        {
+          "after": "0",
+          "before": "7",
+          "kind": "literal",
+          "path": ".body[17].iter.elts[2].elts[1]",
+          "type": "str"
+        },
+        {
+          "after": "source=\"https://registry.npmjs.org/npm/-/npm-$pkgver.tgz",
+          "before": "source=\"https://musl.libc.org/releases/musl-$pkgver.tar.gz",
+          "kind": "literal",
+          "path": ".body[23].value.args[0].values[0].comparators[0]",
+          "type": "str"
+        },
+        {
+          "after": "Exact 2 declared initial local names; no source URL or shell evaluation",
+          "before": "Exact14 declared local names; no source URL or shell evaluation",
+          "kind": "literal",
+          "path": ".body[25].value.args[1]",
+          "type": "str"
+        },
+        {
+          "after": 3,
+          "before": 15,
+          "kind": "literal",
+          "path": ".body[29].value.args[0].values[0].comparators[0]",
+          "type": "int"
+        },
+        {
+          "after": "npm-12.2.3.tgz",
+          "before": "musl-1.2.6.tar.gz",
+          "kind": "literal",
+          "path": ".body[29].value.args[0].values[1].comparators[0].right.elts[0]",
+          "type": "str"
+        },
+        {
+          "after": "Exact original 3 checksum rows; archive excluded",
+          "before": "Exact original15 checksum rows; archive is excluded from this unit",
+          "kind": "literal",
+          "path": ".body[29].value.args[1]",
+          "type": "str"
+        },
+        {
+          "after": "community/npm/",
+          "before": "main/musl/",
+          "kind": "literal",
+          "path": ".body[32].value.elt.values[1].left",
+          "type": "str"
+        },
+        {
+          "after": "community/npm/",
+          "before": "main/musl/",
+          "kind": "literal",
+          "path": ".body[32].value.elt.values[2].args[0].left",
+          "type": "str"
+        },
+        {
+          "after": "Exact frozen 2-input scope, recipe order and original SHA512",
+          "before": "Exact frozen14-input scope, recipe order and original SHA512",
+          "kind": "literal",
+          "path": ".body[33].value.args[1]",
+          "type": "str"
+        },
+        {
+          "after": "community/npm/",
+          "before": "main/musl/",
+          "kind": "literal",
+          "path": ".body[35].body[3].value.args[0].values[0].comparators[0].left",
+          "type": "str"
+        },
+        {
+          "after": 2,
+          "before": 14,
+          "kind": "literal",
+          "path": ".body[37].value.values[0]",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "changedDefinitions": [
+        "validate_spec",
+        "run"
+      ],
+      "changedTopAssignments": [
+        "LEXICAL_PATH",
+        "LEXICAL_SHA",
+        "AUTHENTICATION_PATH",
+        "AUTHENTICATION_SHA",
+        "RECIPE_PATH",
+        "RECIPE_SHA",
+        "RECIPE_BLOB",
+        "APORTS_COMMIT",
+        "PREFIX",
+        "OUTPUT",
+        "MAX_REQUESTS",
+        "ALLOWED_FILES"
+      ],
+      "collectorSHA256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb",
+      "excludedArchive": {
+        "declaredSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+        "filename": "pip-26.2.1.tar.gz"
+      },
+      "integerCountDeltas": [
+        [
+          15,
+          2
+        ],
+        [
+          14,
+          1
+        ]
+      ],
+      "limits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 1,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "profile": "py3-pip",
+      "qualifiedInputs": [
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+          "filename": "certifi-cacert-2026.10.23.patch",
+          "path": "main/py3-pip/certifi-cacert-2026.10.23.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpy3-pip%2Fcertifi-cacert-2026.10.23.patch?ref=f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0"
+        }
+      ],
+      "recipeAuthenticationReference": {
+        "bytes": 1338,
+        "gitBlobID": "1681408700f17869df1ae6015e3506c11a7aeb9f",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/authenticated-source.json",
+        "sha256": "0455eb7fbf13aac004bbf3bc28c1cf94c47e201e34ff8a53bcff327d30584f71"
+      },
+      "recipeReference": {
+        "bytes": 3697,
+        "gitBlobID": "613537515239e15dcebcee5236c864f4b19da1f8",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/APKBUILD",
+        "sha256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745"
+      },
+      "requestReference": {
+        "bytes": 704,
+        "gitBlobID": "7d3e1216b12c730968b91613df249c074609affa",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/request.json",
+        "sha256": "1015feead81e64eea3eabe043153dcf7d1730f16ecd8d80951a0ed22c4643271"
+      },
+      "runLiteralDeltas": [
+        {
+          "after": "py3-pip",
+          "before": "musl",
+          "kind": "literal",
+          "path": ".body[18].body[4].body[2].value.values[0]",
+          "type": "str"
+        },
+        {
+          "after": "Exact 1-file completion required",
+          "before": "Exact14-file completion required",
+          "kind": "literal",
+          "path": ".body[18].body[5].value.args[1]",
+          "type": "str"
+        },
+        {
+          "after": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "before": "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "kind": "literal",
+          "path": ".body[18].body[7].value",
+          "type": "str"
+        },
+        {
+          "after": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "before": "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "kind": "literal",
+          "path": ".body[19].value.test.comparators[0]",
+          "type": "str"
+        }
+      ],
+      "specSHA256": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9",
+      "unchangedDefinitions": [
+        "StopOperation",
+        "DeadlineExceeded",
+        "require",
+        "sha",
+        "now",
+        "encoded",
+        "unique_json",
+        "EvidenceWriter",
+        "save",
+        "url_for",
+        "NoRedirect",
+        "deadline_signal",
+        "cancellation_signal",
+        "arm",
+        "immutable_blob",
+        "authenticate_api",
+        "request_once",
+        "main"
+      ],
+      "validateLiteralDeltas": [
+        {
+          "after": "exact-py3-pip-local-input-custody-profile",
+          "before": "exact-musl-local-input-custody-unit6",
+          "kind": "literal",
+          "path": ".body[9].value.args[0].values[0].comparators[0]",
+          "type": "str"
+        },
+        {
+          "after": "main/py3-pip/APKBUILD",
+          "before": "main/musl/APKBUILD",
+          "kind": "literal",
+          "path": ".body[15].value.args[0].values[1].comparators[0]",
+          "type": "str"
+        },
+        {
+          "after": "py3-pip",
+          "before": "musl",
+          "kind": "literal",
+          "path": ".body[17].iter.elts[0].elts[1]",
+          "type": "str"
+        },
+        {
+          "after": "26.2.1",
+          "before": "1.2.6",
+          "kind": "literal",
+          "path": ".body[17].iter.elts[1].elts[1]",
+          "type": "str"
+        },
+        {
+          "after": "1",
+          "before": "7",
+          "kind": "literal",
+          "path": ".body[17].iter.elts[2].elts[1]",
+          "type": "str"
+        },
+        {
+          "after": "source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz",
+          "before": "source=\"https://musl.libc.org/releases/musl-$pkgver.tar.gz",
+          "kind": "literal",
+          "path": ".body[23].value.args[0].values[0].comparators[0]",
+          "type": "str"
+        },
+        {
+          "after": "Exact 1 declared initial local names; no source URL or shell evaluation",
+          "before": "Exact14 declared local names; no source URL or shell evaluation",
+          "kind": "literal",
+          "path": ".body[25].value.args[1]",
+          "type": "str"
+        },
+        {
+          "after": 2,
+          "before": 15,
+          "kind": "literal",
+          "path": ".body[29].value.args[0].values[0].comparators[0]",
+          "type": "int"
+        },
+        {
+          "after": "pip-26.2.1.tar.gz",
+          "before": "musl-1.2.6.tar.gz",
+          "kind": "literal",
+          "path": ".body[29].value.args[0].values[1].comparators[0].right.elts[0]",
+          "type": "str"
+        },
+        {
+          "after": "Exact original 2 checksum rows; archive excluded",
+          "before": "Exact original15 checksum rows; archive is excluded from this unit",
+          "kind": "literal",
+          "path": ".body[29].value.args[1]",
+          "type": "str"
+        },
+        {
+          "after": "main/py3-pip/",
+          "before": "main/musl/",
+          "kind": "literal",
+          "path": ".body[32].value.elt.values[1].left",
+          "type": "str"
+        },
+        {
+          "after": "main/py3-pip/",
+          "before": "main/musl/",
+          "kind": "literal",
+          "path": ".body[32].value.elt.values[2].args[0].left",
+          "type": "str"
+        },
+        {
+          "after": "Exact frozen 1-input scope, recipe order and original SHA512",
+          "before": "Exact frozen14-input scope, recipe order and original SHA512",
+          "kind": "literal",
+          "path": ".body[33].value.args[1]",
+          "type": "str"
+        },
+        {
+          "after": "main/py3-pip/",
+          "before": "main/musl/",
+          "kind": "literal",
+          "path": ".body[35].body[3].value.args[0].values[0].comparators[0].left",
+          "type": "str"
+        },
+        {
+          "after": 1,
+          "before": 14,
+          "kind": "literal",
+          "path": ".body[37].value.values[0]",
+          "type": "int"
+        }
+      ]
+    }
+  ],
+  "reviewer": "/root/upstream_gate",
+  "schema": 1,
+  "scope": "Read-only source/AST/metadata derivation; no import/evaluation of original collector or APKBUILD",
+  "status": "NO_SOURCE_BINDING_DISCREPANCY"
+}
