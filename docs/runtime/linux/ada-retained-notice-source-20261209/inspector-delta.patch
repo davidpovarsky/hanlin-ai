@@ -1,0 +1,21 @@
+--- original-inspect_archive
++++ fixed-two-root-notice-inspect_archive
+@@ -39,7 +39,8 @@
+                         basename = PurePosixPath(name).name.upper()
+                         is_notice = (any(basename == p or basename.startswith(p + '.')
+                                          for p in ('LICENSE', 'COPYING', 'NOTICE', 'COPYRIGHT'))
+-                                     or name == ROOT_NAME + '/README')
++                                     or name == ROOT_NAME + '/README'
++                                     or name in ('ada-4.1.1/LICENSE-APACHE', 'ada-4.1.1/LICENSE-MIT'))
+                         require(not is_notice or member.size <= NOTICE_FILE_CAP, 'notice per-file cap exceeded')
+                         notice = bytearray() if is_notice else None
+                         with tar.extractfile(member) as payload:
+@@ -86,7 +87,7 @@
+         require(notices, 'no original notice/header candidates found in qualified release archive')
+         receipt.update({'logicalMemberCount': logical_count, 'preexistingMemberComparisons': 0,
+                         'noticeInventoryComplete': False,
+-                        'noticeSelectionScope': 'LICENSE/COPYING/NOTICE/COPYRIGHT basenames and root README; candidate text, not legal clearance',
++                        'noticeSelectionScope': 'Original LICENSE/COPYING/NOTICE/COPYRIGHT basenames and root README plus exactly ada-4.1.1/LICENSE-APACHE and ada-4.1.1/LICENSE-MIT; candidate text, not legal clearance',
+                         'linksRecordedWithoutFollowing': len(links), 'noticeFiles': notices,
+                         'noticeBytes': notice_total, 'inventoryBytes': inventory_bytes,
+                         'peakStageStorageObservation': storage_observation(expanded)})

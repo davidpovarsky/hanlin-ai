@@ -1,0 +1,195 @@
+--- original-mac-plan.json
++++ retained-local-plan.json
+@@ -2,6 +2,12 @@
+   "G0Approved": false,
+   "G1Approved": false,
+   "G6Approved": false,
++  "activeModeRequestLimits": {
++    "GETAttempts": 0,
++    "networkCollectorReachableFromMain": false,
++    "redirects": 0,
++    "retries": 0
++  },
+   "actualCollectionExecuted": false,
+   "actualRequestAuthorized": false,
+   "alreadyAcceptedLocalInputsNotRecounted": [
+@@ -55,7 +61,7 @@
+     "workDeadlineSeconds": 570
+   },
+   "boundsAreFiniteCapsNotObservedSizes": true,
+-  "collectorSHA256": "9fdca0135c436419100a07270a10bef84e0b809a0d5cdfac1512fce4296709fc",
++  "collectorSHA256": "50c12cf9da236e3c8000a1dd21252a3321c6ece32890e791c8c5bf7a6f86dc25",
+   "completeCorrespondingSource": false,
+   "current237Authority": {
+     "bytes": 10890,
+@@ -65,10 +71,10 @@
+     "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+   },
+   "distributionAllowed": false,
+-  "expectedArchiveBytes": null,
+-  "expectedArchiveSHA256": null,
++  "expectedArchiveBytes": 624569,
++  "expectedArchiveSHA256": "ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c",
+   "expectedExpandedBytes": null,
+-  "expectedMacRepository": "/Users/m1/builds/hanlin-linux-ada-mac-source-ff770f81",
++  "expectedMacRepository": "/Users/m1/builds/hanlin-linux-ada-retained-notice-source-ff770f81",
+   "expectedRootDirectory": "ada-4.1.1",
+   "expectedSHA512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538",
+   "explicitRecipeBuilddir": null,
+@@ -77,10 +83,13 @@
+   "fixedSourcePolicySHA256": "46aed1cfe3e74b0d26653f1a849cd35cc9bf974e7c0c87949353ba24eaaafdb3",
+   "fixedVersionSubstitutionOccurrences": 2,
+   "futureGCPRepositoryOutputAndOuterProbed": false,
++  "futureLocalOutputAndOuterProbed": false,
+   "futureMacOutputAndOuterProbed": false,
+   "historicalMetadataPath": "historical-metadata.json",
+-  "hostBindingScope": "Only repository, source prefix, future owned output and receipt unit change in the collector. Every authenticator, transport, archive, storage, time and main identity predicate remains exact.",
++  "hostBindingScope": "Explicit fixed retained-input mode and exact two-root-path notice predicate addition, with original identity/storage/parser/lifecycle controls preserved.",
+   "hostRoutingIsNotRetryOrFallback": true,
++  "inheritedMacAndGCPMetadataRole": "Original historical fields are retained for provenance; they do not schedule a transfer or turn this zero-GET local mode into a new network request.",
++  "inheritedNetworkPolicyRole": "Original network collect() and its bounds are byte-preserved provenance; this fixed entry never invokes it.",
+   "inheritedStrictPlanPath": "inherited-strict-plan.json",
+   "inheritedStrictPlanSHA256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1",
+   "installedPackagesInClosedLedger": [
+@@ -91,6 +100,12 @@
+       "version": "4.1.1-r0"
+     }
+   ],
++  "knownRemainingLimits": [
++    "No source author archive body read or rehash was performed.",
++    "All unchanged member, path, gzip, pax, inventory, storage, notice and deadline guards can still refuse the new inspection.",
++    "Two retained notice candidates do not establish legal clearance, complete notice inventory, source-to-binary correspondence or product acceptance.",
++    "Before/after identity equality is sampled file-state evidence, not proof of no possible intermediate concurrent modification. Root must preserve the fixed input while any authorized inspection runs."
++  ],
+   "ledgerReference": {
+     "bytes": 613061,
+     "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+@@ -99,24 +114,51 @@
+     "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+   },
+   "licenseClearance": false,
++  "localInspectionExecuted": false,
+   "newAdaTransferNeedsDistinctRootBinding": true,
+   "newCustodyRows": 0,
+   "noNewRuntimeOrHarness": true,
+   "noticeInventoryComplete": false,
++  "noticeSelectionDelta": {
++    "additionalExactRootPaths": [
++      "ada-4.1.1/LICENSE-APACHE",
++      "ada-4.1.1/LICENSE-MIT"
++    ],
++    "expectedSelectedIdentitiesAlsoRequired": true,
++    "genericHyphenMatchAdded": false,
++    "legalClearance": false,
++    "requireNonemptyNoticesPreserved": true
++  },
++  "oldReceiptOrArchiveMutated": false,
++  "originalArchiveReadOnly": true,
+   "originalCorrectedGCPSourceCommit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+   "originalGCPPlanPath": "historical-gcp-plan.json",
+   "originalGCPPlanSHA256": "1f11465cf5032612a62011c54c07c618f98d026b7e77173d16991ae6f1d1d697",
+   "originalGCPSourceManifestSHA256": "3cc5fde358351ab79a02917844553c1bd749d739c46c3b6d0e94615fc0d97633",
+   "originalMacInterpreter": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
++  "originalMacPlanPath": "historical-mac-plan.json",
++  "originalMacPlanSHA256": "9b8937a778bafe973fba8ecc74a11eb4e693d542e971f4509dd418c35c22bef8",
++  "originalMacSourceCommit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+   "originalSourceVersion": "4.1.1",
+   "otherDeclaredInputCount": 1,
+   "otherInputsNotCollectedMeansThisProfileOnly": true,
+-  "outputDirectory": "/Users/m1/builds/hanlin-linux-ada-mac-execution-ff770f81-r1",
++  "outputDirectory": "/Users/m1/builds/hanlin-linux-ada-retained-notice-execution-ff770f81-r1",
+   "owner": "/root/quality_upstream",
+   "platformExecutionEquivalenceClaimed": false,
+   "priorGCPActualAdaAttempts": 0,
++  "priorMacActualAttempts": 1,
++  "priorOriginalAttemptCustodyAdded": 0,
++  "priorOriginalAttemptStatus": "FAILED",
++  "priorSavedArchiveObservation": {
++    "archiveBodyReadBySourceAuthor": false,
++    "gzipAndTarInspectionRecorded": true,
++    "inventoryRows": 244,
++    "newLocalInspectionPerformed": false,
++    "root": "ada-4.1.1",
++    "source": "Exact prior failed receipt and inventory only"
++  },
+   "productAcceptance": false,
+-  "proposedOuterDirectory": "/Users/m1/builds/hanlin-linux-ada-mac-dispatch-ff770f81-r1",
++  "proposedOuterDirectory": "/Users/m1/builds/hanlin-linux-ada-retained-notice-dispatch-ff770f81-r1",
+   "rawBuilddirDeclaration": null,
+   "rawRecipeSourceDeclaration": "source=\"https://github.com/ada-url/ada/archive/v$pkgver/ada-$pkgver.tar.gz\n\tuse-any-simdjson-version.patch\n\t\"",
+   "recipeEvidenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+@@ -174,25 +216,67 @@
+   },
+   "referenceBindingsSHA256": "5c5fe0cead56a98867819c3e34fbf9a26eb1f5803022dd486e92253f3c91a9ec",
+   "requestsExecuted": 0,
+-  "resourceAdmission": "Root separately controls Mac owner/resource admission, the original fixed Xcode Python interpreter and one future operation. The GCP preparations remain NOT_RUN; no target allocation or observation is granted by this source.",
+-  "rootExpectationStatus": "UNOBSERVED_FIXED_SOURCE_POLICY_CANDIDATE",
++  "resourceAdmission": "Root separately owns fresh owner/resource admission, the original 18 GiB archive floor and any distinct local inspection. This source grants none.",
++  "retainedLocalInspection": {
++    "archive": {
++      "bytes": 624569,
++      "filename": "ada-4.1.1.tar.gz",
++      "path": "/Users/m1/builds/hanlin-linux-ada-mac-execution-ff770f81-r1/ada-4.1.1.tar.gz",
++      "sha256": "ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c",
++      "sha512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538"
++    },
++    "copyOrRenameOriginalArchive": false,
++    "fixedRootNotices": [
++      {
++        "archivePath": "ada-4.1.1/LICENSE-APACHE",
++        "bytes": 11342,
++        "sha256": "508d4676d4083e874df706f302d9d42e5e7f9aed3f5a7ea614dc6d2b2252a22f"
++      },
++      {
++        "archivePath": "ada-4.1.1/LICENSE-MIT",
++        "bytes": 1071,
++        "sha256": "af0d7d2cef91fc243cf4ad98570b03d1f26f5e0227cad0f5f4a7376e2feb3160"
++      }
++    ],
++    "legalClearance": false,
++    "maximumNewGETAttempts": 0,
++    "maximumNewRedirects": 0,
++    "maximumRetries": 0,
++    "mode": "SINGLE_FIXED_RETAINED_ARCHIVE_LOCAL_NOTICE_INSPECTION",
++    "originalFailureRemainsUnmodified": true,
++    "priorFailure": {
++      "message": "no original notice/header candidates found in qualified release archive",
++      "type": "Refusal"
++    },
++    "priorReceipt": {
++      "bytes": 7562,
++      "controllerCommit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
++      "controllerSHA256": "9fdca0135c436419100a07270a10bef84e0b809a0d5cdfac1512fce4296709fc",
++      "path": "/Users/m1/builds/hanlin-linux-ada-mac-execution-ff770f81-r1/receipt.json",
++      "planSHA256": "9b8937a778bafe973fba8ecc74a11eb4e693d542e971f4509dd418c35c22bef8",
++      "sha256": "434e6a8111ae483aecf29f72123eff9fe7ddca61b36a0a7472bcce4ae865d2c7",
++      "unit": "UNIT7_ADA_ORIGINAL_RELEASE_ARCHIVE_MAC_R1"
++    },
++    "readOnlyOriginalInput": true
++  },
++  "rootExpectationStatus": "Exact retained metadata describes the prior archive root. New local inspection must independently satisfy the unchanged root/path/parser guards.",
+   "schema": 1,
+   "securityClearance": false,
+   "signatureVerified": false,
+-  "sourceBaseCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163",
++  "sourceBaseCommit": "e9b97420db1a6a073ab0ad654fc8a5635f86251e",
+   "sourceOnlyMacHostBinding": true,
+-  "sourcePrefix": "docs/runtime/linux/ada-mac-source-20261209",
++  "sourcePrefix": "docs/runtime/linux/ada-retained-notice-source-20261209",
+   "sourceTimeAcceptedRows": 237,
+   "sourceTimeTotalRows": 266,
+   "sourceTimeUnresolvedRows": 29,
+   "sourceToBinaryProof": false,
+-  "state": "FROZEN_SOURCE_ONLY_PENDING_MAC_PROFILE_PEER_ORIGINAL_OUTER_AND_ROOT_ADMISSION",
++  "state": "FROZEN_SOURCE_ONLY_PENDING_INDEPENDENT_PEER_AND_ROOT_LOCAL_INSPECTION_ADMISSION",
+   "storageDesign": "8MiB compressed +64MiB anonymous expanded tar +8MiB inventory +4MiB notices =84MiB, leaving12MiB within the unchanged96MiB owned cap; unchanged64MiB free margin gives160MiB. This is not a fit or fresh admission claim.",
+-  "successfulReceiptStatus": "ORIGINAL_ADA_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
++  "successfulReceiptStatus": "ORIGINAL_ADA_RETAINED_ARCHIVE_FIXED_NOTICE_INSPECTION_VERIFIED",
+   "targetImports": 0,
+   "testsAuthored": 0,
+   "testsExecuted": 0,
+-  "unit": "UNIT7_ADA_ORIGINAL_RELEASE_ARCHIVE_MAC_R1",
++  "unit": "UNIT7_ADA_RETAINED_ARCHIVE_FIXED_NOTICE_INSPECTION_MAC_R1",
+   "url": "https://github.com/ada-url/ada/archive/v4.1.1/ada-4.1.1.tar.gz",
+   "wholeChecksumUniverseRows": 2
+ }
