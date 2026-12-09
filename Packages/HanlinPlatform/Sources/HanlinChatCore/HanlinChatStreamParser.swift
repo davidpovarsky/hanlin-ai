@@ -122,7 +122,7 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
             let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
             if trimmed.hasPrefix("data:"),
                let data = trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces).data(using: .utf8),
-               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+               let json = try? Self.jsonObjectPreservingStrings(from: data),
                let detail = json["error"] as? [String: Any] {
                 try Task.checkCancellation()
                 let codeData: Data? = detail["code"].flatMap {
@@ -142,7 +142,7 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
             let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
             if trimmed.hasPrefix("data:"),
                let data = trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces).data(using: .utf8),
-               let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+               let json = try? Self.jsonObjectPreservingStrings(from: data),
                let detail = json["error"] as? [String: Any] {
                 try Task.checkCancellation()
                 let codeData: Data? = detail["code"].flatMap {
@@ -187,7 +187,7 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
         let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
         if trimmed.hasPrefix("data:"),
            let data = trimmed.dropFirst(5).trimmingCharacters(in: .whitespaces).data(using: .utf8),
-           let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+           let json = try? Self.jsonObjectPreservingStrings(from: data),
            json["type"] as? String == "error" {
             let detail = json["error"] as? [String: Any]
             try Task.checkCancellation()
@@ -234,7 +234,7 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
         }
 
         guard let data = payloadText.data(using: .utf8),
-              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+              let json = try? Self.jsonObjectPreservingStrings(from: data) else {
             return nil
         }
 
@@ -281,6 +281,66 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
             reasoning: wasThinking ? tail : nil
         )
     }
+
+    /// Keep Foundation's original number, Boolean, null and container decoding,
+    /// while protecting every JSON string from leading-BOM interpretation.
+    /// All callers supply UTF-8 made from the already-framed SSE payload.
+    private static func jsonObjectPreservingStrings(from data: Data) throws -> [String: Any]? {
+        // Insert one ASCII byte inside each string token, including keys. This
+        // places an original U+FEFF after a real character even when its wire
+        // spelling is a JSON escape. Escaped quotes are not token boundaries.
+        var protected = Data()
+        protected.reserveCapacity(data.count)
+        var insideString = false
+        var escaped = false
+        for byte in data {
+            protected.append(byte)
+            if insideString {
+                if escaped {
+                    escaped = false
+                } else if byte == 0x5C {
+                    escaped = true
+                } else if byte == 0x22 {
+                    insideString = false
+                }
+            } else if byte == 0x22 {
+                insideString = true
+                protected.append(0x61)
+            }
+        }
+
+        let decoded = try JSONSerialization.jsonObject(with: protected)
+        func restoreString(_ value: String) throws -> String {
+            guard value.utf8.first == 0x61 else {
+                throw DecodingError.dataCorrupted(.init(codingPath: [],
+                    debugDescription: "Missing protected JSON string prefix"))
+            }
+            // Remove exactly our ASCII byte, not a Swift Character. A leading
+            // combining scalar can share a grapheme with the added prefix.
+            return String(decoding: value.utf8.dropFirst(), as: UTF8.self)
+        }
+        func restore(_ value: Any) throws -> Any {
+            if let text = value as? String {
+                return try restoreString(text)
+            }
+            if let object = value as? [String: Any] {
+                var result: [String: Any] = [:]
+                result.reserveCapacity(object.count)
+                for (key, child) in object {
+                    result[try restoreString(key)] = try restore(child)
+                }
+                return result
+            }
+            if let array = value as? [Any] {
+                return try array.map(restore)
+            }
+            // Return Foundation's original NSNumber/CFBoolean and NSNull
+            // instances without integer, decimal or floating-point coercion.
+            return value
+        }
+        return try restore(decoded) as? [String: Any]
+    }
+
 
     // MARK: - OpenAI Parser
 
