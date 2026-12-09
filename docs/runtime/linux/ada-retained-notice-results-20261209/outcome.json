@@ -1,0 +1,389 @@
+{
+  "accounting": {
+    "acceptedBefore": 237,
+    "acceptedByThisReview": 0,
+    "candidateArchiveRow": {
+      "declaredSHA512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538",
+      "filename": "ada-4.1.1.tar.gz",
+      "originPackage": "ada"
+    },
+    "candidateCustodyAdditionPendingRoot": 1,
+    "canonicalAcceptedRowsAtReview": 237,
+    "canonicalUnresolvedRowsAtReview": 29,
+    "conditionalIfRootAcceptsThisOneRowWithoutInterveningChanges": {
+      "accepted": 238,
+      "unresolved": 28
+    },
+    "historical237Authority": {
+      "bytes": 10890,
+      "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+      "gitCommit": "68b40977156ad26ad62edefba0be43a6277bfb72",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "meaning": "Collector source-custody qualification is recorded as true. Only a later root intake may accept the single archive row. The already accepted local patch is excluded from this addition.",
+    "rootAcceptanceRequired": true,
+    "totalRows": 266,
+    "unresolvedBefore": 29
+  },
+  "archive": {
+    "PAXCommentMeaning": "Recorded archive text only; neither an authenticated Git revision nor a source-to-binary proof.",
+    "archiveGitRevisionAsserted": false,
+    "archiveGlobalPAXCommentObserved": "75f282df6bdc87dcb8c1e0b25065915cbe1b4a28",
+    "bytes": 624569,
+    "filename": "ada-4.1.1.tar.gz",
+    "gzipStreamCRCAndLengthChecked": true,
+    "identitySource": "The original local inspection receipt and its recorded before/after checks. The reviewer did not open, hash, decode or parse the archive.",
+    "originalArchiveStorageDisposition": "READ_ONLY_ORIGINAL_FILE_NOT_COPIED_OR_RENAMED",
+    "recipeArchiveSHA512Verified": true,
+    "sha256": "ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c",
+    "sha512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538",
+    "signatureVerified": false,
+    "sourceGitRevision": null
+  },
+  "closure": {
+    "arbitraryDescendantOrWholeHostClearance": false,
+    "firstOriginalFailedOperationUnchanged": true,
+    "identity": {
+      "bytes": 709,
+      "sha256": "71f5224dffeca98024fcc9fb7e836ac7f6d6300904c5b116491d43c23b792eb1"
+    },
+    "meaning": "Two saved absence observations for the owned leader and process group only. No fresh process query or whole-host clearance is claimed.",
+    "replayPerformed": false,
+    "samples": [
+      {
+        "leaderAbsent": true,
+        "observedUTC": "2026-12-09T19:08:55.187084+00:00",
+        "ownedProcessGroupAbsent": true
+      },
+      {
+        "leaderAbsent": true,
+        "observedUTC": "2026-12-09T19:08:56.253592+00:00",
+        "ownedProcessGroupAbsent": true
+      }
+    ],
+    "scope": "EXACT_OWNED_RETAINED_ADA_NOTICE_CHILD_ONLY",
+    "signalsSent": 0,
+    "status": "CLOSED",
+    "terminalIdentity": {
+      "bytes": 2004,
+      "sha256": "b531556b209c0cd3a413465c928d8c6546515e01c0780b72e4ebe72e225ca327"
+    }
+  },
+  "gates": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "buildInputCompletenessAccepted": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "nativeOrProductRuntimeAcceptance": false,
+    "noticeInventoryComplete": false,
+    "productAcceptance": false,
+    "sourceToBinaryProof": false
+  },
+  "historicalStates": {
+    "meaning": "Historical preparation and failed/no-dispatch observations remain immutable. This additive result describes a distinct authorized local inspection.",
+    "originalR1NoDispatchPreserved": true,
+    "planOwnerAnnotation": "Inherited non-runtime metadata; it is not successor authorship, execution authority or admission.",
+    "priorAttemptStatusPreserved": "FAILED",
+    "priorOriginalAttemptCustodyAdded": 0,
+    "priorOriginalAttemptStatus": "FAILED",
+    "sourcePlanActualCollectionExecuted": false,
+    "sourcePlanLocalInspectionExecuted": false,
+    "sourcePlanState": "FROZEN_SOURCE_ONLY_PENDING_INDEPENDENT_PEER_AND_ROOT_LOCAL_INSPECTION_ADMISSION"
+  },
+  "inventory": {
+    "expandedBytesIncludingHeadersAndPadding": 3379200,
+    "inventoryBytes": 48969,
+    "linksRecordedWithoutFollowing": 0,
+    "logicalMemberCount": 244,
+    "physicalTar": {
+      "extensionHeaderCount": 1,
+      "physicalHeaderCountIncludingExtensions": 245
+    },
+    "publicCopy": "capture/members.jsonl",
+    "recordedLogicalRows": 244,
+    "recordedRoot": "ada-4.1.1",
+    "savedFileIdentity": {
+      "bytes": 48969,
+      "sha256": "e8e3883fec0ea57d8782043669a0a285d375f1314b89c0e05ef297b5b514d1f1"
+    },
+    "scope": "Exact saved JSONL metadata from the completed original inspection; no reviewer archive reparse or product-completeness inference."
+  },
+  "kind": "SAFE_ORIGINAL_ADA_RETAINED_ARCHIVE_LOCAL_NOTICE_RESULT",
+  "notices": {
+    "bothFixedNoticeIdentitiesMatchPlanAndSavedInventory": true,
+    "files": [
+      {
+        "archivePath": "ada-4.1.1/LICENSE-APACHE",
+        "bytes": 11342,
+        "retainedPath": "notice-text/0000.txt",
+        "sha256": "508d4676d4083e874df706f302d9d42e5e7f9aed3f5a7ea614dc6d2b2252a22f"
+      },
+      {
+        "archivePath": "ada-4.1.1/LICENSE-MIT",
+        "bytes": 1071,
+        "retainedPath": "notice-text/0001.txt",
+        "sha256": "af0d7d2cef91fc243cf4ad98570b03d1f26f5e0227cad0f5f4a7376e2feb3160"
+      }
+    ],
+    "inventoryComplete": false,
+    "publicCopies": [
+      "capture/notice-text/0000.txt",
+      "capture/notice-text/0001.txt"
+    ],
+    "scope": "Two original candidate notice texts. Their presence does not establish legal clearance or complete notice coverage.",
+    "selectionScope": "Original LICENSE/COPYING/NOTICE/COPYRIGHT basenames and root README plus exactly ada-4.1.1/LICENSE-APACHE and ada-4.1.1/LICENSE-MIT; candidate text, not legal clearance",
+    "totalBytes": 12413
+  },
+  "numericPreservation": {
+    "allSavedInputTextBytesPreservedPrivately": true,
+    "originalJSONNumberTokenSpansVerified": 264,
+    "receiptNineteenDigitFileTimeTokenOccurrencesRetainedPrivately": 8,
+    "publicElapsedNumbersUseExactOriginalLexemes": true,
+    "rawFilesystemIdentifiersPublished": false,
+    "rawOriginalsReserializedThroughJavaScript": false
+  },
+  "originalExecutionOwner": "/root",
+  "originalOperationCount": 1,
+  "outer": {
+    "actions": [],
+    "collectorStderrIdentity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "collectorStdoutIdentity": {
+      "bytes": 6994,
+      "sha256": "f5fc4b2b5c8ad5afedb44e88a56d2bd2dad06d9089d89b75eb7bfacd6a380b21"
+    },
+    "elapsedSeconds": 0.640835709,
+    "exitCode": 0,
+    "finishedUTC": "2026-12-09T19:06:58.221660+00:00",
+    "killGraceSeconds": 5,
+    "outerProcessDeadlineSeconds": 600,
+    "ownedLeaderExited": true,
+    "retryCount": 0,
+    "savedArgvAndMinimalEnvironmentCorrespondenceVerifiedPrivately": true,
+    "schema": 1,
+    "startedUTC": "2026-12-09T19:06:57.580756+00:00",
+    "stdoutAndReceiptSharedNumericTokensEqual": true,
+    "stdoutMatchesReceiptPlusBoundReceiptIdentity": true,
+    "terminationGraceSeconds": 10,
+    "unit": "UNIT7_ADA_RETAINED_ARCHIVE_FIXED_NOTICE_INSPECTION_MAC_R1"
+  },
+  "priorAcceptedLocalPatch": [
+    {
+      "declaredSHA512": "fe62c9a1e79be553ef40c59f74aba8f226464cd138efe83fb6a23b553bea9a2a4a9d64ed2d63988673d72de379634b16f1e2bb182d7eceaee3f8a4947902d5b0",
+      "filename": "use-any-simdjson-version.patch",
+      "ledgerReference": {
+        "bytes": 76192,
+        "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+        "gitCommit": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab",
+        "path": "docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json",
+        "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+      },
+      "originPackage": "ada",
+      "priorAcceptedBytes": 661,
+      "priorAcceptedSHA256": "ca1af491012bf5eb6425e9beb02cafa6619ba1369f3454ccaeca9a1b17d61459",
+      "rootAcceptanceReference": {
+        "bytes": 133508,
+        "gitBlobID": "42a4f34fd12fe2ec76feee4505f1d185a969e4e5",
+        "gitCommit": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab",
+        "path": "docs/runtime/linux/remaining53-local-results-20261209/root-intake.json",
+        "sha256": "dc80d85f635718549c41b0801a2ae60317a93246b08265421d1f28da87190cc3"
+      }
+    }
+  ],
+  "priorAcceptedLocalPatchNotRecounted": true,
+  "referenceAuthenticationMetadata": {
+    "aportsRevision": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+    "archiveRootObserved": false,
+    "archiveRootPolicyKind": "UNOBSERVED_FIXED_SOURCE_POLICY_CANDIDATE",
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "6a70e926ebde3997b74980c24fdfacff86e5eb6ee08bd29d86b8fd1ef65353e9",
+    "expectedArchiveRoot": "ada-4.1.1",
+    "explicitBuilddirAbsentInPinnedRecipe": true,
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+        "name": "ada-libs",
+        "version": "4.1.1-r0"
+      }
+    ],
+    "officialRecipeResponseSHA256": "f459d94229bde763f3141bbc3af20a3cba235a6c095dce32805c92014b1962c9",
+    "otherDeclaredInputCount": 1,
+    "otherDeclaredInputsNotCollected": [
+      {
+        "declaredSHA512": "fe62c9a1e79be553ef40c59f74aba8f226464cd138efe83fb6a23b553bea9a2a4a9d64ed2d63988673d72de379634b16f1e2bb182d7eceaee3f8a4947902d5b0",
+        "filename": "use-any-simdjson-version.patch"
+      }
+    ],
+    "otherInputsNotCollectedMeansThisProfileOnly": true,
+    "recipeGitBlobID": "cd9fe48cf44bb1692899fcb3f0041562f0748130",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceTimeRootLabelMeaning": "The authenticator retains its original unobserved source-policy label. The separate completed inspection and saved inventory record the fixed root; historical authentication metadata is not rewritten.",
+    "sourceVersion": "4.1.1",
+    "staticLocalInputCount": 1,
+    "vendorPatchesApplied": false
+  },
+  "result": {
+    "archiveMembersExtracted": 0,
+    "elapsedSeconds": 0.267346083,
+    "finishedUTC": "2026-12-09T19:06:58.055658+00:00",
+    "maximumRedirects": 0,
+    "maximumRequests": 0,
+    "nativeExecutions": 0,
+    "networkCollectorInvoked": false,
+    "noticeInventoryComplete": false,
+    "operationMode": "SINGLE_FIXED_RETAINED_ARCHIVE_LOCAL_NOTICE_INSPECTION",
+    "outputCreatedByThisInvocation": true,
+    "packageInstallations": 0,
+    "preexistingMemberComparisons": 0,
+    "redirectsFollowed": 0,
+    "requestCount": 0,
+    "requestCountSemantics": "Zero new GET attempts, redirects and retries. One local inspection of the fixed retained original archive after receipt and whole-file identity verification.",
+    "retries": 0,
+    "sourceCustodyQualified": true,
+    "sourceVersion": "4.1.1",
+    "startedUTC": "2026-12-09T19:06:57.788322+00:00",
+    "status": "ORIGINAL_ADA_RETAINED_ARCHIVE_FIXED_NOTICE_INSPECTION_VERIFIED",
+    "substitutions": 0,
+    "unit": "UNIT7_ADA_RETAINED_ARCHIVE_FIXED_NOTICE_INSPECTION_MAC_R1",
+    "urlRole": "ORIGINAL_RECIPE_PROVENANCE_NO_NEW_REQUEST",
+    "workElapsedSeconds": 0.267143708,
+    "workFinishedUTC": "2026-12-09T19:06:58.055447+00:00"
+  },
+  "retainedInputs": {
+    "after": {
+      "archiveIdentity": {
+        "bytes": 624569,
+        "sha256": "ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c",
+        "sha512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538"
+      },
+      "priorFailedReceiptIdentity": {
+        "bytes": 7562,
+        "sha256": "434e6a8111ae483aecf29f72123eff9fe7ddca61b36a0a7472bcce4ae865d2c7"
+      }
+    },
+    "before": {
+      "archiveIdentity": {
+        "bytes": 624569,
+        "sha256": "ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c",
+        "sha512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538"
+      },
+      "priorFailedReceiptIdentity": {
+        "bytes": 7562,
+        "sha256": "434e6a8111ae483aecf29f72123eff9fe7ddca61b36a0a7472bcce4ae865d2c7"
+      }
+    },
+    "beforeAfterIdentitiesEqual": true,
+    "originalFileMetadataBeforeAfterEqualVerifiedPrivately": true,
+    "scope": "Equality of the two saved file-state observations; it establishes neither an exclusive lease nor absence of all possible intermediate writes."
+  },
+  "reviewScope": {
+    "canonicalRootMutation": false,
+    "rawOperationalRecordsPrivate": true,
+    "reviewerArchiveBodyReadsHashesOrParses": 0,
+    "reviewerLiveProcessResourceNetworkQueries": 0,
+    "reviewerOriginalOperationReplays": 0,
+    "reviewerTargetImportsAuthenticatorCallsOrTests": 0,
+    "savedTextOnly": true
+  },
+  "reviewer": "/root/quality_upstream",
+  "savedAdmission": {
+    "allPriorActualsUnmodified": true,
+    "authorizedOnce": true,
+    "automaticRetryOrFallback": false,
+    "dispatchExpiresUTC": "2026-12-09T19:11:03.108191+00:00",
+    "externalSeconds": 660,
+    "identity": {
+      "bytes": 10802,
+      "sha256": "74027f4e8f82eff0c0aab69e12da10475128eaa0eab5707ea9b3acb6d6da2aeb"
+    },
+    "initialAttemptOnly": true,
+    "issuedUTC": "2026-12-09T19:06:03.108191+00:00",
+    "localZeroGETInspectionAuthorized": true,
+    "originalCollectorBoundsUnchanged": true,
+    "originalFirstArchiveFailurePreserved": true,
+    "originalR1NoDispatchPreserved": true,
+    "productIntegrationAuthorized": false,
+    "schema": 1,
+    "scope": "Historical authorization for the recorded single local operation, not present or future resource admission.",
+    "status": "AUTHORIZED_FOR_ONE_DISTINCT_LOCAL_ADA_RETAINED_NOTICE_INSPECTION"
+  },
+  "schema": 1,
+  "sourceBindings": {
+    "controllerCommit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+    "controllerSHA256": "50c12cf9da236e3c8000a1dd21252a3321c6ece32890e791c8c5bf7a6f86dc25",
+    "planSHA256": "85e550835a53ff2d9f348a570602a64290f553e506cbf3a1a997dd971aad21e5",
+    "planUnchangedAfter": true,
+    "rootReviewSHA256": "fe9fef0efca957a766b98a010b411b4c4df3363982fa5c89f2fbd6bc3725bad2",
+    "savedAdmissionReviewedFiles": [
+      {
+        "identity": {
+          "bytes": 46452,
+          "sha256": "50c12cf9da236e3c8000a1dd21252a3321c6ece32890e791c8c5bf7a6f86dc25"
+        },
+        "role": "collect_ada_source.py"
+      },
+      {
+        "identity": {
+          "bytes": 13503,
+          "sha256": "e6f37b3f31d32e50475c9709f6fc975a313fa81feddfd4c0ab8dcb77a00e3a5c"
+        },
+        "role": "collector-delta.patch"
+      },
+      {
+        "identity": {
+          "bytes": 14156,
+          "sha256": "85e550835a53ff2d9f348a570602a64290f553e506cbf3a1a997dd971aad21e5"
+        },
+        "role": "plan.json"
+      },
+      {
+        "identity": {
+          "bytes": 2697,
+          "sha256": "5c5fe0cead56a98867819c3e34fbf9a26eb1f5803022dd486e92253f3c91a9ec"
+        },
+        "role": "reference-bindings.json"
+      },
+      {
+        "identity": {
+          "bytes": 13495,
+          "sha256": "fe9fef0efca957a766b98a010b411b4c4df3363982fa5c89f2fbd6bc3725bad2"
+        },
+        "role": "profilePeer"
+      },
+      {
+        "identity": {
+          "bytes": 4575,
+          "sha256": "6496e06ecf89f227a7d9fb56b72e2a57226464350c95fd3d9fb9422b0c621071"
+        },
+        "role": "originalOuter"
+      },
+      {
+        "identity": {
+          "bytes": 9166,
+          "sha256": "63821f57bd8b237ba3c55e25e792754892dabe3529de9d107f5fb7ce24628af2"
+        },
+        "role": "outerPeer"
+      },
+      {
+        "identity": {
+          "bytes": 795,
+          "sha256": "29ed60d75533bae5a9fb1cf0f3375ae3ac1fc4419d90e1bfcb7dea4a83ab00fe"
+        },
+        "role": "planOwnerAnnotation"
+      }
+    ],
+    "sourceUnchangedAfter": true
+  },
+  "state": "ACTUAL_RESULT_REVIEWED_CUSTODY_CANDIDATE_PENDING_ROOT_ACCEPTANCE"
+}
