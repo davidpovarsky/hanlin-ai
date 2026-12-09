@@ -15,7 +15,7 @@ import HanlinLocalization
 
     static let names: Set<String> = [
         "MotionNumber","MotionGauge","MotionTicker","MotionBars","MotionLine",
-        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan"
+        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard"
     ]
 
     private var p: [String: PresentationValue] { element.properties }
@@ -131,6 +131,31 @@ import HanlinLocalization
                         actions.performAction()
                     }
                     .disabled(!element.isEnabled || p["hasAction"] != .bool(true))
+                } else { unavailable }
+            case "MotionProgressRing":
+                if let value = number("value", in: 0...1) {
+                    VStack(spacing: 6) {
+                        ProgressRing(progress: value, colors: [.accentColor.opacity(0.5),.accentColor])
+                            .frame(width: 108,height:108)
+                        caption(text("label"))
+                    }
+                } else { unavailable }
+            case "MotionStudyCard":
+                if let front=text("front",maxLength:500), let back=text("back",maxLength:1000), text("name",maxLength:80) != nil {
+                    let flipped = actions.value(fallback:p["currentValue"])?.bool ?? false
+                    Button { if element.isEnabled { actions.setValue(.bool(!flipped)) } } label: {
+                        FlipCard(isFlipped:flipped) {
+                            Text(front).font(HanlinTypography.body.weight(.medium)).padding(16)
+                                .frame(maxWidth:.infinity,minHeight:120)
+                                .background(.quaternary,in:RoundedRectangle(cornerRadius:14))
+                        } back: {
+                            Text(back).font(HanlinTypography.body).padding(16)
+                                .frame(maxWidth:.infinity,minHeight:120)
+                                .background(.quaternary,in:RoundedRectangle(cornerRadius:14))
+                        }
+                    }.buttonStyle(.plain).disabled(!element.isEnabled)
+                    .accessibilityLabel(Text(verbatim:flipped ? back : front))
+                    .accessibilityIdentifier("hanlin-study-card")
                 } else { unavailable }
             case "MotionFan":
                 if let items = fanItems, let spread = p["spread"]?.bool {
