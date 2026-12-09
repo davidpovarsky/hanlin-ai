@@ -1,0 +1,79 @@
+{
+  "archiveGitRevisionAsserted": false,
+  "archiveMembersExtracted": 0,
+  "controllerCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+  "controllerSHA256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df",
+  "distributionAllowed": false,
+  "elapsedSeconds": 1.409356958,
+  "failure": {
+    "message": "compressed cap reached without exact declared completion",
+    "type": "Refusal"
+  },
+  "finishedUTC": "2026-12-09T11:13:49.482305+00:00",
+  "maximumRedirects": 1,
+  "maximumRequests": 2,
+  "nativeExecutions": 0,
+  "packageInstallations": 0,
+  "partialRetainedResponseBody": {
+    "bytes": 8388608,
+    "interpretation": "Identity of the retained prefix from the original collector, not a completed archive or verified recipe checksum. The author did not reopen the body.",
+    "sha256": "4286333c8de2d72a8e97a34dd6cb6354bde916e4d7218e7398257707b746a93f"
+  },
+  "planSHA256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1",
+  "productAcceptance": false,
+  "redirectsFollowed": 1,
+  "referenceAuthentication": {
+    "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+    "archiveRootObserved": false,
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+    "expectedArchiveRoot": "pip-26.2.1",
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "py3-pip",
+        "version": "26.2.1-r1"
+      },
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "py3-pip-pyc",
+        "version": "26.2.1-r1"
+      }
+    ],
+    "officialRecipeResponseSHA256": "3a971fb946fdf4034071e78bf3d0d6ce83a40c22bda29f15d8200ed911b23aab",
+    "otherDeclaredInputCount": 1,
+    "otherDeclaredInputsNotCollected": [
+      {
+        "declaredSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+        "filename": "certifi-cacert-2026.10.23.patch"
+      }
+    ],
+    "otherInputsNotCollectedMeansThisProfileOnly": true,
+    "recipeGitBlobID": "613537515239e15dcebcee5236c864f4b19da1f8",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "26.2.1",
+    "staticLocalInputCount": 1,
+    "vendorPatchesApplied": false
+  },
+  "requestCount": 2,
+  "requestCountSemantics": "At most two GET attempts and one exact allowed 302 follow; one shared 120-second budget; server receipt is known only if a response arrives",
+  "requestStartedUTC": "2026-12-09T11:13:48.261535+00:00",
+  "retries": 0,
+  "schema": 1,
+  "signatureVerified": false,
+  "sourceCustodyQualified": false,
+  "sourceGitRevision": null,
+  "sourceVersion": "26.2.1",
+  "startedUTC": "2026-12-09T11:13:48.072964+00:00",
+  "status": "FAILED",
+  "substitutions": 0,
+  "unit": "UNIT7_PY3_PIP_STRICT_REDIRECT_SOURCE_R2",
+  "workElapsedSeconds": 1.3825958329999999,
+  "workFinishedUTC": "2026-12-09T11:13:49.455534+00:00"
+}
