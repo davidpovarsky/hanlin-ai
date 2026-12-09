@@ -1,0 +1,15 @@
+{
+  "actualCollectorOrOuterExecuted": false,
+  "correctionIdentity": {
+    "bytes": 1125,
+    "sha256": "aaf0fe8b03848cef89d4cc70509c2086d7bc8b74cd92f2ded73d6e5f0d208771"
+  },
+  "disposition": "Initial wrapper preparation verified the exact peer hash, then stopped on an assumed generic disposition label before writing a wrapper. The successor binds the existing exact decision and source-commit fields. Original source and peer files remain unchanged.",
+  "initialSourceOnlyStop": {
+    "bytes": 913,
+    "sha256": "2054c23df86c57143a19b27180a06f0907fe667fb354406eb77a5352f0b6f742"
+  },
+  "originalOperationReplay": false,
+  "rawHistoryAndReaderDeltaPrivate": true,
+  "schema": 1
+}
