@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0987eb5c00614a00817f0beda637da69/script.py", line 26, in <module>
+    assert inverse.count(op['after'])==1,op['reason']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Use the existing local fixture error; the production module's error enum is internal.

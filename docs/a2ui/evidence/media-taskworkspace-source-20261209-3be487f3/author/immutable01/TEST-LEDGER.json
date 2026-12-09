@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "status": "NOT_RUN",
+  "sourceCut": "candidate-source02",
+  "originalMethods": [
+    {
+      "name": "testHistoryYouTubeAllowsOnlyExplicitLocalMedia",
+      "status": "NOT_RUN_ON_CURRENT_MAPPING",
+      "bodyPreserved": true
+    },
+    {
+      "name": "testHistoryVideoAllowsExplicitLoadAndApprovedSource",
+      "status": "NOT_RUN_ON_CURRENT_MAPPING",
+      "bodyPreserved": true
+    },
+    {
+      "name": "testHistoryAudioAllowsExplicitLoadAndApprovedSource",
+      "status": "NOT_RUN_ON_CURRENT_MAPPING",
+      "bodyPreserved": true
+    },
+    {
+      "name": "testSealingALiveOwnerDoesNotGrantHistoryMediaPermission",
+      "status": "NOT_RUN_ON_CURRENT_MAPPING",
+      "bodyPreserved": true
+    },
+    {
+      "name": "testParentDisabledBlocksAndUnloadsEveryMediaBuilder",
+      "status": "NOT_RUN_ON_CURRENT_MAPPING",
+      "bodyPreserved": true
+    },
+    {
+      "name": "testBoundURLReplacementUnloadsEveryRequestedPlayer",
+      "status": "NOT_RUN_ON_CURRENT_MAPPING",
+      "bodyPreserved": true
+    },
+    {
+      "name": "testBackgroundDisappearanceAndDisposalUnloadEveryPlayer",
+      "status": "NOT_RUN_ON_CURRENT_MAPPING",
+      "bodyPreserved": true
+    },
+    {
+      "name": "testHistoryGalleryLoadsThreeRealSourcesAndNativeQuickLook",
+      "status": "NOT_RUN_ON_CURRENT_MAPPING",
+      "bodyPreserved": true
+    },
+    {
+      "name": "testHistoryLinkPreviewFetchesRealMetadataWithoutGrantingFormAuthority",
+      "status": "NOT_RUN_ON_CURRENT_MAPPING",
+      "bodyPreserved": true
+    },
+    {
+      "name": "testGalleryAndLinkSourceReplacementRequireAnotherRequest",
+      "status": "NOT_RUN_ON_CURRENT_MAPPING",
+      "bodyPreserved": true
+    },
+    {
+      "name": "testGalleryAndLinkParentDisableAndBackgroundRevokeLocalLoading",
+      "status": "NOT_RUN_ON_CURRENT_MAPPING",
+      "bodyPreserved": true
+    },
+    {
+      "name": "testPrivateGalleryAndCredentialedLinkSourcesHaveNoLoadControl",
+      "status": "NOT_RUN_ON_CURRENT_MAPPING",
+      "bodyPreserved": true
+    }
+  ],
+  "authoredMethods": [
+    {
+      "name": "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+      "status": "NOT_RUN",
+      "assertions": [
+        "Same real catalog configuration advertises and renders TaskWorkspace.",
+        "All five original picker modes update the original model binding without task-domain or outbound events.",
+        "Typed snapshot refresh retains selection; model update selects original board mode."
+      ]
+    },
+    {
+      "name": "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+      "status": "NOT_RUN",
+      "assertions": [
+        "Real create action waits in original async handler with no early committed task or return.",
+        "Fixture acknowledgment appends typed task before successful handler return.",
+        "Rejected acknowledgment surfaces original Kit error alert without an additional commit."
+      ]
+    },
+    {
+      "name": "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+      "status": "NOT_RUN",
+      "assertions": [
+        "Parent disable revokes controls; hide/remount without pending action preserves mode.",
+        "Retire owner while original action waits, then acknowledgment is rejected before fixture commit.",
+        "Acknowledge before immediate seal stays successful; closed and replacement owners retain original authority boundaries."
+      ]
+    },
+    {
+      "name": "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions",
+      "status": "NOT_RUN",
+      "assertions": [
+        "Unknown host workspace ID and invalid bound mode render original unavailable state.",
+        "Recovery uses original model/component updates.",
+        "History rendering exposes no domain action authority."
+      ]
+    }
+  ],
+  "methodCounts": {
+    "original": 12,
+    "added": 4,
+    "total": 16
+  },
+  "actualProducerRuns": 0,
+  "actualCompilerRuns": 0,
+  "actualNativeRuns": 0,
+  "actualTestRuns": 0,
+  "staticChecksAreNotTests": [
+    "Python ast.parse of producer source",
+    "Whole-file reversal and exact Git/source identities",
+    "Unchanged original method bodies and producer/runner reference mapping",
+    "git diff --check"
+  ],
+  "futureRoute": "Unchanged original docs/a2ui/run_media_replay_ui.sh after fresh original admission; current source-only approval grants no invocation.",
+  "outsideScope": [
+    "Pending-action unmount/cancellation behavior",
+    "Production domain persistence",
+    "ChatView/provider/full application",
+    "Share and Shortcuts Snippet",
+    "Small-viewport and generic reverse-scroll navigation"
+  ]
+}

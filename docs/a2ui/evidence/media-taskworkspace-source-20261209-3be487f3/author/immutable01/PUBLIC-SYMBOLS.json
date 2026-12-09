@@ -1,0 +1,40 @@
+{
+  "HanlinA2UIResultStore": {
+    "declared": "public final class",
+    "origin": "readset/proposal/Original/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIResultOwner.swift"
+  },
+  "HanlinA2UIResultProjection": {
+    "declared": "public struct",
+    "origin": "same owner source"
+  },
+  "HanlinA2UIProjectedResultView": {
+    "declared": "public struct",
+    "origin": "same owner source"
+  },
+  "HanlinA2UICatalogConfiguration": {
+    "declared": "public struct",
+    "origin": "readset/original-git/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift"
+  },
+  "HanlinTaskWorkspaceCatalog": {
+    "declared": "public enum",
+    "origin": "readset/proposal/Original/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift"
+  },
+  "HanlinTaskWorkspaceSource": {
+    "declared": "public struct/public init",
+    "origin": "readset/proposal/Original/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift"
+  },
+  "HanlinTaskWorkspaceError": {
+    "declared": "internal enum",
+    "fixtureReferences": 0,
+    "correction": "Use the existing fixture's own private FixtureError."
+  },
+  "PresentationMessageIdentity": {
+    "declared": "public struct/public init",
+    "origin": "readset/original-git/Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift"
+  },
+  "TaskWorkspaceTypes": {
+    "declared": "public original Kit APIs",
+    "origin": "readset/taskviz-c26/Sources/TaskVisualizationKit/",
+    "compilerQualified": false
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "sourcePath": "docs/a2ui/prepare_media_replay_ui.py",
+  "sourceSHA256": "418c42ba901d82610c59e5182a8e3529a144d8b06f1f0be314de49f9327f2853",
+  "scope": "Manual read-only projection of the original spec(), not generated Xcode output and not a producer invocation",
+  "packages": {
+    "A2UI": {
+      "url": "https://github.com/a2ui-project/a2ui",
+      "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+    },
+    "SwiftSoup": {
+      "url": "https://github.com/scinfu/SwiftSoup.git",
+      "revision": "bba848db50462894e7fc0891d018dfecad4ef11e"
+    }
+  },
+  "applicationDependencies": [
+    {
+      "package": "A2UI",
+      "product": "A2UISwiftCore"
+    },
+    {
+      "package": "A2UI",
+      "product": "A2UISwiftUI"
+    },
+    {
+      "package": "A2UI",
+      "product": "BasicCatalog"
+    },
+    {
+      "package": "A2UI",
+      "product": "BasicCatalogSwiftUI"
+    },
+    {
+      "package": "SwiftSoup",
+      "product": "SwiftSoup"
+    }
+  ],
+  "applicationSourcePaths": [
+    "Production",
+    "App/App.swift",
+    "App/A2UIReplayMedia.jsonl"
+  ],
+  "UITestSourcePaths": [
+    "UITests"
+  ],
+  "sharedSDKProductsDeclared": [],
+  "sdkTargetNameFromCopiedCompatibilityInput": "HanlinA2UI",
+  "exact12MediaMethodsPreservedAsReadOnlyProposal": true
+}

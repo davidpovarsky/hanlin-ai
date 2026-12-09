@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "status": "NO_BLOCKING_FINDING_IN_REVIEWED_SOURCE_ONLY_SCOPE",
+  "reviewer": "/root/shortcuts_source",
+  "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+  "scope": "Independent review of the exact original MediaReplay producer/app/test successor; source preparation and authored native UI cases only. No product, package, lock, runner, ledger or native authority mutation.",
+  "source": {
+    "directory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01",
+    "manifestSHA256": "7ed8e2d261b2d4040e404a122201f8fa4340d622e3863bc1a63c4cd947baf0d2",
+    "manifestBytes": 17165,
+    "payloadCount": 83,
+    "payloadBytes": 1462223,
+    "base": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+    "cut": "candidate-source02",
+    "patchSHA256": "a94b937cd2e24bc6f856b067b72ba84f83f731e358e92e725493078b783a6b2a",
+    "patchBytes": 34243,
+    "files": [
+      {
+        "path": "docs/a2ui/prepare_media_replay_ui.py",
+        "bytes": 9200,
+        "sha256": "e7567054579c256f8a086bd4dadce0bfd00bf1ec50f46a3d314c8863450c3f31",
+        "evidenceMode": 420,
+        "livePhysicalMode": 436,
+        "gitMode": "100644",
+        "originalSHA256": "418c42ba901d82610c59e5182a8e3529a144d8b06f1f0be314de49f9327f2853"
+      },
+      {
+        "path": "docs/a2ui/MediaReplayUI/App.swift",
+        "bytes": 22595,
+        "sha256": "ab82ab6f71d3b870f3cc3235ed156bc4a00be06686639b675ff3a87f95093b0b",
+        "evidenceMode": 420,
+        "livePhysicalMode": 436,
+        "gitMode": "100644",
+        "originalSHA256": "b07abda80fcde046c04f1ff5355a1d5a7962458a2984c59838443a4679a582b9"
+      },
+      {
+        "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+        "bytes": 28530,
+        "sha256": "e40fe8037e4c3e067fcdfc9f322cee2c8f5f7a226f7c9b09b4b4660905df78d7",
+        "evidenceMode": 420,
+        "livePhysicalMode": 436,
+        "gitMode": "100644",
+        "originalSHA256": "e2cb2d2c02aaa7cf9af4827b67c405b9c8b0ccd0d57c7efaa486e13b5f63ce8f"
+      }
+    ]
+  },
+  "authorFinalReadback": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/final-readback01/READBACK.json",
+      "bytes": 18379,
+      "sha256": "fd5d0f1601ffef719833c2873967dc178fda8d4a8428b24be76aa94825a1a317",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/final-readback01/HANDOFF.json",
+      "bytes": 1677,
+      "sha256": "a92f54fb059f8715baa8e8dc583f68682662617d7d07393e851293e88839969a",
+      "mode": 420
+    }
+  ],
+  "independentCustody": {
+    "payloadBytesModesAndMembership": "All83 exact; only MANIFEST.json is outside its payload rows.",
+    "copiedOrigins": "All67 exact bytes/modes;15 newly authored metadata rows retained separately.",
+    "readset": "All44 rows/855980 bytes exact; declared Git blobs recomputed, fixed9d0 originPath bodies joined.",
+    "reversals": "8 successor groups restore candidate01;18 predecessor groups restore exact9d0 original complete files (26 total).",
+    "liveSource": "All3 exact bytes, physical0664/nlink1; scoped live Git diff equals full frozen patch. No chmod.",
+    "packageVector": {
+      "metadataRows": 1551,
+      "totalBlobBytes": 48640520,
+      "exactFixedGitTree": true,
+      "allBodySHA256Claim": false,
+      "sourceBodiesCopied": false
+    },
+    "originalTestPreservation": {
+      "oldTestPrefixBytes": 13649,
+      "oldTestSuffixBytes": 4908,
+      "wholeOriginalBytes": 18557,
+      "originalMethods": [
+        "testHistoryYouTubeAllowsOnlyExplicitLocalMedia",
+        "testHistoryVideoAllowsExplicitLoadAndApprovedSource",
+        "testHistoryAudioAllowsExplicitLoadAndApprovedSource",
+        "testSealingALiveOwnerDoesNotGrantHistoryMediaPermission",
+        "testParentDisabledBlocksAndUnloadsEveryMediaBuilder",
+        "testBoundURLReplacementUnloadsEveryRequestedPlayer",
+        "testBackgroundDisappearanceAndDisposalUnloadEveryPlayer",
+        "testHistoryGalleryLoadsThreeRealSourcesAndNativeQuickLook",
+        "testHistoryLinkPreviewFetchesRealMetadataWithoutGrantingFormAuthority",
+        "testGalleryAndLinkSourceReplacementRequireAnotherRequest",
+        "testGalleryAndLinkParentDisableAndBackgroundRevokeLocalLoading",
+        "testPrivateGalleryAndCredentialedLinkSourcesHaveNoLoadControl"
+      ],
+      "addedMethods": [
+        "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+        "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+        "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+        "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions"
+      ],
+      "originalPrefixAndSuffixExact": true,
+      "all16NativeMethods": "NOT_RUN"
+    },
+    "originalFixturePreservation": "The existing MediaReplayFixture body and original media VStack remain exact; new imports/package linkage and explicit launch branch are the declared changes."
+  },
+  "reviewedContracts": [
+    {
+      "topic": "Real package binding and relative resources",
+      "result": "The producer replaces flattened compatibility sources with the unchanged canonical HanlinPresentationSDK package and its two local siblings HanlinPlatform/HanlinAgentSDK. Their relative local dependencies, default Sources targets, custom Tests/Examples/Vendor paths and resource paths stay intact. The copied input vector is selected from original Git paths; source bodies are hashed only by a future separately admitted preparation.",
+      "sources": [
+        "source/docs/a2ui/prepare_media_replay_ui.py",
+        "readset/proposal/Original/Packages/HanlinPresentationSDK/Package.swift",
+        "readset/original-git/Packages/HanlinPlatform/Package.swift",
+        "readset/original-git/Packages/HanlinAgentSDK/Package.swift",
+        "readset/CANONICAL-PACKAGE-INPUTS.json"
+      ]
+    },
+    {
+      "topic": "Pinned external products",
+      "result": "Original A2UI and SwiftSoup products remain. Direct TaskVisualizationKit and the canonical package agree on exactc26; .git suffix normalization only accepts the two URL spellings for the same explicit SwiftSoup/TaskViz URLs and leaves revision checks exact. Root Package.resolved lacks TaskViz; no main-app lock/graph acceptance is implied. Remote package resolution and resource bundle generation remain NOT_RUN.",
+      "sources": [
+        "source/docs/a2ui/prepare_media_replay_ui.py",
+        "readset/taskviz-c26/Package.swift",
+        "readset/original-git/AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+      ]
+    },
+    {
+      "topic": "Every existing Hanlin media fixture API across the new module boundary",
+      "result": "The used EventSink protocol, ResultStore/init/registerModelPart/receive/seal/discard, ResultKey, ResultProjection/key/surface, ProjectedResultView/init and Ingress.mediaCatalogID are explicitly public in the canonical sources. Existing Node/AgentFunctionCall/FunctionError calls continue to use the original ordinary A2UICore import; they are not newly reached through an internal Hanlin alias. No existing Hanlin media symbol in this fixture requires testable import or an API visibility expansion.",
+      "sources": [
+        "source/docs/a2ui/MediaReplayUI/App.swift",
+        "readset/proposal/Original/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIResultOwner.swift",
+        "readset/original-git/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIIngress.swift"
+      ]
+    },
+    {
+      "topic": "New typed resolver visibility and catalog identity",
+      "result": "Catalog.makeExtension/catalogID, Configuration.init/rendererCapabilitiesJSON, PresentationMessageIdentity.init/fields, TaskWorkspaceSource.init, and the used pinned Kit model/state initializers and mutable snapshot fields are public. Source.perform/isActive and HanlinTaskWorkspaceError remain internal and are not named by the final fixture. Capability JSON and registerModelPart share the same original configuration; only an explicit --task-workspace branch installs it. The original adapter tests corroborate the exact serialized capability shape and ordinary public A2UICore data-model access.",
+      "sources": [
+        "readset/proposal/Original/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+        "readset/proposal/Original/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+        "readset/original-git/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+        "readset/original-git/Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+        "readset/taskviz-c26/Sources/TaskVisualizationKit/TaskWorkspaceModels.swift",
+        "readset/taskviz-c26/Sources/TaskVisualizationKit/TaskWorkspacePresentationState.swift",
+        "readset/original-git/Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift"
+      ]
+    },
+    {
+      "topic": "Actual original mounted view and callback boundary",
+      "result": "HanlinA2UIProjectedResultView reaches the unchanged catalog/adapter and original TaskWorkspaceView. Original mount leases and node/workspace/identity/snapshot guards remain in production. The fixture acknowledges only its typed create action; it captures owner identity/key with the continuation and revalidates both plus read-only status directly before the in-memory append. Continuations clear before resume. Rejection propagates the fixture's LocalizedError through the original Kit alert. Acknowledgment then immediate seal retains success, matching the production source's deliberate lack of a post-success retirement check.",
+      "sources": [
+        "source/docs/a2ui/MediaReplayUI/App.swift",
+        "readset/proposal/Original/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+        "readset/proposal/Original/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+        "readset/taskviz-c26/Sources/TaskVisualizationKit/TaskWorkspaceView.swift"
+      ]
+    },
+    {
+      "topic": "Test validity and precise limits",
+      "result": "Twelve original methods and all old helper bytes are unchanged. Four added methods exercise the real catalog/picker/model path, pending acknowledgment versus successful/rejected commit, idle hide/remount/disabled controls, both seal-versus-ack orders, fresh owners, unknown/invalid inputs and history. Counts and alert assertions use actual fixture receipts and original Kit controls. They do not qualify production persistence or cancellation/unmount of a pending action.",
+      "sources": [
+        "source/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+        "TEST-LEDGER.json",
+        "readset/taskviz-c26/Sources/TaskVisualizationKit/TaskWorkspaceView.swift"
+      ]
+    },
+    {
+      "topic": "Tabs and original runner compatibility",
+      "result": "Pinned Kit tabs are a horizontal ScrollView in graph/board/timeline/network/table order with selected accessibility traits and no automatic scroll-to-selection. Current explicit selector calls progress left-to-right from fresh/mounted-left state; a concrete reverse-scroll failure was not established. The one-swipe helper does not establish generic bidirectional or compact-viewport reliability. The unchanged runner reads dynamic case names from proof-inputs, supports an explicit selected subset, and keeps original result cardinality/pin/screenshot checks and time controls.",
+      "sources": [
+        "source/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+        "readset/taskviz-c26/Sources/TaskVisualizationKit/TaskWorkspaceView.swift",
+        "readset/proposal/Original/docs/a2ui/run_media_replay_ui.sh"
+      ]
+    }
+  ],
+  "resolvedPredecessorFindings": [
+    {
+      "cut": "candidate-source01",
+      "issue": "External fixture referenced internal HanlinTaskWorkspaceError.",
+      "resolution": "Candidate02 uses its already-declared private FixtureError.unavailable; no SDK API change."
+    },
+    {
+      "cut": "candidate-source01",
+      "issue": "Pending fixture acknowledgment lacked captured-origin validation at commit.",
+      "resolution": "Candidate02 retains identity/key with continuation, rejects an inactive/replaced owner before append, and adds the seal-before-ACK branch alongside ACK-before-seal."
+    }
+  ],
+  "limits": [
+    "All16 native test methods, package resolution, compilation and prepared-host output are NOT_RUN. Historical media/adapter passes are not attributed to this mapping or currentc26 mounted fixture.",
+    "The Kit starts its callback in an unstructured Task and has no disappearance cancellation hook. These four tests do not cancel or unmount while pending; no such qualification is claimed.",
+    "Fixture acknowledgment is in-memory and source scoped; it is not an app database, provider, domain persistence, Share or Snippet acceptance.",
+    "Canonical package metadata is verified for1551 paths/48640520 bytes; it is not a claim that every source body was separately SHA256-read or copied.",
+    "XcodeGen documentation is retained source evidence, not installed-tool qualification. The unchanged original runner still needs fresh original admission.",
+    "Small-viewport geometry and generic reverse scrolling remain native behavior limits.",
+    "Author's original UI owner identity is not independently resolved; the recorded Root source authorization and exact three-path claim permit this source cut. A concrete conflicting owner reply remains a hold.",
+    "This peer grants no commit, push, generator, native execution, ledger change or resource allocation.",
+    "The1551-row vector is fixed9d0 only. Root's later e89 cancellation-test change and Share's future Wait source/test cut are in the selected Platform subtree; no equality with combined e89 or future integration is claimed. Future preparation must hash its actual admitted checkout."
+  ],
+  "diagnosticsPreserved": {
+    "author": [
+      "Unexecuted candidate01 full bytes",
+      "Nonunique inverse operand rejected before candidate02 write, corrected only to the exact full guard block",
+      "Manifest assembler old/new-versus-before/after key assumption rejected before immutable write; correction did not alter source"
+    ],
+    "reviewer": [
+      "A heartbeat attempt used unsupported state running and returned usage2; corrected to working with original CLI. It is not a source/test failure.",
+      "First large source display was truncated; full result retained in session and remainder read in bounded slices. No missing-source acceptance was inferred.",
+      "One local metadata display call used unavailable TextEncoder after storing the report and failed before remote publication; corrected to ordinary string metadata. No remote file/source/test operation occurred."
+    ],
+    "noNewTestExecution": true
+  },
+  "resourceScope": {
+    "sourceOnlyDiskLimitBytes": 33554432,
+    "ramLimitBytes": 134217728,
+    "independentMetadataMaxRSSBytes": 20180992,
+    "independentGitChildMaxRSSBytes": 75804672,
+    "nativeAllocationBytes": 0
+  },
+  "execution": {
+    "authorProducer": 0,
+    "authorCompiler": 0,
+    "authorTests": 0,
+    "reviewerProducer": 0,
+    "reviewerCompiler": 0,
+    "reviewerTests": 0,
+    "macCalls": 0,
+    "worktreeWrites": 0,
+    "sharedLedgerWrites": 0
+  },
+  "conclusion": "No additional blocking source finding in the exact candidate02 scope. Root may review this immutable source proposal with all stated native/ownership limits retained."
+}

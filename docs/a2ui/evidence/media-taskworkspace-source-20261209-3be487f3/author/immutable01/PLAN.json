@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "owner": "/root/presentation_sdk",
+  "status": "SOURCE_ONLY_REVIEW_CANDIDATE",
+  "sourceCommit": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-media-taskworkspace-fixture-3be487f3",
+  "branch": "hanlin/media-taskworkspace-fixture-20261209-3be487f3",
+  "ownedPaths": [
+    "docs/a2ui/prepare_media_replay_ui.py",
+    "docs/a2ui/MediaReplayUI/App.swift",
+    "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift"
+  ],
+  "authority": {
+    "rootScope": "Three original MediaReplay producer/app/test paths only on isolated9d0; shared canonical package binding and explicit mounted TaskWorkspace; preserve12media methods; no root Package/lock/graph/workflow/runner edits.",
+    "proposalSHA256": "96bd78206e8a45e280c67765ed73eaebe3624480901006611508184ac76f8730",
+    "inboxClaim": "msg-86713194bbac48c29a8bf22591f8d265",
+    "originalUIOwnerIdentity": "NOT_INDEPENDENTLY_RESOLVED",
+    "ownershipEvidence": "Original latest40 inbox read plus exact scope broadcast and Source/Share no-overlap replies; an actual conflicting owner reply remains a hold."
+  },
+  "sourceScope": [
+    "Reuse original MediaReplay producer and original native UITest target, with all original build/resolve/test runner controls unchanged.",
+    "Stage the unchanged canonical PresentationSDK, Platform and AgentSDK manifests and relative source/resource trees, not a replacement SDK or proof manifest.",
+    "Explicit --task-workspace selects real registerModelPart/catalog configuration/projected result view and original TaskVisualizationKit UI.",
+    "Use typed fixture snapshot and asynchronous original create callback, with an explicit fixture acknowledgment control; no app database/domain persistence claim."
+  ],
+  "packageMapping": {
+    "roots": [
+      "Packages/HanlinPresentationSDK",
+      "Packages/HanlinPlatform",
+      "Packages/HanlinAgentSDK"
+    ],
+    "selectors": [
+      "Package.swift",
+      "Sources",
+      "Tests",
+      "Examples",
+      "Vendor"
+    ],
+    "gitInputCount": 1551,
+    "gitInputBytes": 48640520,
+    "physicalSourceTreeCopyPerformed": false,
+    "inventory": "readset/CANONICAL-PACKAGE-INPUTS.json",
+    "inventoryIdentity": "Git blob/mode/length vector; full SHA256 bodies not claimed or copied",
+    "products": [
+      "HanlinA2UI",
+      "HanlinPresentationKit",
+      "HanlinTaskVisualizationUI"
+    ],
+    "originalDirectProducts": [
+      "A2UISwiftCore",
+      "A2UISwiftUI",
+      "BasicCatalog",
+      "BasicCatalogSwiftUI",
+      "SwiftSoup"
+    ],
+    "taskViz": {
+      "product": "TaskVisualizationKit",
+      "revision": "c26ea9b07345e0950d2849830bb6e8883016d626",
+      "rootResolvedPinPresent": false,
+      "rootLockSHA256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+      "acceptance": "Future fixture resolution must match canonical Package pin; this does not repair or qualify the main project's lock/graph."
+    }
+  },
+  "originalPreservation": {
+    "mediaMethods": [
+      "testHistoryYouTubeAllowsOnlyExplicitLocalMedia",
+      "testHistoryVideoAllowsExplicitLoadAndApprovedSource",
+      "testHistoryAudioAllowsExplicitLoadAndApprovedSource",
+      "testSealingALiveOwnerDoesNotGrantHistoryMediaPermission",
+      "testParentDisabledBlocksAndUnloadsEveryMediaBuilder",
+      "testBoundURLReplacementUnloadsEveryRequestedPlayer",
+      "testBackgroundDisappearanceAndDisposalUnloadEveryPlayer",
+      "testHistoryGalleryLoadsThreeRealSourcesAndNativeQuickLook",
+      "testHistoryLinkPreviewFetchesRealMetadataWithoutGrantingFormAuthority",
+      "testGalleryAndLinkSourceReplacementRequireAnotherRequest",
+      "testGalleryAndLinkParentDisableAndBackgroundRevokeLocalLoading",
+      "testPrivateGalleryAndCredentialedLinkSourcesHaveNoLoadControl"
+    ],
+    "originalAppFixtureBody": "byte-exact substring retained",
+    "originalMediaViewBody": "byte-exact substring retained",
+    "originalTests": "whole-file reverse restores old test bytes and all12 methods/helpers",
+    "originalRunner": "docs/a2ui/run_media_replay_ui.sh unchanged; its existing dynamic case list admits the new methods only when separately executed",
+    "productionSourceChanges": 0,
+    "rootPackageLockGraphChanges": 0
+  },
+  "newMethods": [
+    "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+    "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+    "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+    "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions"
+  ],
+  "originalGuards": {
+    "sourceOnlyDiskBytes": 33554432,
+    "sourceOnlyRAMForecastBytes": 134217728,
+    "producerExecuted": false,
+    "compilerExecuted": false,
+    "testsExecuted": 0,
+    "macCalls": 0,
+    "nativeAllocationBytes": 0,
+    "installExecuted": false,
+    "commitCreated": false,
+    "pushPerformed": false
+  },
+  "correctionHistory": [
+    {
+      "cut": "candidate-source01",
+      "status": "UNEXECUTED_DRAFT",
+      "finding": "Private SDK error type was referenced from separate fixture module; pending fixture commit lacked explicit captured-origin revalidation."
+    },
+    {
+      "cut": "candidate-source02",
+      "status": "CURRENT_SOURCE_ONLY",
+      "change": "Use existing private fixture error; capture identity/key with continuation and guard directly before fixture commit; preserve success after commit then seal; extend only the already-new lifecycle method."
+    },
+    {
+      "diagnostic": "Initial source02 bookkeeping inverse used an ambiguous existing-error after-string; rejected before writes. Exact full guard-block operand fixes inverse proof; no candidate source changed as a result."
+    }
+  ],
+  "acceptance": {
+    "sourceStaticChecks": "ACTUAL_DATA_ONLY",
+    "producer": "NOT_RUN",
+    "packageResolution": "NOT_RUN",
+    "compilation": "NOT_RUN",
+    "old12MediaUI": "NOT_RUN_ON_THIS_MAPPING",
+    "new4WorkspaceUI": "NOT_RUN",
+    "physicalDevice": "NOT_RUN",
+    "mainAppProvider": "NOT_RUN",
+    "domainPersistence": "NOT_RUN",
+    "Share": "NOT_SUPPORTED_BY_THIS_FIXTURE",
+    "ShortcutsSnippet": "NOT_SUPPORTED_BY_THIS_FIXTURE",
+    "defaultCatalog": "UNCHANGED"
+  },
+  "limits": [
+    "XcodeGen local-package documentation is an exact fetched Git blob reference, not installed-tool qualification.",
+    "The canonical package layout is source-backed; no producer output or Swift resolution has been generated.",
+    "The original Kit action runner uses an unstructured Task; these cases do not qualify cancellation or disappearance while an action is pending.",
+    "The existing current source selector is adequate only for the authored left-to-right tab sequences; generic reverse-scroll navigation and compact viewport behavior remain unqualified.",
+    "All four new methods exercise an in-memory typed fixture acknowledgment, not production persistence.",
+    "Current c26 native mount and all12 original methods through the corrected package mapping remain unexecuted; historical runs cannot be transferred.",
+    "Root Package.resolved has no TaskViz row. Main app dependency integration remains separate."
+  ]
+}

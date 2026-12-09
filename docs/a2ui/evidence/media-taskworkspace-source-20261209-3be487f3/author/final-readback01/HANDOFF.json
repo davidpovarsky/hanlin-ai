@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_FROZEN_PENDING_INDEPENDENT_ROOT_ACCEPTANCE",
+  "sourceDirectory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01",
+  "manifestSHA256": "7ed8e2d261b2d4040e404a122201f8fa4340d622e3863bc1a63c4cd947baf0d2",
+  "readbackPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/final-readback01/READBACK.json",
+  "readbackSHA256": "fd5d0f1601ffef719833c2873967dc178fda8d4a8428b24be76aa94825a1a317",
+  "sourceRows": [
+    {
+      "path": "docs/a2ui/prepare_media_replay_ui.py",
+      "bytes": 9200,
+      "sha256": "e7567054579c256f8a086bd4dadce0bfd00bf1ec50f46a3d314c8863450c3f31",
+      "physicalMode": 436,
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/App.swift",
+      "bytes": 22595,
+      "sha256": "ab82ab6f71d3b870f3cc3235ed156bc4a00be06686639b675ff3a87f95093b0b",
+      "physicalMode": 436,
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "bytes": 28530,
+      "sha256": "e40fe8037e4c3e067fcdfc9f322cee2c8f5f7a226f7c9b09b4b4660905df78d7",
+      "physicalMode": 436,
+      "gitMode": "100644"
+    }
+  ],
+  "fullPatchSHA256": "a94b937cd2e24bc6f856b067b72ba84f83f731e358e92e725493078b783a6b2a",
+  "base": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+  "methods": {
+    "old": 12,
+    "new": 4,
+    "total": 16,
+    "status": "NOT_RUN"
+  },
+  "native": false,
+  "commit": null,
+  "reviewer": "/root/shortcuts_source",
+  "rootAuthority": "Source-only3paths; no commit/push/native grant"
+}

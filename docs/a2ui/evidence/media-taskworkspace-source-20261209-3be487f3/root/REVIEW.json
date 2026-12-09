@@ -1,0 +1,88 @@
+{
+  "schema": "ROOT_MEDIA_TASKWORKSPACE_SOURCE_ACCEPTANCE_1",
+  "utc": "2026-12-09T16:12:36.972039+00:00",
+  "status": "ACCEPTED_FOR_SCOPED_LOCAL_COMMIT_ONLY",
+  "base": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+  "authorManifestSHA256": "7ed8e2d261b2d4040e404a122201f8fa4340d622e3863bc1a63c4cd947baf0d2",
+  "peerReportSHA256": "e4718f68724875e69dfe26f41e27534a5fcf3aac868625fbb4b1ce73703525bc",
+  "peerManifestSHA256": "e60fcf73d7f55e67de53f0d4863f3623346a1a7733dbcd586f7e8f62cad9afb9",
+  "all83AuthorPayloadBytesModesMembership": true,
+  "all67CopiedOriginBytes": true,
+  "all26WholeInverseGroups": true,
+  "all13PeerPayloadBytesModes": true,
+  "fullProductPatchAndPeerRead": true,
+  "liveOnlyThreeExactFiles": true,
+  "sourceRows": [
+    {
+      "path": "docs/a2ui/prepare_media_replay_ui.py",
+      "bytes": 9200,
+      "sha256": "e7567054579c256f8a086bd4dadce0bfd00bf1ec50f46a3d314c8863450c3f31",
+      "gitBlob": "07af71be229f1fa9bee06b2f6860154198c5f40b",
+      "originalSHA256": "418c42ba901d82610c59e5182a8e3529a144d8b06f1f0be314de49f9327f2853",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "reverseGroups": 12,
+      "exactBaseReverse": true
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/App.swift",
+      "bytes": 22595,
+      "sha256": "ab82ab6f71d3b870f3cc3235ed156bc4a00be06686639b675ff3a87f95093b0b",
+      "gitBlob": "b5842e9621267c769962bfd6fafcad8b3115d062",
+      "originalSHA256": "b07abda80fcde046c04f1ff5355a1d5a7962458a2984c59838443a4679a582b9",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "reverseGroups": 11,
+      "exactBaseReverse": true
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "bytes": 28530,
+      "sha256": "e40fe8037e4c3e067fcdfc9f322cee2c8f5f7a226f7c9b09b4b4660905df78d7",
+      "gitBlob": "f7188c97a283e2f468643e58d6733e93214f1477",
+      "originalSHA256": "e2cb2d2c02aaa7cf9af4827b67c405b9c8b0ccd0d57c7efaa486e13b5f63ce8f",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "reverseGroups": 3,
+      "exactBaseReverse": true
+    }
+  ],
+  "originalMediaMethods": 12,
+  "authoredMountedMethods": 4,
+  "all16Methods": "NOT_RUN",
+  "sourceDecisions": [
+    "Original producer now consumes canonical package products/resources rather than incomplete flattened compatibility files.",
+    "Same existing catalog configuration supplies capability data and projected view; typed callback revalidates identity/key immediately before fixture acknowledgment.",
+    "Original12 methods/helpers are byte-preserved; public symbol boundary has been checked; candidate01 remains preserved.",
+    "No new renderer/store/catalog/runtime or production SDK mutation."
+  ],
+  "limits": [
+    "XcodeGen local-package documentation is an exact fetched Git blob reference, not installed-tool qualification.",
+    "The canonical package layout is source-backed; no producer output or Swift resolution has been generated.",
+    "The original Kit action runner uses an unstructured Task; these cases do not qualify cancellation or disappearance while an action is pending.",
+    "The existing current source selector is adequate only for the authored left-to-right tab sequences; generic reverse-scroll navigation and compact viewport behavior remain unqualified.",
+    "All four new methods exercise an in-memory typed fixture acknowledgment, not production persistence.",
+    "Current c26 native mount and all12 original methods through the corrected package mapping remain unexecuted; historical runs cannot be transferred.",
+    "Root Package.resolved has no TaskViz row. Main app dependency integration remains separate."
+  ],
+  "integrationVector": {
+    "frozenBase": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+    "frozenPackageRows": 1551,
+    "frozenPackageBytes": 48640520,
+    "rootCurrent": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+    "actualDelta": [
+      "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift"
+    ],
+    "notAnUnchangedCombinedVector": true,
+    "futurePreparation": "Original producer must hash actual separately admitted checkout; future Wait changes are not silently absorbed."
+  },
+  "grant": {
+    "localCommit": "Only exact3product files plus frozen author/peer/Root evidence; preserve all historical failures and NOT_RUN limits.",
+    "publicPush": false,
+    "producer": false,
+    "test": false,
+    "Mac": false,
+    "lockGraphEdit": false
+  },
+  "noCurrentNativeAcceptance": true
+}

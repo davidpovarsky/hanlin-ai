@@ -1,0 +1,38 @@
+{
+  "status": "ISOLATED_SPARSE_SOURCE_WORKTREE_CREATED",
+  "base": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+  "branch": "hanlin/media-taskworkspace-fixture-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-media-taskworkspace-fixture-3be487f3",
+  "gitDir": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-media-taskworkspace-fixture-3be487f3",
+  "ownedPaths": [
+    {
+      "path": "docs/a2ui/prepare_media_replay_ui.py",
+      "bytes": 5408,
+      "sha256": "418c42ba901d82610c59e5182a8e3529a144d8b06f1f0be314de49f9327f2853",
+      "physicalMode": 436,
+      "gitBlob": "aacb4a8688b0420909b57f81f7f32ddca93fc2b2"
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/App.swift",
+      "bytes": 10033,
+      "sha256": "b07abda80fcde046c04f1ff5355a1d5a7962458a2984c59838443a4679a582b9",
+      "physicalMode": 436,
+      "gitBlob": "df11eb67ed202a2e4a8206b9810c8275e8bbc19c"
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "bytes": 18557,
+      "sha256": "e2cb2d2c02aaa7cf9af4827b67c405b9c8b0ccd0d57c7efaa486e13b5f63ce8f",
+      "physicalMode": 436,
+      "gitBlob": "56d2c4fad59b5b3a6ad20a1d9c90846f36e1a914"
+    }
+  ],
+  "allocatedBytes": 4984832,
+  "capBytes": 33554432,
+  "ramForecastBytes": 134217728,
+  "inboxClaim": "msg-86713194bbac48c29a8bf22591f8d265",
+  "producerExecuted": false,
+  "testsExecuted": 0,
+  "macCalls": 0,
+  "commitCreated": false
+}

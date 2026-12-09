@@ -1,0 +1,21 @@
+{
+  "heartbeatInitial": {
+    "returncode": 2,
+    "stdout": "",
+    "stderr": "usage: heartbeat.py [-h] --project PROJECT [--run RUN]\n                    [--state {working,waiting,blocked,done,stopped}]\n                    [--stage STAGE] [--evidence EVIDENCE] [--alias ALIAS]\n                    [--repo REPO] [--asana ASANA]\n                    [--conversation-id CONVERSATION_ID]\n                    [--conversation-title CONVERSATION_TITLE]\n                    [--agent-id AGENT_ID]\n                    [--agent-kind {chatgpt,codex,agy,other}] [--register-only]\nheartbeat.py: error: argument --state: invalid choice: 'running' (choose from 'working', 'waiting', 'blocked', 'done', 'stopped')\n"
+  },
+  "heartbeatCorrected": {
+    "returncode": 0,
+    "stdout": "{\"project\": \"iTorahShortcutsKit\", \"project_id\": \"ddde5fbae7154053fb3fc881ae8bbb6e\", \"run\": \"chat-c93670e47e7c45239f4e302f4c335d38\", \"state\": \"working\", \"stage\": \"Resource review393835 handed off; reviewing MediaReplayUI three-path candidate02\", \"evidence\": \"H/sdk-phase-a-current-owner-handoffs-review03/REVIEW.json; source-only candidate02 peer, no Mac/tests\", \"at\": 1796832015, \"conversation_id\": \"conv-3be487f363704f81bcec61339386b15f\", \"agent_id\": \"agent-14daa35ad629433db81cee0c1ee427f6\", \"agent_kind\": \"chatgpt\", \"conversation_title\": \"ספרית פעולות קיצורי הדרך\", \"first_at\": 1796662174}\n",
+    "stderr": ""
+  },
+  "displayTruncation": {
+    "store": "mediaPeerPatchRead278",
+    "scope": "Initial full patch display was truncated; raw tool return retained and all remainder read from same stored raw in bounded parts."
+  },
+  "metadataDisplay": {
+    "failure": "ReferenceError: TextEncoder is not defined",
+    "stage": "After local store of review, before any remote publication",
+    "correction": "Used string metadata; source and remote files unchanged."
+  }
+}

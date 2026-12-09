@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_STATIC_VERIFIED_NOT_NATIVE",
+  "base": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+  "files": [
+    {
+      "path": "docs/a2ui/prepare_media_replay_ui.py",
+      "bytes": 9200,
+      "sha256": "e7567054579c256f8a086bd4dadce0bfd00bf1ec50f46a3d314c8863450c3f31",
+      "gitBlob": "07af71be229f1fa9bee06b2f6860154198c5f40b",
+      "originalSHA256": "418c42ba901d82610c59e5182a8e3529a144d8b06f1f0be314de49f9327f2853",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "reverseGroups": 12,
+      "exactBaseReverse": true
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/App.swift",
+      "bytes": 22595,
+      "sha256": "ab82ab6f71d3b870f3cc3235ed156bc4a00be06686639b675ff3a87f95093b0b",
+      "gitBlob": "b5842e9621267c769962bfd6fafcad8b3115d062",
+      "originalSHA256": "b07abda80fcde046c04f1ff5355a1d5a7962458a2984c59838443a4679a582b9",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "reverseGroups": 11,
+      "exactBaseReverse": true
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "bytes": 28530,
+      "sha256": "e40fe8037e4c3e067fcdfc9f322cee2c8f5f7a226f7c9b09b4b4660905df78d7",
+      "gitBlob": "f7188c97a283e2f468643e58d6733e93214f1477",
+      "originalSHA256": "e2cb2d2c02aaa7cf9af4827b67c405b9c8b0ccd0d57c7efaa486e13b5f63ce8f",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "reverseGroups": 3,
+      "exactBaseReverse": true
+    }
+  ],
+  "fullPatchSHA256": "a94b937cd2e24bc6f856b067b72ba84f83f731e358e92e725493078b783a6b2a",
+  "reverseGroups": 26,
+  "wholeFileReverseChain": "candidate02 -> candidate01 -> exact9d0 originals",
+  "originalMediaFixtureBodyExact": true,
+  "originalMediaViewBodyExact": true,
+  "originalTestPrefixAndAllHelpersExact": true,
+  "originalMethods": 12,
+  "newMethods": 4,
+  "totalMethods": 16,
+  "pythonSyntaxParseOnly": true,
+  "nativeCompilerInvoked": false,
+  "producerInvoked": false,
+  "testInvocations": 0,
+  "macCalls": 0,
+  "gitDiffCheck": 0,
+  "indexUnchanged": true,
+  "changedPaths": [
+    "docs/a2ui/prepare_media_replay_ui.py",
+    "docs/a2ui/MediaReplayUI/App.swift",
+    "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift"
+  ]
+}
