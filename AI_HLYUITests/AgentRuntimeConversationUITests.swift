@@ -826,16 +826,16 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         openChat(in: app)
         sendPrompt("PROMPT_ACTIVITY_LIFECYCLE", in: app)
 
-        let details = app.buttons.matching(NSPredicate(
-            format: "identifier BEGINSWITH %@", "hanlin-reasoning-details-")).firstMatch
-        XCTAssertTrue(details.waitForExistence(timeout: 20) && details.isHittable)
-        tapElement(details)
+        // Pure reasoning is shown directly in the original root disclosure;
+        // nested reasoning-details controls belong to mixed tool activity.
         let first = app.descendants(matching: .any).matching(NSPredicate(
             format: "identifier == %@ AND label CONTAINS %@",
             "hanlin-reasoning-expanded-text", "ACTIVITY_FIRST_CHECKPOINT")).firstMatch
-        XCTAssertTrue(first.waitForExistence(timeout: 10),
+        XCTAssertTrue(first.waitForExistence(timeout: 20),
                       "The actual streamed reasoning must arrive before this test can cancel its request")
-        tapElement(details)
+        let activity = app.descendants(matching: .any)["hanlin-reasoning-toggle"].firstMatch
+        XCTAssertTrue(activity.waitForExistence(timeout: 5) && activity.isHittable)
+        tapElement(activity)
         XCTAssertTrue(first.waitForNonExistence(timeout: 5))
 
         var phase: UInt64 = 0
