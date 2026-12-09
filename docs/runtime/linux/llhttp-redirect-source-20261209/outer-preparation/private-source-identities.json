@@ -1,0 +1,34 @@
+{
+  "inputSnapshot": {
+    "bytes": 170231,
+    "sha256": "e81671b98e22c8823daf47a1ba420f7426f6b90c93e5adca07a2806754188830"
+  },
+  "originalOuter": {
+    "bytes": 4355,
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "privatePayloads": [
+    {
+      "bytes": 4517,
+      "logicalName": "dispatch.py",
+      "sha256": "be72753a38746abcd7d6cc01465b0793161355d9db70877faa88ebcc25a7e6cf"
+    },
+    {
+      "bytes": 3973,
+      "logicalName": "dispatch-delta.patch",
+      "sha256": "5260d0c5b23ec6ead2d1e418afc43cabec0e2eab8186f8d456c2d9e305198f6e"
+    },
+    {
+      "bytes": 2828,
+      "logicalName": "exact-literal-substitutions.json",
+      "sha256": "3989fab1990a7fa0a2b61f313fdedeeb789b35f309f8ffb757566a5a3ad487b1"
+    },
+    {
+      "bytes": 16452,
+      "logicalName": "02-prepare-bound-original-outer.py",
+      "sha256": "80b8af6a7925aaef75279d61ac40af4d7acfaa19ea2084e9a4fe32fb9240a160"
+    }
+  ],
+  "rawOuterAndExactLiteralValuesArePrivate": true,
+  "schema": 1
+}
