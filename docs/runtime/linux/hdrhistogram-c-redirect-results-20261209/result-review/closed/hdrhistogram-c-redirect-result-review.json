@@ -1,0 +1,495 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "archiveAndNotices": {
+    "PAXNotAuthenticatedRevision": true,
+    "archiveBodyReadHashedOrParsed": false,
+    "archiveGlobalPAXCommentIsUnauthenticatedMetadata": true,
+    "archiveIdentityInherited": {
+      "bytes": 513193,
+      "filename": "HdrHistogram_c-0.12.1.tar.gz",
+      "sha256": "b2cff564b49f900e7f951c95428100a4aed36561703237ffc5e41b4843d804ce",
+      "sha512": "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8"
+    },
+    "captureBytes": 575657,
+    "directories": 23,
+    "expandedBytes": 1105920,
+    "expectedRoot": "HdrHistogram_c-0.12.1",
+    "extensionHeaders": 1,
+    "gzipCRCAndLengthVerifiedByOriginalCollector": true,
+    "historicalPretransportRootFieldPreserved": true,
+    "links": 0,
+    "logicalMembers": 124,
+    "noticeBytes": 9256,
+    "noticeCompleteness": false,
+    "noticeFiles": 2,
+    "noticeHashesMatchSavedRegularMemberRecords": true,
+    "noticeMembers": [
+      {
+        "bytes": 7048,
+        "path": "HdrHistogram_c-0.12.1/COPYING.txt",
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+      },
+      {
+        "bytes": 2208,
+        "path": "HdrHistogram_c-0.12.1/LICENSE.txt",
+        "sha256": "93a583ec58cd981232ec6fab797ff6f17f350c97b83ae0700b2d9350c91028af"
+      }
+    ],
+    "noticeOrLicenseCompletenessOrLegalClearance": false,
+    "originalCaptureFiles": 9,
+    "originalCapturedManifestIdentity": {
+      "bytes": 2086,
+      "sha256": "777438a872924e453a01b49061eb1c635ffcfeca9c7f0c36d26f1452f9bc26b4"
+    },
+    "physicalHeaders": 125,
+    "recipeSHA512VerifiedByOriginalCollector": true,
+    "regularFiles": 101,
+    "safeInventoryHasOnlyMemberMetadataFields": true,
+    "savedMembersInventoryIdentity": {
+      "bytes": 25751,
+      "sha256": "3a6a5f69d02929aa13dfe6386fcb1ca53f93e359536a29fbd184538078b8df4b"
+    },
+    "savedPathsRemainWithinExpectedRootAndContainNoTraversal": true,
+    "signatureVerificationEstablished": false,
+    "sourceToInstalledBinaryCorrespondenceEstablished": false,
+    "textCaptureIdentitiesVerified": 8
+  },
+  "authorUnderReview": "quality_upstream",
+  "bindingSummary": {
+    "arbitraryDescendantClearance": false,
+    "cleanupOnlySavedNormalReapLaterNumericPIDAbsenceAndTmpEmpty": true,
+    "collectorSHA256": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9",
+    "controlled17OutcomeReferencedNotReplayed": true,
+    "newProcessQueries": 0,
+    "planSHA256": "43924ce8cfa277001d4ebdb6f243477e2949aa820bc7eff3c05c424fac1be8f4",
+    "rootSourceIntakeSHA256": "7cea083341c56c743ba164bb5d63be8e6ff505db5ce74ce46bb81dfa223158f5",
+    "sevenReferenceIdentityDeclarationsBoundNotReaudited": true,
+    "sourceCommit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd",
+    "sourcePeerSHA256": "53f48d598b07953dab85ace764a813be9125794d46e161dff8070cb986a3aed5"
+  },
+  "canonicalMetadataBindings": [
+    {
+      "bytes": 2516,
+      "gitBlob": "3b555e4d8418f1368ef8777cf69abe971e6791bf",
+      "gitCommit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd",
+      "name": "source-manifest.json",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/manifest.json",
+      "sha256": "68d41d72d1fdfe5900a8e605508f9038965653ccfb4622831677363e7eeee96f"
+    },
+    {
+      "bytes": 3549,
+      "gitBlob": "ac366eeca08b6736de6faa52b8bce708fea7baf1",
+      "gitCommit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd",
+      "name": "fixed-redirect-policy.json",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/root-policy/fixed-redirect-policy.json",
+      "sha256": "6fb7746a88cf48ad4af04c3d4488c64d361a97a28607cc74b5f15ab0a872a54f"
+    },
+    {
+      "bytes": 15324,
+      "gitBlob": "1060b5a9ee57c0a387e4a72c71c8369507d97c91",
+      "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+      "name": "source-root-intake.json",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/root-intake.json",
+      "sha256": "7cea083341c56c743ba164bb5d63be8e6ff505db5ce74ce46bb81dfa223158f5"
+    },
+    {
+      "bytes": 11089,
+      "gitBlob": "2a1b467d09ddaeda0d80a76005e4e6a025f6d571",
+      "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+      "name": "accepted235-authority.json",
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+      "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+    }
+  ],
+  "completeCorrespondingSource": false,
+  "completedUTC": "2026-12-09T10:46:18.144835+00:00",
+  "disposition": "ALL_FROZEN_HDR_STRICT_REDIRECT_R2_SUCCESS_RECORDS_AND_SAFE_PUBLIC_PROJECTIONS_CONSISTENT",
+  "distributionAllowed": false,
+  "findings": [],
+  "frozenPublicFileIdentities": [
+    {
+      "bytes": 2152,
+      "path": "README.md",
+      "sha256": "66b66fc19dbcd5c66ef0a0530953727bb97f4c4bf0456a820abf513ed3accac4"
+    },
+    {
+      "bytes": 5570,
+      "path": "canonical-references.json",
+      "sha256": "28aa824b71fc396517fcacfaaeeeab21610fea25af21782ff3f4a56203a7fe94"
+    },
+    {
+      "bytes": 25751,
+      "path": "capture/members.jsonl",
+      "sha256": "3a6a5f69d02929aa13dfe6386fcb1ca53f93e359536a29fbd184538078b8df4b"
+    },
+    {
+      "bytes": 7048,
+      "path": "capture/notice-text/0000.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "bytes": 2208,
+      "path": "capture/notice-text/0001.txt",
+      "sha256": "93a583ec58cd981232ec6fab797ff6f17f350c97b83ae0700b2d9350c91028af"
+    },
+    {
+      "bytes": 3597,
+      "path": "closure.json",
+      "sha256": "b896676bcda68146ec2293cd34ad0dd3eeb4cb7937df3d1f606c69d21fd3cdbf"
+    },
+    {
+      "bytes": 3099,
+      "path": "ledger-delta.json",
+      "sha256": "06ab88f7245ecc144f2c51951aef26722ed6cba34c049188fb8d79d98bbf05b8"
+    },
+    {
+      "bytes": 2785,
+      "path": "manifest.json",
+      "sha256": "dd0a2fb552c604a430923f9533721c9c7e29b61826e5bd036866717d7aff0c96"
+    },
+    {
+      "bytes": 6374,
+      "path": "private-record-identities.json",
+      "sha256": "e19de2b9f7f40e51e3aca864d5a1fad69f53b6ef5f87ec0361ffc32638591170"
+    },
+    {
+      "bytes": 67169,
+      "path": "projection-correspondence.json",
+      "sha256": "4bba2b354f7f43d956c360124ef8408fc5b00b12a91f125a97992d65802cc5c7"
+    },
+    {
+      "bytes": 2293,
+      "path": "projections/authorization.json",
+      "sha256": "e2bcbad442350ca1bbca864447e2a437543c69db7aef1a8f5d46dd95630ee332"
+    },
+    {
+      "bytes": 797,
+      "path": "projections/outer.json",
+      "sha256": "6a0e2b687f32403a7354e9099c33ae03efa0127797bc6eb49c21a624af268ef5"
+    },
+    {
+      "bytes": 4146,
+      "path": "projections/receipt.json",
+      "sha256": "00723a8aa492b24f3cb61a0d016c4f882aab21bafead956dfa9c6787edd6be02"
+    },
+    {
+      "bytes": 2512,
+      "path": "projections/root-closeout.json",
+      "sha256": "50f6f9aef27a4f1213aea7500a68b6e98ea04a7574ca3d588ac6c76d8f0f2225"
+    },
+    {
+      "bytes": 239,
+      "path": "projections/terminal.json",
+      "sha256": "fa32a16d93f75ffaa8173f1c8268b7ac55a1cd187b8c192088e839639b1ecd37"
+    },
+    {
+      "bytes": 1415,
+      "path": "projections/transport.json",
+      "sha256": "3a84a5d0af9e6db3e15c548c5789ca1559a1f25c120d1862a44a2fb9e33fa47b"
+    }
+  ],
+  "ledgerAndHistoricalLabels": {
+    "accepted234SetIdentityReferencedWithoutReconstruction": "a0aa9465c16650c1a1b483af66cff20ce19724f27834022b1544ef5f42082d35",
+    "acceptedRowsAddedByThisPeer": 0,
+    "acceptedSQLiteIdentityDistinct": true,
+    "alreadyAcceptedRowsRecounted": 0,
+    "candidateCount": 1,
+    "candidateIdentity": [
+      "hdrhistogram-c",
+      "HdrHistogram_c-0.12.1.tar.gz",
+      "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8"
+    ],
+    "canonicalRootIntakeStillRequired": true,
+    "frozenAuthorBaselineAccepted": 235,
+    "frozenAuthorBaselineUnresolved": 31,
+    "frozenConditionalIfHDRAloneApplied": 236,
+    "frozenConditionalUnresolved": 30,
+    "frozenPendingFieldsLeftUnchanged": true,
+    "fullAcceptedSetReconstructedDuringResultReview": false,
+    "historical235Authority": {
+      "bytes": 11089,
+      "gitBlob": "2a1b467d09ddaeda0d80a76005e4e6a025f6d571",
+      "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+      "name": "accepted235-authority.json",
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+      "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+    },
+    "newerBashAuthority": {
+      "BashCandidateDistinctFromHDR": true,
+      "accepted236": true,
+      "bytes": 11744,
+      "gitBlob": "4c24ccc8a2bc78bd9d17c383c0f0205618b4ed62",
+      "gitCommit": "d9e5d998d8e925f7450c09c547f2c0004c24e746",
+      "path": "docs/runtime/linux/bash-archive16-results-20261209/root-intake.json",
+      "previous235AuthorityMatches": true,
+      "sha256": "e79e40b12f2a76bada71d40b6bad3a75128368fd94251e17b13583751dcb58f1",
+      "unresolved30": true
+    },
+    "oldHDR302FailureSupersededOrRewritten": false,
+    "rootOnlyConditionalAfterApplyingOneHDRToAccepted236": {
+      "accepted": 237,
+      "unresolved": 29
+    },
+    "separateBashResultOrPeerReaudited": false,
+    "sourceAndOuterHistoricalNotRunLabelsPreserved": true,
+    "sourceProfileAndEarlierSourcePeerEstablishSelectedRowScope": true,
+    "totalOriginalLiteralRows": 266
+  },
+  "legalClearance": false,
+  "limits": [
+    "This review verifies retained records and public projections. It does not independently re-download, rehash, decompress or reparse the compressed archive.",
+    "The recorded final recipe SHA512 binds the retained source archive. The observed PAX comment does not authenticate an upstream Git revision.",
+    "The two retained notice candidates and saved member inventory do not establish complete corresponding source, complete notices, source-to-patched-installed-build correspondence, signature verification or legal/security clearance.",
+    "Cleanup scope is the saved normal leader reap, one later numeric PID absence and empty owned temporary directory. It is not arbitrary descendant clearance or a fresh observation.",
+    "Source and outer NOT_RUN statements and author PENDING labels remain historical frozen records. The separate actual evidence is additive.",
+    "The parent's new Bash acceptance is bound separately. Only root may compose the HDR addition and change canonical accepted counts.",
+    "No tests, native workloads, key operations, product or distribution acceptance were performed or granted by this peer."
+  ],
+  "originalOutcomeAndCleanup": {
+    "actionsCount": 0,
+    "arbitraryDescendantClearance": false,
+    "exitCode": 0,
+    "freshCleanupOrCapacityObservationDuringReview": false,
+    "killGraceSeconds": 5,
+    "normalLeaderExited": true,
+    "oneSavedLaterNumericPIDAbsence": true,
+    "originalAuthorizationIdentity": {
+      "bytes": 2630,
+      "sha256": "4e7b3afa061098b734ad4bd4aca2f3ec5b2438ff76e0b9e1d97ed9ab3fb0340f"
+    },
+    "originalOuterRecordIdentity": {
+      "bytes": 2019,
+      "sha256": "6823c46fdcd1b3bca2542968881b0737dc6076ebed2cb140c102252b5a5f5e0d"
+    },
+    "originalReceiptIdentity": {
+      "bytes": 7953,
+      "sha256": "c314cca8c500d2e33ab133edd6635a2911703ec99b8d961c2ff389174a37d283"
+    },
+    "originalRootCloseoutIdentity": {
+      "bytes": 2464,
+      "sha256": "80aff75eff8cd0178f7ee63e1660750ecca6beb1d41bbbd94ddf055a982ff2c6"
+    },
+    "originalTerminalIdentity": {
+      "bytes": 2489,
+      "sha256": "81649832e36c81ca330d7860185db9c2a113dc1534934a4da177f34e34ecbf59"
+    },
+    "outerSeconds": 600,
+    "rawSerializationsDifferent": true,
+    "receiptAndStdoutAgreeWithDeclaredAttachment": true,
+    "savedNormalLeaderReap": true,
+    "savedOwnedTemporaryDirectoryEmpty": true,
+    "sentinelSeconds": 660,
+    "sourceAndPlanUnchangedAfterOriginalOperation": true,
+    "status": "ORIGINAL_HDRHISTOGRAM_C_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+    "terminalAndOuterExactParsedAndNumericEquality": true,
+    "terminationGraceSeconds": 10
+  },
+  "preservedBounds": {
+    "freshCapacityOrResourceClaimMadeByReviewer": false,
+    "recordedStorageValuesRemainPrivate": true,
+    "savedSizeAndTimingValuesWithinBounds": true,
+    "unchangedRecordedBounds": {
+      "alternateURLs": 0,
+      "closeoutReserveSeconds": 30,
+      "errorResponsePrefixBytes": 65536,
+      "maximumCompressedBytes": 8388608,
+      "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+      "maximumHTTPHeaderBytes": 65536,
+      "maximumHTTPRequests": 2,
+      "maximumInventoryBytes": 8388608,
+      "maximumLocationBytes": 8192,
+      "maximumNoticeBytes": 4194304,
+      "maximumNoticeFileBytes": 262144,
+      "maximumNoticeFiles": 32,
+      "maximumOwnedStorageBytes": 100663296,
+      "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+      "outerTotalDeadlineSeconds": 600,
+      "redirects": 1,
+      "requestDeadlineSeconds": 120,
+      "retries": 0,
+      "workDeadlineSeconds": 570
+    }
+  },
+  "privacy": {
+    "derivedMappings": 5,
+    "exactSourceAndNoticeTextsNotAltered": true,
+    "exactUpstreamTexts": 3,
+    "localReaderImplementationOrObservedEnvironmentDetailsPublished": false,
+    "privateEvidenceManifest": {
+      "bytes": 12365,
+      "sha256": "1bd18fcea0deddaee4592ecd7fc191eecc8b6ea3efb3fd79ad58660162c314c3"
+    },
+    "privateEvidencePayloadBytes": 676571,
+    "privateEvidencePayloadFiles": 70,
+    "privateRawInputAndReaderBundlePublished": false,
+    "privateValuesAndOperationalPatternsAbsent": true,
+    "publicFiles": 16,
+    "publicPeerContainsOnlyWhitelistedFactsAndIdentities": true,
+    "rawArchiveAbsent": true,
+    "rawHeadersLocationEnvironmentArgvPIDJobRuntimeCapacityAndReadersRemainPrivate": true,
+    "rawPrivateAncestorNotIntakenByThisReview": true,
+    "safePublicPeerFiles": 2,
+    "typedWhitelistedMappings": 262
+  },
+  "productAcceptance": false,
+  "publicIdentityAndCorrespondence": {
+    "allFrozenGitWorktreeManifestHashesAgree": true,
+    "derivedChecks": [
+      "Exact private Location membership in the frozen finite policy list",
+      "Saved later numeric PID absence predicate",
+      "Zero original outer actions",
+      "101 regular member records",
+      "23 directory member records"
+    ],
+    "derivedFieldMappings": 5,
+    "distinctNumericTokens": 6,
+    "exactTextCopies": [
+      {
+        "bytes": 25751,
+        "publicPath": "capture/members.jsonl",
+        "sha256": "3a6a5f69d02929aa13dfe6386fcb1ca53f93e359536a29fbd184538078b8df4b"
+      },
+      {
+        "bytes": 7048,
+        "publicPath": "capture/notice-text/0000.txt",
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+      },
+      {
+        "bytes": 2208,
+        "publicPath": "capture/notice-text/0001.txt",
+        "sha256": "93a583ec58cd981232ec6fab797ff6f17f350c97b83ae0700b2d9350c91028af"
+      }
+    ],
+    "exactTextCopyBytes": 35007,
+    "exactTextCopyCount": 3,
+    "manifestLists15PayloadsPlusItself": true,
+    "numericMappings": 7,
+    "numericTokenMappings": [
+      {
+        "publicPath": "projections/receipt.json",
+        "publicPointer": "/elapsedSeconds",
+        "token": "0.8537382500000001"
+      },
+      {
+        "publicPath": "projections/receipt.json",
+        "publicPointer": "/workElapsedSeconds",
+        "token": "0.8534347500000001"
+      },
+      {
+        "publicPath": "projections/transport.json",
+        "publicPointer": "/hops/0/elapsedSeconds",
+        "token": "0.32432745799999996"
+      },
+      {
+        "publicPath": "projections/transport.json",
+        "publicPointer": "/hops/1/elapsedSeconds",
+        "token": "0.30283962500000006"
+      },
+      {
+        "publicPath": "projections/outer.json",
+        "publicPointer": "/elapsedSeconds",
+        "token": "1.133669667"
+      },
+      {
+        "publicPath": "projections/terminal.json",
+        "publicPointer": "/duration_s",
+        "token": "1.26"
+      },
+      {
+        "publicPath": "projections/root-closeout.json",
+        "publicPointer": "/collectorSeconds",
+        "token": "0.8537382500000001"
+      }
+    ],
+    "publicPrivateIdentityCatalogueVerified": true,
+    "scalarTypeCounts": {
+      "boolean": 59,
+      "integer": 85,
+      "null": 2,
+      "number": 7,
+      "string": 109
+    },
+    "stdoutMatchesReceiptWithSeparateMatchingReceiptIdentity": true,
+    "strictBooleanIntegerNullStringNumberTypesCompared": true,
+    "targetFiles": 16,
+    "terminalParsedValuesAndExactNumberTokensEqualOuter": true,
+    "terminalRawSerializationEqualsOuterRawSerialization": false,
+    "typedMappingCount": 262
+  },
+  "reviewScope": {
+    "allFrozenPublicGitBlobsComparedWithWorktreeBytes": true,
+    "archiveBodyOpenedStattedHashedDecompressedOrParsed": false,
+    "historicalRecipeAPIAndLedgerAuditsReperformed": false,
+    "independentTypedMappingValidation": true,
+    "jobProcessDeviceCapacityOrLiveFilesystemProbe": false,
+    "originalSourceAuditReperformed": false,
+    "requestCollectorTestOrNativeReplay": false,
+    "retainedTextDecodingAndHashingOnly": true,
+    "savedAuthorSnapshotManifestPayloadBytes": 270361,
+    "savedAuthorSnapshotManifestPayloads": 16,
+    "sourceIntakeAndControlledFixtureEvidenceReusedByExactIdentity": true,
+    "sourceOrFixtureImportedOrExecuted": false,
+    "targetOrCanonicalWorktreeModified": false
+  },
+  "reviewType": "Independent immutable retained-result and public-projection review",
+  "reviewer": "mac2_inventory",
+  "schema": 1,
+  "securityClearance": false,
+  "signatureVerified": false,
+  "status": "NO_BLOCKING_RETAINED_RESULT_FINDINGS",
+  "target": {
+    "closure": {
+      "bytes": 3597,
+      "sha256": "b896676bcda68146ec2293cd34ad0dd3eeb4cb7937df3d1f606c69d21fd3cdbf"
+    },
+    "commit": "f0be5f4399b5a4db23acbaac3839890418b68049",
+    "correspondence": {
+      "bytes": 67169,
+      "sha256": "4bba2b354f7f43d956c360124ef8408fc5b00b12a91f125a97992d65802cc5c7"
+    },
+    "files": 16,
+    "ledger": {
+      "bytes": 3099,
+      "sha256": "06ab88f7245ecc144f2c51951aef26722ed6cba34c049188fb8d79d98bbf05b8"
+    },
+    "manifest": {
+      "bytes": 2785,
+      "sha256": "dd0a2fb552c604a430923f9533721c9c7e29b61826e5bd036866717d7aff0c96"
+    },
+    "onlyPrefixChanged": true,
+    "parent": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+    "prefix": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209",
+    "totalBytesIncludingManifest": 137155,
+    "worktreeCleanAtFrozenInputRead": true
+  },
+  "transportResult": {
+    "actualAttempts": 2,
+    "actualSecondAttemptReturnedCompleteQualifiedBody": true,
+    "allowedRedirectsFollowed": 1,
+    "exactPrivateLocationPolicyMembership": true,
+    "initialRecipeURLRemainedOriginal": true,
+    "observedLocationValuePublishedByReviewer": false,
+    "originalFirst302FailureRemainsUnchanged": true,
+    "originalFirstAttemptLocationStillNotInferred": true,
+    "originalPrivateHopTraceIdentity": {
+      "bytes": 2045,
+      "sha256": "3952ee4f734d56ce96db724f3e82944e8e8d42af7fb3047ec807e8c2e865c1d4"
+    },
+    "perHopChronologyConsistentWithOriginalOuterAndCloseout": true,
+    "policyCandidatesWereNotClaimsAboutTheOriginalFailedAttempt": true,
+    "priorLocationNotInferred": true,
+    "privateLocationASCIIBytesAndDigestBoundToSecondRequest": true,
+    "rawLocationPublished": false,
+    "redirectBodyNotRead": true,
+    "retries": 0,
+    "secondAttemptIdentityMatchedPrivateAllowedLocationDigest": true,
+    "shared120SecondBudgetRecordedAndChronologyConsistent": true,
+    "sharedTransportDeadlineSeconds": 120,
+    "statuses": [
+      302,
+      200
+    ]
+  }
+}

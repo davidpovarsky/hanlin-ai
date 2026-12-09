@@ -726,20 +726,20 @@
       "warmupsPerRoute": 5
     },
     "currentAcceptedSourceCustody": {
-      "accepted": 236,
-      "authorityPath": "docs/runtime/linux/bash-archive16-results-20261209/root-intake.json",
+      "accepted": 237,
+      "authorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
       "correspondingSourceOrLicenseClosureClaimed": false,
       "fullIdentitySetDigestRecomputed": false,
       "latestSingleAddition": [
-        "bash",
-        "bash-5.3-1.tar.gz",
-        "426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8"
+        "hdrhistogram-c",
+        "HdrHistogram_c-0.12.1.tar.gz",
+        "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8"
       ],
-      "observedAtUTC": "2026-12-09T10:39:36.087619+00:00",
-      "previousAuthorityPath": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
-      "previousAuthoritySHA256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214",
+      "observedAtUTC": "2026-12-09T10:48:15.694698+00:00",
+      "previousAuthorityPath": "docs/runtime/linux/bash-archive16-results-20261209/root-intake.json",
+      "previousAuthoritySHA256": "e79e40b12f2a76bada71d40b6bad3a75128368fd94251e17b13583751dcb58f1",
       "totalLiteralRows": 266,
-      "unresolved": 30
+      "unresolved": 29
     },
     "currentCandidateMetadata0504": {
       "G0Approved": false,
@@ -1549,6 +1549,91 @@
       "sourceFiles": 15,
       "sourceReviewSHA256": "53f48d598b07953dab85ace764a813be9125794d46e161dff8070cb986a3aed5",
       "unresolvedUnchanged": 31
+    },
+    "hdrStrictRedirectActualCustody": {
+      "G0Approved": false,
+      "G1Approved": false,
+      "G6Approved": false,
+      "HTTPStatuses": [
+        302,
+        200
+      ],
+      "PAXCommentAuthenticatesRevision": false,
+      "acceptedAfter": 237,
+      "acceptedBefore": 236,
+      "actualGETAttempts": 2,
+      "archiveBodyReopenedOrReparsedDuringIntake": false,
+      "completeCorrespondingSource": false,
+      "completeNoticeInventory": false,
+      "derivedMappingsVerified": 5,
+      "distinctFromAcceptedSQLiteAndBashAdditions": true,
+      "distributionAllowed": false,
+      "exactPermittedRedirects": 1,
+      "full237IdentityDigestRecomputed": false,
+      "independentResultReviewManifestSHA256": "6af482ea3d1a534c8eaeb96d8f0560defedbf3d72ea62f945701d3ebbb98c182",
+      "independentResultReviewSHA256": "d5b858f822691cd4f18c117614dd8cc6b6191da24879a0e5f0ad307dca7f8a10",
+      "legalClearance": false,
+      "newDistinctRows": 1,
+      "observedAtUTC": "2026-12-09T10:48:15.694698+00:00",
+      "originalGzipCRCAndLengthVerified": true,
+      "originalNumericTokenMappingsVerified": 7,
+      "originalNumericTokens": [
+        {
+          "publicPath": "projections/receipt.json",
+          "publicPointer": "/elapsedSeconds",
+          "token": "0.8537382500000001"
+        },
+        {
+          "publicPath": "projections/receipt.json",
+          "publicPointer": "/workElapsedSeconds",
+          "token": "0.8534347500000001"
+        },
+        {
+          "publicPath": "projections/transport.json",
+          "publicPointer": "/hops/0/elapsedSeconds",
+          "token": "0.32432745799999996"
+        },
+        {
+          "publicPath": "projections/transport.json",
+          "publicPointer": "/hops/1/elapsedSeconds",
+          "token": "0.30283962500000006"
+        },
+        {
+          "publicPath": "projections/outer.json",
+          "publicPointer": "/elapsedSeconds",
+          "token": "1.133669667"
+        },
+        {
+          "publicPath": "projections/terminal.json",
+          "publicPointer": "/duration_s",
+          "token": "1.26"
+        },
+        {
+          "publicPath": "projections/root-closeout.json",
+          "publicPointer": "/collectorSeconds",
+          "token": "0.8537382500000001"
+        }
+      ],
+      "originalOperationReplayed": false,
+      "originalSingle302FailurePreserved": true,
+      "productAcceptance": false,
+      "receivedArchiveBytes": 513193,
+      "receivedArchiveSHA256": "b2cff564b49f900e7f951c95428100a4aed36561703237ffc5e41b4843d804ce",
+      "recipeSHA512Matched": true,
+      "resultCommit": "f0be5f4399b5a4db23acbaac3839890418b68049",
+      "retainedMemberRows": 124,
+      "retainedNoticeBytes": 9256,
+      "retainedNoticeFiles": 2,
+      "retries": 0,
+      "rootIntake": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "runtimeAcceptance": false,
+      "securityClearance": false,
+      "signatureVerified": false,
+      "sourceTime235AndAuthorPendingAndConditional236LabelsPreserved": true,
+      "sourceToBinaryCorrespondence": false,
+      "totalLiteralRows": 266,
+      "typedMappingsVerified": 262,
+      "unresolvedAfter": 29
     },
     "hdrhistogramCArchiveActualFailure": {
       "G0Approved": false,
@@ -3386,7 +3471,7 @@
   "gates": [
     {
       "id": "G0",
-      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Current independently reviewed literal recipe-source custody is236/266 with30 unresolved, including the separately accepted SQLite and Bash base archive additions. The original266-row/76-custody ledger and earlier234/235 snapshots remain historical evidence. Forty origin-group recipes/all56 installed APK identities are retained. Full corresponding source, additional install scripts, complete notices/toolchains, source-to-installed-build correspondence, immutable provenance/signature decisions, combined-work and Apple distribution acceptance remain open. Twelve already accepted Bash local/patch inputs are not recounted; the5.3 base archive does not reproduce installed5.3.9-r2. The earlier npm notice-cap failure and all other stopped operations remain unchanged.",
+      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Current independently reviewed literal recipe-source custody is 237/266 with 29 unresolved, including separately accepted SQLite, Bash and HdrHistogram base archives. The original 266-row/76-custody ledger and earlier 234/235/236 snapshots remain historical evidence. Forty origin-group recipes and all 56 installed APK identities are retained. Full corresponding source, additional installation scripts, complete notices/toolchains, source-to-installed-build correspondence, immutable provenance/signature decisions, combined-work and Apple distribution acceptance remain open. Twelve already accepted Bash local/patch inputs are not recounted; the 5.3 base archive does not reproduce installed 5.3.9-r2. HdrHistogram recipe checksum verification does not authenticate its observed PAX Git comment. Earlier failed operations remain unchanged.",
       "status": "BLOCKED",
       "tasks": [
         "1221274730156742"
@@ -3446,7 +3531,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T10:39:36.087619+00:00",
+  "observedAtUTC": "2026-12-09T10:48:15.694698+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,

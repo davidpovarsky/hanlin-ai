@@ -1,0 +1,184 @@
+{
+  "compressedArchiveIdentityInheritedOnly": {
+    "bytes": 513193,
+    "filename": "HdrHistogram_c-0.12.1.tar.gz",
+    "sha256": "b2cff564b49f900e7f951c95428100a4aed36561703237ffc5e41b4843d804ce",
+    "sha512": "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8"
+  },
+  "privateStoragePathsPublished": false,
+  "records": [
+    {
+      "identity": {
+        "bytes": 11089,
+        "gitBlob": "2a1b467d09ddaeda0d80a76005e4e6a025f6d571",
+        "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+        "name": "accepted235-authority.json",
+        "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+        "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+      },
+      "retentionRole": "CANONICAL_METADATA_REFERENCE"
+    },
+    {
+      "identity": {
+        "bytes": 2630,
+        "name": "authorization.json",
+        "sha256": "4e7b3afa061098b734ad4bd4aca2f3ec5b2438ff76e0b9e1d97ed9ab3fb0340f"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 2086,
+        "name": "capture-manifest.json",
+        "sha256": "777438a872924e453a01b49061eb1c635ffcfeca9c7f0c36d26f1452f9bc26b4"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 0,
+        "name": "collector.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 7171,
+        "name": "collector.stdout",
+        "sha256": "c0778057b2c683322e4145fccedeac6f623543ecd22c82786c790e30341666bc"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 2019,
+        "name": "dispatch-result.json",
+        "sha256": "6823c46fdcd1b3bca2542968881b0737dc6076ebed2cb140c102252b5a5f5e0d"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 3549,
+        "gitBlob": "ac366eeca08b6736de6faa52b8bce708fea7baf1",
+        "gitCommit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd",
+        "name": "fixed-redirect-policy.json",
+        "path": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/root-policy/fixed-redirect-policy.json",
+        "sha256": "6fb7746a88cf48ad4af04c3d4488c64d361a97a28607cc74b5f15ab0a872a54f"
+      },
+      "retentionRole": "CANONICAL_METADATA_REFERENCE"
+    },
+    {
+      "identity": {
+        "bytes": 14489,
+        "name": "frozen-plan.json",
+        "sha256": "43924ce8cfa277001d4ebdb6f243477e2949aa820bc7eff3c05c424fac1be8f4"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 2045,
+        "name": "http-hop-trace.private.json",
+        "sha256": "3952ee4f734d56ce96db724f3e82944e8e8d42af7fb3047ec807e8c2e865c1d4"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 25751,
+        "name": "members.jsonl",
+        "sha256": "3a6a5f69d02929aa13dfe6386fcb1ca53f93e359536a29fbd184538078b8df4b"
+      },
+      "retentionRole": "EXACT_TEXT_COPY_IN_PUBLIC_CAPTURE"
+    },
+    {
+      "identity": {
+        "bytes": 7048,
+        "name": "notice-text/0000.txt",
+        "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+      },
+      "retentionRole": "EXACT_TEXT_COPY_IN_PUBLIC_CAPTURE"
+    },
+    {
+      "identity": {
+        "bytes": 2208,
+        "name": "notice-text/0001.txt",
+        "sha256": "93a583ec58cd981232ec6fab797ff6f17f350c97b83ae0700b2d9350c91028af"
+      },
+      "retentionRole": "EXACT_TEXT_COPY_IN_PUBLIC_CAPTURE"
+    },
+    {
+      "identity": {
+        "bytes": 248,
+        "name": "one-request-marker.json",
+        "sha256": "5ac549769e3785af9c25dc83de80cd72ab70784a60bd4d7dc71549edf05bd920"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 7953,
+        "name": "receipt.json",
+        "sha256": "c314cca8c500d2e33ab133edd6635a2911703ec99b8d961c2ff389174a37d283"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 2722,
+        "name": "reference-bindings.json",
+        "sha256": "b535e05c26ac385952c0841999ddc56079492cdecff235bf101f9ad30469b41e"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 2464,
+        "name": "root-closeout.json",
+        "sha256": "80aff75eff8cd0178f7ee63e1660750ecca6beb1d41bbbd94ddf055a982ff2c6"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 2489,
+        "name": "sentinel-job.json",
+        "sha256": "81649832e36c81ca330d7860185db9c2a113dc1534934a4da177f34e34ecbf59"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 2516,
+        "gitBlob": "3b555e4d8418f1368ef8777cf69abe971e6791bf",
+        "gitCommit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd",
+        "name": "source-manifest.json",
+        "path": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/manifest.json",
+        "sha256": "68d41d72d1fdfe5900a8e605508f9038965653ccfb4622831677363e7eeee96f"
+      },
+      "retentionRole": "CANONICAL_METADATA_REFERENCE"
+    },
+    {
+      "identity": {
+        "bytes": 15324,
+        "gitBlob": "1060b5a9ee57c0a387e4a72c71c8369507d97c91",
+        "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+        "name": "source-root-intake.json",
+        "path": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/root-intake.json",
+        "sha256": "7cea083341c56c743ba164bb5d63be8e6ff505db5ce74ce46bb81dfa223158f5"
+      },
+      "retentionRole": "CANONICAL_METADATA_REFERENCE"
+    },
+    {
+      "identity": {
+        "bytes": 1858,
+        "name": "terminal-output-json",
+        "sha256": "ca9454271e9ba173d045704f9b280077201c2a77a4d5cf13735ebd70690bb2da"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    }
+  ],
+  "schema": 1
+}

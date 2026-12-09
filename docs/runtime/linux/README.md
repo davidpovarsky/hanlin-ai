@@ -3,9 +3,9 @@
 <!-- CURRENT_SOURCE_CUSTODY_BEGIN -->
 ## Current source custody
 
-**236 of266 literal recipe-source rows are accepted;30 remain unresolved.** The [Bash16 result and independent review](bash-archive16-results-20261209/root-intake.json) add one distinct base-archive row after the previously accepted SQLite addition. Its original recipe checksum, archive inspection,1603-member inventory and five exact notice copies are retained. Twelve previously accepted Bash inputs are not recounted. The installed patched build, extra installation scripts, notice completeness, legal approval and product gates remain open.
+**237 of 266 literal recipe-source rows are accepted; 29 remain unresolved.** The [HdrHistogram result and independent review](hdrhistogram-c-redirect-results-20261209/root-intake.json) add one distinct archive row after the separately accepted [Bash base archive](bash-archive16-results-20261209/root-intake.json) and SQLite addition. The HDR operation followed one exact permitted redirect, matched the original recipe SHA-512, inspected 124 archive members and retained two exact notice texts. Twelve previously accepted Bash inputs are not recounted.
 
-The newer HdrHistogram collector success remains pending its independent result review and root acceptance and is not included in236. Earlier source-time counts, failures and pending labels below are preserved as history.
+This is source-byte custody only. Complete corresponding source and notices, signatures, source-to-installed-build correspondence, licensing, device and product acceptance remain open. The HDR PAX comment does not authenticate a Git revision. Historical counts, failures, PENDING and NOT_RUN labels remain unchanged in their frozen records; this root receipt records the additive acceptance.
 <!-- CURRENT_SOURCE_CUSTODY_END -->
 
 
