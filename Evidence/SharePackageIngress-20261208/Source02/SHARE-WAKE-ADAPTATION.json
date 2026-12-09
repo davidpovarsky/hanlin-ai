@@ -1,0 +1,10 @@
+{
+  "originalCommit": "4b0184f06db008c73f177aa484394664755b1b0f",
+  "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+  "originalBody": "            // If MiniApps is already running (e.g. iPad split view), let the\n            // host notice the committed batch. Otherwise its next activation\n            // scans the same durable store; never open an app via private APIs.\n            CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),\n                CFNotificationName(\"com.hanlin.miniapps.package-ingress\" as CFString),\n                nil, nil, true)\n",
+  "insertionAfter": "            didCommitBatch = true\n",
+  "reason": "Newer durable committed-batch flag is established before the payload-free wake; original handler and cancellation/terminal body remain byte-exact after removal.",
+  "baseSHA256": "8e1ddb0708df0205d3748f28f1dc2fdba69499739e7f5ac81ffdf6fdfcf13c56",
+  "newSHA256": "29c065341b1063c17b24904c08423dc63eef6847e2967616c7546b5075e10e4d",
+  "reverseByteExact": true
+}

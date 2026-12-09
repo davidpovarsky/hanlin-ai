@@ -1,0 +1,51 @@
+{
+  "scope": "ORIGINAL_PORTABLE_GENERATOR_AND_REAL_GIT_FIXTURE_ONLY",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "Scripts/SDK/generate_app_intents_resources.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.10555555101018399,
+      "stdout": "command1.stdout.log",
+      "stderr": "command1.stderr.log",
+      "stdoutSHA256": "f65336752e739dfb9e42aa99dc76fd76893cbe43b625ed1ef1907c235d8b6dce",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "python3",
+        "Scripts/SDK/generate_app_intents_resources.py",
+        "--check"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.10655020899139345,
+      "stdout": "command2.stdout.log",
+      "stderr": "command2.stderr.log",
+      "stdoutSHA256": "f65336752e739dfb9e42aa99dc76fd76893cbe43b625ed1ef1907c235d8b6dce",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests"
+      ],
+      "exitCode": 1,
+      "elapsedSeconds": 1.0213194030802697,
+      "stdout": "command3.stdout.log",
+      "stderr": "command3.stderr.log",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "9236cd0739c018096cc498eea17437384fa1be2a7c387a0a396b556368a2bc18"
+    }
+  ],
+  "allSucceeded": false,
+  "hostProjectionUnchanged": true,
+  "hostProjectionSHA256": "5e4a8e9e1677a32b42d89af8e86a0fa9f6b0cebeb9758fc02bd08e1ae70cd6af",
+  "installerMethods": 2,
+  "nativeSwiftAppGroupOS": "NOT_RUN",
+  "generatedTableNativeAcceptance": false
+}

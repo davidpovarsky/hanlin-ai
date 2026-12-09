@@ -1,0 +1,1558 @@
+{
+  "parserSHA256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+  "pbxSHA256": "d1ee5f751bd85aeb074d11c066bd767d56a5bbfbef57f1944042d458927199ce",
+  "rows": [
+    {
+      "buildFile": "5A455D1CE7DD9747544C429A",
+      "fileRef": "10D8B14397FF408416D24D50",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F926BAA61CFBBF736F943D1C",
+      "fileRef": "F941CCAECB1339E350064E9C",
+      "path": "AI_HLY/Downstream/AgentDiagnostics/AgentDiagnosticsRedactor.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F919A2D150582186EC03055E",
+      "fileRef": "F99C028C1BEDFB7ED7A9413C",
+      "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9A7168DD69AF06B26512861",
+      "fileRef": "F9B37F729D5A935EE38EB9DF",
+      "path": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F924378CF26D00CB7F7EEC23",
+      "fileRef": "F9191879C1C53D93BAB6B49E",
+      "path": "AI_HLY/Downstream/HostServices/Capabilities/HanlinHostCapabilityAuthority.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9BAF3C36F75176BE813FFBA",
+      "fileRef": "F9F994EA627000C0D4E3437D",
+      "path": "AI_HLY/Downstream/HostServices/Capabilities/HanlinHostCapabilityMetadata.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F93B6615FF3AA28B4EE9FB52",
+      "fileRef": "F9061B29280C18C55699611D",
+      "path": "AI_HLY/Downstream/HostServices/Core/HanlinHostCallContext.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F91A2CD0E4C773FACD1057CC",
+      "fileRef": "F906889EE8DD5D2169D6158F",
+      "path": "AI_HLY/Downstream/HostServices/Core/HanlinHostServiceError.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F93292CE6C9A8178EBCFF431",
+      "fileRef": "F93D6670699B3C28444E241B",
+      "path": "AI_HLY/Downstream/HostServices/Core/HanlinHostServicesBroker.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "2055B00D12EEBAA26EE85766",
+      "fileRef": "0F0C0D4423D193171AB03815",
+      "path": "AI_HLY/Downstream/HostServices/Core/HanlinMiniAppAssistantService.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F978CD6315961BA5F213AA17",
+      "fileRef": "F917CA751184E20BD6524A38",
+      "path": "AI_HLY/Downstream/HostServices/Data/HanlinFileService.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F937D1B81E0F6C9BDBC18F54",
+      "fileRef": "F989DEF1DBD097C985F528CE",
+      "path": "AI_HLY/Downstream/HostServices/Data/HanlinSQLiteHostAdapter.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9549CA14D22D01A0091E9F0",
+      "fileRef": "F9243749B55B2307F654AFD9",
+      "path": "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9C58D54CA9B97BC2846CBFB",
+      "fileRef": "F97162CC4DC3CEB4C48D931B",
+      "path": "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeWireProtocol.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9E2E6A0B1E8E8B235B363D9",
+      "fileRef": "F9FEC42CECB9938EBB89CB1C",
+      "path": "AI_HLY/Downstream/HostServices/Runtime/RuntimeAvailabilityStore.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9797E6100CE6FFBBD6B8947",
+      "fileRef": "F9B2004098C1F18CA07FA1D0",
+      "path": "AI_HLY/Downstream/MCP/Core/MCPError.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9DD8F610DA246042014D33D",
+      "fileRef": "F9409C4DA063B95734F89A25",
+      "path": "AI_HLY/Downstream/MiniApps/CompiledMiniAppExposureRegistry.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9568B82BD5983916B5309AB",
+      "fileRef": "F9F9F6EC4411E84815231210",
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F94B5188BE52897CECBB7E56",
+      "fileRef": "F9EACA4E50B512A5F8B9A243",
+      "path": "AI_HLY/Downstream/NativeScript/HanlinNativeScriptProductionBootstrap.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9014111B255B287E01020A9",
+      "fileRef": "F97DAF836FAE515689F63530",
+      "path": "AI_HLY/Downstream/NativeScript/HanlinNativeServicesBridge.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F930FE7EC9C8BD035663686F",
+      "fileRef": "F93EE5CA287939E7B23D6ED4",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F99489AAEC2699DE5F73F639",
+      "fileRef": "F925A7C73C9E573AFB0D51AD",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/AppRuntimeCore.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F96E1FCEED46248D2FB31892",
+      "fileRef": "F957D85796EE9B5127EE705C",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeDiagnostics.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F94D8701F8392350AD1F80BA",
+      "fileRef": "F90E5CFC5FC9D7179D9EAF3D",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeExecutionInputArtifact.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9B572CF6993E3A12672F972",
+      "fileRef": "F90353D47FC1553218C97065",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeFileLayout.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9DAE7385ADBBC89CDE5E536",
+      "fileRef": "F9C2EBA8497E39AA76E2B493",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9F9D30968EEEDA3F3800C18",
+      "fileRef": "F996452DE60C13D09E600A9D",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeModels.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F971AB5DAC663C5C5BABC3D0",
+      "fileRef": "F9EF6BC155457DD73D5F2DCE",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimePolicy.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9065951FE09690D10FD86BA",
+      "fileRef": "F9AE00EFBE479C82EA56DE45",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeQueuedExecution.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9075F667C6F2B3907F93CF6",
+      "fileRef": "F9FE17629CC354C8FDD78705",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeUserOperation.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9AC7BF5796F643240613A34",
+      "fileRef": "F95D166440EF0D9E022E8DFC",
+      "path": "AI_HLY/Downstream/RuntimeCore/Environment/RuntimeEnvironment.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9FEBF450F73E6A11708D706",
+      "fileRef": "F96D73DA7E56C32BB3517D43",
+      "path": "AI_HLY/Downstream/RuntimeCore/JavaScriptCore/JavaScriptCoreOutputCapture.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F98FCF35F66BDB75D2BD2C26",
+      "fileRef": "F95EBFEE57DB00428A43BA91",
+      "path": "AI_HLY/Downstream/RuntimeCore/JavaScriptCore/JavaScriptCoreRuntimeService.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F92AED25CA3A893A88D96539",
+      "fileRef": "F9B71480FB9E997714628617",
+      "path": "AI_HLY/Downstream/RuntimeCore/Lifecycle/LifecycleExecutionBroker.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9F93B75F14013482FAEC8D1",
+      "fileRef": "F97189E5E14A556783C10802",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Native/NodeRuntimeBridge.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F95C461012941560A18E2A86",
+      "fileRef": "F924DF99EBC22E09EA3A278A",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/NodePackageManager.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F91C97CAD705D02EB824679C",
+      "fileRef": "F90B0E8A8295990D23159B2D",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/NodeRuntimeService.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9AF9779156078049ADD9DA2",
+      "fileRef": "F97522232A79E50E63C53A05",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/RuntimeCommandDispatcher.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9F48510BE6A8237708F2D98",
+      "fileRef": "F91130AF8F44CFF864A56CBA",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/RuntimeHostConnection+Operations.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9CC6BD0EA34622482CEC93F",
+      "fileRef": "F901D12815CA2B59E918975E",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/TypeScriptRuntimeService.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F91E2798A602F51E762BA695",
+      "fileRef": "F96FC86557E62553EB630364",
+      "path": "AI_HLY/Downstream/RuntimeCore/Python/PythonNativeExtensions.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F911B798265DB9D6AE886819",
+      "fileRef": "F921C7FD2F551E31A04B411A",
+      "path": "AI_HLY/Downstream/RuntimeCore/Python/PythonPackageManager.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F966B6F6468D8452FFBDB068",
+      "fileRef": "F9A7F8D015CC907B8FE211EC",
+      "path": "AI_HLY/Downstream/RuntimeCore/Python/PythonQueuedExecution.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9ABE08ECC49366EB7FC88ED",
+      "fileRef": "F9415FFFD1AC1AE5AE9952A5",
+      "path": "AI_HLY/Downstream/RuntimeCore/Python/PythonRuntimeBridge.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9E89A53572165B5CB293AE3",
+      "fileRef": "F9595F7D8F26600EA36321D2",
+      "path": "AI_HLY/Downstream/RuntimeCore/Python/PythonRuntimeService.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9EEC1079179DE7EFAAB8D69",
+      "fileRef": "F9116AE43189427BB7CBF225",
+      "path": "AI_HLY/Downstream/RuntimeCore/Shell/ShellRuntimeDiagnostics.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F99E1BAD79EEC034BC463E5E",
+      "fileRef": "F920652523B64B0B76E91592",
+      "path": "AI_HLY/Downstream/RuntimeCore/Shell/ShellRuntimeService.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F95271399D6B54662B8A092E",
+      "fileRef": "F9D3D40A095AF7CDCEF31280",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinAppleDeviceSnapshotProvider.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9F64CADDE7E75DEDCB05CFB",
+      "fileRef": "F941675901BB82DB8BF84659",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinNodeMobileScriptingCompiler.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9756D2C1FF0ECE8B74A8AB0",
+      "fileRef": "F99900BD4709971816C29FD8",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingApplicationRuntimeBridge.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9177D0AF8E6DED4A308A0DB",
+      "fileRef": "F99657AB9B8FB8BAE81DD275",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F922B22F23B0A6225B65497E",
+      "fileRef": "F9D282FD3FA832B7C20A6C34",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingSystemUI.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F92551E2D7B5EE512BC1A77D",
+      "fileRef": "F9BB20C2A2B42D250EE7C619",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F94C943A8C4DA36C05990D69",
+      "fileRef": "F9363FB7EB6D146290FAA257",
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareActionTarget.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9AB7BA0C54C9DBD568F7CD4",
+      "fileRef": "F97BDC8C07A02A59DBAF7651",
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9BD2F0E145BA5C6B07BE658",
+      "fileRef": "F953F2DE50D5B41F8FE782D1",
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F943ACF1738E427FD8AB181D",
+      "fileRef": "F9B938C8C4343C19E0C725A2",
+      "path": "AI_HLY/NativeAgentExtensions/Diagnostics/NativeToolTraceLogger.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9DFDDAC9FCE9C9E5446BA7D",
+      "fileRef": "F98E21000F8A914656F4B896",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/BuiltinCanonicalRegistrations.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F933B01A1F03F60E0A178CDB",
+      "fileRef": "F91FF405054C84F145BAB8A0",
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Native/NodeRunner.mm",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9FCC45A8C50D4F479FBE6D4",
+      "fileRef": "F913125480E8702112576DCF",
+      "path": "AI_HLY/Downstream/RuntimeCore/Python/Native/PythonRuntimeBridge.mm",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "F9DBD6D3816E8F1C48D231D1",
+      "fileRef": "F993D52DBB145170376AC62D",
+      "path": "AI_HLY/Downstream/RuntimeCore/Python/Native/HanlinPythonNativeExtensions.mm",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "FAACFC4C448ECDB673402CC0",
+      "fileRef": "FA8159CB799005F585B0200D",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsBootstrap.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC95FF04420A1A5455AF9E69",
+      "fileRef": "ACCCFD5137817301A7EC3EC5",
+      "path": "AI_HLY/Downstream/ProductSplit/HanlinSplitForegroundTransport.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "ACD9BC9FE5A34A5611441057",
+      "fileRef": "ACA8D477BCA603356FFD1FB6",
+      "path": "AI_HLY/Downstream/ProductSplit/HanlinSplitLiveTarget.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "ACA931B7202707E9925B1262",
+      "fileRef": "AC5329707A767DC9898843A8",
+      "path": "AI_HLY/Downstream/ProductSplit/HanlinSplitMailbox.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1900000000000000000101",
+      "fileRef": "AC1900000000000000000100",
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationResources.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1900000000000000000103",
+      "fileRef": "AC1900000000000000000102",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/HanlinApplicationRuntimeConfiguration.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1900000000000000000105",
+      "fileRef": "AC1900000000000000000104",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsForegroundBridge.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1900000000000000000107",
+      "fileRef": "AC1900000000000000000106",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsCatalogView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1900000000000000000109",
+      "fileRef": "AC1900000000000000000108",
+      "path": "AI_HLY/Downstream/TorahStudy/TorahOCRService.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC190000000000000000010B",
+      "fileRef": "AC190000000000000000010A",
+      "path": "AI_HLY/Downstream/TorahStudy/TorahPhotoStudyCaptureView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC190000000000000000010D",
+      "fileRef": "AC190000000000000000010C",
+      "path": "AI_HLY/Downstream/TorahStudy/TorahSourceReaderView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC190000000000000000010F",
+      "fileRef": "AC190000000000000000010E",
+      "path": "AI_HLY/Downstream/TorahStudy/TorahStudyNavigationRouter.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1900000000000000000111",
+      "fileRef": "AC1900000000000000000110",
+      "path": "AI_HLY/NativeAppPlatform/AppsHub/MiniAppCardView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1900000000000000000113",
+      "fileRef": "AC1900000000000000000112",
+      "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppsAddSheet.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1900000000000000000115",
+      "fileRef": "AC1900000000000000000114",
+      "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppsCatalogView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1900000000000000000117",
+      "fileRef": "AC1900000000000000000116",
+      "path": "AI_HLY/NativeAppPlatform/Support/NativeAppColor.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1900000000000000000119",
+      "fileRef": "AC1900000000000000000118",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/MiniAppAuthoringDelivery.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC190000000000000000011B",
+      "fileRef": "AC190000000000000000011A",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/MiniAppImportDiagnosticsView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC190000000000000000011D",
+      "fileRef": "AC190000000000000000011C",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/MiniAppAuthoringService.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC190000000000000000011F",
+      "fileRef": "AC190000000000000000011E",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CED5DAE1E76828E6393FA",
+      "fileRef": "AC1CD38ECCBFC21EA49C84D4",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinInstalledMiniAppEntity.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C4E55820E68F0C491DE13",
+      "fileRef": "AC1C45E40FFC20D42D6CB92B",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppCaptureCoordinator.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C9788682F778A9EAC023D",
+      "fileRef": "AC1CEFD7CC40A6FF8EBBEDA0",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppCaptureInbox.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CB6208C586041AF6D4ABF",
+      "fileRef": "AC1C66E1108C1E670D216E7A",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSpotlightIndex.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CF7732DE6B950FC597415",
+      "fileRef": "AC1C730C079EA94BD6887991",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemCatalog.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C77737A671B2C338F1C07",
+      "fileRef": "AC1CDE04D87A479237C05C8E",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemEntrypointsView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C8DBB853D9FDF8AF70170",
+      "fileRef": "AC1C01E8F51DABB7596CE05C",
+      "path": "AI_HLY/Downstream/AgentSkills/ToolResultStore.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CC8CDEE6CEF5135401657",
+      "fileRef": "AC1CF77B1440CC968C850064",
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentArtifactDescriptor.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C24444AF045A485D27120",
+      "fileRef": "AC1C8134F9699E341E92863B",
+      "path": "AI_HLY/Downstream/Agents/HanlinAgentWorkspaceCommand.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C9CC3DD6E3BF1A102F6BB",
+      "fileRef": "AC1C0C66A8DB00072156FD80",
+      "path": "AI_HLY/Downstream/HostServices/Adapters/SwiftMiniAppHostServicesAdapter.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C44E64BF4EE67CB6FC6B6",
+      "fileRef": "AC1CCABE11AA75D5037D5FF6",
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+AccessorySetup.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C9939A5F1BE191F2E9952",
+      "fileRef": "AC1C086CAEEA571C0C12F290",
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+Bluetooth.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C6D43E526DDD9767A1829",
+      "fileRef": "AC1CE521D4380880EC93524C",
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+Cloud.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C67AA7005C799AD49CE68",
+      "fileRef": "AC1C6B87770CB923115A543F",
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+ContactsPresentation.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CF3E05ECC659B5357BB8A",
+      "fileRef": "AC1C649175A3D52EE726041A",
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+Health.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C9985C25F0D155FDF149F",
+      "fileRef": "AC1CAAB2E91D2EFA5F345FA2",
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+Media.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C0EF51B41CA5079CB335B",
+      "fileRef": "AC1CD91C11504B9A3141EF52",
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+MediaAudioConversion.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C736C2435A6B0D153BB63",
+      "fileRef": "AC1C16EC0D62A80148CA2810",
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+MediaVideoCodec.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C69445CE3EB141B0EC6D6",
+      "fileRef": "AC1CFB890B061698F8A2B113",
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+MessageCompose.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C06060928C5FA04C5397E",
+      "fileRef": "AC1C14BC3DDB2B9B3F22D42E",
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+NFC.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C933CC07C56F30815286D",
+      "fileRef": "AC1C25CC9C40E40EF33787F1",
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+RoomPlan.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C886E9BCD504D7EA4E126",
+      "fileRef": "AC1C269B56C1A619717B6787",
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+ScreenCapture.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C4DA11CA6B75FBF19613C",
+      "fileRef": "AC1CD1FD0C173E2CE5FF175E",
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+SpeechSynthesis.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CF73F6F24A904B2829297",
+      "fileRef": "AC1C9AA0B65A442E9F3616D0",
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker+VisionKit.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C9D1F38F413B482EBE7C2",
+      "fileRef": "AC1C931C594D98F7EBDEDFA6",
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C6AD5521CFE3049F08852",
+      "fileRef": "AC1C87CE6A5CFACC7823A0C3",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/HanlinRuntimeAppleBinding.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C39F4E429C29BCC8A58B8",
+      "fileRef": "AC1C662605AEFCA56C2F1E78",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeBackgroundContinuation.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C8A332ED4E21319C8DF38",
+      "fileRef": "AC1CD3B0416281DBD38F238A",
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/ApplePlaygroundSupport.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C7EB82D65562D59976D8C",
+      "fileRef": "AC1C4991AB7907C84E4FC541",
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsCodeEditor.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CBCE8BF7239E87B694123",
+      "fileRef": "AC1C6D38EFB90DAF3BF6250C",
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/MiniAppsDeveloperWorkspace.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CCFC9B80C6CD2A0BF75F4",
+      "fileRef": "AC1C8783855F08F48146B206",
+      "path": "AI_HLY/Downstream/SDK/HanlinAgentWorkspaceAccess.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C1D57346BA321D449E42B",
+      "fileRef": "AC1C2A34A0CFE351781D2767",
+      "path": "AI_HLY/NativeAgentExtensions/UI/NativeUIBlock.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C55B2B00567488595B0DE",
+      "fileRef": "AC1C07F3D829BFFE8F9D8F77",
+      "path": "AI_HLY/NativeAgentExtensions/UI/NativeUIRetainedFileResolver.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CB06A92B2D311143FAB05",
+      "fileRef": "AC1C2DAE46D1A9E9BE01768E",
+      "path": "AI_HLY/NativeAppPlatform/Actions/NativeAppAction.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CA7A80E0EB5F9F18AFE3E",
+      "fileRef": "AC1C764E8A1F9B6883D16B6D",
+      "path": "AI_HLY/NativeAppPlatform/Actions/NativeAppActionBus.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CF755D654571348082010",
+      "fileRef": "AC1CE77171EBD93A6C57132B",
+      "path": "AI_HLY/NativeAppPlatform/AppsHub/NativeAppSessionContainerView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C4F84D335F4C8B626634C",
+      "fileRef": "AC1CECE76DB00BA32DF893D4",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleAlarms/HanlinAppleAlarmRoute.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C04A0D18C48769E66A206",
+      "fileRef": "AC1C1F19B4B0BEFDA4E51BC4",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleAlarms/HanlinAppleAlarmsController.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CA56DF80F31E65BEFF797",
+      "fileRef": "AC1C9D8CE913D89C05D96D87",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleAlarms/HanlinAppleAlarmsNativeAppModule.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C1224576E583BD8B55FB9",
+      "fileRef": "AC1C04157C2984086BDB9481",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleAlarms/HanlinAppleAlarmsView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CCC3606D30D11EFAF98E9",
+      "fileRef": "AC1CD02BB2ABE520A9D59956",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothAccessorySetupController.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C98E5621524E9644CE394",
+      "fileRef": "AC1CB9C3F041DCFC22749133",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothAccessorySetupView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CEFA715787C08CB47B0CD",
+      "fileRef": "AC1CCDCC78F896319A4544EE",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothNativeAppController.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C428896A5D925C5D16C5E",
+      "fileRef": "AC1C859128ED6DA4B4906C57",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothNativeAppModule.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CC5B850BDB7708635C766",
+      "fileRef": "AC1C3252DE9AA7D7985AE514",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothNativeAppView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CA96571A0C05C9623A062",
+      "fileRef": "AC1C67DFA840A3FAF812EB5A",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothRoute+AccessorySetup.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C4DDA4EE4BA6962C38F9F",
+      "fileRef": "AC1CFE9CE63AA6894FFCA456",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleBluetooth/HanlinAppleBluetoothRoute.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C5277B2E7AD75BAB520BA",
+      "fileRef": "AC1C83322D0B3BD74DFF9203",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsController.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C5097D1FB9CAE809C124E",
+      "fileRef": "AC1C2908F4404CA454B4981F",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsNativeAppModule.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C4CC64C88C84E65E4D4A2",
+      "fileRef": "AC1CF657BE052BE7BEF5F376",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsNativeViews.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CF5F0E9016814BFBF3C4F",
+      "fileRef": "AC1C715744C5BB258723DF42",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsRoute.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C71EC7471A2EBDE45BB24",
+      "fileRef": "AC1C27D677018E865301F340",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleContacts/HanlinAppleContactsView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CAE4CA7415E547A55665C",
+      "fileRef": "AC1C975B6BE31406FE62A3C1",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeController.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CE37B45D5EDD8B453BCD2",
+      "fileRef": "AC1C2A7EF0B7E261329CAD42",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeNativeAppModule.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CA4EFE3E97A1F8EA1464B",
+      "fileRef": "AC1C4279A28A7D6031F0D77C",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeNativeViews.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C99CE109F9F0A650152B6",
+      "fileRef": "AC1C4C7771B3780274E93DB4",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeRoute.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C0F90ABCA4207AEA4AF1E",
+      "fileRef": "AC1CE43E01E4CEEBDF13BBE6",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMessageCompose/HanlinAppleMessageComposeView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C5BA76919430F473BD5B1",
+      "fileRef": "AC1CB0998F313F8F5AA61D3E",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicAccessState.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CB83E3B65827D25BDF929",
+      "fileRef": "AC1CB10456AF808B32973FD5",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicController.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CCDD9A114343131F893C4",
+      "fileRef": "AC1CF4088EFB3C2DC8B9C95E",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicNativeAppModule.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CC7A09227C873503E89DD",
+      "fileRef": "AC1CF1FDCE7AF959F917E83F",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicRoute.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C00F19303398C86421478",
+      "fileRef": "AC1C7775F222624E7CBA4600",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleMusic/HanlinAppleMusicView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C3DD0C4C72AABC85138FE",
+      "fileRef": "AC1C3493AEA431769AA635EE",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleNFC/HanlinAppleNFCController.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C6491FB85942F420EF86C",
+      "fileRef": "AC1C77E5932520A93EDD5F81",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleNFC/HanlinAppleNFCNativeAppModule.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CA3C7C2C1385CBB1878B0",
+      "fileRef": "AC1C0DEABA55BDAA8FD77558",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleNFC/HanlinAppleNFCRoute.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C81989139D4D4F2F66C3D",
+      "fileRef": "AC1CC6169F2D0285E119FACA",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleNFC/HanlinAppleNFCView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CACFEDA04B1FC2C48F69C",
+      "fileRef": "AC1CC573CB746885FBA089EF",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/ApplePhotos/HanlinApplePhotosController.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C67E585541F2DD602A7CA",
+      "fileRef": "AC1C5669D888B1F88B8A837A",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/ApplePhotos/HanlinApplePhotosNativeAppModule.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C9040155CDC8B16172B6E",
+      "fileRef": "AC1CBE6D65912F02C73D4F0F",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/ApplePhotos/HanlinApplePhotosRoute.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CA411227612EBF6AFADF6",
+      "fileRef": "AC1C8F2D0C055C13A706ECCA",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/ApplePhotos/HanlinApplePhotosView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CB35A9D42512BCB061745",
+      "fileRef": "AC1C861906D81112563D375E",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleScreenCapture/HanlinAppleScreenCaptureController.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C91BC0392BFA760774831",
+      "fileRef": "AC1CA5A64D1E3AFEB27EBB4A",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleScreenCapture/HanlinAppleScreenCaptureNativeAppModule.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C7E470A2407671EA22CEB",
+      "fileRef": "AC1C17F8B6BAA7FC650E8E2E",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleScreenCapture/HanlinAppleScreenCaptureRoute.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C8E971AD70F7F9CEAB886",
+      "fileRef": "AC1C122707855BD20A74D30B",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleScreenCapture/HanlinAppleScreenCaptureView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C309A74FFB97C1BDFC4E6",
+      "fileRef": "AC1CA33212824E525B294E57",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationController.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C3E3E959B6F2FE82FCBB1",
+      "fileRef": "AC1CD9F60C198C740A609C9E",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationDraft.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C2A7239C05BDAC6F65910",
+      "fileRef": "AC1C53468500D8AE1992E0B0",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationNativeAppModule.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C082274A473750D2B96D7",
+      "fileRef": "AC1C433D61EF78A00F773890",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationRoute.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C7FB66D0D7309CECC37F7",
+      "fileRef": "AC1C8D702A95AB2175D4401C",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleTranslation/HanlinAppleTranslationView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CB43DF6FFB9462CB1CA30",
+      "fileRef": "AC1CD345E3932AA16A168BDE",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleRoomPlanController.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C5057F371D521EB6F6EF6",
+      "fileRef": "AC1C86A85C9414BF90447E34",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleRoomPlanView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C5C5389B14A2C5797366A",
+      "fileRef": "AC1C1DDEBC4CBAA30A1AE2E3",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitController.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C6ED143A381DBE89A0E5E",
+      "fileRef": "AC1C02CE63254DA1A71C44E1",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitNativeAppModule.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CA929E43BF2B5CCE09439",
+      "fileRef": "AC1C9C6EB2737639F1B93EBC",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitNativeViews.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CF543FCBD3CE03D0F4C8F",
+      "fileRef": "AC1C0C5BA32981518E888C7B",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitRoute+RoomPlan.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CF230159CFCE7E30ADFA1",
+      "fileRef": "AC1C81216469148F3B6FAA6D",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitRoute.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C7DA7D381BFC86EE16868",
+      "fileRef": "AC1CAD4004A29814FFAF88C7",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/AppleVisionKit/HanlinAppleVisionKitView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CB1EB2E47216F059E7B6A",
+      "fileRef": "AC1C8A9CB5B009BC3358E267",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/BuiltinAppsIndex.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CE6F3FDC7E116B9BAD89E",
+      "fileRef": "AC1C83FF23D1FF81E397CF5B",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/NativeAppSefariaAppModule.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C82C4ED720D3C9D161393",
+      "fileRef": "AC1C6AE39CD16B5C0B857E9C",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/NativeAppSefariaExports.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C4E782544BF1CFA7C00A7",
+      "fileRef": "AC1C864AB818A2C25D5A7551",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/NativeAppSefariaImports.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C81BEEC827B403342B306",
+      "fileRef": "AC1CC68E258789C40B2719CD",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/NativeAppSefariaIndex.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C0B8BF2C7FAEA66EECADE",
+      "fileRef": "AC1C9030AA46CD4C88E77578",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/TextStudio/NativeAppTextStudioAppModule.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C2BADA6186D3BB5686BFE",
+      "fileRef": "AC1C152E7DEEE3B4ADB90D89",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/TextStudio/NativeAppTextStudioExports.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CDED7B84AA08B67BEA337",
+      "fileRef": "AC1C8AAA8D71B8BE62B8872A",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/TextStudio/NativeAppTextStudioImports.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C2079F1081F1B944FC8AD",
+      "fileRef": "AC1CA5227B04559FD8C67104",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/TextStudio/NativeAppTextStudioIndex.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C67B58FD2F51481439311",
+      "fileRef": "AC1C8258DA76A351EE5D0CC5",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/Wikipedia/NativeAppWikipediaAppModule.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CCA5BB6D7E37773E3B8C2",
+      "fileRef": "AC1C3B5D652C56A8B419C9F1",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/Wikipedia/NativeAppWikipediaExports.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C24F63C43851681B8238F",
+      "fileRef": "AC1CFF8314855BB17A7C95F8",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/Wikipedia/NativeAppWikipediaImports.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C0C390C373F573D21A902",
+      "fileRef": "AC1C7BC8889EA9FEA51EADFA",
+      "path": "AI_HLY/NativeAppPlatform/BuiltinApps/Wikipedia/NativeAppWikipediaIndex.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CF3181B0518971BA5E999",
+      "fileRef": "AC1C33C31DBA1C7F04D3AF38",
+      "path": "AI_HLY/NativeAppPlatform/Capabilities/NativeCapabilityRegistry.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C72BE101D36DF1AE9513C",
+      "fileRef": "AC1CBED383EDD49AA4E70ED3",
+      "path": "AI_HLY/NativeAppPlatform/Capabilities/NativeCapabilityRequest.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C0D69B36F7BB5CC6AA905",
+      "fileRef": "AC1C3DAE68DCBB2EC47299E8",
+      "path": "AI_HLY/NativeAppPlatform/Core/NativeAppAppearance.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C386E4DD455CB3DD465EF",
+      "fileRef": "AC1C81674438567263F42975",
+      "path": "AI_HLY/NativeAppPlatform/Core/NativeAppCategory.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C521AA74EB0E1AE0859AB",
+      "fileRef": "AC1CEBAB62B226C53E4C078E",
+      "path": "AI_HLY/NativeAppPlatform/Core/NativeAppContext.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C423CBDAB1561353B70AE",
+      "fileRef": "AC1CDE2D2923A8E54C90479B",
+      "path": "AI_HLY/NativeAppPlatform/Core/NativeAppEntryPointKind.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C8C2C5F2013A2831FB5DD",
+      "fileRef": "AC1C4CDA723C71368FBBBF9D",
+      "path": "AI_HLY/NativeAppPlatform/Core/NativeAppManifest.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C186E65DCCE29B6F2815B",
+      "fileRef": "AC1C8E009D00EC79B1BA202E",
+      "path": "AI_HLY/NativeAppPlatform/Core/NativeAppModule.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C03A5A5F00BABF1853B91",
+      "fileRef": "AC1CFB5E250BD012BA0B9B62",
+      "path": "AI_HLY/NativeAppPlatform/Core/NativeAppPresentation.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CD568C4E9CDA5539264B8",
+      "fileRef": "AC1C47E57C8022042DAC28BF",
+      "path": "AI_HLY/NativeAppPlatform/Core/NativeAppRegistry.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C538BC0250F3445B2C2A1",
+      "fileRef": "AC1C738A9E8AF865F6A7103C",
+      "path": "AI_HLY/NativeAppPlatform/Core/NativeAppSession.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C05095A6E581A64D2209D",
+      "fileRef": "AC1CD4FCAA0CB44004A5BE44",
+      "path": "AI_HLY/NativeAppPlatform/Core/NativeAppSessionEnvironment.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CD59DB6ADE692480E5641",
+      "fileRef": "AC1C545A00CF2BAA015B1EFE",
+      "path": "AI_HLY/NativeAppPlatform/Routing/NativeAppRoute.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C9D4CD5DE4B386593298F",
+      "fileRef": "AC1C2DD1A4343940FFA468BF",
+      "path": "AI_HLY/NativeAppPlatform/Routing/NativeAppRouter.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CD16959583335D0718648",
+      "fileRef": "AC1CDE78A2095D69B17F15C1",
+      "path": "AI_HLY/NativeAppPlatform/Services/NativeAppNetworkBroker.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C69CA6AAC2FED67FDDF6F",
+      "fileRef": "AC1CE110ACDFD08C342F164C",
+      "path": "AI_HLY/NativeAppPlatform/Services/NativeAppOpenURLBroker.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CB8707987DF3E5C68D886",
+      "fileRef": "AC1CAD1E6B563F1F93492440",
+      "path": "AI_HLY/NativeAppPlatform/Services/NativeAppPasteboardBroker.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C67D8268C748EC3E25385",
+      "fileRef": "AC1C79E8E5A5A8F4E950516A",
+      "path": "AI_HLY/NativeAppPlatform/Services/NativeAppPlatformServices.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C1881802068E0C14FBEE3",
+      "fileRef": "AC1C9F371D06672FE9617839",
+      "path": "AI_HLY/NativeAppPlatform/Services/NativeAppStorageBroker.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C0187EE2FEBC239462733",
+      "fileRef": "AC1C3D03078169028828B42A",
+      "path": "AI_HLY/NativeAppPlatform/Support/NativeAppJSON.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CC460ABE94F709CF8D1A6",
+      "fileRef": "AC1C32347AF6BD7939AA3BAB",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeContract.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C3069113A3AE5A5980BDA",
+      "fileRef": "AC1C73A8BBC05B787F812305",
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRequirements.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CC29020BA1143FA25909D",
+      "fileRef": "AC1C315CEDECA45AF12B9A74",
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/ApplePlaygroundSavedSourcesView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CCF83579FA679A1CB7813",
+      "fileRef": "AC1C8EF0410D07AEE3D1882C",
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleCodePlaygroundView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CEECD3C7E5ED3E5442210",
+      "fileRef": "AC1C2957C29FF52B2CB16665",
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/HanlinAppleDeveloperPlaygroundView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C4AD325A6A33CB89B877A",
+      "fileRef": "AC1C9653972E449678F03DA7",
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/HanlinApplePlaygroundModel.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C3E983F14627D6A11E488",
+      "fileRef": "AC1CAFFD704848AD295B44CB",
+      "path": "AI_HLY/Downstream/RuntimeCore/UI/RuntimeLogsView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C1DFA35EAE398E57121F4",
+      "fileRef": "AC1C08CF27FF81DEEB2B914B",
+      "path": "AI_HLY/NativeAgentExtensions/UI/NativeUIRenderer.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C0AAD3E5D874EB9C691CE",
+      "fileRef": "AC1C0D2D67DB8649C2098B8C",
+      "path": "AI_HLY/NativeAgentExtensions/UI/NativeUIRetainedFileAccess.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CB76B9919A89284452354",
+      "fileRef": "AC1CEA792F9F108829625F22",
+      "path": "AI_HLY/NativeAgentExtensions/UI/NativeUIImageAnalysisView.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1CFE77C51286FE6F4116BF",
+      "fileRef": "AC1CF3A97EE3DB81F077098A",
+      "path": "AI_HLY/NativeAgentExtensions/UI/NativeUIImagePreviewDecoder.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    },
+    {
+      "buildFile": "AC1C25AA6AD1CC80D3C657EE",
+      "fileRef": "AC1CC8520129D14C9DC1A89A",
+      "path": "AI_HLY/NativeAppPlatform/Support/ActivityViewController.swift",
+      "name": null,
+      "sourceTree": "SOURCE_ROOT"
+    }
+  ],
+  "exportFileCandidates": [],
+  "products": [
+    "HanlinChatUI",
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinPlatformContracts",
+    "HanlinMiniAppCore",
+    "HanlinProductSplit",
+    "HanlinExpoNativeAPI",
+    "HanlinExpoRuntime",
+    "HanlinNativeScriptRuntime",
+    "HanlinParityMiniApp",
+    "HanlinScriptCompiler",
+    "HanlinScriptContracts",
+    "HanlinScriptDeviceServices",
+    "HanlinScriptExtensions",
+    "HanlinScriptStore",
+    "HanlinScriptUI",
+    "HanlinScriptingApplicationRuntime",
+    "HanlinScriptingSDK",
+    "HanlinSefariaMiniApp",
+    "HanlinTextStudioMiniApp",
+    "HanlinWikipediaMiniApp",
+    "IOSSystemLite",
+    "SWCompression",
+    "ZIPFoundation",
+    "HanlinA2UI",
+    "HanlinLocalization",
+    "HanlinAgentActivityCore",
+    "HanlinExtensionContracts",
+    "HanlinMiniAppsUI",
+    "HanlinPresentationKit",
+    "TorahLibraryKit",
+    "HanlinTranslationUI",
+    "HanlinExpoWidgetsOriginal",
+    "HanlinWidgetUI",
+    "HanlinCameraCaptureUI",
+    "HanlinHostContracts",
+    "HanlinRichUI",
+    "iTorahShortcutsKit",
+    "iTorahShortcutsActions",
+    "HanlinSchemaValidation"
+  ],
+  "tree": "100644 blob a242e2d4ef1639de4544e5dcc383e2e1e2b941b6\tHanlinMiniAppsApp/HanlinMiniApps.entitlements\n100644 blob 55c40d3342d2422e6887eb8331c24fd561be88c8\tHanlinMiniAppsApp/HanlinMiniAppsApp.swift\n100644 blob 9848c27081d2125812637da26fd585bb0dd68872\tHanlinMiniAppsApp/Info.plist\n100644 blob 2a3489c7c17aeadec1dd6bc5a9f1053e0e059adb\tHanlinMiniAppsApp/MiniAppsComponentOutline.swift\n100644 blob 3e83dcf71aa5492b52cca7991e5a33bc12d4263f\tHanlinMiniAppsApp/MiniAppsDeveloperStudio.swift\n100644 blob c9b67298ec5d9e4d3f360ca40de7bd5b8db31047\tHanlinMiniAppsApp/MiniAppsForegroundBridge.swift\n100644 blob 527c3694ca767d4846884c819d4111922efe13aa\tHanlinMiniAppsApp/MiniAppsLibrary.swift\n100644 blob 8981c894d877f916a4c05393efdd52009476d5d5\tHanlinMiniAppsApp/MiniAppsServices.swift\n100644 blob bde661c558fe445576949bf6773b7b3e1f39a4da\tHanlinMiniAppsApp/MiniAppsShortcutIntent.swift\n100644 blob 78589a648f9bb47e4537b2c429f4e509b825b6c6\tHanlinMiniAppsApp/MiniAppsShortcutsNotificationPolicy.swift\n100644 blob 3de61655fae6b8a709381b052a7ece5de3dcba68\tHanlinMiniAppsApp/MiniAppsStudioBindingsView.swift\n100644 blob 4a93e460d6ed3a6da8e6b2f68c56a4f8f06373d8\tHanlinMiniAppsApp/MiniAppsStudioComponentOutlineView.swift\n100644 blob c179f00e7aa1c4f084c3a8e74eba76f246aec04e\tHanlinMiniAppsApp/MiniAppsStudioCompositionView.swift\n100644 blob 456ed9af108530a82fd23d25017d52bfa9721fa2\tHanlinMiniAppsApp/MiniAppsStudioDraft.swift\n100644 blob 3d27a9c94d70d55e918f57de490e0ac627e48c49\tHanlinMiniAppsApp/MiniAppsStudioNativeValuesView.swift\n100644 blob e992dcfea7f92221f3faa42141156ded59780935\tHanlinMiniAppsApp/MiniAppsStudioProject.swift\n100644 blob 8f3a805743f2796a553e272b8b2653a89b5011bb\tHanlinMiniAppsApp/MiniAppsStudioPropertyInsertionView.swift\n100644 blob 6ca188379ce2fe79f26be2949095d6a2da93b90e\tHanlinMiniAppsApp/MiniAppsStudioStructureView.swift\n100644 blob 5d38f2537fe766e59b564a0133d8df656ab33fa6\tHanlinMiniAppsApp/MiniAppsStudioStructuredValuesView.swift\n100644 blob 3cf91b6eed1714e5f2e8394429849c87dbaa585a\tHanlinMiniAppsApp/MiniAppsVisualBindings.swift\n100644 blob 99e2b72cd8fc165e5e4f7518c939669d9e70339b\tHanlinMiniAppsApp/MiniAppsVisualComposition.swift\n100644 blob 90c60ed53ad92d3fed1ffbfd800805a773cc54ff\tHanlinMiniAppsApp/MiniAppsVisualNativeValues.swift\n100644 blob 4bcb372731ce1637a55acf8ff441dfba0e736521\tHanlinMiniAppsApp/MiniAppsVisualPropertyInsertion.swift\n100644 blob 5b3783a705ece7a3a9fefdadb15be6cb49e97797\tHanlinMiniAppsApp/MiniAppsVisualStructure.swift\n100644 blob be1e3f0e099e1b1ac3a47faf8b95718783b8b8c2\tHanlinMiniAppsApp/MiniAppsVisualStructuredValues.swift\n100644 blob 0aab921aae17a1114c1ce0580afc24cfa9da4dea\tHanlinMiniAppsApp/ShortcutsSDK/Devices.swift\n100644 blob 1d20fda04d3596b18c25be45f8069b10683cc21b\tHanlinMiniAppsApp/ShortcutsSDK/Diagnostics.swift\n100644 blob 25025c00e20403f24e8d0545288a55b9f120735d\tHanlinMiniAppsApp/ShortcutsSDK/HostBindings.swift\n100644 blob fefc7fc2c7cd539f70d5710d8d8d46c83e1c2c76\tHanlinMiniAppsApp/ShortcutsSDK/NativeData.swift\n100644 blob 392e008bef59b2b0916a7bac276724ea278c63dc\tHanlinMiniAppsApp/ShortcutsSDK/Pickers.swift\n100644 blob b615aa027c35f19877b67538a5359dadfd768a5c\tHanlinMiniAppsApp/ShortcutsSDK/Spotlight.swift\n100644 blob 5a6538cf1de4b8bf05ed0916c11b232b84bc8e65\tHanlinMiniAppsApp/en.lproj/InfoPlist.strings\n100644 blob f34d8222ede697a9f604916e945edfc08c67fcde\tHanlinMiniAppsApp/he.lproj/InfoPlist.strings\n100644 blob 11d413b6fbd74603456d2a51ed69cd33f0a4004b\tHanlinMiniAppsApp/he.lproj/Localizable.strings\n",
+  "exportLookup": {
+    "localizationRoutes": {
+      "code": 0,
+      "output": "039c6292befba4dfcc2abd75f43dbca4bae4ce30:AI_HLY/Downstream/AgentSkills/UI/SkillL10n.swift:2:@_exported import HanlinLocalization\n039c6292befba4dfcc2abd75f43dbca4bae4ce30:AI_HLY/Downstream/MCP/UI/MCPL10n.swift:2:@_exported import HanlinLocalization\n039c6292befba4dfcc2abd75f43dbca4bae4ce30:AI_HLY/Downstream/RuntimeCore/UI/RuntimeL10n.swift:2:@_exported import HanlinLocalization\n",
+      "stderr": ""
+    },
+    "exports": {
+      "code": 0,
+      "output": "039c6292befba4dfcc2abd75f43dbca4bae4ce30:AI_HLY/Downstream/AgentSkills/UI/SkillL10n.swift:2:@_exported import HanlinLocalization\n039c6292befba4dfcc2abd75f43dbca4bae4ce30:AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UILocalMedia.swift:3:@_exported import HanlinA2UI\n039c6292befba4dfcc2abd75f43dbca4bae4ce30:AI_HLY/Downstream/MCP/UI/MCPL10n.swift:2:@_exported import HanlinLocalization\n039c6292befba4dfcc2abd75f43dbca4bae4ce30:AI_HLY/Downstream/NativeScript/HanlinNativeServicesBridge.swift:3:@_exported import HanlinNativeScriptCoreSupport\n039c6292befba4dfcc2abd75f43dbca4bae4ce30:AI_HLY/Downstream/RuntimeCore/UI/RuntimeL10n.swift:2:@_exported import HanlinLocalization\n039c6292befba4dfcc2abd75f43dbca4bae4ce30:Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCompactAgentContracts.swift:10:@_exported import HanlinChatCore\n",
+      "stderr": ""
+    },
+    "buttonFiles": {
+      "code": 0,
+      "output": "039c6292befba4dfcc2abd75f43dbca4bae4ce30:Packages/HanlinPresentationSDK/Sources/HanlinLocalization/HanlinLocalizedControls.swift\n",
+      "stderr": ""
+    }
+  }
+}

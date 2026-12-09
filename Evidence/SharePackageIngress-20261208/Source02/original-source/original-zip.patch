@@ -1,0 +1,109 @@
+diff --git a/AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift b/AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift
+--- a/AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift
++++ b/AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift
+@@ -267,12 +267,21 @@ enum HanlinSharedPackageAdmission {
+         return nil
+     }
+ 
++    /// Keep ordinary ZIP imports typed as ZIP. A file-open event is not
++    /// proof that the sender supplied a MiniApp, even if the OS chose us.
++    static func typeIdentifier(forOpenedURL url: URL) -> String? {
++        guard url.isFileURL, extensions.contains(url.pathExtension.lowercased()) else { return nil }
++        return url.pathExtension.lowercased() == "zip" ? UTType.zip.identifier : packageType
++    }
++
+     static func isCandidate(_ item: HanlinShareItem) -> Bool {
+         item.content == .file && suffix(name: item.name, type: item.typeIdentifier) != nil
+     }
+ 
+     static func isPackageArchive(_ url: URL) -> Bool {
+-        guard let archive = try? Archive(url: url, accessMode: .read) else { return false }
++        let archive: Archive
++        do { archive = try Archive(url: url, accessMode: .read) }
++        catch { return false }
+         // This is discovery only, not validation or extraction. The original
+         // package center checks the complete archive, paths, hashes and manifest.
+         return archive.contains { entry in
+@@ -289,8 +298,7 @@ extension ChavrusaShareInbox {
+     /// The source scope is held by the caller from the OS callback through this
+     /// coordinated read. The resulting batch is durable before we return.
+     func stageOpenedPackage(_ source: URL, configuration: HanlinExtensionHostConfiguration) throws -> UUID {
+-        guard source.isFileURL,
+-              HanlinSharedPackageAdmission.extensions.contains(source.pathExtension.lowercased()),
++        guard let typeIdentifier = HanlinSharedPackageAdmission.typeIdentifier(forOpenedURL: source),
+               let group = FileManager.default.containerURL(
+                 forSecurityApplicationGroupIdentifier: try configuration.requireAppGroupIdentifier())
+         else { throw HanlinShareInboxError.invalidFile }
+@@ -304,7 +312,7 @@ extension ChavrusaShareInbox {
+         coordinator.coordinate(readingItemAt: source, options: .withoutChanges, error: &coordinationError) { url in
+             copied = Result {
+                 try store.copyFile(url, batchID: batchID, ordinal: 0,
+-                    typeIdentifier: HanlinSharedPackageAdmission.packageType,
++                    typeIdentifier: typeIdentifier,
+                     suggestedName: source.lastPathComponent)
+             }
+         }
+diff --git a/AI_HLYTests/ShareInboxHostIntegrationTests.swift b/AI_HLYTests/ShareInboxHostIntegrationTests.swift
+--- a/AI_HLYTests/ShareInboxHostIntegrationTests.swift
++++ b/AI_HLYTests/ShareInboxHostIntegrationTests.swift
+@@ -1,5 +1,6 @@
+ import Foundation
+ import HanlinScriptStore
++import HanlinScriptCompiler
+ import Testing
+ import UniformTypeIdentifiers
+ import ZIPFoundation
+@@ -125,6 +126,13 @@ struct HanlinExternalPackageIngressTests {
+         #expect(HanlinSharedPackageAdmission.suffix(name: "document.pdf", type: UTType.pdf.identifier) == nil)
+     }
+ 
++    @Test func openInPreservesTheProviderFormatInsteadOfClaimingEveryZipIsAMiniApp() {
++        #expect(HanlinSharedPackageAdmission.typeIdentifier(forOpenedURL: URL(fileURLWithPath: "/tmp/example.ZIP")) == UTType.zip.identifier)
++        #expect(HanlinSharedPackageAdmission.typeIdentifier(forOpenedURL: URL(fileURLWithPath: "/tmp/חיפוש.hanlinExpo")) == HanlinSharedPackageAdmission.packageType)
++        #expect(HanlinSharedPackageAdmission.typeIdentifier(forOpenedURL: URL(fileURLWithPath: "/tmp/example.pdf")) == nil)
++        #expect(HanlinSharedPackageAdmission.typeIdentifier(forOpenedURL: URL(string: "https://example.org/remote.hanlinExpo")!) == nil)
++    }
++
+     @Test func genericZipDiscoveryRequiresManifestAtSupportedRoot() throws {
+         let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+@@ -140,4 +148,39 @@ struct HanlinExternalPackageIngressTests {
+         try FileManager.default.zipItem(at: source, to: candidate, shouldKeepParent: false)
+         #expect(HanlinSharedPackageAdmission.isPackageArchive(candidate))
+     }
++
++    @Test func ownedPackageKeepsManifestAndBytesAfterOriginalProviderDisappears() throws {
++        let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
++        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
++        defer { try? FileManager.default.removeItem(at: root) }
++        let content = root.appending(path: "content")
++        try FileManager.default.createDirectory(at: content, withIntermediateDirectories: false)
++        try Data(#"{"name":"Ingress acceptance","version":"1.0.0","entry":"index.js"}"#.utf8)
++            .write(to: content.appending(path: "script.json"))
++        try Data("export const answer = 42;".utf8).write(to: content.appending(path: "index.js"))
++        let provider = root.appending(path: "source package.zip")
++        try FileManager.default.zipItem(at: content, to: provider, shouldKeepParent: false)
++        let original = try Data(contentsOf: provider)
++        let store = try HanlinShareInboxStore(container: root)
++        let batch = try store.begin()
++        let type = try #require(HanlinSharedPackageAdmission.typeIdentifier(forOpenedURL: provider))
++        let item = try store.copyFile(provider, batchID: batch, ordinal: 0, typeIdentifier: type,
++                                      suggestedName: provider.lastPathComponent)
++        _ = try store.commit(batch, items: [item])
++        try FileManager.default.removeItem(at: provider)
++        let owned = try store.ownedFile(batchID: batch, itemID: item.id)
++        #expect(try Data(contentsOf: owned) == original)
++        #expect(HanlinSharedPackageAdmission.isCandidate(item))
++        #expect(HanlinSharedPackageAdmission.isPackageArchive(owned))
++        let suffix = try #require(HanlinSharedPackageAdmission.suffix(name: item.name, type: item.typeIdentifier))
++        #expect(suffix == "zip")
++        let namedCopy = root.appending(path: "restored." + suffix)
++        try FileManager.default.copyItem(at: owned, to: namedCopy)
++        let package = try HanlinPackageCenter().stageAndInspect(sourceURL: namedCopy, stagingParent: root)
++        defer { try? HanlinPackageCenter().discard(package) }
++        #expect(package.manifest.name == "Ingress acceptance")
++        #expect(package.manifest.version == "1.0.0")
++        #expect(package.inspection.isInstallable)
++        #expect(try Data(contentsOf: store.ownedFile(batchID: batch, itemID: item.id)) == original)
++    }
+ }

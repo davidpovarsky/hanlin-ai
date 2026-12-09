@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_REUSE_LOCALIZATION_AND_EXPLICIT_IMPORT_FROZEN",
+  "owner": "/root/miniapps_share",
+  "branch": "hanlin/share-package-ingress-reuse-20261208-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3",
+  "baseCommit": "039c6292befba4dfcc2abd75f43dbca4bae4ce30",
+  "scope": [
+    "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+    "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+    "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+    "AI_HLYTests/ShareInboxHostIntegrationTests.swift",
+    "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+    "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings"
+  ],
+  "taskIDs": [
+    "1221152680456641",
+    "1220374076182161",
+    "1221233946586333"
+  ],
+  "ownershipMessage": "msg-fa098e7a07cc4a6aa6c9b20128fb3b49",
+  "originalCommits": [
+    "8a5cf4f027c2f80ff335639e030adacac1317bb8",
+    "4b0184f06db008c73f177aa484394664755b1b0f",
+    "33771f7ed37960d852708af92de896bf5d267dae"
+  ],
+  "original12CommitRangeMerged": false,
+  "publicAPIDelta": "No replacement public queue/parser/runtime. Original internal HanlinOwnedPackageImport/HanlinSharedPackageAdmission/HanlinPackageIngressCoordinator restored; existing public scene and Share principal class reuse their original store and PackageCenter paths.",
+  "dependentOriginalAPIs": [
+    "HanlinShareInboxStore.begin/copyFile/commit/scan/batch/ownedFile",
+    "ChavrusaShareInbox.copyVerifiedFile",
+    "HanlinPackageCenter.stageAndInspect",
+    "ScriptingPackageImportView(initialImportURL:existingImportAttemptID:onInstalled:)",
+    "HanlinScriptingPlatform.hasImportPresentation/isTransferringProductData/activity",
+    "SplitCompanionCatalogRoute.url/matches"
+  ],
+  "authorityBoundaries": [
+    "A Darwin wake carries no URL/content and only triggers a rescan of the existing authenticated App Group store.",
+    "Discovery of script.json does not replace PackageCenter full validation, extraction, manifest and installation rules.",
+    "No auto-install or MiniApp action launch; original import preview and original security-scoped provider copy remain in control.",
+    "Newer durable committed-batch, cancellation winner and terminal handling remain byte-exact after removal of the sole wake addition.",
+    "Ordinary documents continue to QuickLook; generic ZIP type is preserved and its original discovery decides only whether to offer package preview.",
+    "Current Form and cfeb cancellation product sources are untouched."
+  ],
+  "sourceVerification": "Historical immutable01 SOURCE-PROOF + immutable02 localization02/SOURCE-PROOF + IMPORT-FIX one-line reversal; current MANIFEST binds final seven files.",
+  "testSelection": "TEST-SELECTION.json",
+  "generatedFollowup": {
+    "owner": "/root integration; producer unchanged",
+    "originalDependentRefs": [
+      "shareWrite",
+      "shareRead",
+      "shareReview",
+      "miniAppsBootstrap"
+    ],
+    "noCapabilityOrNativeAcceptancePromotion": true
+  },
+  "nativeOrDevicePhaseAuthorized": false,
+  "futureMac1Growth": 0,
+  "futureMac2Growth": 0,
+  "frozenUTC": "2026-12-09T00:05:06.216557+00:00",
+  "localization": {
+    "catalogKeysBefore": 1462,
+    "catalogKeysAfter": 1465,
+    "priorEntriesReverseByteExact": true,
+    "newKeys": 3,
+    "languages": [
+      "en",
+      "he",
+      "zh-Hans"
+    ],
+    "sourcePolicy": "One original canonical Localizable.xcstrings; AppIntents UI does not use these alerts, so original101-key projection remains unchanged.",
+    "originalGeneratorWriteCheck": "PASS",
+    "originalInstallerMethods": "ATTEMPTED_2_METHODS_ERRORS_4; initial Swift missing, rollback module originally sparse-absent. Raw failure retained; no successful installer assertion claim.",
+    "originalRollbackSourceMaterializedAfterFailure": true,
+    "nativeAcceptance": "NOT_RUN"
+  },
+  "predecessorManifestSHA256": "ba0c5f7014358fbdee5e4515d3e250401b1f9744f81b38442f0fe8cf25b18a7d",
+  "explicitImportCorrection": {
+    "schemaVersion": 1,
+    "kind": "EXPLICIT_EXISTING_LOCALIZATION_IMPORT_FOR_MINIAPPS_TARGET",
+    "owner": "/root/miniapps_share",
+    "peerFindingSource": "/root/presentation_sdk independent exact039c project_graph parse; final peer receipt follows",
+    "finding": "MiniApps links HanlinLocalization but its explicit/synchronized source membership does not provide the exported import used by another application target. The localized APIs need an explicit import in HanlinMiniAppsApp.swift.",
+    "actualSwiftCompilation": "NOT_RUN",
+    "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+    "originalSHA256": "f23fb37357e16651d005d64d7535cbbe50052cf433a6504ea134e6e20653bf64",
+    "newSHA256": "d3a80f8e6634cbb581b3a701cedf297ffc27f6a6e83f277c790340c586c34a57",
+    "literalOld": "import HanlinMiniAppsBridge\n",
+    "literalNew": "import HanlinMiniAppsBridge\nimport HanlinLocalization\n",
+    "exactReverseToImmutable02": true,
+    "otherSixProductFilesUnchanged": true,
+    "noPackageOrProjectDependencyChange": true,
+    "localizationCatalogAndOriginalFixtureInputsUnchanged": true,
+    "testsGeneratorsMacInvoked": 0,
+    "predecessorManifestSHA256": "ba0c5f7014358fbdee5e4515d3e250401b1f9744f81b38442f0fe8cf25b18a7d"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "base": "039c6292befba4dfcc2abd75f43dbca4bae4ce30",
+  "branch": "hanlin/share-package-ingress-reuse-20261208-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3",
+  "createdUTC": "2026-12-08T23:21:35.092281+00:00",
+  "originalScopeSHA256": "bbf292ce88764c59b86073ec33b87d350952fd9dc5fbf8f98c0e023003dae00a",
+  "allSixPreimagesEqual47e71": true,
+  "files": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+      "bytes": 5387,
+      "sha256": "488ad44bb93bab8b817e5becc4d9d3a0c4e02083ab621ec0811dadb837986445"
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+      "bytes": 12375,
+      "sha256": "d860b5c0cdbca3dee7b841a8d3b4cc75090bf26dcc5b1c29ec2f7cbdbf3e0db7"
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+      "bytes": 20068,
+      "sha256": "ce4058f1a6fcf36b70997fbe1534d64ffea96b1f2c76e844af228d0facf7fd49"
+    },
+    {
+      "path": "AI_HLYTests/ShareInboxHostIntegrationTests.swift",
+      "bytes": 6963,
+      "sha256": "c6ba09129bdab7fadcae8ac02468081332a8f7296a656a84df650b78e8db0195"
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "bytes": 13500,
+      "sha256": "0c111114d4648528f315783a24df48c2752dc67f17947695379af3c50a6a597a"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+      "bytes": 10153,
+      "sha256": "8e1ddb0708df0205d3748f28f1dc2fdba69499739e7f5ac81ffdf6fdfcf13c56"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "--git-dir=/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "-b",
+        "hanlin/share-package-ingress-reuse-20261208-3be487f3",
+        "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3",
+        "039c6292befba4dfcc2abd75f43dbca4bae4ce30"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "Preparing worktree (new branch 'hanlin/share-package-ingress-reuse-20261208-3be487f3')\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3",
+        "sparse-checkout",
+        "init",
+        "--no-cone"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "/AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+        "/AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+        "/AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+        "/AI_HLYTests/ShareInboxHostIntegrationTests.swift",
+        "/HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+        "/Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+        "/AGENTS.md",
+        "/PROJECT_AGENT_GUIDANCE.md",
+        "/.agents/roles/noam.md",
+        "/Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "/Scripts/MiniApps/Tests/test_archive_import_policy.py",
+        "/Scripts/ProductSplit/verify_miniapps_share_profile.py"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3",
+        "read-tree",
+        "-mu",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3",
+        "status",
+        "--porcelain"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "039c6292befba4dfcc2abd75f43dbca4bae4ce30\n",
+      "stderr": ""
+    }
+  ],
+  "finalHEAD": "039c6292befba4dfcc2abd75f43dbca4bae4ce30",
+  "clean": true
+}

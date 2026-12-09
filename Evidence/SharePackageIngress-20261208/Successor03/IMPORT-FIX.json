@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "kind": "EXPLICIT_EXISTING_LOCALIZATION_IMPORT_FOR_MINIAPPS_TARGET",
+  "owner": "/root/miniapps_share",
+  "peerFindingSource": "/root/presentation_sdk independent exact039c project_graph parse; final peer receipt follows",
+  "finding": "MiniApps links HanlinLocalization but its explicit/synchronized source membership does not provide the exported import used by another application target. The localized APIs need an explicit import in HanlinMiniAppsApp.swift.",
+  "actualSwiftCompilation": "NOT_RUN",
+  "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+  "originalSHA256": "f23fb37357e16651d005d64d7535cbbe50052cf433a6504ea134e6e20653bf64",
+  "newSHA256": "d3a80f8e6634cbb581b3a701cedf297ffc27f6a6e83f277c790340c586c34a57",
+  "literalOld": "import HanlinMiniAppsBridge\n",
+  "literalNew": "import HanlinMiniAppsBridge\nimport HanlinLocalization\n",
+  "exactReverseToImmutable02": true,
+  "otherSixProductFilesUnchanged": true,
+  "noPackageOrProjectDependencyChange": true,
+  "localizationCatalogAndOriginalFixtureInputsUnchanged": true,
+  "testsGeneratorsMacInvoked": 0,
+  "predecessorManifestSHA256": "ba0c5f7014358fbdee5e4515d3e250401b1f9744f81b38442f0fe8cf25b18a7d"
+}

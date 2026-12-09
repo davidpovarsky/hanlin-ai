@@ -1,0 +1,78 @@
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings
+@@ -29384,6 +29384,75 @@
+           }
+         }
+       }
++    },
++    "Package import unavailable": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Package import unavailable"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "לא ניתן לייבא את החבילה"
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "无法导入软件包"
++          }
++        }
++      }
++    },
++    "The package is saved. Open Hanlin MiniApps to review it.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "The package is saved. Open Hanlin MiniApps to review it."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "החבילה נשמרה. פתח את Hanlin MiniApps כדי לעיין בה."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "软件包已保存。请打开 Hanlin MiniApps 进行查看。"
++          }
++        }
++      }
++    },
++    "Some shared packages could not be read. Their files were kept in Shared Items for retry.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Some shared packages could not be read. Their files were kept in Shared Items for retry."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "לא ניתן לקרוא חלק מהחבילות ששותפו. הקבצים שלהן נשמרו בפריטים המשותפים לניסיון נוסף."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "部分共享软件包无法读取。其文件已保留在“共享项目”中，以便重试。"
++          }
++        }
++      }
+     }
+   },
+   "version": "1.0"

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "fileCount": 7,
+  "totalBytes": 936756,
+  "sourceBaseCommit": "039c6292befba4dfcc2abd75f43dbca4bae4ce30",
+  "sourceWorktree": "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3",
+  "futureRoot": "/Users/m1/builds/hanlin-share-package-ingress-localization-3be487f3",
+  "files": [
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "sourcePath": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 758886,
+      "sha256": "e697abbdb94b7d2c4391643eb3a4c35d0bf2a617a33c609c4b66477d25f90b04",
+      "mode": "0664",
+      "observedSourceMode": "0664",
+      "gitMode": "100644",
+      "baseBlob": "9eabc9697ce390b6f0199dd87aed4aa614b21a2a",
+      "baseBlobSHA256": "9acf72e2de8764fe1214c4b36a0fdc450e81dc914072becd896339cf3a2e3a65",
+      "equalsBaseBlob": false
+    },
+    {
+      "path": "source/Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+      "sourcePath": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+      "bytes": 60414,
+      "sha256": "5e4a8e9e1677a32b42d89af8e86a0fa9f6b0cebeb9758fc02bd08e1ae70cd6af",
+      "mode": "0664",
+      "observedSourceMode": "0664",
+      "gitMode": "100644",
+      "baseBlob": "8d32a9fb4d8d90aab54fa38b7958cf8dad93aee0",
+      "baseBlobSHA256": "5e4a8e9e1677a32b42d89af8e86a0fa9f6b0cebeb9758fc02bd08e1ae70cd6af",
+      "equalsBaseBlob": true
+    },
+    {
+      "path": "source/Scripts/SDK/generate_app_intents_resources.py",
+      "sourcePath": "Scripts/SDK/generate_app_intents_resources.py",
+      "bytes": 6638,
+      "sha256": "2b37a2164138973054b4bf296806a8f9dbce8db88b251232db944ad5ea004a72",
+      "mode": "0664",
+      "observedSourceMode": "0664",
+      "gitMode": "100644",
+      "baseBlob": "57f90f271e5f5e0fb5973bba33b7b66592696a2c",
+      "baseBlobSHA256": "2b37a2164138973054b4bf296806a8f9dbce8db88b251232db944ad5ea004a72",
+      "equalsBaseBlob": true
+    },
+    {
+      "path": "source/Scripts/SDK/install.py",
+      "sourcePath": "Scripts/SDK/install.py",
+      "bytes": 27917,
+      "sha256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+      "mode": "0775",
+      "observedSourceMode": "0775",
+      "gitMode": "100755",
+      "baseBlob": "019f556042a1bc44a934657a7def750649e7022d",
+      "baseBlobSHA256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+      "equalsBaseBlob": true
+    },
+    {
+      "path": "source/Scripts/SDK/native_artifacts.py",
+      "sourcePath": "Scripts/SDK/native_artifacts.py",
+      "bytes": 55791,
+      "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+      "mode": "0775",
+      "observedSourceMode": "0775",
+      "gitMode": "100755",
+      "baseBlob": "d81e2d35c85ad410c56fb45e0852378d8601d98a",
+      "baseBlobSHA256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+      "equalsBaseBlob": true
+    },
+    {
+      "path": "source/Scripts/SDK/tests/test_app_intents_install.py",
+      "sourcePath": "Scripts/SDK/tests/test_app_intents_install.py",
+      "bytes": 6824,
+      "sha256": "f1c9903bd3cb3786102c884c4651ee6d5a14840e6c41b04b4874feeb3b8b2ffc",
+      "mode": "0664",
+      "observedSourceMode": "0664",
+      "gitMode": "100644",
+      "baseBlob": "640476d0e8d5946ce1ea2ec3f10a0bd65855a08b",
+      "baseBlobSHA256": "f1c9903bd3cb3786102c884c4651ee6d5a14840e6c41b04b4874feeb3b8b2ffc",
+      "equalsBaseBlob": true
+    },
+    {
+      "path": "source/Scripts/SDK/tests/test_install.py",
+      "sourcePath": "Scripts/SDK/tests/test_install.py",
+      "bytes": 20286,
+      "sha256": "5d8e49dd0c35b27b7a20a3672b14e1f6da371adf334b5029e92d4c4ee7d1cea8",
+      "mode": "0664",
+      "observedSourceMode": "0664",
+      "gitMode": "100644",
+      "baseBlob": "fa2d1bd6179a33ed521f8820a10333722e94e648",
+      "baseBlobSHA256": "5d8e49dd0c35b27b7a20a3672b14e1f6da371adf334b5029e92d4c4ee7d1cea8",
+      "equalsBaseBlob": true
+    }
+  ],
+  "notes": [
+    "One changed canonical catalog only; all other six byte/hash identities equal the prior accepted original fixture.",
+    "Current source modes and proposed new-copy modes are separate. Original destination modes are retained by explicit packet normalization; donor files are not changed.",
+    "Whole original two installer test methods and their fixture helpers are preserved, not executed here."
+  ]
+}
