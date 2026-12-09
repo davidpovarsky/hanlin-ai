@@ -1,0 +1,70 @@
+{
+  "GCPSourceAndPeerTransfersPerformedHere": false,
+  "actualAuthority": false,
+  "actualDestinationsProbedOrCreated": false,
+  "closedSourcePeer": {
+    "bytes": 24791,
+    "copiedHere": false,
+    "filename": "simdjson-gcp-source-review.json",
+    "manifestSHA256": "459957a6773e58b41582031db97a6c151175b981c84c976080cdd8f0bdb5c229",
+    "nonRuntimeDescriptiveErratumPreserved": false,
+    "sha256": "4f0ec6bcfb41025d15826e700eb1c26e6aadc86bc81b834a9e33d7dac3cc9e57"
+  },
+  "embeddedPolicyNeedsNoFourthRuntimeFile": true,
+  "privateFullUnit7Delta": {
+    "bytes": 4547,
+    "gitBlobID": "10a2bc6529ab786fab5a5d5833904e04ad6099fc",
+    "sha256": "b0b8a7b7cb8611c5e8588d79207d957ea4dc12fe440b1c9ba3140ad88537670e"
+  },
+  "privateLiteralDelta": {
+    "bytes": 4203,
+    "gitBlobID": "9b01870264e8346c2f48587c0bc91adea375be19",
+    "sha256": "a36f954d19e9e4c71f07496b17b3e324d203cc5b7400bb3f4fa7d3521b358d73"
+  },
+  "privateOuter": {
+    "bytes": 4524,
+    "gitBlobID": "f51addce2cb5d7ae59a51d02f37a0c6ca82ed979",
+    "sha256": "28fcff45b74555ef5507687f4852498c798af42d4745a49fd4567dd5c928a295"
+  },
+  "profile": "simdjson",
+  "runtimeInputCount": 3,
+  "schema": 1,
+  "sourceCommit": "75614663812151d0a7681b54835ed4534276045a",
+  "sourceFiles": {
+    "collect_simdjson_source.py": {
+      "bytes": 38085,
+      "commit": "75614663812151d0a7681b54835ed4534276045a",
+      "gitBlobID": "103e462712e69939c65f8f9a3fe4096dd53d110d",
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/collect_simdjson_source.py",
+      "sha256": "aaa3688d4cc9670d4cd328799ee167680bac34111060227da6768a5535e54b4a"
+    },
+    "collector-delta.patch": {
+      "bytes": 13709,
+      "commit": "75614663812151d0a7681b54835ed4534276045a",
+      "gitBlobID": "4dec414ac6429585e463ae5a597eac62365a5795",
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/collector-delta.patch",
+      "sha256": "14cbba811501469e543c71a5c9f78dd50bedf45a79e532c09b3b5b84e740b92e"
+    },
+    "plan.json": {
+      "bytes": 8109,
+      "commit": "75614663812151d0a7681b54835ed4534276045a",
+      "gitBlobID": "96e95bd681b66cfb344d355b6c85fd3c51daecf8",
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/plan.json",
+      "sha256": "f1b1424c41be777de1dddcab0d0c657c9a277db0b2fa720e3352443c7136933f"
+    },
+    "reference-bindings.json": {
+      "bytes": 2732,
+      "commit": "75614663812151d0a7681b54835ed4534276045a",
+      "gitBlobID": "a910c46cb3496b288638b5517037d3066c8a3bd2",
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/reference-bindings.json",
+      "sha256": "05cd08223d91c070c9c995a25b5586afe8a1159e7a41d243fa4786771cc26bfc"
+    }
+  },
+  "sourceManifest": {
+    "bytes": 2463,
+    "gitBlobID": "76f29bb8f915c3e65090981a18ecea49deaaf8be",
+    "sha256": "2ab51bb2265d0d0f2474d368f994eb5eadc156bfc4db4593845e2e9a7ea3aa77"
+  },
+  "sourceOnly": true,
+  "sourcePrefix": "docs/runtime/linux/simdjson-gcp-source-20261209"
+}

@@ -1,0 +1,507 @@
+{
+  "accounting": {
+    "authority": {
+      "bytes": 10890,
+      "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+      "gitCommit": "68b40977156ad26ad62edefba0be43a6277bfb72",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "closedFixed32SelectedRowIndex": 26,
+    "closedFixed32SelectedRowMatchesHistoricalCopy": true,
+    "full237LedgerReconstructionRepeated": false,
+    "limits": "The exact authority record and original selected declaration are bound. This source peer adds no row; a future original result and independent result/root acceptance are separate.",
+    "newAcceptedRows": 0,
+    "originalSelectedRowCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+    "priorLocalInputRecount": 0,
+    "selectedRowKey": {
+      "declaredSHA512": "975242f1c84484f7e1c00622ce5a917319d6fd0a021c1acb064ddde9b583d1c559b4f30cc3ce4dc91acf20d38bf224ac14f9f7b82db69c324a5948c5dde5c3a6",
+      "filename": "simdjson-5.2.0.tar.gz",
+      "originPackage": "simdjson"
+    },
+    "sourceTimeAccepted": 237,
+    "totalRows": 266,
+    "unresolved": 29
+  },
+  "bounds": {
+    "aggregateNoticeBytes": 4194304,
+    "closeoutSeconds": 30,
+    "compressedBytes": 8388608,
+    "expandedBytes": 67108864,
+    "freeMarginBytes": 67108864,
+    "inventoryBytes": 8388608,
+    "limits": "All are inherited finite refusal boundaries, not observed archive sizes, fit guarantees, fresh capacity grants or instantaneous filesystem quotas. The reused sample/accounting semantics are not expanded by this review.",
+    "maxGETAttempts": 2,
+    "maxMembers": 10000,
+    "maxNotices": 32,
+    "maxOwnedPaths": 100,
+    "maxRedirects": 1,
+    "maxRetries": 0,
+    "outerWaitSeconds": 600,
+    "ownedBytes": 100663296,
+    "perNoticeBytes": 262144,
+    "proposedSentinelSeconds": 660,
+    "requestSeconds": 120,
+    "storageArithmetic": "8 + 64 + 8 + 4 = 84 MiB, leaving 12 MiB inside the 96 MiB owned cap; the existing 64 MiB free-space margin makes a 160 MiB planning envelope.",
+    "workSeconds": 570
+  },
+  "closedAtUTC": "2026-12-09T15:00:48.757039+00:00",
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS_FOR_FROZEN_75614663",
+  "evidenceObservations": [
+    {
+      "bytes": 272292,
+      "path": "observations/00-frozen-source-and-reuse.json",
+      "sha256": "b87c5239bdd9b52bdecb8fb4533af997d29df777a832eafb6ac9f675bd81df26"
+    },
+    {
+      "bytes": 41591,
+      "path": "observations/01-metadata-read.json",
+      "sha256": "14f93a4a6673c631ac6d2c906abd3e5bbfd8de1ec74731e2ab33a1efb82e5624"
+    },
+    {
+      "bytes": 689938,
+      "path": "observations/02-reference-and-policy-bindings.json",
+      "sha256": "68569435a0f5a0b50dcaf16290bf81dc619bb43bab83d566fd0d5f01ce80b22e"
+    }
+  ],
+  "execution": {
+    "actualOutputPathProbes": 0,
+    "admission": "Root must separately retain the exact source and peer, qualify any original outer and required Git/reference hydration, and make fresh platform/resource/owner and actual-dispatch decisions.",
+    "archiveBodyReads": 0,
+    "archiveParses": 0,
+    "collectorCalls": 0,
+    "collectorImports": 0,
+    "fixtureRuns": 0,
+    "futureGitTransferOperations": 0,
+    "networkRequests": 0,
+    "ownerOrCanonicalRootMutations": 0,
+    "processOrDeviceQueries": 0,
+    "resourceObservations": 0,
+    "status": "NOT_RUN"
+  },
+  "findingsSummary": {
+    "historicalMetadataFindingResolved": 1,
+    "newCodeCorrectionsRequestedByThisReview": 0,
+    "remainingBlockingFindings": 0
+  },
+  "historicalSource": {
+    "collectorAndPlanUnchangedInSuccessor": true,
+    "commit": "03aa8b886f4fa83816e0b6dbd0a3e6c423b20daf",
+    "fileCount": 14,
+    "manifestSHA256": "b393d855ff96afaefae8157448610c4902789b08c173fa0b62f2d7c6356c9604",
+    "successStatusWasAlreadySimdjsonSpecific": true,
+    "totalBytes": 182723
+  },
+  "limitations": [
+    "Source review does not execute or prove the authenticator, parser, cleanup or HTTP behavior on the target host.",
+    "The unobserved proposed root and redirect may cause a future bounded operation to fail, without fallback.",
+    "Full corresponding-source, source-to-binary, build/runtime, license/distribution, signature/security and product gates remain unestablished.",
+    "G0, G1 and G6 remain open; this peer establishes no native, Simulator, device or product acceptance."
+  ],
+  "newSourceHydration": "The fixed existing eight-tip Git stream is unchanged and does not automatically authorize or hydrate this distinct source tip. Root must separately bind any incremental source/reference transfer and original outer.",
+  "privateProofIndex": {
+    "bytes": 1959,
+    "fileCount": 10,
+    "path": "private/proof-index.json",
+    "rawFilesRemainPrivate": true,
+    "sha256": "a14acf3cf14473d1f8a58b7e3c8d7e9b7b490290286a00b7cb2ff14bcde250c1"
+  },
+  "publicBoundary": {
+    "rawOperationalValuesPublished": false,
+    "rawReaderAndSnapshotLocation": "Separate private reviewer evidence; not copied into the public peer bundle.",
+    "safeReportContains": "Source identities, logical Git paths, fixed public recipe URL/checksum facts, bounded review conclusions and observation digests.",
+    "scope": "No original runtime environment, PID, argv, job, signed target or private source body is promoted by this review."
+  },
+  "readerHistory": [
+    {
+      "event": "REVIEWER_ONLY_BASELINE_UNIT_LITERAL_ASSUMPTION",
+      "meaning": "An extra exact-main reverse check initially guessed the strict Pip unit label incorrectly and stopped. The complete collector inverse had already passed; this was not a source or runtime failure.",
+      "recovery": "A distinct reader derives the literal from the already saved original main and verifies exactly two filename sites plus one unit site. The original failed reader/output remain private; six small profile-specific source blobs were boundedly reread after the stop, while the original ledger remained a saved-text reuse.",
+      "targetOperation": false
+    }
+  ],
+  "recipeAndAuthority": {
+    "apiChain": "The saved request, HTTP200 response receipt, response-body content, decoded APKBUILD, authenticated-source record and lexical declarations agree with the original ledger on the same fixed aports revision and exact recipe identity. The collector's new structural authenticator matches these saved facts.",
+    "aportsRevision": "b7fade88b70c4cc7f5df2803455a4e8a077b8a90",
+    "builddir": "The pinned recipe and retained lexical record have no explicit builddir assignment. CMake build-directory arguments in unexecuted functions do not establish the archive's top-level root.",
+    "fullSevenDocumentSetChecked": true,
+    "installedSelection": {
+      "architecture": "aarch64",
+      "declaredLicense": "Apache-2.0 OR MIT",
+      "package": "simdjson",
+      "version": "5.2.0-r0"
+    },
+    "literalSubstitution": "Exactly two occurrences of the one fixed pkgver=5.2.0 are replaced in the complete original URL token. No general variable evaluator, recipe execution or branch evaluation is introduced.",
+    "originalLedgerCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "otherDeclaredChecksumInputs": 0,
+    "previouslyAcceptedLocalInputsToRecount": 0,
+    "recipe": {
+      "bytes": 1460,
+      "gitBlobID": "01a6aa2275469b5d22d8d789d36fcfd5cbda9206",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/33-simdjson-main/APKBUILD",
+      "sha256": "4843a277559184340cf09087cf2e19df0791c306edacb4c118f5aaded4e27af4"
+    },
+    "recipeEvidenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "runtimeReferences": [
+      {
+        "bytes": 613061,
+        "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+        "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+        "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+        "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b",
+        "verificationBasis": "EXACT_ALREADY_VERIFIED_SAVED_ORIGINAL_LEDGER_TEXT"
+      },
+      {
+        "bytes": 1460,
+        "gitBlobID": "01a6aa2275469b5d22d8d789d36fcfd5cbda9206",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/33-simdjson-main/APKBUILD",
+        "sha256": "4843a277559184340cf09087cf2e19df0791c306edacb4c118f5aaded4e27af4",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      },
+      {
+        "bytes": 2380,
+        "gitBlobID": "9665f5e8f796cf002154548d611ffdfb875fcd92",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/33-simdjson-main/response.body",
+        "sha256": "c84cacc6dc71856c00fbcabf07d2490cb2125d97d535f3f0f6417f136a4fb1bd",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      },
+      {
+        "bytes": 1924,
+        "gitBlobID": "21adcbaf8cb20ebe12d42230d68215bd036c6344",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/33-simdjson-main/response-receipt.json",
+        "sha256": "75c12d2eb10e0f1ca34b8255e531ef4420667d4075b21887f034846bdb0af2f3",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      },
+      {
+        "bytes": 708,
+        "gitBlobID": "79f5efb9d1bc8136b5bd7015cdc7a12c0eb64c09",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/33-simdjson-main/request.json",
+        "sha256": "2b80683f47012dd32bc45e4433c6599a9b07f6eb31a61023840a2135d51bd26b",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      },
+      {
+        "bytes": 1340,
+        "gitBlobID": "bec1ecce6d293ba03953d6acf0f4962500496203",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/33-simdjson-main/authenticated-source.json",
+        "sha256": "ddac358f2ec8169423777bb3ffba1804636f53ea884b5e7dc80a481264cac76f",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      },
+      {
+        "bytes": 5743,
+        "gitBlobID": "05fa0d111026ce8441ed36f230fb0457188ea775",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/33-simdjson-main/lexical-declarations.json",
+        "sha256": "4f2aad78722990f6c168de10aa384f5f7a703b40a8cde5e334da56cfacda03e4",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      }
+    ],
+    "sourceDeclaration": "source=\"https://github.com/simdjson/simdjson/archive/v$pkgver/simdjson-$pkgver.tar.gz\"",
+    "toolchainAndBranchScope": "The original case statement, auxiliary version variable, build/package functions, dependency declarations and subpackage expressions remain inert evidence. This source review does not evaluate them or establish a complete build-input graph.",
+    "verification": "Each reference's exact bytes, SHA256, Git blob identity, fixed commit and path agree. Six profile-specific recipe/API texts were read from pinned local Git objects; the original ledger body was reused from its already verified saved text and its Git descriptor was also bound in this source repository.",
+    "wholeChecksumUniverse": [
+      {
+        "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+        "declarationStartLine": 47,
+        "declaredSHA512": "975242f1c84484f7e1c00622ce5a917319d6fd0a021c1acb064ddde9b583d1c559b4f30cc3ce4dc91acf20d38bf224ac14f9f7b82db69c324a5948c5dde5c3a6",
+        "filename": "simdjson-5.2.0.tar.gz",
+        "filenameHintOnly": "archive_filename_hint"
+      }
+    ],
+    "wholeChecksumUniverseCount": 1
+  },
+  "resolvedProvenanceFinding": {
+    "changedPaths": [
+      "README.md",
+      "source-bindings.json",
+      "manifest.json",
+      "fixed-map-provenance-correction.json"
+    ],
+    "correction": "The direct metadata-only child names the actual source-base commit 5dcff5c1e6e59957beb0ce730124f8f101958163 and records gitBlobID separately. The exact local commit:path resolves to the same retained map bytes.",
+    "finding": "The initial source metadata labeled be03532e8bf8bc648b0de6366fd29a321b80d797 as a commit. It is the exact map's Git blob ID. The shared issue had already been identified in the Ada review and was corrected before this final simdjson review.",
+    "id": "SIMDJSON-SOURCE-MAP-001",
+    "originalPointer": "source-bindings.json /originalFixed32Map/gitCommit",
+    "qualifiedReference": {
+      "bytes": 201015,
+      "gitBlobID": "be03532e8bf8bc648b0de6366fd29a321b80d797",
+      "gitCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+      "gitObjectType": "blob",
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/fixed32-archive-mappings.json",
+      "runtimeGitDependency": false,
+      "sameByteQualifiedMapRetainedSeparately": true,
+      "selectedJSONPath": [
+        "rows",
+        26
+      ],
+      "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571",
+      "sourceBaseCommitPathQualifiedAgainstSavedBytes": true
+    },
+    "runtimeImpact": "The map is supporting metadata, not one of the seven runtime reference documents.",
+    "status": "CLOSED_AT_75614663",
+    "unchangedScope": "Every other prior file, including collector, plan, seven runtime reference descriptors, policy and code deltas, remains byte-identical. The correction preserves the original source commit and historical descriptors."
+  },
+  "reuse": {
+    "allOtherGlobalAssignmentsAndNumericCapsUnchanged": true,
+    "authenticator": "Structural fixed simdjson specialization, reviewed in full against its seven saved reference documents and one-row source/checksum universe.",
+    "baselineCollectorBytes": 37764,
+    "baselineCollectorPath": "docs/runtime/linux/py3-pip-redirect-source-20261209/collect_py3_pip_source.py",
+    "baselineCollectorSHA256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df",
+    "baselineCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+    "baselineSourcePeerSHA256": "e06d59f9fd0fbf7ddfd33e7816bf901b0cddf847763547afaa2f2136b07a87db",
+    "collect": "Only the success-status string differs from the original strict collect function. Reversing it reproduces every original collect byte; the transport, archive inspector calls, checksum, accounting, partial-evidence and failure logic are unchanged.",
+    "fixedGlobalsChanged": [
+      "REPO",
+      "PREFIX",
+      "OUTPUT",
+      "REF_PREFIX",
+      "URL",
+      "HTTP_PATH",
+      "ARCHIVE_NAME",
+      "ROOT_NAME",
+      "ORIGINAL_VERSION",
+      "APORTS_REVISION",
+      "EXPECTED_SHA512",
+      "REDIRECT_TARGETS"
+    ],
+    "fixtureEvidence": "The existing 17-method closed strict transport evidence is referenced only for unchanged logic. No new test was authored or run, and no simdjson authenticator, response, root, body, checksum, notice, cleanup-platform or custody acceptance transfers from those fixtures.",
+    "fullReverseExact": true,
+    "fullReverseTransformationCount": 15,
+    "importStatementsUnchanged": 18,
+    "inheritedPlan": "The complete original strict plan is retained byte-exact as inherited-strict-plan.json; current runtime reads use the simdjson plan.",
+    "main": "The two collector-filename string sites and one unit literal are the only main changes. Exact reverse to the saved original main passed.",
+    "ordinaryHelperDefinitionsUnchanged": 14,
+    "ordinaryHelperNames": [
+      "Refusal",
+      "require",
+      "utc",
+      "sha",
+      "git_blob",
+      "git",
+      "read_blob",
+      "digest_file",
+      "write_json",
+      "storage_observation",
+      "safe_name",
+      "safe_link",
+      "physical_tar_inventory",
+      "inspect_archive"
+    ],
+    "originalSourceOrControlsAuditReplayed": false,
+    "successStatus": "ORIGINAL_SIMDJSON_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED"
+  },
+  "reviewMode": "FROZEN_SOURCE_AND_SAVED_METADATA_ONLY",
+  "reviewedSource": {
+    "allFrozenGitAndWorktreeBytesMatched": true,
+    "cleanSourceStatusObserved": true,
+    "collector": {
+      "bytes": 38085,
+      "sha256": "aaa3688d4cc9670d4cd328799ee167680bac34111060227da6768a5535e54b4a"
+    },
+    "commit": "75614663812151d0a7681b54835ed4534276045a",
+    "fileCount": 15,
+    "files": [
+      {
+        "bytes": 4744,
+        "gitBlobID": "e25ba2e0fa99ae55f3fa38e187a284634109143c",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdjson-gcp-source-20261209/README.md",
+        "sha256": "3450cec33ec9f0d7de5dd4e978e979fcda5c88cf0ee700a5aa3f61aad5a6fa0d"
+      },
+      {
+        "bytes": 9525,
+        "gitBlobID": "60a74e717205c6571f63224f39b6e2ea0ee1d6bc",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdjson-gcp-source-20261209/authenticator-delta.patch",
+        "sha256": "f164988d763fa367811e4278c871d3104206d41f39e0d5a3e6339ccb2b1ab9e9"
+      },
+      {
+        "bytes": 38085,
+        "gitBlobID": "103e462712e69939c65f8f9a3fe4096dd53d110d",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdjson-gcp-source-20261209/collect_simdjson_source.py",
+        "sha256": "aaa3688d4cc9670d4cd328799ee167680bac34111060227da6768a5535e54b4a"
+      },
+      {
+        "bytes": 13709,
+        "gitBlobID": "4dec414ac6429585e463ae5a597eac62365a5795",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdjson-gcp-source-20261209/collector-delta.patch",
+        "sha256": "14cbba811501469e543c71a5c9f78dd50bedf45a79e532c09b3b5b84e740b92e"
+      },
+      {
+        "bytes": 2740,
+        "gitBlobID": "35efa9b831e50329d810838390f52bc0c64fea2b",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdjson-gcp-source-20261209/controlled-fixture-reuse.json",
+        "sha256": "88fbe21aaa02d53f303762733c42018f790dc53374338582ec9b5cdb236af9db"
+      },
+      {
+        "bytes": 2308,
+        "gitBlobID": "b99258468bca0b11e0b82e45dc8a2ce2a253593b",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdjson-gcp-source-20261209/fixed-map-provenance-correction.json",
+        "sha256": "e345d042f910f2bec0109587ff9a3ab1b1e9263c584ae192a984356ffb56e79b"
+      },
+      {
+        "bytes": 2560,
+        "gitBlobID": "f312236aceb1a6954c3929f931aeee35bbdd1830",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdjson-gcp-source-20261209/fixed-source-policy.json",
+        "sha256": "98eda04f32429aee9f10bf7b25d3d08e55075b63546a6ebe11754eb420a5399e"
+      },
+      {
+        "bytes": 5247,
+        "gitBlobID": "ec0c7d9c43b2276dce5662d789c41bdab61c6604",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdjson-gcp-source-20261209/historical-metadata.json",
+        "sha256": "d9b4caf6f08f78663363b14e7f99b65579e4c5ec2ad05ba7704f5ffe09f99e85"
+      },
+      {
+        "bytes": 15426,
+        "gitBlobID": "062fc065610d57899b672698883852467ad14603",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdjson-gcp-source-20261209/inherited-strict-plan.json",
+        "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+      },
+      {
+        "bytes": 2463,
+        "gitBlobID": "76f29bb8f915c3e65090981a18ecea49deaaf8be",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdjson-gcp-source-20261209/manifest.json",
+        "sha256": "2ab51bb2265d0d0f2474d368f994eb5eadc156bfc4db4593845e2e9a7ea3aa77"
+      },
+      {
+        "bytes": 8109,
+        "gitBlobID": "96e95bd681b66cfb344d355b6c85fd3c51daecf8",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdjson-gcp-source-20261209/plan.json",
+        "sha256": "f1b1424c41be777de1dddcab0d0c657c9a277db0b2fa720e3352443c7136933f"
+      },
+      {
+        "bytes": 2732,
+        "gitBlobID": "a910c46cb3496b288638b5517037d3066c8a3bd2",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdjson-gcp-source-20261209/reference-bindings.json",
+        "sha256": "05cd08223d91c070c9c995a25b5586afe8a1159e7a41d243fa4786771cc26bfc"
+      },
+      {
+        "bytes": 5638,
+        "gitBlobID": "aee8f81d7995408d58ef7052099ed1c03e9f7cd9",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdjson-gcp-source-20261209/source-bindings.json",
+        "sha256": "1acd4f9d351c74357b8d04fbaef2665c1910fa206eb376eee3cb47bf4682b2b2"
+      },
+      {
+        "bytes": 68814,
+        "gitBlobID": "772ccddf9ed9003b3acf0a69025e44863ad47405",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdjson-gcp-source-20261209/source-reuse-analysis.json",
+        "sha256": "628e7b23c4e98e873a0ae86310e51049782543748e7b07417ef0903f916907de"
+      },
+      {
+        "bytes": 4146,
+        "gitBlobID": "c5fde961f982f4afebdc352793c6720e268febb3",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdjson-gcp-source-20261209/source-scope.json",
+        "sha256": "f9d022079dc5cf270d33914f051b68a772a6a708e5ad8403b249348657f9468e"
+      }
+    ],
+    "manifest": {
+      "bytes": 2463,
+      "sha256": "2ab51bb2265d0d0f2474d368f994eb5eadc156bfc4db4593845e2e9a7ea3aa77"
+    },
+    "originalBase": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "parent": "03aa8b886f4fa83816e0b6dbd0a3e6c423b20daf",
+    "plan": {
+      "bytes": 8109,
+      "sha256": "f1b1424c41be777de1dddcab0d0c657c9a277db0b2fa720e3352443c7136933f"
+    },
+    "prefix": "docs/runtime/linux/simdjson-gcp-source-20261209",
+    "totalBytes": 186246
+  },
+  "reviewer": "upstream_gate",
+  "runtimeInputBindings": {
+    "actualNestedPlanPaths": [
+      [
+        "referenceBindingsSHA256"
+      ],
+      [
+        "url"
+      ],
+      [
+        "expectedSHA512"
+      ],
+      [
+        "outputDirectory"
+      ],
+      [
+        "redirectPolicy",
+        "initialURL"
+      ],
+      [
+        "redirectPolicy",
+        "allowedRedirectStatus"
+      ],
+      [
+        "redirectPolicy",
+        "maximumGETAttempts"
+      ],
+      [
+        "redirectPolicy",
+        "maximumRedirects"
+      ],
+      [
+        "redirectPolicy",
+        "maximumLocationBytes"
+      ],
+      [
+        "redirectPolicy",
+        "sharedTransportSeconds"
+      ],
+      [
+        "redirectPolicy",
+        "allowedNextLocations"
+      ],
+      [
+        "redirectPolicy"
+      ]
+    ],
+    "actualTopLevelPlanKeys": [
+      "expectedSHA512",
+      "outputDirectory",
+      "redirectPolicy",
+      "referenceBindingsSHA256",
+      "url"
+    ],
+    "collectorPlanAndReferenceDigestBindingsPass": true,
+    "currentPlanRequiredFieldsAllPresent": true,
+    "files": [
+      "collect_simdjson_source.py",
+      "plan.json",
+      "reference-bindings.json"
+    ],
+    "supportingPolicy": "fixed-source-policy.json exactly equals the embedded redirectPolicy. All operative policy fields checked by main match the collector's fixed constants. This support file is not a separate fourth runtime read."
+  },
+  "schema": "SIMDJSON_GCP_SOURCE_INDEPENDENT_REVIEW_V1",
+  "sourcePolicy": {
+    "archiveFormatObserved": false,
+    "archiveRootObserved": false,
+    "compressedSizeObserved": false,
+    "exactProposedRedirect": "https://codeload.github.com/simdjson/simdjson/tar.gz/refs/tags/v5.2.0",
+    "expandedSizeObserved": false,
+    "expectedRecipeSHA512": "975242f1c84484f7e1c00622ce5a917319d6fd0a021c1acb064ddde9b583d1c559b4f30cc3ce4dc91acf20d38bf224ac14f9f7b82db69c324a5948c5dde5c3a6",
+    "identityGate": "The exact original recipe SHA512 must match before the unchanged archive inspector runs. A different root or any other inspection bound fails without alternate-artifact, root-discovery or parser fallback.",
+    "noticesObserved": false,
+    "originalMappingPreserved": "The historical fixed32 single-request/no-follow descriptor remains historical. This distinct source proposal explicitly describes its strict two-attempt transport policy and grants no operation.",
+    "originalURL": "https://github.com/simdjson/simdjson/archive/v5.2.0/simdjson-5.2.0.tar.gz",
+    "policyMeaning": "The same-tag redirect and root are explicit fail-closed source policy candidates. Neither a filename convention nor this source review establishes an observed Location, remote immutable commit, archive layout or body identity.",
+    "proposedArchiveRoot": "simdjson-5.2.0",
+    "redirectObserved": false,
+    "transport": "The original declared URL is requested first. Only one newly returned exact HTTP302 Location matching the fixed same-repository/tag target can authorize the second GET. The inherited transport rejects other targets and a second redirect, uses one shared 120-second budget and has zero retries."
+  }
+}

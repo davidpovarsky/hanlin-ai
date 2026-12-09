@@ -1,0 +1,86 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualImportsOrTestsOrRequests": 0,
+  "alreadyAcceptedLocalInputsNotRecounted": [],
+  "aportsRevision": "b7fade88b70c4cc7f5df2803455a4e8a077b8a90",
+  "archiveFilename": "simdjson-5.2.0.tar.gz",
+  "archiveFormat": "UNOBSERVED; gzip is a filename hint only",
+  "distributionAllowed": false,
+  "exactRedirectCandidate": "https://codeload.github.com/simdjson/simdjson/tar.gz/refs/tags/v5.2.0",
+  "fixedOriginalURL": "https://github.com/simdjson/simdjson/archive/v5.2.0/simdjson-5.2.0.tar.gz",
+  "installedPackagesInOriginalLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "Apache-2.0 OR MIT",
+      "name": "simdjson",
+      "version": "5.2.0-r0"
+    }
+  ],
+  "literalVersionDeclaration": "pkgver=5.2.0",
+  "literalVersionOccurrencesReplaced": 2,
+  "newBehaviorRequiringIndependentSourceReview": [
+    "Exact simdjson package/API/recipe/one-checksum specialization",
+    "Absence of explicit builddir bound to one fixed unobserved root policy",
+    "One exact unobserved same-repository/tag redirect candidate",
+    "New GCP source/path/unit and success-status identity bindings"
+  ],
+  "newTestsForUnchangedTransport": false,
+  "noticeAndLicenseScope": {
+    "declaredLicenseExpression": "Apache-2.0 OR MIT",
+    "licenseClearance": false,
+    "noticeEnumeration": "Unchanged original inspector and limits only; no expected notice filename or completeness assertion.",
+    "originalNoticeMembers": "UNOBSERVED"
+  },
+  "originPackage": "simdjson",
+  "productAcceptance": false,
+  "recipe": {
+    "bytes": 1460,
+    "gitBlobID": "01a6aa2275469b5d22d8d789d36fcfd5cbda9206",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/33-simdjson-main/APKBUILD",
+    "sha256": "4843a277559184340cf09087cf2e19df0791c306edacb4c118f5aaded4e27af4"
+  },
+  "recipeAuthentication": {
+    "bytes": 1340,
+    "gitBlobID": "bec1ecce6d293ba03953d6acf0f4962500496203",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/33-simdjson-main/authenticated-source.json",
+    "sha256": "ddac358f2ec8169423777bb3ffba1804636f53ea884b5e7dc80a481264cac76f"
+  },
+  "recipeBuildAndToolchainDeclarationsRemainUnexecuted": true,
+  "redirectCandidateObserved": false,
+  "remoteImmutableCommitVerified": false,
+  "rootPolicy": {
+    "failClosedEnforcement": "The fixed authenticator requires the pinned recipe to have no explicit builddir and binds ROOT_NAME to simdjson-5.2.0. The unchanged original archive inspector must reject any other top-level root.",
+    "meaning": "Fixed source-policy hypothesis from the simdjson repository name and v5.2.0 tag/version naming convention. No generic evaluator or root discovery is introduced.",
+    "observed": false,
+    "proposedCandidate": "simdjson-5.2.0",
+    "recipeExplicitBuilddir": null,
+    "savedFixed32Candidate": null
+  },
+  "runtimeEngineParserDownloaderAdded": false,
+  "schema": 1,
+  "selectedRowKey": {
+    "declaredSHA512": "975242f1c84484f7e1c00622ce5a917319d6fd0a021c1acb064ddde9b583d1c559b4f30cc3ce4dc91acf20d38bf224ac14f9f7b82db69c324a5948c5dde5c3a6",
+    "filename": "simdjson-5.2.0.tar.gz",
+    "originPackage": "simdjson"
+  },
+  "shellEvaluation": false,
+  "sourceCorrespondence": "UNOBSERVED",
+  "sourceSizes": "UNKNOWN",
+  "status": "FIXED_METADATA_QUALIFICATION_SOURCE_ONLY",
+  "successfulReceiptStatus": "ORIGINAL_SIMDJSON_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+  "wholeChecksumUniverse": [
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 47,
+      "declaredSHA512": "975242f1c84484f7e1c00622ce5a917319d6fd0a021c1acb064ddde9b583d1c559b4f30cc3ce4dc91acf20d38bf224ac14f9f7b82db69c324a5948c5dde5c3a6",
+      "filename": "simdjson-5.2.0.tar.gz",
+      "filenameHintOnly": "archive_filename_hint"
+    }
+  ],
+  "wholeChecksumUniverseCount": 1,
+  "wholeRawInitialSourceDeclaration": "source=\"https://github.com/simdjson/simdjson/archive/v$pkgver/simdjson-$pkgver.tar.gz\""
+}
