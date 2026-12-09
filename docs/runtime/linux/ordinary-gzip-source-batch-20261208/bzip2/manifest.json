@@ -1,0 +1,39 @@
+{
+  "actualSourceCollection": "NOT_RUN",
+  "fileCount": 6,
+  "files": [
+    {
+      "bytes": 30070,
+      "path": "collect_source.py",
+      "sha256": "daff528a9abec2d286aef21b8d3c8296407e437c4d8a987af743fab8a9198852"
+    },
+    {
+      "bytes": 12812,
+      "path": "collector-delta.patch",
+      "sha256": "b1250d0ebac78321443c184a73b65e2af3d65319c7b315c3bb8657b133a045f5"
+    },
+    {
+      "bytes": 8166,
+      "path": "plan.json",
+      "sha256": "2df31441a2f594f0d441ed3fa31d802e20078b1e937235d0115eea2be2365171"
+    },
+    {
+      "bytes": 2749,
+      "path": "reference-bindings.json",
+      "sha256": "1ca7c00933712b941d3057ca42a1d9233b2892504b907002f441239362fd5ee0"
+    },
+    {
+      "bytes": 3752,
+      "path": "reuse-analysis.json",
+      "sha256": "71ee14b7d2fe19fefc37099d2f530e9a9d5109dee3b294b6905e870a2360b3cd"
+    },
+    {
+      "bytes": 5096,
+      "path": "source-scope.json",
+      "sha256": "e8ab2b9d506ae4e2c3c80243df75192516ccc8413747aac9c44f266496e5652a"
+    }
+  ],
+  "schema": 1,
+  "scope": "Fixed source-only profile; excludes this manifest.",
+  "totalBytes": 62645
+}

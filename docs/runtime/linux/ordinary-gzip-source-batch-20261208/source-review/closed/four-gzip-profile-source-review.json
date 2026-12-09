@@ -1,0 +1,448 @@
+{
+  "schema": 1,
+  "createdUTC": "2026-12-08T23:59:56.064709+00:00",
+  "reviewer": "/root/quality_upstream",
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "status": "SOURCE_REVIEW_QUALIFIED_FOR_ROOT_CONTROLLED_FIXED_SERIAL_CUSTODY_ATTEMPTS",
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS_IN_FOUR_EXACT_FROZEN_PROFILES",
+  "sourceCommit": "8ed5f6372fe27d7bb2a133411232e8a371f5e5a0",
+  "sourcePrefix": "docs/runtime/linux/ordinary-gzip-source-batch-20261208",
+  "sourceWorktree": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+  "sourceManifest": {
+    "path": "manifest.json",
+    "bytes": 5311,
+    "sha256": "06685a7e444f4bd45001c4c553360053b90e44e5472a425d28d9efabb699aa0a",
+    "gitBlob": "c9a4a19ee51b0691b75450563dffac616dd084f6"
+  },
+  "batchPlan": {
+    "path": "batch-plan.json",
+    "bytes": 14485,
+    "sha256": "b6eb4d0fbc614e52240a4d7dcaad2c51884199eec7a1c3fe4215e2a609179750",
+    "gitBlob": "36bea37a4ff481a6e1a00ee71c0b3829148ceefd"
+  },
+  "scope": "Independent source-only review of four ordinary original-source custody profiles. Exact frozen Git/text metadata, static AST and source-diff review only. Does not authorize execution or claim source/artifact acquisition.",
+  "baseline": {
+    "sourceCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+    "sourceSHA256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70",
+    "reviewSHA256": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a",
+    "newUnchangedParserAnalysis": false
+  },
+  "sourceCustody": {
+    "files": 33,
+    "bytes": 317413,
+    "allFrozenAndWorkingScopedBytesMatch": true,
+    "rootManifestPayloads": 32,
+    "rootManifestPayloadBytes": 312102
+  },
+  "profiles": [
+    {
+      "profile": "libidn2",
+      "position": 1,
+      "collector": {
+        "bytes": 29775,
+        "sha256": "9b478f0b79ad382f7dec1573b414835ad87757686e585e344401b70ca9987a19"
+      },
+      "plan": {
+        "bytes": 8041,
+        "sha256": "ab7d61a65cb7afd6bf022f94c8965c4e9285ca7fb674f6ea3dffb4794def4ded"
+      },
+      "recipe": {
+        "bytes": 1132,
+        "sha256": "b10c820249ffdf9eea4864bee27618a56163a297f06708362203d553de54a34a",
+        "gitBlob": "f83f454aa58d2c05fefb0b55f6fe65d5a6765b45"
+      },
+      "aportsRevision": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+          "name": "libidn2",
+          "version": "2.3.8-r0"
+        }
+      ],
+      "archive": "libidn2-2.3.8.tar.gz",
+      "url": "https://ftp.gnu.org/gnu/libidn/libidn2-2.3.8.tar.gz",
+      "SHA512": "4d8427c0f115268132f7544e80a808c883ab1406338f6c529b1a586b016d57aedb0857f66166eb8d9f37d70efc9dccf907b673b43b17bcf258c8797db1e829ce",
+      "archiveVersion": "2.3.8",
+      "expectedRootConstraint": "libidn2-2.3.8",
+      "referenceDocuments": 7,
+      "allReferenceIdentitiesAndBindingsPassed": true,
+      "literalChecksumRows": 1,
+      "excludedOtherInputs": 0,
+      "unchangedWholeHelperDefinitions": 14,
+      "changedDefinitions": [
+        "authenticate_references",
+        "collect",
+        "main"
+      ],
+      "changedAssignments": [
+        "APORTS_REVISION",
+        "ARCHIVE_NAME",
+        "EXPECTED_SHA512",
+        "HTTP_PATH",
+        "ORIGINAL_VERSION",
+        "OUTPUT",
+        "PREFIX",
+        "REF_PREFIX",
+        "ROOT_NAME",
+        "URL"
+      ],
+      "boundsEqualReviewedBaseline": true,
+      "perProfileManifestPass": true,
+      "outputDirectory": "/Users/m1/builds/hanlin-linux-libidn2-source-ff770f81-r1",
+      "collection": "NOT_RUN"
+    },
+    {
+      "profile": "mpdecimal",
+      "position": 2,
+      "collector": {
+        "bytes": 29895,
+        "sha256": "7f8fc17ca5390e2c9cfb5ed31ca1d39a34b8d461e762077cb61309f16472dd8d"
+      },
+      "plan": {
+        "bytes": 8124,
+        "sha256": "eb06b67da65b3ae113c707ac68b9fba5fd7787c74c6e8de78a32af9f7b359e65"
+      },
+      "recipe": {
+        "bytes": 947,
+        "sha256": "3838e02aad7a5984e8c1296c3741ac4f82e643d24bbc1aade02288b600d62bb7",
+        "gitBlob": "b6ccc73cf45463586ec9e1cd63352f50886de1fc"
+      },
+      "aportsRevision": "c0519b85456e9b838e3142e1d233aab0b433b476",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "BSD-2-Clause",
+          "name": "mpdecimal",
+          "version": "4.0.1-r0"
+        }
+      ],
+      "archive": "mpdecimal-4.0.1.tar.gz",
+      "url": "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-4.0.1.tar.gz",
+      "SHA512": "431fa8ab90d6b8cdecc38b1618fd89d040185dec3c1150203e20f40f10a16160058f6b8abddd000f6ecb74f4dc42d9fef8111444f1496ab34c34f6b814ed32b7",
+      "archiveVersion": "4.0.1",
+      "expectedRootConstraint": "mpdecimal-4.0.1",
+      "referenceDocuments": 7,
+      "allReferenceIdentitiesAndBindingsPassed": true,
+      "literalChecksumRows": 1,
+      "excludedOtherInputs": 0,
+      "unchangedWholeHelperDefinitions": 14,
+      "changedDefinitions": [
+        "authenticate_references",
+        "collect",
+        "main"
+      ],
+      "changedAssignments": [
+        "APORTS_REVISION",
+        "ARCHIVE_NAME",
+        "EXPECTED_SHA512",
+        "HTTP_PATH",
+        "ORIGINAL_VERSION",
+        "OUTPUT",
+        "PREFIX",
+        "REF_PREFIX",
+        "ROOT_NAME",
+        "URL"
+      ],
+      "boundsEqualReviewedBaseline": true,
+      "perProfileManifestPass": true,
+      "outputDirectory": "/Users/m1/builds/hanlin-linux-mpdecimal-source-ff770f81-r1",
+      "collection": "NOT_RUN"
+    },
+    {
+      "profile": "bzip2",
+      "position": 3,
+      "collector": {
+        "bytes": 30070,
+        "sha256": "daff528a9abec2d286aef21b8d3c8296407e437c4d8a987af743fab8a9198852"
+      },
+      "plan": {
+        "bytes": 8166,
+        "sha256": "2df31441a2f594f0d441ed3fa31d802e20078b1e937235d0115eea2be2365171"
+      },
+      "recipe": {
+        "bytes": 2540,
+        "sha256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2",
+        "gitBlob": "6e5ba04a7413a8b300d0c40d3528496181c219b6"
+      },
+      "aportsRevision": "33283848034c9885d984c8e8697c645c57324938",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "bzip2-1.0.6",
+          "name": "libbz2",
+          "version": "1.0.8-r6"
+        }
+      ],
+      "archive": "bzip2-1.0.8.tar.gz",
+      "url": "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz",
+      "SHA512": "083f5e675d73f3233c7930ebe20425a533feedeaaa9d8cc86831312a6581cefbe6ed0d08d2fa89be81082f2a5abdabca8b3c080bf97218a1bd59dc118a30b9f3",
+      "archiveVersion": "1.0.8",
+      "expectedRootConstraint": "bzip2-1.0.8",
+      "referenceDocuments": 7,
+      "allReferenceIdentitiesAndBindingsPassed": true,
+      "literalChecksumRows": 7,
+      "excludedOtherInputs": 6,
+      "unchangedWholeHelperDefinitions": 14,
+      "changedDefinitions": [
+        "authenticate_references",
+        "collect",
+        "main"
+      ],
+      "changedAssignments": [
+        "APORTS_REVISION",
+        "ARCHIVE_NAME",
+        "EXPECTED_SHA512",
+        "HTTP_PATH",
+        "ORIGINAL_VERSION",
+        "OUTPUT",
+        "PREFIX",
+        "REF_PREFIX",
+        "ROOT_NAME",
+        "URL"
+      ],
+      "boundsEqualReviewedBaseline": true,
+      "perProfileManifestPass": true,
+      "outputDirectory": "/Users/m1/builds/hanlin-linux-bzip2-source-ff770f81-r1",
+      "collection": "NOT_RUN"
+    },
+    {
+      "profile": "ncurses",
+      "position": 4,
+      "collector": {
+        "bytes": 30476,
+        "sha256": "c2a01cb0906d3874dbe595ad7d6954d2f23ff7c37ddbf2aaa7fc3f72ab2ae534"
+      },
+      "plan": {
+        "bytes": 8661,
+        "sha256": "06f55c30935f74738d9131768a1e6c8fd5dfb240a7573f3859f9d59f21e3de8f"
+      },
+      "recipe": {
+        "bytes": 4624,
+        "sha256": "e1b6ab22668312d3c41b55155a581e52590a6dece0cef5d823cdabfaf114e022",
+        "gitBlob": "22040a534041560838810d4cc04f37d09e280666"
+      },
+      "aportsRevision": "ab3642382454a22a21319ef99ee271d18233b069",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "X11",
+          "name": "libncursesw",
+          "version": "6.6_p20261114-r0"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "X11",
+          "name": "libpanelw",
+          "version": "6.6_p20261114-r0"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "X11",
+          "name": "ncurses-terminfo-base",
+          "version": "6.6_p20261114-r0"
+        }
+      ],
+      "archive": "ncurses-6.6-20261114.tgz",
+      "url": "https://invisible-mirror.net/archives/ncurses/current/ncurses-6.6-20261114.tgz",
+      "SHA512": "5bb8693961b049a3287d7b422f2021e6b754356507d024a7efd638b7ff46009551cc0d29bb5dcabb87cdd5521d44be9acdef99a0cd616358d3ce82561fa78cd8",
+      "archiveVersion": "6.6-20261114",
+      "expectedRootConstraint": "ncurses-6.6-20261114",
+      "referenceDocuments": 7,
+      "allReferenceIdentitiesAndBindingsPassed": true,
+      "literalChecksumRows": 2,
+      "excludedOtherInputs": 1,
+      "unchangedWholeHelperDefinitions": 14,
+      "changedDefinitions": [
+        "authenticate_references",
+        "collect",
+        "main"
+      ],
+      "changedAssignments": [
+        "APORTS_REVISION",
+        "ARCHIVE_NAME",
+        "EXPECTED_SHA512",
+        "HTTP_PATH",
+        "ORIGINAL_VERSION",
+        "OUTPUT",
+        "PREFIX",
+        "REF_PREFIX",
+        "ROOT_NAME",
+        "URL"
+      ],
+      "boundsEqualReviewedBaseline": true,
+      "perProfileManifestPass": true,
+      "outputDirectory": "/Users/m1/builds/hanlin-linux-ncurses-source-ff770f81-r1",
+      "collection": "NOT_RUN"
+    }
+  ],
+  "reviewDecisions": [
+    {
+      "area": "Original collector reuse",
+      "finding": "All14 original helper/class definitions are independently text- and AST-identical for all four profiles, including full gzip/tar, link/path, inventory/notice and storage helpers. Only authenticate_references, collect and main differ; collect differences are fixed endpoint/status strings, main differences unit/controller filename. The ten changed assignments are fixed source/ref/version/URL/output identities; remaining top-level AST and assignments match the reviewed UNIT7 baseline. The unchanged parser was not re-reviewed or executed."
+    },
+    {
+      "area": "Exact original provenance",
+      "finding": "Each seven-document set matches its recorded Git blob, SHA256 and byte size. The shared ledger was read once through a per-reader cache. Retained official GitLab ref/commit/path/base64/content-SHA/Git-blob/size and the existing response/request/authentication receipts agree with the exact recipe and its ledger entry. These are retained-record checks, not new network or signature verification."
+    },
+    {
+      "area": "Literal recipe/source mapping",
+      "finding": "libidn2, mpdecimal and bzip2 use the one exact retained literal pkgver. ncurses uses its explicit _pkgver=${pkgver/_p/-} statement and original builddir to map6.6_p20261114 to6.6-20261114. No shell, recipe function, patch or append loop is evaluated. All11 literal SHA512 rows match the retained recipes/ledger; only four archive rows are selected and seven other inputs remain excluded."
+    },
+    {
+      "area": "Installed identity scope",
+      "finding": "The four origin groups bind six exact installed package records: libidn2, mpdecimal, libbz2 and the three listed ncurses packages. The bzip2 source-origin/installed libbz2 name distinction and ncurses installed/archive version distinction are explicit. Declared license strings and aarch64 values are inherited metadata, not independently established linkage or legal findings."
+    },
+    {
+      "area": "Fail-closed input admission",
+      "finding": "Source explicitly rejects a changed/missing/duplicate fixed reference set, mismatching commit/path/API/base64/hash/blob/size, wrong installed set/version, ambiguous literal declarations, altered source statement or checksum-table boundary before the one request. Missing or changed actual archive bytes later fail the unchanged recipe SHA512/format/member/cap gates; unknown expected root and archive dimensions remain proposed constraints."
+    },
+    {
+      "area": "Limits and original transport",
+      "finding": "All plan bounds equal the independently accepted UNIT7 bounds and unchanged source constants/control paths: one direct TLS request, no redirects/retries/alternates;8MiB compressed,64MiB expanded,96MiB owned;10,000 physical/logical members; bounded inventory/notices;120s request,570s work+30s closeout within600s outer. Full unchanged helper/transport code is reused, not replaced."
+    },
+    {
+      "area": "Serial policy and ownership",
+      "finding": "The plan fixes libidn2→mpdecimal→bzip2→ncurses with four distinct output and outer paths, no automatic continuation/replay, stop on first nonaccepting outcome, and469762048B(448MiB) initial reservation. This policy is root-owned and not implemented by a new scheduler; exact original outer adaptations, their review binding and live clean-head/capacity guards remain root responsibilities. Review makes no claim those future operations have run."
+    },
+    {
+      "area": "Immutable evidence and coverage",
+      "finding": "All33 scoped working files match the exact8ed5 Git snapshot; root32-payload and four6-payload manifests match. Owner’s later18d1247 freshness-only successor is not used as source identity. Four future successes could add at most four rows; current actual delta remains0 at93/266. Existing UNIT7 and prior results remain unchanged."
+    }
+  ],
+  "fixedBatchPolicy": {
+    "order": [
+      "libidn2",
+      "mpdecimal",
+      "bzip2",
+      "ncurses"
+    ],
+    "serialOnly": true,
+    "stopFirstNonaccepting": true,
+    "maximumRequests": 4,
+    "retries": 0,
+    "fourDistinctOutputs": true,
+    "fourDistinctOuterPaths": true,
+    "ownedEnvelopeTotalBytes": 402653184,
+    "initialStorageReservationBytes": 469762048,
+    "sumPotentialOuterDeadlinesSeconds": 2400,
+    "enforcement": "Root-owned original outer, not a newly implemented scheduler or an executed batch; new exact outer bindings still belong to root",
+    "collection": "NOT_RUN"
+  },
+  "scopeLimits": {
+    "installedPackagesBound": 6,
+    "literalChecksumRowsAcrossFourOrigins": 11,
+    "requestedArchiveRows": 4,
+    "excludedRows": 7,
+    "coverageCurrent": 93,
+    "coverageDenominator": 266,
+    "coverageActualDelta": 0,
+    "archiveSizesOrFormatsMeasured": false,
+    "completeCorrespondingSource": false,
+    "noticeInventoryComplete": false,
+    "signatureVerification": false,
+    "securityClearance": false,
+    "licenseClearance": false,
+    "G0Approved": false,
+    "productAcceptance": false,
+    "distributionAllowed": false
+  },
+  "findings": [],
+  "executionAuthorizedByThisReview": false,
+  "actualCollection": "NOT_RUN",
+  "futureOriginalOuter": "Not reviewed or executed by this source review; root separately controls exact identity-bound outer reuse.",
+  "preparedAuthoringHelper": "prepare_profiles.py is a hash-bound preparation artifact, not a future collection entry point; not imported or executed by reviewer.",
+  "reviewActivities": {
+    "staticSourceOrMetadataReads": true,
+    "collectorImports": 0,
+    "collectorExecutions": 0,
+    "HTTPRequests": 0,
+    "archiveReadsOrParses": 0,
+    "signatureVerifications": 0,
+    "testsOrBehavioralControls": 0,
+    "nativeOrDeviceOperations": 0,
+    "jobQueries": 0,
+    "sourceMutations": 0,
+    "newExternalDownloads": 0
+  },
+  "remainingLimitations": [
+    "Actual archive sizes, contents, roots, notice candidates and SHA256 are unknown until a separately authorized bounded operation succeeds. A format/cap/refusal may end the fixed sequence without replacement.",
+    "Recipe SHA512 authenticates bytes relative to already retained official Alpine recipe metadata; no new upstream release signature or source Git identity is claimed.",
+    "The seven other checksum inputs, build/toolchain/transitive obligations, complete corresponding source and complete notices remain unresolved.",
+    "No G0, licensing, security, distribution, product, Simulator or native acceptance is granted.",
+    "Frozen full-recipe text includes build/control-flow declarations as evidence only; no such code was evaluated."
+  ],
+  "readerCustody": {
+    "schema": 1,
+    "scope": "Review-reader custody only; no change to reviewed source or its proposed execution",
+    "observations": [
+      {
+        "kind": "local display truncation",
+        "detail": "An earlier local display of already saved top-level metadata exceeded model output context. The saved original observation remained intact; subsequent bounded saved-file reads supplied the complete README and batch plan."
+      },
+      {
+        "kind": "remote static-read transport truncation",
+        "path": "frozen-source-reuse-and-plans.json",
+        "detail": "The read-only source AST/text inspection completed with returncode0, but Sentinel marked response_truncated:true, original_bytes146085/delivered_bytes124596. JSON parsing failed on the incomplete delivered output; original output and metadata remain unchanged."
+      },
+      {
+        "kind": "bounded recovery",
+        "detail": "Complete individual JSON profile objects for libidn2, mpdecimal and ncurses were recovered from intact segments using JSONDecoder.raw_decode; the malformed bzip2 object was rejected and its exact frozen metadata alone reread in a bounded response. No source import, collector, request, archive or test execution occurred."
+      },
+      {
+        "kind": "derived diff display",
+        "detail": "Function snippets omit a terminal newline, so their generated human-display diffs join final deleted/added lines. These are static display artifacts, not modifications to frozen original collector-delta.patch bytes, which remain bound by the source manifests."
+      }
+    ],
+    "missingBytesInvented": false,
+    "failedReadersCountedAsEvidence": false,
+    "originalFailureBytesPreserved": true
+  },
+  "evidence": [
+    {
+      "path": "../four-gzip-source-observations/bzip2-recovered-source-and-plan.json",
+      "bytes": 42236,
+      "sha256": "368a9cc128b0de7ef9f8f63aa5043e77ff0cbcdc50e186ab68b09f8c2ea0d0cc"
+    },
+    {
+      "path": "../four-gzip-source-observations/derived-complete-profiles.json",
+      "bytes": 170708,
+      "sha256": "5a03865165d17503b0acad31958d71d5375c2bed99014930dcbeabc452008835"
+    },
+    {
+      "path": "../four-gzip-source-observations/derived-review-bindings.json",
+      "bytes": 10150,
+      "sha256": "ba88986e4105205c2ba795a74ea2bbd3f33295f5e3589f03c92929ba5fc49fd9"
+    },
+    {
+      "path": "../four-gzip-source-observations/exact-retained-reference-bindings.json",
+      "bytes": 66385,
+      "sha256": "eda5845c6be65b018bf899f8e179e1fb62ac7a7ee5e76c4efec530196d5abb74"
+    },
+    {
+      "path": "../four-gzip-source-observations/frozen-inventory-and-batch-plan.json",
+      "bytes": 41937,
+      "sha256": "87e86edbab02a8785f30c4f3611ec6ea5798d3eac708ae88cb7fe1aded784aa3"
+    },
+    {
+      "path": "../four-gzip-source-observations/frozen-source-reuse-and-plans.json",
+      "bytes": 128193,
+      "sha256": "e366806086128aaff237e336aa55b67ddae5ab90a932fac6bec3a31956830703"
+    },
+    {
+      "path": "../four-gzip-source-observations/partial-transport-recovery.json",
+      "bytes": 126751,
+      "sha256": "dc06f6affe8a4265c71ef20cf7f9a9539e9c10eb4e8ec525324198948a595386"
+    },
+    {
+      "path": "../four-gzip-source-observations/review-derivation.py",
+      "bytes": 9301,
+      "sha256": "387b9e4c5d9e01d0b898d996ea1267165137dbcc11e638e81faa15e83b64374a"
+    },
+    {
+      "path": "../four-gzip-source-observations/review-reader-disposition.json",
+      "bytes": 1667,
+      "sha256": "bfc661fd8ff7c484a55a76cb356cc1ad695cd8719cf0f65cd50d3e46fd21feb2"
+    }
+  ]
+}

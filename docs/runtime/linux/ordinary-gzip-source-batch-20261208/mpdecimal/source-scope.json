@@ -1,0 +1,56 @@
+{
+  "aportsRevision": "c0519b85456e9b838e3142e1d233aab0b433b476",
+  "archiveDeclaration": {
+    "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+    "declarationStartLine": 32,
+    "declaredSHA512": "431fa8ab90d6b8cdecc38b1618fd89d040185dec3c1150203e20f40f10a16160058f6b8abddd000f6ecb74f4dc42d9fef8111444f1496ab34c34f6b814ed32b7",
+    "filename": "mpdecimal-4.0.1.tar.gz",
+    "filenameHintOnly": "archive_filename_hint"
+  },
+  "completeCorrespondingSource": false,
+  "conditionalRecipeScopeEvaluated": false,
+  "exactRecipe": {
+    "bytes": 947,
+    "gitBlobID": "b6ccc73cf45463586ec9e1cd63352f50886de1fc",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/21-mpdecimal-main/APKBUILD",
+    "sha256": "3838e02aad7a5984e8c1296c3741ac4f82e643d24bbc1aade02288b600d62bb7"
+  },
+  "expectedRootDirectoryIsAdmissionConstraintNotObservation": "mpdecimal-4.0.1",
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "BSD-2-Clause",
+      "name": "mpdecimal",
+      "version": "4.0.1-r0"
+    }
+  ],
+  "limits": [
+    "Literal checksum-row coverage does not prove selected build inputs or complete corresponding source.",
+    "All other declared local inputs, build/toolchain/transitive dependencies and complete notice obligations remain open.",
+    "Recipe, shell, source, patches and control flow are not evaluated or executed."
+  ],
+  "networkRequests": 0,
+  "noticeSelection": "Original bounded LICENSE/COPYING/NOTICE/COPYRIGHT basename and exact root README rules, at least one candidate; actual names/contents/hashes unknown before collection.",
+  "originPackage": "mpdecimal",
+  "rawControlFlowHints": [],
+  "rawInitialSourceDeclaration": "source=\"https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-$pkgver.tar.gz\"",
+  "remainingRecipeInputCount": 0,
+  "remainingRecipeInputsNotFetched": [],
+  "retainedDependencyDeclarationsNotEvaluated": [],
+  "schema": 1,
+  "sourceExecuted": false,
+  "sourceVersionExpansion": {
+    "alternateURL": false,
+    "archiveVersion": "4.0.1",
+    "conditionalRecipeScopeEvaluated": false,
+    "operation": "Substitute the one retained literal pkgver into the exact original archive URL.",
+    "pkgverLiteral": "4.0.1",
+    "resultURL": "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-4.0.1.tar.gz",
+    "shellEvaluated": false,
+    "sourceToken": "$pkgver",
+    "sourceURLTemplate": "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-$pkgver.tar.gz"
+  },
+  "staticLocalInputsNotFetched": [],
+  "testsExecuted": 0
+}
