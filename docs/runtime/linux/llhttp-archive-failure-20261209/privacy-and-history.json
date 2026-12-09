@@ -1,0 +1,65 @@
+{
+  "originalFailureProjectionLineage": {
+    "byteIdenticalProjectionHelpers": [
+      {
+        "bytes": 93,
+        "name": "encoded",
+        "sha256": "5203cb69e1a21d0c430c6d283099e58f6b238c1e74db85e5c3e4a1eebd916aa1"
+      },
+      {
+        "bytes": 91,
+        "name": "identity",
+        "sha256": "3c7b64f3f717ec32e035dbdd57dc6d1c1be01fb705325560ea4c352a05b15126"
+      },
+      {
+        "bytes": 60,
+        "name": "source_identity",
+        "sha256": "834508d85afc4afcdbf76f1c459a8e371599d5ab44abade451452148b2d9b840"
+      },
+      {
+        "bytes": 43,
+        "name": "addj",
+        "sha256": "6052db83e4e67b2948e5972da417cb0f2c97a2bbf0416672063d364c88a206ce"
+      },
+      {
+        "bytes": 438,
+        "name": "project",
+        "sha256": "feb22a7c5a126fa9551b1631ccae4ee685c86dd3c5c494128d78ac180b013a2a"
+      }
+    ],
+    "patternBytes": 31109,
+    "patternSHA256": "07829f0ebb36e38040b38b8229d21f7085e683f4456f90d1b08fd10f99ba5b98"
+  },
+  "originalRecordsChanged": false,
+  "privacyBoundary": "All observed headers, runtime versions, capacity, command/environment/process/job identifiers, raw terminal/streams/markers and readers remain private. Only explicit safe fields and cryptographic identities are published.",
+  "privateRawGitAncestorCreated": false,
+  "publicExactArchiveOrNoticeBodies": 0,
+  "publicZeroBodyArtifact": false,
+  "redirectDestination": "Location value was not retained and was not requested, discovered or inferred.",
+  "resultAuthoringStops": [
+    {
+      "classification": "AUTHOR_ONLY_RESIDUAL_CHECK_STOP_BEFORE_RESULT_WRITE",
+      "disposition": "An overbroad string check matched the intentional historical-baseline condition; the check was narrowed and the distinction preserved. Original records and the operation were not changed or repeated.",
+      "privateHistorySHA256": "f574ddacf52060e4d12c911a2cc92bf1a0d225a6c5a05b4353552a354405f79e"
+    }
+  ],
+  "rootAuthorizationHistoryRetainedPrivately": true,
+  "rootOwnsSoleCanonicalIntake": true,
+  "savedRecordValidation": {
+    "bytes": 1865,
+    "sha256": "ba50729f6855184a169742bb26ebfe83f7c1bd51e83a543e23fbf529243bcb9a"
+  },
+  "schema": 1,
+  "sourcePreparationHistory": {
+    "canonicalRecord": {
+      "bytes": 877,
+      "executedSourceCommit": "a4085a642ba1b407a4203fdd179619a1dbe8b621",
+      "gitBlobID": "f4149809d1bcbba9d7f560c08cda1edb0e2ba6f0",
+      "gitCommit": "f2c3b5bc0f5b79b9f09422e27225f7f22e1bffe1",
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/preparation.json",
+      "sha256": "bcdfe2d8506e4c4f483ed959cba7ce81c0f402aebd3ad90c1fa469c9760a2715"
+    },
+    "originalSourceCompositionAndPlanCountHistoryPreserved": true,
+    "originalSourceHistoryReplayed": false
+  }
+}

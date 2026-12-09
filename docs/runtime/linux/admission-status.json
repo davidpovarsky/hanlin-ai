@@ -1417,6 +1417,106 @@
       "status": "AUTHENTICATED_PUBLISHED_CANDIDATE_NOT_ADMITTED",
       "tag": "0.2.2026120804"
     },
+    "llhttpArchiveActualFailure": {
+      "G0Approved": false,
+      "G1Approved": false,
+      "G6Approved": false,
+      "acceptedRowsAdded": 0,
+      "actualAttemptAcceptedCustody": 235,
+      "archiveParsed": false,
+      "archiveReceived": false,
+      "currentAcceptedCustody": 235,
+      "distributionAllowed": false,
+      "exactFloatTokenMappings": 8,
+      "historicalFailureAndPendingLabelsPreserved": true,
+      "historicalSourceAcceptedCustody": 235,
+      "httpStatus": 302,
+      "independentResultReviewManifestSHA256": "f05a68b31829f0eb74358df59300cd71eb715163cd4d5eb2468eaa929dc58a57",
+      "independentResultReviewSHA256": "5900239a3b17cdeb94b8e63118391d15c624707f80f0a23c04c6440507bd5e9d",
+      "noOtherDeclaredInputsRecounted": true,
+      "observedAtUTC": "2026-12-09T09:14:33.065365+00:00",
+      "originalDurationTokens": [
+        {
+          "originalJSONNumber": "0.524021375",
+          "publicJSONNumberByteEqual": true,
+          "publicPath": "capture/receipt-projection.json",
+          "publicPointer": "/workElapsedSeconds",
+          "sourcePointer": "/workElapsedSeconds",
+          "sourceRecord": "receipt.json"
+        },
+        {
+          "originalJSONNumber": "0.524277208",
+          "publicJSONNumberByteEqual": true,
+          "publicPath": "capture/receipt-projection.json",
+          "publicPointer": "/elapsedSeconds",
+          "sourcePointer": "/elapsedSeconds",
+          "sourceRecord": "receipt.json"
+        },
+        {
+          "originalJSONNumber": "0.889730375",
+          "publicJSONNumberByteEqual": true,
+          "publicPath": "dispatch/outer-projection.json",
+          "publicPointer": "/elapsedSeconds",
+          "sourcePointer": "/elapsedSeconds",
+          "sourceRecord": "dispatch-result.json"
+        },
+        {
+          "originalJSONNumber": "0.98",
+          "publicJSONNumberByteEqual": true,
+          "publicPath": "dispatch/terminal-projection.json",
+          "publicPointer": "/duration_s",
+          "sourcePointer": "/job/duration_s",
+          "sourceRecord": "sentinel-job.json"
+        },
+        {
+          "originalJSONNumber": "0.524277208",
+          "publicJSONNumberByteEqual": true,
+          "publicPath": "dispatch/cleanup-projection.json",
+          "publicPointer": "/collectorSeconds",
+          "sourcePointer": "/collectorSeconds",
+          "sourceRecord": "root-closeout.json"
+        },
+        {
+          "originalJSONNumber": "0.98",
+          "publicJSONNumberByteEqual": true,
+          "publicPath": "closure.json",
+          "publicPointer": "/actualOperation/terminalDurationSeconds",
+          "sourcePointer": "/job/duration_s",
+          "sourceRecord": "sentinel-job.json"
+        },
+        {
+          "originalJSONNumber": "0.889730375",
+          "publicJSONNumberByteEqual": true,
+          "publicPath": "closure.json",
+          "publicPointer": "/actualOperation/outerDurationSeconds",
+          "sourcePointer": "/elapsedSeconds",
+          "sourceRecord": "dispatch-result.json"
+        },
+        {
+          "originalJSONNumber": "0.524277208",
+          "publicJSONNumberByteEqual": true,
+          "publicPath": "closure.json",
+          "publicPointer": "/actualOperation/collectorDurationSeconds",
+          "sourcePointer": "/elapsedSeconds",
+          "sourceRecord": "receipt.json"
+        }
+      ],
+      "originalOperationReplayed": false,
+      "productAcceptance": false,
+      "recipeArchiveSHA512Verified": false,
+      "redirectDestinationRetainedOrInferred": false,
+      "redirectsFollowed": 0,
+      "requestCount": 1,
+      "responseBodyBytes": 0,
+      "resultCommit": "30fb1430762e21301787e6b2ea57af087235ab78",
+      "retries": 0,
+      "rootIntake": "docs/runtime/linux/llhttp-archive-failure-20261209/root-intake.json",
+      "safeFieldMappings": 181,
+      "sourceCustodyQualified": false,
+      "status": "FIRST_HTTP302_FAILURE_RETAINED",
+      "totalLiteralRows": 266,
+      "unresolved": 31
+    },
     "llhttpArchiveSourceQualified": {
       "G0Approved": false,
       "G1Approved": false,
@@ -3089,7 +3189,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T09:07:39.188487+00:00",
+  "observedAtUTC": "2026-12-09T09:14:33.065365+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,
