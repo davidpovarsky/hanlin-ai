@@ -1,0 +1,105 @@
+Exact original full Package.swift graph; native original page recovery measured-anchor correction and proven cancellation observer only; no accepted method replay.
+Building for debugging...
+[Computing dependencies]
+[1 / 4] TorahInspectorUI
+[2 / 6] TorahInspectorUI
+[3 / 7] TorahInspectorUI
+[8 / 13] TorahInspectorUI
+[11 / 17] TorahInspectorUI
+[12 / 17] TorahInspectorUI
+[14 / 18] TorahInspectorUITests-product
+[15 / 18] TorahInspectorUITests-product
+[18 / 29] TorahInspectorUITests-product
+/Users/m1/builds/TorahInspectorKit-completion-reader-page-retry-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:94:21: [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m92 |[0;0m             #expect(true)
+ [0;36m93 |[0;0m         case .relationships, .segmentRelationships:
+ [0;36m94 |[0;0m             #expect([4;39mfalse[0;0m)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+ [0;36m97 |[0;0m         case .relationships:
+ [0;36m98 |[0;0m             #expect([4;39mtrue[0;0m)
+    [0;36m|[0;0m                     `- [1;39mnote: [1;39m'#expect(_:_:)' will always pass here; use 'Bool(true)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             #expect(false)
+
+/Users/m1/builds/TorahInspectorKit-completion-reader-page-retry-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:100:21: [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+ [0;36m98 |[0;0m             #expect(true)
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             #expect([4;39mfalse[0;0m)
+    [0;36m|[0;0m                     `- [1;33mwarning: [1;39m'#expect(_:_:)' will always fail here; use 'Bool(false)' to silence this warning (from macro 'expect')[0;0m
+[0;36m101 |[0;0m         }
+[0;36m102 |[0;0m     }
+
+/Users/m1/builds/TorahInspectorKit-completion-reader-page-retry-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:90:16: [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m88 |[0;0m         let modeDefault = TorahInspectorEntryMode.sourceReader
+ [0;36m89 |[0;0m         let modeRelationships = TorahInspectorEntryMode.relationships
+ [0;36m90 |[0;0m         switch modeDefault {
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m91 |[0;0m         case .sourceReader:
+ [0;36m92 |[0;0m             #expect(true)
+ [0;36m93 |[0;0m         case .relationships, .segmentRelationships:
+ [0;36m94 |[0;0m             [4;39m#expect(false)[0;0m
+    [0;36m|[0;0m             `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(false,expression: .__fromSyntaxNode("false"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;39mnote: [1;39mwill never be executed[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+
+/Users/m1/builds/TorahInspectorKit-completion-reader-page-retry-20261204/source/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift:96:16: [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m94 |[0;0m             #expect(false)
+ [0;36m95 |[0;0m         }
+ [0;36m96 |[0;0m         switch modeRelationships {
+    [0;36m|[0;0m                `- [1;33mwarning: [1;39mswitch condition evaluates to a constant[0;0m
+ [0;36m97 |[0;0m         case .relationships:
+ [0;36m98 |[0;0m             #expect(true)
+ [0;36m99 |[0;0m         case .sourceReader, .segmentRelationships:
+[0;36m100 |[0;0m             [4;39m#expect(false)[0;0m
+    [0;36m|[0;0m             `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkValue(false,expression: .__fromSyntaxNode("false"),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                      `- [1;39mnote: [1;39mwill never be executed[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m101 |[0;0m         }
+[0;36m102 |[0;0m     }
+[19 / 29] TorahInspectorUITests-product
+[20 / 29] TorahInspectorUITests-product
+[21 / 29] TorahInspectorUITests-product
+[22 / 29] TorahInspectorUITests-product
+[23 / 29] TorahInspectorUITests-product
+[24 / 29] TorahInspectorUITests-product
+[25 / 29] TorahInspectorUITests-product
+[26 / 29] TorahInspectorUITests-product
+[32 / 34] TorahInspectorUITests-product
+Build complete! (16,13 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original native reader identity baseline" started.
+◇ Test originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) started.
+◇ Test case passing 1 argument direction → .previous to originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) started.
+READER_NATIVE_PAGE_PRESENTATION previous bitmap 680 760 host_bounds (0.0, 0.0, 680.0, 760.0) host_flipped true
+READER_NATIVE_PAGE_FAILURE previous reads ["Recovery Page 2", "Recovery Page 1"] retained ["Recovery Page 2"] rows [100] controls []
+READER_NATIVE_PAGE_ACTION_EVENT target SwiftUI.(unknown context at $1bcc96584)._FocusRingView target_rect (16.0, 39.0, 57.0, 24.0) host_point (44.5, 51.0) window_point (44.5, 709.0) hit SwiftUI.HostingScrollView.PlatformGroupContainer
+2026-12-04 09:56:58.286 swiftpm-testing-helper[404:3974867] +[NSXPCSharedListener endpointForReply:withListenerName:replyErrorCode:]: an error occurred while attempting to obtain endpoint for listener 'ClientCallsAuxiliary': Connection interrupted
+READER_NATIVE_PAGE_PRESENTATION previous bitmap 680 760 host_bounds (0.0, 0.0, 680.0, 760.0) host_flipped true
+READER_NATIVE_PAGE_RETRY previous reads ["Recovery Page 2", "Recovery Page 1", "Recovery Page 1"] retained ["Recovery Page 1", "Recovery Page 2"] rows [100, 100] content 10506.0 offset 5336.0 visible Recovery Page 2 remaining_controls []
+◇ Test case passing 1 argument direction → .next to originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) started.
+READER_NATIVE_PAGE_PRESENTATION next bitmap 680 760 host_bounds (0.0, 0.0, 680.0, 760.0) host_flipped true
+READER_NATIVE_PAGE_FAILURE next reads ["Recovery Page 1", "Recovery Page 2"] retained ["Recovery Page 1"] rows [1] controls []
+READER_NATIVE_PAGE_ACTION_EVENT target SwiftUI.(unknown context at $1bcc96584)._FocusRingView target_rect (16.0, 126.0, 57.0, 24.0) host_point (44.5, 138.0) window_point (44.5, 622.0) hit SwiftUI.HostingScrollView.PlatformGroupContainer
+READER_NATIVE_PAGE_PRESENTATION next bitmap 680 760 host_bounds (0.0, 0.0, 680.0, 760.0) host_flipped true
+READER_NATIVE_PAGE_RETRY next reads ["Recovery Page 1", "Recovery Page 2", "Recovery Page 2"] retained ["Recovery Page 1", "Recovery Page 2"] rows [1, 100] content 4932.0 offset 0.0 visible Recovery Page 1 remaining_controls []
+✔ Test originalMountedReaderExposesAndRetriesFailedAdjacentPage(direction:) with 2 test cases passed after 6.137 seconds.
+◇ Test originalMountedReaderKeepsCancelledAdjacentReadSilent(direction:) started.
+◇ Test case passing 1 argument direction → .previous to originalMountedReaderKeepsCancelledAdjacentReadSilent(direction:) started.
+READER_NATIVE_PAGE_PRESENTATION previous bitmap 680 760 host_bounds (0.0, 0.0, 680.0, 760.0) host_flipped true
+READER_NATIVE_PAGE_CANCELLATION previous reads ["Recovery Page 2", "Recovery Page 1"] retained ["Recovery Page 2"] controls [] rendered_retry_targets 0
+◇ Test case passing 1 argument direction → .next to originalMountedReaderKeepsCancelledAdjacentReadSilent(direction:) started.
+READER_NATIVE_PAGE_PRESENTATION next bitmap 680 760 host_bounds (0.0, 0.0, 680.0, 760.0) host_flipped true
+READER_NATIVE_PAGE_CANCELLATION next reads ["Recovery Page 1", "Recovery Page 2"] retained ["Recovery Page 1"] controls [] rendered_retry_targets 0
+✔ Test originalMountedReaderKeepsCancelledAdjacentReadSilent(direction:) with 2 test cases passed after 3.514 seconds.
+✔ Suite "Original native reader identity baseline" passed after 9.652 seconds.
+✔ Test run with 2 tests in 1 suite passed after 9.653 seconds.

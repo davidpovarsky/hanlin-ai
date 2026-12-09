@@ -1,0 +1,39 @@
+{
+  "kind": "original-full-file Swift grammar only; NOT typecheck or App acceptance",
+  "base": "440c5d5664e9cb03827e5496dc0c34c815a12e52",
+  "started_at": "2026-12-04T03:33:52.272443+00:00",
+  "checks": [
+    {
+      "path": "Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift",
+      "sha256": "43ecced35c28b35cf8ba36bd77c8db68cbab595d76fa59c209faef235cb77732",
+      "command": [
+        "xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "/Users/m1/builds/pinkha-completion-consumer-f3d749a0/Anytype/Sources/Pinkha/Torah/UI/AnytypeTorahNotesService.swift"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "path": "Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyTorahPresentationBridge.swift",
+      "sha256": "1c1a3cdfdb87bec9c956ec304d01b4877054de3e6050743bdd4d8be649f560b3",
+      "command": [
+        "xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "/Users/m1/builds/pinkha-completion-consumer-f3d749a0/Modules/PinkhaAnyUI/Sources/PinkhaAnyUI/AnyTorahPresentationBridge.swift"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "finished_at": "2026-12-04T03:33:52.562785+00:00"
+}

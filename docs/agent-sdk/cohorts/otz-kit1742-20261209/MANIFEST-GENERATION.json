@@ -1,0 +1,141 @@
+{
+  "started_at": "2026-12-09T12:58:17.185502+00:00",
+  "status": "SOURCE_GRAPH_PASS",
+  "base": "284b54803ab9708526cb19afcd5b89f36b72b141",
+  "target_kit": "1742ca3814f4722cc180c351c1e65ec54fd6b6fb",
+  "root": "/Users/m1/builds/otz-hanlin-kit-cohort-05536079/source",
+  "scope": "original source manifest evaluation only; no SDK production/native app/build/resolve",
+  "free_bytes_before": 23441424384,
+  "before": {
+    "Package.swift": {
+      "bytes": 93732,
+      "sha256": "28d3e57a4f938c2bdbff0a5a1fdf2958fef044a29740e4651e0be4759f66183d"
+    },
+    "Packages/HanlinTorahTools/Package.swift": {
+      "bytes": 1727,
+      "sha256": "3dbd7dc864bf80458a480742f87912385981cdd2a5136b362d7af8ca50cd113a"
+    },
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": {
+      "bytes": 11008,
+      "sha256": "e7ebe8d4f0162b860b277adbcff765076f926cc979a57e822b611683c9c019ec"
+    },
+    "docs/agent-sdk/unified-package-manifest.json": {
+      "bytes": 6645,
+      "sha256": "641144caa91842ad799c797709fa52eb536dbd0e6abe3de81e37eba4ea6155fa"
+    }
+  },
+  "generator_sha256": "edf657f0ddf9db379a3a1ce82f8e19076a44d6c347bb4cd02da895cb7c4a4bd3",
+  "wrapper_sha256": "96f6858b786ca8291f41d2219ca1cd78a0690a415a6cc4b96592cbceaa8dac16",
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "/Users/m1/builds/otz-hanlin-kit-cohort-05536079/source/Scripts/SDK/generate_manifest.py"
+  ],
+  "cache_root": "/Users/m1/builds/otz-hanlin-kit-cohort-05536079/manifest-cache-attempt01",
+  "generator": {
+    "started_at": "2026-12-09T12:58:17.363833+00:00",
+    "finished_at": "2026-12-09T12:58:30.147728+00:00",
+    "returncode": 0
+  },
+  "after": {
+    "Package.swift": {
+      "bytes": 93732,
+      "sha256": "37aa34992c80763e7d23bea4e4e549d995bf5b9fc108bebb30f5d3f7df9396a2"
+    },
+    "Packages/HanlinTorahTools/Package.swift": {
+      "bytes": 1727,
+      "sha256": "f843fbca85ed1aae3d23c54b89f5e06eec424eb0e1e8d0d0e55d9eb159d41f4a"
+    },
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": {
+      "bytes": 11008,
+      "sha256": "7baa46d7b3f0873512527e625985bed95068f78271df941f5cca73dcd1eca3e5"
+    },
+    "docs/agent-sdk/unified-package-manifest.json": {
+      "bytes": 6645,
+      "sha256": "7a3002fa4e1b98e254371f120a01883b6194c32799170bba6aeed89315d7ac17"
+    }
+  },
+  "changed_files": [
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "Package.swift",
+    "Packages/HanlinTorahTools/Package.swift",
+    "docs/agent-sdk/unified-package-manifest.json"
+  ],
+  "manifest_evaluations": 25,
+  "graph": {
+    "applicationSourceCount": 643,
+    "products": [
+      "HanlinHostContracts",
+      "HanlinAgentCore",
+      "HanlinPersistenceAdapters",
+      "HanlinShareExtensionUI",
+      "HanlinNotificationExtension",
+      "HanlinTranslationUI",
+      "HanlinKeyboardUI",
+      "HanlinNotificationContentUI",
+      "HanlinCameraCaptureUI",
+      "HanlinExpoNativeAPI",
+      "HanlinExpoWidgetNative",
+      "HanlinExpoWidgetsOriginal",
+      "HanlinExpoWidgetsExtension",
+      "HanlinExpoRuntime",
+      "HanlinExpoWidgetSubset",
+      "HanlinExternalBridge",
+      "HanlinExternalBridgeUI",
+      "HanlinMiniAppsBridge",
+      "HanlinMiniAppsPicker",
+      "HanlinNativeScriptRuntime",
+      "HanlinParityMiniApp",
+      "HanlinExtensionContracts",
+      "HanlinPlatformContracts",
+      "HanlinMiniAppCore",
+      "HanlinScriptContracts",
+      "HanlinScriptCompiler",
+      "HanlinScriptStore",
+      "HanlinScriptRuntime",
+      "HanlinScriptingSDK",
+      "HanlinScriptUI",
+      "HanlinScriptServices",
+      "HanlinScriptDeviceServices",
+      "HanlinScriptExtensions",
+      "HanlinChatCore",
+      "HanlinScriptingApplicationRuntime",
+      "HanlinLocalization",
+      "HanlinAgentActivityCore",
+      "HanlinAgentActivityUI",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinChatUI",
+      "HanlinAgentTestingUI",
+      "HanlinChatPresentation",
+      "HanlinA2UI",
+      "HanlinMiniAppsUI",
+      "HanlinProductSplit",
+      "HanlinQuickJS",
+      "HanlinSefariaMiniApp",
+      "HanlinSkillFormat",
+      "HanlinTextStudioMiniApp",
+      "HanlinTorahTools",
+      "HanlinWidgetUI",
+      "HanlinWikipediaMiniApp",
+      "IOSSystemLite",
+      "TorahLibraryKit",
+      "HanlinApplication"
+    ],
+    "targets": 127,
+    "localPackageEdgesRemaining": 2,
+    "localPackageEdgesInClosure": 4
+  },
+  "constraints": {
+    "only_canonical_kit_revision_and_generated_projection_changed": true,
+    "all_other_generated_source_bytes_preserved": true,
+    "all_other_generated_receipt_fields_preserved": true,
+    "all_other_lock_fields_preserved": true,
+    "original_generator_unchanged": true,
+    "private_manifest_caches": true,
+    "dependency_resolution": false,
+    "original_sdk_production": false,
+    "native_app_acceptance": false
+  },
+  "finished_at": "2026-12-09T12:58:30.211866+00:00",
+  "free_bytes_after": 23397523456
+}

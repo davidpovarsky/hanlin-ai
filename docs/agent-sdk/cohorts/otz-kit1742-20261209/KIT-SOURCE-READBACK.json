@@ -1,0 +1,341 @@
+{
+  "at": "2026-12-09T12:54:46.081992+00:00",
+  "bytes": 617912,
+  "checked": 55,
+  "errors": [],
+  "inputs": [
+    {
+      "bytes": 841,
+      "git_blob": "5ec0de7727f3e99768c8f49d95734c74d90c1571",
+      "path": "Package.swift",
+      "sha256": "2fd7d2fda776da4ee55a50a67d6cfd8b7171f2311304a8d836fb5e4b7ad86401"
+    },
+    {
+      "bytes": 28217,
+      "git_blob": "f693a7ee05fdf21cec05d87148aad9af4f0378fd",
+      "path": "Sources/TorahInspectorCore/Models.swift",
+      "sha256": "540830fcf873b5d5bf283587225c686cd17bd2d9d2fc01d4622d0aab1465a856"
+    },
+    {
+      "bytes": 510,
+      "git_blob": "d5c478fbe89c8d269d49c7b9818888dcd7ef39d0",
+      "path": "Sources/TorahInspectorCore/ProviderProtocols.swift",
+      "sha256": "9f5f28f1d71a97831827dce5dfe2324a60460fc7760137b9527e4c3815d20273"
+    },
+    {
+      "bytes": 7112,
+      "git_blob": "1227d03fd415d124ca60cc18564e8743cb702b8c",
+      "path": "Sources/TorahInspectorCore/TorahCorpusAccess.swift",
+      "sha256": "5f1f4045beafe8394a5e66c16796eb1da686f464a73cf826ab91f5e383e81eb9"
+    },
+    {
+      "bytes": 10562,
+      "git_blob": "2757f0ee71265d97dc9461a23ab1d940b13dcf28",
+      "path": "Sources/TorahInspectorCore/TorahCorpusFileLease.swift",
+      "sha256": "5df4980acefdfe78a38bf71ba9fe118510ecb67f76c0ced0d74429fc6b916674"
+    },
+    {
+      "bytes": 21086,
+      "git_blob": "dd34ff349cbedbe1910a8f4faa3c08f30a252906",
+      "path": "Sources/TorahInspectorCore/TorahCorpusManifestReader.swift",
+      "sha256": "183dc0c608f0bd4e6cd74841ac3f1278437f391ab1e711ad0919c85a7cb3d6e4"
+    },
+    {
+      "bytes": 461,
+      "git_blob": "da439bb1cf8019e31bc172986de5b8eecaf30bb0",
+      "path": "Sources/TorahInspectorCore/TorahInspectorCoordinator.swift",
+      "sha256": "fccfc25ee56e165c6559aba52a1ccec39d10db6fd6a94a91c867cd38dc693116"
+    },
+    {
+      "bytes": 22424,
+      "git_blob": "7bd1c656ce1eeeae96fafd3e7eed819c277d39fb",
+      "path": "Sources/TorahInspectorCore/TorahInspectorRepository.swift",
+      "sha256": "ab4ea479826b9a07d406d2949e861c0ce895ed94d91e7bfcde0112a3eb63c010"
+    },
+    {
+      "bytes": 17551,
+      "git_blob": "ce7300caaf96c2aeaade98e0da97c8d9496f137a",
+      "path": "Sources/TorahInspectorCore/TorahProviderRegistry.swift",
+      "sha256": "4590436597ab1a6bfa9d76d665eaef087251236ce9d145b7378217e79d13faf8"
+    },
+    {
+      "bytes": 3444,
+      "git_blob": "c67c042941bc3cbfda802b705ceebe5dff6c559a",
+      "path": "Sources/TorahInspectorCore/TorahReaderScrollStateMachine.swift",
+      "sha256": "90173f3198133c6a746d00c9a6af9ad8cd854f5643f924d98e9095133da5bbdc"
+    },
+    {
+      "bytes": 355,
+      "git_blob": "7e2e810e4af9e2f9d848efc52739199e645b249d",
+      "path": "Sources/TorahInspectorCore/TorahRelatedDocumentsAccessError.swift",
+      "sha256": "0ff22bb5a56ddff0235e7b6c5188c737b110cb2848d7e17dcaefc3ca1d6df2e6"
+    },
+    {
+      "bytes": 6055,
+      "git_blob": "beef0cb47a64dce646ec19fea3d7f6880ad75d02",
+      "path": "Sources/TorahInspectorCore/TorahSearch.swift",
+      "sha256": "dc3af9866f5421fd0c4979dbd905142aa1da66b0c9faf8572d6cc42ca70e8b3a"
+    },
+    {
+      "bytes": 9015,
+      "git_blob": "c68559be99ebec16e2d60481f4dda200840d235e",
+      "path": "Sources/TorahInspectorCore/TorahSourceReference.swift",
+      "sha256": "2eb31a395b85910005e3d3c208201a679b9f6596addf3e126e9a8d20d1803497"
+    },
+    {
+      "bytes": 4030,
+      "git_blob": "f44901dd984b2d66cdc64a8611a23e86556f72cd",
+      "path": "Sources/TorahInspectorCore/TorahSourceTransfer.swift",
+      "sha256": "1f05f048fcdb8d0e6d81d94f8ee1fd9ab7eb22dff6781d4eb82265fd06f0df64"
+    },
+    {
+      "bytes": 2005,
+      "git_blob": "64eabfd80cce2a21e403a8adcf887799c16fc738",
+      "path": "Sources/TorahInspectorCore/TorahToolSelectorStateMachine.swift",
+      "sha256": "34dda44a571764ea98e43449422340ad7a00dbe4b0d43c0036d7d48ad8119729"
+    },
+    {
+      "bytes": 4437,
+      "git_blob": "8379f40e7143c7e2233f9ecc0868a72676801775",
+      "path": "Sources/TorahInspectorUI/Resources/en.lproj/Localizable.strings",
+      "sha256": "9cd1db4d0f727fd6738f4ae0e9c60a39b228a5347751a600191314a03af68cdf"
+    },
+    {
+      "bytes": 5514,
+      "git_blob": "3aa3fc3d80d65236ad8ead0aee215b0bb40216da",
+      "path": "Sources/TorahInspectorUI/Resources/he.lproj/Localizable.strings",
+      "sha256": "3d871f852e86f2d4aed13f0136d704125cf091367844540669cb28110693da45"
+    },
+    {
+      "bytes": 1858,
+      "git_blob": "2a48b998f1d520fcc22f3aad0082b9e66d862373",
+      "path": "Sources/TorahInspectorUI/TorahDocumentLoadLifetime.swift",
+      "sha256": "517de18756e2443d59a622b867bf56681f45adc0a24b7cbb12204f18b22c7fe7"
+    },
+    {
+      "bytes": 8304,
+      "git_blob": "acc1d10e71e96f1c81eff0aa2a64a1c8931fd13e",
+      "path": "Sources/TorahInspectorUI/TorahInspectorAICapability.swift",
+      "sha256": "21c26c035b2c9fc10c95a6251f2b375f31c0ec4e10bb6790f5034d57f09754ff"
+    },
+    {
+      "bytes": 1902,
+      "git_blob": "0ae46883a83524c6bdb9760c7cbc5ff8180468e4",
+      "path": "Sources/TorahInspectorUI/TorahInspectorAppearance.swift",
+      "sha256": "b6721610c9d7cdc9d7dd8b2bd67b62250cefb8780eb04b602b9d6d58ee0a6391"
+    },
+    {
+      "bytes": 5616,
+      "git_blob": "4087b29634c20c3b664da98107c593f2efcf3eac",
+      "path": "Sources/TorahInspectorUI/TorahInspectorHostActions.swift",
+      "sha256": "3eb3d9e158064cc557932d1b40a49a921429f9f78967d6033fe5afcd598dd278"
+    },
+    {
+      "bytes": 20634,
+      "git_blob": "36a36808f9b24a8ed846bf25c1a10d7e7e48242b",
+      "path": "Sources/TorahInspectorUI/TorahInspectorNavigationSurface.swift",
+      "sha256": "8ebf45c900f30ccf48fd5f6efa61a0d204f4bb08c178f1b3fa473b9307e31114"
+    },
+    {
+      "bytes": 3656,
+      "git_blob": "41309cc49bcd06c7d84410c6e947f539fe153766",
+      "path": "Sources/TorahInspectorUI/TorahInspectorPresentation.swift",
+      "sha256": "3b82fb35602991e6291ca8b982ca7e213a1d517ab9c4114a3c35c408f724253e"
+    },
+    {
+      "bytes": 1494,
+      "git_blob": "c527deea4c9ad928c5f817d86d6f835ffc85c15b",
+      "path": "Sources/TorahInspectorUI/TorahInspectorPresentationOptions.swift",
+      "sha256": "74cd8e58df5076d3754009529f434dbfcb5aaedd40e020589d3e3d26852f843c"
+    },
+    {
+      "bytes": 3367,
+      "git_blob": "782e684c85dcde23aff700c887b08020ad4cd1ef",
+      "path": "Sources/TorahInspectorUI/TorahInspectorRoute.swift",
+      "sha256": "b0af58e759b976c15959232ac30ebcc190dce3646dfb6c31912a3ba6dde16954"
+    },
+    {
+      "bytes": 9957,
+      "git_blob": "58639dcdc74a64aee486dc943816fa32751d21ae",
+      "path": "Sources/TorahInspectorUI/TorahInspectorSearchModel.swift",
+      "sha256": "b0c20729f2a6041ef4892e8ae088607380f74f4349dc900217d30c4f04136f9a"
+    },
+    {
+      "bytes": 13890,
+      "git_blob": "e85cea69ecd73f3f3fc7d59ec639bc79f29f7595",
+      "path": "Sources/TorahInspectorUI/TorahInspectorSheetPresenter.swift",
+      "sha256": "17240fb77716e1435c46164f7038a5e6f5c042cec5d5e08142e4d5549d5323b4"
+    },
+    {
+      "bytes": 9065,
+      "git_blob": "2fff484b4448fb300c63414ae019a5d9cb0e8f5c",
+      "path": "Sources/TorahInspectorUI/TorahInspectorUnifiedSearch.swift",
+      "sha256": "1a5393eb38956d698ce33649c2c4cd27452ba91eea81e53068acb6ea99f6b959"
+    },
+    {
+      "bytes": 34574,
+      "git_blob": "2179327f2c8d886aab87bab3a670cd73b0a380fb",
+      "path": "Sources/TorahInspectorUI/TorahInspectorView.swift",
+      "sha256": "a03e8ab2a89ff210378fe64b47aa7d118524e777ea9dc8f16558a3b52d7bcaca"
+    },
+    {
+      "bytes": 2875,
+      "git_blob": "d17bfe19e37af50d5a5bdec31b680c50d498ea89",
+      "path": "Sources/TorahInspectorUI/TorahPanelLoadState.swift",
+      "sha256": "c8696cce4327712b339ae3028ced4e3c9e5e844d7631a69644371f35533044b7"
+    },
+    {
+      "bytes": 1173,
+      "git_blob": "c16af3b74b962cb41a0ff9f9219754b1cc940efe",
+      "path": "Sources/TorahInspectorUI/TorahPlatformSupport.swift",
+      "sha256": "d18af67058d664aea1bc80752fc92241017286bc408f7c044cb742add0443e12"
+    },
+    {
+      "bytes": 2780,
+      "git_blob": "e0f6dbfda5fd1d0fcc4834be04b8dfd7c78a314b",
+      "path": "Sources/TorahInspectorUI/TorahReaderSessionState.swift",
+      "sha256": "e0aebd588cbdb89620eab3f8cf23ebe7f7a20734bb56c8d3b3092367d5dd23d0"
+    },
+    {
+      "bytes": 67889,
+      "git_blob": "1d1a90edce6149c26866bd970289a835238e5eb6",
+      "path": "Sources/TorahInspectorUI/TorahSegmentDetailView.swift",
+      "sha256": "3c832fbfc89ede4bd4b3fa345bb9a0d39b122a086d7414cbb52881e441e1c8a6"
+    },
+    {
+      "bytes": 30719,
+      "git_blob": "83ed95a92e7b49edbefb97c18922bcfaa84285f6",
+      "path": "Sources/TorahInspectorUI/TorahSourceReaderView.swift",
+      "sha256": "bf3dfd99e9637edb06962d0a2d47d32e7908585dce7b05846091ace552866ddf"
+    },
+    {
+      "bytes": 4327,
+      "git_blob": "38a346809dd7bf4ff15dc7550f45a50699f38dbb",
+      "path": "Sources/TorahInspectorUI/TorahStrings.swift",
+      "sha256": "87152cba2910b1af3307134cf7c186799a9fdacfdd46f00e64b6910c70733ea0"
+    },
+    {
+      "bytes": 5596,
+      "git_blob": "20b2742f307061a53b8d63237b06bc588e14affc",
+      "path": "Tests/TorahInspectorCoreTests/DocumentConsumerCancellationTests.swift",
+      "sha256": "828e8ff9935d3148a300a538470e19ddc96c6d334673943f9344718367b001a2"
+    },
+    {
+      "bytes": 10382,
+      "git_blob": "aebbba109a69e90ccd246ba9835d83108747a06c",
+      "path": "Tests/TorahInspectorCoreTests/NotesRefreshLifetimeTests.swift",
+      "sha256": "4a8fd907f269da2d84ad31c3a37612bbf19f37ed0d83e800859aee0e1490c7f5"
+    },
+    {
+      "bytes": 11161,
+      "git_blob": "55a322e4ae1809680384f517411472128a91a190",
+      "path": "Tests/TorahInspectorCoreTests/RelatedDocumentsAuthorityTests.swift",
+      "sha256": "62606747bfeeca0f3ceda096f462258f5ee344839d22ecf3e4fb6ee7d0960514"
+    },
+    {
+      "bytes": 8129,
+      "git_blob": "5adffd07a7ca86bbde4bbb1269b382edbe27164c",
+      "path": "Tests/TorahInspectorCoreTests/RelatedDocumentsRefreshTests.swift",
+      "sha256": "a2d16ada336855937f9f06850ecac9269d65ca2e7821a0fe74b4cae416812c6f"
+    },
+    {
+      "bytes": 19685,
+      "git_blob": "894c659f16b3a5feb1e7d55f915e803c19128906",
+      "path": "Tests/TorahInspectorCoreTests/TorahCorpusAccessTests.swift",
+      "sha256": "6950f42f46838428ede6f40663c185c55797e6fece58638cbc1ace950d835f86"
+    },
+    {
+      "bytes": 8689,
+      "git_blob": "0bebd888b3dcd558c6efd902a27e2d888182d66c",
+      "path": "Tests/TorahInspectorCoreTests/TorahCorpusFileLeaseTests.swift",
+      "sha256": "a337bf6c7462571ac2a369bf17bfe35c0457805fc95cd8b8f18561bbe057f73d"
+    },
+    {
+      "bytes": 27217,
+      "git_blob": "9d21fc9c767d40a36c062fb8475642e417b5d480",
+      "path": "Tests/TorahInspectorCoreTests/TorahInspectorCoreTests.swift",
+      "sha256": "a2ac6d0d29857f7ff1694fa709883d6a0c115a36a0eccf7f37d46b7b306b0487"
+    },
+    {
+      "bytes": 9696,
+      "git_blob": "2146385cddc6a47bf5cddc351ae6b22be892a701",
+      "path": "Tests/TorahInspectorCoreTests/TorahInspectorExactSourceTests.swift",
+      "sha256": "b430ad1d244755782fd79d6a34da7ce85e2f250406b71e991ccfd8669a0bccac"
+    },
+    {
+      "bytes": 14675,
+      "git_blob": "8f1a1b8e3b75da8e77084547fc9bef84c2238330",
+      "path": "Tests/TorahInspectorCoreTests/TorahProviderRegistryTests.swift",
+      "sha256": "67efc4409c22ea9bf1e79b636e6b2e12d0b39a4dbee6246bc1d37bc4dba7507b"
+    },
+    {
+      "bytes": 36499,
+      "git_blob": "e0d3e3de1a39ece630e0368de0ae37c90d8dda9d",
+      "path": "Tests/TorahInspectorUITests/BoundReaderIdentityHostTests.swift",
+      "sha256": "60cf405ba295a02577921a723cde1ef7dfdb0e68e621c0980293d891f24653d4"
+    },
+    {
+      "bytes": 9202,
+      "git_blob": "ed762bcfd66900365a7a7faf25b1983bbcedb8d5",
+      "path": "Tests/TorahInspectorUITests/BoundReaderViewportAdmissionTests.swift",
+      "sha256": "61bf171c4f22f5018e6355e07d579364a0d5706f99e1975ad815b1d9a5c3e6ea"
+    },
+    {
+      "bytes": 8527,
+      "git_blob": "52840b53c77cc44849e1c91ff43051b8d4cabd29",
+      "path": "Tests/TorahInspectorUITests/ExactSourceSegmentMatchingTests.swift",
+      "sha256": "1cde1e6de70a0dcb006c33eb55586238596d5ceb63f204d998a2b9d87c425519"
+    },
+    {
+      "bytes": 13631,
+      "git_blob": "f9a2263ccc9a6945d3a093be9a78522a3eb325c5",
+      "path": "Tests/TorahInspectorUITests/NotesPanelHostTests.swift",
+      "sha256": "b36ccb700e4fd46755b6621301649996e46dd22ea19898c48504d8a4bb6f7266"
+    },
+    {
+      "bytes": 14384,
+      "git_blob": "84ce58f5be508df2004b0416c88851d520d85798",
+      "path": "Tests/TorahInspectorUITests/RelatedDocumentsPanelHostTests.swift",
+      "sha256": "6ea2e5e8ab0d5aa58518251db59ea7c9bc1b7a6adb5024a9595270c45723626c"
+    },
+    {
+      "bytes": 6211,
+      "git_blob": "b78b37b9cc0e430402ff18d6e4ba7eebceb03c6b",
+      "path": "Tests/TorahInspectorUITests/TorahDocumentLoadLifetimeTests.swift",
+      "sha256": "ab57d50c8173faebe2a716ef232aae9031ef4d5a187c8e2b3b6070f87d97e36c"
+    },
+    {
+      "bytes": 7519,
+      "git_blob": "b3163e7a2977d295fed8704dc0a0e4c2af0c6cc8",
+      "path": "Tests/TorahInspectorUITests/TorahInspectorAICapabilityTests.swift",
+      "sha256": "40bc61109b51b95af17ee18e603b4dc414c6f94f4fcfcf71089f9ca4ef85f97b"
+    },
+    {
+      "bytes": 17508,
+      "git_blob": "68fecbe250cf835efbc9c55a67cca33e90a85e75",
+      "path": "Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift",
+      "sha256": "d57ec0049dacaedfb80119e8c91f0ed0874bfc2ab018fee83c4a36b5a6df2a98"
+    },
+    {
+      "bytes": 4579,
+      "git_blob": "2b19682f98403c06cc10f66840fd59c251bec87b",
+      "path": "Tests/TorahInspectorUITests/TorahInspectorNotePermissionsTests.swift",
+      "sha256": "7d307b550d632282dd0d6edb6e17985ef69e5b92c79c7730dfdacb23aa11e509"
+    },
+    {
+      "bytes": 14689,
+      "git_blob": "caf55ebd851147656f9948c9a593a5bacc6b9a06",
+      "path": "Tests/TorahInspectorUITests/TorahInspectorUnifiedSearchTests.swift",
+      "sha256": "52b3af9760ebca794c94876fdb7786dc31645bf610d00cc1dab7f58d6a709b5b"
+    },
+    {
+      "bytes": 2234,
+      "git_blob": "060d15de3ccbe77fd86ea7e6b3b5da3c49691833",
+      "path": "Tests/TorahInspectorUITests/TorahRelatedDocumentsAccessStateTests.swift",
+      "sha256": "99e29d7f8e4cda29d0f362930e779a02beb70ef0c1eeefbbfda4781d1e9a6a3e"
+    }
+  ],
+  "public_commit": "1742ca3814f4722cc180c351c1e65ec54fd6b6fb",
+  "root": "/Users/m1/builds/TorahInspectorKit-completion-reader-page-retry-20261204/source",
+  "source_only": true
+}

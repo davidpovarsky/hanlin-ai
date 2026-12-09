@@ -1,0 +1,39 @@
+{
+  "base": "4414b6860c343cf9858a7b700de82dbabeb93f6f",
+  "changed_sources": [],
+  "child_pid": 99869,
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/TorahInspectorKit-completion-reader-page-retry-20261204/source",
+    "--scratch-path",
+    "/Users/m1/builds/TorahInspectorKit-completion-note-view-lifetime-20261204/.build",
+    "--jobs",
+    "2",
+    "--filter",
+    "BoundReaderIdentityHostTests/originalMountedReader(ExposesAndRetriesFailedAdjacentPage|KeepsCancelledAdjacentReadSilent)"
+  ],
+  "ended_at": 1796374625.617996,
+  "expected_case_invocations": 4,
+  "expected_methods": 2,
+  "free_bytes": 87851356160,
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "log_sha256": "58832e3e85ea474c33f897b7b9a11ec0fd6142b96585ec4c6e960e821ac56ef6",
+  "phase": "page-failure-measured-candidate-r9",
+  "production_sha256": {
+    "Sources/TorahInspectorUI/TorahSourceReaderView.swift": "bf3dfd99e9637edb06962d0a2d47d32e7908585dce7b05846091ace552866ddf"
+  },
+  "required_summary_present": true,
+  "source_files": 611,
+  "source_unchanged": true,
+  "started_at": 1796374596.4026518,
+  "swift_returncode": 0,
+  "test_sha256": "60cf405ba295a02577921a723cde1ef7dfdb0e68e621c0980293d891f24653d4",
+  "toolchain": {
+    "macos": "27.0",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a"
+  },
+  "validation_returncode": 0
+}
