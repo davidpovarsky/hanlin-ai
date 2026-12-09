@@ -1,0 +1,35 @@
+{
+  "atUTC": "2026-12-09T02:07:33.546040+00:00",
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "status": "SOURCE_AND_RECORDED_NODE_EVIDENCE_ACCEPTED_FOR_SCOPED_INTEGRATION",
+  "base": "ca1db73d3f93da56edf1f110700d39958755c902",
+  "cut": "5873b83d4cb82981514c596e974ea1395e58a577",
+  "sourceManifestSHA256": "9804a8ac442ae9e80d2dfcfe091e1bb772936dd7c8564bd1c5160a9903ba850d",
+  "peerSHA256": "d753591150e3298e2d1c8138bbdfc26495e1341d5b92570e9449280167101c93",
+  "findings": [
+    "Full current service and full two-file patch read; captures delivered id before handler and retains it for success/error and awaited strict completion ACK",
+    "Original JSON snapshot, token validation, handler-error conversion, sequential ordering and throwing transport boundary remain unchanged",
+    "All23 source evidence payload hashes exact; raw baseline3 failures and one full33PASS read,17 top-level+16 original nested outcomes",
+    "No source collision: both product blobs at ca1 equal immutable82b6 tested baseline",
+    "No native Swift/UI or foreign invocation acceptance inferred; original native gates retained",
+    "No replay required for unchanged exact tested source/tests and runtime inputs"
+  ],
+  "foreignPreserved": [
+    {
+      "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source-run03/Scripts/SDK/native_artifacts.py",
+      "inode": 7888347,
+      "mode": 493,
+      "nlink": 59,
+      "sha256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334",
+      "gitTuple": "100644 d1099f0799eecdc31f9d05053babab2db951c614 0\tdocs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source-run03/Scripts/SDK/native_artifacts.py"
+    },
+    {
+      "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source/Scripts/SDK/native_artifacts.py",
+      "inode": 7888347,
+      "mode": 493,
+      "nlink": 59,
+      "sha256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334",
+      "gitTuple": "100644 d1099f0799eecdc31f9d05053babab2db951c614 0\tdocs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source/Scripts/SDK/native_artifacts.py"
+    }
+  ]
+}
