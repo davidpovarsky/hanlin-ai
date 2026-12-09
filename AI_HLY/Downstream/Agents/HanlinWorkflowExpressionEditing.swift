@@ -85,18 +85,19 @@ enum HanlinWorkflowExpressionEditing {
     /// The empty pointer is the original RFC 6901 root reference. Do not trim:
     /// spaces and Unicode can be part of a real member's name.
     static func validatePointer(_ pointer: String) throws {
-        guard pointer.isEmpty || pointer.hasPrefix("/") else {
+        let scalars = pointer.unicodeScalars
+        guard scalars.isEmpty || scalars.first == "/" else {
             throw EditError.invalidReference(pointer)
         }
-        var index = pointer.startIndex
-        while index < pointer.endIndex {
-            if pointer[index] == "~" {
-                index = pointer.index(after: index)
-                guard index < pointer.endIndex, pointer[index] == "0" || pointer[index] == "1" else {
+        var index = scalars.startIndex
+        while index < scalars.endIndex {
+            if scalars[index] == "~" {
+                index = scalars.index(after: index)
+                guard index < scalars.endIndex, scalars[index] == "0" || scalars[index] == "1" else {
                     throw EditError.invalidReference(pointer)
                 }
             }
-            index = pointer.index(after: index)
+            index = scalars.index(after: index)
         }
     }
 
@@ -114,9 +115,10 @@ enum HanlinWorkflowExpressionEditing {
             var remaining = text[...]
             while let opening = remaining.range(of: "$" + "{") {
                 let tail = remaining[opening.upperBound...]
-                guard let end = tail.firstIndex(of: "}") else { throw EditError.invalidTemplate }
+                let tailScalars = tail.unicodeScalars
+                guard let end = tailScalars.firstIndex(of: "}") else { throw EditError.invalidTemplate }
                 try validatePointer(String(tail[..<end]))
-                remaining = tail[tail.index(after: end)...]
+                remaining = tail[tailScalars.index(after: end)...]
             }
         }
     }
