@@ -1068,6 +1068,21 @@
       "scope": "Repository secret-name inventory only; no organization/environment/effective-job inference",
       "secretValuesRead": false
     },
+    "documentationPublicationOverlapScope": {
+      "fullPRZeroOverlapCondition": false,
+      "futureProductIntegrationUnresolved": true,
+      "historicalFullPRSharedPath": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "inputRootCommit": "4b5614b3d3a7015f2fbc387bcc2dd26220d3af72",
+      "newDocumentationIncrementOverlap": [],
+      "newDocumentationIncrementPaths": 362,
+      "observedAtUTC": "2026-12-09T07:35:01.197950+00:00",
+      "originalRemainingPublicationAuditRequired": true,
+      "peerReviewSHA256": "944e672a810f3910feab56e51aa27e7448ec874df07509a06c29f48002863742",
+      "priorPublishedHead": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+      "publicationExecuted": false,
+      "rootDecision": "docs/runtime/linux/publication-overlap-qualification-20261209/root-scope-decision.json",
+      "sharedWorkflowAndRootFixtureUnchangedSincePublication": true
+    },
     "firstSourceCI": {
       "guestProducer": "success",
       "guestStage": "FAILED_SOURCE_NOTICE_RETENTION",
@@ -2776,7 +2791,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T07:28:39.082419+00:00",
+  "observedAtUTC": "2026-12-09T07:35:01.197950+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,

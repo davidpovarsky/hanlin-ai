@@ -1,0 +1,13 @@
+{
+  "events": [
+    {
+      "classification": "SOURCE_READER_INITIAL_FILE_SIZE_CAP_EXCEEDED",
+      "exactObservedLargestBytes": 228739,
+      "initialPerFileCapBytes": 131072,
+      "resolution": "Retain the first reader result; bound the five exact Git blobs to256KiB each and1.25MiB aggregate using their observed immutable sizes.",
+      "sourceMutationOrAuditReplay": false
+    }
+  ],
+  "runtimeIdentifiersAndRawToolResponsesRemainPrivate": true,
+  "schema": 1
+}
