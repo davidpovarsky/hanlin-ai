@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "bytes": 4494,
+      "path": "README.md",
+      "sha256": "d802a75cb48d18844fd5e8da1ef6a5de477ccb08047732d15d0719fc40965290"
+    },
+    {
+      "bytes": 46382,
+      "path": "analysis.json",
+      "sha256": "f776cbe07a743ab5799942375549cfe49782e581bbc3005489bce27ee6a65e83"
+    },
+    {
+      "bytes": 4254,
+      "path": "apply_saved_telemetry_addendum.py",
+      "sha256": "8b81c6ab86ad9431c9dba7449ed6acb5034e3b9d419c3a27e14f46f9c32aa492"
+    },
+    {
+      "bytes": 19743,
+      "path": "derive_saved_readiness.py",
+      "sha256": "3799cc2f535a0e61012c5a0bf2384c757f1a5c3a593748c8749f4137f84a0444"
+    },
+    {
+      "bytes": 21971,
+      "path": "frozen-control-excerpts.json",
+      "sha256": "69eadf27c517b5f92aa88551f961e605ca78efd1b83d5814225d9878b66065c2"
+    },
+    {
+      "bytes": 1587,
+      "path": "projection-correction.json",
+      "sha256": "a35e0d02d920fb01b91f5b09131a05327c3e10f5211204e67099c8ac9cd86574"
+    },
+    {
+      "bytes": 14513,
+      "path": "retained-inputs.json",
+      "sha256": "54f03ed408c322bc41190b12d8d90ec7cbd2b1f154c3ab93474d3ec9cfaf948b"
+    }
+  ],
+  "schema": 1,
+  "scope": "Saved-record diagnosis plus narrow telemetry-field addendum; excludes this manifest"
+}
