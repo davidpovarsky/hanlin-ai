@@ -1,0 +1,35 @@
+{
+  "acceptedCustodyRowsAdded": 0,
+  "actualBodyLengthMeasured": false,
+  "allOtherCapsStillFailClosed": true,
+  "archiveParsed": false,
+  "archiveReceived": false,
+  "bodyArtifactCreated": false,
+  "bodyReadStarted": false,
+  "currentAcceptedCustody": 235,
+  "declaredHTTPContentLength": 11355854,
+  "futureResponseSizeGuaranteed": false,
+  "httpStatus": 200,
+  "newSourceCompressedCapBytes": 16777216,
+  "originalCompressedCapBytes": 8388608,
+  "originalOutcomePreserved": true,
+  "outcome": "FAILED_HEADER_CONTENT_LENGTH_ABOVE_ORIGINAL_COMPRESSED_CAP",
+  "receipt": {
+    "bytes": 7428,
+    "sha256": "0634302ef6f21b6a38f3d2e06ae47fd73b9b196581a39e8af2c26fcc48a736d0"
+  },
+  "recipeArchiveSHA512Accepted": false,
+  "rootCloseout": {
+    "bytes": 1876,
+    "sha256": "18df1bb703c5e482c1ff3427b3a2fca89b111ac06cbef8e9c3cdcbe9717c1300"
+  },
+  "schema": 1,
+  "scope": "Saved original metadata only; raw headers remain private. No new request, output probe or archive/body read.",
+  "sourceCollector": {
+    "bytes": 34653,
+    "gitBlobID": "118e147eb18ebf5254aaedf67f534fcc8e7b7320",
+    "sha256": "6c32986532225ed5c0ecb34f2116dae2270280d6795792bbff55f48e05effe7e"
+  },
+  "sourceCommit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+  "unresolved": 31
+}

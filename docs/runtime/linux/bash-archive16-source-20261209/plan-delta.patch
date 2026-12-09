@@ -1,0 +1,124 @@
+--- bb9a2538/plan.json
++++ bash16/plan.json
+@@ -82,7 +82,7 @@
+     "alternateURLs": 0,
+     "closeoutReserveSeconds": 30,
+     "errorResponsePrefixBytes": 65536,
+-    "maximumCompressedBytes": 8388608,
++    "maximumCompressedBytes": 16777216,
+     "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+     "maximumHTTPHeaderBytes": 65536,
+     "maximumHTTPRequests": 1,
+@@ -100,8 +100,16 @@
+   },
+   "boundsAreProposedCapsNotMeasuredSizes": true,
+   "cleanup": "Original in-process connection/context cleanup and owned anonymous temporary tar only. No peer process signals or source/cache removal.",
+-  "collectorSHA256": "6c32986532225ed5c0ecb34f2116dae2270280d6795792bbff55f48e05effe7e",
++  "collectorSHA256": "7e4248a232cb93360ad6a1d11e7ed43e13acd3826a7dc46b62746b15450be9b9",
+   "completeCorrespondingSource": false,
++  "compressedCapRevision": {
++    "fromBytes": 8388608,
++    "futureAutomaticExpansion": false,
++    "measuredNewBodySize": null,
++    "observedPriorHeaderLengthBytes": 11355854,
++    "onlyNumericLimitChanged": true,
++    "toBytes": 16777216
++  },
+   "deviceProbes": 0,
+   "distributionAllowed": false,
+   "excluded": [
+@@ -109,7 +117,7 @@
+     "Additional install scripts outside the checksum universe, all other recipes and all other source archives.",
+     "Shell/parameter/arithmetic/conditional/append-loop evaluation, dynamic source selection and generic expansion.",
+     "Redirect, retry, alternate URL, remote Git or source substitution.",
+-    "Format expansion, larger size/member/notice limits or silent notice omission.",
++    "Further compressed-cap expansion, any expanded/member/inventory/notice/storage limit change, or silent notice omission.",
+     "Recipe/source execution, native/build/test, key/signature/trust operations and security reproduction.",
+     "Host/process/device/capacity or actual output probes."
+   ],
+@@ -146,10 +154,17 @@
+       "_patchbase=${_myver/./}"
+     ]
+   ],
+-  "formatAndSizeQualification": "Filename hints gzip tar only. Compressed and expanded size, root, members and notices are unobserved. No size estimate is inferred from the installed package, declaration count or host name.",
++  "formatAndSizeQualification": "The prior r1 response declared Content-Length 11355854, exceeding its 8 MiB cap, and stopped before body read or artifact creation. This is a retained server-header observation, not a measured archive size or promise for the future response. This distinct source raises only the compressed cap to 16 MiB. Actual body format/size, expanded size, root, members and notices remain unobserved.",
+   "futureDispatch": "Root owns independent review, original UNIT7 outer binding, fresh resource admission and any separately authorized single operation. No original target is run by this preparation.",
+   "globallyUnresolvedOtherChecksumInputsForThisOrigin": 0,
+   "historicalMapAcceptedRowsBeforeSQLite": 234,
++  "immediatePredecessorCollector": {
++    "bytes": 34653,
++    "gitBlobID": "118e147eb18ebf5254aaedf67f534fcc8e7b7320",
++    "gitCommit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
++    "path": "docs/runtime/linux/bash-archive-source-20261209/collect_bash_source.py",
++    "sha256": "6c32986532225ed5c0ecb34f2116dae2270280d6795792bbff55f48e05effe7e"
++  },
+   "installedPackageVersion": "5.3.9-r2",
+   "installedPackagesInClosedLedger": [
+     {
+@@ -169,9 +184,10 @@
+   "licenseClearance": false,
+   "nativeExecutions": 0,
+   "networkRequestsExecuted": 0,
++  "newAttemptIdentity": "Distinct r2 source/plan/output. The immutable r1 failure remains unchanged; no existing output path is reused.",
+   "newCustodyRows": 0,
+   "noticeInventoryComplete": false,
+-  "originalCustodyLineage": "Original UNIT7 transport/parser and 14 unchanged definitions (13 helpers and Refusal); fixed original recipe/installed/checksum validator specialization.",
++  "originalCustodyLineage": "Immediate predecessor is the frozen original Bash UNIT7 collector. All 14 inherited definitions plus the authenticator and collect body remain byte/AST identical; main changes only its unit string. Exactly one numeric limit changes: compressed 8 MiB to 16 MiB. Original outer/deadline/control and all other caps remain required.",
+   "originalReviewedCollector": {
+     "bytes": 30028,
+     "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+@@ -181,12 +197,17 @@
+   "originalSourceGitRevision": null,
+   "originalSourceVersion": "5.3",
+   "outerDirectoryPresenceAtPreparation": "NOT_PROBED",
+-  "outputDirectory": "/Users/m1/builds/hanlin-linux-bash-archive-ff770f81-r1",
++  "outputDirectory": "/Users/m1/builds/hanlin-linux-bash-archive-ff770f81-r2",
+   "outputDirectoryPresenceAtPreparation": "NOT_PROBED",
+-  "owner": "/root/mac2_inventory",
++  "owner": "/root/upstream_gate",
+   "packageInstallations": 0,
++  "priorFailureScope": {
++    "bytes": 1252,
++    "path": "prior-failure-scope.json",
++    "sha256": "c61169606718dd86fd5a2c40ab79fd0d1f2b6465dc7b55f0a1ce15d2a41a7cf9"
++  },
+   "productAcceptance": false,
+-  "proposedOuterDirectory": "/Users/m1/builds/hanlin-linux-bash-archive-dispatch-ff770f81",
++  "proposedOuterDirectory": "/Users/m1/builds/hanlin-linux-bash-archive-dispatch-ff770f81-r2",
+   "rawAppendedSourceDeclaration": "_i=1\n_pad=00\nwhile [ $_i -le $_patchlevel ]; do\n\t[ $_i -ge 10 ] && _pad=\"0\"\n\t[ $_i -ge 100 ] && _pad=\n\tsource=\"$source https://ftp.gnu.org/gnu/bash/bash-$_myver-patches/bash$_patchbase-$_pad$_i\"\n\t_i=$(( _i + 1))\ndone\n",
+   "rawArchivePublishedToGit": false,
+   "rawBuilddirDeclaration": "builddir=\"$srcdir/$pkgname-$_myver\"",
+@@ -200,7 +221,7 @@
+   "schema": 1,
+   "securityClearance": false,
+   "signatureVerifications": 0,
+-  "sourceBaseCommit": "68b3b909664bf64ef8a9bf586905b20fb2787e2f",
++  "sourceBaseCommit": "e3b735c3a7bbd0942ccb5955200fa25cfaf0e03b",
+   "sourceCodeExecuted": false,
+   "sourceQualification": [
+     "Reuse the closed SAFE32 mapping and saved 17-gzip triage; no fresh discovery, availability or size probe.",
+@@ -209,20 +230,20 @@
+     "One fixed pkgname and two fixed _myver token replacements bind the exact alias and URL. The whole initial source block, raw append block, source-assignment boundary and raw builddir are fixed literal guards.",
+     "The selected base 5.3 archive is distinct from the installed 5.3.9-r2 package. Three static local rows and nine appended GNU patch rows are already accepted, excluded and never recounted or applied by this operation.",
+     "The raw install declaration refers to additional scripts outside the 13 checksum rows. This profile does not establish their content or complete build obligations.",
+-    "Actual format, size, root, notices and source-to-binary correspondence remain unobserved. The original notice inspector is unchanged and no npm-specific root-license guard is inherited.",
++    "The prior declared length is saved metadata only. Actual body format/size, root, expanded size, notices and source-to-binary correspondence remain unobserved. The original notice inspector is unchanged; any future original cap failure stops without automatic expansion.",
+     "The selected tuple is absent from the closed 234 set and distinct from the root-accepted SQLite addition. Current 235 adds no custody from this profile."
+   ],
+   "sourceScopePath": "source-scope.json",
+-  "sourceScopeSHA256": "51672398d69c791e1e85703c92c4e5ed5a629502c8bde4710e66e2134687c70d",
++  "sourceScopeSHA256": "eb5b37ce81e39483c728720e1a9830f24aeb134901aa66ce3d51ded083ed3570",
+   "sourceTimeAcceptedRows": 235,
+   "sourceTimeTotalRows": 266,
+   "sourceTimeUnresolvedRows": 31,
+   "state": "FROZEN_SOURCE_PENDING_REVIEW_NO_OPERATION",
+   "staticLocalRecipeInputsNotCollected": 3,
+-  "storageDesign": "One at most 8 MiB original response, one anonymous at most 64 MiB expanded tar including all headers/padding, at most 8 MiB member inventory and 4 MiB notice candidates. No member extraction; only exact owned temporary tar is closed/unlinked.",
++  "storageDesign": "One at most 16 MiB original response, one anonymous at most 64 MiB expanded tar including headers/padding, at most 8 MiB member inventory and 4 MiB notice candidates. These main maxima sum 92 MiB before ancillary metadata; the unchanged 96 MiB logical/allocated storage gate remains authoritative and may refuse the operation. No member extraction; only the exact owned anonymous temporary tar is closed/unlinked.",
+   "targetImports": 0,
+   "testsExecuted": 0,
+-  "unit": "UNIT7_BASH_ORIGINAL_SOURCE",
++  "unit": "UNIT7_BASH16_ORIGINAL_SOURCE",
+   "url": "https://ftp.gnu.org/gnu/bash/bash-5.3.tar.gz",
+   "vendorPatchesApplied": false,
+   "wholeChecksumUniverseCount": 13

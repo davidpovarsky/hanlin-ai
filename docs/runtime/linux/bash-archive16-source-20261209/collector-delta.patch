@@ -1,0 +1,33 @@
+--- bb9a2538/collect_bash_source.py
++++ bash16/collect_bash_source.py
+@@ -20,9 +20,9 @@
+ import time
+ 
+ 
+-REPO = Path('/Users/m1/builds/hanlin-linux-bash-archive-source-ff770f81')
+-PREFIX = 'docs/runtime/linux/bash-archive-source-20261209'
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-bash-archive-ff770f81-r1')
++REPO = Path('/Users/m1/builds/hanlin-linux-bash-archive16-source-ff770f81')
++PREFIX = 'docs/runtime/linux/bash-archive16-source-20261209'
++OUTPUT = Path('/Users/m1/builds/hanlin-linux-bash-archive-ff770f81-r2')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+ REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/'
+@@ -35,7 +35,7 @@
+ APORTS_REVISION = '052899da729dfcd14a202ddd63e5d5cc5e2fb533'
+ EXPECTED_SHA512 = '426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8'
+ MIB = 1024 * 1024
+-COMPRESSED_CAP = 8 * MIB
++COMPRESSED_CAP = 16 * MIB
+ EXPANDED_CAP = 64 * MIB
+ STORAGE_CAP = 96 * MIB
+ METADATA_CAP = 8 * MIB
+@@ -491,7 +491,7 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_BASH_ORIGINAL_SOURCE', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_BASH16_ORIGINAL_SOURCE', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,

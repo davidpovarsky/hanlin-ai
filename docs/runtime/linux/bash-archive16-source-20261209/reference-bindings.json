@@ -1,0 +1,55 @@
+{
+  "documents": [
+    {
+      "bytes": 4832,
+      "gitBlobID": "c4ddab566d6429d00afa2a10a8c9204e3b8977a4",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/APKBUILD",
+      "sha256": "12d7db1e062ad4e13c39f22bb0566d09d2c2bca90ed1368105dbac064c5717e1"
+    },
+    {
+      "bytes": 6872,
+      "gitBlobID": "ade6c84cc56ce820579731f5cffaad7d157dd5ac",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/response.body",
+      "sha256": "e58ad2f751c151f7cb3192370c77df9c02660dae2ff7a2421a16cf45580c8524"
+    },
+    {
+      "bytes": 1913,
+      "gitBlobID": "4338196825556f35b0cc6627ba58955af1f0b105",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/response-receipt.json",
+      "sha256": "6e7171f6fcfad8c8a749d91393cd769446d5cb4598bee3ec02b4fabe8ef5fc66"
+    },
+    {
+      "bytes": 694,
+      "gitBlobID": "2b66c147ef382bbcbc3f9a9cdc5de03a683a5fb8",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/request.json",
+      "sha256": "6ce2f8acc405e3093c044056291beb9cba5dad854c98483d04f3fee87307ebcc"
+    },
+    {
+      "bytes": 1332,
+      "gitBlobID": "688835aa74d43360e6de8783c6cd067348111c28",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/authenticated-source.json",
+      "sha256": "f522ad96d2eea990f1fa62a1ee8b7a7ad62aa54e83ed914aa8c810190067c40f"
+    },
+    {
+      "bytes": 9325,
+      "gitBlobID": "4ea0f4107a789ed17568c866e32d85c1ffb0e260",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/05-bash-main/lexical-declarations.json",
+      "sha256": "e927a6e79737536c9adedd866e5a505ad000a6e0170f6a2a117f0d2c97c00508"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "schema": 1,
+  "scope": "Seven fixed original Bash recipe/API and original installed-ledger Git objects. Original read_blob contract retained."
+}
