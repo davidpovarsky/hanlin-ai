@@ -1,0 +1,21 @@
+{
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "sh",
+    "-c",
+    "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+    "sh",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_33e08ed1bcb246f9afa7e753ecbe8a82/sentinelx_env.sh",
+    "",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_33e08ed1bcb246f9afa7e753ecbe8a82/script.py"
+  ],
+  "cwd": null,
+  "duration": 2.2,
+  "interpreter": "python3",
+  "ok": true,
+  "output": "{\"status\": \"SOURCE_APPLIED_AND_STAGED_NOT_COMMITTED\", \"atUTC\": \"2026-12-09T18:30:45.609408+00:00\", \"base\": \"0ea778e8f98f528e87e0bb901826d1c5b2a3a496\", \"worktree\": \"/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3\", \"branch\": \"fix/share-system-fixture-oracle-20261209-3be487f3\", \"capacityBeforeSource\": {\"freeBytes\": 22596722688, \"MemAvailableBytes\": 9168318464, \"diskFloorBytes\": 5368709120, \"RAMFloorBytes\": 1073741824}, \"commonConfigBeforeSHA256\": \"0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35\", \"setupResume\": {\"previousAttempt\": \"source-operation01/RESULT.json\", \"inheritedPatternSHA256\": \"0b1e8ed9b915079c62ccd7fca7eea262ee72417f472750c8e186b41860329622\", \"priorIndexAbsent\": true, \"onlyNewOwnedSparseMetadataReplaced\": true}, \"gitDirectory\": \"/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-system-fixture-oracle-3be487f3\", \"head\": \"0ea778e8f98f528e87e0bb901826d1c5b2a3a496\", \"source\": [{\"path\": \"Packages/HanlinAppExtensionsSDK/Package.swift\", \"bytes\": 4990, \"sha256\": \"d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd\", \"physicalMode\": \"0664\", \"physicalNlink\": 1, \"proposalSHA256\": \"d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd\", \"GitMode\": \"100644\"}, {\"path\": \"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift\", \"bytes\": 20612, \"sha256\": \"49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5\", \"physicalMode\": \"0644\", \"physicalNlink\": 1, \"proposalSHA256\": \"49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5\", \"GitMode\": \"100644\"}, {\"path\": \"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md\", \"bytes\": 3474, \"sha256\": \"8ad848d4f85e89b9a1b42283fad6b5da708b55fcded5732aa04a9ddb1b9d170f\", \"physicalMode\": \"0644\", \"physicalNlink\": 1, \"proposalSHA256\": \"8ad848d4f85e89b9a1b42283fad6b5da708b55fcded5732aa04a9ddb1b9d170f\", \"GitMode\": \"100644\"}], \"productPatch\": {\"bytes\": 26247, \"sha256\": \"01e0603b46a6517785c58c0634c4dd2e6974037072a471c4fa80207ec4fba7f3\"}, \"indexRows\": \"100644 5d6981e20ffb710ef2610d767dc599dd75552a07 0\\tPackages/HanlinAppExtensionsSDK/Package.swift\\n100644 2c122ac586a42703b5a9ef134e4d1b62a809263b 0\\tPackages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift\\n100644 7d73f8f545fd19cd80c174edfbc411b8ad2d6dac 0\\tPackages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md\\n\", \"statusPorcelainZ\": \"M  Packages/HanlinAppExtensionsSDK/Package.swift\\u0000A  Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift\\u0000A  Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md\\u0000\", \"diffCheckOutput\": \"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift:60: trailing whitespace.\\n+        \\n\", \"originalPackagePhysicalMode\": \"0664\", \"commonConfigAfterSHA256\": \"0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35\", \"sparsePattern\": \"/Packages/HanlinAppExtensionsSDK/Package.swift\\n/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/\\n\", \"measuredOwnAllocatedBytesBeforeReceipts\": 5140480, \"RSSSelfBytes\": 17285120, \"RSSChildBytes\": 76525568, \"commit\": null, \"originalGeneratorsOrTestsInvoked\": false, \"MacInvoked\": false, \"oldPacketsOrSDKChanged\": false}",
+  "returncode": 0,
+  "sudo": true
+}

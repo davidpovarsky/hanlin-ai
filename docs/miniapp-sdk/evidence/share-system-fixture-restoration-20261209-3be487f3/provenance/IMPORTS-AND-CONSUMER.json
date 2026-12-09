@@ -1,0 +1,86 @@
+{
+  "currentDeclarations": {
+    "RSSChildBytes": 61181952,
+    "RSSSelfBytes": 15835136,
+    "argv": [
+      "git",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-c",
+      "grep.threads=1",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+      "grep",
+      "-n",
+      "-E",
+      "(struct|class|enum) (HanlinNativePresentationIntentsPackage|HanlinScriptExtensionIntentsPackage|HanlinSharedMiniAppRequest|HanlinGetInvocationResultIntent|HanlinMiniAppShareViewController)",
+      "79033c4ff9715d5f3a87acd93fe598d46668a525",
+      "--",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+      "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI",
+      "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "79033c4ff9715d5f3a87acd93fe598d46668a525:Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift:16:open class HanlinMiniAppShareViewController: HanlinShareViewController {\n79033c4ff9715d5f3a87acd93fe598d46668a525:Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift:418:public struct HanlinNativePresentationIntentsPackage: AppIntentsPackage {}\n79033c4ff9715d5f3a87acd93fe598d46668a525:Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift:6:public struct HanlinGetInvocationResultIntent: AppIntent {\n79033c4ff9715d5f3a87acd93fe598d46668a525:Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift:85:public struct HanlinScriptExtensionIntentsPackage: AppIntentsPackage {}\n79033c4ff9715d5f3a87acd93fe598d46668a525:Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift:6:public struct HanlinSharedMiniAppRequest: Encodable, Hashable, Sendable {\n79033c4ff9715d5f3a87acd93fe598d46668a525:Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift:187:public enum HanlinSharedMiniAppRequestError: Error, Equatable, Sendable {\n79033c4ff9715d5f3a87acd93fe598d46668a525:Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift:8:public enum HanlinSharedMiniAppRequestFile {\n",
+    "stdoutSHA256": "7fb5e64e622252e6055cada004354f6e561a667d8ea86a250a8322fddececf2e"
+  },
+  "currentModules": [
+    {
+      "manifest": "Packages/HanlinPlatform/Package.swift",
+      "modules": [
+        "HanlinExtensionContracts",
+        "HanlinPlatformContracts",
+        "HanlinScriptContracts",
+        "HanlinScriptExtensions"
+      ],
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+    },
+    {
+      "manifest": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "modules": [
+        "HanlinTranslationUI"
+      ],
+      "sha256": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8"
+    }
+  ],
+  "currentSDK": {
+    "commit": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+    "generatorSHA256": "d093200aafa579bde9ef909eec96bd13e1dc33a27de01b9e1d98487fe3bfb704",
+    "generatorScope": "Original SDK templates/catalog generation and xcodegen of its own project.yml; does not author the Hanlin fixture augmentation.",
+    "hasHanlinDependencyOrOptionalAugmentation": false,
+    "ordinaryAppSHA256": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b",
+    "ordinaryProjectSHA256": "ae9a07730d2af59ff43f27cba01d3d1bf484851e55d4b3f33fd5e9d4e711fabe",
+    "packageSHA256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e"
+  },
+  "fixtureImports": [
+    "AppIntents",
+    "CryptoKit",
+    "Foundation",
+    "HanlinExtensionContracts",
+    "HanlinPlatformContracts",
+    "HanlinScriptContracts",
+    "HanlinScriptExtensions",
+    "HanlinTranslationUI",
+    "SwiftUI",
+    "UIKit",
+    "UniformTypeIdentifiers"
+  ],
+  "historicalConsumer": {
+    "appGroup": "group.com.itorah.shortcuts.kit.actions.qa",
+    "extension": "HanlinMiniAppsQA",
+    "host": "ActionsLab",
+    "hostLaunchArgument": "--share-system-lab",
+    "scheme": "HanlinShareSystemLab",
+    "sdkHostHistoricalCommit": "4d47d0b76e799155680adabc4b7d537f32ddcaeb",
+    "secondHostExcludesOptionalHanlinFile": true,
+    "uiTestTarget": "HanlinShareSystemTests"
+  },
+  "historicalReducedPackageLimit": "Historical HanlinNativeShareValidation Package.swift contains pinned cached module/import paths; it is provenance, not an admissible current dependency closure.",
+  "unrecovered": {
+    "augmentationWriter": true,
+    "currentOptionalHostMaterializer": true
+  }
+}

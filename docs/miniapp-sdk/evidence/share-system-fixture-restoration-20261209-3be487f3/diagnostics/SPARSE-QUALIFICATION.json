@@ -1,0 +1,86 @@
+{
+  "RSSChildBytes": 16723968,
+  "RSSSelfBytes": 16723968,
+  "commonConfigSHA256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+  "gitDirectory": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+  "headAndConfig": [
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stdout": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+        "rev-parse",
+        "--abbrev-ref",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stdout": "fix/share-system-fixture-oracle-20261209-3be487f3\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+        "config",
+        "--show-origin",
+        "--get",
+        "core.sparseCheckout"
+      ],
+      "returncode": 0,
+      "stdout": "file:/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-system-fixture-oracle-3be487f3/config.worktree\ttrue\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+        "config",
+        "--show-origin",
+        "--get",
+        "core.sparseCheckoutCone"
+      ],
+      "returncode": 0,
+      "stdout": "file:/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-system-fixture-oracle-3be487f3/config.worktree\tfalse\n"
+    }
+  ],
+  "indexExists": false,
+  "ownedWorktree": "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+  "pattern": {
+    "bytes": 182,
+    "content": "/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift\n/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\n",
+    "matchesOriginalOwnedPattern": true,
+    "mode": "0664",
+    "nlink": 1,
+    "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-system-fixture-oracle-3be487f3/info/sparse-checkout",
+    "sha256": "0b1e8ed9b915079c62ccd7fca7eea262ee72417f472750c8e186b41860329622"
+  },
+  "priorFailureStatus": "FAILED_PRESERVED",
+  "sourceFilesCreated": false
+}

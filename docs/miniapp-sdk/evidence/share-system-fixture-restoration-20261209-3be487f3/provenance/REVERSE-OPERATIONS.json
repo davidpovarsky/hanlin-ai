@@ -1,0 +1,36 @@
+{
+  "executedOnProduct": false,
+  "fixedHanlinCommit": "79033c4ff9715d5f3a87acd93fe598d46668a525",
+  "operations": [
+    {
+      "exactOccurrences": 1,
+      "fromUTF8": "                } catch {\n                    guard error is CancellationError else { throw error }\n                    record[\"cancelledGetError\"] = String(describing: error)\n",
+      "kind": "semanticInverseToAuthenticatedHistoricalFixture",
+      "newSHA256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
+      "originalSHA256": "8768ff469b0652ebe7ae416e45e026647d74eec1330e76aad3ec59d4682855ed",
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+      "toUTF8": "                } catch {\n                    record[\"cancelledGetError\"] = String(describing: error)\n"
+    },
+    {
+      "exactOccurrences": 1,
+      "fromUTF8": "            .product(name: \"HanlinPresentationKit\", package: \"HanlinPresentationSDK\")\n        ], exclude: [\"SystemFixtures\"]),\n        .target(name: \"HanlinCameraCaptureUI\"),",
+      "kind": "wholeFileInverseToFixedGit",
+      "newSHA256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+      "originalSHA256": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8",
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "toUTF8": "            .product(name: \"HanlinPresentationKit\", package: \"HanlinPresentationSDK\")\n        ]),\n        .target(name: \"HanlinCameraCaptureUI\"),"
+    },
+    {
+      "action": "remove only proposed new file",
+      "kind": "trackedTreeRollback",
+      "originalState": "ABSENT",
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift"
+    },
+    {
+      "action": "remove only proposed new file",
+      "kind": "trackedTreeRollback",
+      "originalState": "ABSENT",
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md"
+    }
+  ]
+}

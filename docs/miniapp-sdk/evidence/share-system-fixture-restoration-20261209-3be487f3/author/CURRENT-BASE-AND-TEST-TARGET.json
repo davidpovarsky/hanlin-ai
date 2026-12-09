@@ -1,0 +1,83 @@
+{
+  "actualTestExecution": false,
+  "currentConsumersExactToAcceptedReadset": [
+    {
+      "GitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "bytes": 11187,
+      "commit": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+      "exactPriorCopy": "Proposal/FixedGit/hanlin/Packages/HanlinPlatform/Package.swift",
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82"
+    },
+    {
+      "GitBlob": "d2206718f08267023b95dc0ddebfc6acd56bda2d",
+      "bytes": 1461,
+      "commit": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+      "exactPriorCopy": "Proposal/OriginalAudit/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891"
+    },
+    {
+      "GitBlob": "96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e",
+      "bytes": 3619,
+      "commit": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+      "exactPriorCopy": "Proposal/OriginalAudit/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a"
+    },
+    {
+      "GitBlob": "de877baa299240b2cb3511f2968ff813af2a7491",
+      "bytes": 10334,
+      "commit": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+      "exactPriorCopy": "Proposal/OriginalAudit/Readset/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",
+      "sha256": "29436a297e5ff84914ecf02783b4f51e1007f485285cdce3bd712b33566796ba"
+    },
+    {
+      "GitBlob": "1f0cf3e0a0eba834652b1af1ddf745c07d106756",
+      "bytes": 20009,
+      "commit": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+      "exactPriorCopy": "Proposal/OriginalAudit/Readset/Evidence/ShortcutsExecutionTargets-20261207/cold-window01/itorah-source/Examples/ActionsLab/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+      "path": "Evidence/ShortcutsExecutionTargets-20261207/cold-window01/itorah-source/Examples/ActionsLab/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+      "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633"
+    }
+  ],
+  "existingTestTargetRows": [
+    {
+      "GitBlob": "780c934cac9fecb604dd5aedd5e4944203cd8e50",
+      "GitMode": "100644",
+      "bytes": 42465,
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift",
+      "sha256": "b948b5398ccadffeb71fa5bb21e16467b438ac8a677e144b56dfff101764f4c1",
+      "unchangedByThreePathDelta": true
+    },
+    {
+      "GitBlob": "656ce5432231330889ca1cbf8409764884d942d9",
+      "GitMode": "100644",
+      "bytes": 6850,
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOutputSchemaValidationTests.swift",
+      "sha256": "11f76d896640475de2f8aec643d0af0b40d9fead418b05155cd4928e63fc5c3f",
+      "unchangedByThreePathDelta": true
+    },
+    {
+      "GitBlob": "c2aa47202e730603b44382e57b895bcb990c46b1",
+      "GitMode": "100644",
+      "bytes": 4202,
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppShareProviderTests.swift",
+      "sha256": "1a36e1d8c39ac68f3fc18586c20656918b9722eaa784cce31696ea3346fdb18a",
+      "unchangedByThreePathDelta": true
+    },
+    {
+      "GitBlob": "a43d68223c9d61efc60e1690dacc818885d83f54",
+      "GitMode": "100644",
+      "bytes": 14720,
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppShareSessionTests.swift",
+      "sha256": "8b2443330a8016cac0ae2bd0525deb78867f09bc391c942433d24bf6a5bb03aa",
+      "unchangedByThreePathDelta": true
+    }
+  ],
+  "existingTestsTouched": false,
+  "fixedBase": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "newFixtureDirectoryAbsentAtBase": true,
+  "originalPackageSHA256": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8"
+}

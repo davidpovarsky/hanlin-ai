@@ -1,0 +1,56 @@
+{
+  "P1551Snapshot": "Fixed9d0 remains historical; no relabeling or new metadata generation. Any later admitted fixture inventory must describe the actual checkout and the new optional path/exclusion.",
+  "actualChangedPaths": [
+    "Packages/HanlinAppExtensionsSDK/Package.swift",
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md"
+  ],
+  "changedExisting837Input": {
+    "newSHA256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+    "oldSHA256": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8",
+    "path": "Packages/HanlinAppExtensionsSDK/Package.swift"
+  },
+  "currentBase": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "currentNativeReuseClaim": false,
+  "frozen837Or14Or44Modified": false,
+  "newPathsAbsentFromOld837And14": [
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md"
+  ],
+  "standaloneSDKSourceModified": false,
+  "vectors": [
+    {
+      "cohort": "originalA2UI837",
+      "hits": [
+        {
+          "authoredOverlay": false,
+          "baseGitBlob": "03e529d957542fc2952e69765d73a092a43a52dc",
+          "bytes": 4961,
+          "gitMode": "100644",
+          "mode": 420,
+          "mutableByOriginalGenerator": false,
+          "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+          "role": "manifestDeclaration",
+          "sha256": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8"
+        }
+      ],
+      "manifest": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-generator-source03/SOURCE-MANIFEST.json",
+      "rows": 837,
+      "sha256": "db1a7ef04e5ef264f3fe3b19f8ff54c127c87cd4e497115ceacbfdded56b4338"
+    },
+    {
+      "cohort": "authored14",
+      "hits": [],
+      "manifest": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-extraction-source03/SOURCE-FILES.json",
+      "rows": 14,
+      "sha256": "818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4"
+    },
+    {
+      "cohort": "standaloneSDK44",
+      "hits": [],
+      "manifest": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-1f1-native-phase-a-source01/immutable02/controller/EXPECTED-CURRENT44.json",
+      "rows": 44,
+      "sha256": "e8917a48f7abba35b5e25c5210b64563f14873a8f2c4126a50e6070e9c132bae"
+    }
+  ]
+}

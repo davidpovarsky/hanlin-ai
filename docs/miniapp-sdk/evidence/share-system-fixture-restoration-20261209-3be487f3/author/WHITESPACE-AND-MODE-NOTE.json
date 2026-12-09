@@ -1,0 +1,32 @@
+{
+  "GitMode": "100644",
+  "actualSourceDiffCheck": {
+    "argv": [
+      "git",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md"
+    ],
+    "returncode": 2,
+    "stderr": "",
+    "stdout": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift:60: trailing whitespace.\n+        \n"
+  },
+  "classification": "One restored historical whitespace line, not a new guard regression; raw exit2 preserved.",
+  "immutableCopyMode": "0644",
+  "originalAndCurrentLineUTF8": "        \n",
+  "originalHostSHA256": "8768ff469b0652ebe7ae416e45e026647d74eec1330e76aad3ec59d4682855ed",
+  "originalLine": 60,
+  "packagePhysicalMode": "0664",
+  "physicalAndGitModesConflated": false,
+  "whitespaceChangedToForcePass": false
+}

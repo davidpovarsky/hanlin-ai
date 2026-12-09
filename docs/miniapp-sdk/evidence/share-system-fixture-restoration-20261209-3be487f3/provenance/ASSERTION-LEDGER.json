@@ -1,0 +1,67 @@
+{
+  "all11MethodsUnchanged": true,
+  "arithmeticLimit": "next=20 is host arithmetic after in-process Get, not proof of a following Apple Shortcuts action.",
+  "bytes": 20009,
+  "fixedCommit": "79033c4ff9715d5f3a87acd93fe598d46668a525",
+  "followingShortcutActionExecuted": false,
+  "gitBlob": "1f0cf3e0a0eba834652b1af1ddf745c07d106756",
+  "historicalActualCancellationReceiptSHA256": "deb11ffecc9dc1c58fdc38def70fb46963789571ab5626cce63b3bb4756a48d5",
+  "historicalPassReclassified": false,
+  "legacyWaitAll19Cases": "NOT_RUN; unchanged and outside this proposal",
+  "methods": [
+    {
+      "name": "testSystemShareConfirmsInteractiveOutputAndUsesExactResultInNextStep",
+      "newSourceAcceptance": "NOT_RUN"
+    },
+    {
+      "name": "testSystemShareCancelWaitsForExactCancelledReceipt",
+      "newSourceAcceptance": "NOT_RUN"
+    },
+    {
+      "name": "testOrdinaryJSONStillUsesOriginalShareInbox",
+      "newSourceAcceptance": "NOT_RUN"
+    },
+    {
+      "name": "testShortcutsApplicationIsAvailableAndCapturesRealSystemUI",
+      "newSourceAcceptance": "NOT_RUN"
+    },
+    {
+      "name": "testInspectActualNewShortcutEditorForOriginalMiniAppActions",
+      "newSourceAcceptance": "NOT_RUN"
+    },
+    {
+      "name": "testDurableConfirmationWinsOverLateSystemCancellation",
+      "newSourceAcceptance": "NOT_RUN"
+    },
+    {
+      "name": "testSystemCancellationWinsBeforeNativeConfirmation",
+      "newSourceAcceptance": "NOT_RUN"
+    },
+    {
+      "name": "testOriginalTombstonePersistenceFailureDoesNotBecomeCancellationSuccess",
+      "newSourceAcceptance": "NOT_RUN"
+    },
+    {
+      "name": "testCurrentOriginalNativeActionKeepsItsAccessibilityIdentityAndResult",
+      "newSourceAcceptance": "NOT_RUN"
+    },
+    {
+      "name": "testInspectOriginalMiniAppActionsInActualShortcutsEditor",
+      "newSourceAcceptance": "NOT_RUN"
+    },
+    {
+      "name": "testOperateObservedSignedShortcutRoute",
+      "newSourceAcceptance": "NOT_RUN"
+    }
+  ],
+  "normalReturnRejectionPreserved": true,
+  "oracleChange": "Only CancellationError can satisfy the existing cancellation catch. All other errors reach the original RESULT ERROR handler.",
+  "ordinaryShareAndPersistenceFailureBranchesPreserved": true,
+  "primaryAffectedExistingMethods": [
+    "testSystemShareCancelWaitsForExactCancelledReceipt",
+    "testSystemCancellationWinsBeforeNativeConfirmation"
+  ],
+  "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633",
+  "successReceiptIDAndPayloadAssertionsPreserved": true,
+  "testSource": "Evidence/ShortcutsExecutionTargets-20261207/cold-window01/itorah-source/Examples/ActionsLab/HanlinShareSystemTests/HanlinShareSystemTests.swift"
+}
