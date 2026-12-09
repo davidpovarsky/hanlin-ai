@@ -9,7 +9,8 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
     private var restoreFullScreenAppsAfterResize = false
 
     override func setUpWithError() throws { continueAfterFailure = false }
-    override func tearDownWithError() throws {
+    @MainActor
+    override func tearDown() async throws {
         app.terminate()
         XCUIDevice.shared.orientation = .portrait
         if restoreFullScreenAppsAfterResize {
