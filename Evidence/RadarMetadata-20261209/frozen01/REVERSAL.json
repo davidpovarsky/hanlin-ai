@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "name": "Retain child-only Series context",
+      "before": "\"CheckBoxItem\", \"Col\", \"RadioItem\", \"SelectItem\", \"SwitchItem\", \"TabItem\"",
+      "after": "\"CheckBoxItem\", \"Col\", \"RadioItem\", \"SelectItem\", \"Series\", \"SwitchItem\", \"TabItem\""
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "name": "Append original RadarChart and Series descriptions",
+      "before": "        return [\n",
+      "after": "        return [\n            // Original 0.18.9 chart data uses a child-only Series list.\n            // Legend choices and data fallback remain local to the renderer.\n            definition(\"RadarChart\", semanticID: \"hanlin.component.radar-chart\",\n                properties: [\"labels\": array(string)], required: [\"labels\"],\n                examples: [\"labels\": .array([.string(\"First\"), .string(\"Second\"), .string(\"Third\")])],\n                children: [.init(property: \"series\", cardinality: .list)],\n                interactive: true),\n            definition(\"Series\", semanticID: \"hanlin.component.chart-series\",\n                properties: [\"category\": string, \"values\": array(number)],\n                required: [\"category\", \"values\"],\n                examples: [\"category\": .string(\"Example\"),\n                    \"values\": .array([.number(10), .number(0), .number(5)])],\n                label: .property(\"category\")),\n"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "name": "Update exact child-only aggregate membership",
+      "before": "\"CheckBoxItem\", \"Col\", \"RadioItem\", \"SelectItem\", \"SwitchItem\", \"TabItem\"",
+      "after": "\"CheckBoxItem\", \"Col\", \"RadioItem\", \"SelectItem\", \"Series\", \"SwitchItem\", \"TabItem\""
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "name": "Update exact definition aggregate membership",
+      "before": "            \"SwitchGroup\", \"SwitchItem\", \"RadioGroup\", \"RadioItem\", \"Tabs\", \"TabItem\", \"Table\", \"Col\"\n",
+      "after": "            \"SwitchGroup\", \"SwitchItem\", \"RadioGroup\", \"RadioItem\", \"Tabs\", \"TabItem\", \"Table\", \"Col\",\n            \"RadarChart\", \"Series\"\n"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "name": "Add focused original metadata contracts",
+      "before": "\n}\n\nprivate func requiredMetadata",
+      "after": "\n    @Test(arguments: [\"original\", \"torah\"])\n    func radarMetadataPreservesOriginalSeriesAndLocalLegendBoundaries(_ key: String) async throws {\n        let catalog = try key == \"torah\" ? OpenUICatalogs.torah() : OpenUICatalogs.original()\n        let metadata = try await requiredMetadata(catalog.reference)\n        let radar = try #require(metadata.definition(named: \"RadarChart\"))\n        let series = try #require(metadata.definition(named: \"Series\"))\n        #expect(radar.reference == .init(\"hanlin.component.radar-chart\"))\n        #expect(series.reference == .init(\"hanlin.component.chart-series\"))\n\n        let string: HanlinValueSchema = .string(minLength: nil, maxLength: nil, pattern: nil)\n        let number: HanlinValueSchema = .number(minimum: nil, maximum: nil)\n        #expect(radar.resolvedPropertySchema == .object(\n            properties: [\"labels\": .array(items: string, minItems: nil, maxItems: nil)],\n            required: [\"labels\"], additionalProperties: false\n        ))\n        #expect(radar.childSlots == [.init(property: \"series\", cardinality: .list)])\n        #expect(series.resolvedPropertySchema == .object(\n            properties: [\n                \"category\": string,\n                \"values\": .array(items: number, minItems: nil, maxItems: nil)\n            ], required: [\"category\", \"values\"], additionalProperties: false\n        ))\n        #expect(series.childSlots.isEmpty)\n        #expect(series.requirements.accessibility.labelSource == .property(\"category\"))\n        for definition in [radar, series] {\n            try definition.validateMetadata()\n            #expect(definition.bindings.isEmpty)\n            #expect(definition.actions.isEmpty)\n            #expect(definition.requirements.accessibility.valueProperty == nil)\n            #expect(definition.mapping.catalog == catalog.reference)\n            #expect(!metadata.unavailableComponentNames.contains(definition.mapping.typeName))\n        }\n\n        // The gallery/Studio handoff retains the original parent requirement.\n        // Legend visibility is presentation state, never an exported field/action.\n        #expect(metadata.childOnlyComponentNames.contains(\"Series\"))\n        #expect(!metadata.childOnlyComponentNames.contains(\"RadarChart\"))\n    }\n\n    @Test(arguments: [\n        PresentationValue.array([]),\n        .array([.number(0)]),\n        .array([.number(-5), .number(0), .number(12.5)]),\n        .array([.number(1e20), .number(0.0001)])\n    ])\n    func seriesMetadataRoundTripsOriginalNumericData(_ values: PresentationValue) async throws {\n        let metadata = try await requiredMetadata(.init(\"openui.original\"))\n        let series = try #require(metadata.definition(named: \"Series\"))\n        let example = HanlinComponentDefinition(\n            reference: series.reference, mapping: series.mapping, usage: series.usage,\n            resolvedPropertySchema: series.resolvedPropertySchema,\n            exampleProperties: [\"category\": .string(\"Example · דוגמה\"), \"values\": values],\n            bindings: series.bindings, actions: series.actions,\n            childSlots: series.childSlots, requirements: series.requirements\n        )\n        // Preserve original numeric documentation data without inventing plot\n        // limits. The unchanged renderer owns eligibility and full-data fallback.\n        try example.validateMetadata()\n        let restored = try JSONDecoder().decode(\n            HanlinComponentDefinition.self, from: JSONEncoder().encode(example)\n        )\n        #expect(restored == example)\n        #expect(restored.exampleProperties[\"values\"] == values)\n        guard case let .object(properties, required, additionalProperties) = restored.resolvedPropertySchema else {\n            Issue.record(\"Expected original series property object\"); return\n        }\n        #expect(properties[\"values\"] == .array(\n            items: .number(minimum: nil, maximum: nil), minItems: nil, maxItems: nil\n        ))\n        #expect(required == [\"category\", \"values\"])\n        #expect(!additionalProperties)\n        #expect(restored.bindings.isEmpty)\n        #expect(restored.actions.isEmpty)\n    }\n\n}\n\nprivate func requiredMetadata"
+    }
+  ],
+  "results": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "candidateSHA256": "0084331b033dbbefb4dd73943f92ee5bf27efc34222bfc0e8033a7a54155d649",
+      "restoredSHA256": "2a60cd96df9c9514b4b66e3dfad726b3b946d35563c48edd4d3e7f318f5061df",
+      "originalSHA256": "2a60cd96df9c9514b4b66e3dfad726b3b946d35563c48edd4d3e7f318f5061df",
+      "exact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "candidateSHA256": "6d485f552364a6b77ad5bd5cea6858c1ea9b36b8b10f550d8fc439429e3dede9",
+      "restoredSHA256": "05009fc0a5482f1485c58b8fd2181ef8673c3031ac23dd7c5d42c2d7471659e0",
+      "originalSHA256": "05009fc0a5482f1485c58b8fd2181ef8673c3031ac23dd7c5d42c2d7471659e0",
+      "exact": true
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "atUTC": "2026-12-09T03:32:53.876404+00:00",
+  "base": "e7d5be93f07e7e0942ea6f071313d190d8651f91",
+  "sourceReadsetSHA256": "8dfb22490a1c714c4dc9a44f30aaca46524c14dcf78ac64365d006bfbe25b276",
+  "literalReversal": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "candidateSHA256": "0084331b033dbbefb4dd73943f92ee5bf27efc34222bfc0e8033a7a54155d649",
+      "restoredSHA256": "2a60cd96df9c9514b4b66e3dfad726b3b946d35563c48edd4d3e7f318f5061df",
+      "originalSHA256": "2a60cd96df9c9514b4b66e3dfad726b3b946d35563c48edd4d3e7f318f5061df",
+      "exact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "candidateSHA256": "6d485f552364a6b77ad5bd5cea6858c1ea9b36b8b10f550d8fc439429e3dede9",
+      "restoredSHA256": "05009fc0a5482f1485c58b8fd2181ef8673c3031ac23dd7c5d42c2d7471659e0",
+      "originalSHA256": "05009fc0a5482f1485c58b8fd2181ef8673c3031ac23dd7c5d42c2d7471659e0",
+      "exact": true
+    }
+  ],
+  "operationCount": 5,
+  "oldDefinitionNames": [
+    "Table",
+    "Col",
+    "Tabs",
+    "TabItem",
+    "Input",
+    "TextArea",
+    "Select",
+    "SelectItem",
+    "Slider",
+    "Button",
+    "Buttons",
+    "Form",
+    "FormControl",
+    "Label",
+    "CheckBoxGroup",
+    "CheckBoxItem",
+    "SwitchGroup",
+    "SwitchItem",
+    "RadioGroup",
+    "RadioItem"
+  ],
+  "newDefinitionNames": [
+    "RadarChart",
+    "Series",
+    "Table",
+    "Col",
+    "Tabs",
+    "TabItem",
+    "Input",
+    "TextArea",
+    "Select",
+    "SelectItem",
+    "Slider",
+    "Button",
+    "Buttons",
+    "Form",
+    "FormControl",
+    "Label",
+    "CheckBoxGroup",
+    "CheckBoxItem",
+    "SwitchGroup",
+    "SwitchItem",
+    "RadioGroup",
+    "RadioItem"
+  ],
+  "oldDefinitionBodyOrderExact": true,
+  "fourResourceTuplesExact": true,
+  "resourceTupleTextSHA256": "03a8700e04d66bcf8493ea58207ebebc2cd838e0a3271c200835444a724c819f",
+  "oldMethodNames": [
+    "exactBundledProvenanceAndExistingMappings",
+    "descriptionsDoNotMutateHistoricalProfilesOrInstallCatalogs",
+    "unsupportedReferencesAndUnmappedComponentsRemainUnavailable",
+    "changedBundledInterpreterCannotReuseReviewedDescriptions",
+    "mixedReviewedResourceTuplesRemainUnavailable",
+    "tabsMetadataPreservesOriginalChildAndSelectionBoundaries",
+    "fieldAndActionMetadataPreservesOriginalProtocolBoundaries",
+    "tableMetadataPreservesOriginalColumnAndLocalStateBoundaries",
+    "columnMetadataRoundTripsUnconstrainedExampleData"
+  ],
+  "newMethodNames": [
+    "exactBundledProvenanceAndExistingMappings",
+    "descriptionsDoNotMutateHistoricalProfilesOrInstallCatalogs",
+    "unsupportedReferencesAndUnmappedComponentsRemainUnavailable",
+    "changedBundledInterpreterCannotReuseReviewedDescriptions",
+    "mixedReviewedResourceTuplesRemainUnavailable",
+    "tabsMetadataPreservesOriginalChildAndSelectionBoundaries",
+    "fieldAndActionMetadataPreservesOriginalProtocolBoundaries",
+    "tableMetadataPreservesOriginalColumnAndLocalStateBoundaries",
+    "columnMetadataRoundTripsUnconstrainedExampleData",
+    "radarMetadataPreservesOriginalSeriesAndLocalLegendBoundaries",
+    "seriesMetadataRoundTripsOriginalNumericData"
+  ],
+  "allOriginalAssertionsRetainedExceptExactMembershipAdditions": true,
+  "changedPaths": [
+    "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+    "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift"
+  ],
+  "productDiffCheck": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "sourceReadsetRowsRehashed": 20,
+  "testExecution": false,
+  "SwiftAndNative": "NOT_RUN"
+}

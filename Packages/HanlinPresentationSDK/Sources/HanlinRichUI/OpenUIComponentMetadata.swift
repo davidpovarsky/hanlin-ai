@@ -141,7 +141,7 @@ enum OpenUIComponentMetadataSource {
             schemaVersion: 1, catalog: reference,
             sourcePackages: manifest.packages, resourceSHA256: hashes,
             definitions: definitions,
-            childOnlyComponentNames: ["CheckBoxItem", "Col", "RadioItem", "SelectItem", "SwitchItem", "TabItem"]
+            childOnlyComponentNames: ["CheckBoxItem", "Col", "RadioItem", "SelectItem", "Series", "SwitchItem", "TabItem"]
                 .filter { name in definitions.contains { $0.mapping.typeName == name } }.sorted(),
             unavailableComponentNames: catalog.components.filter { name in
                 !definitions.contains { $0.mapping.typeName == name }
@@ -227,6 +227,19 @@ enum OpenUIComponentMetadataSource {
         }
 
         return [
+            // Original 0.18.9 chart data uses a child-only Series list.
+            // Legend choices and data fallback remain local to the renderer.
+            definition("RadarChart", semanticID: "hanlin.component.radar-chart",
+                properties: ["labels": array(string)], required: ["labels"],
+                examples: ["labels": .array([.string("First"), .string("Second"), .string("Third")])],
+                children: [.init(property: "series", cardinality: .list)],
+                interactive: true),
+            definition("Series", semanticID: "hanlin.component.chart-series",
+                properties: ["category": string, "values": array(number)],
+                required: ["category", "values"],
+                examples: ["category": .string("Example"),
+                    "values": .array([.number(10), .number(0), .number(5)])],
+                label: .property("category")),
             // Original react-ui 0.18.9 owns column topology and cell contents.
             // Paging/search/sort are renderer-local; Col.type is a display hint.
             definition("Table", semanticID: "hanlin.component.table",

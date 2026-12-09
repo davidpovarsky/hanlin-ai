@@ -1,0 +1,785 @@
+import HanlinLocalization
+#if canImport(SwiftUI) && canImport(Charts) && (canImport(UIKit) || canImport(AppKit))
+import SwiftUI
+import Charts
+import HanlinPresentationKit
+
+/// Rendering only: all expressions, $bindings and action plans come from the
+/// original lang-core evaluator. The catalog prompt lists these actual mappings.
+struct NativeOpenUINode: View {
+    let value: PresentationValue
+    let runtime: OpenUIBridgeModel
+    let configuration: OpenUIRendererConfiguration
+    @State private var tabsSelection = TabsSelection()
+    @State private var accordionSelection = AccordionSelection()
+    @State private var galleryMount: GalleryMount?
+    @State private var selectedGalleryImage: GalleryPreview?
+
+    /// Local state of the original Tabs view, scoped like React's keyed renderer.
+    /// The content sizes come from the existing JS evaluator, before projection.
+    private struct TabsInput: Equatable {
+        let runtime: ObjectIdentifier
+        let renderer: PresentationRendererGeneration?
+        let nodeID: String
+        let items: [PresentationValue]
+        let contentSizes: [PresentationValue]
+
+        func hasSameMount(as other: Self) -> Bool {
+            runtime == other.runtime && renderer == other.renderer && nodeID == other.nodeID
+        }
+        var firstValue: String { items.first?.object?["props"]?.object?["value"]?.string ?? "" }
+    }
+
+    private struct TabsSelection {
+        var input: TabsInput?
+        var active = ""
+        var userHasInteracted = false
+        var previousContentSizes: [String: Double] = [:]
+
+        mutating func update(_ next: TabsInput) {
+            if input.map({ !$0.hasSameMount(as: next) }) ?? true { self = .init() }
+            input = next
+            if active.isEmpty { active = next.firstValue }
+            guard !userHasInteracted else { return }
+            var candidate: String?
+            var nextSizes: [String: Double] = [:]
+            for metric in next.contentSizes {
+                guard let value = metric.object?["value"]?.string,
+                      let size = metric.object?["size"]?.number, size.isFinite, size >= 0 else { continue }
+                nextSizes[value] = size
+                if size > previousContentSizes[value, default: 0] { candidate = value }
+            }
+            previousContentSizes = nextSizes
+            if let candidate, !candidate.isEmpty { active = candidate }
+        }
+    }
+
+    /// The original Accordion follows only item-count growth until the user
+    /// chooses or collapses a section. Values, not positions, identify selection.
+    private struct AccordionInput: Equatable {
+        let runtime: ObjectIdentifier
+        let renderer: PresentationRendererGeneration?
+        let nodeID: String
+        let items: [PresentationValue]
+
+        func hasSameMount(as other: Self) -> Bool {
+            runtime == other.runtime && renderer == other.renderer && nodeID.utf8.elementsEqual(other.nodeID.utf8)
+        }
+
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            guard lhs.hasSameMount(as: rhs), lhs.items == rhs.items else { return false }
+            // Keep the original typed source comparison, with exact JS value
+            // identity for input refresh and captured-binding admission.
+            return zip(lhs.items, rhs.items).allSatisfy { left, right in
+                let leftValue = left.object?["props"]?.object?["value"]?.string ?? ""
+                let rightValue = right.object?["props"]?.object?["value"]?.string ?? ""
+                return leftValue.utf8.elementsEqual(rightValue.utf8)
+            }
+        }
+    }
+
+    private struct AccordionSelection {
+        var input: AccordionInput?
+        var active = ""
+        var userHasInteracted = false
+        var previousItemCount = 0
+
+        mutating func update(_ next: AccordionInput) {
+            if input.map({ !$0.hasSameMount(as: next) }) ?? true { self = .init() }
+            input = next
+            if !userHasInteracted, next.items.count > previousItemCount,
+               let newest = next.items.last {
+                active = newest.object?["props"]?.object?["value"]?.string ?? ""
+            }
+            // Shrink and reordering do not select a substitute. The original
+            // value can become visible again if that same item returns.
+            previousItemCount = next.items.count
+        }
+    }
+
+    private struct GallerySource: Equatable {
+        let value: PresentationValue
+        let runtime: ObjectIdentifier
+        let policy: OpenUIRendererPolicy
+        let renderer: PresentationRendererGeneration?
+        let isReady: Bool
+    }
+
+    private struct GalleryMount: Equatable {
+        let id = UUID()
+        let source: GallerySource
+    }
+
+    /// The original AsyncImage already owns acquisition. Retain only its loaded
+    /// image while this local presentation is open; do not resolve another URL.
+    private struct GalleryPreview: Identifiable {
+        let id = UUID()
+        let image: Image
+        let alt: String
+    }
+    private var node: [String: PresentationValue] { value.object ?? [:] }
+    private var props: [String: PresentationValue] {
+        var result = node["props"]?.object ?? [:]
+        if let pending = runtime.value(for: id, fallback: nil) { result["currentValue"] = pending }
+        return result
+    }
+    private var type: String { node["typeName"]?.string ?? "" }
+    private var id: String { node["id"]?.string ?? "" }
+    private var enabled: Bool { node["enabled"] == .bool(true) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+        Group {
+            if configuration.policy == .live, let custom = configuration.nativeComponent?(
+                .init(id: id, typeName: type, properties: props, isEnabled: enabled),
+                .init(read: { runtime.value(for: id, fallback: $0) },
+                      write: { runtime.field(id, value: $0) }, trigger: { runtime.action(id) })) {
+                custom
+            } else {
+            switch type {
+            case "Stack", "Card", "Form", "FormControl", "Buttons", "FollowUps", "Tabs", "Accordion", "Carousel":
+                layout.accessibilityElement(children: .contain)
+            case "Input", "TextArea", "Select", "DatePicker", "Slider", "CheckBoxGroup", "RadioGroup", "SwitchGroup", "Chips", "OptionCards", "Button":
+                control
+            case "BarChart", "LineChart", "AreaChart", "HorizontalBarChart", "PieChart", "ScatterChart", "RadarChart", "RadialChart":
+                chart
+            case "Table", "EntityList", "ListBlock", "Steps", "ImageGallery", "Comparison", "Sources":
+                collection.accessibilityElement(children: .contain)
+            default:
+                textOrMedia
+            }
+            }
+        }
+        .accessibilityIdentifier("openui-native-\(type)-\(text("name", fallback: id))")
+        if !text("validationError").isEmpty {
+            Text(text("validationError")).font(HanlinTypography.caption).foregroundStyle(.red)
+                .accessibilityLabel(text("validationError"))
+        }
+        }
+    }
+
+    @ViewBuilder private var layout: some View {
+        switch type {
+        case "Stack", "Card":
+            Group {
+                if text("direction") == "row" {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(alignment: .top, spacing: gap) { children(props["children"]) }
+                        VStack(alignment: .leading, spacing: gap) { children(props["children"]) }
+                    }
+                } else { VStack(alignment: .leading, spacing: gap) { children(props["children"]) } }
+            }
+            .padding(type == "Card" && text("variant") != "clear" ? 12 : 0)
+            .background(type == "Card" && text("variant") != "clear" ? Color.secondary.opacity(0.08) : .clear,
+                        in: RoundedRectangle(cornerRadius: 14))
+        case "Form":
+            VStack(alignment: .leading, spacing: 14) { children(props["fields"]); children(props["buttons"]) }
+        case "FormControl":
+            VStack(alignment: .leading, spacing: 6) {
+                Text(text("label")).font(HanlinTypography.subheadline.weight(.medium))
+                children(props["input"])
+                if !text("hint").isEmpty { Text(text("hint")).font(HanlinTypography.caption).foregroundStyle(.secondary) }
+            }
+        case "Buttons":
+            if text("direction") == "column" { VStack(alignment: .leading) { children(props["buttons"]) } }
+            else { ViewThatFits { HStack { children(props["buttons"]) }; VStack(alignment: .leading) { children(props["buttons"]) } } }
+        case "FollowUps": VStack(alignment: .leading, spacing: 8) { children(props["items"]) }
+        case "Tabs":
+            let items = array("items").filter { $0.object?["props"]?.object?["value"]?.string != nil }
+            let input = TabsInput(runtime: ObjectIdentifier(runtime), renderer: runtime.rendererGeneration,
+                nodeID: id, items: items, contentSizes: node["tabContentSizes"]?.array ?? [])
+            let active = tabsSelection.input?.hasSameMount(as: input) == true ? tabsSelection.active : ""
+            let chosen = active.isEmpty ? input.firstValue : active
+            VStack(alignment: .leading) {
+                if !items.isEmpty {
+                    Picker(hanlin: "Section", selection: Binding(get: { chosen }, set: { value in
+                        guard let renderer = input.renderer, runtime.rendererGeneration == renderer,
+                              tabsSelection.input == input,
+                              items.contains(where: { $0.object?["props"]?.object?["value"]?.string == value }) else { return }
+                        tabsSelection.userHasInteracted = true
+                        tabsSelection.active = value
+                    })) {
+                        ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                            let p = item.object?["props"]?.object ?? [:]
+                            Text(p["trigger"]?.string ?? "").tag(p["value"]?.string ?? "")
+                        }
+                    }.pickerStyle(.segmented)
+                    if let item = items.first(where: { $0.object?["props"]?.object?["value"]?.string == chosen }) {
+                        children(item.object?["props"]?.object?["content"])
+                    }
+                }
+            }
+            .onChange(of: input, initial: true) { _, next in tabsSelection.update(next) }
+        case "Accordion":
+            let items = array("items")
+            let input = AccordionInput(runtime: ObjectIdentifier(runtime), renderer: runtime.rendererGeneration,
+                nodeID: id, items: items)
+            let active = accordionSelection.input?.hasSameMount(as: input) == true ? accordionSelection.active : ""
+            VStack(alignment: .leading) {
+                ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                    let p = item.object?["props"]?.object ?? [:]
+                    let itemValue = p["value"]?.string ?? ""
+                    DisclosureGroup(p["trigger"]?.string ?? "Details", isExpanded: Binding(
+                        get: { !active.isEmpty && active.utf8.elementsEqual(itemValue.utf8) },
+                        set: { expanded in
+                            guard let renderer = input.renderer, runtime.rendererGeneration == renderer,
+                                  accordionSelection.input == input else { return }
+                            let next = expanded ? itemValue : ""
+                            // Original JS values use exact string identity; Swift
+                            // canonical equivalence must not merge distinct IDs.
+                            // Controlled Radix emits only for a changed value.
+                            guard !next.utf8.elementsEqual(accordionSelection.active.utf8) else { return }
+                            accordionSelection.userHasInteracted = true
+                            accordionSelection.active = next
+                        })) { children(p["content"]) }
+                }
+            }
+            .onChange(of: input, initial: true) { _, next in accordionSelection.update(next) }
+        case "Carousel":
+            ScrollView(.horizontal) { HStack(alignment: .top, spacing: 12) {
+                ForEach(Array(array("children").enumerated()), id: \.offset) { _, item in
+                    VStack(alignment: .leading) { children(item) }.containerRelativeFrame(.horizontal)
+                }
+            }.scrollTargetLayout() }.scrollTargetBehavior(.viewAligned)
+        default: EmptyView()
+        }
+    }
+
+    @ViewBuilder private var control: some View {
+        switch type {
+        case "Input":
+            if text("type") == "password" { SecureField(text("placeholder"), text: stringBinding).textFieldStyle(.roundedBorder).disabled(!enabled) }
+            else {
+                TextField(text("placeholder"), text: stringBinding).textFieldStyle(.roundedBorder)
+                    #if canImport(UIKit)
+                    .keyboardType(text("type") == "number" ? .decimalPad : text("type") == "email" ? .emailAddress : .default)
+                    #endif
+                    .disabled(!enabled)
+            }
+        case "TextArea": TextField(text("placeholder"), text: stringBinding, axis: .vertical).lineLimit(3...8).textFieldStyle(.roundedBorder).disabled(!enabled)
+        case "Select", "RadioGroup":
+            Picker(text("name"), selection: stringBinding) {
+                ForEach(Array(array("items").enumerated()), id: \.offset) { _, item in
+                    let p = item.object?["props"]?.object ?? [:]
+                    Text(p["label"]?.string ?? "").tag(p["value"]?.string ?? "")
+                }
+            }.pickerStyle(.menu).disabled(!enabled)
+        case "DatePicker":
+            if text("mode") == "range" {
+                VStack(alignment: .leading) {
+                    DatePicker(hanlin: "Start date", selection: dateBinding(key: "from"), displayedComponents: [.date])
+                    DatePicker(hanlin: "End date", selection: dateBinding(key: "to"),
+                        in: (date(props["currentValue"]?.object?["from"]) ?? .distantPast)..., displayedComponents: [.date])
+                }.disabled(!enabled)
+            } else {
+                DatePicker(text("name"), selection: dateBinding(), displayedComponents: [.date]).disabled(!enabled)
+            }
+        case "Slider":
+            let minimum = number("min", fallback: 0)
+            let maximum = max(minimum + 0.0001, number("max", fallback: 100))
+            VStack(alignment: .leading) {
+                if !text("label").isEmpty { Text(text("label")) }
+                Slider(value: sliderBinding(index: 0, minimum: minimum, maximum: maximum),
+                    in: minimum...maximum, step: max(0.0001, number("step", fallback: 1)))
+                    .accessibilityLabel(text("label", fallback: text("name"))).disabled(!enabled)
+                if (props["currentValue"]?.array?.count ?? 0) > 1 {
+                    Slider(value: sliderBinding(index: 1, minimum: minimum, maximum: maximum),
+                        in: minimum...maximum, step: max(0.0001, number("step", fallback: 1)))
+                        .accessibilityLabel(Text("\(text("label", fallback: text("name"))) upper value", bundle: HanlinLocalization.bundle)).disabled(!enabled)
+                }
+            }
+        case "CheckBoxGroup", "SwitchGroup": booleanGroupControl
+        case "Chips", "OptionCards": selectionControl
+        case "Button":
+            Button(text("label"), role: text("type") == "destructive" ? .destructive : nil) { runtime.action(id) }
+                .buttonStyle(.bordered).disabled(!enabled)
+        default: EmptyView()
+        }
+    }
+
+
+    @ViewBuilder private var booleanGroupControl: some View {
+        let items = array("items")
+        // Build the declared defaults once per render. Repeated names have the
+        // same last-declaration default as the original React aggregate.
+        let defaults = Self.booleanGroupValues(items: items, current: nil)
+        VStack(alignment: .leading) {
+            ForEach(Array(items.enumerated()), id: \.offset) { index, item in
+                let itemProps = item.object?["props"]?.object ?? [:]
+                let name = itemProps["name"]?.string ?? ""
+                Toggle(isOn: Binding(get: {
+                    // Keep the existing synchronous pending-value read: two
+                    // native edits may arrive before the next tree is rendered.
+                    Self.booleanGroupValue(props["currentValue"]?.object?[name],
+                                           fallback: defaults[name] ?? .bool(false)) == .bool(true)
+                }, set: { next in
+                    guard enabled else { return }
+                    var values = Self.booleanGroupValues(items: array("items"),
+                                                         current: props["currentValue"])
+                    values[name] = .bool(next)
+                    runtime.field(id, value: .object(values))
+                })) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(itemProps["label"]?.string ?? name)
+                        if let description = itemProps["description"]?.string, !description.isEmpty {
+                            Text(description).font(HanlinTypography.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                .disabled(!enabled)
+                .accessibilityIdentifier("openui-native-\(type)-\(id)-item-\(index)")
+            }
+        }
+    }
+
+    /// Original CheckBoxGroup/SwitchGroup getAggregate semantics. Only declared
+    /// names survive an edit; untouched defaults are display values, not writes.
+    static func booleanGroupValues(items: [PresentationValue],
+                                   current: PresentationValue?) -> [String: PresentationValue] {
+        let stored = current?.object ?? [:]
+        var result: [String: PresentationValue] = [:]
+        for item in items {
+            let properties = item.object?["props"]?.object ?? [:]
+            let name = properties["name"]?.string ?? ""
+            let fallback = booleanGroupValue(properties["defaultChecked"], fallback: .bool(false))
+            result[name] = booleanGroupValue(stored[name], fallback: fallback)
+        }
+        return result
+    }
+
+    private static func booleanGroupValue(_ value: PresentationValue?,
+                                          fallback: PresentationValue) -> PresentationValue {
+        guard let value, value != .null else { return fallback }
+        return value
+    }
+
+    @ViewBuilder private var selectionControl: some View {
+        let selected = Self.selectionValues(current: props["currentValue"],
+                                            defaultValue: props["defaultValue"],
+                                            multiple: selectionIsMultiple)
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: type == "Chips" ? 110 : 180),
+                                    spacing: HanlinControlMetrics.rowSpacing)],
+                  alignment: .leading, spacing: HanlinControlMetrics.rowSpacing) {
+            ForEach(Array(array("items").enumerated()), id: \.offset) { index, item in
+                let itemProps = item.object?["props"]?.object ?? [:]
+                let itemValue = itemProps["value"]?.string ?? ""
+                if !itemValue.isEmpty {
+                    Button {
+                        guard enabled, itemProps["disabled"] != .bool(true) else { return }
+                        // A second event can arrive before SwiftUI recomputes
+                        // this body. Read the original synchronous pending-value
+                        // overlay now instead of toggling a captured selection.
+                        let latest = Self.selectionValues(
+                            current: runtime.value(for: id, fallback: props["currentValue"]),
+                            defaultValue: props["defaultValue"], multiple: selectionIsMultiple)
+                        runtime.field(id, value: Self.toggledSelection(latest, value: itemValue,
+                                                                     multiple: selectionIsMultiple))
+                    } label: {
+                        selectionLabel(itemProps, selected: selected.contains(itemValue))
+                            .frame(maxWidth: .infinity,
+                                   minHeight: HanlinControlMetrics.minimumHitTarget, alignment: .leading)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(selected.contains(itemValue) ? Color.accentColor : Color.secondary)
+                    .disabled(!enabled || itemProps["disabled"] == .bool(true))
+                    .accessibilityAddTraits(selected.contains(itemValue) ? .isSelected : [])
+                    .accessibilityValue(selected.contains(itemValue)
+                        ? String(localized: "Selected", table: "OpenUINativeComponents",
+                                 bundle: HanlinLocalization.bundle)
+                        : String(localized: "Not selected", table: "OpenUINativeComponents",
+                                 bundle: HanlinLocalization.bundle))
+                    .accessibilityIdentifier("openui-native-\(type)-\(text("name", fallback: id))-option-\(index)")
+                }
+            }
+        }
+        .accessibilityElement(children: .contain)
+    }
+
+    @ViewBuilder private func selectionLabel(_ item: [String: PresentationValue], selected: Bool) -> some View {
+        if type == "Chips" {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                children(item["icon"])
+                Text(item["label"]?.string ?? "").multilineTextAlignment(.leading)
+                if selected { Image(systemName: "checkmark").accessibilityHidden(true) }
+            }
+        } else {
+            VStack(alignment: .leading, spacing: 6) {
+                // Use the original child renderer: its Image acquisition and
+                // Markdown rules still enforce strict localPreview. Icon is
+                // intentionally still an honest unsupported native component.
+                children(item["topContent"])
+                HStack(alignment: .firstTextBaseline) {
+                    markdown(item["title"]?.string ?? "").font(HanlinTypography.headline)
+                    if selected { Image(systemName: "checkmark").accessibilityHidden(true) }
+                }
+                if let subtitle = item["subtitle"]?.string, !subtitle.isEmpty {
+                    markdown(subtitle).font(HanlinTypography.subheadline).foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    private var selectionIsMultiple: Bool {
+        text("type", fallback: type == "Chips" ? "multiple" : "single") == "multiple"
+    }
+
+    /// Same scalar/array display normalization as the pinned original
+    /// selectionFieldUtils. This is view projection, not another form store.
+    static func selectionValues(current: PresentationValue?, defaultValue: PresentationValue?,
+                                multiple: Bool) -> [String] {
+        if multiple {
+            if let values = current?.array { return values.compactMap(\.string) }
+            if let value = current?.string { return value.isEmpty ? [] : [value] }
+            if let values = defaultValue?.array { return values.compactMap(\.string) }
+            if let value = defaultValue?.string { return value.isEmpty ? [] : [value] }
+        } else {
+            if let value = current?.string { return value.isEmpty ? [] : [value] }
+            if let value = current?.array?.first?.string { return value.isEmpty ? [] : [value] }
+            if let value = defaultValue?.string { return value.isEmpty ? [] : [value] }
+            if let value = defaultValue?.array?.first?.string { return value.isEmpty ? [] : [value] }
+        }
+        return []
+    }
+
+    static func toggledSelection(_ selected: [String], value: String, multiple: Bool) -> PresentationValue {
+        if !multiple { return selected.first == value ? .null : .string(value) }
+        let next = selected.contains(value) ? selected.filter { $0 != value } : selected + [value]
+        return .array(next.map(PresentationValue.string))
+    }
+
+    @ViewBuilder private var textOrMedia: some View {
+        switch type {
+        case "CardHeader", "InlineHeader":
+            VStack(alignment: .leading, spacing: 4) {
+                Text(text("title", fallback: text("heading"))).font(HanlinTypography.headline)
+                let detail = text("subtitle", fallback: text("description"))
+                if !detail.isEmpty { Text(detail).font(HanlinTypography.subheadline).foregroundStyle(.secondary) }
+            }
+        case "Title": Text(text("text")).font(HanlinTypography.title2.weight(.semibold)).textSelection(.enabled)
+        case "Conclusion": markdown(text("text")).font(HanlinTypography.body.weight(.medium)).textSelection(.enabled)
+        case "TextContent", "MarkDownRenderer", "Paragraph": markdown(text("text", fallback: text("textMarkdown"))).textSelection(.enabled)
+        case "Text", "BoldText":
+            VStack(alignment: .leading) {
+                Text(text("value")).fontWeight(type == "BoldText" ? .semibold : .regular)
+                if !text("subtext").isEmpty { Text(text("subtext")).font(HanlinTypography.caption).foregroundStyle(.secondary) }
+            }.textSelection(.enabled)
+        case "Label": Text(text("text")).font(HanlinTypography.subheadline)
+        case "CodeBlock": ScrollView(.horizontal) { Text(text("codeString")).font(HanlinTypography.callout.monospaced()).textSelection(.enabled) }
+        case "Separator": Divider()
+        case "Image", "ImageBlock": image(url: text("src"), alt: text("alt"))
+        case "Tag": Text(text("text")).font(HanlinTypography.caption).padding(.horizontal, 8).padding(.vertical, 4).background(.quaternary, in: Capsule())
+        case "TagBlock":
+            ScrollView(.horizontal) { HStack { ForEach(Array(array("tags").enumerated()), id: \.offset) { _, tag in
+                Text(tag.string ?? "").font(HanlinTypography.caption).padding(6).background(.quaternary, in: Capsule())
+            } } }
+        case "TextCallout", "Callout":
+            VStack(alignment: .leading) { Text(text("title")).font(HanlinTypography.headline); Text(text("description")) }
+                .padding(12).background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
+        case "SourceQuote":
+            VStack(alignment: .leading, spacing: 6) {
+                markdown(text("text")).textSelection(.enabled)
+                if props["hasAction"] == .bool(true) {
+                    Button(text("reference")) { runtime.action(id) }.font(HanlinTypography.caption).disabled(!enabled)
+                } else { Text(text("reference")).font(HanlinTypography.caption) }
+            }.padding(.leading, 10).overlay(alignment: .leading) { Rectangle().fill(.secondary.opacity(0.4)).frame(width: 2) }
+        default:
+            Text("This component is unavailable in the native renderer.", bundle: HanlinLocalization.bundle)
+                .font(HanlinTypography.callout).foregroundStyle(.secondary)
+                .accessibilityIdentifier("hanlin-openui-unsupported-component")
+        }
+    }
+
+    @ViewBuilder private var collection: some View {
+        switch type {
+        case "Table":
+            let sourceColumns = array("columns")
+            let input = Self.dataTableInput(columns: sourceColumns, tableID: id)
+            HanlinDataTable(columns: input.columns, rows: input.rows) { row, column in
+                children(Self.dataTableValue(columns: sourceColumns, row: row.sourceIndex, column: column.sourceIndex))
+            }
+        case "ImageGallery":
+            imageGallery
+        case "EntityList":
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach(Array(array("rows").enumerated()), id: \.offset) { _, item in
+                    HStack(alignment: .top) { Text(item.object?["left"]?.displayText ?? ""); Spacer(); Text(item.object?["right"]?.displayText ?? "") }
+                }
+            }
+        case "ListBlock", "Steps":
+            VStack(alignment: .leading, spacing: 12) {
+                ForEach(Array(array("items").enumerated()), id: \.offset) { index, item in
+                    let p = item.object?["props"]?.object ?? [:]
+                    if p["hasAction"] == .bool(true), let itemID = item.object?["id"]?.string {
+                        Button { runtime.action(itemID) } label: { listRow(p, index: index) }
+                            .buttonStyle(.plain).disabled(!enabled || item.object?["enabled"] != .bool(true))
+                    } else { listRow(p, index: index) }
+                }
+            }
+        case "Comparison":
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .top) { comparisonPositions }
+                VStack(alignment: .leading) { comparisonPositions }
+            }
+        case "Sources":
+            VStack(alignment: .leading) { ForEach(Array(array("references").enumerated()), id: \.offset) { _, ref in Text(ref.displayText).font(HanlinTypography.caption) } }
+        default: EmptyView()
+        }
+    }
+
+    private var imageGallery: some View {
+        let source = GallerySource(value: value, runtime: ObjectIdentifier(runtime), policy: configuration.policy,
+                                   renderer: runtime.rendererGeneration, isReady: runtime.isReady)
+        let mount = galleryMount
+        let currentMount = $galleryMount
+        let selection = $selectedGalleryImage
+        return ScrollView(.horizontal) { HStack(alignment: .top) {
+            ForEach(Array(array("images").enumerated()), id: \.offset) { index, item in
+                let alt = item.object?["alt"]?.string ?? ""
+                image(url: item.object?["src"]?.string ?? "", alt: alt,
+                      previewIdentifier: "openui-native-gallery-image-\(id)-\(index)") { [weak runtime] loadedImage in
+                    // Retained native controls must belong to this source and
+                    // this actual appearance, including an equal-source remount.
+                    guard let mount, mount.source == source,
+                          currentMount.wrappedValue == mount, source.policy == .live, source.isReady,
+                          let renderer = source.renderer, let runtime, runtime.isReady,
+                          runtime.rendererGeneration == renderer else { return }
+                    selection.wrappedValue = GalleryPreview(image: loadedImage, alt: alt)
+                }
+                .frame(width: 220)
+                .disabled(source.policy != .live || !source.isReady || source.renderer == nil || mount?.source != source)
+            }
+        } }
+        .onAppear {
+            selection.wrappedValue = nil
+            currentMount.wrappedValue = GalleryMount(source: source)
+        }
+        .onChange(of: source) { _, next in
+            selection.wrappedValue = nil
+            if currentMount.wrappedValue != nil {
+                currentMount.wrappedValue = GalleryMount(source: next)
+            }
+        }
+        .onDisappear {
+            currentMount.wrappedValue = nil
+            selection.wrappedValue = nil
+        }
+        .sheet(item: selection) { preview in
+            VStack(spacing: 12) {
+                HStack {
+                    Spacer()
+                    Button {
+                        guard selection.wrappedValue?.id == preview.id else { return }
+                        selection.wrappedValue = nil
+                    } label: {
+                        Label {
+                            Text("Close", bundle: HanlinLocalization.bundle)
+                        } icon: { Image(systemName: "xmark") }
+                        .frame(minWidth: HanlinControlMetrics.minimumHitTarget,
+                               minHeight: HanlinControlMetrics.minimumHitTarget)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("openui-native-gallery-preview-close")
+                }
+                preview.image.resizable().scaledToFit()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .accessibilityLabel(preview.alt.isEmpty
+                        ? Text("Image", bundle: HanlinLocalization.bundle) : Text(verbatim: preview.alt))
+                    .accessibilityIdentifier("openui-native-gallery-preview-image")
+            }
+            .padding()
+            .frame(idealWidth: 720, idealHeight: 560)
+        }
+    }
+
+    @ViewBuilder private var comparisonPositions: some View {
+        ForEach(Array(array("positions").enumerated()), id: \.offset) { _, position in
+            VStack(alignment: .leading) { Text(position.object?["title"]?.string ?? "").font(HanlinTypography.headline); Text(position.object?["text"]?.string ?? "") }.padding(8)
+        }
+    }
+
+    @ViewBuilder private var chart: some View {
+        if type == "RadarChart" || type == "RadialChart" {
+            NativeOpenUIPolarChart(kind: type == "RadarChart" ? .radar : .radial, properties: props)
+        } else if let projection = HanlinDataChartProjection(openUITypeName: type, properties: props) {
+            HanlinDataChart(kind: projection.kind, points: projection.sourcePoints,
+                            title: text("title"), height: number("height", fallback: 220),
+                            isDonut: text("variant") == "donut")
+        }
+    }
+
+    private func text(_ key: String, fallback: String = "") -> String { props[key]?.string ?? fallback }
+    private func number(_ key: String, fallback: Double) -> Double { props[key]?.number ?? fallback }
+    private func array(_ key: String) -> [PresentationValue] { props[key]?.array ?? [] }
+    private var gap: CGFloat { ["none": 0, "xs": 4, "s": 8, "m": 12, "l": 16, "xl": 24, "2xl": 32][text("gap")] ?? 12 }
+    private var stringBinding: Binding<String> {
+        Binding(get: { text("currentValue", fallback: text("defaultValue")) }, set: { runtime.field(id, value: .string($0)) })
+    }
+    private func date(_ value: PresentationValue?) -> Date? {
+        guard let raw = value?.object?["__hanlinOpenUIDate"]?.string ?? value?.string else { return nil }
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        if let value = formatter.date(from: raw) { return value }
+        formatter.formatOptions = [.withInternetDateTime]
+        return formatter.date(from: raw)
+    }
+    private func dateValue(_ value: Date) -> PresentationValue {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        return .object(["__hanlinOpenUIDate": .string(formatter.string(from: value))])
+    }
+    private func dateBinding(key: String? = nil) -> Binding<Date> {
+        Binding(get: {
+            date(key.map { props["currentValue"]?.object?[$0] } ?? props["currentValue"]) ?? .now
+        }, set: { next in
+            if let key {
+                var range = props["currentValue"]?.object ?? [:]
+                range[key] = dateValue(next)
+                if key == "from", let end = date(range["to"]), end < next { range["to"] = dateValue(next) }
+                runtime.field(id, value: .object(range))
+            } else { runtime.field(id, value: dateValue(next)) }
+        })
+    }
+    private func sliderBinding(index: Int, minimum: Double, maximum: Double) -> Binding<Double> {
+        Binding(get: {
+            let values = props["currentValue"]?.array ?? []
+            return min(maximum, max(minimum, values.indices.contains(index) ? values[index].number ?? minimum : minimum))
+        }, set: { next in
+            var values = props["currentValue"]?.array ?? [.number(minimum)]
+            guard values.indices.contains(index) else { return }
+            let lower = index > 0 ? values[index - 1].number ?? minimum : minimum
+            let upper = index + 1 < values.count ? values[index + 1].number ?? maximum : maximum
+            values[index] = .number(min(upper, max(lower, next)))
+            runtime.field(id, value: .array(values))
+        })
+    }
+    private func listRow(_ props: [String: PresentationValue], index: Int) -> some View {
+        HStack(alignment: .top) {
+            if text("variant") == "image", let item = props["image"]?.object {
+                image(url: item["src"]?.string ?? "", alt: item["alt"]?.string ?? "").frame(width: 44)
+            } else { Text("\(index + 1).", bundle: HanlinLocalization.bundle).foregroundStyle(.secondary) }
+            VStack(alignment: .leading) {
+                Text(props["title"]?.string ?? "").fontWeight(.medium)
+                children(props["subtitle"] ?? props["details"])
+                if let label = props["actionLabel"]?.string { Text(label).font(HanlinTypography.caption).foregroundStyle(.tint) }
+            }
+        }
+    }
+    /// Preserve the evaluator's original column positions, including gaps left by
+    /// non-column values. Rows are positional in the original column-array schema.
+    static func dataTableInput(columns source: [PresentationValue], tableID: String)
+        -> (columns: [HanlinDataTableColumn], rows: [HanlinDataTableRow]) {
+        let columns: [HanlinDataTableColumn] = source.enumerated().compactMap { index, value in
+            guard let properties = value.object?["props"]?.object else { return nil }
+            // The original Grid identifies column occurrences by position. A
+            // repeated column reference must remain two columns, even when the
+            // supplied node IDs match. Cell payload IDs remain untouched below.
+            return .init(id: "\(tableID)/column/\(index)",
+                         title: properties["label"]?.string ?? "", sourceIndex: index)
+        }
+        let count = columns.map { column in
+            source[column.sourceIndex].object?["props"]?.object?["data"]?.array?.count ?? 0
+        }.max() ?? 0
+        let rows = (0..<count).map { index in
+            HanlinDataTableRow(id: "\(tableID)/row/\(index)", sourceIndex: index, cells: columns.map { column in
+                dataTableCell(dataTableValue(columns: source, row: index, column: column.sourceIndex) ?? .null)
+            })
+        }
+        return (columns, rows)
+    }
+
+    /// This exact original value reaches children(_:) after any local projection.
+    static func dataTableValue(columns: [PresentationValue], row: Int, column: Int) -> PresentationValue? {
+        guard columns.indices.contains(column),
+              let data = columns[column].object?["props"]?.object?["data"]?.array,
+              data.indices.contains(row) else { return nil }
+        return data[row]
+    }
+
+    /// Index only the original renderer's known, visible text properties. Never
+    /// search a serialized node, hidden field value, URL, binding or action payload.
+    static func dataTableCell(_ value: PresentationValue) -> HanlinDataTableCell {
+        switch value {
+        case .null, .string, .number, .bool:
+            return .init(scalar: value)
+        case let .array(values):
+            let text = values.map { dataTableCell($0).searchText }.filter { !$0.isEmpty }.joined(separator: " ")
+            return text.isEmpty ? .empty : .init(.string(text))
+        case let .object(node):
+            guard let type = node["typeName"]?.string, let properties = node["props"]?.object else { return .empty }
+            func text(_ key: String, fallback: String = "") -> String { properties[key]?.string ?? fallback }
+            let labels: [String]
+            switch type {
+            case "Title", "Label", "Tag": labels = [text("text")]
+            case "Conclusion": labels = [String(previewMarkdown(text("text")).characters)]
+            case "TextContent", "MarkDownRenderer", "Paragraph":
+                labels = [String(previewMarkdown(text("text", fallback: text("textMarkdown"))).characters)]
+            case "Text", "BoldText": labels = [text("value"), text("subtext")]
+            case "Button": labels = [text("label")]
+            case "CodeBlock": labels = [text("codeString")]
+            case "CardHeader", "InlineHeader":
+                labels = [text("title", fallback: text("heading")), text("subtitle", fallback: text("description"))]
+            case "TextCallout", "Callout": labels = [text("title"), text("description")]
+            case "SourceQuote": labels = [String(previewMarkdown(text("text")).characters), text("reference")]
+            case "Image", "ImageBlock": labels = [text("alt")]
+            case "TagBlock": labels = properties["tags"]?.array?.compactMap(\.string) ?? []
+            default: return .empty
+            }
+            let visibleText = labels.filter { !$0.isEmpty }.joined(separator: " ")
+            return visibleText.isEmpty ? .empty : .init(.string(visibleText))
+        }
+    }
+
+
+    @ViewBuilder private func children(_ value: PresentationValue?) -> some View {
+        if let values = value?.array {
+            ForEach(Array(values.enumerated()), id: \.offset) { _, child in
+                if child.object?["typeName"] != nil {
+                    AnyView(NativeOpenUINode(value: child, runtime: runtime, configuration: configuration))
+                } else if child != .null { Text(child.displayText).textSelection(.enabled) }
+            }
+        } else if let value, value.object?["typeName"] != nil { AnyView(NativeOpenUINode(value: value, runtime: runtime, configuration: configuration)) }
+        else if let value, value != .null { Text(value.displayText).textSelection(.enabled) }
+    }
+    private func markdown(_ source: String) -> Text {
+        guard configuration.policy == .localPreview else { return Text(.init(source)) }
+        return Text(Self.previewMarkdown(source))
+    }
+
+    static func previewMarkdown(_ source: String) -> AttributedString {
+        var result = (try? AttributedString(markdown: source,
+            options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))) ?? AttributedString(source)
+        result.link = nil
+        result.imageURL = nil
+        return result
+    }
+
+    @ViewBuilder private func image(url: String, alt: String,
+                                   previewIdentifier: String? = nil,
+                                   openPreview: (@MainActor (Image) -> Void)? = nil) -> some View {
+        if configuration.policy == .localPreview {
+            // No URL is resolved or loaded in preview, including local file URLs.
+            Text(alt).foregroundStyle(.secondary).accessibilityLabel(alt)
+        } else {
+            AsyncImage(url: URL(string: url)) { phase in
+                if let image = phase.image {
+                    if let openPreview, let previewIdentifier {
+                        Button { openPreview(image) } label: {
+                            image.resizable().scaledToFit()
+                                .frame(minWidth: HanlinControlMetrics.minimumHitTarget,
+                                       minHeight: HanlinControlMetrics.minimumHitTarget)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(alt.isEmpty
+                            ? Text("Image", bundle: HanlinLocalization.bundle) : Text(verbatim: alt))
+                        .accessibilityHint(Text("Open full-size image", tableName: "RichMediaUI",
+                                                bundle: HanlinLocalization.bundle))
+                        .accessibilityIdentifier(previewIdentifier)
+                    } else { image.resizable().scaledToFit() }
+                }
+                else { Text(alt).foregroundStyle(.secondary) }
+            }.accessibilityLabel(alt.isEmpty && openPreview != nil
+                ? Text("Image", bundle: HanlinLocalization.bundle) : Text(verbatim: alt))
+        }
+    }
+}
+#endif
