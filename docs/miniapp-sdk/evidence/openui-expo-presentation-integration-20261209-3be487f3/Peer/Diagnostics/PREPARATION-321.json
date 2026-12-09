@@ -1,0 +1,6 @@
+{
+  "stage": "Peer metadata preparation only",
+  "error": "ReferenceError: TextEncoder is not defined",
+  "cause": "The code-mode display tried unavailable TextEncoder after storing the complete prepared file map.",
+  "effect": "No remote write, source change or execution occurred. The saved file map is reused; only optional display accounting is omitted."
+}

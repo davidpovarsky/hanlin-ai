@@ -1,0 +1,24 @@
+{
+  "id": "job_91ad5ad75b3b",
+  "type": "job_result",
+  "source": "script_run@host_d9371d7904a92eba",
+  "severity": "info",
+  "tool": "script_run",
+  "host": "host_d9371d7904a92eba",
+  "status": "succeeded",
+  "exit_code": 0,
+  "created_at": 1796833530.1954865,
+  "started_at": "2026-12-09T16:25:30.241966+00:00",
+  "finished_at": "2026-12-09T16:26:09.798009+00:00",
+  "duration_s": 39.56,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 300,
+  "read": true,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"name\": \"source-inventory-write\", \"returncode\": 0, \"elapsedSeconds\": 1.3208318719407544, \"resultSHA256\": \"11702cddeac81fc613cb78e133dc605aafba26e77802916d8b28ef7e8fc28e1d\", \"stdout\": \"Wrote source inventory: 104 sources, 223 local public exports; E2E not inferred.\\n\"}\n{\"name\": \"reachability-write\", \"returncode\": 0, \"elapsedSeconds\": 19.83500694402028, \"resultSHA256\": \"79b06b5e79e0b29c22bb8f84aea268188d90fdc7c3115a641fe97824c2974762\", \"stdout\": \"Wrote 100 canonical Host-runtime reachability cells plus separate original-library and local-presentation records; no physical/E2E pass inferred.\\n\"}\n{\"name\": \"source-inventory-check\", \"returncode\": 0, \"elapsedSeconds\": 0.8689996259054169, \"resultSHA256\": \"97d651d47f1e3b92c16a3d8392485cc1cb56bc70e2f210e0639e923872e4819d\", \"stdout\": \"PASS: SDK source inventory matches 104 sources and 223 local public exports.\\n\"}\n{\"name\": \"reachability-check\", \"returncode\": 0, \"elapsedSeconds\": 16.973338678944856, \"resultSHA256\": \"255aa83363f1d874a3c8a4db04dac2715840a2fd8a11a4516c7517412099465d\", \"stdout\": \"PASS: 100 unique source-backed reachability cells; no E2E pass inferred.\\n\"}\n{\"summarySHA256\": \"ef9a9a5e1147ef54d16a395376211f2c6555f73220b63b1b3e089fe294c69ccf\", \"changedOutputs\": [\"docs/miniapp-sdk/MANIFEST_REFERENCE.md\", \"docs/miniapp-sdk/extension-reachability.json\", \"docs/miniapp-sdk/extension-reachability.md\", \"docs/miniapp-sdk/source-inventory.json\"], \"success\": true}"
+}

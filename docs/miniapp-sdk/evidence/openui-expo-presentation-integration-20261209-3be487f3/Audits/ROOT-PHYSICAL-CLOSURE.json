@@ -1,0 +1,116 @@
+{
+  "utc": "2026-12-09T16:31:24.008890+00:00",
+  "summarySHA256": "ef9a9a5e1147ef54d16a395376211f2c6555f73220b63b1b3e089fe294c69ccf",
+  "providerJob": "job_91ad5ad75b3b",
+  "naturalExit": 0,
+  "observations": [
+    {
+      "utc": "2026-12-09T16:31:23.003745+00:00",
+      "rows": [
+        {
+          "name": "source-inventory-write",
+          "kind": "pid",
+          "id": 3785737,
+          "state": "ESRCH"
+        },
+        {
+          "name": "source-inventory-write",
+          "kind": "pgid",
+          "id": 3785737,
+          "state": "ESRCH"
+        },
+        {
+          "name": "reachability-write",
+          "kind": "pid",
+          "id": 3785770,
+          "state": "ESRCH"
+        },
+        {
+          "name": "reachability-write",
+          "kind": "pgid",
+          "id": 3785770,
+          "state": "ESRCH"
+        },
+        {
+          "name": "source-inventory-check",
+          "kind": "pid",
+          "id": 3785931,
+          "state": "ESRCH"
+        },
+        {
+          "name": "source-inventory-check",
+          "kind": "pgid",
+          "id": 3785931,
+          "state": "ESRCH"
+        },
+        {
+          "name": "reachability-check",
+          "kind": "pid",
+          "id": 3785942,
+          "state": "ESRCH"
+        },
+        {
+          "name": "reachability-check",
+          "kind": "pgid",
+          "id": 3785942,
+          "state": "ESRCH"
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-09T16:31:24.008796+00:00",
+      "rows": [
+        {
+          "name": "source-inventory-write",
+          "kind": "pid",
+          "id": 3785737,
+          "state": "ESRCH"
+        },
+        {
+          "name": "source-inventory-write",
+          "kind": "pgid",
+          "id": 3785737,
+          "state": "ESRCH"
+        },
+        {
+          "name": "reachability-write",
+          "kind": "pid",
+          "id": 3785770,
+          "state": "ESRCH"
+        },
+        {
+          "name": "reachability-write",
+          "kind": "pgid",
+          "id": 3785770,
+          "state": "ESRCH"
+        },
+        {
+          "name": "source-inventory-check",
+          "kind": "pid",
+          "id": 3785931,
+          "state": "ESRCH"
+        },
+        {
+          "name": "source-inventory-check",
+          "kind": "pgid",
+          "id": 3785931,
+          "state": "ESRCH"
+        },
+        {
+          "name": "reachability-check",
+          "kind": "pid",
+          "id": 3785942,
+          "state": "ESRCH"
+        },
+        {
+          "name": "reachability-check",
+          "kind": "pgid",
+          "id": 3785942,
+          "state": "ESRCH"
+        }
+      ]
+    }
+  ],
+  "signalsSent": [],
+  "scope": "Four recorded original audit child leaders/groups only; not a global idle claim."
+}

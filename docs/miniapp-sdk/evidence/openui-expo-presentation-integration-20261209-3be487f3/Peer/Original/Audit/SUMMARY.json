@@ -1,0 +1,66 @@
+{
+  "atUTC": "2026-12-09T16:26:09.783959+00:00",
+  "head": "be486ad2968add681ac046271069589c5d3cc447",
+  "beforeOutputs": {
+    "docs/miniapp-sdk/source-inventory.json": "c82fbec8d87aeb162734a4347030b6eb7014d30c3053634efdbec5558b5e78ad",
+    "docs/miniapp-sdk/MANIFEST_REFERENCE.md": "0eaa08963dd833c4b6c888874d876a48d13053ac9a78a0368182e8e5b436473d",
+    "docs/miniapp-sdk/extension-reachability.json": "0212df78711a57d6f03afb3a4188f1952246095e1e44450441ca711948ec07f3",
+    "docs/miniapp-sdk/extension-reachability.md": "3ee74a98aa44cfbffda1e989d97b45bd8e5ed2c299d02d3dabe226bce46a4d41"
+  },
+  "afterOutputs": {
+    "docs/miniapp-sdk/source-inventory.json": "588bf08e2b57826e38d080f6e77e999facd1e3516ce2be245a5b05d091accbb8",
+    "docs/miniapp-sdk/MANIFEST_REFERENCE.md": "e72a1251af3ea167808164b1bcfcd57994a0fdbf5baad443472db3ca9d2a2a0e",
+    "docs/miniapp-sdk/extension-reachability.json": "67364f9b48ed127545ed2ea1d1f35a18e827951a7c4af38b72ecab077f5a5f00",
+    "docs/miniapp-sdk/extension-reachability.md": "7733350aae928803c7ae64665c11c72523a7e790d331fdf75f09669257c5bd5c"
+  },
+  "changedOutputs": [
+    "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+    "docs/miniapp-sdk/extension-reachability.json",
+    "docs/miniapp-sdk/extension-reachability.md",
+    "docs/miniapp-sdk/source-inventory.json"
+  ],
+  "originalCommands": 4,
+  "records": [
+    {
+      "name": "source-inventory-write",
+      "resultSHA256": "11702cddeac81fc613cb78e133dc605aafba26e77802916d8b28ef7e8fc28e1d",
+      "returncode": 0,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    },
+    {
+      "name": "reachability-write",
+      "resultSHA256": "79b06b5e79e0b29c22bb8f84aea268188d90fdc7c3115a641fe97824c2974762",
+      "returncode": 0,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    },
+    {
+      "name": "source-inventory-check",
+      "resultSHA256": "97d651d47f1e3b92c16a3d8392485cc1cb56bc70e2f210e0639e923872e4819d",
+      "returncode": 0,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    },
+    {
+      "name": "reachability-check",
+      "resultSHA256": "255aa83363f1d874a3c8a4db04dac2715840a2fd8a11a4516c7517412099465d",
+      "returncode": 0,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    }
+  ],
+  "success": true,
+  "all104ProductInputsUnchangedDuringCommands": true,
+  "testsReplayed": false,
+  "nativeAcceptance": "NOT_INFERRED",
+  "OpenUIIncluded": true
+}

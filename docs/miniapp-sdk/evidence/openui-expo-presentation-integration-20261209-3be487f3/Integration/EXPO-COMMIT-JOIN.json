@@ -1,0 +1,781 @@
+{
+  "utc": "2026-12-09T15:18:50.963300+00:00",
+  "donor": "684d3faf461fc0136a6eb7bc7ab6c5e1f7c61b0a",
+  "parent": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+  "tree": "5743e83e1c7dd03c9c71fd456276703512c85aaa",
+  "all128GitIndexPhysicalExact": true,
+  "all124ProofOriginsExact": true,
+  "receiptSHA256": "1491d7d0f434f18d65dc9dafd0ca835ba3d69a524ccdbd5270978e081a01fa75",
+  "rows": [
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "sha256": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84",
+      "bytes": 10788,
+      "gitBlob": "ca1c201ffba9deceb671934754f41345a9dc5714"
+    },
+    {
+      "path": "Scripts/Expo/Tests/host-services.test.mjs",
+      "sha256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+      "bytes": 10796,
+      "gitBlob": "e3d7dee8280708223625ea1b1246cb66b4c5ad96"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/custody01/HANDOFF.json",
+      "sha256": "938f7804f519cf4a25ce7d3c41e3a3aa4ac5f303e8f5375659a97ecc0856aec1",
+      "bytes": 3322,
+      "gitBlob": "d59ff62935f0531f4d3dfe438c294266dde9ab55"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/custody01/READBACK.json",
+      "sha256": "5ad144beb429e7de06d1fb8d370fdced54a94d82e1244e925675ff7d87c3526e",
+      "bytes": 21459,
+      "gitBlob": "63a8b64146d2a6de76b66cd2d3b26cff0b5e8a02"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/AUTHORED-TEST-APPEND.mjs",
+      "sha256": "1cd9837f94ec4a30b34550e54288ccd744b49d685c1c29d66895e34a62a54fbd",
+      "bytes": 4526,
+      "gitBlob": "171b005e56dc7dca9ce25839965c54f9cc18c8ab"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Authority/FORECAST-SEND.json",
+      "sha256": "c985092bea931035a0ce3e46ba93f612cf5bcc44c2161af8f5424f9ed4762d19",
+      "bytes": 163,
+      "gitBlob": "7fb03d4c9fa792966e278f264211a9f93e2df9eb"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Authority/HEARTBEAT-FREEZE.json",
+      "sha256": "2fbcd4af0fb1fa223161fe8475508b63d630420009a4c27ca78054d184cb1f11",
+      "bytes": 706,
+      "gitBlob": "f553dff80c04e5fa12b5231bbca519ec94adf533"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Authority/INBOX-BEFORE.json",
+      "sha256": "6849a16d5521ac2079cb2cee31347806f0df291bde78c2cfadfc4e3b610ea9d1",
+      "bytes": 27023,
+      "gitBlob": "242029b050b5d7a9e4ea21c7fa4f6a4e515ad43d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Authority/OWNERSHIP-SEND.json",
+      "sha256": "d174cc64ddf375426d76628c8fa1ade358c593d5724bf8a224254164de4719f7",
+      "bytes": 1364,
+      "gitBlob": "601ea1616e26445a0ad77dab5adccff56de46863"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Authority/PRIOR-NATIVESCRIPT-COMPILER-PRECISION.json",
+      "sha256": "ddbef6ff1a706669f2e8c1f0cd33098d0f684d280683a7e58a127e5c83d32d2e",
+      "bytes": 1695,
+      "gitBlob": "3da20b358f5b5676776c2ef95b2af10317623c0a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Authority/RELEASE-SEND.json",
+      "sha256": "b3fa64be6d8bc033408ac6dcaee72c5f6f57e92f3149384c42ada89af2939134",
+      "bytes": 163,
+      "gitBlob": "3e235ec91ebebc497f8608686d90af2a8be7c80c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Authority/ROOT-DEPENDENCY-RECOVERY-SCOPE.json",
+      "sha256": "5b7fb3d4187a7351ee7c4e59c201fa05b9f7191bcfad1aa1f60c57c3f54e765c",
+      "bytes": 731,
+      "gitBlob": "9761c465dcb537dc170890611428d90f87d6476f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Authority/ROOT-SCOPE.json",
+      "sha256": "1b88d85614edb535b12f044ad149a587c17dc6cd59a520f28eafd0e0a5f85fa7",
+      "bytes": 925,
+      "gitBlob": "df1ba12180881bbb74c3f274678898d626c4e564"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/BASELINE-SOURCE-FREEZE.json",
+      "sha256": "f69417b1a25d21fc01316e63f6da9dc33ecaa8bf86dc30fe98c4f937b69f6dfe",
+      "bytes": 1640,
+      "gitBlob": "418f2534c84ae5cd7264c9f82bb094ddcc43f157"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/CANDIDATE-DRIVER-DERIVATION.json",
+      "sha256": "81e5c560f03162c19b266a35a20e24eca050b4dd0eb259e0149ef9e5eff6dd9d",
+      "bytes": 983,
+      "gitBlob": "139272d5899dcf143b069498797ca5f030bc038f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/CANDIDATE-SOURCE-FREEZE.json",
+      "sha256": "79bb4af9ace478215f33747a35eb71fddf0d6c338e3699d19decc71482e30d15",
+      "bytes": 1624,
+      "gitBlob": "634fe818d023deea8d02019af237615fecd0d796"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/CASE-LEDGER.json",
+      "sha256": "395eb57f59856e07383490a5d1ce350e84a7654529e5f57ee2620431a439d9fb",
+      "bytes": 9316,
+      "gitBlob": "729ebbd9ef61db02a096e0a9d87f3d6a6741de53"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/CLOSURE.json",
+      "sha256": "9d3d552cc5af78702830ece149b20a6cc950ebe9a57345397048261b2ae8a948",
+      "bytes": 8033,
+      "gitBlob": "9bfca30140e2f117ff13bb2c0497a72e8d70a29d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/COPY-MAP.json",
+      "sha256": "74f2213192adfe8fc72e43a897d18b404a90f720f3d3a7535e25596233a06464",
+      "bytes": 48115,
+      "gitBlob": "af26c0fa126e9038296d3f413ae37eab9eb6e8ec"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/DEPENDENCY-DISCOVERY01.json",
+      "sha256": "87f9ad0abb129ddaf28d657a2d17ac7410dc2299ba4cf6c172d62d4da49e0afa",
+      "bytes": 8480,
+      "gitBlob": "d2b2efbafe36822fa6070b416af2150dd13b9e04"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/DEPENDENCY-DISCOVERY02.json",
+      "sha256": "b94286a4aeca28c8d7aa87ff594354110cdf0db3e8a8dd124236f1e30b9131ee",
+      "bytes": 3947,
+      "gitBlob": "c31ffa33abab689848c28ed917a55f0cd3f923ff"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/DEPENDENCY-DISCOVERY03.json",
+      "sha256": "de040dd0f9e76ca4dc46c36eddad107016009096664058e0bb6f36bc05d64362",
+      "bytes": 614,
+      "gitBlob": "a6dcb5741ac9eda898e28b14c0259772e1bd9d38"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/DEPENDENCY-DISCOVERY04.json",
+      "sha256": "318865f2de91a8b1046b9837f1843f1c637f54f21aaf5965b3e22f81b1d7566c",
+      "bytes": 74525,
+      "gitBlob": "d41de18908e136cb50166f0749e65e6310820f44"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/DEPENDENCY-QUALIFICATION01/QUALIFY.cjs",
+      "sha256": "623e34dab5fec5fae2599d2866c51b0ee59ce9cda3afc2eca26a96a5c866e08e",
+      "bytes": 613,
+      "gitBlob": "19724640558c15498c3941cc547315dfab308d38"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/DEPENDENCY-QUALIFICATION01/RESULT.json",
+      "sha256": "adbcb63b012ef419354801b3b5c61e2114dcbde06bb3617659e8baf65f3f827b",
+      "bytes": 15373,
+      "gitBlob": "2ed01c081821a84aa3cc40c78d0bcc763e49605c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/DEPENDENCY-QUALIFICATION01/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/DEPENDENCY-QUALIFICATION01/stdout.json",
+      "sha256": "f10b9a3faddea4d954d54e3f28de92ac8f2ff095899dde2e5f831203c87c5589",
+      "bytes": 2966,
+      "gitBlob": "b6edaa2d80fa0365099a3c40b71763b06f6b89d8"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/DRIVER-BASELINE.py",
+      "sha256": "db0dc825b280cc1b5676e6e2b19cef2d2c8daedf0182a5229b1d89e3f076d8ac",
+      "bytes": 3333,
+      "gitBlob": "01a48f26a762459d629a75cb00050fa259c77c94"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/DRIVER-CANDIDATE.py",
+      "sha256": "b80c822028cbb8ba10a2f53b86a048e4bf1ff9fa79ae7d3128af0668d6ae5d1a",
+      "bytes": 3376,
+      "gitBlob": "a4035a52af025bef6895ee49870ae25ff17df935"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/DRIVER-DERIVATION.json",
+      "sha256": "fafeb752837dbef1d9c594b4d6d6ab1246aab0aff68b7b633b34844302cc33ef",
+      "bytes": 1748,
+      "gitBlob": "650a6a56650f2e06e7cae72bee33c3c67f843f31"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/FULL-REVERSE-OPERATIONS.json",
+      "sha256": "c9e1e14e74ea05a9665897be926b542be3ce024b7eba1230ce2ab40bba48fb1d",
+      "bytes": 5698,
+      "gitBlob": "96ec800eb6f55740322261e6dc1176857ec58717"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/INTEGRATION-COMMANDS.json",
+      "sha256": "75fdadbe20c7809ef0fc77f34fbc0597d2f9372b7707af5609075656a28b4f84",
+      "bytes": 7063,
+      "gitBlob": "d46dd7c2c7f9299b43af51522ff44a1fe7bf4452"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/MANIFEST.json",
+      "sha256": "400a98b39012fb51c8db10f013598a973ef33fa216e8f82f66df57fbb9e8dfbc",
+      "bytes": 21741,
+      "gitBlob": "178edde40ae21ebe42b65dd3fff2d9306dfc3c44"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/ORIGINAL-DRIVER.py",
+      "sha256": "96bc607ac2ca6d8633905f0ce57c21461bf7c674cee12f5e3f9c980b9118193f",
+      "bytes": 3223,
+      "gitBlob": "4eb8712da8b31c8f0869c53105c576c3f5948ed7"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Original/.agents/roles/noam.md",
+      "sha256": "b2f1aec90b55ec5ff5315eb0dd65b928f2a25bb2d74c76bd7b97572c8b676aef",
+      "bytes": 844,
+      "gitBlob": "3be1a49a9a4f3d691a54ffa10089b78e13f7a449"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Original/.gitignore",
+      "sha256": "d0b964be20ee9dae42554572d49925ea7e74b2c60bf73a6617c9f763087096de",
+      "bytes": 3795,
+      "gitBlob": "f576931a47e61c30c22a7b9bb9cf11add87b7028"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Original/AGENTS.md",
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+      "bytes": 14136,
+      "gitBlob": "9b44996af167f35c6e660695f651e4cfb20bd82b"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Original/PROJECT_AGENT_GUIDANCE.md",
+      "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e",
+      "bytes": 21181,
+      "gitBlob": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Original/Packages/HanlinExpoUI/package.json",
+      "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568",
+      "bytes": 457,
+      "gitBlob": "ebb835c8b080e4769db7640768d62b8acf84225d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Original/Packages/HanlinExpoUI/src/apple-services.ts",
+      "sha256": "18136082255e0f14aea33fafebe0f3f58946cba15e91442ad2704ed22b4bfc1b",
+      "bytes": 8503,
+      "gitBlob": "e5b04ed14cd4947b9d8c094d85e935060d565bec"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Original/Packages/HanlinExpoUI/src/host-services.ts",
+      "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+      "bytes": 10449,
+      "gitBlob": "b79fd604c54a9214686c7fffc49f40106f2b3650"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Original/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+      "bytes": 5153,
+      "gitBlob": "68a05347caefdadf1aebf5cf9018ae050074cdbf"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Original/Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c",
+      "bytes": 6692,
+      "gitBlob": "9759c84d462c473bf72f092db98b4d4cab7dc672"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Original/Scripts/Expo/Tests/host-services.test.mjs",
+      "sha256": "5b8d79ec4b0d085a771108575b62b727ee8ea3a07fc108988f5fde9c39ccd720",
+      "bytes": 6270,
+      "gitBlob": "955645d9cad18e28604e6ebc99bce557c2cc4e75"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Original/Scripts/Expo/package-lock.json",
+      "sha256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+      "bytes": 336325,
+      "gitBlob": "88d328637a04350a00f9c955290057e5d0888659"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Original/Scripts/Expo/package.json",
+      "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+      "bytes": 1759,
+      "gitBlob": "902a4f2edda773a296f860abb46bac1ca5a51b6f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Original/docs/ai-team/ASANA_POLICY.md",
+      "sha256": "a7f4e21f6264a05885d959eea9615d379ee6298aca2e80e94d6ca7dcfb21816c",
+      "bytes": 7325,
+      "gitBlob": "645269db0d0c7dc90cb5e35efc637e41c2089aca"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Original/docs/ai-team/PROJECT_ASSIGNMENTS.md",
+      "sha256": "25fa724e2a9a5ea6706ad24ec23bfcfc7c9f58ac1e4d14adee8cb017c86cf6bd",
+      "bytes": 4837,
+      "gitBlob": "d87b147fb675d2a02a455da8b2c8ffade45f3a48"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Original/docs/ai-team/TEAM.md",
+      "sha256": "1e07b8abc9fc718390a04e7e6faf2516e122b620575782fef04a9f73f8957882",
+      "bytes": 7567,
+      "gitBlob": "914bd46ac31e882f3f3fbb9ea96f5880a95571f6"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/PLAN.json",
+      "sha256": "80b8d7343f1e360c0676852e8fb18ef539a49f5aa09531c3f2b187a20017db9b",
+      "bytes": 7370,
+      "gitBlob": "fbf5304907d26b4354f7366247cf4928cf7420cf"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/PRODUCT-DIFF-CHECK.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/PRODUCT-DIFF-CHECK.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/PRODUCT.patch",
+      "sha256": "d535ca2fe040e4a68cd4940d7a017239f171d8f10749c75e1f6fcbc3f0e524a8",
+      "bytes": 6064,
+      "gitBlob": "63fe1f6015ac46c59cc2932ce045530d7a9f7716"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Prior-audit/MANIFEST.json",
+      "sha256": "c3ada34918e602e5b0662f3b91996846625f39dc3d15c6e25af927c7484b6b48",
+      "bytes": 2737,
+      "gitBlob": "9d1b783ba29b2b99fd432766d3cccb7936aaa6c3"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Prior-audit/REPORT.json",
+      "sha256": "c1c7ea0be29c3538f20097840818c268a1a6a4bda910899d3b1339e9803e85df",
+      "bytes": 7896,
+      "gitBlob": "7a037003082f7a94831f059a8442f5073ab7afb8"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/README.md",
+      "sha256": "9b4097d490fef9345cbac646e1ef3031b920ea77b8aeabd8bc059943b2719276",
+      "bytes": 8027,
+      "gitBlob": "a23f9aa7b89c2a9196c68aa78eea532cbfd07abd"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/READSET-COPY-MAP.json",
+      "sha256": "8c00d7840f03d1d95a0b4471269588df53ea21d02b98b79c648db4617d8f96e8",
+      "bytes": 9943,
+      "gitBlob": "848d11a087209fda991a9e006f43382c8aabc8e4"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/A2UI/authored14.json",
+      "sha256": "818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4",
+      "bytes": 4679,
+      "gitBlob": "4b276e0a27b49e595850218ae7524f26f77f4d29"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/A2UI/source03.json",
+      "sha256": "db1a7ef04e5ef264f3fe3b19f8ff54c127c87cd4e497115ceacbfdded56b4338",
+      "bytes": 353291,
+      "gitBlob": "2b4b32f2d7e413c7f4c50e2d2fb4347f8c179025"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/A2UI/source05.json",
+      "sha256": "5ee48eaa35c325a789e1205d887468d282265b7e1bf9632c1b82b20921a2e08b",
+      "bytes": 353575,
+      "gitBlob": "4088415c26522027ee9cb10b3ae1f8914adb0768"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7",
+      "bytes": 23115,
+      "gitBlob": "6a24cee7c92d87ee2ae1cda3c947ea4931e9ce08"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+      "bytes": 21702,
+      "gitBlob": "b08e5574aefeacabc5f7d3180368238c69ae826b"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostServicesBridge.swift",
+      "sha256": "0127d340d0c0a18c2c83e25d558f1ecaa74a473ce47f27de61397cb29ea8c6ab",
+      "bytes": 3426,
+      "gitBlob": "5d35da2cd358db8367606ca90811d1ad8785635f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinHostServicesModule.swift",
+      "sha256": "eefae45be2782fc2b0cde311c664a774dcd351ebf1e8fbea66ae0f390ff1f588",
+      "bytes": 7588,
+      "gitBlob": "f763b284faaf69fa521ab1db869feba628cd52e7"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/Packages/HanlinExpoUI/package.json",
+      "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568",
+      "bytes": 457,
+      "gitBlob": "ebb835c8b080e4769db7640768d62b8acf84225d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/Packages/HanlinExpoUI/src/apple-services.ts",
+      "sha256": "18136082255e0f14aea33fafebe0f3f58946cba15e91442ad2704ed22b4bfc1b",
+      "bytes": 8503,
+      "gitBlob": "e5b04ed14cd4947b9d8c094d85e935060d565bec"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/Packages/HanlinExpoUI/src/host-services.ts",
+      "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+      "bytes": 10449,
+      "gitBlob": "b79fd604c54a9214686c7fffc49f40106f2b3650"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+      "bytes": 5153,
+      "gitBlob": "68a05347caefdadf1aebf5cf9018ae050074cdbf"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/Packages/HanlinExpoUI/tests/host-services-publication.test.mjs",
+      "sha256": "6a3afe9ee3704d052d7337828763c80eea5c765d50bd217574836df5124b4a57",
+      "bytes": 3397,
+      "gitBlob": "8508850edeba21287bbe041a702ec821db95e10b"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/Scripts/Audit/audit-miniapp-sdk.mjs",
+      "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404",
+      "bytes": 22009,
+      "gitBlob": "220d656c9fa68d39a8b8cc9fe6298accc006f039"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/Scripts/Audit/audit_miniapp_reachability.py",
+      "sha256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892",
+      "bytes": 78914,
+      "gitBlob": "75a095b78a420ee64cc1ebb43edc8781e12e0313"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/Scripts/CI/plan_affected_validation.py",
+      "sha256": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+      "bytes": 84434,
+      "gitBlob": "f9363862414865316ae83288da3eb53fb64ca6cd"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/Scripts/Expo/Tests/host-services.test.mjs",
+      "sha256": "5b8d79ec4b0d085a771108575b62b727ee8ea3a07fc108988f5fde9c39ccd720",
+      "bytes": 6270,
+      "gitBlob": "955645d9cad18e28604e6ebc99bce557c2cc4e75"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/Scripts/Expo/package.json",
+      "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+      "bytes": 1759,
+      "gitBlob": "902a4f2edda773a296f860abb46bac1ca5a51b6f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/Scripts/NativeScript/host-services.ts",
+      "sha256": "e64c0e329a07c8fc6ba14bcb3de0c52b9c574d54eb9e80069b1f49c8e8690b44",
+      "bytes": 15723,
+      "gitBlob": "88583a8755a4894dc523645500274f97c2d4fb8a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Readset/docs/miniapp-sdk/source-inventory.json",
+      "sha256": "efaa6b889459d8ba4494c511f99310309701caa2d77e7ee4a22cd2229832bf1a",
+      "bytes": 594118,
+      "gitBlob": "f91a0934520f671b9b3721b7eb4c85880515cc0e"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/SOURCE-CHECKS.json",
+      "sha256": "061fc41930e75b60d34aacd44034231c1aac90b6f2ed2def735c4dd8fd280779",
+      "bytes": 6755,
+      "gitBlob": "472e0ac78931bf55961a9f6c4f35c4eaed9bc34e"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/SOURCE-IMPACT.json",
+      "sha256": "bd0b6ba841fd5337b8cee18a1b3ef533209410e9fab1037d762a6e2411b53133",
+      "bytes": 51719,
+      "gitBlob": "cf648bbae748c51aa2094159a345908830756c63"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/SOURCE-REVERSE-OPERATIONS.json",
+      "sha256": "9f80aad5bfe2fffb3da290f518c6bb92ff5cea753fe7a240ddc8511269404311",
+      "bytes": 1093,
+      "gitBlob": "d729850ea274673e89d2b28269c4b51297dcc884"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Source/Packages/HanlinExpoUI/src/host-services.ts",
+      "sha256": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84",
+      "bytes": 10788,
+      "gitBlob": "ca1c201ffba9deceb671934754f41345a9dc5714"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Source/Scripts/Expo/Tests/host-services.test.mjs",
+      "sha256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+      "bytes": 10796,
+      "gitBlob": "e3d7dee8280708223625ea1b1246cb66b4c5ad96"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/base64-js-1.5.1-recovery01/ARCHIVE-MEMBERS.json",
+      "sha256": "9df2888523a1c0f40165ff4090177410fdc3f9916cdf62b47dd0a475d31aaf42",
+      "bytes": 1390,
+      "gitBlob": "1cd157f8cf1312f3c7b63038b3af801b5579aefb"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/base64-js-1.5.1-recovery01/HTTP-HEADERS.raw",
+      "sha256": "ec2c7403a6c361d2c3ea339aabe0e9a2aa4bc58771c7caefd299a40edca85121",
+      "bytes": 725,
+      "gitBlob": "124ec32440f256deb19b5614d32d9a8a1c2e667f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/base64-js-1.5.1-recovery01/PRE-RUN.json",
+      "sha256": "7ea2f3c22fd6cea6328f3db89f2cb161583a9cf151c37569a7b1736771bfc58f",
+      "bytes": 948,
+      "gitBlob": "dc1083a5b1ef1182d1c763d744faeabca7183f4f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/base64-js-1.5.1-recovery01/QUALIFICATION.json",
+      "sha256": "5288ef42fc5bd8d95e95e6480f2921f89dd4c330a7d5c84b455414e1a30d7a25",
+      "bytes": 5235,
+      "gitBlob": "9880552cf64a92a8d5bc9c3ac7b257dac65ea048"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/base64-js-1.5.1-recovery01/RECOVERY-SOURCE.py",
+      "sha256": "810dd92e75d3b22c15c4dc898873dfe2a9d9993c747f75de2d48f241c4b63e61",
+      "bytes": 5901,
+      "gitBlob": "094acf3a3d6fe1cede19fe8369aae890ef1cc6dc"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/base64-js-1.5.1-recovery01/RESULT.json",
+      "sha256": "ca6c2a537e9d66f43000eb0fb5ce82b8be739441f0e861cd3d12f015011a3baf",
+      "bytes": 1602,
+      "gitBlob": "ad48f5139c8016ed9fceac89e53624fe69c36a48"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/base64-js-1.5.1-recovery01/base64-js-1.5.1.tgz",
+      "sha256": "b1b7a945b52685269083425216d6597e33d97bf21699d656e92fdb3eb5210a85",
+      "bytes": 4109,
+      "gitBlob": "65441d1d4f9598f2c594d92b8b5e78b7a1ac89dd"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/base64-js-1.5.1-recovery01/extracted/package/LICENSE",
+      "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1",
+      "bytes": 1081,
+      "gitBlob": "6d52b8acfbe771e96a1b862c620f00efd7d48d1e"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/base64-js-1.5.1-recovery01/extracted/package/README.md",
+      "sha256": "057ef3ae4f4b4c9d3dcd257d3b2f38632de3c3a2ff068e5be14cb56a61d6daba",
+      "bytes": 1143,
+      "gitBlob": "b42a48f41641495df5fc3bda0f2857d698aa8144"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/base64-js-1.5.1-recovery01/extracted/package/base64js.min.js",
+      "sha256": "d2e82495607abf54f16e21de04d90ba9ce1605451667d88425babece988f148b",
+      "bytes": 2192,
+      "gitBlob": "908ac83fd12400f777f5dd4c034e3535e1bbd5ae"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/base64-js-1.5.1-recovery01/extracted/package/index.d.ts",
+      "sha256": "96da6c81cd788939a7cf6546ea1f65ab5ca38952e5bd7d8c284bfe1f3c22dce7",
+      "bytes": 161,
+      "gitBlob": "7d9fa1d97cb668e5abdb88b8effaf28daecd88d9"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/base64-js-1.5.1-recovery01/extracted/package/index.js",
+      "sha256": "829eadd8a1a441d25be0cb93b00e16a0d0c20fd294db95d8f2ed87e6954b7182",
+      "bytes": 3932,
+      "gitBlob": "0599f3e4a67e0a0ceba72b6c863dcf1be0db9247"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/base64-js-1.5.1-recovery01/extracted/package/package.json",
+      "sha256": "9758f3ab8c45e07bb9a368e32f9a8b3729623bbf47cbbb205b32d674ab2a91f0",
+      "bytes": 1115,
+      "gitBlob": "c3972e39f2be5d735a25578c1f9adcc3b26e8068"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/base64-js-1.5.1-recovery01/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/retained-typescript6/audit-typescript-alias-provenance.json",
+      "sha256": "1c83306e2a32b816fccd359b46c424c037078e43b9c3c567dc917e278aae4864",
+      "bytes": 907,
+      "gitBlob": "d2ae69febb3a265ff983f6e309de368ee1c6419f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/retained-typescript6/typescript-6.0.3/package.json",
+      "sha256": "9332e97c30d3e53ed54910b89207ed657fb444066484df6e5b6965bf130865e9",
+      "bytes": 3527,
+      "gitBlob": "202f5f7353c0ba60756102dc03ca58cdcf4333c5"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/retained-typescript6/typescript-alias-6.0.2/package/lib/typescript.js",
+      "sha256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "bytes": 45,
+      "gitBlob": "5128c03b4d33cd8005b7e10f5a1d2fc6787553be"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/retained-typescript6/typescript-alias-6.0.2/package/package.json",
+      "sha256": "d9b8fb53c67c947fece83bcb73fa8512227ea6a12b110e096fdab8ecdc02b655",
+      "bytes": 841,
+      "gitBlob": "b8db1e4190bf6a54bef4ec6b7d5589180bfd9ebd"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Tooling/retained-typescript6/typescript-provenance.json",
+      "sha256": "9bf5c37596f238163b7f2095147a88cc4b5f25a1de970435833cf2ee5892fd6b",
+      "bytes": 607,
+      "gitBlob": "747929200e56edae8c620602fe98194bb0aa3bc4"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Transport/baseline.json",
+      "sha256": "70a12939da9d619a6384fd899a1cf66f7b13c72ee0f59d96314522c57816fccd",
+      "bytes": 33914,
+      "gitBlob": "7835b1a2c821995e7b98e238d8ed6696396a2a0b"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Transport/candidate.json",
+      "sha256": "c34e323a175706defbebe803d68246b0215c551749f9007c53f74c5a3667e0b2",
+      "bytes": 8866,
+      "gitBlob": "0d06b28e6931b323336e79b37782a00b5546cdef"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Transport/qualification.json",
+      "sha256": "753674aebf3aca9ec6b91883edd316fcf04bdda640d2185b1975983656b173a8",
+      "bytes": 3284,
+      "gitBlob": "4ee81797c42d9e26226e38b7cd67b9bfb970d64c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Transport/recovery.json",
+      "sha256": "04ba75977acf695c64bf547863a3f9293b78c42082f7a6a5433043f349bdebe6",
+      "bytes": 6050,
+      "gitBlob": "98fb350e3d63a8e11c04f4fd899005d64defa197"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/WORKTREE-SETUP.json",
+      "sha256": "80728e66fa0a9b27594e2af69d0a809c287a3dce5118aeed27f4a5df1fc1c163",
+      "bytes": 7308,
+      "gitBlob": "253d66761536bb704643b3d50ec503bc974bf21a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/actual-baseline01/DRIVER.py",
+      "sha256": "db0dc825b280cc1b5676e6e2b19cef2d2c8daedf0182a5229b1d89e3f076d8ac",
+      "bytes": 3333,
+      "gitBlob": "01a48f26a762459d629a75cb00050fa259c77c94"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/actual-baseline01/PRE-RUN.json",
+      "sha256": "c32db2eba5cd7f4690ba95d5bf869a4710cdaa766f96c52e122181ade976a915",
+      "bytes": 939,
+      "gitBlob": "8c6d4aa2dae2d28cf1a0dc7373cdbfcdd21c3168"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/actual-baseline01/RESULT.json",
+      "sha256": "a86d3cf59fb6e9dc3899fc4c7f6def1fa257e3c69678b0e551179aa78c066325",
+      "bytes": 1591,
+      "gitBlob": "e1296dc8ec2d201fac505038e05456fa0b7b85a8"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/actual-baseline01/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/actual-baseline01/stdout.log",
+      "sha256": "beb6a67e187271e31cc36c0b802c4ad4e6a88b748724ccb43b06d90e3e695073",
+      "bytes": 13223,
+      "gitBlob": "54edaca16273aa818dd8bcad4d17aaa4473d0cc1"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/actual-candidate01/DRIVER.py",
+      "sha256": "b80c822028cbb8ba10a2f53b86a048e4bf1ff9fa79ae7d3128af0668d6ae5d1a",
+      "bytes": 3376,
+      "gitBlob": "a4035a52af025bef6895ee49870ae25ff17df935"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/actual-candidate01/PRE-RUN.json",
+      "sha256": "ee8c352e2c58d474464a2878fa417cf506ccac3910878c3980bce81ca5d119e8",
+      "bytes": 884,
+      "gitBlob": "f17cee6faf2f4eeadd170018161d3e2dcd7d1f86"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/actual-candidate01/RESULT.json",
+      "sha256": "7ef1243e0c4a628ec88dd2a1afe314ed85948ea783601ac08fe01014edc367e1",
+      "bytes": 1574,
+      "gitBlob": "b4e999b51d3b4f199382fd79a1b89e2475b9235e"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/actual-candidate01/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/actual-candidate01/stdout.log",
+      "sha256": "510b6e1f3db42940ac398d4bbc70b6f63a1ced1f5ab866a37973e04cdc951078",
+      "bytes": 1521,
+      "gitBlob": "79f745d6e6ec313ee436f252770be93bb8f89d87"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/peer-peer/CHECK-SOURCE.py",
+      "sha256": "1b620faa57dfabba68e1feee4b257668ef3231cc2ee7c1ae77a1e5132713496c",
+      "bytes": 13189,
+      "gitBlob": "c5eee0f04a7746a5cb67dfda91388fb9025e0567"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/peer-peer/DISPLAY-NOTE.json",
+      "sha256": "526f67aee03f0d7659a38919dcc3261595755f1b4fa8d9d655e076659e057c5c",
+      "bytes": 614,
+      "gitBlob": "d544e3d9d77dcd9f4997ff903a337002096c45c5"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/peer-peer/INDEPENDENT-CHECKS.json",
+      "sha256": "ea03cd5a51dd45e68fc2505e986c987693708857a8a3782d37afdea85a8fa078",
+      "bytes": 113931,
+      "gitBlob": "c8d5930a6da921a7f963f31279992e3875336ac5"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/peer-peer/LOCATOR-CORRECTION01.json",
+      "sha256": "0a03fb8cb75c96eccd410d0a343437aa20d74de4aefb88a1960533b53f413446",
+      "bytes": 953,
+      "gitBlob": "b9a21794b6f5e1ea0e0c9ecfbe26a8555ac85a6f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/peer-peer/MANIFEST.json",
+      "sha256": "efa26a4cbbfbeefee931642c45af3756b9ac24706d47f46d226c548152ebc62e",
+      "bytes": 1508,
+      "gitBlob": "ec27e3ce9c122de119cd07fc3f1636073549450d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/peer-peer/READBACK.json",
+      "sha256": "03ca054da5cd3ef3483a7ab111b2a40d31e266c1071c63ef6db7792469dd986a",
+      "bytes": 1522,
+      "gitBlob": "64e7cc9d55c9de074cf155538ee84af85954e1dd"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/peer-peer/REVIEW.json",
+      "sha256": "5ae3df3ff87425e8361124750bc31a7f5b31f5765793227acb87e41925c10688",
+      "bytes": 14064,
+      "gitBlob": "1538c0bcea875f883c5a93f120fb62c397d50122"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/peer-peer/SOURCE-HANDOFF.json",
+      "sha256": "938f7804f519cf4a25ce7d3c41e3a3aa4ac5f303e8f5375659a97ecc0856aec1",
+      "bytes": 3322,
+      "gitBlob": "d59ff62935f0531f4d3dfe438c294266dde9ab55"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/peer-peer/SOURCE-MANIFEST.json",
+      "sha256": "400a98b39012fb51c8db10f013598a973ef33fa216e8f82f66df57fbb9e8dfbc",
+      "bytes": 21741,
+      "gitBlob": "178edde40ae21ebe42b65dd3fff2d9306dfc3c44"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/peer-peer/SOURCE-READBACK.json",
+      "sha256": "5ad144beb429e7de06d1fb8d370fdced54a94d82e1244e925675ff7d87c3526e",
+      "bytes": 21459,
+      "gitBlob": "63a8b64146d2a6de76b66cd2d3b26cff0b5e8a02"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/peer-root/REVIEW.json",
+      "sha256": "56fe5b08f7a86dcd05782f62311164d1b75514393ca523155b7bdb408b5885a5",
+      "bytes": 5958,
+      "gitBlob": "64ae6cfc25f03a47edec16d6d6d9176dcaed1182"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/publication/COPY-MAP.json",
+      "sha256": "b41ca078b67ca299d6afb12dc56ee68a1ea111262207ab265b9f2ce0a3045724",
+      "bytes": 77445,
+      "gitBlob": "ee806a715a2cdbc91cba51f227e0c0bc39097c08"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/publication/SCOPE.json",
+      "sha256": "c12ab443ed1d99c9e5a6db98bd22f9ad375d532e076166b3b6747ab0a64297ae",
+      "bytes": 2127,
+      "gitBlob": "da09986abd27a5bf5ce2447b016c740eb5c891bf"
+    }
+  ],
+  "noReplay": true,
+  "nativeAcceptance": "NOT_RUN"
+}

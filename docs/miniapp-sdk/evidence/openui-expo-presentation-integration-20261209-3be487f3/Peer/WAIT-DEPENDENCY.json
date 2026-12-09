@@ -1,0 +1,78 @@
+{
+  "question": "Does HanlinInvocationSnippet.swift affect reachability/nativePresentations despite being absent from the 104-entry SDK source inventory?",
+  "answer": "It is an indirect read input to the original all-tracked-Swift scan. It is not a direct sourceRef/nativePresentations anchor or a 104-entry SDK input.",
+  "files": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "fixedBe486SHA256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10",
+      "candidateSHA256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097",
+      "direct104Member": false,
+      "directSourceRefMember": false,
+      "AIHLYShareCallerCandidate": false,
+      "optionalSurfaceMatches": {
+        "before": [],
+        "candidate": []
+      },
+      "allSwiftScanInput": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "fixedBe486SHA256": "54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a",
+      "candidateSHA256": "6fedf53f4bb85fb2cf21fc93d7e25cc09ae663e4263cbc0208be18c8f5e073ce",
+      "direct104Member": false,
+      "directSourceRefMember": false,
+      "AIHLYShareCallerCandidate": false,
+      "optionalSurfaceMatches": {
+        "before": [],
+        "candidate": []
+      },
+      "allSwiftScanInput": true
+    }
+  ],
+  "producerSHA256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892",
+  "sourceReadLines": {
+    "trackedSwiftAndPrefetch": [
+      278,
+      280
+    ],
+    "AIHLYShareCallers": [
+      281,
+      292
+    ],
+    "optionalSymbols": [
+      293,
+      296
+    ],
+    "directReferenceHashAndAnchor": [
+      82,
+      89
+    ],
+    "sdk104IdentityFence": [
+      75,
+      79
+    ],
+    "commitIgnoredByCheck": [
+      579,
+      587
+    ]
+  },
+  "consumedOptionalSymbols": [
+    "ControlWidget",
+    "CSSearchableIndex",
+    "CoreSpotlight",
+    "IndexedEntity",
+    "UIInputViewController",
+    "UNNotificationContentExtension",
+    "CameraCaptureIntent",
+    "LockedCameraCaptureExtension",
+    "LockedCameraCaptureUIScene"
+  ],
+  "inference": "Neither original nor reviewed Wait candidate contains any consumed optional symbol, and both paths are outside AI_HLY. No path membership, direct reference, nativePresentations record or line anchor changes arise from this exact two-file Wait delta. This is source analysis, not an executed post-Wait producer.",
+  "nextGate": "If Root wants a fresh post-Wait reachability snapshot, the unchanged original reachability write/check pair is sufficient for that specific dependency. The unchanged 104-entry SDK/TypeScript producer does not need replay for these two files. Both original check modes deliberately ignore sourceCommit/uncommittedSourcePaths; keeping an exact earlier source-inventory base is honest. Any additional source changes require a new input-impact check.",
+  "waitPeer": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/REVIEW.json",
+    "sha256": "939ea235a611d0a3bf8a03d28d5f731ff800935604bf2c434137f09aa0342c9c",
+    "swiftMethods": "10 methods / 19 authored cases, all NOT_RUN"
+  },
+  "noFullTreeClaim": "This does not treat the earlier fixed9d0 1551-row fixture vector as current at be486 or after Wait."
+}

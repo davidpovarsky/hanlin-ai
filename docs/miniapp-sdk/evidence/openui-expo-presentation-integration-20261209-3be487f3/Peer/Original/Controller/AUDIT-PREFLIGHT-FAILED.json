@@ -1,0 +1,24 @@
+{
+  "id": "job_83dbca38d033",
+  "type": "job_result",
+  "source": "script_run@host_d9371d7904a92eba",
+  "severity": "warning",
+  "tool": "script_run",
+  "host": "host_d9371d7904a92eba",
+  "status": "failed",
+  "exit_code": 1,
+  "created_at": 1796829706.655758,
+  "started_at": "2026-12-09T15:21:46.707743+00:00",
+  "finished_at": "2026-12-09T15:21:47.671673+00:00",
+  "duration_s": 0.96,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 300,
+  "read": true,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_797c1e7d8ace4be69d5282b9575e6446/script.py\", line 23, in <module>\n    assert free>=5*1024**3 and mem>=1024**3,(free,mem)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (4732432384, 9148264448)"
+}

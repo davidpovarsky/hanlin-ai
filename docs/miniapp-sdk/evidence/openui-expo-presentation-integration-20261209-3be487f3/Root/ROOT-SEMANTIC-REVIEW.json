@@ -1,0 +1,946 @@
+{
+  "utc": "2026-12-09T16:42:46.300381+00:00",
+  "head": "be486ad2968add681ac046271069589c5d3cc447",
+  "summarySHA256": "ef9a9a5e1147ef54d16a395376211f2c6555f73220b63b1b3e089fe294c69ccf",
+  "diffBytes": 52613,
+  "diffSHA256": "df805591c7ac8639c708ab8241ddabf9250809842a2f598922b0000618187b38",
+  "leafChanges": {
+    "docs/miniapp-sdk/source-inventory.json": [
+      {
+        "path": [
+          "sourceCommit"
+        ],
+        "before": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+        "after": "be486ad2968add681ac046271069589c5d3cc447"
+      },
+      {
+        "path": [
+          "expo",
+          "publicExports",
+          138,
+          "line"
+        ],
+        "before": 106,
+        "after": 112
+      },
+      {
+        "path": [
+          "expo",
+          "publicExports",
+          139,
+          "line"
+        ],
+        "before": 115,
+        "after": 121
+      },
+      {
+        "path": [
+          "expo",
+          "publicExports",
+          140,
+          "line"
+        ],
+        "before": 136,
+        "after": 142
+      },
+      {
+        "path": [
+          "expo",
+          "publicExports",
+          141,
+          "line"
+        ],
+        "before": 167,
+        "after": 173
+      },
+      {
+        "path": [
+          "manifests",
+          1,
+          "fields",
+          0,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          1,
+          "fields",
+          0,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 762,
+        "after": 841
+      },
+      {
+        "path": [
+          "manifests",
+          1,
+          "fields",
+          13,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          1,
+          "fields",
+          13,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 764,
+        "after": 843
+      },
+      {
+        "path": [
+          "manifests",
+          2,
+          "fields",
+          0,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          2,
+          "fields",
+          0,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 876,
+        "after": 955
+      },
+      {
+        "path": [
+          "manifests",
+          2,
+          "fields",
+          9,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          2,
+          "fields",
+          9,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 873,
+        "after": 952
+      },
+      {
+        "path": [
+          "manifests",
+          2,
+          "fields",
+          10,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          2,
+          "fields",
+          10,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 873,
+        "after": 952
+      },
+      {
+        "path": [
+          "manifests",
+          2,
+          "fields",
+          11,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          2,
+          "fields",
+          11,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 873,
+        "after": 952
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          1,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          2,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          3,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          4,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          5,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          5,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 561,
+        "after": 640
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          6,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          7,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          7,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 994,
+        "after": 1076
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          7,
+          "sources",
+          1,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          7,
+          "sources",
+          1,
+          "line"
+        ],
+        "before": 951,
+        "after": 1030
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          8,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          8,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 994,
+        "after": 1076
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          8,
+          "sources",
+          1,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          8,
+          "sources",
+          1,
+          "line"
+        ],
+        "before": 951,
+        "after": 1030
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          9,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          9,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 994,
+        "after": 1076
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          9,
+          "sources",
+          1,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          9,
+          "sources",
+          1,
+          "line"
+        ],
+        "before": 951,
+        "after": 1030
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          10,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          10,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 994,
+        "after": 1076
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          10,
+          "sources",
+          1,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          10,
+          "sources",
+          1,
+          "line"
+        ],
+        "before": 951,
+        "after": 1030
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          11,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          12,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          13,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          3,
+          "fields",
+          14,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          0,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          0,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 674,
+        "after": 753
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          1,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          1,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 674,
+        "after": 753
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          2,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          2,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 667,
+        "after": 746
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          3,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          3,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 667,
+        "after": 746
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          4,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          4,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 667,
+        "after": 746
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          5,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          5,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 675,
+        "after": 754
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          6,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          6,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 675,
+        "after": 754
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          7,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          7,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 674,
+        "after": 753
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          8,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          8,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 674,
+        "after": 753
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          9,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          9,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 676,
+        "after": 755
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          10,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          10,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 677,
+        "after": 756
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          11,
+          "sources",
+          0,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "manifests",
+          4,
+          "fields",
+          11,
+          "sources",
+          0,
+          "line"
+        ],
+        "before": 666,
+        "after": 745
+      },
+      {
+        "path": [
+          "sources",
+          10,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "sources",
+          37,
+          "sha256"
+        ],
+        "before": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+        "after": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84"
+      }
+    ],
+    "docs/miniapp-sdk/extension-reachability.json": [
+      {
+        "path": [
+          "sourceCommit"
+        ],
+        "before": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+        "after": "be486ad2968add681ac046271069589c5d3cc447"
+      },
+      {
+        "path": [
+          "sdkSources",
+          10,
+          "sha256"
+        ],
+        "before": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+        "after": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+      },
+      {
+        "path": [
+          "sdkSources",
+          37,
+          "sha256"
+        ],
+        "before": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+        "after": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84"
+      },
+      {
+        "path": [
+          "sourceRefs",
+          "expoFacade",
+          "line"
+        ],
+        "before": 195,
+        "after": 201
+      },
+      {
+        "path": [
+          "sourceRefs",
+          "expoFacade",
+          "sha256"
+        ],
+        "before": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+        "after": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84"
+      }
+    ]
+  },
+  "markdownFullEqualityAfterOnlyDeclaredSourceLocationNormalization": true,
+  "onlyFourGeneratedDocumentsChanged": true,
+  "productInputsUnchangedDuringOriginalCommands": 104,
+  "sourceOnly": true,
+  "nativeAcceptance": "NOT_INFERRED",
+  "publicPush": false
+}

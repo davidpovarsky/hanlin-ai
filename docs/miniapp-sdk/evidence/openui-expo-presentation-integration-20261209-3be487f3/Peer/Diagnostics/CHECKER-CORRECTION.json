@@ -1,0 +1,5 @@
+{
+  "reason": "Reviewer initially assumed every direct sourceRef was materialized in sparse worktree; original producer explicitly supports tracked Git fallback. Correction reads fixed be486 Git for absent rows only. No original producer or tests invoked.",
+  "before": "  b=(W/r[\"file\"]).read_bytes();assert sha(b)==r[\"sha256\"];refchecks.append({\"key\":k,\"file\":r[\"file\"],\"line\":r.get(\"line\"),\"sha256\":r[\"sha256\"]})",
+  "after": "  physical=(W/r[\"file\"]).is_file();b=(W/r[\"file\"]).read_bytes() if physical else fixed([r[\"file\"]])[r[\"file\"]];assert sha(b)==r[\"sha256\"];refchecks.append({\"key\":k,\"file\":r[\"file\"],\"line\":r.get(\"line\"),\"sha256\":r[\"sha256\"],\"reviewReadSource\":\"physical\" if physical else \"fixed-be486-Git-fallback\"})"
+}

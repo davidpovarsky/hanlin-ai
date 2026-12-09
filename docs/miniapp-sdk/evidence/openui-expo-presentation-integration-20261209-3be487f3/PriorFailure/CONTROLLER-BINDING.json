@@ -1,0 +1,31 @@
+{
+  "utc": "2026-12-09T15:21:40.072849+00:00",
+  "oldRunnerSHA256": "a99fc4205aef7e6b91736e21cf48d92f917cb463ba59c91b4c337f4a41b4ef4c",
+  "newRunnerSHA256": "fa87226ca7fb149af773ba647d25c02c707fbbace8f5b687ab0f532e02a544fd",
+  "replacements": [
+    {
+      "old": "finite-openui-root-integration01/audits01",
+      "new": "openui-expo-root-integration02/audits01",
+      "count": 1
+    },
+    {
+      "old": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+      "new": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+      "count": 1
+    },
+    {
+      "old": "msg-95bff772b2bf4a63aa414b88f1072c37",
+      "new": "msg-e4c3fdca1f854f5a8f027ad68735a0f1",
+      "count": 1
+    },
+    {
+      "old": "\"OpenUIIncluded\":False",
+      "new": "\"OpenUIIncluded\":True",
+      "count": 2
+    }
+  ],
+  "originalCommandsLimitsAndGatesUnchanged": true,
+  "sourceMerge": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+  "resourceCommit": "msg-e4c3fdca1f854f5a8f027ad68735a0f1",
+  "testsReplayed": false
+}
