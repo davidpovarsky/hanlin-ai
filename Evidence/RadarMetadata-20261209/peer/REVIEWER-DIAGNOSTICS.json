@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "Reviewer bookkeeping only",
+  "initialRemoteRead": {
+    "script": "REMOTE-READ01.py",
+    "raw": "REMOTE-READ01.json",
+    "result": "AssertionError: first two manifest rows were incorrectly assumed to be Source/ rows; all payload reads before that were read-only.",
+    "correction": "REMOTE-READ02.py selects the exact two Source/ rows by prefix; candidate bytes unchanged."
+  },
+  "boundedReading": "Some combined display reads exceeded output bounds; the full operational source/tests and specifically listed consumer ranges were subsequently read in smaller bounded outputs. No exhaustive task-history read is claimed.",
+  "candidateOrTestReruns": 0
+}

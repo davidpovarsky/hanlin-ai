@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "kind": "Independent RadarChart/Series source peer",
+  "subjectManifestSHA256": "3b405be20f319db6caea1e11f49e326d098096829724c3a61654d09cb1be883e",
+  "payloadCount": 9,
+  "payloadBytes": 41465,
+  "rows": [
+    {
+      "path": "REVIEW.json",
+      "bytes": 8968,
+      "sha256": "1c52eac1a49b0f58535a129a4c719c196b171f5f58b56315c8683584653cb35d",
+      "mode": "0o644"
+    },
+    {
+      "path": "INDEPENDENT-CHECKS.py",
+      "bytes": 6243,
+      "sha256": "33841f1c4f71607a6bbea8faff227f4427baceb02e83aadf625bf10d2bd9bdbf",
+      "mode": "0o644"
+    },
+    {
+      "path": "INDEPENDENT-CHECKS.json",
+      "bytes": 12451,
+      "sha256": "76acbf620b4b47673f5cce2410e2289e4937d7663ff3a1670c09dc422fe73987",
+      "mode": "0o644"
+    },
+    {
+      "path": "REVIEWER-DIAGNOSTICS.json",
+      "bytes": 693,
+      "sha256": "c8cdc28238b3e28122812f28d03ba60ec8ec253577561b3b30526b24c92a5a6e",
+      "mode": "0o644"
+    },
+    {
+      "path": "REMOTE-READ01.py",
+      "bytes": 2212,
+      "sha256": "6b99eed1dc989aaf2b054dd1f17fd0ed08ed50ab304b89e6d03349d5aa9d3ccc",
+      "mode": "0o644"
+    },
+    {
+      "path": "REMOTE-READ01.json",
+      "bytes": 677,
+      "sha256": "0b51b3b2fcae72a2b01df8a00901708ebcd2b692bb4e00a5f132bd15245bd735",
+      "mode": "0o644"
+    },
+    {
+      "path": "REMOTE-READ02.py",
+      "bytes": 2185,
+      "sha256": "933ad13fbceb635e2e7733fd8a55f593f2e57489dbba1340e5f552129f42e273",
+      "mode": "0o644"
+    },
+    {
+      "path": "REMOTE-READ02.json",
+      "bytes": 1554,
+      "sha256": "b3e2d32ec17760268eb3bb60384b09c394d4338bafb335a78b95175d842a27e6",
+      "mode": "0o644"
+    },
+    {
+      "path": "SOURCE-MANIFEST-READ.json",
+      "bytes": 6482,
+      "sha256": "55575884891dc73a42381e139420fb72806172fadd621bcf5d8d36d1d720bbd0",
+      "mode": "0o644"
+    }
+  ],
+  "execution": "Source comparisons only; all Swift/tests/native NOT_RUN"
+}

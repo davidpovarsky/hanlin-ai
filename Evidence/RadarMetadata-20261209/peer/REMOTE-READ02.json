@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_41ed00b3319d4a77929124e7b7a956fa/script.py"
+  ],
+  "output": "{\"status\": \"SOURCE_ONLY_READBACK_MATCH\", \"manifestSHA256\": \"3b405be20f319db6caea1e11f49e326d098096829724c3a61654d09cb1be883e\", \"rows\": 33, \"bytes\": 565713, \"head\": \"e7d5be93f07e7e0942ea6f071313d190d8651f91\", \"branch\": \"hanlin/radar-metadata-20261209-3be487f3\", \"bindings\": [{\"path\": \"Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift\", \"baseBlob\": \"8c6308c0aa74d55bc7ef22b459bb7557c4984f1f\", \"baseSHA256\": \"2a60cd96df9c9514b4b66e3dfad726b3b946d35563c48edd4d3e7f318f5061df\", \"currentSHA256\": \"0084331b033dbbefb4dd73943f92ee5bf27efc34222bfc0e8033a7a54155d649\", \"treeMode\": \"100644\", \"liveMode\": \"0o664\"}, {\"path\": \"Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift\", \"baseBlob\": \"6886e92244e5cad665a03ba4200be17d45ba9efe\", \"baseSHA256\": \"05009fc0a5482f1485c58b8fd2181ef8673c3031ac23dd7c5d42c2d7471659e0\", \"currentSHA256\": \"6d485f552364a6b77ad5bd5cea6858c1ea9b36b8b10f550d8fc439429e3dede9\", \"treeMode\": \"100644\", \"liveMode\": \"0o664\"}], \"liveProductPatchSHA256\": \"622dd25e9c1d5215d9a675e1b7c8dfe11a286126327a7315b1d114741a37be19\", \"productDiffCheck\": 0, \"candidateTestsExecuted\": false, \"MacActions\": 0}",
+  "duration": 1.01,
+  "returncode": 0
+}

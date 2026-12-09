@@ -30,7 +30,7 @@ struct OpenUIComponentMetadataTests {
         #expect(names.count == metadata.definitions.count)
         #expect(!names.isEmpty)
         #expect(metadata.childOnlyComponentNames == [
-            "CheckBoxItem", "Col", "RadioItem", "SelectItem", "SwitchItem", "TabItem"
+            "CheckBoxItem", "Col", "RadioItem", "SelectItem", "Series", "SwitchItem", "TabItem"
         ])
         #expect(Set(metadata.childOnlyComponentNames).isSubset(of: names))
         #expect(names.isSubset(of: Set(catalog.componentNames)))
@@ -184,7 +184,8 @@ struct OpenUIComponentMetadataTests {
         #expect(names == [
             "Input", "TextArea", "Select", "SelectItem", "Slider", "Button", "Buttons",
             "Form", "FormControl", "Label", "CheckBoxGroup", "CheckBoxItem",
-            "SwitchGroup", "SwitchItem", "RadioGroup", "RadioItem", "Tabs", "TabItem", "Table", "Col"
+            "SwitchGroup", "SwitchItem", "RadioGroup", "RadioItem", "Tabs", "TabItem", "Table", "Col",
+            "RadarChart", "Series"
         ])
         let tabs = try #require(metadata.definition(named: "Tabs"))
         let item = try #require(metadata.definition(named: "TabItem"))
@@ -330,6 +331,81 @@ struct OpenUIComponentMetadataTests {
         #expect(restored.bindings.isEmpty)
         #expect(restored.actions.isEmpty)
     }
+    @Test(arguments: ["original", "torah"])
+    func radarMetadataPreservesOriginalSeriesAndLocalLegendBoundaries(_ key: String) async throws {
+        let catalog = try key == "torah" ? OpenUICatalogs.torah() : OpenUICatalogs.original()
+        let metadata = try await requiredMetadata(catalog.reference)
+        let radar = try #require(metadata.definition(named: "RadarChart"))
+        let series = try #require(metadata.definition(named: "Series"))
+        #expect(radar.reference == .init("hanlin.component.radar-chart"))
+        #expect(series.reference == .init("hanlin.component.chart-series"))
+
+        let string: HanlinValueSchema = .string(minLength: nil, maxLength: nil, pattern: nil)
+        let number: HanlinValueSchema = .number(minimum: nil, maximum: nil)
+        #expect(radar.resolvedPropertySchema == .object(
+            properties: ["labels": .array(items: string, minItems: nil, maxItems: nil)],
+            required: ["labels"], additionalProperties: false
+        ))
+        #expect(radar.childSlots == [.init(property: "series", cardinality: .list)])
+        #expect(series.resolvedPropertySchema == .object(
+            properties: [
+                "category": string,
+                "values": .array(items: number, minItems: nil, maxItems: nil)
+            ], required: ["category", "values"], additionalProperties: false
+        ))
+        #expect(series.childSlots.isEmpty)
+        #expect(series.requirements.accessibility.labelSource == .property("category"))
+        for definition in [radar, series] {
+            try definition.validateMetadata()
+            #expect(definition.bindings.isEmpty)
+            #expect(definition.actions.isEmpty)
+            #expect(definition.requirements.accessibility.valueProperty == nil)
+            #expect(definition.mapping.catalog == catalog.reference)
+            #expect(!metadata.unavailableComponentNames.contains(definition.mapping.typeName))
+        }
+
+        // The gallery/Studio handoff retains the original parent requirement.
+        // Legend visibility is presentation state, never an exported field/action.
+        #expect(metadata.childOnlyComponentNames.contains("Series"))
+        #expect(!metadata.childOnlyComponentNames.contains("RadarChart"))
+    }
+
+    @Test(arguments: [
+        PresentationValue.array([]),
+        .array([.number(0)]),
+        .array([.number(-5), .number(0), .number(12.5)]),
+        .array([.number(1e20), .number(0.0001)])
+    ])
+    func seriesMetadataRoundTripsOriginalNumericData(_ values: PresentationValue) async throws {
+        let metadata = try await requiredMetadata(.init("openui.original"))
+        let series = try #require(metadata.definition(named: "Series"))
+        let example = HanlinComponentDefinition(
+            reference: series.reference, mapping: series.mapping, usage: series.usage,
+            resolvedPropertySchema: series.resolvedPropertySchema,
+            exampleProperties: ["category": .string("Example · דוגמה"), "values": values],
+            bindings: series.bindings, actions: series.actions,
+            childSlots: series.childSlots, requirements: series.requirements
+        )
+        // Preserve original numeric documentation data without inventing plot
+        // limits. The unchanged renderer owns eligibility and full-data fallback.
+        try example.validateMetadata()
+        let restored = try JSONDecoder().decode(
+            HanlinComponentDefinition.self, from: JSONEncoder().encode(example)
+        )
+        #expect(restored == example)
+        #expect(restored.exampleProperties["values"] == values)
+        guard case let .object(properties, required, additionalProperties) = restored.resolvedPropertySchema else {
+            Issue.record("Expected original series property object"); return
+        }
+        #expect(properties["values"] == .array(
+            items: .number(minimum: nil, maximum: nil), minItems: nil, maxItems: nil
+        ))
+        #expect(required == ["category", "values"])
+        #expect(!additionalProperties)
+        #expect(restored.bindings.isEmpty)
+        #expect(restored.actions.isEmpty)
+    }
+
 }
 
 private func requiredMetadata(_ reference: PresentationReference) async throws -> OpenUIComponentMetadata {

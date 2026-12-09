@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "owner": "/root/presentation_sdk",
+  "base": "e7d5be93f07e7e0942ea6f071313d190d8651f91",
+  "branch": "hanlin/radar-metadata-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-radar-metadata-3be487f3",
+  "readsetManifestSHA256": "8dfb22490a1c714c4dc9a44f30aaca46524c14dcf78ac64365d006bfbe25b276",
+  "findingSHA256": "fa8f9771dcf9162f75301a84876f1781833d28e851a392a76753f1ab62591a86",
+  "scope": [
+    "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+    "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift"
+  ],
+  "originalSchema": {
+    "package": "@openuidev/react-ui",
+    "version": "0.18.9",
+    "RadarChartSHA256": "cf95fa23f5a8a8ae50ffbec9f34dc5ddbd021e19eb1e88b6e505549ea4a641dc",
+    "SeriesSHA256": "73909a2c27dd19a4952da2b97a6033e095113f7e58bbd18218bbb24ca6178ee0"
+  },
+  "intent": "Allow existing original RadarChart/Series gallery entries to provide the original typed design-reference payload to Studio.",
+  "changes": [
+    "RadarChart: required labels:string[] and original series child list",
+    "Series: child-only required category:string and values:number[]",
+    "No numeric/cardinality limits added; no legend visibility, selection, binding or action props",
+    "Two necessary existing aggregate memberships extended; two original-target contract methods added"
+  ],
+  "unchanged": {
+    "priorDefinitionCount": 20,
+    "priorResourceTuples": 4,
+    "priorMethods": 9,
+    "priorAuthoredCases": 16,
+    "TaskWorkspace": "Exact original d7f product / existing mounted-consumer gate",
+    "resources": true,
+    "profiles": true,
+    "catalogRegistration": true,
+    "renderer": true,
+    "Studio": true,
+    "A2UIPacket03": true
+  },
+  "validation": {
+    "productDiffCheck": "PASS",
+    "literalReverse": "PASS, five exact operations restore both complete baseline files",
+    "Swift": "NOT_RUN",
+    "native": "NOT_RUN",
+    "testExecution": "NONE"
+  },
+  "futureGate": "Original HanlinChatUITests/OpenUIComponentMetadataTests on the current integrated source and its authenticated bundled resources; root owns actual environment/admission.",
+  "peer": {
+    "requested": "/root/shortcuts_source",
+    "state": "PENDING at freeze; later receipt must remain separate"
+  },
+  "publication": {
+    "commit": false,
+    "push": false,
+    "rootIntegration": false
+  },
+  "nativeAllocation": 0
+}
