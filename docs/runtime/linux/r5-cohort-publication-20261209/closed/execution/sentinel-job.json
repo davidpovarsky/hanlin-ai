@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796777213.2178056,
+    "duration_s": 6.63,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-09T00:46:59.892371+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_ed306ff3b5c4",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"atStartUTC\": \"2026-12-09T00:46:53.430781+00:00\", \"head\": \"e9feb4fc9df42a106d963e7ff796710518388fbd\", \"status\": \"PUBLISHED_AND_READBACK_VERIFIED\", \"pushCompleted\": true, \"bodyEditCompleted\": true, \"readbackVerified\": true, \"url\": \"https://github.com/davidpovarsky/hanlin-ai/pull/48\", \"draft\": true, \"state\": \"open\", \"bodySHA256\": \"f0eb537022742ea2a3d4ea9f8979dd679b812a8e1df6b35d4e46076b47df4a1c\", \"remoteHead\": \"e9feb4fc9df42a106d963e7ff796710518388fbd\", \"finishedUTC\": \"2026-12-09T00:46:59.880122+00:00\"}",
+    "output_truncated": false,
+    "read": true,
+    "severity": "info",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-09T00:46:53.266825+00:00",
+    "status": "succeeded",
+    "timeout_s": 135,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}
