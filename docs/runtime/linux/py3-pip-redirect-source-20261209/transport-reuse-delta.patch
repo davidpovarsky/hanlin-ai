@@ -1,0 +1,8 @@
+--- reviewed-hdr/collect
++++ pip-redirect/collect
+@@ -161,4 +161,4 @@
+     receipt['recipeArchiveSHA512Verified'] = True
+     inspect_archive(archive, receipt)
+     receipt['sourceCustodyQualified'] = True
+-    receipt['status'] = 'ORIGINAL_HDRHISTOGRAM_C_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
++    receipt['status'] = 'ORIGINAL_PY3_PIP_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
