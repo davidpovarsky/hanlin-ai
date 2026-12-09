@@ -173,6 +173,7 @@ struct ChatView: View {
     @State private var isEditingTitle = false              // 是否正在编辑群聊标题
     @State private var newChatTitle = ""                   // 编辑群聊标题时的临时变量
     @AppStorage("hanlin.responseMotion.thinking") private var thinkingAnimation: HanlinThinkingAnimation = .original
+    @AppStorage("hanlin.responseMotion.streaming") private var streamingAnimation: HanlinStreamingAnimation = .original
     @Environment(\.hanlinStartNewConversation) private var startNewConversation
 
     // 媒体与附件相关
@@ -1188,6 +1189,14 @@ struct ChatView: View {
         }
         .accessibilityIdentifier("hanlin-thinking-animation-menu")
 
+        Picker(selection: $streamingAnimation) {
+            Text("Original streaming", bundle: HanlinLocalization.bundle).tag(HanlinStreamingAnimation.original)
+            Text("Word reveal", bundle: HanlinLocalization.bundle).tag(HanlinStreamingAnimation.wordReveal)
+        } label: {
+            Label(hanlin: "Streaming animation", systemImage: "text.word.spacing")
+        }
+        .accessibilityIdentifier("hanlin-streaming-animation-menu")
+
         Button { showsAgentWorkspace = true } label: {
             Label(HanlinWorkspaceText.value("workspace.title"), systemImage: "folder")
         }
@@ -1305,7 +1314,10 @@ struct ChatView: View {
                     conversationToolbarActions
                 }
             }
-            .transformEnvironment(\.hanlinResponseMotion) { $0.thinking = thinkingAnimation }
+            .transformEnvironment(\.hanlinResponseMotion) {
+                $0.thinking = thinkingAnimation
+                $0.streaming = streamingAnimation
+            }
             .alert(Text("Rename conversation", bundle: HanlinLocalization.bundle), isPresented: $isEditingTitle) {
                 TextField(String(localized: "请输入群聊名称", bundle: HanlinLocalization.bundle, locale: hanlinLocalizationLocale),
                     text: $newChatTitle)

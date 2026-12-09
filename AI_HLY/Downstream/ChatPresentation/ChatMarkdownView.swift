@@ -9,6 +9,9 @@ import HanlinChatUI
 /// The shared renderer inside the original message bubble and translated/transcript text.
 struct ChatMarkdownView: View {
     let text: String
+    /// The current assistant row supplies its existing response lifecycle.
+    /// History, translations and selection previews remain completed by default.
+    var isStreaming = false
     /// Ordered model parts parse independently, so their block IDs need a stable namespace.
     var selectionPartID: UUID? = nil
     var messageText: String? = nil
@@ -41,7 +44,7 @@ struct ChatMarkdownView: View {
             onSelectionChanged: selectionChangedHandler,
             onTrace: { event, fields in NativeToolTraceLogger.shared.log(event, fields) },
             highlight: highlight, documentSelectionMode: documentSelectionMode,
-            selectAllRequest: selectAllRequest,
+            selectAllRequest: selectAllRequest, isStreaming: isStreaming,
             retentionID: documentSelectionMode ? nil : source.map {
                 "app:" + $0.messageID.uuidString + ":" + (selectionPartID?.uuidString ?? "document")
             })
