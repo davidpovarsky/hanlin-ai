@@ -1,0 +1,19 @@
+{
+  "atUTC": "2026-12-09T00:27:00.638375+00:00",
+  "authorizeExactlyOneOriginalInventoryInvocation": true,
+  "baselineRunnerSHA256": "b1cf8bf113cc35bb0bab057a8a1389cb4e43319c8194f2d7c543468ccf912534",
+  "identityOnlyChanges": [
+    "current exact sourceHEAD",
+    "new private output directory"
+  ],
+  "newOriginalManifestInputs": [
+    "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/Package.resolved",
+    "docs/runtime/linux/simulator-0804-attempt-r5-20261209/inner/Package.swift"
+  ],
+  "reason": "Actual original R5 Package.swift and Package.resolved are newly retained under their genuine names.",
+  "runnerSHA256": "4a55c982618f3755d2e7b85aa5eccd20714ab5cf03a99dacccd1841604e9374d",
+  "schema": 1,
+  "separateMonitorLoaderInvocations": 0,
+  "sourceHead": "82b485c3a96feb708811d2b9c670e8979455ff87",
+  "testsOrNativeExecutions": 0
+}
