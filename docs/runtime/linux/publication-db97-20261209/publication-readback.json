@@ -1,0 +1,119 @@
+{
+  "bodyBytes": 5938,
+  "bodyReadbackByteEqual": true,
+  "bodySHA256": "c595669c1895a84914bd54659c06e4202cf88a22740b7a0d6906fbf195b9b854",
+  "branch": "refs/heads/hanlin/linux-admission-20261208-ff770f81",
+  "commands": [
+    {
+      "atUTC": "2026-12-09T02:54:47.694312+00:00",
+      "durationSeconds": 1.408363167,
+      "exitCode": 0,
+      "operation": "pr-edit",
+      "receiptIdentity": {
+        "bytes": 552,
+        "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/execution/pr-edit.json",
+        "sha256": "ae9c98d3088e35162a72c82ae3e61c22c32630a42e96016a1f76fd81b7e4ecc9"
+      },
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 51,
+      "stdoutSHA256": "0c988ec9283177cfab956dba3b86dae61ddb5c03a76d8edba548959dfffd5a58"
+    },
+    {
+      "atUTC": "2026-12-09T02:54:48.806289+00:00",
+      "durationSeconds": 1.1117457919999998,
+      "exitCode": 0,
+      "operation": "pr-readback",
+      "receiptIdentity": {
+        "bytes": 425,
+        "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/execution/pr-readback.json",
+        "sha256": "ee73d4d4a2904433f3521047442f18c854890274949d55ddbf1757554b9c635e"
+      },
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 22483,
+      "stdoutSHA256": "ac1215c7b6b7f53c6f7c1e6c886544d21adf4851669069e431287eea9fac8afd"
+    },
+    {
+      "atUTC": "2026-12-09T02:54:46.285631+00:00",
+      "durationSeconds": 3.954932042,
+      "exitCode": 0,
+      "operation": "push",
+      "receiptIdentity": {
+        "bytes": 487,
+        "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/execution/push.json",
+        "sha256": "4a99a9cae3166803ed34d64938d01424a49dbbd541f3f8fad9b5945ab743c723"
+      },
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 171,
+      "stdoutSHA256": "a5b13c4b8692c0173927722f800388f7ed54a16acc980391338009b6c1bb66f1"
+    },
+    {
+      "atUTC": "2026-12-09T02:54:49.286183+00:00",
+      "durationSeconds": 0.47951283399999944,
+      "exitCode": 0,
+      "operation": "remote-readback",
+      "receiptIdentity": {
+        "bytes": 439,
+        "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/execution/remote-readback.json",
+        "sha256": "66d3ac1dd5e0279d7b8b46e7323fb12ad204943a28f05e10eb0e123af3ebb6ad"
+      },
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 93,
+      "stdoutSHA256": "d8cf90a756068113409e0ca9f5ae19aba71b1391b5fcf61927da62184f300962"
+    }
+  ],
+  "draft": true,
+  "force": false,
+  "job": {
+    "durationSeconds": 7.22,
+    "exitCode": 0,
+    "finishedUTC": "2026-12-09T02:54:49.309853+00:00",
+    "id": "job_b7bf21ce0dcb",
+    "outputTruncated": false,
+    "startedUTC": "2026-12-09T02:54:42.090101+00:00",
+    "timeoutSeconds": 240
+  },
+  "kind": "SAFE_SAVED_PUBLICATION_READBACK_PROJECTION",
+  "merge": false,
+  "merged": false,
+  "normalFastForwardPorcelain": {
+    "flag": " ",
+    "refspec": "db97a082004248672ec99e5380e43da5590c5527:refs/heads/hanlin/linux-admission-20261208-ff770f81",
+    "summary": "e9feb4fc9..db97a0820"
+  },
+  "open": true,
+  "originalOuterTimeoutSeconds": 180,
+  "originalSentinelTimeoutSeconds": 240,
+  "outerDurationSeconds": 7.138579084,
+  "outerTimedOut": false,
+  "preparedBodyIdentity": {
+    "bytes": 5938,
+    "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/pr-body-g4-cohort.md",
+    "sha256": "c595669c1895a84914bd54659c06e4202cf88a22740b7a0d6906fbf195b9b854"
+  },
+  "previousHead": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+  "publishedHead": "db97a082004248672ec99e5380e43da5590c5527",
+  "pullRequestNumber": 48,
+  "pullRequestURL": "https://github.com/davidpovarsky/hanlin-ai/pull/48",
+  "rawBodiesPublishedInThisBundle": false,
+  "rawPRAfterIdentity": {
+    "bytes": 22483,
+    "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/execution/pr-readback.stdout",
+    "sha256": "ac1215c7b6b7f53c6f7c1e6c886544d21adf4851669069e431287eea9fac8afd"
+  },
+  "rawPRBeforeIdentity": {
+    "bytes": 23144,
+    "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/execution/pr-before.stdout",
+    "sha256": "e5ed3c2fe946a642ec84d327835fb90884fae3d773250efbcd756ae55e699e27"
+  },
+  "release": false,
+  "remoteReadbackHead": "db97a082004248672ec99e5380e43da5590c5527",
+  "result": "PUBLISHED_AND_READBACK_VERIFIED",
+  "schema": 1,
+  "sourceFinishedUTC": "2026-12-09T02:54:49.287224+00:00",
+  "sourceSHA256": "0835c6298f8ced7f04315f179d2d2b0a734a9a050b730a59c114dd023553e8d6",
+  "sourceStartedUTC": "2026-12-09T02:54:42.330718+00:00"
+}

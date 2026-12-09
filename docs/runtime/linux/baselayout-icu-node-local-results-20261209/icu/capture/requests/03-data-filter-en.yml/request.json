@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+  "expectedPath": "main/icu/data-filter-en.yml",
+  "expectedRecipeSHA512": "609541c1ac10c12b2b52f7800a2057d5c97e49dc9a1774a1b53e13d88599128baa7637f1a63b4de52dfe58b1038c7f3462ef29ad223dbe2ecb2862e3249a1cf4",
+  "method": "GET",
+  "number": 3,
+  "origin": "icu",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:03:30.287964+00:00",
+  "startedMonotonic": 0.914201791,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Ficu%2Fdata-filter-en.yml?ref=272562d96b1c5b44645b90b79985b1e9530fa1e3"
+}

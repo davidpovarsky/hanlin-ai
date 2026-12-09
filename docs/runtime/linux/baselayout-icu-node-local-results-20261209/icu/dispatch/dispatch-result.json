@@ -1,0 +1,54 @@
+{
+  "actions": [],
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/baselayout-icu-node-local-source-20261209/icu/collect_support.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+    "--expected-spec-sha256",
+    "463a4b16419a1f65b94a03da4b0d801fa78da0123d4b9e50b986f6257d79532e"
+  ],
+  "collector.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "collector.stdout": {
+    "bytes": 1151,
+    "sha256": "d860af4569b5fdfba35e3f6d82d64bd80fadbf10ce08754db706329d704b95eb"
+  },
+  "collectorSHA256": "9e391b13a309007cb021a7211bf7f8cb815c282d31f9e2b2854d5cbe15b74207",
+  "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+  "elapsedSeconds": 1.5448765420000001,
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-icu-local-inputs-dispatch-ff770f81/tmp"
+  },
+  "exitCode": 0,
+  "expectedCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+  "finishedUTC": "2026-12-09T03:03:30.904902+00:00",
+  "independentSourceReviewSHA256": "97d6e09a84a8c083b3a4e8887afd09db6c882a9a30cf5fa65db16fa55a650408",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "ownedLeaderExited": true,
+  "pgid": 47662,
+  "pid": 47662,
+  "retryCount": 0,
+  "schema": 1,
+  "sourceUnchangedAfter": true,
+  "specSHA256": "463a4b16419a1f65b94a03da4b0d801fa78da0123d4b9e50b986f6257d79532e",
+  "specUnchangedAfter": true,
+  "startedUTC": "2026-12-09T03:03:29.359884+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "ORIGINAL_ICU_LOCAL_INPUTS_PROFILE"
+}

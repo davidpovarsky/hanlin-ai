@@ -1,0 +1,71 @@
+{
+  "acceptance": {
+    "G0OrG1Closed": false,
+    "allProductFlagsRemainFalse": true,
+    "completeG4": false,
+    "newCICoverage": false,
+    "newGateAcceptance": false,
+    "publicationRecorded": true,
+    "runtimeAcceptanceTransferredFromSourceEquality": false,
+    "wholeRuntimeTreeCIEquality": false
+  },
+  "auditScopeFile": "publication-audit-scope.json",
+  "closedAtUTC": "2026-12-09T03:04:01.514892+00:00",
+  "custodyFile": "private-record-identities.json",
+  "disposition": "SAVED_PUBLICATION_EVIDENCE_CONSISTENT",
+  "eventsFile": "publication-events.json",
+  "findings": [
+    "The first audit failure remains a separate failed event and has no successful audit or publication claim.",
+    "The saved reconciliation establishes source equality for the maintained Host tree and six selected source files; it does not rerun or transfer historical runtime acceptance.",
+    "The accepted follow-up audit remains historically published=false/publicationDispatched=false. The later distinct publication operation supplies the actual successful push/body/readback outcome.",
+    "The saved publication command, output digests, normal fast-forward porcelain, prepared body, raw REST readback and remote branch readback are mutually consistent.",
+    "The accepted audit scope remains 1,935 inventory/lock paths, five explicit inventory inputs, monitor payload parity, five protected product scopes, and 39 historical CI inputs.",
+    "No new test, CI, runtime, physical-device, legal, security, correspondence, product or distribution acceptance is created by publication."
+  ],
+  "limits": [
+    "The record closes the observed publication at its saved timestamp, not current remote state.",
+    "Historical audit/reconciliation flags are preserved as historical observations; no raw receipt is rewritten to match the later state.",
+    "CI reuse is limited to the 39 consumed source files recorded by the accepted audit, not all subsequently changed Runtime files.",
+    "The source-only reconciliation itself records one conditional fetch; this closure did not repeat that operation.",
+    "The publication updates an open draft PR and an owned branch. It is not a merge, release, or acceptance gate."
+  ],
+  "operationsByThisClosure": {
+    "archivePayloadReads": 0,
+    "collectorExecutions": 0,
+    "nativeExecutions": 0,
+    "newJobQueries": 0,
+    "newNetworkRequests": 0,
+    "processOrDeviceQueries": 0,
+    "publicationWrites": 0,
+    "refQueries": 0,
+    "savedTextReads": true,
+    "testExecutions": 0
+  },
+  "privacy": {
+    "binaryDataIncluded": false,
+    "credentialsIncluded": false,
+    "machineOrPhysicalDeviceIdentifiersIncluded": false,
+    "method": "Explicit safe field projections; original raw files remain private and unchanged.",
+    "privateManualTextIncluded": false,
+    "rawPRAndAPIBodiesIncluded": false,
+    "sharedStatusMessagesIncluded": false
+  },
+  "publication": {
+    "bodySHA256": "c595669c1895a84914bd54659c06e4202cf88a22740b7a0d6906fbf195b9b854",
+    "draft": true,
+    "finishedUTC": "2026-12-09T02:54:49.287224+00:00",
+    "force": false,
+    "head": "db97a082004248672ec99e5380e43da5590c5527",
+    "jobID": "job_b7bf21ce0dcb",
+    "merge": false,
+    "normalFastForward": true,
+    "rawReadbackVerified": true,
+    "release": false,
+    "state": "open",
+    "url": "https://github.com/davidpovarsky/hanlin-ai/pull/48"
+  },
+  "readbackFile": "publication-readback.json",
+  "reviewer": "/root/quality_upstream",
+  "schema": 1,
+  "scope": "Safe text closure of the single actual db97 publication; retained records only."
+}

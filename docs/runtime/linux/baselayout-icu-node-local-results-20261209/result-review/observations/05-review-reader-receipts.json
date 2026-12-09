@@ -1,0 +1,72 @@
+{
+  "receipts": [
+    {
+      "durationSeconds": 1.87,
+      "operationKey": "next31ResultSnapshot",
+      "readerBytes": 2444,
+      "readerPath": "../readers/01-next31ResultSnapshot.py",
+      "readerSHA256": "0fd0951c642784dcb71a74b0f72ed01fa17503bdce533ef9523d9ad1853a78e1",
+      "returncode": 0,
+      "savedOutputBytes": 14761,
+      "savedOutputSHA256": "208fe7d626c05fcd1be073313089dfd7c497e4c8d1cde0df13934317d8b97cd5",
+      "scope": "Saved tool output string identity, not a wire-transport assertion; no original operation replay."
+    },
+    {
+      "durationSeconds": 0.08,
+      "operationKey": "next31ResultSchema",
+      "readerBytes": 2636,
+      "readerPath": "../readers/02-next31ResultSchema.py",
+      "readerSHA256": "40aeee392754b409b71565822550fe433d2b62e5481beb7d1fd32323d14bb818",
+      "returncode": 0,
+      "savedOutputBytes": 45537,
+      "savedOutputSHA256": "61e48d00f86cf898dfd50dbc84e1275861171ad2b3692638071c0eacd6292f00",
+      "scope": "Saved tool output string identity, not a wire-transport assertion; no original operation replay."
+    },
+    {
+      "durationSeconds": 0.04,
+      "operationKey": "next31ResultSchemaDetail",
+      "readerBytes": 1091,
+      "readerPath": "../readers/03-next31ResultSchemaDetail.py",
+      "readerSHA256": "93ee4f232363828f19fe400cdea01fc5b603437a5c959f86d0a351470cfef768",
+      "returncode": 0,
+      "savedOutputBytes": 29732,
+      "savedOutputSHA256": "2748524c7595bbb7c2f2aeea7a5651ea541769ff5acc1f100edcc06bf63bb469",
+      "scope": "Saved tool output string identity, not a wire-transport assertion; no original operation replay."
+    },
+    {
+      "durationSeconds": 0.17,
+      "operationKey": "next31ResultCanonical",
+      "readerBytes": 3482,
+      "readerPath": "../readers/04-next31ResultCanonical.py",
+      "readerSHA256": "ac0a5e5b4eac6a1c78e708c1154151381bf5d18f92fc20af801450fc8392935e",
+      "returncode": 0,
+      "savedOutputBytes": 1615,
+      "savedOutputSHA256": "07d2b46b07cca6287590da8630f05d33d5e0e347df7511736a5d719bfa42183e",
+      "scope": "Saved tool output string identity, not a wire-transport assertion; no original operation replay."
+    },
+    {
+      "durationSeconds": 0.08,
+      "operationKey": "next31ResultFinalRows",
+      "readerBytes": 626,
+      "readerPath": "../readers/05-next31ResultFinalRows.py",
+      "readerSHA256": "b088eca05bfe9328437d3fe8dae7c1cf384881739be2f7e119ba2e9a60e2f4d8",
+      "returncode": 0,
+      "savedOutputBytes": 1340,
+      "savedOutputSHA256": "325ead8544ba07b6e6f240c4e290633fecb48d0214c9e2bf0a529b03d038a45c",
+      "scope": "Saved tool output string identity, not a wire-transport assertion; no original operation replay."
+    },
+    {
+      "durationSeconds": 0.1,
+      "operationKey": "next31ResultBinding",
+      "readerBytes": 19799,
+      "readerPath": "../readers/06-next31ResultBinding.py",
+      "readerSHA256": "2757fae9156bd0b54430d534ad9398db82e3511aafb0b34b3ce48927f9a9e114",
+      "returncode": 0,
+      "savedOutputBytes": 5537,
+      "savedOutputSHA256": "8bf6db352d5a9747afe6fd5b14e8763c6c67a63cf8b990e99f2e4dafe9747210",
+      "scope": "Saved tool output string identity, not a wire-transport assertion; no original operation replay."
+    }
+  ],
+  "reviewer": "/root/quality_upstream",
+  "schema": 1
+}

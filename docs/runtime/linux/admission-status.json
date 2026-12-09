@@ -81,6 +81,34 @@
       "sourceCommit": "06b029c46b85ee8beb28ff09cbd7e830a134c157",
       "status": "ORIGINAL_SOURCE_ARCHIVE_CUSTODY_CLOSED_ROOT_RECORD_REVIEW_PASS"
     },
+    "baselayoutIcuNodeActualCustody": {
+      "actualHTTP200Responses": 31,
+      "actualProfiles": 3,
+      "alternateRequests": 0,
+      "apiResponseBytes": 65699,
+      "archiveHintsWithoutCustody": 32,
+      "canonicalReferences": 12,
+      "capturePayloads": 167,
+      "decodedSourceBytes": 38639,
+      "distributionAllowed": false,
+      "excludedDeclarations": 8,
+      "independentReview": "docs/runtime/linux/baselayout-icu-node-local-results-20261209/result-review/closed/baselayout-icu-node-result-review.json",
+      "independentReviewSHA256": "71b484789a314f28b67129b3a8414104d96e991712232e5cfdaa984eb415aa2f",
+      "legalClearance": false,
+      "observedAtUTC": "2026-12-09T03:20:47.834761+00:00",
+      "publicRawTextCopies": 182,
+      "referencedCustodyAfter": 148,
+      "referencedCustodyBefore": 117,
+      "resultCommit": "b8b14d4c57571406a65121ca63f596809ca3d45e",
+      "resultManifestSHA256": "010a749aae4b0519f9d6e314422a80bdf1cd92fbe4d34ccbeea7a1a2d7be12ea",
+      "retries": 0,
+      "rootIntake": "docs/runtime/linux/baselayout-icu-node-local-results-20261209/root-intake.json",
+      "runtimeAcceptance": false,
+      "securityClearance": false,
+      "sourceToBinaryCorrespondence": false,
+      "totalLiteralRows": 266,
+      "unresolvedAfter": 118
+    },
     "busyboxOrdinarySupportCustody": {
       "actualRequests": 30,
       "authenticatedFiles": 30,
@@ -1853,6 +1881,16 @@
       "report": "publication-2048-20261208/README.md",
       "status": "PUBLISHED_HEAD_AND_EXACT_BODY_CONFIRMED"
     },
+    "publishedAdmissionDb97": {
+      "closure": "docs/runtime/linux/publication-db97-20261209/publication-closure.json",
+      "closureSHA256": "a693abfbd025c064ae00f61e44c24bb0fd65824109bcdc93fa142e01f1d55d0f",
+      "draft": true,
+      "finishedUTC": "2026-12-09T02:54:49.287224+00:00",
+      "head": "db97a082004248672ec99e5380e43da5590c5527",
+      "newCIOrRuntimeAcceptance": false,
+      "normalFastForward": true,
+      "readbackVerified": true
+    },
     "readlineOriginalSourceUnit7": {
       "archiveBytes": 3419642,
       "archiveSHA256": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc",
@@ -2055,7 +2093,7 @@
   "gates": [
     {
       "id": "G0",
-      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Exact recipes for40 origin groups/all56 installed APK identities are retained. Original frozen266-row/76-custody ledger remains unchanged; closed independently reviewed additive custody is117 referenced/149 unresolved. The32 archive filename hints without custody and complete corresponding-source, notices/toolchains, build correspondence, combined-work and Apple distribution acceptance remain open. Next31 local inputs are source preparation only.",
+      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Exact recipes for40 origin groups/all56 installed APK identities are retained. Original frozen266-row/76-custody ledger remains unchanged; closed independently reviewed additive custody is148 referenced/118 unresolved. The32 archive filename hints without custody and complete corresponding-source, notices/toolchains, build correspondence, combined-work and Apple distribution acceptance remain open. The31 baselayout/ICU/guest-Node local inputs are actually authenticated and independently reviewed. Next53 local-input preparation creates no custody or acceptance.",
       "status": "BLOCKED",
       "tasks": [
         "1221274730156742"
@@ -2115,7 +2153,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T02:33:40.943152+00:00",
+  "observedAtUTC": "2026-12-09T03:20:47.834761+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,
