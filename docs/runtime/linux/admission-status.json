@@ -1083,6 +1083,27 @@
       "rootDecision": "docs/runtime/linux/publication-overlap-qualification-20261209/root-scope-decision.json",
       "sharedWorkflowAndRootFixtureUnchangedSincePublication": true
     },
+    "documentationPublicationOwner1f05Scope": {
+      "G0Approved": false,
+      "G1Approved": false,
+      "G6Approved": false,
+      "capturedMiniCommit": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+      "documentationOverlap": [],
+      "freshOwnerRefAndAllOriginalPublicationGuardsPending": true,
+      "fullPRZeroOverlapCondition": false,
+      "historicalFullPRSharedPaths": [
+        ".github/workflows/build-ios26-unsigned-ipa.yml"
+      ],
+      "inputDocumentationPaths": 461,
+      "inputRootCommit": "3d62e360a9ff79b9d62c3c3e052c3a57ab4b212e",
+      "newRuntimeOrCICoverage": false,
+      "observedAtUTC": "2026-12-09T08:16:10.758639+00:00",
+      "originalSourceReconciliationSHA256": "af431eae3cbbe9d35d8c11764a0bdc6d2dbcd5547d57acf89ec2e4fb8f073c27",
+      "productMergeAuthorized": false,
+      "publicationExecuted": false,
+      "rootDecision": "docs/runtime/linux/publication-owner-1f05-qualification-20261209/root-scope-decision.json",
+      "safeProjectionSHA256": "c9b560fc2fc1d1ef123be47f0405974d52f7706ce5ca17c803dbde984b99164b"
+    },
     "firstSourceCI": {
       "guestProducer": "success",
       "guestStage": "FAILED_SOURCE_NOTICE_RETENTION",
@@ -2929,7 +2950,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T08:08:20.456245+00:00",
+  "observedAtUTC": "2026-12-09T08:16:10.758639+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,
