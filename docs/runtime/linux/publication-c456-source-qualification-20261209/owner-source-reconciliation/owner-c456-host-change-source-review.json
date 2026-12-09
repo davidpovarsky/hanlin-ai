@@ -1,0 +1,625 @@
+{
+  "acceptance": {
+    "device": false,
+    "embeddedEngine": false,
+    "historicalAcceptanceExtended": false,
+    "legal": false,
+    "newRuntime": false,
+    "performance": false,
+    "product": false,
+    "publication": false,
+    "security": false,
+    "sourceDeltaDescribed": true
+  },
+  "actions": {
+    "archiveReads": 0,
+    "fetches": 0,
+    "jobQueries": 0,
+    "networkRequests": 0,
+    "newRefQueries": 0,
+    "processOrDeviceProbes": 0,
+    "rootOrOwnerMutations": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "actualAuditFailure": {
+    "appleAndReleasePins": "Unchanged in parent-supplied saved capture; no new owner-ref query by reviewer.",
+    "capturedHostTree": "a044cfd504fa8f6fd44d5217129c5a7d46934d7f",
+    "classification": "FAILED_AT_EXACT_HOST_TREE_EQUALITY",
+    "comparisonReceipt": {
+      "bytes": 1185,
+      "sha256": "6fe4f03b29b24c9f7a20c51ffadf6261b8c27e0a7267d49f4d18614619ad8e4f"
+    },
+    "failureRemainsImmutable": true,
+    "meaning": "The whole-tree equality guard correctly rejected a different Git tree. This source review does not change that outcome or declare the trees identical.",
+    "oldQualifiedHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "priorExactFetch": "Already completed by the root audit; reviewer used the resulting immutable local objects only.",
+    "stoppedCaptureSHA256": "fdacb84cfeccfedcfd9459f6ba71e392e11f26bd349398cb4e56369c2d13d3d6"
+  },
+  "behavior": {
+    "consumers": [
+      {
+        "bytes": 9112,
+        "gitBlobID": "619e0ecdc6af3475465d83389a817e8304f10787",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/typescript-compiler.mjs",
+        "sha256": "5087914fff6d01aa9c264d99c6620aa45f70cf55630261590fc696bb952b95b7"
+      },
+      {
+        "bytes": 96704,
+        "gitBlobID": "3f0df731c8f03fc382dca778bd948f851cb4bc52",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+        "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a"
+      }
+    ],
+    "directImporter": [
+      {
+        "bytes": 4700,
+        "gitBlobID": "8a85c36a02f4ae6b4dec66beca7a67712b7e08bf",
+        "label": "old",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+        "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd"
+      },
+      {
+        "bytes": 4700,
+        "gitBlobID": "8a85c36a02f4ae6b4dec66beca7a67712b7e08bf",
+        "label": "new",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+        "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd"
+      }
+    ],
+    "directImporterByteEqual": true,
+    "finding": "The original type-overlay module imports the declaration value, not the source comment. Both the value and the overlay implementation are identical. The original compiler and editor consume those overlays. No changed executable expression or declaration value was found within the Host delta.",
+    "inference": "For the reviewed source path, the comment-only module change does not change the exported value or the resulting overlay text for the same inputs. This is a source-level conclusion, not a new runtime result.",
+    "limits": [
+      "Whole-file and whole-tree identities change and remain explicitly different.",
+      "No broader NativeScript, Expo, Apple, embedded engine, device, performance, licensing or security acceptance is established.",
+      "External consumers of the raw module bytes or generated-source hashes were not exhaustively enumerated."
+    ]
+  },
+  "closedUTC": "2026-12-09T10:13:19.450377+00:00",
+  "disposition": "STATIC_COMMENT_ONLY_HOST_DELTA_QUALIFIED; HISTORICAL_EXECUTION_ACCEPTANCE_NOT_EXTENDED",
+  "historicalNineteen": {
+    "actualPassedCaseCount": 19,
+    "actualReceiptsRelabeled": false,
+    "allSevenFixtureFilesByteEqual": true,
+    "currentSourceTree": "a044cfd504fa8f6fd44d5217129c5a7d46934d7f",
+    "groups": [
+      {
+        "group": "lifecycle",
+        "historicalPassedCases": 3,
+        "new": {
+          "bytes": 23830,
+          "gitBlobID": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+          "mode": "100644",
+          "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+        },
+        "old": {
+          "bytes": 23830,
+          "gitBlobID": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+          "mode": "100644",
+          "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+        },
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs",
+        "sourceByteEqual": true
+      },
+      {
+        "group": "MCP ordering",
+        "historicalPassedCases": 5,
+        "new": {
+          "bytes": 17905,
+          "gitBlobID": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+          "mode": "100644",
+          "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2"
+        },
+        "old": {
+          "bytes": 17905,
+          "gitBlobID": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+          "mode": "100644",
+          "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2"
+        },
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-cancellation-ordering.test.mjs",
+        "sourceByteEqual": true
+      },
+      {
+        "group": "TypeScript jobs",
+        "historicalPassedCases": 2,
+        "new": {
+          "bytes": 7594,
+          "gitBlobID": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+          "mode": "100644",
+          "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c"
+        },
+        "old": {
+          "bytes": 7594,
+          "gitBlobID": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+          "mode": "100644",
+          "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c"
+        },
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/typescript-jobs.test.mjs",
+        "sourceByteEqual": true
+      },
+      {
+        "group": "CLI entry resolution",
+        "historicalPassedCases": 3,
+        "new": {
+          "bytes": 1726,
+          "gitBlobID": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+          "mode": "100644",
+          "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc"
+        },
+        "old": {
+          "bytes": 1726,
+          "gitBlobID": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+          "mode": "100644",
+          "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc"
+        },
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs",
+        "sourceByteEqual": true
+      },
+      {
+        "group": "eventstream",
+        "historicalPassedCases": 2,
+        "newGitBlobID": "dd6fe0d78010f08e2e0e9fba8ec7f823ea64d6d7",
+        "oldGitBlobID": "dd6fe0d78010f08e2e0e9fba8ec7f823ea64d6d7",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-event-stream-lifetime.test.mjs",
+        "sha256": "f1d49c40fba7fdd317b13944e6db299da77bbe6b047c3face94bc91938a67756",
+        "sourceByteEqual": true
+      },
+      {
+        "group": "fetch",
+        "historicalPassedCases": 2,
+        "newGitBlobID": "5adfd51a628f6e29f876ef64fc527fde9babb73a",
+        "oldGitBlobID": "5adfd51a628f6e29f876ef64fc527fde9babb73a",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-compatibility.test.mjs",
+        "sha256": "72b68cd74580c9bac8f48f01eb38dec4c8e1ca1541f57191dad29eae9041b7f5",
+        "sourceByteEqual": true
+      },
+      {
+        "group": "workspaceIO",
+        "historicalPassedCases": 2,
+        "newGitBlobID": "b28144c0217caca21d66bd3bf0862a037c233fc4",
+        "oldGitBlobID": "b28144c0217caca21d66bd3bf0862a037c233fc4",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/workspace-io.test.mjs",
+        "sha256": "d817d3b2d244013c900dfa2b72287bee4d577a07b4a1cb3aaddd4b681ab9f2a2",
+        "sourceByteEqual": true
+      }
+    ],
+    "helperParity": [
+      {
+        "candidateBlob": "9370601ea228d348f9747b0885f2dacf42c81753",
+        "equal": true,
+        "historicalBlob": "9370601ea228d348f9747b0885f2dacf42c81753",
+        "path": "Scripts/Runtime/linux-poc/candidate_identity.py"
+      },
+      {
+        "candidateBlob": "51654ca6be91b49cef0c08d6fc41ddcd87bfbbb4",
+        "equal": true,
+        "historicalBlob": "51654ca6be91b49cef0c08d6fc41ddcd87bfbbb4",
+        "path": "Scripts/Runtime/linux-poc/rehearsal_driver.py"
+      },
+      {
+        "candidateBlob": "37d6f4e1097c59ea011360221f9071fbf0e91eca",
+        "equal": true,
+        "historicalBlob": "37d6f4e1097c59ea011360221f9071fbf0e91eca",
+        "path": "Scripts/Runtime/linux-poc/run_poc.py"
+      },
+      {
+        "candidateBlob": "c2bbc9a105ffe46acb69db9e0265b761e08393b9",
+        "equal": true,
+        "historicalBlob": "c2bbc9a105ffe46acb69db9e0265b761e08393b9",
+        "path": "Scripts/Runtime/linux-poc/vmm_driver.py"
+      }
+    ],
+    "helpersMatchingPinnedCandidate": 4,
+    "historicalSourceTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "hostFiles": 158,
+    "hostFilesMatchingOriginalAtCapturedRef": 157,
+    "hostFilesMatchingOriginalAtQualifiedRef": 158,
+    "manifestRows": 162,
+    "originalConsumedManifest": {
+      "bytes": 71780,
+      "gitBlobID": "d84da999feeffc4a173fd23a88af1ffae0d7f4d4",
+      "path": "docs/runtime/linux/g4-original-node-host-results-20261209/original-results/receipts/source-manifest.json",
+      "sha256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0"
+    },
+    "originalPocHelpers": 4,
+    "package": {
+      "bytes": 816,
+      "gitID": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+      "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json"
+    },
+    "packageAndLockByteEqual": true,
+    "packageLock": {
+      "bytes": 74848,
+      "gitID": "ccea3044b5412094f6305cd1cb93e18116cc3224",
+      "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-lock.json"
+    },
+    "physicalStagingReadOrMutated": false,
+    "toolchainScope": "Historical desktop Node 24.22.1 remains an alternate-version observation relative to declared Node 24.5.0. No fresh toolchain, installed dependency or runtime observation was made.",
+    "totalSourceIdentitiesChanged": 1,
+    "totalSourceIdentitiesUnchanged": 161
+  },
+  "historicalSelectedSix": {
+    "allByteEqual": true,
+    "files": [
+      {
+        "after": {
+          "bytes": 23830,
+          "gitBlobID": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+          "mode": "100644",
+          "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+        },
+        "before": {
+          "bytes": 23830,
+          "gitBlobID": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+          "mode": "100644",
+          "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+        },
+        "byteEqual": true,
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs"
+      },
+      {
+        "after": {
+          "bytes": 17905,
+          "gitBlobID": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+          "mode": "100644",
+          "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2"
+        },
+        "before": {
+          "bytes": 17905,
+          "gitBlobID": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+          "mode": "100644",
+          "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2"
+        },
+        "byteEqual": true,
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-cancellation-ordering.test.mjs"
+      },
+      {
+        "after": {
+          "bytes": 7594,
+          "gitBlobID": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+          "mode": "100644",
+          "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c"
+        },
+        "before": {
+          "bytes": 7594,
+          "gitBlobID": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+          "mode": "100644",
+          "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c"
+        },
+        "byteEqual": true,
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/typescript-jobs.test.mjs"
+      },
+      {
+        "after": {
+          "bytes": 1726,
+          "gitBlobID": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+          "mode": "100644",
+          "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc"
+        },
+        "before": {
+          "bytes": 1726,
+          "gitBlobID": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+          "mode": "100644",
+          "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc"
+        },
+        "byteEqual": true,
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs"
+      },
+      {
+        "after": {
+          "bytes": 228739,
+          "gitBlobID": "750ece5d2c3b6a602c00120898df0b0d65e680aa",
+          "mode": "100644",
+          "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96"
+        },
+        "before": {
+          "bytes": 228739,
+          "gitBlobID": "750ece5d2c3b6a602c00120898df0b0d65e680aa",
+          "mode": "100644",
+          "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96"
+        },
+        "byteEqual": true,
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml"
+      },
+      {
+        "after": {
+          "bytes": 28769,
+          "gitBlobID": "eddb821de8ea50c18f594f2e89738093de65db7c",
+          "mode": "100644",
+          "sha256": "eff917fbe6a4adaf6209ab35f538273322f028f3abcc5bf80b883207ff154c92"
+        },
+        "before": {
+          "bytes": 28769,
+          "gitBlobID": "eddb821de8ea50c18f594f2e89738093de65db7c",
+          "mode": "100644",
+          "sha256": "eff917fbe6a4adaf6209ab35f538273322f028f3abcc5bf80b883207ff154c92"
+        },
+        "byteEqual": true,
+        "path": ".github/workflows/check-runtime-dependency-updates.yml"
+      }
+    ]
+  },
+  "hostChange": {
+    "addedPaths": 0,
+    "changedPathCount": 1,
+    "decodedDeclarationText": {
+      "bytes": 4744,
+      "sha256": "a26f6a9c73717174475654a2c917144eb8b655189ed4cdaef4816593318a46f4"
+    },
+    "entireFileByteEqual": false,
+    "modeChanges": 0,
+    "new": {
+      "bytes": 5106,
+      "gitBlobID": "d247358eb3084fee21837eda447c921f5da57593",
+      "mode": "100644",
+      "sha256": "de88661fd744b0ac27f78f0dd3afeff9b3048d693e2ba3ab61de427219c6b659"
+    },
+    "newHeaderDigest": "9858d6c4602c56c2fc821e9be9f4e7b6ce43b2403d160e969074a8c6e931277e",
+    "old": {
+      "bytes": 5106,
+      "gitBlobID": "e81ca72ef17cefac4bf901c3a9d15ee939954392",
+      "mode": "100644",
+      "sha256": "ab2fb5e77dff9ebfba65dc211d7183e1b0ffe0f38225e290cc48c87cbdfd8873"
+    },
+    "oldHeaderDigest": "310bce23cfe08166dcd7e241321a9047c133e253f7c32bd51c68c83d75a873e2",
+    "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+    "postHeaderByteEqual": true,
+    "postHeaderBytes": {
+      "bytes": 4958,
+      "sha256": "0a97c4b71cfa9ad54371d335d59e6fc92443a547fed3dcca9eb268b59495a950"
+    },
+    "prefix": "AI_HLY/Downstream/RuntimeCore/Node/Host",
+    "removedPaths": 0,
+    "scope": "Only the first-line generated provenance comment's 64-hex digest changes. The second line is the sole exported declaration constant and is byte-identical."
+  },
+  "nextScope": {
+    "broaderGeneratorScope": "Re-running the original NativeScript generator check would exercise a broader owner scope and is not necessary for the narrow Node declaration equality conclusion; it requires separate owner coordination if requested.",
+    "byteEquivalenceWork": "The declaration and consumer-byte comparisons needed to explain this Host delta are complete. A runtime replay is not needed to prove those byte-equality statements.",
+    "executionAuthorization": false,
+    "ifNewRuntimeObservationIsRequested": {
+      "fixture": {
+        "bytes": 4207,
+        "gitBlobID": "f48db1573820738e91cb56c2ec035ff3ad7a01a1",
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/apple-type-overlays.test.mjs",
+        "sha256": "cee86207ee34add9c3232ae9688f82af44d6479eaf918dee2dbab67435c88766"
+      },
+      "limitations": "These are ordinary compiler/type-overlay fixtures. They establish no native Apple capability availability; the JavaScriptCore-named case inspects projected type text only. No new invocation/profile was authored.",
+      "proposedOriginalFixtureInvocation": [
+        "node",
+        "--test",
+        "Tests/apple-type-overlays.test.mjs"
+      ],
+      "scope": "Use a fresh exact captured-source input binding and the unchanged original guarded invocation. Run the existing direct type-overlay fixture if current-tree runtime evidence is desired.",
+      "status": "PROPOSED_ONLY_NOT_AUTHORIZED_NOT_EXECUTED",
+      "testNames": [
+        "original compiler accepts the real custom runtime import and retains typed output",
+        "original strict diagnostics still reject incompatible native parameters and results",
+        "type overlays are virtual, content-addressed and tied to the actual SDK module",
+        "JavaScriptCore type overlay preserves synchronous native results"
+      ],
+      "topLevelCases": 4,
+      "workingDirectoryScope": "An exact private materialization of the captured Host tree, subject to separate parent input/resource authorization."
+    },
+    "preservedPublicationRequirements": [
+      "Original 1935 dependency selector",
+      "Original 39 CI source identities and existing receipt semantics",
+      "Five protected product scopes",
+      "Private-ancestor exclusion",
+      "Exact PR/body/normal-fast-forward guards",
+      "Explicit historical shared workflow and current zero-document-overlap distinction"
+    ],
+    "sourceDecisionRequired": "Any future publication audit must retain explicit old/new tree identities and receive a separate, reviewed qualification for this exact comment-only delta. This report neither patches nor authorizes changing the existing equality gate. Historical 19-case receipts must keep their original tree and manifest.",
+    "sourceOrGuardEditsMade": false
+  },
+  "overlap": {
+    "all607IncrementPathsUnderDocsRuntimeLinux": true,
+    "completePathArraysDisclosure": "PRIVATE",
+    "documentationIncrementBase": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "documentationIncrementHead": "d56aa71a5fa7c4b62d8ff1c74074fad9ef218f14",
+    "exactIntersections": {
+      "documentationIncrement__miniCumulative": [],
+      "documentationIncrement__miniSinceQualified": [],
+      "fullPR__miniCumulative": [
+        ".github/workflows/build-ios26-unsigned-ipa.yml"
+      ],
+      "fullPR__miniSinceQualified": []
+    },
+    "finding": "The current 607-document publication increment has no overlap with cumulative or since-qualified Mini changes. The full PR retains exactly one cumulative shared path, .github/workflows/build-ios26-unsigned-ipa.yml; there is no new full-PR intersection in 1f05 to c456. Both historically selected workflow files are byte-identical across this latest interval.",
+    "fullPrBase": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+    "integrationImplication": "This interval creates no new workflow merge requirement for the documentation increment. The previously recorded historical shared workflow distinction remains necessary; no Mini workflow, fixture or NativeScript code was imported.",
+    "miniCumulativeBase": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "miniHead": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+    "miniSinceQualifiedBase": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+    "pathCounts": {
+      "documentationIncrement": 607,
+      "fullPR": 9473,
+      "miniCumulative": 1061,
+      "miniSinceQualified": 149
+    }
+  },
+  "privacy": {
+    "completeWholePrAndMiniPathArraysPrivate": true,
+    "publicContent": "Pinned source identities, scalar counts, exact relevant path intersections, attributed findings and future-scope proposal only.",
+    "rawOperationalRecordsPrivate": true,
+    "sourceBodiesPrivate": true
+  },
+  "privateEvidence": [
+    {
+      "bytes": 1180319,
+      "disclosure": "PRIVATE_SOURCE_OR_COMPLETE_PATH_RECORD",
+      "path": "../private/00-pinned-source-and-overlap-snapshot.json",
+      "sha256": "30f11ff93ab3ae0beaf2de54e9cc096834a48e490fcf1c23db9902e17cccadbd"
+    },
+    {
+      "bytes": 88815,
+      "disclosure": "PRIVATE_SOURCE_OR_COMPLETE_PATH_RECORD",
+      "path": "../private/01-changed-host-source-and-evidence-index.json",
+      "sha256": "70e93df5e738a1d624e21afe7fc8b74deb7b86df1ff3c8769219248d94952d32"
+    },
+    {
+      "bytes": 163576,
+      "disclosure": "PRIVATE_SOURCE_OR_COMPLETE_PATH_RECORD",
+      "path": "../private/02-historical-consumption-and-generator-inputs.json",
+      "sha256": "90c38b6d6e888e24a0a2d934e28bab77ea36fab39e8b551ca66ea7e0ef4aa647"
+    },
+    {
+      "bytes": 13250,
+      "disclosure": "PRIVATE_SOURCE_OR_COMPLETE_PATH_RECORD",
+      "path": "../private/03-manifest-and-fixture-parity.json",
+      "sha256": "9eba69360b312370007ccd3a02d39fd76aaa8c371c4263483018b2b00c8fa5c9"
+    },
+    {
+      "bytes": 27198,
+      "disclosure": "PRIVATE_SOURCE_OR_COMPLETE_PATH_RECORD",
+      "path": "../private/04-comment-payload-and-generator-source.json",
+      "sha256": "95e9421fb70a078a460c978409ecb3f3c298723da5bf4c5051f2b0ef57d926d6"
+    },
+    {
+      "bytes": 187213,
+      "disclosure": "PRIVATE_SOURCE_OR_COMPLETE_PATH_RECORD",
+      "path": "../private/05-generator-provenance-and-focused-test-source.json",
+      "sha256": "b73829c4a7ff8a3ba7ec438a995509a7ca7b51f63a91bd17a0a5d623531ecc9f"
+    }
+  ],
+  "privateManifest": {
+    "bytes": 2443,
+    "disclosure": "PRIVATE",
+    "path": "../private/manifest.json",
+    "sha256": "8ae33bc0f9c223815cf67d81bf08abce3c7f972805e5c088a1017dbcb6a580fc"
+  },
+  "provenance": {
+    "bothHeaderClaimsExactlyMatch": true,
+    "changedHashInputs": [
+      "Scripts/NativeScript/host-services.ts"
+    ],
+    "computedDigests": {
+      "new": {
+        "bytes": 33737,
+        "sha256": "9858d6c4602c56c2fc821e9be9f4e7b6ce43b2403d160e969074a8c6e931277e"
+      },
+      "old": {
+        "bytes": 33520,
+        "sha256": "310bce23cfe08166dcd7e241321a9047c133e253f7c32bd51c68c83d75a873e2"
+      }
+    },
+    "concatenationOrder": [
+      "Scripts/NativeScript/host-services.ts",
+      "Packages/HanlinExpoUI/src/system-surfaces.ts",
+      "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "Packages/HanlinExpoUI/src/apple-services.ts"
+    ],
+    "generator": [
+      {
+        "bytes": 7189,
+        "gitBlobID": "822b58b2917d385c1bb42d5a877928d5b01d4df9",
+        "label": "old",
+        "path": "Scripts/NativeScript/build-host-services.mjs",
+        "sha256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08"
+      },
+      {
+        "bytes": 7189,
+        "gitBlobID": "822b58b2917d385c1bb42d5a877928d5b01d4df9",
+        "label": "new",
+        "path": "Scripts/NativeScript/build-host-services.mjs",
+        "sha256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08"
+      }
+    ],
+    "generatorByteEqual": true,
+    "hashAlgorithm": "SHA256 over the unmodified UTF-8 source-file bytes concatenated in the original generator's four-file order, without separators.",
+    "inputIdentities": [
+      {
+        "bytes": 14834,
+        "gitBlobID": "6d6859fd7ee67a3eea35b8fb4a023ac4d6bbfeb5",
+        "gitCommit": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+        "label": "old",
+        "path": "Scripts/NativeScript/host-services.ts",
+        "sha256": "f64b50721b12af6c527c0015a52ba9387ad07e62da6da40de0f9181c326c439f"
+      },
+      {
+        "bytes": 3491,
+        "gitBlobID": "389c4fe3d2c0ba6eaa987f60cf3c3b9b72ea3b8d",
+        "gitCommit": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+        "label": "old",
+        "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
+        "sha256": "7a0ff824ab5bb6c3a4cae705022bf0103d15caa17ed72500aeb5a28cd117c432"
+      },
+      {
+        "bytes": 6692,
+        "gitBlobID": "9759c84d462c473bf72f092db98b4d4cab7dc672",
+        "gitCommit": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+        "label": "old",
+        "path": "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+        "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c"
+      },
+      {
+        "bytes": 8503,
+        "gitBlobID": "e5b04ed14cd4947b9d8c094d85e935060d565bec",
+        "gitCommit": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+        "label": "old",
+        "path": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "sha256": "18136082255e0f14aea33fafebe0f3f58946cba15e91442ad2704ed22b4bfc1b"
+      },
+      {
+        "bytes": 15051,
+        "gitBlobID": "5e01a90e1fbedf9bdb69b71ceefab83326661b94",
+        "gitCommit": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+        "label": "new",
+        "path": "Scripts/NativeScript/host-services.ts",
+        "sha256": "272a289c0b8dec5754447eb525df702543fc21f3cccacdeb01fcf9320da41e26"
+      },
+      {
+        "bytes": 3491,
+        "gitBlobID": "389c4fe3d2c0ba6eaa987f60cf3c3b9b72ea3b8d",
+        "gitCommit": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+        "label": "new",
+        "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
+        "sha256": "7a0ff824ab5bb6c3a4cae705022bf0103d15caa17ed72500aeb5a28cd117c432"
+      },
+      {
+        "bytes": 6692,
+        "gitBlobID": "9759c84d462c473bf72f092db98b4d4cab7dc672",
+        "gitCommit": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+        "label": "new",
+        "path": "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+        "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c"
+      },
+      {
+        "bytes": 8503,
+        "gitBlobID": "e5b04ed14cd4947b9d8c094d85e935060d565bec",
+        "gitCommit": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+        "label": "new",
+        "path": "Packages/HanlinExpoUI/src/apple-services.ts",
+        "sha256": "18136082255e0f14aea33fafebe0f3f58946cba15e91442ad2704ed22b4bfc1b"
+      }
+    ],
+    "limitation": "The original generator, TypeScript compiler and its native facade fixtures were not executed. The review establishes provenance-hash arithmetic and equality of the committed declaration payload, not reproduction of generated output.",
+    "outsideHostChange": "The retained NativeScript source changes its rejected-action error-to-message handling to retain a default string if conversion fails. That source is outside the Node Host tree. Its runtime behavior is not accepted or exercised by this review.",
+    "unchangedHashInputs": [
+      "Packages/HanlinExpoUI/src/system-surfaces.ts",
+      "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "Packages/HanlinExpoUI/src/apple-services.ts"
+    ]
+  },
+  "readerHistory": [
+    {
+      "classification": "LOCAL_RESPONSE_FIELD_ASSUMPTION",
+      "detail": "After the final source reader had completed and saved its observation, the local response handler attempted to parse a nonexistent stdout property. The same stored tool response's output field was parsed successfully. No remote reader, Git read or target operation was repeated.",
+      "sourceObservationSHA256": "b73829c4a7ff8a3ba7ec438a995509a7ca7b51f63a91bd17a0a5d623531ecc9f"
+    }
+  ],
+  "references": {
+    "appBase": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+    "candidate": "d56aa71a5fa7c4b62d8ff1c74074fad9ef218f14",
+    "miniCaptured": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+    "miniOriginal": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "miniQualified": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+    "published": "c72fa741fe2cc56d751c397896116cc0a60536b1"
+  },
+  "reviewer": "/root/upstream_gate",
+  "schema": 1,
+  "scope": "One read-only reconciliation of immutable Git objects and saved audit/historical-result text. No mutable HEAD was used as an input.",
+  "title": "Pinned Mini c456 Host change and publication overlap reconciliation"
+}

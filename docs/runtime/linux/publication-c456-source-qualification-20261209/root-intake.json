@@ -1,0 +1,131 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualSuccessorAuditExecuted": false,
+  "coordinationObservationSHA256": "00042971e7546b5814254ebc8fec58b567d3ae76c9d779b99836c4e0779c6baf",
+  "currentCustodyAuthority": {
+    "accepted": 237,
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+    "total": 266,
+    "unresolved": 29
+  },
+  "distributionAllowed": false,
+  "files": [
+    {
+      "bytes": 3211,
+      "path": "docs/runtime/linux/publication-c456-source-qualification-20261209/preparation/README.md",
+      "sha256": "a617b83eeff186c3037a87660e37930c318451b1c698d97a6a7de89d264fbf81",
+      "sourceGroup": "preparation"
+    },
+    {
+      "bytes": 1489,
+      "path": "docs/runtime/linux/publication-c456-source-qualification-20261209/preparation/failed-attempts-history.json",
+      "sha256": "7a93c2ad2a6385cdb7657bc3ceeaba66d416b4c35ab68c98d4dba5aeaa166abd",
+      "sourceGroup": "preparation"
+    },
+    {
+      "bytes": 2876,
+      "path": "docs/runtime/linux/publication-c456-source-qualification-20261209/preparation/final-binding-plan.json",
+      "sha256": "5d2a3688c4ee49f6aab071066eeefb15c5ec491df7ab238094e9d90b5b2471db",
+      "sourceGroup": "preparation"
+    },
+    {
+      "bytes": 1771,
+      "path": "docs/runtime/linux/publication-c456-source-qualification-20261209/preparation/publication-body-scope-fragment.md",
+      "sha256": "72b4d3d7b876ece42ee0aa5ec169f401c54c3edf16ce507662d3d5a8ebc9140d",
+      "sourceGroup": "preparation"
+    },
+    {
+      "bytes": 1996,
+      "path": "docs/runtime/linux/publication-c456-source-qualification-20261209/preparation/root-source-only-decision.json",
+      "sha256": "cb76c1790fc5c91000ce17f3be68542928a9ca66aa4fc5ec602bdf829ea66e62",
+      "sourceGroup": "preparation"
+    },
+    {
+      "bytes": 10991,
+      "path": "docs/runtime/linux/publication-c456-source-qualification-20261209/preparation/source-change-proof.json",
+      "sha256": "8b736c6342d195e0d958fe07b75a226fc629cf04b77e410e43114020e26ecc6c",
+      "sourceGroup": "preparation"
+    },
+    {
+      "bytes": 1547,
+      "path": "docs/runtime/linux/publication-c456-source-qualification-20261209/preparation/source-reuse-disposition.template.json",
+      "sha256": "d6489091e8ef675be046b83c435a4b046fcbd5d26181491bdbc0417715e3195a",
+      "sourceGroup": "preparation"
+    },
+    {
+      "bytes": 1371,
+      "path": "docs/runtime/linux/publication-c456-source-qualification-20261209/preparation/manifest.json",
+      "sha256": "b27d593518aadc43eb8982aca6001a717edc2c16199403fa78de23c62a6b40fe",
+      "sourceGroup": "preparation"
+    },
+    {
+      "bytes": 13137,
+      "path": "docs/runtime/linux/publication-c456-source-qualification-20261209/source-review/closed/c456-publication-source-review.json",
+      "sha256": "bef0d080d288a1a8a216bdd6058e21c320b78b91a3fae5efce11e7f65ab8bb5d",
+      "sourceGroup": "source-review/closed"
+    },
+    {
+      "bytes": 320,
+      "path": "docs/runtime/linux/publication-c456-source-qualification-20261209/source-review/closed/manifest.json",
+      "sha256": "57990df6eb8881f094b82f3426fb1de7290f45f2790f175746bb9843ab4b9aa2",
+      "sourceGroup": "source-review/closed"
+    },
+    {
+      "bytes": 261,
+      "path": "docs/runtime/linux/publication-c456-source-qualification-20261209/owner-source-reconciliation/manifest.json",
+      "sha256": "eb41c2402fb6073e8cbd4996ab9ba996774e5860e00b74a44701b7e2e02ae406",
+      "sourceGroup": "owner-source-reconciliation"
+    },
+    {
+      "bytes": 28167,
+      "path": "docs/runtime/linux/publication-c456-source-qualification-20261209/owner-source-reconciliation/owner-c456-host-change-source-review.json",
+      "sha256": "692d577ab561347729a5d2b4d71d2b82ac5afba987b4fb34b3a1d49245263181",
+      "sourceGroup": "owner-source-reconciliation"
+    },
+    {
+      "bytes": 10255,
+      "path": "docs/runtime/linux/publication-c456-source-qualification-20261209/coordination/coordination-license-readiness.json",
+      "sha256": "00042971e7546b5814254ebc8fec58b567d3ae76c9d779b99836c4e0779c6baf",
+      "sourceGroup": "coordination"
+    },
+    {
+      "bytes": 352,
+      "path": "docs/runtime/linux/publication-c456-source-qualification-20261209/coordination/manifest.json",
+      "sha256": "aae419932a1a96f0cf9ca2b361a5f879363636c0ae5bd90f7cd5747aedbc2cb1",
+      "sourceGroup": "coordination"
+    }
+  ],
+  "finalBindingReviewComplete": false,
+  "finalBindingsFrozen": false,
+  "fullPrivateAncestorsIntaken": false,
+  "historicalAcceptedMini": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+  "historicalConsumedInputs": 162,
+  "historicalExecutedCases": 19,
+  "historicalExecutedHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "independentSourceReviewSHA256": "bef0d080d288a1a8a216bdd6058e21c320b78b91a3fae5efce11e7f65ab8bb5d",
+  "newCustodyRows": 0,
+  "newOwnerRefsFetchedOrQueriedDuringIntake": false,
+  "original1935SelectorAnd39CIInputsAndFiveProductScopesUnchanged": true,
+  "originalSixFailedPublicationAttemptsPreserved": true,
+  "originalSourceAuditsOrTestsReplayed": false,
+  "ownerReconciliationSHA256": "692d577ab561347729a5d2b4d71d2b82ac5afba987b4fb34b3a1d49245263181",
+  "parentRootCommit": "2db52f5ff6862d42e8d82089abd14b350e44bf13",
+  "payloadBytes": 77744,
+  "payloadFiles": 14,
+  "productAcceptance": false,
+  "publicationExecuted": false,
+  "rawPrivateImplementationsOrRecordsIntaken": false,
+  "retainedUTC": "2026-12-09T10:48:49.662033+00:00",
+  "rootReadAllSafeReportsAndIndependentPeer": true,
+  "rootSourceDecisionSHA256": "cb76c1790fc5c91000ce17f3be68542928a9ca66aa4fc5ec602bdf829ea66e62",
+  "runtimeAcceptanceTransferred": false,
+  "schema": 1,
+  "separatelyQualifiedHostTree": "a044cfd504fa8f6fd44d5217129c5a7d46934d7f",
+  "separatelyQualifiedMini": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "sourceAuditTemplateSHA256": "49f6391b74a10e4c23a4d91110400f6c2405cc253e5f9e0582a04430d17d8af0",
+  "sourcePublisherTemplateSHA256": "aa8e035c4df75304a07d3699ce35f1a901957715a4496e94c8896caea2af6f1d",
+  "status": "C456_PUBLICATION_SUCCESSOR_SOURCE_ONLY_SAFE_EVIDENCE_RETAINED"
+}
