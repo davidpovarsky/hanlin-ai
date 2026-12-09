@@ -43,6 +43,9 @@ public struct HanlinInferenceValueControl: View {
     private let spec: HanlinInferenceParameterSpec
     private let title: String
     private let format: (Double) -> String
+    private let explicitAccent: Color?
+    @Environment(\.hanlinChatAppearance) private var appearance
+    @Environment(\.hanlinHostSurface) private var surface
     @Environment(\.layoutDirection) private var direction
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
@@ -52,7 +55,20 @@ public struct HanlinInferenceValueControl: View {
 
     public init(_ title: String, value: Binding<Double>, spec: HanlinInferenceParameterSpec,
                 format: @escaping (Double) -> String) {
+        self.init(title, value: value, spec: spec, accent: nil, format: format)
+    }
+
+    /// The host retains its existing parameter binding and optional accent.
+    /// Requiring the new argument preserves references to the original initializer.
+    public init(_ title: String, value: Binding<Double>, spec: HanlinInferenceParameterSpec,
+                accent: Color?, format: @escaping (Double) -> String) {
         self.title = title; _value = value; self.spec = spec; self.format = format
+        self.explicitAccent = accent
+    }
+
+    private var accent: Color {
+        appearance.resolvedComposerControlAccent(explicit: explicitAccent,
+            hostAccent: surface.accent, fallback: HanlinMorphStyle.azure)
     }
 
     private func commit(_ candidate: Double) {
@@ -83,13 +99,13 @@ public struct HanlinInferenceValueControl: View {
                         .frame(width: width,height: 6).position(x: inset+width/2,y: 26)
                     ZStack {
                         if fill > 0.5 {
-                            Capsule().fill(HanlinMorphStyle.azure.opacity(0.58))
+                            Capsule().fill(accent.opacity(0.58))
                                 .frame(width: fill,height: 7).position(x: (x+start)/2,y: 26)
                         }
                         Circle().fill(reduceTransparency ? Color(uiColor: .secondarySystemBackground) : Color(uiColor: .systemBackground).opacity(0.65))
                             .frame(width: touching ? 34 : 28,height: touching ? 34 : 28)
                             .glassEffect(reduceTransparency ? .identity : .regular, in: Circle())
-                            .overlay { Circle().strokeBorder(HanlinMorphStyle.azure.opacity(0.24),lineWidth: 0.7) }
+                            .overlay { Circle().strokeBorder(accent.opacity(0.24),lineWidth: 0.7) }
                             .position(x: x,y: 26)
                     }
                     .frame(width: geo.size.width,height: geo.size.height)
