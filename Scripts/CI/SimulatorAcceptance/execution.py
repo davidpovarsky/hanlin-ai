@@ -31,8 +31,10 @@ def write(path: Path, value):
 
 
 def deadline(args):
-    # The original release gate's deadlines are deliberately unchanged.
-    return 1800 if "build-for-testing" in args else 900 if "test-without-building" in args else 120
+    # The current full app matrix includes real OS window-resize and large-text
+    # journeys. Nine iPhone cases measured 842.94s; iPad adds another journey.
+    # Keep each complete cohort bounded while preserving build/utility limits.
+    return 1800 if "build-for-testing" in args else 1200 if "test-without-building" in args else 120
 
 
 def _observe_darwin_group(group, *, until):

@@ -98,7 +98,11 @@ retained alongside case-associated screenshots and xcresults. A recording is
 labelled `CAPTURED_REQUIRES_VISUAL_REVIEW`; capture never establishes a visual
 acceptance pass. Missing or invalid recordings block release.
 
-Original build/test deadlines remain 1,800/900 seconds. Each bounded subprocess
+Build/test deadlines are 1,800/1,200 seconds; utility calls remain 120 seconds.
+The complete nine-case iPhone cohort measured 842.94 seconds before its Stop
+journey could complete, and iPad adds an actual OS window-resize journey. The
+1,200-second cohort budget accommodates these required cases without changing
+assertions or selectors. Each bounded subprocess
 owns a process group; a timeout terminates that group and retains an explicit
 timeout receipt and raw output. A killed manager may not have recorded its
 normal final lease status. The queue owner must reconcile the actual owned
@@ -274,3 +278,25 @@ automatically upload again, substitute another run, or delete evidence to retry.
 The portable protocol tests use clearly synthetic unsigned IPAs, API responses
 and UI fixtures. They qualify rejection/binding behavior only, not production
 UI, Apple signing, uploaded binaries, TestFlight processing or physical devices.
+
+## Finite execution between complete cohorts
+
+The original runner supports --cohorts-per-invocation 1 --fail-fast-cohorts.
+It finishes the current complete device/locale cohort, recorder and shutdown
+before exiting **2**, with PAUSED_BETWEEN_COHORTS. This is explicitly incomplete
+coverage and never release approval. No process is detached or kept running.
+
+Use the same source, frozen plan, prepared dependencies, actual products,
+toolchain, managed profile, arguments and evidence path with --resume-cohorts
+for the next finite invocation. The runner authenticates the previous raw
+xcresult exports, screenshots, recording bytes and closed process receipts.
+It hashes the actual compiled products and prepared inputs before continuing,
+retains every original selector, and does not repeat the successful build or
+earlier complete cohorts. A failed, interrupted, modified or still-live
+invocation cannot be resumed. Prior raw evidence and boundaries are retained.
+
+The final invocation still calls the unchanged original complete application
+gate; all required cohorts and cases must pass. Each invocation still needs
+fresh original resource admission and external ownership coordination.
+Simulator disposal is a separate owned operation and is never performed by
+this option. Actual visual review and all signed-release gates remain required.

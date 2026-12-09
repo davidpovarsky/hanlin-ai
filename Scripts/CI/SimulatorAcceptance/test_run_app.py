@@ -371,9 +371,9 @@ class OwnedExecutionTests(unittest.TestCase):
         self.assertEqual(receipt["deadline_seconds"], 30)
         self.assertEqual(model.process.communicate.call_args_list[0].kwargs["timeout"], 30)
 
-    def test_original_deadlines_remain_unchanged(self):
+    def test_complete_cohort_budget_preserves_build_and_utility_limits(self):
         self.assertEqual(execution.deadline(["xcodebuild", "build-for-testing"]), 1800)
-        self.assertEqual(execution.deadline(["xcodebuild", "test-without-building"]), 900)
+        self.assertEqual(execution.deadline(["xcodebuild", "test-without-building"]), 1200)
         self.assertEqual(execution.deadline(["xcrun", "simctl", "boot"]), 120)
 
     def test_refuses_foreign_process_group(self):
