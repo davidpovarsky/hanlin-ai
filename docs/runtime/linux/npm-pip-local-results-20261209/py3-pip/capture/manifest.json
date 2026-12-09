@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "bytes": 30282,
+      "path": "collector.py",
+      "sha256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb"
+    },
+    {
+      "bytes": 1533,
+      "path": "one-campaign-marker.json",
+      "sha256": "7f43af4a8b0fe1b639c7ab30725cc3ad7b3adb0b09585db93526b6f5d4e1b67b"
+    },
+    {
+      "bytes": 1624,
+      "path": "requests/01-certifi-cacert-2026.10.23.patch/authenticated-source.json",
+      "sha256": "e86d7ecf10b385a64970d69814c0ea459a2a0d4e7996bf9afd70a565881a43f8"
+    },
+    {
+      "bytes": 14603,
+      "path": "requests/01-certifi-cacert-2026.10.23.patch/decoded-source.txt",
+      "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c"
+    },
+    {
+      "bytes": 885,
+      "path": "requests/01-certifi-cacert-2026.10.23.patch/request.json",
+      "sha256": "b438366e2dc6717295ceaec37111480ccf9adb1a5dc10c97c936a095aeb967b6"
+    },
+    {
+      "bytes": 2154,
+      "path": "requests/01-certifi-cacert-2026.10.23.patch/response-receipt.json",
+      "sha256": "3bec313b4b9c56bd8e72e0029a25dcf6e424e32918102d3c913783c57fb0173d"
+    },
+    {
+      "bytes": 19950,
+      "path": "requests/01-certifi-cacert-2026.10.23.patch/response.body",
+      "sha256": "dc6decb088fa78c0f0aaf6c6a383d18559ed984fcd78a8e8a0d35a38707ea9a3"
+    },
+    {
+      "bytes": 1263,
+      "path": "specification.json",
+      "sha256": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9"
+    },
+    {
+      "bytes": 2037,
+      "path": "summary.json",
+      "sha256": "a70eb5767c25c929377d6f5ad2dfde84b237481e6c01b94644477a0cb864633c"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact declared local source text/API custody only; no patch application, behavior test, archive fetch or execution"
+}
