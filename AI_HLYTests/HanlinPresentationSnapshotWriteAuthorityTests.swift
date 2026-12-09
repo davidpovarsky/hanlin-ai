@@ -2,6 +2,7 @@ import Foundation
 import HanlinHostContracts
 import HanlinPersistenceAdapters
 import HanlinPresentationKit
+import HanlinRichUI
 import SwiftData
 import Testing
 @testable import AI_Hanlin
@@ -129,6 +130,37 @@ struct HanlinPresentationSnapshotWriteAuthorityTests {
             Issue.record("The original Presentation writer reported a successful drain")
         } catch { #expect(error as? HanlinHostError == expected) }
         #expect(!presentation.hasPendingSnapshotWrites)
+    }
+
+    @Test func exactMotionVersionPersistsWithoutReinterpretingExistingMessage() async throws {
+        try await withFixture { fixture in
+            try await fixture.admit()
+            fixture.presentation.select("hanlin.standard", conversation: fixture.record,
+                conversationID: fixture.conversationID, context: fixture.context, temporary: false)
+            let historical = try fixture.state()
+            try await fixture.presentation.drainSnapshotWrites()
+            let originalSnapshot = try #require(try fixture.snapshotBytes())
+
+            fixture.presentation.select(OpenUICatalogs.motionV2ProfileReference, conversation: fixture.record,
+                conversationID: fixture.conversationID, context: fixture.context, temporary: false)
+            let assignmentBytes = try #require(try fixture.assignmentBytes())
+            let persisted = try JSONDecoder().decode(ConversationPresentationAssignment.self, from: assignmentBytes)
+            #expect(persisted.profile == OpenUICatalogs.motionV2ProfileReference)
+            let resolved = try fixture.presentation.profile(for: fixture.record,
+                conversationID: fixture.conversationID)
+            #expect(resolved.profile.reference == OpenUICatalogs.motionV2ProfileReference)
+            #expect(resolved.catalogs.first?.componentNames.count == 76)
+            #expect(resolved.renderTargets == [.swiftui])
+            #expect(historical.profile.profile.reference == PresentationReference("hanlin.standard"))
+            #expect(try fixture.snapshotBytes() == originalSnapshot)
+
+            fixture.presentation.select(OpenUICatalogs.motionProfileReference, conversation: fixture.record,
+                conversationID: fixture.conversationID, context: fixture.context, temporary: false)
+            let legacy = try fixture.presentation.profile(for: fixture.record,
+                conversationID: fixture.conversationID)
+            #expect(legacy.profile.reference == OpenUICatalogs.motionProfileReference)
+            #expect(legacy.catalogs.first?.componentNames.count == 73)
+        }
     }
 
     @Test

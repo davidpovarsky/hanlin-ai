@@ -30,11 +30,12 @@ struct HanlinA2UIAppCatalogSelection {
         let configuration: HanlinA2UICatalogConfiguration
         if let reference {
             guard let session else { throw Failure.missingHost }
-            let host = try OpenUICatalogs.host(appID: session.context.namespace.app)
+            let host = try OpenUICatalogs.host(appID: session.context.namespace.app, motion: true, motionV2: true)
             _ = try ProfileResolver.resolve(host: host, conversationID: session.conversationID,
                 assignment: .init(conversationID: session.conversationID, profile: reference))
             switch reference {
-            case OpenUICatalogs.nativeRichProfileReference:
+            case OpenUICatalogs.nativeRichProfileReference,
+                 OpenUICatalogs.motionProfileReference, OpenUICatalogs.motionV2ProfileReference:
                 configuration = try .init(extensions: [
                     HanlinRichCatalog.makeExtension(), HanlinChartCatalog.makeExtension()
                 ])
@@ -55,11 +56,17 @@ struct HanlinA2UIAppCatalogSelection {
         let bytes = try configuration.rendererCapabilitiesJSON(includeInlineCatalogs: true)
         var instructions = HanlinMediaCatalog.modelGuidance
         if reference == OpenUICatalogs.nativeRichProfileReference
-            || reference == OpenUICatalogs.nativeRichMapsProfileReference {
+            || reference == OpenUICatalogs.nativeRichMapsProfileReference
+            || reference == OpenUICatalogs.motionProfileReference
+            || reference == OpenUICatalogs.motionV2ProfileReference {
             instructions += "\n\n" + HanlinRichCatalog.modelGuidance + "\n\n" + HanlinChartCatalog.modelGuidance
         }
         if reference == OpenUICatalogs.nativeRichMapsProfileReference {
             instructions += "\n\n" + HanlinMapCatalog.modelGuidance
+        }
+        if reference == OpenUICatalogs.motionProfileReference || reference == OpenUICatalogs.motionV2ProfileReference {
+            // Motion names belong to OpenUI. A2UI advertises only installed original builders.
+            instructions += "\n\nMotion components use the OpenUI catalog. For A2UI messages use only the installed schemas serialized below."
         }
         instructions += "\n\nThe following original renderer capabilities are the complete host-approved A2UI configuration for this run. Use only these exact catalog IDs and schemas.\n"
             + String(decoding: bytes, as: UTF8.self)

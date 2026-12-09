@@ -1,5 +1,6 @@
 import HanlinLocalization
 import HanlinPresentationKit
+import HanlinRichUI
 import SwiftUI
 
 /// The existing agent editor retains ownership of its pinned profile binding.
@@ -32,13 +33,24 @@ struct HanlinAgentPresentationSection: View {
         }) != true
     }
 
+    private func title(for profile: PresentationProfile) -> String {
+        switch profile.reference {
+        case OpenUICatalogs.motionV2ProfileReference:
+            return HanlinAgentPresentationText.string("Interactive conversation")
+        case OpenUICatalogs.motionProfileReference:
+            return HanlinAgentPresentationText.string("Classic interactive conversation")
+        default:
+            return presentation?.shells.first { $0.id == profile.shellID }?.title ?? profile.id
+        }
+    }
+
     var body: some View {
         Section {
             Picker(HanlinAgentPresentationText.string("Chat presentation"), selection: $profileReference) {
                 Text(HanlinAgentPresentationText.string("Host default")).tag("")
                 if let presentation {
                     ForEach(presentation.availableProfiles, id: \.reference.key) { profile in
-                        Text(presentation.shells.first { $0.id == profile.shellID }?.title ?? profile.id)
+                        Text(title(for: profile))
                             .tag(profile.reference.key)
                     }
                 }

@@ -1210,6 +1210,11 @@ struct ChatView: View {
                 conversationID: effectiveChatSessionID, context: context, temporary: TemporaryRecord) }
             Button(hanlin: "Research conversation") { richPresentation.select("hanlin.research", conversation: chatRecord,
                 conversationID: effectiveChatSessionID, context: context, temporary: TemporaryRecord) }
+            Button(hanlin: "Interactive conversation") {
+                richPresentation.select(OpenUICatalogs.motionV2ProfileReference, conversation: chatRecord,
+                    conversationID: effectiveChatSessionID, context: context, temporary: TemporaryRecord)
+            }
+            .accessibilityIdentifier("hanlin-conversation-presentation-motion-v2")
             if resolvedChatShell.usesSourcesSidebar { Button(hanlin: "Sources") { showsResearchSources.toggle() } }
         } label: { Label(hanlin: "Conversation presentation", systemImage: "rectangle.3.group") }
         .disabled(isResponding)
