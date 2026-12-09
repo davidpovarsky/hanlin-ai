@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "returncode": 0,
+  "duration": 1.31,
+  "truncation": {
+    "response_truncated": true,
+    "original_bytes": 131809,
+    "delivered_bytes": 123966,
+    "continuation_available": false,
+    "execution_status": "completed"
+  },
+  "deliveredOutputCharacters": 114613,
+  "effect": "Result display truncation after successful source-only metadata check. No failed source gate, test, producer or native operation."
+}

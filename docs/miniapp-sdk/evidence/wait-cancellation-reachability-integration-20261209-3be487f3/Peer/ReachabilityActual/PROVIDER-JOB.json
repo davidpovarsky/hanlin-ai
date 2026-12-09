@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_4d3348f7ec2f\",\"type\":\"job_result\",\"source\":\"script_run@host_d9371d7904a92eba\",\"severity\":\"info\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"status\":\"succeeded\",\"exit_code\":0,\"created_at\":1796836597.9919746,\"started_at\":\"2026-12-09T17:16:38.095663+00:00\",\"finished_at\":\"2026-12-09T17:17:19.232056+00:00\",\"duration_s\":41.14,\"error\":null,\"output_truncated\":false,\"timeout_s\":180,\"read\":true,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"name\\\": \\\"reachability-write\\\", \\\"returncode\\\": 0, \\\"elapsedSeconds\\\": 20.893371021957137, \\\"resultSHA256\\\": \\\"0df4a8fec7da138e966223e12e780c0495de29160a17e9c9169fd48d4a785a78\\\", \\\"stdout\\\": \\\"Wrote 100 canonical Host-runtime reachability cells plus separate original-library and local-presentation records; no physical/E2E pass inferred.\\\\n\\\"}\\n{\\\"name\\\": \\\"reachability-check\\\", \\\"returncode\\\": 0, \\\"elapsedSeconds\\\": 19.563026781077497, \\\"resultSHA256\\\": \\\"88c8976f1d67bcf32271f8e4224b32fd888ecd280415c58fbff5c8af20a61585\\\", \\\"stdout\\\": \\\"PASS: 100 unique source-backed reachability cells; no E2E pass inferred.\\\\n\\\"}\\n{\\\"summarySHA256\\\": \\\"8f02066d9cd8f567ed66cd67d8c31f171d5a068e516cefd3c516c6bfd178fa97\\\", \\\"changedOutputs\\\": [\\\"docs/miniapp-sdk/extension-reachability.json\\\", \\\"docs/miniapp-sdk/extension-reachability.md\\\"], \\\"success\\\": true}\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_4d3348f7ec2f",
+      "type": "job_result",
+      "source": "script_run@host_d9371d7904a92eba",
+      "severity": "info",
+      "tool": "script_run",
+      "host": "host_d9371d7904a92eba",
+      "status": "succeeded",
+      "exit_code": 0,
+      "created_at": 1796836597.9919746,
+      "started_at": "2026-12-09T17:16:38.095663+00:00",
+      "finished_at": "2026-12-09T17:17:19.232056+00:00",
+      "duration_s": 41.14,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 180,
+      "read": true,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"name\": \"reachability-write\", \"returncode\": 0, \"elapsedSeconds\": 20.893371021957137, \"resultSHA256\": \"0df4a8fec7da138e966223e12e780c0495de29160a17e9c9169fd48d4a785a78\", \"stdout\": \"Wrote 100 canonical Host-runtime reachability cells plus separate original-library and local-presentation records; no physical/E2E pass inferred.\\n\"}\n{\"name\": \"reachability-check\", \"returncode\": 0, \"elapsedSeconds\": 19.563026781077497, \"resultSHA256\": \"88c8976f1d67bcf32271f8e4224b32fd888ecd280415c58fbff5c8af20a61585\", \"stdout\": \"PASS: 100 unique source-backed reachability cells; no E2E pass inferred.\\n\"}\n{\"summarySHA256\": \"8f02066d9cd8f567ed66cd67d8c31f171d5a068e516cefd3c516c6bfd178fa97\", \"changedOutputs\": [\"docs/miniapp-sdk/extension-reachability.json\", \"docs/miniapp-sdk/extension-reachability.md\"], \"success\": true}"
+    }
+  },
+  "isError": false
+}

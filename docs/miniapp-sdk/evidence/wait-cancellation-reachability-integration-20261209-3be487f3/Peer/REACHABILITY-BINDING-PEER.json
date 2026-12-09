@@ -1,0 +1,110 @@
+{
+  "atUTC": "2026-12-09T17:15:44.597948+00:00",
+  "reviewer": "/root/shortcuts_source",
+  "verdict": "NO_BLOCKING_SOURCE_BINDING_FINDING",
+  "scope": "Read-only original-caller subset review; no producer, test, native or Mac execution by reviewer.",
+  "currentSourceCommit": "7c2454c971953e31fa08090cbcec19e534f13123",
+  "boundSHA256": "9ab94c9d0d4b0df28454b22458260dacab106b07eb1d57cd8361854e307c6d39",
+  "bindingSHA256": "f2ca1e655725637176a0ac28f365a94d14224ac9614ee0c537b22d98290bd030",
+  "originalSHA256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+  "sourceIntegrationSHA256": "41364b77a47a5c27dd7cc196b6a699df66a0512e37587c3d6f7060a0574c29f2",
+  "wholeInverseExact": true,
+  "inverseGroups": 8,
+  "reversals": [
+    {
+      "label": "namespace",
+      "after": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/legacy-wait-cancellation-root-integration01/reachability01",
+      "before": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02",
+      "occurrences": 1
+    },
+    {
+      "label": "head",
+      "after": "7c2454c971953e31fa08090cbcec19e534f13123",
+      "before": "be486ad2968add681ac046271069589c5d3cc447",
+      "occurrences": 1
+    },
+    {
+      "label": "forecast",
+      "after": "msg-89235bf0bf294d67a14a493cb61ff33d",
+      "before": "msg-8c522e26690e4336ad062c6e6181375c",
+      "occurrences": 1
+    },
+    {
+      "label": "select-only-original-pair",
+      "after": "commands=[commands[1],commands[3]]\n",
+      "before": "",
+      "occurrences": 1
+    },
+    {
+      "label": "tightened-output-scope",
+      "after": "assert set(changed)<=set(files[2:])",
+      "before": "assert set(changed)<=set(files)",
+      "occurrences": 1
+    },
+    {
+      "label": "inventory-equality-assertion",
+      "after": "assert all(after[p]==before[p] for p in files[:2])\n",
+      "before": "",
+      "occurrences": 1
+    },
+    {
+      "label": "summary-command-count",
+      "after": "\"originalCommands\":2",
+      "before": "\"originalCommands\":4",
+      "occurrences": 1
+    },
+    {
+      "label": "summary-inventory-reuse",
+      "after": "\"sourceInventoryReusedUnchanged\":True,",
+      "before": "",
+      "occurrences": 1
+    }
+  ],
+  "twoOriginalFunctionsByteAndASTExact": [
+    "write",
+    "git"
+  ],
+  "wholeOriginalChildLoopByteAndASTExact": true,
+  "allFourOriginalCommandLiteralsUnchanged": true,
+  "executionSelection": "Only commands[1] (python3 Scripts/Audit/audit_miniapp_reachability.py) followed by commands[3] (same plus --check). Source-inventory writer/check remain unselected.",
+  "resourceAndFailureControls": {
+    "minimumFreeBytes": 5368709120,
+    "minimumMemAvailableBytes": 1073741824,
+    "childSeconds": 60,
+    "termDrainSeconds": 5,
+    "killWaitSeconds": 2,
+    "privateEvidenceNamespaceAbsentOnly": true,
+    "knownLeaderAndGroupESRCHRequired": true,
+    "naturalReturnCodeRequired": true,
+    "originalFailureEvidencePreserved": true
+  },
+  "outputScope": "Only the two reachability docs may be dirty after commands; both inventory document hashes must remain unchanged. All104 source input hashes and current HEAD are checked before/after as in the original.",
+  "limits": [
+    "This source review does not establish actual fresh resource admission, command completion or output correctness.",
+    "Original child closure records one post-wait check per PID and PGID; paired later observation must remain separate if performed.",
+    "All Wait10methods/19cases remain NOT_RUN; no native or E2E acceptance is inferred."
+  ],
+  "copies": [
+    {
+      "copy": "Original-AUDIT-d204.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/RUN.py",
+      "bytes": 5710,
+      "sha256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a"
+    },
+    {
+      "copy": "Root-REACHABILITY-BOUND.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/legacy-wait-cancellation-root-integration01/ORIGINAL-REACHABILITY-BOUND.py",
+      "bytes": 5857,
+      "sha256": "9ab94c9d0d4b0df28454b22458260dacab106b07eb1d57cd8361854e307c6d39"
+    },
+    {
+      "copy": "Root-REACHABILITY-BINDING.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/legacy-wait-cancellation-root-integration01/REACHABILITY-BINDING.json",
+      "bytes": 1354,
+      "sha256": "f2ca1e655725637176a0ac28f365a94d14224ac9614ee0c537b22d98290bd030"
+    }
+  ],
+  "resources": {
+    "selfMaxRSSBytes": 17899520
+  }
+}

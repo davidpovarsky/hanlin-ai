@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "reviewer": {
+    "task": "/root/shortcuts_source",
+    "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+    "runID": "chat-c93670e47e7c45239f4e302f4c335d38"
+  },
+  "scope": "Bounded saved-evidence and read-only GCP worktree diagnosis. No Mac, native, test, original producer, cleanup, repair, reset, materialization, index/config/branch mutation, commit or push.",
+  "verdict": "NO_OBSERVED_BLOCKER_TO_SEPARATE_ROOTW_FOUR_DOC_COMMIT_WITH_EXPLICIT_CURRENT_WCI_NONINTERFERENCE_GUARD",
+  "incidentStatus": "WCI_31_ADDITIONAL_TRACKED_PATHS_ABSENT_ACTOR_MECHANISM_AND_AUTHORIZATION_UNKNOWN",
+  "mainConclusion": "The historical 13-row WCI state is no longer current. Exactly 31 additional tracked files are absent. ROOTW remains isolated at the reviewed HEAD with the same four generated outputs, empty index and all 104 audit input hashes unchanged. This supports Root's separate own-branch docs transaction only with a new explicit current-state preservation receipt and exact before/after WCI checks. It does not clear or repair WCI.",
+  "failedAttempt": {
+    "source": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/publication01/PREPARE-AND-COMMIT.py",
+      "sha256": "72cd2123826ebd5f14d1c926392bceb88db050697aff902a4771990ff3087a85",
+      "bytes": 9469
+    },
+    "provider": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/publication-preflight-diagnostic01/PROVIDER-FAILED.json",
+      "sha256": "944c5749bd969d468e63d9acab77144e4527b934c3c6cb32f2098c94b2bb4746",
+      "bytes": 2663
+    },
+    "job": "job_cf01bb96058e",
+    "returnCode": 1,
+    "boundary": "The saved traceback reaches the WCI assertion before B.mkdir, source copying, staging and commit. ROOTW's prospective proof directory remained absent and both cached diffs were empty. The original script did not disable Git optional locks, so this is not a claim of zero incidental Git stat-cache metadata writes.",
+    "expectedHistoricalStatusSHA256": "52829d46a323ea33e736d5039c115cbedae0dd359a5b400710e27d3062aabf94",
+    "actualStatusSHA256": "7744aa2598a1cbe6294c85a22041d4b6ec4ca1f05ddbc312915bf54d4e98aee4"
+  },
+  "statusDelta": {
+    "proof": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/wci-status-drift-readonly01/STATUS-DELTA.json",
+      "sha256": "9021c003ae71b68736f50090942555f7a98ea04aed83d12d496cfb2382b2c8a2",
+      "bytes": 30988
+    },
+    "oldRows": 13,
+    "currentRows": 44,
+    "unchangedOldRows": 13,
+    "addedTrackedAbsentRows": 31,
+    "oldComposition": {
+      "missingHistoricalXcresultFiles": 11,
+      "modeOnlyModifiedHelpers": 2
+    },
+    "newComposition": {
+      "native-runtime": 27,
+      "expo-dist": 1,
+      "historical-evidence": 3
+    },
+    "sumOfAddedGitBlobBytes": 1750691,
+    "sumMeaning": "Logical sizes of retained Git blobs, not physical allocation, freed disk, or an authorized reclamation.",
+    "wholeOriginalStatusReconstruction": "The sorted exact foreignUnstaged status/path records from ROOT-PREAPPLY c599ce reproduce the historical raw NUL-delimited SHA52829, also bound by the later original and Media PREMERGE records. All 13 original status pairs remain equal.",
+    "physicalAndGitEvidence": "All 31 added leaves are physically absent while Git still tracks them and their fixed HEAD blobs remain readable. Full path, index and nearest-surviving-parent metadata are retained in STATUS-DELTA and PATH-METADATA.",
+    "statusOptions": "Default porcelain-v1 -z, --untracked-files=no, and --untracked-files=all produce identical current bytes. This is not an untracked/ignored display-option discrepancy.",
+    "ignoreCheck": "An explicit no-index ignore-rule query matches only the three historical build/ evidence leaves to .gitignore line 13. The other 28 new absent paths do not match that rule. Ignore classification does not remove tracked-deletion status and does not identify a cleanup actor.",
+    "twoOldModifiedHelpers": "Both current helper bodies exactly match their fixed c456 HEAD Git blobs (SHA7aff0e...). Git mode100644 versus physical0755 explains their prior mode-only M status. No chmod or normalization was performed."
+  },
+  "timestamps": {
+    "proof": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/wci-status-drift-readonly01/PATH-METADATA.json",
+      "sha256": "b6fa6c640e1357687c563fa94a39ce0614d27ce898c373cfaa0ef8092a90735f",
+      "bytes": 53513
+    },
+    "newPathsNearestSurvivingParentRangeUTC": [
+      "2026-12-09T16:29:44.914379Z",
+      "2026-12-09T16:29:45.918483Z"
+    ],
+    "oldXcresultNearestSurvivingParents": "The older 11 absent xcresult leaves retain surviving-parent timestamps around 07:25:14–17 UTC.",
+    "qualification": "Parent mtime/ctime establishes recorded directory-entry-change times only. It does not prove the exact leaf deletion time, process, command, actor, or authorization. All raw nanoseconds remain Python integers in the original metadata proof."
+  },
+  "worktreeSeparation": {
+    "proof": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/wci-status-drift-readonly01/WORKTREE-SEPARATION.json",
+      "sha256": "03d7e2f74d0762eef7921b03065d3b8bac8e8cfa9583d931135d1275e87168b9",
+      "bytes": 7299
+    },
+    "worktrees": [
+      {
+        "label": "WCI",
+        "worktree": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+        "head": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+        "symbolicRef": "refs/heads/hanlin/shortcuts-sdk-ingress-20261209-3be487f3",
+        "gitdir": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+        "commonGitdir": "/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "branchRefPath": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/hanlin/shortcuts-sdk-ingress-20261209-3be487f3",
+        "statusZSHA256": "7744aa2598a1cbe6294c85a22041d4b6ec4ca1f05ddbc312915bf54d4e98aee4",
+        "statusBytes": 6639,
+        "cachedPathBytes": 0,
+        "indexLockAbsent": true,
+        "indexSHA256": "166a46e3c70c8e8b67e43090c3a5a31d7b043e9dc84d1e4c794ffdd7ad6206b0",
+        "indexInode": 5102460,
+        "HEADInode": 5094790
+      },
+      {
+        "label": "ROOTW",
+        "worktree": "/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3",
+        "head": "be486ad2968add681ac046271069589c5d3cc447",
+        "symbolicRef": "refs/heads/hanlin/finite-openui-integration-20261209-3be487f3",
+        "gitdir": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-finite-openui-integration-3be487f3",
+        "commonGitdir": "/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "branchRefPath": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/hanlin/finite-openui-integration-20261209-3be487f3",
+        "statusZSHA256": "aa4a15209d90c83f11d05ade9c719715ada2bf5e1eebe6d0e8e217b7dcd6b73e",
+        "statusBytes": 178,
+        "cachedPathBytes": 0,
+        "indexLockAbsent": true,
+        "indexSHA256": "42c8252b238bd9d483b663380474f2364ba6c32ce8f82880020dcdc7cbbe15be",
+        "indexInode": 5624239,
+        "HEADInode": 5621160
+      }
+    ],
+    "checked": "Distinct worktree Gitdirs, index device/inode pairs, HEAD device/inode pairs and symbolic branch refs; both cached diffs empty; both index.lock paths absent at observation.",
+    "shared": "Both worktrees intentionally share /mnt/development/projects/git-mirrors/hanlin-ai.git for object storage and repository-level administration. Separation is not a guarantee against future concurrent shared-object/ref changes.",
+    "WCIIndexContinuity": "Raw WCI index SHA166a46e3 remained exact across the bounded peer reads; no claim is made that this index hash equals an unrecorded historical index."
+  },
+  "isolatedRootContinuity": {
+    "worktree": "/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3",
+    "head": "be486ad2968add681ac046271069589c5d3cc447",
+    "branch": "hanlin/finite-openui-integration-20261209-3be487f3",
+    "statusZSHA256": "aa4a15209d90c83f11d05ade9c719715ada2bf5e1eebe6d0e8e217b7dcd6b73e",
+    "indexEmpty": true,
+    "changedPathsExactlyFourReviewedDocs": true,
+    "outputs": [
+      {
+        "path": "docs/miniapp-sdk/source-inventory.json",
+        "bytes": 593732,
+        "sha256": "588bf08e2b57826e38d080f6e77e999facd1e3516ce2be245a5b05d091accbb8"
+      },
+      {
+        "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+        "bytes": 146867,
+        "sha256": "e72a1251af3ea167808164b1bcfcd57994a0fdbf5baad443472db3ca9d2a2a0e"
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.json",
+        "bytes": 244753,
+        "sha256": "67364f9b48ed127545ed2ea1d1f35a18e827951a7c4af38b72ecab077f5a5f00"
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.md",
+        "bytes": 57099,
+        "sha256": "7733350aae928803c7ae64665c11c72523a7e790d331fdf75f09669257c5bd5c"
+      }
+    ],
+    "all104AuditSourceHashesStillExact": true,
+    "prospectivePublicationProofDirectoryAbsent": true,
+    "scopeLimit": "This is equality of the declared 104 audit inputs and the four reviewed outputs, not full-tree equivalence or a new audit/test execution."
+  },
+  "savedInbox": {
+    "raw": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/inbox-20261209-1655.json",
+      "bytes": 57604,
+      "sha256": "53c0693e42e6a85dbc03006c06a203b95627b2967c8cc5434620491cffdf98a7"
+    },
+    "projection": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/wci-status-drift-readonly01/INBOX-SCOPED-PROJECTION.json",
+      "bytes": 8660,
+      "sha256": "eb84ff040febbebbbae22c082baf9430fe944740b08cff296c064a769f5618d4"
+    },
+    "snapshotMessageCount": 40,
+    "relevantReport": "msg-a4884d8a0a0249df8ed4a4f9702a18d4 reports a distinct Cloud GCP equality operation failing at an absent accepted helper, explicitly cause UNKNOWN. Its later process closure and reservation release do not identify the WCI deletion cause or grant cleanup authority.",
+    "ownerAttribution": "No actor/action receipt identifying these 31 WCI removals is established by this bounded saved readset. Root's later coordination request is separate; no new inbox poll or message to a foreign owner was performed for this freeze."
+  },
+  "proposedRootContinuation": {
+    "status": "SOURCE_RECOMMENDATION_ONLY_ROOT_OWNS_DECISION_AND_TRANSACTION",
+    "guard": [
+      "Retain the historical raw13 SHA52829, all current44 raw bytes SHA7744, original failed source/provider, and this incident diagnosis without rewriting the historical precondition.",
+      "Before and after Root's isolated transaction, require exact WCI HEAD c456, symbolic ref, raw status SHA7744 and raw index SHA166a46e3; use GIT_OPTIONAL_LOCKS=0 or git --no-optional-locks for read-only guards.",
+      "Require the declared ROOTW HEAD, empty starting index, exact four doc hashes and approved proof cohort before the own-branch transaction; stage only the authorized paths.",
+      "Do not repair, restore, normalize modes, change WCI refs/index/config or classify the 31 additional deletions as authorized. If any guard changes, preserve that new observation and stop for scoped review.",
+      "Keep shared-object/admin concurrency limits explicit. Before/after equality is bounded noninterference evidence, not a guarantee that no transient event occurred."
+    ],
+    "noBlockingFinding": "No observed shared-Git identity, branch-ref, index, or declared audit-source-input conflict blocks the proposed separate ROOTW docs commit in the observed state.",
+    "remainingBlock": "WCI remains dirty and incomplete; any future operation depending on its missing physical inputs needs its own resolution or explicit qualified source route."
+  },
+  "preservationAndLimits": {
+    "originalEvidenceUntouched": true,
+    "ownEvidenceWritesOnly": true,
+    "testAndOriginalProducerExecutions": 0,
+    "MacCalls": 0,
+    "cleanupOrRepairActions": 0,
+    "noPhysicalFreeSpaceClaim": true,
+    "noNativeOrE2EAcceptance": true,
+    "futureWaitIntegration": "Accepted donor79033 and its existing source/commit peers remain separate. This diagnosis does not merge it or execute the planned post-merge original reachability pair.",
+    "metadataBudget": {
+      "diskBytes": 16777216,
+      "ramBytes": 134217728,
+      "observedMaxPythonRSSBytes": 22691840,
+      "observedMaxGitChildRSSBytes": 38612992
+    }
+  },
+  "frozenAtUTC": "2026-12-09T17:07:49.505983+00:00",
+  "physicalIntegerCustody": "Raw metadata sources were copied/read in Python without JSON number round-trip through JavaScript; review summaries deliberately omit nanosecond integers."
+}

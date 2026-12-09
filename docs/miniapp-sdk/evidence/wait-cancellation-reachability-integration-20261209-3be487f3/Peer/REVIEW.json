@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "reviewer": {
+    "task": "/root/shortcuts_source",
+    "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+    "runID": "chat-c93670e47e7c45239f4e302f4c335d38"
+  },
+  "verdict": "NO_BLOCKING_FINDING_IN_REVIEWED_DOCS_COMMIT_WAIT_MERGE_AND_ORIGINAL_REACHABILITY_PAIR",
+  "scope": "Independent read-only GCP source/evidence and fixed-Git review. Root owns commits, materialization, original producer execution and publication. Reviewer performed no original producer/test/compiler/native/Mac execution or worktree mutation.",
+  "conclusion": "The four previously accepted generated documents and their evidence are exact in 1d2. The Wait donor's 67 paths are exact in merge 7c, with the 98 docs-commit paths preserved. Root's explicit sparse materialization retains every old pattern and supplies the declared paths. The only subsequently selected original commands are the reachability writer and check; both completed naturally, and their resulting JSON/Markdown differ only in the recorded source commit. All 104 source inputs and both inventory documents remain exact. The separate WCI tracked-file disappearance remains unresolved and is not repaired or dismissed.",
+  "docsCommit": {
+    "commit": "1d2b5a48faa0d927bf5484e6e2ae539fe5883e40",
+    "parent": "be486ad2968add681ac046271069589c5d3cc447",
+    "tree": "9b8ead8bab6285b8e5f5b4f2a5d47b76c58148ab",
+    "localReceipt": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/publication01/LOCAL-COMMIT.json",
+      "sha256": "7b64bbb58074da09281c427fac64bb3bae3701982b1dad87eea10883109c325c"
+    },
+    "independentCheck": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-root-docs-wait-reach-integration01/DOCS-COMMIT-CHECKS.json",
+      "sha256": "7ea9ee6b11caa3e0ae35868500ffb380796a41ac68d86ef47d20b4a59ac91237",
+      "bytes": 83986
+    },
+    "paths": 98,
+    "generatedDocuments": 4,
+    "proofPaths": 94,
+    "proofManifestPayloads": 93,
+    "exactCopiedOrigins": 92,
+    "proofManifestSHA256": "45febe945fb5482ba3df5998ea999567ecaf8e04f15179abd5c68f4dbc0422d3",
+    "actualProvider": {
+      "job": "job_c07ca75fe307",
+      "sha256": "e71bafd418f6344886d153ae8f956f07eaaba2158803f6d67d3311e8f0212a07",
+      "naturalExit": 0,
+      "elapsedSeconds": 13.62
+    },
+    "checks": "All 98 commit blobs and Git 100644 modes match the receipt. All 92 copied proof origins match their full bytes and declared origin modes. The four document hashes match the already accepted audit outputs.",
+    "physicalModes": "The committed manifest correctly records all 93 copied payloads as physical 0664, distinct from origin modes. Git 100644 remains correct. The reviewer retained its initial mistaken 0644 assumption and corrected only that metadata check; no chmod or source change.",
+    "diffChecks": {
+      "product": 0,
+      "full": 2,
+      "scope": "Exactly 12 trailing-whitespace warnings in the retained generated-documents patch context. No product whitespace warning; the original raw result remains exit2."
+    }
+  },
+  "wciIncident": {
+    "finalDiagnostic": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/wci-status-drift-readonly01/REVIEW.json",
+      "sha256": "8249cdc43ace0c0996b1a47b054b18a56d14155f24b4701b8e6daae16009cc4b"
+    },
+    "rootDecision": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/publication01/WCI-ISOLATION-DECISION.json",
+      "sha256": "469ebb9240f07391df45fa5b13cd46faf50ba309f7782e17051a97fbd23542ed"
+    },
+    "historical13SHA256": "52829d46a323ea33e736d5039c115cbedae0dd359a5b400710e27d3062aabf94",
+    "observed44SHA256": "7744aa2598a1cbe6294c85a22041d4b6ec4ca1f05ddbc312915bf54d4e98aee4",
+    "indexSHA256": "166a46e3c70c8e8b67e43090c3a5a31d7b043e9dc84d1e4c794ffdd7ad6206b0",
+    "incident": "31 additional tracked absent paths; actor, mechanism and authorization remain UNKNOWN/UNVERIFIED. Original failed publication source and provider are preserved in the docs commit.",
+    "reviewedContinuation": "Full amended 870f source preserves original own-path transaction and adds explicit current WCI status/index/HEAD/.git/ref preservation with no-optional-locks reads, all 104 input equality, and incident disclosure. Natural successful transaction passes exact before/after equality. The peer later independently matched the original four physical metadata identities with Python integer precision.",
+    "limitation": "Before/after preservation does not establish global absence of concurrent activity, and the shared object/admin database remains shared. No WCI repair or physical-space reclamation is claimed."
+  },
+  "waitMerge": {
+    "commit": "7c2454c971953e31fa08090cbcec19e534f13123",
+    "parents": [
+      "1d2b5a48faa0d927bf5484e6e2ae539fe5883e40",
+      "79033c4ff9715d5f3a87acd93fe598d46668a525"
+    ],
+    "tree": "b45c2d5425e2e9d7c164ad95457108830155efb7",
+    "acceptedDonor": "79033c4ff9715d5f3a87acd93fe598d46668a525",
+    "acceptedDonorReceiptSHA256": "666730bc08f3e2c4601d4381f58e630b698ab6c9488f6707f6f1f9e53c69a5e6",
+    "independentGitCheck": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-root-docs-wait-reach-integration01/WAIT-MERGE-GIT-CHECKS.json",
+      "sha256": "29f044cb8df6f5326846555d4ee92981c38f6dc3c56110ee1acf53d75a0db13a",
+      "bytes": 73992
+    },
+    "pathsAgainstFirstParent": 67,
+    "all67DonorBlobsExact": true,
+    "all98DocsCommitPathsPreserved": true,
+    "all104InputsExact": true,
+    "originalJob": {
+      "id": "job_43d995cf5bec",
+      "status": "FAILED_POST_COMMIT_PHYSICAL_READ",
+      "naturalExit": 1,
+      "elapsedSeconds": 3.2,
+      "diagnosticSHA256": "c3a7ea7b57a88c6aa38b0ed77f1b82535e523928b878a10a0479339326f8defc",
+      "diagnosticBytes": 79595
+    },
+    "failureBoundary": "The ordinary merge completed and created 7c. The subsequent original verification failed reading the first absent incoming file because all 67 donor paths were skip-worktree in the existing exact-file sparse checkout. This failed job remains failed; no merge replay, rollback or relabeling occurred.",
+    "sourceAcceptance": "The two reviewed product files and all original assertions remain exact to accepted 2ee990/939ea235/5627a8aa. No new Wait semantic review or execution was needed."
+  },
+  "materialization": {
+    "rootIntegration": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/legacy-wait-cancellation-root-integration01/SOURCE-INTEGRATION.json",
+      "sha256": "41364b77a47a5c27dd7cc196b6a699df66a0512e37587c3d6f7060a0574c29f2"
+    },
+    "independentRead": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-root-docs-wait-reach-integration01/MATERIALIZATION-READBACK.json",
+      "sha256": "cb500fe6c7b473245db1be365e0581084350ac384fff576036fefb85e31aa1ec",
+      "bytes": 58153
+    },
+    "oldPatterns": 680,
+    "addedExactPaths": 161,
+    "oldSparseSHA256": "980f0e12c96fa7c52034c303253e81d2c643b47752756e8207d031958edab617",
+    "newSparseSHA256": "7fa5d0d29a7cee329ca77593a77ac0688557a02a30805f69b13d3d79495fa9be",
+    "wholeNewBytesEqualOldPlusExactAdds": true,
+    "commonConfigUnchanged": true,
+    "physicalScope": "All 163 non-reachability paths in the67+98 union match physically. The two evolving reachability docs were intentionally checked later against the actual audit results; their old Git blobs were already exact. The current WCI status/HEAD and four metadata identity records remained exact to PREMERGE.",
+    "boundary": "Root's separate 41364 receipt records completion after materialization. This peer independently validates actual resulting bytes/patterns/identities and does not invent a separate managed-provider result for that materialization."
+  },
+  "reachabilityBinding": {
+    "sourceSHA256": "9ab94c9d0d4b0df28454b22458260dacab106b07eb1d57cd8361854e307c6d39",
+    "bindingSHA256": "f2ca1e655725637176a0ac28f365a94d14224ac9614ee0c537b22d98290bd030",
+    "originalSHA256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+    "peer": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-root-docs-wait-reach-integration01/REACHABILITY-BINDING-PEER.json",
+      "sha256": "5b2b27c6b6951281a530875540b827e806435a653b041f002e317cdd7272f816",
+      "bytes": 4637
+    },
+    "inverses": 8,
+    "preservation": "Whole file restores exact d204 after only the declared namespace/HEAD/forecast/subset/summary/output-scope changes. Both functions and the complete original child loop are byte/AST-exact. The four original command literals remain unchanged; only indices 1 and 3 are selected.",
+    "controls": {
+      "minimumFreeBytes": 5368709120,
+      "minimumMemAvailableBytes": 1073741824,
+      "childSeconds": 60,
+      "termDrainSeconds": 5,
+      "killWaitSeconds": 2
+    },
+    "strengthenedOutputChecks": "Only two reachability docs may be dirty; both inventory document hashes must remain exact. Original currentHEAD,104 input, failure and known-leader/group checks remain."
+  },
+  "actualReachability": {
+    "check": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-root-docs-wait-reach-integration01/REACHABILITY-ACTUAL-CHECKS.json",
+      "sha256": "b947637ff03a591d6a4f2f4fca22cf6975cb63014b612dd43eeea7dfa2486c1d",
+      "bytes": 35331
+    },
+    "summarySHA256": "8f02066d9cd8f567ed66cd67d8c31f171d5a068e516cefd3c516c6bfd178fa97",
+    "provider": {
+      "job": "job_4d3348f7ec2f",
+      "sha256": "eeacb311dff8fd3ba8842ec4681ed95799e00a081ab735c6ddcd6aa8db81dbb9",
+      "status": "succeeded",
+      "exit": 0,
+      "elapsedSeconds": 41.14,
+      "outerTimeoutSeconds": 180
+    },
+    "preflight": {
+      "atUTC": "2026-12-09T17:16:38.556473+00:00",
+      "freeBytes": 12746321920,
+      "memAvailableBytes": 8595857408
+    },
+    "results": [
+      {
+        "name": "reachability-write",
+        "sha256": "0df4a8fec7da138e966223e12e780c0495de29160a17e9c9169fd48d4a785a78",
+        "pid": 3821971,
+        "pgid": 3821971,
+        "exit": 0,
+        "elapsedSeconds": 20.893371021957137
+      },
+      {
+        "name": "reachability-check",
+        "sha256": "88c8976f1d67bcf32271f8e4224b32fd888ecd280415c58fbff5c8af20a61585",
+        "pid": 3822265,
+        "pgid": 3822265,
+        "exit": 0,
+        "elapsedSeconds": 19.563026781077497
+      }
+    ],
+    "timeout": false,
+    "signals": [],
+    "stderr": "empty for both",
+    "closure": "The original runner records one post-wait ESRCH result for each leader/group. Separate Root proof c0d609 observes the same four exact kind/ID rows twice at 17:18:22.462780 and 17:18:23.462993UTC. These are separate evidentiary layers; neither establishes arbitrary-descendant or global-host closure.",
+    "rootPairedClosureSHA256": "c0d60975230bb9513e9ab4977dad566b9772323b150cf6830f5f7f9316f24356",
+    "producerSHA256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892",
+    "compilerBoundary": "The retained alias d3f3 (declared 6.0.2) and underlying 569177 (6.0.3) were checked unchanged, but neither inventory command nor compiler was invoked by this selected pair."
+  },
+  "outputSemantics": {
+    "head": "7c2454c971953e31fa08090cbcec19e534f13123",
+    "changedPaths": [
+      "docs/miniapp-sdk/extension-reachability.json",
+      "docs/miniapp-sdk/extension-reachability.md"
+    ],
+    "jsonSHA256": "dacc8ed24a68e05d7f8fb606df197d1760d1c7c12837d773f71e374438f58e26",
+    "markdownSHA256": "b2be4b12c46112229658d77d31a08d4a49b061f41e4a27ad7d359dfca57d5696",
+    "exactDelta": "JSON changes only $.sourceCommit from be486 to 7c2454; Markdown changes only the corresponding base-commit line. Whole documents normalize exactly after those single substitutions.",
+    "all100CellsAndAllOtherJSONFieldsUnchanged": true,
+    "inventorySHA256": "588bf08e2b57826e38d080f6e77e999facd1e3516ce2be245a5b05d091accbb8",
+    "manifestReferenceSHA256": "e72a1251af3ea167808164b1bcfcd57994a0fdbf5baad443472db3ca9d2a2a0e",
+    "inventoryReusedForExact104Inputs": true,
+    "dependencyReason": "The original reachability producer indirectly scans tracked Swift files including the Wait paths. The prior accepted dependency map established that this exact Wait delta does not match the producer's Share or optional-surface predicates; actual full-output comparison now confirms no semantic record change. Absence from the 104 inventory alone was not used to infer no impact."
+  },
+  "qualifications": {
+    "Wait": {
+      "methods": 10,
+      "authoredCases": 19,
+      "status": "ALL_NOT_RUN"
+    },
+    "MediaReplay": {
+      "methods": 16,
+      "status": "ALL_NOT_RUN"
+    },
+    "sourceInventoryCommands": "NOT_REPLAYED; prior actual four-command be486 evidence remains its own source-bound result.",
+    "nativeAcceptance": "NOT_INFERRED",
+    "E2EAcceptance": "NOT_INFERRED",
+    "publicPushByReviewer": false,
+    "RootWorktreeMutationsByReviewer": 0,
+    "MacCallsByReviewer": 0,
+    "unresolved": [
+      "WCI 31 newly absent tracked files remain an open unknown-actor incident.",
+      "Source-only fixture/UI and native tests remain unexecuted.",
+      "This review does not publish the final documentation child or accept later unrelated source changes."
+    ],
+    "resourceBudget": {
+      "diskBytes": 16777216,
+      "ramBytes": 134217728,
+      "observedMaxPythonRSSBytes": 29868032,
+      "observedMaxGitChildRSSBytes": 66576384
+    }
+  },
+  "reviewerDiagnostics": [
+    {
+      "path": "REVIEWER-MODE-ASSUMPTION-DIAGNOSTIC.json",
+      "sha256": "73aae74bcbafa54849b9672fcd918a5dab0f5e17f83de6e7ff669957f2f72400",
+      "scope": "Incorrect fixed 0644 metadata oracle; corrected to recorded physical modes and Git executable-bit mapping, with initial source/result retained."
+    },
+    {
+      "path": "REVIEWER-MERGE-DIGEST-PARSE-DIAGNOSTIC.json",
+      "scope": "A compact handoff's adjacent byte-count digit was accidentally included in a 65-character expected hash. Initial check stopped before Git/copy; exact 64-character primary digest and 79,595-byte size then matched. No primary/source or verdict change."
+    }
+  ],
+  "frozenAtUTC": "2026-12-09T17:23:31.509806+00:00",
+  "copiedReadset": {
+    "origins": 41,
+    "originManifestSHA256": "da51260064eea2e169759b32d2fdbaeba8df04e7f1015c040d05c213b53de21e",
+    "allExact": true
+  }
+}

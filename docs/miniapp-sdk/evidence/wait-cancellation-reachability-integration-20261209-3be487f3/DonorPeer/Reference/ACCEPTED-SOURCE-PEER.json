@@ -1,0 +1,243 @@
+{
+  "schema": "INDEPENDENT_LEGACY_WAIT_CANCELLATION_SOURCE_REVIEW_1",
+  "reviewer": {
+    "task": "/root/shortcuts_source",
+    "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+    "run": "chat-c93670e47e7c45239f4e302f4c335d38"
+  },
+  "verdict": "NO_BLOCKING_FINDING_IN_REVIEWED_SOURCE_ONLY_SCOPE",
+  "authorization": "Root assigned the independent two-path review after the original 34ff audit/e6ed proposal. This receipt does not grant publication, execution, or native admission.",
+  "base": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+  "candidate": {
+    "root": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01",
+    "manifest": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/MANIFEST.json",
+      "sha256": "2ee990d9b4722ca3b9fe5c5f1e890316e82b23ac1b878f3c95f827d2e08803d5",
+      "bytes": 10252,
+      "payloadCount": 43,
+      "payloadBytes": 894214
+    },
+    "patch": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/PRODUCT.patch",
+      "bytes": 6682,
+      "sha256": "ab9e48df2451e6e7865308220a76b38461e9ad23c55f9f631acd7ec9c50db386"
+    },
+    "rows": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+        "baseSHA256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10",
+        "candidateSHA256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097",
+        "candidateBytes": 8951,
+        "physicalMode": 436,
+        "physicalNlink": 1,
+        "gitMode": "100644",
+        "fixed9d0SHA256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10",
+        "fixed9d0Bytes": 8677
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+        "baseSHA256": "54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a",
+        "candidateSHA256": "6fedf53f4bb85fb2cf21fc93d7e25cc09ae663e4263cbc0208be18c8f5e073ce",
+        "candidateBytes": 17672,
+        "physicalMode": 436,
+        "physicalNlink": 1,
+        "gitMode": "100644",
+        "fixed9d0SHA256": "cfa49ffd9f28597e00e90cd05cc3a3097dedb69ac32f090101cb3e204667407d",
+        "fixed9d0Bytes": 11525
+      }
+    ]
+  },
+  "authorCustody": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/custody01/HANDOFF.json",
+      "bytes": 2318,
+      "sha256": "1a36eb1e03f63a966852325ce1a1d18740a32752e68d88af46eeb8e2eda62306"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/custody01/READBACK.json",
+      "bytes": 861,
+      "sha256": "0a0658c8a0d5cd8b355266a4829ba5e275588ed9c6750c0b81b78b9989863748"
+    }
+  ],
+  "scope": {
+    "productPaths": [
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift"
+    ],
+    "reader": "Full original/candidate files, full patch/new assertions, full original Wait/Get/queue/executor/delivery consumers, pertinent Run result classification, original store/model declarations and original package test-target boundary.",
+    "changes": "The existing public Wait intent calls one internal static async String helper containing its original real polling body. The sole intended status-policy change is stored .cancelled -> CancellationError.",
+    "prohibitedActionsPerformed": [],
+    "SwiftCompiler": "NOT_RUN",
+    "testExecution": "NOT_RUN",
+    "native": "NOT_RUN",
+    "producer": "NOT_RUN",
+    "MacCalls": 0
+  },
+  "independentVerification": {
+    "payloads": "All 43 manifest payloads and exact directory membership, 894214 payload bytes, physical modes and SHA256 values verified independently.",
+    "origins": "All 33 COPY-MAP source/destination byte and mode joins verified; no historical source or candidate file was changed.",
+    "Git": "13 original/readset copies independently equal the exact e89 Git blobs. Package.swift was additionally read from exact e89. Live HEAD is e89, cached diff is empty, exactly the two unstaged paths match the full frozen patch; index bytes unchanged across review.",
+    "sourceInverse": "All three literal inverses, including each intermediate hash, restore the entire 8677-byte original 93b2 source. All non-Wait types and the private error suffix remain exact.",
+    "helperBody": "Independent guard-to-loop-close selection is 1314 bytes. Removing only the added cancelled branch and restoring the old return wrapper yields exact original bytes at SHA e672ef328c19fd1f5b0a5f0504f488483f9bd2e06f85156ecb364c60ff4fd6bb.",
+    "testInverse": "Removal of the single exact 3940-byte insertion restores all 13732 original test bytes: 12357-byte prefix plus 1375-byte suffix. All eight original methods and three helpers remain exact.",
+    "methodCounts": {
+      "oldMethods": 8,
+      "oldAuthoredCases": 15,
+      "newMethods": 10,
+      "newAuthoredCases": 19,
+      "addedMethods": 2,
+      "addedAuthoredCases": 4,
+      "status": "ALL_NOT_RUN"
+    },
+    "byteChecks": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/INDEPENDENT-CHECKS.json",
+    "metadataChecker": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/INDEPENDENT-CHECK.py",
+    "authorBodySelection": {
+      "bytes": 1324,
+      "sha256": "bc17fae6d063bcb7e73ab4ae5aa03a9d7c96399fc35591f5a5d692cd14f62315",
+      "start": "        guard let command = try store.command(for: id) else {",
+      "stopExclusive": "private enum HanlinInvocationResultError: LocalizedError {",
+      "independentEquality": true,
+      "diagnostic": "Diagnostics/AUTHOR-SELECTION-RECONCILIATION.json"
+    }
+  },
+  "contractReview": [
+    {
+      "subject": "Production path and public compatibility",
+      "conclusion": "perform retains UUID validation, default App Group store construction, its public opaque result signature and original result/Snippet expression. It actually awaits Self.waitForResult(id, from: store); the helper is internal on the same existing intent. Titles, description, parameter/init, openAppWhenRun=true, snippet/UI types and private LocalizedError remain unchanged.",
+      "sources": [
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Original/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift"
+      ]
+    },
+    {
+      "subject": "Exact status semantics",
+      "conclusion": "The added branch handles only actual receipt.status == .cancelled and throws the same CancellationError classification already used by background Get and the original Run result consumer. No cancellationRequested reinterpretation, new cancellation request, result replay, acknowledgment, missing-ID fallback, or queue mutation is introduced.",
+      "sources": [
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/HanlinMiniAppsApp/MiniAppsShortcutIntent.swift"
+      ]
+    },
+    {
+      "subject": "Success, deadline and value projection",
+      "conclusion": "The original succeeded branch remains before expiry checks. Nil still projects to null, text passes through, Data uses base64EncodedString and other values use jsonValue().canonicalJSONData(). Queued/running alone checks delivery expiry or createdAt+86400 and performs the unchanged 100ms sleep. Missing-command/receipt and every other terminal-status error are unchanged. The top-of-loop Task.checkCancellation remains in place; no post-success cancellation check was added.",
+      "sources": [
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/EXTRACTION-PROOF.json"
+      ]
+    },
+    {
+      "subject": "Internal helper and target access",
+      "conclusion": "The existing test target depends on HanlinScriptExtensions and the file already uses @testable import. HanlinScriptExtensionStore is declared Sendable, as is the command model; the helper takes the real original store and returns String. This is a source compatibility assessment, not a Swift compiler result. The exact original Package.swift retains Swift tools6.2/language mode6 and Apple platform requirements.",
+      "sources": [
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Reference/Package.swift",
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift"
+      ]
+    },
+    {
+      "subject": "Real cancellation regression",
+      "conclusion": "The new cancellation method enqueues a command and uses original requestCancellation to obtain a terminal cancelled receipt; a separate UUID succeeds through the original claim/complete path. It records an issue if Wait returns any String, accepts only CancellationError, and lets unrelated errors propagate. It checks both persisted receipts and recursive record bytes after the cancelled read and after the distinct successful read. The test task is asserted uncancelled; no external cancellation race, sleep or helper replacement supplies the expected error.",
+      "sources": [
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift"
+      ]
+    },
+    {
+      "subject": "Historical success fixtures and independent value oracles",
+      "conclusion": "The three parameterized cases use the original command/delivery models with a valid600-second historical lifetime and original now arguments at creation+1/+2/+3 for enqueueAndClaim, requestCancellation and complete. A running cancellation request leaves the claim valid; complete records succeeded. The stored success is read after expiry and must still return literal Hebrew text, AP8K for bytes00ff0a, or literal canonical JSON {\\\"a\\\":7,\\\"b\\\":true}. The expected strings are independent of the implementation conversion. Receipt and complete record bytes must remain unchanged. These terminal fixtures do not enter the polling branch; its preservation is established by source equality.",
+      "sources": [
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift"
+      ]
+    }
+  ],
+  "integration": {
+    "frozenMembership": [
+      {
+        "path": "A2UI-837.json",
+        "count": 837,
+        "intersection": []
+      },
+      {
+        "path": "A2UI-AUTHORED14.json",
+        "count": 14,
+        "intersection": []
+      },
+      {
+        "path": "SDK-CURRENT44.json",
+        "count": 44,
+        "intersection": []
+      }
+    ],
+    "claim": "Both changed paths have zero exact membership in the authenticated837 A2UI inputs,14 authored overlay paths and SDK44 vector. This is only an exact membership conclusion.",
+    "separate1551": "The MediaReplay canonical1551 metadata reviewed in e4718 is fixed at9d0. Both paths are selected there, and its Get test is cfa49 before the e89 pre-cancelled-reader addition. This candidate changes the e89 source/test to6f073/6fed. Neither that historical vector nor later combined integration is relabeled or requalified here.",
+    "noPackagePinProducerChange": true,
+    "currentWorktree": {
+      "head": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+      "status": " M Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift\n M Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\n",
+      "indexSHA256": "0b17023d71bb46f1c85676fbbb2909b3e03a12d8f915b4f2052a2d82b80f3084",
+      "indexUnchangedByReview": true,
+      "cachedDiffEmpty": true,
+      "patchSHA256": "ab9e48df2451e6e7865308220a76b38461e9ad23c55f9f631acd7ec9c50db386",
+      "rows": [
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+          "bytes": 8951,
+          "sha256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097",
+          "physicalMode": 436,
+          "nlink": 1,
+          "indexEntry": "100644 3d72f3c82250aabc2084a5d3d431157721a39c22 0\tPackages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+          "fixed9d0SHA256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+          "bytes": 17672,
+          "sha256": "6fedf53f4bb85fb2cf21fc93d7e25cc09ae663e4263cbc0208be18c8f5e073ce",
+          "physicalMode": 436,
+          "nlink": 1,
+          "indexEntry": "100644 fbf496565efac8fd81e8ab779f36ade595a947b9 0\tPackages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+          "fixed9d0SHA256": "cfa49ffd9f28597e00e90cd05cc3a3097dedb69ac32f090101cb3e204667407d"
+        }
+      ]
+    },
+    "commitAtReview": null,
+    "integrationOwner": "/root"
+  },
+  "modes": {
+    "worktreePhysical": "0664, single-link, candidate bytes exact",
+    "Git": "100644",
+    "frozenEvidence": "0644",
+    "mutation": "No chmod, index write, source edit, commit or push."
+  },
+  "evidenceLimits": [
+    "Original and candidate Swift/native tests were not executed. 10 methods/19 cases are authored coverage, not passes; no executed baseline is claimed.",
+    "The original cancellation mismatch is established from source and consumers. A future native run must compile and execute the admitted exact source before claiming Apple cancellation/UI behavior.",
+    "The new regressions directly exercise the internal helper used by perform; they do not install or invoke the public Shortcuts action.",
+    "Nil-to-null, queued/running expiry/polling, invalid IDs, missing receipts and other error paths are source-preserved here; the new four cases do not constitute fresh execution of those paths.",
+    "No source/public API beyond the one internal helper, store/queue/executor/codec, generated product, package, pin, resource ledger or native-control change was made by the reviewer."
+  ],
+  "diagnostics": {
+    "initialReviewerCheck": "The first metadata checker stopped after whole-file reversals at a hash assertion: its independently selected guard-to-loop-close span was compared against the author's differently selected bc17 hash without matching boundaries. The exact selected original and normalized candidate were already equal.",
+    "resolution": "A source-only diagnostic established equality of the independently selected1314-byte span at e672. The completed checker pins that exact span. After the author supplied its original selection expression, an additional bounded comparison independently confirmed the complete1324-byte bc17 span: it includes exactly ten method/type-close and blank-line bytes omitted by the reviewer's first selection. Both comparisons are exact. The initial failure and all correction evidence are retained; no product/test change or execution occurred.",
+    "paths": [
+      "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Diagnostics/INITIAL-CHECK.py",
+      "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Diagnostics/INITIAL-CHECK-RESULT.json",
+      "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Diagnostics/SELECTION-READ.json",
+      "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.json"
+    ],
+    "sourcePreserved": true
+  },
+  "resources": {
+    "reviewerMetadataBudget": {
+      "diskBytes": 33554432,
+      "ramBytes": 134217728
+    },
+    "completedCheck": {
+      "selfMaxRSSBytes": 27869184,
+      "childMaxRSSBytes": 45195264
+    },
+    "authorFrozenFootprint": "RESOURCE-FOOTPRINT.json retains 16MiB disk/128MiB RAM, setup max conservativeRSS95485952 and allocated6340608 before final receipts; final raw observation remains authoritative.",
+    "predecessorLimit": "The older e89 source-test cut's64MiB metadata forecast overage remains in that earlier evidence; this review does not rewrite it or infer a native resource result."
+  }
+}

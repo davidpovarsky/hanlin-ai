@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "python3",
+    "Scripts/Audit/audit_miniapp_reachability.py"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3",
+  "startedUTC": "2026-12-09T17:16:38.557097+00:00",
+  "endedUTC": "2026-12-09T17:16:59.450456+00:00",
+  "elapsedSeconds": 20.893371021957137,
+  "pid": 3821971,
+  "pgid": 3821971,
+  "knownClosure": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "returncode": 0,
+  "timedOut": false,
+  "signals": [],
+  "stdoutSHA256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "Wrote 100 canonical Host-runtime reachability cells plus separate original-library and local-presentation records; no physical/E2E pass inferred.\n",
+  "stderr": ""
+}
