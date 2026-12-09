@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+  "expectedPath": "main/gcc/0033-druntime-link-against-libucontext-on-all-platforms.patch",
+  "expectedRecipeSHA512": "99c74242b6d79e6a814f1199b9fb0b56c6a43eb93e5d1a79b674cea750bb025363cdd1505d05cd2195a43c918831fa586c427556ee5bc826aa79cd82e7ee1c24",
+  "method": "GET",
+  "number": 3,
+  "origin": "gcc",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:54:45.262817+00:00",
+  "startedMonotonic": 0.733014625,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0033-druntime-link-against-libucontext-on-all-platforms.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+}

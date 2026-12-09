@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+  "expectedPath": "main/zstd/fix-32bit-multithread-tests_patch",
+  "expectedRecipeSHA512": "0dd23197fb6a4b4b64473e5a550e99dd4524117816cb084576c0e799d3dc947697e1966064c49c37e570c74b04691ac8c425610f087370ec0fca4db997dea97b",
+  "method": "GET",
+  "number": 1,
+  "origin": "zstd",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:55:54.011036+00:00",
+  "startedMonotonic": 0.346921958,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fzstd%2Ffix-32bit-multithread-tests_patch?ref=feb6f46f38c5a25cb9b9cebb594733e9edea6be1"
+}

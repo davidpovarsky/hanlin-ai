@@ -1,0 +1,33 @@
+{
+  "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+  "collectorSHA256": "3b2fb566eb2ebb550edc660bb00be7d49e46dc32da77b3362e08d932f45640cd",
+  "controllerCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+  "externalCredentialsUsed": false,
+  "hostFreeBytesAtStart": 11144855552,
+  "lexicalDeclarationsSHA256": "a98a865fd85197122c29052d0ded8dca4aeadf6eebcbf7d6a1d6bd4fcf2390e1",
+  "limits": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_requests": 15,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "proxyEnvironmentIgnored": true,
+  "purpose": "exact-gcc-02-local-input-custody-profile",
+  "pythonVersion": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "recipeAuthenticationSHA256": "f284858c4d54987793f45cf7d07e1b7a810ff2f9777a8bd6e8354c4ab7cd36fe",
+  "recipeGitBlob": "8e27e6558695d60f8cdcf69076be611f94f50e93",
+  "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+  "runtimeOrTestOrArchiveOrSignatureOrIndexExecution": false,
+  "schema": 1,
+  "sourceShellEvaluation": false,
+  "specSHA256": "ecda786254d762ef4ec74a21770ee28666514661cd7264ed89438ca9619b55c2",
+  "startedAtUTC": "2026-12-09T03:54:44.718292+00:00",
+  "tlsLibrary": "LibreSSL 2.8.3"
+}
