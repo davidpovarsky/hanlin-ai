@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+  "expectedPath": "main/gcc/0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch",
+  "expectedRecipeSHA512": "c18f3eef4d7d6fcbfa64570edb71157a62dad1f3d7276f10fe3424e49caa33f57a0a5952f03189199472802a2dd966e4832789685a94911fe9a86bb1fd6c1d50",
+  "method": "GET",
+  "number": 18,
+  "origin": "gcc",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:54:04.507335+00:00",
+  "startedMonotonic": 4.04683425,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+}

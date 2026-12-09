@@ -1,0 +1,76 @@
+{
+  "files": [
+    {
+      "bytes": 30576,
+      "path": "collector.py",
+      "sha256": "d39aa01271df28504725c6d19060b9996eef611a08fd86d5fb126fc5ea0d0c32"
+    },
+    {
+      "bytes": 1529,
+      "path": "one-campaign-marker.json",
+      "sha256": "30d09f5c48852e35be5770647ad889c435731d8e883cd416f508275db6c26cfa"
+    },
+    {
+      "bytes": 1550,
+      "path": "requests/01-git-daemon.initd/authenticated-source.json",
+      "sha256": "645f533d0a73625f1cd8bbe8fbd5bb13b7d18d5acbdea82c76f918c79b5a6c4d"
+    },
+    {
+      "bytes": 375,
+      "path": "requests/01-git-daemon.initd/decoded-source.txt",
+      "sha256": "ff9b5beefbe55ba6340f1c4acced195515002d0ccb431a8fcd5b1078eacd2e59"
+    },
+    {
+      "bytes": 843,
+      "path": "requests/01-git-daemon.initd/request.json",
+      "sha256": "4ce0d3a0daaa6c73452d4ec1baf22cd1320e0254d738560a436a39b34bdcbd8b"
+    },
+    {
+      "bytes": 2082,
+      "path": "requests/01-git-daemon.initd/response-receipt.json",
+      "sha256": "be1cbe486cbda03b41ad5d67b125c008bebd8f704f64c7563b31ee510ff3ef4b"
+    },
+    {
+      "bytes": 942,
+      "path": "requests/01-git-daemon.initd/response.body",
+      "sha256": "8291215499d716b9201a706e09d0fb0b4f9d0986f403307f5ac4668f7e5905d2"
+    },
+    {
+      "bytes": 1550,
+      "path": "requests/02-git-daemon.confd/authenticated-source.json",
+      "sha256": "866d50b4da2cf2b0aac637140f33c568d590f8acd3f7efa026698dd9da5522cb"
+    },
+    {
+      "bytes": 710,
+      "path": "requests/02-git-daemon.confd/decoded-source.txt",
+      "sha256": "4703ba2372c661fb674a29fea7f64983f8b1b3136d971663509249655bca6e21"
+    },
+    {
+      "bytes": 843,
+      "path": "requests/02-git-daemon.confd/request.json",
+      "sha256": "daeb6d8f337a0ba4805864139b273cb1d314c17791bf0be94bf23aa7d77201b0"
+    },
+    {
+      "bytes": 2088,
+      "path": "requests/02-git-daemon.confd/response-receipt.json",
+      "sha256": "266e275abae61f6e7892f093acc486ec84cc11b06cb231408080971856d74c7b"
+    },
+    {
+      "bytes": 1390,
+      "path": "requests/02-git-daemon.confd/response.body",
+      "sha256": "6d9bf895893fb0a5b892c29f37b7963686eccbfb9bc1a8c4a9d2235d6c573379"
+    },
+    {
+      "bytes": 1729,
+      "path": "specification.json",
+      "sha256": "0860455eb9720c3615e969fc6d54fe3c1cda5bdeca6ee527fd28109e571ab093"
+    },
+    {
+      "bytes": 2900,
+      "path": "summary.json",
+      "sha256": "ec336a9926728202f001fa80d4c4bf51d145ff1e974a32e4edf236ae6a8362e6"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact declared local source text/API custody only; no patch application, behavior test, archive fetch or execution"
+}

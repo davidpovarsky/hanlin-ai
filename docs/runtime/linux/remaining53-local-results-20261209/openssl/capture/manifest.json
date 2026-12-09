@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "bytes": 30612,
+      "path": "collector.py",
+      "sha256": "6035eb29c75f5667b8d9ce346dc80c5ab24d0be8bef119ba549f7244f9db7688"
+    },
+    {
+      "bytes": 1533,
+      "path": "one-campaign-marker.json",
+      "sha256": "cd8fd9625df2d24a6eb3441cb1132e884b3b22f07b955d36f03102f6af4622d6"
+    },
+    {
+      "bytes": 1537,
+      "path": "requests/01-auxv.patch/authenticated-source.json",
+      "sha256": "4ab4c81e677674a73340c2709b3c1ce1e56f173275bf7ae5cd5195d68e70d317"
+    },
+    {
+      "bytes": 2013,
+      "path": "requests/01-auxv.patch/decoded-source.txt",
+      "sha256": "0b3a36c0f1b3d8e0adcf02c251374ce4d2578b0c9f4b88207bf85c5c1b58c7d8"
+    },
+    {
+      "bytes": 843,
+      "path": "requests/01-auxv.patch/request.json",
+      "sha256": "3a8af5a58e3eae62c531b536145e5757bc66de4a2eb6cedf40af6341d5090059"
+    },
+    {
+      "bytes": 2086,
+      "path": "requests/01-auxv.patch/response-receipt.json",
+      "sha256": "4bc6c86fcbc57ee4d2f869aacaf9ef81d5149f05c867cdcd3027227b2a122778"
+    },
+    {
+      "bytes": 3119,
+      "path": "requests/01-auxv.patch/response.body",
+      "sha256": "5e3df0a5e31119fb96741fce17bf82cd0cce285ddac78f370c25d419901f167c"
+    },
+    {
+      "bytes": 1200,
+      "path": "specification.json",
+      "sha256": "cf4de551386ccf78462b42cb146be57b3697099401669e3107fbe717f41a1f7e"
+    },
+    {
+      "bytes": 1950,
+      "path": "summary.json",
+      "sha256": "8a8dc609b14ba3c2fa1593070ffc13f48d198d1d41ab25097423975ab468eea9"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact declared local source text/API custody only; no patch application, behavior test, archive fetch or execution"
+}

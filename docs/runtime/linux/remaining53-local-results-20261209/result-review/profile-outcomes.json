@@ -1,0 +1,302 @@
+{
+  "durationsAreCustodyMeasurementsOnly": true,
+  "performanceAcceptance": false,
+  "profiles": [
+    {
+      "authenticatedInputs": 1,
+      "cleanupEvidence": {
+        "descendantOrHostClearanceClaimed": false,
+        "laterNumericPIDProbeAbsent": true,
+        "normalLeaderReaped": true,
+        "ownedTemporaryDirectoryEmpty": true
+      },
+      "decodedBytes": 661,
+      "durationsSeconds": {
+        "collectorSeconds": 0.392156583,
+        "outerSeconds": 0.691820667,
+        "sentinelSeconds": 0.89
+      },
+      "httpStatusForEveryInput": 200,
+      "originalCaptureManifestPayloads": 9,
+      "originalOrigin": "ada",
+      "profile": "ada",
+      "publicOuterProjection": {
+        "bytes": 5907,
+        "gitBlobID": "b51bc9c112b4f910d5aa2aad975d31afb8c8e21b",
+        "path": "ada/outer-projection.json",
+        "sha256": "d5abf04fe5a7c03ad999b5830990cc37f79988122193a3e0c968655dc5daa3e5"
+      },
+      "rawResponseBytes": 1354,
+      "retries": 0,
+      "savedExitCodes": {
+        "collectorAndOuter": 0,
+        "supervisor": 0
+      },
+      "signalActions": 0,
+      "sourceAndSpecificationUnchanged": true,
+      "sourceSHA256": "d9691c7f5acb1d207b1df26d76415d3e91c3aef7ee0f2dfe434797aef207c063",
+      "specificationSHA256": "84995713ed8e9d64fceb8305eb6f04a0254efe42de782d4c199f4b5b6306b1fd",
+      "summary": {
+        "bytes": 2012,
+        "gitBlobID": "3dead8bc4336b3b553920c2e1d8d79606e19ac50",
+        "path": "ada/capture/summary.json",
+        "sha256": "2ed78ea565569da4209353499b1501e34f3c5195a809d4a3c053407f09d1ad8b"
+      }
+    },
+    {
+      "authenticatedInputs": 3,
+      "cleanupEvidence": {
+        "descendantOrHostClearanceClaimed": false,
+        "laterNumericPIDProbeAbsent": true,
+        "normalLeaderReaped": true,
+        "ownedTemporaryDirectoryEmpty": true
+      },
+      "decodedBytes": 1060,
+      "durationsSeconds": {
+        "collectorSeconds": 1.28868625,
+        "outerSeconds": 1.700288458,
+        "sentinelSeconds": 1.89
+      },
+      "httpStatusForEveryInput": 200,
+      "originalCaptureManifestPayloads": 19,
+      "originalOrigin": "bash",
+      "profile": "bash",
+      "publicOuterProjection": {
+        "bytes": 5923,
+        "gitBlobID": "28ec33443281703560a64e539f28b56d45e46512",
+        "path": "bash/outer-projection.json",
+        "sha256": "623af7ee6ffbef2c6890012fd40f111aadd6d4f7e9558227afcf5a8f43609652"
+      },
+      "rawResponseBytes": 2729,
+      "retries": 0,
+      "savedExitCodes": {
+        "collectorAndOuter": 0,
+        "supervisor": 0
+      },
+      "signalActions": 0,
+      "sourceAndSpecificationUnchanged": true,
+      "sourceSHA256": "f33dca96a2f8c06b41bcbded12dd6be5e9d2fdeadf86016826b5afadcba9d062",
+      "specificationSHA256": "7bd3caa7da35c377a783e7f20c6e1754f1bbdda4043fbdfa16d874d25785555a",
+      "summary": {
+        "bytes": 3816,
+        "gitBlobID": "6def9be1335801be4d838958ff99330b8c52e1ea",
+        "path": "bash/capture/summary.json",
+        "sha256": "334fc9517487c6ab13ff893551f2cf69cdfe0252db06707f5179e2770a3dd495"
+      }
+    },
+    {
+      "authenticatedInputs": 30,
+      "cleanupEvidence": {
+        "descendantOrHostClearanceClaimed": false,
+        "laterNumericPIDProbeAbsent": true,
+        "normalLeaderReaped": true,
+        "ownedTemporaryDirectoryEmpty": true
+      },
+      "decodedBytes": 74635,
+      "durationsSeconds": {
+        "collectorSeconds": 6.631550958,
+        "outerSeconds": 7.014441375,
+        "sentinelSeconds": 7.21
+      },
+      "httpStatusForEveryInput": 200,
+      "originalCaptureManifestPayloads": 154,
+      "originalOrigin": "gcc",
+      "profile": "gcc-01",
+      "publicOuterProjection": {
+        "bytes": 5963,
+        "gitBlobID": "ae5d9e332c820bba5d032f1a1aa19c33c9485cbe",
+        "path": "gcc-01/outer-projection.json",
+        "sha256": "e20c3c6b570ccaa76f6f1e683738063ff8b6a738e261a0d93646ff03fb27ad99"
+      },
+      "rawResponseBytes": 114804,
+      "retries": 0,
+      "savedExitCodes": {
+        "collectorAndOuter": 0,
+        "supervisor": 0
+      },
+      "signalActions": 0,
+      "sourceAndSpecificationUnchanged": true,
+      "sourceSHA256": "8140c36dd6da5d21ea57b6019701887c07a896f66643da5524d875187843d688",
+      "specificationSHA256": "481e5a0a22444df562e928c90b551c0f6dd55e6e7ad16e7eeaa8545e1fb9655b",
+      "summary": {
+        "bytes": 33283,
+        "gitBlobID": "5b909bc04669997d1bf0b9ae35f9e0cd06817a42",
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "authenticatedInputs": 15,
+      "cleanupEvidence": {
+        "descendantOrHostClearanceClaimed": false,
+        "laterNumericPIDProbeAbsent": true,
+        "normalLeaderReaped": true,
+        "ownedTemporaryDirectoryEmpty": true
+      },
+      "decodedBytes": 38917,
+      "durationsSeconds": {
+        "collectorSeconds": 3.05687,
+        "outerSeconds": 3.383517458,
+        "sentinelSeconds": 3.57
+      },
+      "httpStatusForEveryInput": 200,
+      "originalCaptureManifestPayloads": 79,
+      "originalOrigin": "gcc",
+      "profile": "gcc-02",
+      "publicOuterProjection": {
+        "bytes": 5958,
+        "gitBlobID": "3c5614967df471723a738fa1e3d81fe46d081139",
+        "path": "gcc-02/outer-projection.json",
+        "sha256": "29b296e4ab90be524d1bf64d255a76269c5e9f90cf28bf2be8a9d38d6e115c6c"
+      },
+      "rawResponseBytes": 59751,
+      "retries": 0,
+      "savedExitCodes": {
+        "collectorAndOuter": 0,
+        "supervisor": 0
+      },
+      "signalActions": 0,
+      "sourceAndSpecificationUnchanged": true,
+      "sourceSHA256": "3b2fb566eb2ebb550edc660bb00be7d49e46dc32da77b3362e08d932f45640cd",
+      "specificationSHA256": "ecda786254d762ef4ec74a21770ee28666514661cd7264ed89438ca9619b55c2",
+      "summary": {
+        "bytes": 17565,
+        "gitBlobID": "7b64428656a001585576e4afdbb97adaea8d12a0",
+        "path": "gcc-02/capture/summary.json",
+        "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+      }
+    },
+    {
+      "authenticatedInputs": 2,
+      "cleanupEvidence": {
+        "descendantOrHostClearanceClaimed": false,
+        "laterNumericPIDProbeAbsent": true,
+        "normalLeaderReaped": true,
+        "ownedTemporaryDirectoryEmpty": true
+      },
+      "decodedBytes": 1085,
+      "durationsSeconds": {
+        "collectorSeconds": 1.278142959,
+        "outerSeconds": 1.5743695,
+        "sentinelSeconds": 1.8
+      },
+      "httpStatusForEveryInput": 200,
+      "originalCaptureManifestPayloads": 14,
+      "originalOrigin": "git",
+      "profile": "git",
+      "publicOuterProjection": {
+        "bytes": 5905,
+        "gitBlobID": "1ff2b62fb165c1acde0c451c36ed01e247e09986",
+        "path": "git/outer-projection.json",
+        "sha256": "2052c208fe41cc452877f7fc7e3c1057fdf5f1680c9bd5ac249f6c39a02e8bc1"
+      },
+      "rawResponseBytes": 2332,
+      "retries": 0,
+      "savedExitCodes": {
+        "collectorAndOuter": 0,
+        "supervisor": 0
+      },
+      "signalActions": 0,
+      "sourceAndSpecificationUnchanged": true,
+      "sourceSHA256": "d39aa01271df28504725c6d19060b9996eef611a08fd86d5fb126fc5ea0d0c32",
+      "specificationSHA256": "0860455eb9720c3615e969fc6d54fe3c1cda5bdeca6ee527fd28109e571ab093",
+      "summary": {
+        "bytes": 2900,
+        "gitBlobID": "ae859e304a32c035ef2da2b27b618a13c5428e64",
+        "path": "git/capture/summary.json",
+        "sha256": "ec336a9926728202f001fa80d4c4bf51d145ff1e974a32e4edf236ae6a8362e6"
+      }
+    },
+    {
+      "authenticatedInputs": 1,
+      "cleanupEvidence": {
+        "descendantOrHostClearanceClaimed": false,
+        "laterNumericPIDProbeAbsent": true,
+        "normalLeaderReaped": true,
+        "ownedTemporaryDirectoryEmpty": true
+      },
+      "decodedBytes": 2013,
+      "durationsSeconds": {
+        "collectorSeconds": 0.34808466600000004,
+        "outerSeconds": 0.625599416,
+        "sentinelSeconds": 0.86
+      },
+      "httpStatusForEveryInput": 200,
+      "originalCaptureManifestPayloads": 9,
+      "originalOrigin": "openssl",
+      "profile": "openssl",
+      "publicOuterProjection": {
+        "bytes": 5980,
+        "gitBlobID": "e865737d24bd0766d79269c5e0ff13a0decda6c7",
+        "path": "openssl/outer-projection.json",
+        "sha256": "de36de9afa2619e16120a15531e29d839137a4a8878d5f9214462d9f731fdab9"
+      },
+      "rawResponseBytes": 3119,
+      "retries": 0,
+      "savedExitCodes": {
+        "collectorAndOuter": 0,
+        "supervisor": 0
+      },
+      "signalActions": 0,
+      "sourceAndSpecificationUnchanged": true,
+      "sourceSHA256": "6035eb29c75f5667b8d9ce346dc80c5ab24d0be8bef119ba549f7244f9db7688",
+      "specificationSHA256": "cf4de551386ccf78462b42cb146be57b3697099401669e3107fbe717f41a1f7e",
+      "summary": {
+        "bytes": 1950,
+        "gitBlobID": "ac99c172485ae55f25a747683e7ba3d5b55d4843",
+        "path": "openssl/capture/summary.json",
+        "sha256": "8a8dc609b14ba3c2fa1593070ffc13f48d198d1d41ab25097423975ab468eea9"
+      }
+    },
+    {
+      "authenticatedInputs": 1,
+      "cleanupEvidence": {
+        "descendantOrHostClearanceClaimed": false,
+        "laterNumericPIDProbeAbsent": true,
+        "normalLeaderReaped": true,
+        "ownedTemporaryDirectoryEmpty": true
+      },
+      "decodedBytes": 658,
+      "durationsSeconds": {
+        "collectorSeconds": 0.302348083,
+        "outerSeconds": 0.599665333,
+        "sentinelSeconds": 0.84
+      },
+      "httpStatusForEveryInput": 200,
+      "originalCaptureManifestPayloads": 9,
+      "originalOrigin": "zstd",
+      "profile": "zstd",
+      "publicOuterProjection": {
+        "bytes": 5923,
+        "gitBlobID": "8ba3f7eb16e024f09d2621f166a41e52730b14a3",
+        "path": "zstd/outer-projection.json",
+        "sha256": "a243c8ecaeef2b62a3bc809414fa2f3521ba503fa9e86c2f5012dfc5a44808ab"
+      },
+      "rawResponseBytes": 1357,
+      "retries": 0,
+      "savedExitCodes": {
+        "collectorAndOuter": 0,
+        "supervisor": 0
+      },
+      "signalActions": 0,
+      "sourceAndSpecificationUnchanged": true,
+      "sourceSHA256": "cdc7e543333158af9f2cf95102acbe0e14ba23dbfc349032e3cd872ebc38d97a",
+      "specificationSHA256": "67d5012d8730c1626d35eb390ce9b6052526a08bcee269f17488ba0547174389",
+      "summary": {
+        "bytes": 2026,
+        "gitBlobID": "0722ab73eab13a6112b534524e3ddcbba17c55c0",
+        "path": "zstd/capture/summary.json",
+        "sha256": "cb297ef03fb5f57bc26cf16ad98c1eeb1fc6c9e1185d9152b45ac7d882634696"
+      }
+    }
+  ],
+  "schema": 1,
+  "scope": "Safe scalar projection of independently checked saved records; no observed PID, argv, environment, start identity or raw terminal payload.",
+  "totals": {
+    "authenticatedInputs": 53,
+    "decodedBytes": 119029,
+    "originalCaptureManifestPayloads": 293,
+    "profiles": 7,
+    "rawResponseBytes": 185446
+  }
+}

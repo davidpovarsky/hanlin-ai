@@ -1,0 +1,115 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "buildInputCompleteness": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "noticeCompleteness": false,
+    "ordinaryRetainedCustodyEvidenceConsistent": true,
+    "performanceAcceptance": false,
+    "physicalDeviceAcceptance": false,
+    "productAcceptance": false,
+    "securityClearance": false,
+    "sourceToBinaryCorrespondence": false
+  },
+  "assessment": "All 53 saved HTTP-200 source-file records, decoded bytes, recipe checksums, seven original operation outcomes and the additive ledger are internally consistent with their frozen source and authorization. The safe sibling preserves the source/API bytes and represents the private outer records through matching whitelisted projections. This supports canonical intake of 53 additional literal custody rows; it does not approve distribution or establish source/build completeness.",
+  "bindingChecks": [
+    "Exact public and private immutable Git snapshots, sibling parent relationship, manifest byte/hash parity, and private raw exclusion.",
+    "Each retained API response has unique JSON fields, strict decoded content and matching original ref, commit, path, content SHA-256, Git blob identity and declared recipe SHA-512.",
+    "All actual request rows, saved JSONL progress and final summaries match the fixed per-profile selection and unchanged source/specification hashes.",
+    "The seven saved dispatcher/supervisor/stream/root-closeout identities and serial predecessor-successor order are consistent; all exits are successful, no retries or signal actions are recorded.",
+    "The full prior 148-row set and 53 additional rows are disjoint. GCC profiles 30 and 15 form the original 45-row union without counting their shared excluded archive twice.",
+    "Every public source/API capture is byte-identical to its private original, and every whitelisted public outer field is supported by the corresponding private record.",
+    "The ledger and canonical reference files are unchanged from the already validated private closure; public derived JSON omits captured process, argument and environment fields."
+  ],
+  "blockingFindings": [],
+  "canonicalSourceIntakeCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+  "companionFiles": [
+    "profile-outcomes.json",
+    "literal-row-custody.json",
+    "public-private-correspondence.json",
+    "reviewer-history.json",
+    "private-evidence-index.json"
+  ],
+  "disposition": "RETAINED_53_INPUT_RESULT_AND_SAFE_PUBLIC_PROJECTION_CONSISTENT",
+  "frozenInputIdentities": {
+    "closure": {
+      "bytes": 21677,
+      "gitBlobID": "1ea018cb6aee4f279b03d56ae2eb3d6a56ff842c",
+      "path": "closure.json",
+      "sha256": "543dfc00c6d73cd24f56862cf2f542c54b94dbf14b09128c729e58488fdb78d9"
+    },
+    "ledger": {
+      "bytes": 76192,
+      "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+      "path": "ledger-delta.json",
+      "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+    },
+    "manifest": {
+      "bytes": 67079,
+      "gitBlobID": "ab4f1c3ffac2f0543561160f04c0d909b6c010d2",
+      "path": "manifest.json",
+      "sha256": "dba43a2d8cc3fa6360a5130afd868c2f31f16a1ac183958dd9c1be654fac32f7"
+    },
+    "rootAuthorizationSHA256": "fd7261c93380f4af083c59404d49066f1f94e9de2a5285423b41989f7e2aece0",
+    "sourcePeerSHA256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0"
+  },
+  "originalLimitsPreserved": {
+    "aggregateDecodedBytesPerProfile": 8388608,
+    "aggregateResponseBytesPerProfile": 16777216,
+    "automaticRetry": false,
+    "batchEnvelopeIsNotMeasuredPeak": true,
+    "collectorClosureSeconds": 30,
+    "collectorWorkSeconds": 570,
+    "fallbackRequest": false,
+    "killGraceSeconds": 5,
+    "maximumRequestsPerProfile": 30,
+    "outerWaitSeconds": 600,
+    "ownedBytesPerProfile": 67108864,
+    "perFileDecodedBytes": 1048576,
+    "perRequestSeconds": 20,
+    "perResponseBytes": 2097152,
+    "proposedBatchEnvelopeBytes": 536870912,
+    "serialExecution": true,
+    "supervisorSeconds": 660,
+    "terminationGraceSeconds": 10
+  },
+  "originalOperationCountReplayedByReviewer": 0,
+  "originalSourceAuditRepeated": false,
+  "privacy": "Only this public directory is eligible for parent intake. The sibling private directory contains original recorded process/argv/environment/terminal evidence and must remain private.",
+  "reviewClosedUTC": "2026-12-09T04:23:41.452671+00:00",
+  "reviewedPrefix": "docs/runtime/linux/remaining53-local-results-20261209",
+  "reviewedPublicCommit": "421f6eea391d462bfc91a185c9be1880bf649412",
+  "reviewedSourceCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+  "reviewer": "/root/quality_upstream",
+  "rootAcceptancePendingCanonicalIntake": true,
+  "rootIntakeAndPublicationOwnedByParent": true,
+  "schema": 1,
+  "scopeLimits": [
+    "This is a saved-record source-custody review, with no fresh HTTP, GitLab authentication request, collector import, job/process query, signature verification, archive read, test or native execution.",
+    "The 201/266 figure is literal declared-row custody after adding this reviewed set. Canonical acceptance remains root-owned and pending intake at review closure; 65 rows remain unresolved.",
+    "Six source archives and nine appended Bash patch rows in these origins remain excluded. The existing 32 uncollected archive hints are unchanged.",
+    "Saved cleanup proves only normal leader reaping, one later numeric PID absence observation and empty owned temporary directories. It does not establish start-time-qualified descendant or host-wide clearance.",
+    "The published outerTimedOut=false field is derived from saved success, empty deadline signal actions and elapsed time below the original outer limit. It is not a field present in the original raw result.",
+    "Durations are custody measurements, not a performance campaign or product acceptance.",
+    "Complete corresponding source, notice/build-input completeness, source-to-binary correspondence, legal and security clearance, G0, device/product acceptance and distribution permission remain unestablished."
+  ],
+  "type": "INDEPENDENT_RETAINED_RESULT_REVIEW",
+  "verifiedCounts": {
+    "afterRows": 201,
+    "canonicalReferenceRows": 28,
+    "decodedBytes": 119029,
+    "http200Files": 53,
+    "newDistinctRows": 53,
+    "originalCaptureManifestPayloads": 293,
+    "priorRows": 148,
+    "privateOuterRecordsExcluded": 42,
+    "profiles": 7,
+    "publicExactSourceAndAPICaptures": 286,
+    "publicOuterProjections": 7,
+    "rawAPIResponseBytes": 185446,
+    "totalDeclaredRows": 266,
+    "unresolvedRows": 65
+  }
+}

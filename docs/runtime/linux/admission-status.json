@@ -1967,6 +1967,17 @@
       "report": "publication-2048-20261208/README.md",
       "status": "PUBLISHED_HEAD_AND_EXACT_BODY_CONFIRMED"
     },
+    "publishedAdmission8a1": {
+      "closure": "docs/runtime/linux/publication-8a1-20261209/publication-closure.json",
+      "closureSHA256": "9b5d02a28258269c6ce47fed9969daa58bc3c9ca54231ccfd599db84c6d48392",
+      "draft": true,
+      "finishedUTC": "2026-12-09T03:36:10.773016+00:00",
+      "freshOwnerRefsRequiredBeforeNextPublication": true,
+      "head": "8a1b6d61a2cba0393b91bfa096ac7fe7fdc99bfb",
+      "newCIOrRuntimeAcceptance": false,
+      "normalFastForward": true,
+      "readbackVerified": true
+    },
     "publishedAdmissionDb97": {
       "closure": "docs/runtime/linux/publication-db97-20261209/publication-closure.json",
       "closureSHA256": "a693abfbd025c064ae00f61e44c24bb0fd65824109bcdc93fa142e01f1d55d0f",
@@ -1999,6 +2010,42 @@
       "sourceExecuted": false,
       "sourceVersion": "8.3",
       "status": "ORIGINAL_RECIPE_SHA512_SOURCE_CUSTODY_PASS"
+    },
+    "remaining53ActualCustody": {
+      "actualHTTP200Responses": 53,
+      "actualProfiles": 7,
+      "alternateRequests": 0,
+      "apiResponseBytes": 185446,
+      "archiveHintsWithoutCustody": 32,
+      "canonicalReferences": 28,
+      "capturePayloads": 293,
+      "decodedSourceBytes": 119029,
+      "distributionAllowed": false,
+      "excludedDeclarations": 15,
+      "gccSelectionOverlap": 0,
+      "gccSelections": [
+        30,
+        15
+      ],
+      "independentReview": "docs/runtime/linux/remaining53-local-results-20261209/result-review/remaining53-result-review.json",
+      "independentReviewSHA256": "0855ad7c89cd3df6119cda1729141456b5660ebfffbd42a99753bd38f68e6cf2",
+      "legalClearance": false,
+      "observedAtUTC": "2026-12-09T04:27:59.861327+00:00",
+      "privateOuterRawRecordsExcluded": 42,
+      "publicExactSourceAndAPICaptures": 286,
+      "publicOuterProjections": 7,
+      "referencedCustodyAfter": 201,
+      "referencedCustodyBefore": 148,
+      "resultCommit": "421f6eea391d462bfc91a185c9be1880bf649412",
+      "resultManifestSHA256": "dba43a2d8cc3fa6360a5130afd868c2f31f16a1ac183958dd9c1be654fac32f7",
+      "retries": 0,
+      "rootIntake": "docs/runtime/linux/remaining53-local-results-20261209/root-intake.json",
+      "runtimeAcceptance": false,
+      "securityClearance": false,
+      "sharedGccArchiveCountedOnce": true,
+      "sourceToBinaryCorrespondence": false,
+      "totalLiteralRows": 266,
+      "unresolvedAfter": 65
     },
     "rootGoLicenses": {
       "distributionAccepted": false,
@@ -2179,7 +2226,7 @@
   "gates": [
     {
       "id": "G0",
-      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Exact recipes for40 origin groups/all56 installed APK identities are retained. Original frozen266-row/76-custody ledger remains unchanged; closed independently reviewed additive custody is148 referenced/118 unresolved. The32 archive filename hints without custody and complete corresponding-source, notices/toolchains, build correspondence, combined-work and Apple distribution acceptance remain open. The31 baselayout/ICU/guest-Node local inputs are actually authenticated and independently reviewed. Next53 local-input preparation creates no custody or acceptance.",
+      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Exact recipes for40 origin groups/all56 installed APK identities are retained. Original frozen266-row/76-custody ledger remains unchanged; closed independently reviewed additive custody is201 referenced/65 unresolved. The32 archive filename hints without custody and complete corresponding-source, notices/toolchains, build correspondence, combined-work and Apple distribution acceptance remain open. The31 baselayout/ICU/guest-Node local inputs are actually authenticated and independently reviewed. The next53 local inputs are actually authenticated and independently reviewed with private outer records excluded. The next single Node.js template remains source preparation only.",
       "status": "BLOCKED",
       "tasks": [
         "1221274730156742"
@@ -2239,7 +2286,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T03:56:58.106377+00:00",
+  "observedAtUTC": "2026-12-09T04:27:59.861327+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,
