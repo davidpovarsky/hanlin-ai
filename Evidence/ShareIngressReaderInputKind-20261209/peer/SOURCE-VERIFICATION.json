@@ -1,0 +1,103 @@
+{
+  "atUTC": "2026-12-09T02:40:34.392601+00:00",
+  "base": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "currentHEAD": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "manifestSHA256": "569ab6527ceac07cb11213186306e04b07af545dbfb6c33f3a75aa31d6561edb",
+  "manifestPayloads": 11,
+  "payloadBytes": 45406,
+  "allHashesSizesModesExact": true,
+  "oneReverseRestoresOriginal": true,
+  "originalMatchesImmutableBase": true,
+  "candidateMatchesAuthorWorktree": true,
+  "fullBaseGitDiffExact": true,
+  "testsMatchBaseAndIndex": true,
+  "testPhysicallyMaterialized": false,
+  "testIndexStatus": "S Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift\n",
+  "baseRelativeTestDiffEmpty": true,
+  "unchangedMethods": [
+    "aRetainedBatchCannotSelectANewerRequest",
+    "ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore",
+    "anExplicitRequestFilenameCannotDowngradeToOrdinarySharing",
+    "malformedExplicitFilesFailBeforeExecutionStoreInitialization",
+    "aMalformedLiteralMarkerInTextCannotBecomeOrdinarySharing",
+    "twoMarkedRequestsAreAmbiguousEvenWhenTheUUIDMatches",
+    "anOversizedDeclaredRequestIsRejectedBeforeOpeningTheStore",
+    "aLargeOrdinaryAttachmentIsPreservedWithoutReadingItAsARequest",
+    "aModifiedOwnedFileFailsTheOriginalInboxIntegrityCheck",
+    "aSuppliedSnapshotCannotSubstituteAnotherBatchsItems",
+    "aURLItemIsNeverFetchedOrReinterpretedAsInlineRequestData",
+    "ordinaryAttachmentsAlongsideOneRequestAreRetained",
+    "aValidRequestCannotHideAMalformedMarkedCompanion"
+  ],
+  "originalInboxSourceSHA256": "014323f8ca30d56d27646fa9300534ef2127792bab1608d14043d9d111880176",
+  "originalNonblockingPatternRetained": true,
+  "SwiftOrProductExecuted": false,
+  "rows": [
+    {
+      "path": "A2UI-INPUT-INTERSECTION.json",
+      "bytes": 3751,
+      "sha256": "6211b445e098f110fe8b182b4bd0c68402a5c2ab31408eab4a266b737f5e6aa6",
+      "mode": "0644"
+    },
+    {
+      "path": "OWNERSHIP.json",
+      "bytes": 458,
+      "sha256": "b238570fd2bd8cb47fd3b075390f485227568c15ff10dc9f8f42c7456e7eda45",
+      "mode": "0644"
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 1087,
+      "sha256": "25dc566c2078637b2f264d69a9ef1c90259cb798985a1bed0644b503861ab031",
+      "mode": "0644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3477,
+      "sha256": "45aa4021bdecaab12be652c0e2999a7f4530ef38bca8796b995eaadc51ad4263",
+      "mode": "0644"
+    },
+    {
+      "path": "REVERSAL.json",
+      "bytes": 851,
+      "sha256": "f5d2b97d29cc242c7812394b5bcb6a6f8bab37e742d2f6921e6f5cee7d4360bd",
+      "mode": "0644"
+    },
+    {
+      "path": "SOURCE-SCOPE.json",
+      "bytes": 1943,
+      "sha256": "2d7d32a9b38b14f49ef3ee8ac1e2e55e73dd8b35321827ab7f49612cdca9767b",
+      "mode": "0644"
+    },
+    {
+      "path": "TEST-STATUS.json",
+      "bytes": 1909,
+      "sha256": "c2681a17445d0aa729aeb42e4cdd7f369d4d57bab7166f5f9139ab226abab576",
+      "mode": "0644"
+    },
+    {
+      "path": "WORKTREE-SETUP.json",
+      "bytes": 3782,
+      "sha256": "50da4e7f113804f1b18126d42590b07055b2265259ef68e08f1d013e0d983dae",
+      "mode": "0644"
+    },
+    {
+      "path": "original/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift",
+      "bytes": 6477,
+      "sha256": "1209d81002f10e4b4f0c143b6b9372de94a475f7f4b87d156a995115f2c7666b",
+      "mode": "0644"
+    },
+    {
+      "path": "readset/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift",
+      "bytes": 15181,
+      "sha256": "76fb107fb7a1561bc0d11857c284f09720f457b83dcbbe5dbb4c664c4af8479f",
+      "mode": "0644"
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift",
+      "bytes": 6490,
+      "sha256": "1f55096bcbf048a5741be3464c1887931ebbcc72c92f699f0059fa656fcea337",
+      "mode": "0644"
+    }
+  ]
+}

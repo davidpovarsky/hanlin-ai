@@ -1,0 +1,128 @@
+{
+  "base": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "branch": "hanlin/share-ingress-reader-input-kind-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-share-ingress-reader-3be487f3",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "/opt/project-heartbeat/agent_inbox.py",
+        "send",
+        "--agent",
+        "agent-9c293c1cf55e4140a146da3aff2a16c1",
+        "--to",
+        "all",
+        "--project",
+        "iTorahShortcutsKit",
+        "--kind",
+        "update",
+        "--subject",
+        "Owned Share classifier one-open source correction; native0",
+        "--body",
+        "Root authorized only the existing HanlinSharedMiniAppIngress.swift readOwnedFile second-open flag: append O_NONBLOCK, preserve all other bytes, old tests and batch/hash/cancellation behavior. New isolated branch from2b9beac4. Pre-edit comparison6211 confirms no intersection with frozen A2UI837 or14 authored paths; no packet/controller refresh. Published1491 immutable. No Swift/Mac/device/test action or native reservation; P catalog and Source standalone SDK scopes separate.",
+        "--ref",
+        "1220374076182161"
+      ],
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"id\": \"msg-9a6d3a51b2c246c3b0a42482ff3b6ef3\", \"created_at\": 1796783300, \"target\": \"all\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir",
+        "/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "-b",
+        "hanlin/share-ingress-reader-input-kind-20261209-3be487f3",
+        "/mnt/development/projects/worktrees/hanlin-share-ingress-reader-3be487f3",
+        "2b9beac4be47617b669bf09dc64eeb73db0f9a75"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Preparing worktree (new branch 'hanlin/share-ingress-reader-input-kind-20261209-3be487f3')\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-ingress-reader-3be487f3",
+        "config",
+        "--worktree",
+        "core.sparseCheckout",
+        "true"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-ingress-reader-3be487f3",
+        "config",
+        "--worktree",
+        "core.sparseCheckoutCone",
+        "false"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-ingress-reader-3be487f3",
+        "rev-parse",
+        "--git-path",
+        "info/sparse-checkout"
+      ],
+      "exit": 0,
+      "stdout": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-ingress-reader-3be487f3/info/sparse-checkout\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-ingress-reader-3be487f3",
+        "read-tree",
+        "-mu",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-ingress-reader-3be487f3",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "2b9beac4be47617b669bf09dc64eeb73db0f9a75\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-ingress-reader-3be487f3",
+        "status",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "originalSourceMatchesFrozenReadset": true,
+  "oldTreesUntouched": true
+}
