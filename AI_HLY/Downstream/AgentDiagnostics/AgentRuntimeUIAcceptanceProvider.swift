@@ -1,5 +1,5 @@
 import HanlinLocalization
-#if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+#if targetEnvironment(simulator)
 import notify
 #endif
 import Foundation
@@ -993,14 +993,14 @@ final class AgentRuntimeUIAcceptanceURLProtocol: URLProtocol, @unchecked Sendabl
             return
         }
 
-        // 1. Run B immediately completes (must precede START_DELAYED_RUN_A since Run A remains in conversation history)
-        if bodyString.contains("START_RUN_B") {
+        // Match the current user turn; cancelled and completed prompts remain in history.
+        if currentText.contains("START_RUN_B") {
             emitFinalAnswer("RUN_B_COMPLETE")
             return
         }
 
         // 2. Delayed Run A for stop cancellation test
-        if bodyString.contains("START_DELAYED_RUN_A") {
+        if currentText.contains("START_DELAYED_RUN_A") {
             let response = HTTPURLResponse(
                 url: request.url!,
                 statusCode: 200,
@@ -1474,7 +1474,7 @@ final class AgentRuntimeUIAcceptanceURLProtocol: URLProtocol, @unchecked Sendabl
                     Data(("data: " + String(decoding: data, as: UTF8.self) + "\n\n" + suffix).utf8))
                 if final { self.client?.urlProtocolDidFinishLoading(self) }
             }
-            #if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+            #if targetEnvironment(simulator)
             // The UI test owns this unique channel and advances it only after
             // asserting the preceding real UI state. No product state is changed.
             let checkpointToken: Int32?
@@ -1500,7 +1500,7 @@ final class AgentRuntimeUIAcceptanceURLProtocol: URLProtocol, @unchecked Sendabl
             let checkpointDeadline = clock.now.advanced(by: .seconds(420))
             #endif
             func waitForCheckpoint(_ phase: UInt64) async throws {
-                #if (DEBUG || HANLIN_TESTING) && targetEnvironment(simulator)
+                #if targetEnvironment(simulator)
                 if let checkpointToken {
                     while true {
                         try Task.checkCancellation()
@@ -1528,6 +1528,13 @@ final class AgentRuntimeUIAcceptanceURLProtocol: URLProtocol, @unchecked Sendabl
                 try await waitForCheckpoint(3)
                 emit(["content": "ACTIVITY_FINAL_COMPLETE"], final: true)
             } catch {
+                #if targetEnvironment(simulator)
+                // The same opt-in checkpoint channel records actual cancellation,
+                // not a test acknowledgment or a general task-join guarantee.
+                if error is CancellationError, self.isStopped, let checkpointToken {
+                    _ = notify_set_state(checkpointToken, UInt64.max)
+                }
+                #endif
                 guard !self.isStopped, !(error is CancellationError) else { return }
                 self.client?.urlProtocol(self, didFailWithError: error)
             }

@@ -334,6 +334,45 @@
         "AI_HLY/ChatView.swift",
         "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinFileQuickLook.swift"
       ]
+    },
+    {
+      "selector": "AI_HLYUITests/AgentRuntimeConversationUITests/testStopThenNewMessageHasNoGhostOldRun",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "en"
+      ],
+      "coverage_tags": [
+        "errors_recovery",
+        "gestures"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/ChatView.swift"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/AgentRuntimeConversationUITests/testHebrewStopThenNewMessageHasNoGhostOldRun",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "he"
+      ],
+      "coverage_tags": [
+        "errors_recovery",
+        "gestures",
+        "rtl"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/ChatView.swift"
+      ]
     }
   ]
 }

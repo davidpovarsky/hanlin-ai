@@ -800,71 +800,110 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testStopThenNewMessageHasNoGhostOldRun() throws {
-        let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
-        app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
-        app.launch()
+        try verifyStopThenNewMessage(hebrew: false)
+    }
 
+    func testHebrewStopThenNewMessageHasNoGhostOldRun() throws {
+        try verifyStopThenNewMessage(hebrew: true)
+    }
+
+    private func verifyStopThenNewMessage(hebrew: Bool) throws {
+        continueAfterFailure = false
+        executionTimeAllowance = 180
+        let checkpointNonce = UUID().uuidString
+        let checkpointName = "com.itorah.hanlin.ui-acceptance.activity." + checkpointNonce
+        var checkpointToken: Int32 = 0
+        let registration = notify_register_check(checkpointName, &checkpointToken)
+        XCTAssertEqual(registration, UInt32(NOTIFY_STATUS_OK))
+        guard registration == UInt32(NOTIFY_STATUS_OK) else { return }
+        defer { notify_cancel(checkpointToken) }
+        XCTAssertEqual(notify_set_state(checkpointToken, 0), UInt32(NOTIFY_STATUS_OK))
+        let app = launchAcceptanceApp(language: hebrew ? "he" : "en",
+                                      locale: hebrew ? "he_IL" : "en_US",
+                                      isolatedStore: true, activityCheckpoint: checkpointNonce)
+        defer { app.terminate() }
+        let prefix = hebrew ? "stop-then-new-message-he" : "stop-then-new-message-en"
         openChat(in: app)
-        let input = chatInputElement(in: app)
-        XCTAssertTrue(input.waitForExistence(timeout: 20), "The real chat input did not appear.")
-        tapElement(input)
-        input.typeText("START_DELAYED_RUN_A")
+        sendPrompt("PROMPT_ACTIVITY_LIFECYCLE", in: app)
 
-        let send = app.buttons["hanlin-chat-send"].firstMatch
-        XCTAssertTrue(send.waitForExistence(timeout: 10))
-        tapElement(send)
+        let details = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "hanlin-reasoning-details-")).firstMatch
+        XCTAssertTrue(details.waitForExistence(timeout: 20) && details.isHittable)
+        tapElement(details)
+        let first = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier == %@ AND label CONTAINS %@",
+            "hanlin-reasoning-expanded-text", "ACTIVITY_FIRST_CHECKPOINT")).firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout: 10),
+                      "The actual streamed reasoning must arrive before this test can cancel its request")
+        tapElement(details)
+        XCTAssertTrue(first.waitForNonExistence(timeout: 5))
 
-        // 1. Assert stop button appears while Run A is delayed and tap Stop
-        let stopButton = app.buttons["hanlin-chat-stop"].firstMatch
-        XCTAssertTrue(stopButton.waitForExistence(timeout: 10), "Stop button did not appear during delayed run A")
-        tapElement(stopButton)
-
-        // 2. Input becomes available again for Run B
-        XCTAssertTrue(input.waitForExistence(timeout: 10), "Input field did not become ready after stopping run A")
-        tapElement(input)
-        input.typeText("START_RUN_B")
-        XCTAssertTrue(send.waitForExistence(timeout: 5))
-        tapElement(send)
-
-        // 3. Run B finishes cleanly
+        var phase: UInt64 = 0
+        XCTAssertEqual(notify_get_state(checkpointToken, &phase), UInt32(NOTIFY_STATUS_OK))
+        XCTAssertEqual(phase, 0)
+        XCTAssertEqual(notify_set_state(checkpointToken, 1), UInt32(NOTIFY_STATUS_OK))
         let assistantBubbles = app.otherElements.matching(identifier: "hanlin-assistant-bubble")
-        // Native Markdown exposes a UITextView with value plus a nested text
-        // accessibility element. Match the owning value, not sidebar labels
-        // or StaticText-only descendants, and count that answer exactly once.
-        let runBAnswer = assistantBubbles.descendants(matching: .textView).matching(
-            NSPredicate(format: "value == %@", "RUN_B_COMPLETE")
-        ).firstMatch
-        let runBCompleted = runBAnswer.waitForExistence(timeout: 30)
-        if !runBCompleted {
-            let state = XCTAttachment(string: app.debugDescription)
-            state.name = "Stop then new run UI state"
-            state.lifetime = .keepAlways
-            add(state)
-        }
-        XCTAssertTrue(runBCompleted, "Run B did not complete with RUN_B_COMPLETE")
+        let interim = assistantBubbles.descendants(matching: .textView).matching(
+            NSPredicate(format: "value CONTAINS %@", "ACTIVITY_INTERIM_CHECKPOINT"))
+        XCTAssertTrue(interim.firstMatch.waitForExistence(timeout: 20))
+        let stop = app.buttons["hanlin-chat-stop"].firstMatch
+        XCTAssertTrue(stop.waitForExistence(timeout: 10) && stop.isHittable)
+        attachScreenshot(prefix + "-before-stop", in: app)
 
-        // 4. Wait beyond deterministic Run A delay interval (~1.5s)
-        Thread.sleep(forTimeInterval: 2.0)
+        // Phase 2 remains unacknowledged, so normal completion cannot imitate Stop.
+        // Reject a cancellation that occurred before the intended user action.
+        XCTAssertEqual(notify_get_state(checkpointToken, &phase), UInt32(NOTIFY_STATUS_OK))
+        XCTAssertEqual(phase, 1, "The original stream must still be waiting immediately before Stop")
+        print("HANLIN_ACTUAL_STOP_TAP uptime=\(ProcessInfo.processInfo.systemUptime)")
+        tapElement(stop)
 
-        // 5. Assert RUN_A_LATE_GHOST does not exist, RUN_B_COMPLETE exists exactly once in chat bubbles, no stale Stop, no stuck Thinking
-        let runAGhost = app.descendants(matching: .any).matching(
-            NSPredicate(format: "label CONTAINS 'RUN_A_LATE_GHOST'")
-        ).firstMatch
-        XCTAssertFalse(runAGhost.exists, "Run A late ghost answer RUN_A_LATE_GHOST must not appear after being cancelled")
+        let observedToken = checkpointToken
+        let cancellation = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            var observed: UInt64 = 0
+            return notify_get_state(observedToken, &observed) == UInt32(NOTIFY_STATUS_OK)
+                && observed == UInt64.max
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [cancellation], timeout: 15), .completed,
+                       "The original stopped URLProtocol stream task must observe cancellation")
+        XCTAssertEqual(notify_get_state(checkpointToken, &phase), UInt32(NOTIFY_STATUS_OK))
+        XCTAssertEqual(phase, UInt64.max)
+        XCTAssertTrue(stop.waitForNonExistence(timeout: 10))
+        XCTAssertEqual(interim.count, 1, "Stopping must retain the one partial assistant response")
+        let receipt = XCTAttachment(string:
+            "channel=\(checkpointName)\nphase-before-stop=1\nobserved-after-stop=\(phase)\n"
+            + "meaning=original stopLoading marked stopped and its stream task caught CancellationError")
+        receipt.name = prefix + "-observed-cancellation"
+        receipt.lifetime = .keepAlways
+        add(receipt)
+        attachScreenshot(prefix + "-stopped-partial-response", in: app)
 
-        let runBMatches = assistantBubbles.descendants(matching: .textView).matching(
-            NSPredicate(format: "value == %@", "RUN_B_COMPLETE")
-        )
-        XCTAssertEqual(runBMatches.count, 1, "RUN_B_COMPLETE must exist exactly once")
-
-        XCTAssertFalse(stopButton.exists, "Stop button should not remain active after run completion")
-
+        sendPrompt("START_RUN_B", in: app)
+        let runB = assistantBubbles.descendants(matching: .textView).matching(
+            NSPredicate(format: "value == %@", "RUN_B_COMPLETE"))
+        XCTAssertTrue(runB.firstMatch.waitForExistence(timeout: 30))
+        XCTAssertTrue(stop.waitForNonExistence(timeout: 10))
+        XCTAssertEqual(runB.count, 1, "The next response must occur exactly once")
+        XCTAssertEqual(interim.count, 1, "The new request must not replace the cancelled partial response")
+        let finalFromCancelledRun = assistantBubbles.descendants(matching: .textView).matching(
+            NSPredicate(format: "value CONTAINS %@", "ACTIVITY_FINAL_COMPLETE"))
+        XCTAssertFalse(finalFromCancelledRun.firstMatch.exists,
+                       "The cancelled request must not complete in the subsequent conversation turn")
+        let prompts = app.descendants(matching: .any).matching(identifier: "hanlin-user-bubble")
+        XCTAssertEqual(prompts.count, 2, "Stop and the next send must not duplicate either user turn")
         let stuckProcessing = assistantBubbles.descendants(matching: .staticText).matching(
-            NSPredicate(format: "label == 'Thinking' OR label == 'Thinking…' OR label == 'Processing'")
+            NSPredicate(format: "label IN %@", [
+                "Thinking", "Thinking…", "Processing", "Working", "חושב", "חושב…", "עובד על הבקשה"
+            ] as NSArray)
         ).firstMatch
-        XCTAssertFalse(stuckProcessing.exists, "Chat should not be stuck in Thinking or Processing state")
+        XCTAssertTrue(stuckProcessing.waitForNonExistence(timeout: 5),
+                      "Neither completed turn may remain in Thinking or Processing")
+        let activeActivityRoot = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier == %@ AND (label BEGINSWITH %@ OR label BEGINSWITH %@ OR label BEGINSWITH %@ OR label BEGINSWITH %@ OR label BEGINSWITH %@)",
+            "hanlin-reasoning-toggle", "Thinking", "חושב", "Processing", "Working", "עובד על הבקשה"
+        )).firstMatch
+        XCTAssertTrue(activeActivityRoot.waitForNonExistence(timeout: 5),
+                      "The cancelled stream must also leave the original activity header idle")
+        attachScreenshot(prefix + "-next-response-with-retained-partial", in: app)
     }
 
     // MARK: - P0 Source-First Classic Restoration & Full Agent Acceptance (UI-01 .. UI-08)
@@ -2838,7 +2877,8 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     private func launchAcceptanceApp(language: String = "en", locale: String = "en_US",
-                                     isolatedStore: Bool = false, retryWitness: Bool = false) -> XCUIApplication {
+                                     isolatedStore: Bool = false, retryWitness: Bool = false,
+                                     activityCheckpoint: String? = nil) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
         app.launchEnvironment["HANLIN_UNIT_TEST_HOST"] = "0"
@@ -2846,6 +2886,9 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         app.launchEnvironment["HANLIN_COMPACT_KEYBOARD_WITNESS"] = "1"
         app.launchEnvironment["HANLIN_AGENT_RUNTIME_UI_ACCEPTANCE"] = "1"
         if retryWitness { app.launchEnvironment["HANLIN_RETRY_REQUEST_WITNESS"] = "1" }
+        if let activityCheckpoint {
+            app.launchEnvironment["HANLIN_ACTIVITY_FIXTURE_CHECKPOINT"] = activityCheckpoint
+        }
         if isolatedStore {
             // A fresh store cannot expose the previous case's rows before fixture seeding.
             app.launchEnvironment["HANLIN_PHASE2_STORE_ID"] = UUID().uuidString
