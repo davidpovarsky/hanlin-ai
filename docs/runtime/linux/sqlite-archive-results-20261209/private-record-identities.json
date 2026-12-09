@@ -1,0 +1,168 @@
+{
+  "originalCaptureManifest": {
+    "bytes": 1622,
+    "files": [
+      {
+        "bytes": 8430,
+        "disposition": "CANONICAL_SOURCE_REFERENCE",
+        "path": "frozen-plan.json",
+        "sha256": "dcb9f12391317891b998b589d61baaed3f0b456841614e102a48cea29c0aae5a"
+      },
+      {
+        "bytes": 11432,
+        "disposition": "EXACT_PUBLIC_TEXT_COPY",
+        "path": "members.jsonl",
+        "sha256": "dbd536b791820c9004194b1ef652022ddc48a9c26ff23f3db767eaa255de67ef"
+      },
+      {
+        "bytes": 1737,
+        "disposition": "EXACT_PUBLIC_TEXT_COPY",
+        "path": "notice-text/0000.txt",
+        "sha256": "679b9208e67df09977456d1d2ae4d885b9badf02c47b45a28cf95ee27c14cb18"
+      },
+      {
+        "bytes": 257,
+        "disposition": "EXACT_PUBLIC_TEXT_COPY",
+        "path": "notice-text/0001.txt",
+        "sha256": "66e056b6e8687f32af30d5187611b98b12a8f46f07aaf62f43585f276e8f0ac9"
+      },
+      {
+        "bytes": 216,
+        "disposition": "PRIVATE_CAMPAIGN_MARKER",
+        "path": "one-request-marker.json",
+        "sha256": "5bc7bd709a7a71200ca3530a3954bf2fba620b27375beff32ff9b36ea259912d"
+      },
+      {
+        "bytes": 6200,
+        "disposition": "PRIVATE_RAW_RECORD_WITH_SAFE_PROJECTION",
+        "path": "receipt.json",
+        "sha256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b"
+      },
+      {
+        "bytes": 2690,
+        "disposition": "CANONICAL_SOURCE_REFERENCE",
+        "path": "reference-bindings.json",
+        "sha256": "de9edb6e2f8545c29ae61180759192a465766c2d727b491017970a3646bf33d6"
+      },
+      {
+        "bytes": 3332984,
+        "disposition": "PRIVATE_ARCHIVE_IDENTITY_INHERITED_WITHOUT_BODY_READ",
+        "path": "sqlite-autoconf-3540100.tar.gz",
+        "sha256": "926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e"
+      }
+    ],
+    "logicalRecord": "capture-manifest.json",
+    "sha256": "f5532204821906fa5f5c8986fffe96ba0027b05bdfd8d29e5f5fd76666c777b9"
+  },
+  "privateOmissions": [
+    "Raw HTTP header values and omitted-header inventory",
+    "Runtime and toolchain versions",
+    "Actual environment/locale values",
+    "Operational argv, cwd, process identifiers and job/host/conversation identifiers",
+    "Raw terminal output and outer records",
+    "Campaign marker",
+    "Author readers and saved private snapshots",
+    "Archive body"
+  ],
+  "privateOriginalPathsPublished": false,
+  "privateValuesReplacedByHashesOrExplicitSafePredicates": true,
+  "rawRecordsRemainPrivate": true,
+  "records": [
+    {
+      "bytes": 2405,
+      "logicalRecord": "authorization.json",
+      "sha256": "5327367dd190c2b6969294696eece41e65a5969b7ca9f09964c18825e2c0e0ea"
+    },
+    {
+      "bytes": 15483,
+      "logicalRecord": "baseline234-root-intake.json",
+      "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+    },
+    {
+      "bytes": 1622,
+      "logicalRecord": "capture-manifest.json",
+      "sha256": "f5532204821906fa5f5c8986fffe96ba0027b05bdfd8d29e5f5fd76666c777b9"
+    },
+    {
+      "bytes": 8430,
+      "logicalRecord": "capture/frozen-plan.json",
+      "sha256": "dcb9f12391317891b998b589d61baaed3f0b456841614e102a48cea29c0aae5a"
+    },
+    {
+      "bytes": 11432,
+      "logicalRecord": "capture/members.jsonl",
+      "sha256": "dbd536b791820c9004194b1ef652022ddc48a9c26ff23f3db767eaa255de67ef"
+    },
+    {
+      "bytes": 1737,
+      "logicalRecord": "capture/notice-text/0000.txt",
+      "sha256": "679b9208e67df09977456d1d2ae4d885b9badf02c47b45a28cf95ee27c14cb18"
+    },
+    {
+      "bytes": 257,
+      "logicalRecord": "capture/notice-text/0001.txt",
+      "sha256": "66e056b6e8687f32af30d5187611b98b12a8f46f07aaf62f43585f276e8f0ac9"
+    },
+    {
+      "bytes": 216,
+      "logicalRecord": "capture/one-request-marker.json",
+      "sha256": "5bc7bd709a7a71200ca3530a3954bf2fba620b27375beff32ff9b36ea259912d"
+    },
+    {
+      "bytes": 6200,
+      "logicalRecord": "capture/receipt.json",
+      "sha256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b"
+    },
+    {
+      "bytes": 2690,
+      "logicalRecord": "capture/reference-bindings.json",
+      "sha256": "de9edb6e2f8545c29ae61180759192a465766c2d727b491017970a3646bf33d6"
+    },
+    {
+      "bytes": 0,
+      "logicalRecord": "collector.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5602,
+      "logicalRecord": "collector.stdout",
+      "sha256": "479543c7ae88849c49180160b149676f8126c4269bf51aea5c66af3ad18ce26c"
+    },
+    {
+      "bytes": 5602,
+      "logicalRecord": "collector.stdout.json",
+      "sha256": "479543c7ae88849c49180160b149676f8126c4269bf51aea5c66af3ad18ce26c"
+    },
+    {
+      "bytes": 1953,
+      "logicalRecord": "dispatch-result.json",
+      "sha256": "3454db87b2f3417d8cfb495cfb2b492d18afc8862911c67554e8cde555b68b9d"
+    },
+    {
+      "bytes": 1473,
+      "logicalRecord": "dispatch-start.json",
+      "sha256": "7ffa32535c305ee3a46751ad889e591faa8c8c4ae006a9852ae4d6ba67294ec2"
+    },
+    {
+      "bytes": 4498,
+      "logicalRecord": "dispatch.py",
+      "sha256": "1c6b467520b90484f825c489eab55615730568dc9a2a52118b876f04391212a9"
+    },
+    {
+      "bytes": 6200,
+      "logicalRecord": "receipt.json",
+      "sha256": "1d1a5c352b4d180f07c59d0ced076e4bb0adc6a91e2d45e8dd9d08e5259d582b"
+    },
+    {
+      "bytes": 1927,
+      "logicalRecord": "root-closeout.json",
+      "sha256": "d6f66c334f27e26e4c8ffe7e055c72bcfc772cc044f57d68e096f86fafeecde0"
+    },
+    {
+      "bytes": 2423,
+      "logicalRecord": "sentinel-job.json",
+      "sha256": "76bcb481a587c0bd071c4f0302b2f4d9dee1b6928a5c5bd1478e25a2cb2c41e4"
+    }
+  ],
+  "schema": 1
+}

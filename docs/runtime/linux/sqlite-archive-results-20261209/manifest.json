@@ -1,0 +1,92 @@
+{
+  "archiveBodyIncluded": false,
+  "files": [
+    {
+      "bytes": 2745,
+      "path": "README.md",
+      "sha256": "5c4a2dd0e391f8269e23ded075a60e9c0c3dd49c4be4235c343e3d3e3b78a4df"
+    },
+    {
+      "bytes": 6742,
+      "path": "canonical-source-references.json",
+      "sha256": "a476fdd3d47612fada95faa6f589d7a099aa4ffaf5900e0f12e0ff8417f15026"
+    },
+    {
+      "bytes": 11432,
+      "path": "capture/members.jsonl",
+      "sha256": "dbd536b791820c9004194b1ef652022ddc48a9c26ff23f3db767eaa255de67ef"
+    },
+    {
+      "bytes": 1737,
+      "path": "capture/notice-text/0000.txt",
+      "sha256": "679b9208e67df09977456d1d2ae4d885b9badf02c47b45a28cf95ee27c14cb18"
+    },
+    {
+      "bytes": 257,
+      "path": "capture/notice-text/0001.txt",
+      "sha256": "66e056b6e8687f32af30d5187611b98b12a8f46f07aaf62f43585f276e8f0ac9"
+    },
+    {
+      "bytes": 5439,
+      "path": "capture/receipt-projection.json",
+      "sha256": "0977d0a3c1416bf5c2040cb3535e4aa59d89ef4456e19d0407821f3d38fd568b"
+    },
+    {
+      "bytes": 3231,
+      "path": "closure.json",
+      "sha256": "6aa26a52494584d8f36f952121d65772ee833e9b4dbe837d364397686edc9eaa"
+    },
+    {
+      "bytes": 2502,
+      "path": "dispatch/authorization-projection.json",
+      "sha256": "52095bc5701056f251922f69da8eb8d7c7b42200d38215a5735ab7cd41e17f05"
+    },
+    {
+      "bytes": 869,
+      "path": "dispatch/outer-intent-projection.json",
+      "sha256": "a1e91ec44d1cdfa4c6cd398da7203d157b8e1ad13cef2d30fa6195f27e7267f7"
+    },
+    {
+      "bytes": 1371,
+      "path": "dispatch/outer-result-projection.json",
+      "sha256": "dfc5b74f00a8bb48df39f892c6fd0960fd499005d3ceed0c55e5acb14276ae14"
+    },
+    {
+      "bytes": 2243,
+      "path": "dispatch/root-closeout-projection.json",
+      "sha256": "74885a7b95d4ba8addedfea7d6f9912b87b38375259bd11146cc802d00311b82"
+    },
+    {
+      "bytes": 521,
+      "path": "dispatch/terminal-projection.json",
+      "sha256": "1656b942cbd54778ed8a0f317dd76c3053d336d8bac07adc01656435f2886af7"
+    },
+    {
+      "bytes": 1433,
+      "path": "inventory-and-notices.json",
+      "sha256": "0b9b6685a2b82af973c343bb48d582cb118219f440ce40be44ea018ac7bd0a5d"
+    },
+    {
+      "bytes": 4404,
+      "path": "ledger-delta.json",
+      "sha256": "83b989ba3a6feeed8c9e9ed57dcfa51b57836dc92cdbf89b4931c69502602dae"
+    },
+    {
+      "bytes": 5673,
+      "path": "private-record-identities.json",
+      "sha256": "cfeb4149e057b3a91b005d89eed7364a35830918f9b7b69c8fdfff96f72fc89e"
+    },
+    {
+      "bytes": 94762,
+      "path": "projection-correspondence.json",
+      "sha256": "ca85d7c452445a6606621c3e0ea023b9da2e2bc99d2c0f60e0f00ce74ac8c902"
+    }
+  ],
+  "payloadBytes": 145361,
+  "payloadFiles": 16,
+  "privateOriginalRecordsExcluded": true,
+  "safeBaseCommit": "070f2dee0d5077ab15c8af65b3c0084bc4237bf4",
+  "schema": 1,
+  "scope": "SQLite saved original result, public-safe text only",
+  "status": "PENDING_INDEPENDENT_RESULT_REVIEW_AND_ROOT_INTAKE"
+}
