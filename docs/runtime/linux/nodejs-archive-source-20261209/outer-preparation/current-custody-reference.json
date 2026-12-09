@@ -1,0 +1,28 @@
+{
+  "canonicalCheckpoint": {
+    "accepted": 237,
+    "authority": {
+      "bytes": 10890,
+      "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+      "gitCommit": "2db52f5ff6862d42e8d82089abd14b350e44bf13",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "unresolved": 29
+  },
+  "explanation": "The canonical HDR authority corroborates this Node profile source-time 237/29. It does not authorize this dispatcher or claim that mutable root HEAD is held.",
+  "newCustodyFromPreparation": 0,
+  "schema": 1,
+  "sourceCountersRelabeled": false,
+  "sourceTime": {
+    "accepted": 237,
+    "immutablePlan": {
+      "bytes": 12269,
+      "gitBlobID": "86f8bebd25141f26eec666a0455289eb573525ea",
+      "gitCommit": "3023121cb119e82b8e883c7d0196e4170ae63afa",
+      "path": "docs/runtime/linux/nodejs-archive-source-20261209/plan.json",
+      "sha256": "c64d70315627479875dbe528455249ffcab21c07bdc066c4a89a2db9927d0bd2"
+    },
+    "unresolved": 29
+  }
+}

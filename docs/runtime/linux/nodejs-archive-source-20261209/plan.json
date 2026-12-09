@@ -1,0 +1,214 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "alreadyAcceptedLocalInputsNotRecounted": [
+    {
+      "declaredSHA512": "f538042ce7830792c4aeb56e65a81c61a0accbb41794187548da40d654e284526683d920789fe88be4e57e6e61444349f42a617f0def05dd70f2394c1e64ff3b",
+      "filename": "remove-unused-openssl-config.patch"
+    },
+    {
+      "declaredSHA512": "6888cacd31c479d4adc219f025bc012f4890d1fdd6a9cc93cc8b3af1bf9211f53eb9d851f621b7f8fe92e94e507358831ab6104b96ff7f8ebfb60e1208a97b47",
+      "filename": "fix-shared-simdutf.patch"
+    },
+    {
+      "declaredSHA512": "c41118cae1f2d0e1ad405e6220b8722b46de2a02641722109d30286a886be39b7d3529c61b04ef42164024e4abbe8a37badd6999f170f7115c64f496e1254890",
+      "filename": "ppc64le-adjust-gcc-toc-flags.patch"
+    },
+    {
+      "declaredSHA512": "c0ae4ca099132c6c166a8dc76a80b95300341e6e252990387ba9e6d905351e40e9626fe76a9a004f7eaafb1525772159ac9bc80c6647bf30f25741188ca25293",
+      "filename": "crates-auditable.patch"
+    },
+    {
+      "declaredSHA512": "0bfd7cded28cd76cd71d6bbe6949244a3694abbaef910a5c4b1616414979f95ea71bc47018b16794081d26321d2e4e4f0a957ed6170fdf319efa424d909c15e8",
+      "filename": "install-no-build.patch"
+    },
+    {
+      "declaredSHA512": "4ad794959735ad46653496e6026e6404356237a5b7c1911a5897dea6c9e1b5989e8506f0dcfc2d237f9d8d15938d6a20c05b018ccef78da043b92755b8911d10",
+      "filename": "v8-riscv-trap-handler.patch"
+    },
+    {
+      "declaredSHA512": "5cf9198a9c391248241aeb681e682d07e47500f30fd41f54970f49acbc096fdc25419f2a07d28bd701d227fd437ad669baa9d80cddf8aa5e69541697cf5b2496",
+      "filename": "v8-no-static-zlib.patch"
+    },
+    {
+      "declaredSHA512": "be11f111280f2f8af99dfdd56d23a5929bc77a19575d6166847ef31af9c1c79f65ba591644e15b95a35ff8dc763486d63b64825be71eb455eb0c90830a0c8092",
+      "filename": "v8-disable-trap-handler-on-riscv-sv39.patch"
+    },
+    {
+      "declaredSHA512": "fb91dfcbc255af41c8a7a7da19f95c8b183b785ab96157940f959a688a36773922596aad789854071c1fa9608f815be8ae8259c58e1763455249038d868530be",
+      "filename": "v8-ppc_vsx-inl.patch"
+    },
+    {
+      "declaredSHA512": "080b511466e3b5132c0ccc8b014af94e7535bdf4ee37a1e8618d955f732c5dd170b5672ebdfdfeae6e19befe9002fd586ff44cbbf8dc5b2ecbbd339749cffa03",
+      "filename": "v8-x86_mm_cvtsi128_si64.patch"
+    },
+    {
+      "declaredSHA512": "452a0ed29a7449cb7b71e40441e8e0109613740333b3ad2449d45b491a51277bd4353d06b117640faa5fd43763cb3a803d4e163b576cc9ad63baa3f3e1e0625e",
+      "filename": "v8-yield-processor.patch"
+    },
+    {
+      "declaredSHA512": "3c10cea0a415d68702d2307112c7d2ac683e1f9b2a6080fa816e8bb7db98240efe8f23b2f360372b8d6c0f050f01df1300629bd66e4d6b9a0ed19d6ea38e680c",
+      "filename": "v8-armhf_fixedtag.patch"
+    },
+    {
+      "declaredSHA512": "3eb297664df47a7ff2e22b73d12889e484f4a0bea27dd79ad3996e1684921e4e5ca06c04fbbdfb3a9e736b125d4233706113304cc78c42c1f72d0cbe686d05f3",
+      "filename": "v8-s390x_mmap.patch"
+    },
+    {
+      "declaredSHA512": "64d27443aea29f2d7a7588e31e1d2721c918f7c55281da7cd0501e92aec17720622f92a4c5921874c115cd9effe5d50fef9c744fb7f10cd251bbed19537bf348",
+      "filename": "v8-maglev-ir-riscv.patch"
+    },
+    {
+      "declaredSHA512": "124b499706553a1f6c5bb1954e67cbe04498a932600e0f27e895235ab4d80b7ff82c27f13cf3cfcafcb214bddfe9fa36b4e65ef8c4efc65d3fea1d6c91f002ae",
+      "filename": "v8-temporal-zoneinfo64-length.patch"
+    },
+    {
+      "declaredSHA512": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+      "filename": "nodejs.pc.in"
+    }
+  ],
+  "aportsRecipeSHA256": "e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf",
+  "aportsRevision": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+  "archiveFilename": "node-v26.13.1.tar.gz",
+  "archiveGitPAXRevisionAssertion": false,
+  "automaticCapExpansion": false,
+  "bounds": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "boundsAreProposedCapsNotMeasuredSizes": true,
+  "cleanup": "Original in-process connection/context cleanup and owned anonymous temporary tar only. No peer process signals or source/cache removal.",
+  "collectorSHA256": "d1c0248f856f34798133d503a12e528a3d7ff2d4974ae5e74e4970e3d1c0cd1b",
+  "completeCorrespondingSource": false,
+  "currentAcceptedAuthority": {
+    "bytes": 10890,
+    "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+    "gitCommit": "400810b1f21e6021be2df85722b42e242cfc5237",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+  },
+  "deviceProbes": 0,
+  "distributionAllowed": false,
+  "excluded": [
+    "Every other archive row or existing npm/pip/llhttp/OpenSSL lane.",
+    "The16 already accepted Node local support inputs; they are bound for scope and are neither requested nor recounted.",
+    "Alternate archive/root/subtree, redirects, retries, cap increases or new compression formats.",
+    "Recipe/source/patch execution, installed runtime changes, tests, package managers, keys/signatures and security reproductions.",
+    "Actual output-path, resource/capacity, process/device/job probes during preparation."
+  ],
+  "expectedArchiveBytes": null,
+  "expectedArchiveSHA256": null,
+  "expectedExpandedBytes": null,
+  "expectedRootDirectory": "node-v26.13.1",
+  "expectedSHA512": "0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d",
+  "failureDisposition": "Preserve the single attempt. No retry, substitution or replay; exact existing output path is never reused. Keep received failure bytes and stdout/stderr.",
+  "fixedParameterizedRecipeInputsNotCollected": 1,
+  "fixedTemplateNameMapping": {
+    "filename": "nodejs.pc.in",
+    "onlyThisTuple": true,
+    "pkgname": "nodejs",
+    "rawToken": "$pkgname.pc.in"
+  },
+  "fixedVersionMapping": {
+    "fixedValue": "26.13.1",
+    "genericEvaluation": false,
+    "occurrences": 2,
+    "rawToken": "https://nodejs.org/dist/v$pkgver/node-v$pkgver.tar.gz",
+    "result": "https://nodejs.org/dist/v26.13.1/node-v26.13.1.tar.gz",
+    "token": "$pkgver"
+  },
+  "formatAndSizeQualification": "Filename hints gzip tar. Actual compressed/expanded sizes, format, root and member/notice counts remain unobserved. A whole Node source archive can be refused by the unchanged8MiB/64MiB or other limits; no fit claim or automatic expansion.",
+  "futureDispatch": "Independent source review and root-only original outer/capacity/authorization are required. This source freeze authorizes no request or test.",
+  "globallyUnresolvedLocalInputsForThisOrigin": 0,
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT",
+      "name": "nodejs",
+      "version": "26.13.1-r1"
+    }
+  ],
+  "ledgerReference": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "licenseClearance": false,
+  "nativeExecutions": 0,
+  "networkRequestsExecuted": 0,
+  "newCustodyRows": 0,
+  "noticeInventoryComplete": false,
+  "originalCustodyLineage": "Original UNIT7: 14 unchanged helper/class definitions and unchanged collect/main control flow. Exact Node package, recipe, whole17 source/checksum and fixed URL/root specialization.",
+  "originalReviewedCollector": {
+    "bytes": 30028,
+    "gitBlobID": "3a51c5ba20d37f49a7fb4347628287435721eacd",
+    "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+    "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+  },
+  "originalSourceAuditReplayed": false,
+  "originalSourceGitRevision": null,
+  "originalSourceVersion": "26.13.1",
+  "outerDirectoryPresenceAtPreparation": "NOT_PROBED",
+  "outputDirectory": "/Users/m1/builds/hanlin-linux-nodejs-archive-ff770f81-r1",
+  "outputDirectoryPresenceAtPreparation": "NOT_PROBED",
+  "owner": "/root/upstream_gate",
+  "packageInstallations": 0,
+  "productAcceptance": false,
+  "proposedOuterDirectory": "/Users/m1/builds/hanlin-linux-nodejs-archive-dispatch-ff770f81",
+  "rawArchivePublishedToGit": false,
+  "rawBuilddirDeclaration": "builddir=\"$srcdir/node-v$pkgver\"",
+  "rawRecipeSourceDeclaration": "source=\"https://nodejs.org/dist/v$pkgver/node-v$pkgver.tar.gz\n\tremove-unused-openssl-config.patch\n\tfix-shared-simdutf.patch\n\tppc64le-adjust-gcc-toc-flags.patch\n\tcrates-auditable.patch\n\tinstall-no-build.patch\n\tv8-riscv-trap-handler.patch\n\tv8-no-static-zlib.patch\n\tv8-disable-trap-handler-on-riscv-sv39.patch\n\tv8-ppc_vsx-inl.patch\n\tv8-x86_mm_cvtsi128_si64.patch\n\tv8-yield-processor.patch\n\tv8-armhf_fixedtag.patch\n\tv8-s390x_mmap.patch\n\tv8-maglev-ir-riscv.patch\n\tv8-temporal-zoneinfo64-length.patch\n\t$pkgname.pc.in\n\t\"",
+  "recipeEvidenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+  "referenceBindingsSHA256": "a7060bf9f117401840bc802796de41368cd9ff79226fbae1343ad18c45931b00",
+  "remainingRecipeInputsNotCollected": 16,
+  "resourceAdmission": "Future root admission only: original96MiB owned plus64MiB free margin; no current capacity or output observation.",
+  "rootOwnsArchivalAndPublication": true,
+  "schema": 1,
+  "securityClearance": false,
+  "signatureVerifications": 0,
+  "sourceBaseCommit": "400810b1f21e6021be2df85722b42e242cfc5237",
+  "sourceCodeExecuted": false,
+  "sourceQualification": [
+    "Select the one remaining non-GitHub gzip declaration under the task exclusions from the closed fixed32 map; no new discovery or availability/size probe.",
+    "Retain exact original API/ref/path/Git-blob/SHA512, installed nodejs 26.13.1-r1/aarch64 and complete17-row source/checksum scope.",
+    "Require the exact pkgname/pkgver/pkgrel assignments and whole initial source declaration. Only two literal pkgver URL substitutions and the exact nodejs.pc.in support-name tuple are bound; no evaluator.",
+    "Bind the original builddir expectation node-v26.13.1; actual archive root remains unobserved.",
+    "One original nodejs.org HTTPS GET only. No redirect, retry, alternate source, subtree download or format expansion.",
+    "Keep all original UNIT7 digest, gzip, physical/logical tar, path/link, storage, notice and deadline gates.",
+    "Reuse the closed saved234 membership plus exact SQLite/Bash/HDR additions for distinctness; no full ledger or237 set reconstruction.",
+    "Do not recount the prior15 support inputs or the separately accepted nodejs.pc.in template.",
+    "Actual body size, format, layout, notices, checksum outcome and source-to-binary correspondence remain unknown."
+  ],
+  "sourceScopePath": "source-scope.json",
+  "sourceScopeSHA256": "a8c6aae392dd6e0353b04282427035b4e011b655835224c0fa0082eb1d2bf78e",
+  "sourceTimeAcceptedRows": 237,
+  "sourceTimeTotalRows": 266,
+  "sourceTimeUnresolvedRows": 29,
+  "state": "FROZEN_SOURCE_PENDING_INDEPENDENT_REVIEW_NO_OPERATION",
+  "staticLocalRecipeInputsNotCollected": 15,
+  "storageDesign": "One at most 8 MiB original response, one anonymous at most 64 MiB expanded tar including all headers/padding, at most 8 MiB member inventory and 4 MiB notice candidates. No member extraction; only exact owned temporary tar is closed/unlinked.",
+  "testsExecuted": 0,
+  "unit": "UNIT7_NODEJS_ORIGINAL_SOURCE",
+  "url": "https://nodejs.org/dist/v26.13.1/node-v26.13.1.tar.gz",
+  "vendorPatchesApplied": false
+}

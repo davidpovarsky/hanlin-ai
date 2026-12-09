@@ -1,0 +1,33 @@
+{
+  "GNU12ExcludedAsAlreadyAcceptedSeparatePatchRows": true,
+  "baseCommit": "400810b1f21e6021be2df85722b42e242cfc5237",
+  "closedMapRows": 32,
+  "closedMapSHA256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571",
+  "excludedOrigins": [
+    "sqlite",
+    "bash",
+    "hdrhistogram-c",
+    "npm",
+    "py3-pip",
+    "llhttp",
+    "openssl"
+  ],
+  "expectedCompressedBytes": null,
+  "expectedExpandedBytes": null,
+  "noAlternateArtifactOrLiveDiscovery": true,
+  "originalDeclaredRoot": "node-v26.13.1",
+  "originalURL": "https://nodejs.org/dist/v26.13.1/node-v26.13.1.tar.gz",
+  "remainingNonGitHubGzipCandidates": [
+    "nodejs"
+  ],
+  "schema": 1,
+  "selectedIdentity": [
+    "nodejs",
+    "node-v26.13.1.tar.gz",
+    "0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d"
+  ],
+  "selectedOrigin": "nodejs",
+  "selectionReason": "Only remaining original non-GitHub gzip candidate under the specified exclusions; the saved recipe gives a fixed root and complete17-row declaration.",
+  "sizeWasNotUsedAsObservedEvidence": true,
+  "transportBehavior": "UNOBSERVED"
+}
