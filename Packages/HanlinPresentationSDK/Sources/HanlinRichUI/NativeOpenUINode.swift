@@ -741,7 +741,7 @@ struct NativeOpenUINode: View {
         else if let value, value != .null { Text(value.displayText).textSelection(.enabled) }
     }
     private func markdown(_ source: String) -> Text {
-        guard configuration.policy == .localPreview else { return Text(.init(source)) }
+        guard configuration.policy == .localPreview || configuration.mediaPolicy == .bundledOnly else { return Text(.init(source)) }
         return Text(Self.previewMarkdown(source))
     }
 
@@ -756,7 +756,22 @@ struct NativeOpenUINode: View {
     @ViewBuilder private func image(url: String, alt: String,
                                    previewIdentifier: String? = nil,
                                    openPreview: (@MainActor (Image) -> Void)? = nil) -> some View {
-        if configuration.policy == .localPreview {
+        if configuration.mediaPolicy == .bundledOnly {
+            // Live restricted input keeps the original commit scope. Media is
+            // supplied by the trusted host, never acquired from a model URL.
+            if let local = configuration.bundledImages[url] {
+                RoundedRectangle(cornerRadius: 12).fill(.secondary.opacity(0.08))
+                    .aspectRatio(16.0 / 9.0, contentMode: .fit)
+                    .overlay { local.resizable().scaledToFit() }
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(verbatim: alt))
+                    .accessibilityAddTraits(.isImage)
+                    .accessibilityIdentifier("hanlin-editorial-photo")
+            } else {
+                Text(alt).foregroundStyle(.secondary).accessibilityLabel(alt)
+            }
+        } else if configuration.policy == .localPreview {
             // No URL is resolved or loaded in preview, including local file URLs.
             Text(alt).foregroundStyle(.secondary).accessibilityLabel(alt)
         } else {

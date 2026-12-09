@@ -12,6 +12,14 @@ public enum OpenUIRendererPolicy: Sendable, Equatable {
     var bridgeValue: String { self == .live ? "live" : "localPreview" }
 }
 
+/// Media acquisition is independent of live input and its original commit ACK.
+/// Restricted hosts use only original bundled web resources and explicitly
+/// supplied native images. Model strings never become native file/network loads.
+public enum OpenUIMediaPolicy: Sendable, Hashable {
+    case inherited
+    case bundledOnly
+}
+
 /// A host may bundle its own versioned upstream library extension and supply
 /// native mappings. These assets are trusted application code, never model output.
 /// Local previews support only bundled SwiftUI mappings and an ephemeral original
@@ -19,6 +27,10 @@ public enum OpenUIRendererPolicy: Sendable, Equatable {
 @MainActor public struct OpenUIRendererConfiguration {
     public let resourceDirectory: URL?
     public let policy: OpenUIRendererPolicy
+    public let mediaPolicy: OpenUIMediaPolicy
+    /// Already-resolved trusted host images, keyed by an exact symbolic identifier.
+    /// A supplied model URL is only a lookup key; no resolver callback is invoked.
+    public let bundledImages: [String: Image]
     /// Receives only canonical continue_conversation. Validate its identity and
     /// update a local preview draft only. A missing callback disables the action.
     public let onPreviewAction: (@MainActor (PresentationAction) async throws -> Void)?
@@ -26,21 +38,31 @@ public enum OpenUIRendererPolicy: Sendable, Equatable {
     public init(resourceDirectory: URL? = OpenUICatalogs.resourceDirectory,
                 policy: OpenUIRendererPolicy = .live,
                 onPreviewAction: (@MainActor (PresentationAction) async throws -> Void)? = nil,
-                nativeComponent: ((OpenUINativeElement, OpenUINativeActions) -> AnyView?)? = nil) {
+                nativeComponent: ((OpenUINativeElement, OpenUINativeActions) -> AnyView?)? = nil,
+                mediaPolicy: OpenUIMediaPolicy = .inherited,
+                bundledImages: [String: Image] = [:]) {
         self.resourceDirectory = resourceDirectory
         self.policy = policy
+        self.mediaPolicy = mediaPolicy
+        self.bundledImages = bundledImages
         self.onPreviewAction = onPreviewAction
         self.nativeComponent = nativeComponent
     }
     public static var bundled: Self { .init(resourceDirectory: OpenUICatalogs.resourceDirectory) }
 
+    var documentPageName: String {
+        mediaPolicy == .bundledOnly ? "index-bundled-media.html" : "index.html"
+    }
+
     var allowsPreviewAction: Bool { policy == .localPreview && onPreviewAction != nil }
 
     func supports(_ target: OpenUIRenderTarget) -> Bool {
-        guard policy == .localPreview else { return true }
-        guard target == .swiftui, nativeComponent == nil,
-              let resourceDirectory, let bundled = OpenUICatalogs.resourceDirectory else { return false }
-        return resourceDirectory.standardizedFileURL == bundled.standardizedFileURL
+        if mediaPolicy == .bundledOnly || policy == .localPreview {
+            guard nativeComponent == nil,
+                  let resourceDirectory, let bundled = OpenUICatalogs.resourceDirectory,
+                  resourceDirectory.standardizedFileURL == bundled.standardizedFileURL else { return false }
+        }
+        return policy != .localPreview || target == .swiftui
     }
 
     func validatePreviewAction(_ action: PresentationAction) throws {

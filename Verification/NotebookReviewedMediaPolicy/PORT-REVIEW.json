@@ -1,0 +1,92 @@
+{
+  "status": "SOURCE_PORT_PREPARED_NATIVE_NOT_RUN",
+  "observedAtUTC": "2026-12-09T01:46:21.592569+00:00",
+  "baseSHA": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a",
+  "originalPolicySHA": "bb2ced27ca7f92c892569045b60ce1fbcdc023c5",
+  "scope": "Eight original media policy paths plus one original SwiftSoup compatibility requirement; no UI-lab ancestry merge",
+  "sourcePatchSHA256": "7bf2753dfaed029e89820eed3355372aea8c1c3a9a469f6e415f62f83cd920f3",
+  "files": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "postimageSHA256": "e2a79259a6ee8c8fcab7462bb5d76f1039d1cc771be4bdb289f509ff65cb760c",
+      "reviewedMainSHA256": "7b47bafaa85df2081e07444b79e685642d99a21f2ec9293bec5411ae39e01c82",
+      "originalPolicySHA256": "9d0355a2ec563850c489d57ceeabbd0d3dab521abe119f2f463f93e563e8d04a"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMarkdownView.swift",
+      "postimageSHA256": "c8678bd5d9be9d5f13f904b02b33a38614797870f2692d9adf7ed212f96d7d95",
+      "reviewedMainSHA256": "56bbdf4fa0a1e723911f0c74f72eca6c1cc582bdd091134ba491af6193aa937e",
+      "originalPolicySHA256": "692e8cb97d5d177de3177e3808fabfd279aae732a6bbcc4ef60702a20a64f6b1"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentView.swift",
+      "postimageSHA256": "ba05fcd4d1c6a5314ef86cb2f9dc4acc2100e9d11ace43e97c99eaf1c2f31d79",
+      "reviewedMainSHA256": "e5b63070c07f031cf75a60d42f3fc4dfb761097247df3fd96390c54a613f5cd6",
+      "originalPolicySHA256": "ba05fcd4d1c6a5314ef86cb2f9dc4acc2100e9d11ace43e97c99eaf1c2f31d79"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift",
+      "postimageSHA256": "d294de7d89abb2b1baac8d4492afd6b3ef85fda0c400cf08a049cec5bc2cb5de",
+      "reviewedMainSHA256": "a70284c95a4ac21d6821a0fa5481be49bd5480aee5cc169e21687c724d06c02c",
+      "originalPolicySHA256": "16f95df9f1c171eb1653b5e2597f235b096082f3bbd4b200af20e73dde3a5f8d"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+      "postimageSHA256": "b9b4564ea4d1e227e88cc82dae0ea1ef15de9cc4b80a8651130539f3cdac5190",
+      "reviewedMainSHA256": "7531e87390a7f4285bc03d3fdbc4e4d5388a7b8d9ef9eca2684515e09f697c5b",
+      "originalPolicySHA256": "9a7fa64b4724fb7470847407c8934dce46ac1b69080ccae729eecc9d46029b50"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIRendererConfiguration.swift",
+      "postimageSHA256": "2aa38a3c541441d8c787c2cc83cacdf9b9db84d6a65276411b4dfcdc9ac12c82",
+      "reviewedMainSHA256": "c01ca60811a277bfc20536fdc021153d1cf62640a9001f487bc496827959e2af",
+      "originalPolicySHA256": "87a0ea150c1e3b538de013537a27584c5c835b25895d103ea3757ecbd8b2b881"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/image-placeholder.svg",
+      "postimageSHA256": "15c4cd020067e2290f1d36171a0a44bf21e2f1938aeb4233af0ec5bdb9ea82c8",
+      "reviewedMainSHA256": null,
+      "originalPolicySHA256": "15c4cd020067e2290f1d36171a0a44bf21e2f1938aeb4233af0ec5bdb9ea82c8"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/index-bundled-media.html",
+      "postimageSHA256": "2251ca801b97e81abc53f59a1e53334e3e74674669b4ea35c65065c5a198bb33",
+      "reviewedMainSHA256": null,
+      "originalPolicySHA256": "2251ca801b97e81abc53f59a1e53334e3e74674669b4ea35c65065c5a198bb33"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift",
+      "postimageSHA256": "731027368e72fa0ddd83f30d6c0b461d9919bccafe6f64f62400cfbf890a097d",
+      "reviewedMainSHA256": "c021b91adfad29a3c98935e1af32cee20c7396079d3a0ccc0056402753402eab",
+      "originalPolicySHA256": "9077fa5a2f8298705d7b48a82c3f4e74ed7106fd85ae4ae2edbeb13fc00008c0"
+    }
+  ],
+  "unchangedContracts": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinAgentActivityCore/Diagnostics/AgentDiagnosticsRedactor.swift",
+      "sha256": "f654280ecdd3e9745c8521fe599236960b34a3e39a1fee3dc63cff5855bd345b",
+      "reviewedMainExact": true,
+      "workingFileMaterialized": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentController.swift",
+      "sha256": "fa04cc8b029ea3e04b67ca82cef656badafdd7faec3d1ac7bdc8ca41bbdf9f9c",
+      "reviewedMainExact": true,
+      "workingFileMaterialized": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinRichDocument.swift",
+      "sha256": "f87b2517ab85409c656d316928cab42adb0ee52481931d67c2890b2678c31347",
+      "reviewedMainExact": true,
+      "workingFileMaterialized": true
+    }
+  ],
+  "tests": {
+    "newMethods": 6,
+    "expectedNewInvocations": 10,
+    "existingTestPrefixUnchanged": true,
+    "applicabilityDelta": "Reviewed Main exposes no bundledPreviewImage callback. Remove only that non-applicable constructor spy/assertion; assert empty exact image map. Preserve all four real live-network positives and actual denied request/socket assertions, all remaining new cases and original tests."
+  },
+  "nativeStatus": "NOT_RUN",
+  "ownerDirection": "Isolated contribution ACK; production consumer-base selection pending original owner response."
+}

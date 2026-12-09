@@ -27,7 +27,7 @@ let package = Package(
         .package(url: "https://github.com/a2ui-project/a2ui",
                  revision: "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"),
         .package(url: "https://github.com/scinfu/SwiftSoup",
-                 revision: "bba848db50462894e7fc0891d018dfecad4ef11e"),
+                 exact: "2.14.4"),
         .package(url: "https://github.com/e-suiss/uim-swift",
                  revision: "c43082ca764fae39e3b4ebae644d93aa23a5070b"),
         .package(url: "https://github.com/phosphor-icons/swift", exact: "2.1.0")

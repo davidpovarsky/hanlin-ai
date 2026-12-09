@@ -107,6 +107,8 @@ public struct OpenUIBlock: View {
                         onRendererLifecycle: onRendererLifecycle,
                         onActionCompleted: onActionCompleted, perform: perform)
                         .id(configuration.resourceDirectory?.standardizedFileURL)
+                        // A restrictive policy must never reuse a permissive loaded page.
+                        .id(configuration.mediaPolicy)
                         .frame(height: target == .react ? max(1, runtime.height) : 1)
                         .opacity(target == .react ? 1 : 0)
                         .accessibilityHidden(target == .swiftui)
@@ -128,7 +130,7 @@ public struct OpenUIBlock: View {
                 }
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("hanlin-openui-\(target.rawValue)-\(part.streamOrder)")
-                .environment(\.openURL, configuration.policy == .localPreview
+                .environment(\.openURL, configuration.policy == .localPreview || configuration.mediaPolicy == .bundledOnly
                     ? OpenURLAction { _ in .discarded } : inheritedOpenURL)
             } else {
                 Text(String(localized: "Preview unavailable", table: "AgentPresentation", bundle: HanlinLocalization.bundle))
@@ -151,6 +153,7 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
     var error: String? { didSet { commitScope?.refresh() } }
     var nativeInput = OpenUINativeInputState()
     @ObservationIgnored weak var webView: WKWebView?
+    @ObservationIgnored var documentPageName = "index.html"
     @ObservationIgnored private var commandTail: Task<Void, Never>?
     @ObservationIgnored private var commandID: UUID?
     @ObservationIgnored private weak var commitScope: OpenUICommitScope?
@@ -269,7 +272,7 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
     func reloadDocument(from directory: URL) -> Bool {
         guard hasDocumentFailure, let webView, directory.isFileURL else { return false }
         hasDocumentFailure = false
-        guard webView.loadFileURL(directory.appending(path: "index.html"), allowingReadAccessTo: directory) != nil else {
+        guard webView.loadFileURL(directory.appending(path: documentPageName), allowingReadAccessTo: directory) != nil else {
             hasDocumentFailure = true
             return false
         }
@@ -394,10 +397,11 @@ private struct OpenUIWebRuntime {
         // any delegate or script message from the old document can return.
         runtime.documentWillLoad()
         runtime.webView = view
+        runtime.documentPageName = self.configuration.documentPageName
         runtime.onRendererLifecycle = onRendererLifecycle
         runtime.attach(commitScope, part: part)
         if let directory = self.configuration.resourceDirectory {
-            view.loadFileURL(directory.appending(path: "index.html"), allowingReadAccessTo: directory)
+            view.loadFileURL(directory.appending(path: self.configuration.documentPageName), allowingReadAccessTo: directory)
         } else { runtime.error = "OpenUI assets are unavailable." }
         return view
     }
@@ -425,6 +429,7 @@ private struct OpenUIWebRuntime {
         var sourcePart: MessageRichPart?
         var sourceState: ObjectIdentifier?
         var sourcePolicy: OpenUIRendererPolicy?
+        var sourceMediaPolicy: OpenUIMediaPolicy?
         var sourceAllowsPreviewAction: Bool?
         var updateSequence = 0
         var pending: [UUID: Task<Void, Never>] = [:]
@@ -456,6 +461,7 @@ private struct OpenUIWebRuntime {
         func update(_ view: WKWebView) {
             guard !invalidated, parent.runtime.webView === view, ready else { return }
             let policyChanged = sourcePolicy != parent.configuration.policy ||
+                sourceMediaPolicy != parent.configuration.mediaPolicy ||
                 sourceAllowsPreviewAction != parent.configuration.allowsPreviewAction
             if sourcePart != parent.part || sourceState != ObjectIdentifier(parent.state) || policyChanged ||
                parent.runtime.rendererGeneration == nil {
@@ -466,6 +472,7 @@ private struct OpenUIWebRuntime {
                 sourcePart = parent.part
                 sourceState = ObjectIdentifier(parent.state)
                 sourcePolicy = parent.configuration.policy
+                sourceMediaPolicy = parent.configuration.mediaPolicy
                 sourceAllowsPreviewAction = parent.configuration.allowsPreviewAction
                 lastInput = nil
                 updateSequence = 0
@@ -740,6 +747,14 @@ private struct OpenUIWebRuntime {
                     }
                 }
                 decisionHandler(.cancel)
+            } else if parent.configuration.mediaPolicy == .bundledOnly {
+                // Permit only the exact original restricted entry point. A file
+                // navigation to the permissive sibling page must not drop CSP.
+                let expected = parent.configuration.resourceDirectory?
+                    .appending(path: parent.configuration.documentPageName).standardizedFileURL
+                let requested = navigationAction.request.url?.standardizedFileURL
+                decisionHandler(navigationAction.targetFrame?.isMainFrame == true &&
+                    requested != nil && requested == expected ? .allow : .cancel)
             } else { decisionHandler(navigationAction.request.url?.isFileURL == true ? .allow : .cancel) }
         }
     }
