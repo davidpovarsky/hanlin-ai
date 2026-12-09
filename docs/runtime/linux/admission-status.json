@@ -1640,6 +1640,32 @@
       "sourceToBinaryEquivalenceAccepted": false,
       "status": "OFFICIAL_BUILD_AND_PUBLICATION_BOUND"
     },
+    "opensslArchiveSourceQualified": {
+      "G0Approved": false,
+      "G1Approved": false,
+      "G6Approved": false,
+      "actualExecuted": false,
+      "authorizationPending": true,
+      "boundOuterSourceSHA256": "383159fb1f1a167f4c8bff340ecc7ac19ddeae19fe5628765a948479bb57c311",
+      "distributionAllowed": false,
+      "fixedLiteralVersionSubstitutions": 2,
+      "fixedRequests": 1,
+      "historicalSourceCustody": 234,
+      "newCustodyRows": 0,
+      "noticeCompletenessAccepted": false,
+      "observedAtUTC": "2026-12-09T08:02:12.369452+00:00",
+      "originalHelperDefinitionsUnchanged": 14,
+      "priorAuxvPatchExcludedAndNotRecounted": true,
+      "referencedCustodyUnchanged": 235,
+      "rootIntake": "docs/runtime/linux/openssl-archive-source-20261209/root-intake.json",
+      "sourceCommit": "c1137cb81dfab203834797eefcb6953ef8f885f3",
+      "sourceFiles": 11,
+      "sourceManifestSHA256": "cd41165893e4db756641596779c5e6ca8a82c46b5040c55cb5bfec26a751fad5",
+      "sourceOnly": true,
+      "sourceReviewSHA256": "2089beb495701a32a585f6668df726dd0883cc3c691ca01b082daa7ba049ffa6",
+      "unresolvedUnchanged": 31,
+      "wholeChecksumRows": 2
+    },
     "ordinaryCompatibility0804": {
       "attempts": [
         {
@@ -2864,7 +2890,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T07:58:39.239290+00:00",
+  "observedAtUTC": "2026-12-09T08:02:12.369452+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,

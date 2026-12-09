@@ -1,0 +1,94 @@
+{
+  "acceptedRowsAdded": 0,
+  "boundOuter": {
+    "bytes": 4508,
+    "privateLogicalPath": "private/dispatch.py",
+    "sha256": "383159fb1f1a167f4c8bff340ecc7ac19ddeae19fe5628765a948479bb57c311"
+  },
+  "currentRootCustodyRecomputedOrRelabeled": false,
+  "executionStatus": "NOT_RUN",
+  "historicalSourceAcceptedRows": 234,
+  "independentSourceReview": {
+    "actualCollectionAuthorized": false,
+    "bytes": 27273,
+    "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+    "logicalName": "openssl-archive-source-review.json",
+    "manifest": {
+      "bytes": 460,
+      "sha256": "5e1f1ad61e0e58ea78d0a04c33e0e1c4e45c8c92a583c1f49abf7dd5d2f6ed77"
+    },
+    "sha256": "2089beb495701a32a585f6668df726dd0883cc3c691ca01b082daa7ba049ffa6"
+  },
+  "opensslBoundary": {
+    "allSourceAndNoticeObligationsEstablished": false,
+    "alreadyAcceptedAuxvPatchNotRecounted": true,
+    "alreadyAcceptedLocalInputs": 1,
+    "expectedArchiveRootObserved": false,
+    "fixedVersionTokensOnly": true,
+    "wholeChecksumRows": 2
+  },
+  "originalControlsPreserved": true,
+  "originalOuter": {
+    "bytes": 4355,
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/dispatch/dispatch.py",
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "pathBindingScope": "Exact source-owned repository and plan-declared fresh output/outer paths are held in private bindings. They were not probed or created. The source delta uses one absolute fixed operand in the original Path join expression.",
+  "preparedAtUTC": "2026-12-09T07:58:57.536898+00:00",
+  "rootOwnsFutureAdmissionDispatchAndPublication": true,
+  "schema": 1,
+  "sourceBaseCommit": "4b5614b3d3a7015f2fbc387bcc2dd26220d3af72",
+  "sourceCommit": "c1137cb81dfab203834797eefcb6953ef8f885f3",
+  "sourceHistory": {
+    "existing234MembershipRetainedByReference": true,
+    "metadataAuthorPrewriteGuardStopRetainedPrivately": true,
+    "originalFrozenSource": "c1137cb81dfab203834797eefcb6953ef8f885f3",
+    "originalOperationReplayed": false,
+    "otherProfilesFirstOutcomesRemainSeparate": true,
+    "sourceQualificationOnly": true
+  },
+  "sourceReferences": {
+    "collect_openssl_source.py": {
+      "bytes": 30967,
+      "gitBlobID": "8cc6ebfa616157312ba6d79e5331de76f5aad2e0",
+      "logicalPath": "docs/runtime/linux/openssl-archive-source-20261209/collect_openssl_source.py",
+      "sha256": "a0fa30630324899c34903aeeb0e18a8030bfcf03021399efca4d76cd19256f3e"
+    },
+    "collector-delta.patch": {
+      "bytes": 13783,
+      "gitBlobID": "8e7ec0fd80373fcca514629a38322f68494395d0",
+      "logicalPath": "docs/runtime/linux/openssl-archive-source-20261209/collector-delta.patch",
+      "sha256": "747fac63d037bdadacbe363b22051a57155a931e86e06872dbcc112292630ca7"
+    },
+    "manifest.json": {
+      "bytes": 1807,
+      "gitBlobID": "c21a06ae0b92345ee86d9be0b1236b09cbf4b189",
+      "logicalPath": "docs/runtime/linux/openssl-archive-source-20261209/manifest.json",
+      "sha256": "cd41165893e4db756641596779c5e6ca8a82c46b5040c55cb5bfec26a751fad5"
+    },
+    "plan.json": {
+      "bytes": 7566,
+      "gitBlobID": "98fc99b77ee5830f7429bb3717c2d9ee5fdb232c",
+      "logicalPath": "docs/runtime/linux/openssl-archive-source-20261209/plan.json",
+      "sha256": "732aa6ef89115f16bef4eb61bc8931891655674d440cb2240524dc8549cf55d2"
+    }
+  },
+  "state": "BOUND_SOURCE_PREPARATION_ONLY_ROOT_AUTHORIZATION_REQUIRED",
+  "storagePlan": {
+    "additionalFreeMarginBytes": 67108864,
+    "futureRootAdmissionTotalBytes": 167772160,
+    "liveCapacityObserved": false,
+    "maximumOwnedBytes": 100663296
+  },
+  "timeBoundsSeconds": {
+    "collectorCloseoutReserve": 30,
+    "collectorWork": 570,
+    "killGrace": 5,
+    "outerWait": 600,
+    "request": 120,
+    "requiredExternalSentinelTimeout": 660,
+    "terminationGrace": 10
+  },
+  "unit": "UNIT7_OPENSSL_ORIGINAL_SOURCE"
+}
