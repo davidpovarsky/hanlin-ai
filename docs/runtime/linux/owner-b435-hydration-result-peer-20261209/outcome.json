@@ -1,0 +1,544 @@
+{
+  "commandQualification": {
+    "allExpectedExitCodesMatched": true,
+    "branchOriginAllowedCleanStateAndFixedHeadMatched": true,
+    "expectedOneExitCount": 7,
+    "explicitFetchCount": 1,
+    "forbiddenExit128AcceptedAsExclusion": false,
+    "targetInitiallyMissingThenCommitPresent": true,
+    "timeoutsCount": 0,
+    "twoFixedBatchCheckInputsVerified": true,
+    "zeroExitCount": 14
+  },
+  "commands": [
+    {
+      "durationSecondsOriginalLexeme": "0.017957708000000003",
+      "exit": 0,
+      "label": "root-anchor-before",
+      "recordIdentity": {
+        "bytes": 805,
+        "sha256": "599e0052e3a22721b71c27532e9bb63de77d1bffec463aab00cc6225f79b3eba"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 123,
+        "sha256": "2e5dfa5f54b1da0906050c85eadb112339d2f2cd58c23faec01bd8262e2680dd"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.342983",
+      "exit": 0,
+      "label": "root-status-before",
+      "recordIdentity": {
+        "bytes": 651,
+        "sha256": "f044270196c0c3efc35d40bfb3eaad40885d8413a532bd28ce3daf92f1e576a4"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 16,
+        "sha256": "486d71421a7dc9fbb6539510c36e93e9ad3492c2796e0eaf90ce59040b740115"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.01021175000000002",
+      "exit": 0,
+      "label": "root-branch-before",
+      "recordIdentity": {
+        "bytes": 665,
+        "sha256": "f192520ea05142bd3cc822cd305840fb98edd7f7b2aa0cfc396eb0df6bafed61"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 41,
+        "sha256": "3b6deee93ddc6d06234f2c1f2610a43c409ed09837851c433365ed19c3be8907"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.01062941700000003",
+      "exit": 0,
+      "label": "origin-before",
+      "recordIdentity": {
+        "bytes": 662,
+        "sha256": "a3183336c068111d55566f236bfdf32c205b10522a55fcefd1e859bceedf57af"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 47,
+        "sha256": "8ab3e6108d36a2e97f97c9088ca996b1ba0e7002cf429afd01e633f8f9e6545e"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.02486170900000001",
+      "exit": 1,
+      "label": "root-forbidden-before-0",
+      "recordIdentity": {
+        "bytes": 773,
+        "sha256": "36796050a1affd0f673a378a5277b45cf455a4f8812c94a365cb481f0c387c68"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.011362874999999995",
+      "exit": 1,
+      "label": "root-forbidden-before-1",
+      "recordIdentity": {
+        "bytes": 774,
+        "sha256": "89930c5cc7cc8f02eccde999ea5ceb61787e5eed22bdcedd5863d3789ed0df40"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.009907",
+      "exit": 1,
+      "label": "owned-observation-ref-before",
+      "recordIdentity": {
+        "bytes": 752,
+        "sha256": "270d2d3e462e03747193a549810a64e47cc53b54131cc25815a5d9020f9a4b3c"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.009716000000000002",
+      "exit": 0,
+      "label": "target-object-before",
+      "recordIdentity": {
+        "bytes": 838,
+        "sha256": "58f3a5990c47f80a43fc31977685945cb94bcefc7b5955baec4ec0decf8eb1be"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 49,
+        "sha256": "2a8dcaf12a224e1cdcfbc5da41400b2f4df7d6eed43c9be7bcb533b80b7a206b"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "1.218862625",
+      "exit": 0,
+      "label": "one-exact-fetch",
+      "recordIdentity": {
+        "bytes": 799,
+        "sha256": "b500614f214cf12d3d77a6a49e80b163fee449067a027d700b5d79cf930bdf84"
+      },
+      "stderrIdentity": {
+        "bytes": 178,
+        "sha256": "9bb0e69b0b0d3ffe095ce574439663570e6d7214ae99efb9553a55b878d186e3"
+      },
+      "stdoutIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 120
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.010043208000000137",
+      "exit": 0,
+      "label": "target-object-after",
+      "recordIdentity": {
+        "bytes": 835,
+        "sha256": "3b77d0f8dcbba4c4a9950f24bac10db38ef7d3414ee5bd581d8d0d6486be4a37"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 52,
+        "sha256": "d0d0d53ceb6facfb90dae97f6841262b3c0dad28e7514d04ed11c1c45040bfab"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.00918537499999994",
+      "exit": 0,
+      "label": "owned-observation-ref-after",
+      "recordIdentity": {
+        "bytes": 748,
+        "sha256": "f4b78994d3f50a2c1f0b75312e0f51661f2270a4bbc13cef6822e0e6434d0f51"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 41,
+        "sha256": "8fc0169e6e2d968b9a1fb6ca23bb2d3cdf8c913b5355629edf7e29af85478487"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.01630020799999987",
+      "exit": 0,
+      "label": "qualified-anchor-is-ancestor",
+      "recordIdentity": {
+        "bytes": 783,
+        "sha256": "231c916a71ecaa92dac6346b925c2d9605cdc8fdaeed2d6036c33e69c7991b71"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.010845082999999978",
+      "exit": 0,
+      "label": "qualified-host-after",
+      "recordIdentity": {
+        "bytes": 739,
+        "sha256": "4850e8a36d1638259c7ba8acf3a1786a5f9f22a14ee425233ef0f17d0298b241"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 41,
+        "sha256": "81c2f1c181352208f800b37e2904bfb813ee84bb85ae36e5cf17e84656f05230"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.012567374999999936",
+      "exit": 0,
+      "label": "exact-qualified-owner-delta",
+      "recordIdentity": {
+        "bytes": 821,
+        "sha256": "6cb314f445660a395cfea7dc4969aa78000e2a8aba006bb5b6e3f77c11a13a42"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 70070,
+        "sha256": "fc7aaca37995317cf6285b817b45985670f00ec9d476b975de198c0e47c140e9"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.010989333000000157",
+      "exit": 0,
+      "label": "exact-qualified-commit-chain",
+      "recordIdentity": {
+        "bytes": 794,
+        "sha256": "52b2d0f1c5e53e77ae1eab3745d6cffc0b1581c8e6dad21a7edeeafb4a86d51d"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 246,
+        "sha256": "df206c18a33e56ea58333350d8584bde5bab7575a18bfa94627a8060e5df6096"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.010519041999999867",
+      "exit": 1,
+      "label": "target-forbidden-after-0",
+      "recordIdentity": {
+        "bytes": 776,
+        "sha256": "4d11a3777d31de9039ec6d0d0f7d99cf30741714ec94570bad48afc00bd0344f"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.010662625000000148",
+      "exit": 1,
+      "label": "target-forbidden-after-1",
+      "recordIdentity": {
+        "bytes": 776,
+        "sha256": "79c9da223c66e3e3942a273404088f6f73d371f6c74732cdf3675f856e2545fd"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.009613666999999992",
+      "exit": 0,
+      "label": "root-head-after",
+      "recordIdentity": {
+        "bytes": 653,
+        "sha256": "a0eaebe52b2f03668477cb0c9d7daa5c887d76c1aa51bc2694c4da82e938f069"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 41,
+        "sha256": "56caecc476ddec4c3eb781f32e7c7b255e8a1e1b9d5fdb472d9e580986dda7b5"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.175146209",
+      "exit": 0,
+      "label": "root-status-after",
+      "recordIdentity": {
+        "bytes": 652,
+        "sha256": "32db919ac17b9ad147d58b9aee0d1c9e354077dffb4b6dc7d76d92996699174f"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 16,
+        "sha256": "486d71421a7dc9fbb6539510c36e93e9ad3492c2796e0eaf90ce59040b740115"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.014000958000000008",
+      "exit": 1,
+      "label": "root-forbidden-after-0",
+      "recordIdentity": {
+        "bytes": 772,
+        "sha256": "4e35652bcd3c3e720661a323cf5fa8bf26c65b2139b215712edd2f3ebb11dabd"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    },
+    {
+      "durationSecondsOriginalLexeme": "0.014865292000000085",
+      "exit": 1,
+      "label": "root-forbidden-after-1",
+      "recordIdentity": {
+        "bytes": 772,
+        "sha256": "5e893c27a22485a57c88488fcc05c6f1850881e28ae44a492ea0c949c2bfbb7a"
+      },
+      "stderrIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdoutIdentity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timedOut": false,
+      "timeoutSeconds": 15
+    }
+  ],
+  "deadline": {
+    "captureCapsArePostCaptureChecksNotQuotas": true,
+    "commandWindowSeconds": 240,
+    "externalSentinelSeconds": 300,
+    "fetchTimeoutSeconds": 120,
+    "sharedWindowIsNotKernelWallOrFilesystemQuota": true,
+    "timeoutDrainSeconds": 5
+  },
+  "hydration": {
+    "dispatcherNaturalReturncodeReportedByRoot": 0,
+    "entireQualifiedHostTreeVerified": true,
+    "exactQualifiedOwnerDeltaVerified": true,
+    "exactTarget": "b4354d2c83b76fed97a19efa87c17ba8f085686b",
+    "exactThreeCommitChainVerified": true,
+    "fetchCommandEntryAttempts": 1,
+    "fetchSuccessful": true,
+    "finishedUTC": "2026-12-09T16:40:58.658861+00:00",
+    "ownerDeltaBytes": 70070,
+    "ownerDeltaPaths": 305,
+    "ownerDeltaSHA256": "fc7aaca37995317cf6285b817b45985670f00ec9d476b975de198c0e47c140e9",
+    "planSHA256": "ab60aabc313774cb5c5550a065059923bdc114220d9128f08d35f6f2bb7251b3",
+    "qualifiedAnchorAncestryVerified": true,
+    "qualifiedBefore": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+    "qualifiedTargetHostTree": "c07742de92c4f8528e10b9c34aeb75ccb844c6dc",
+    "recordedCommands": 21,
+    "recordedFetchCommands": 1,
+    "rootAndTargetForbiddenAncestorExclusionsVerified": true,
+    "rootHead": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "rootHeadAndWorktreeUnchanged": true,
+    "savedStatusIsExactPinnedTargetNotLatestRefClaim": true,
+    "sourceSHA256": "6262d364bf512a3d2031b9d672d9de99808dc852f035021c8182e9b95f8e5e73",
+    "startedUTC": "2026-12-09T16:40:56.686942+00:00",
+    "status": "EXACT_QUALIFIED_AUTHORITY_HYDRATED"
+  },
+  "identityBindings": {
+    "authorizationIdentity": {
+      "bytes": 2296,
+      "sha256": "962c79df2abe618f6f467bcce133dd772c05e8d1dadea27adf1310c35ab6ec62"
+    },
+    "closedSourcePeer": {
+      "bytes": 11693,
+      "sha256": "b84b44f62f2374970cb6462e823e93513ed0237ba7cf33f170224ffc4af56e07"
+    },
+    "planIdentity": {
+      "bytes": 5888,
+      "sha256": "ab60aabc313774cb5c5550a065059923bdc114220d9128f08d35f6f2bb7251b3"
+    },
+    "sourceIdentity": {
+      "bytes": 9538,
+      "sha256": "6262d364bf512a3d2031b9d672d9de99808dc852f035021c8182e9b95f8e5e73"
+    },
+    "terminalIdentity": {
+      "bytes": 1600,
+      "sha256": "d62937640d895c65882caa063152c19c464905a3a271fd77c436d7fad22e3ff8"
+    }
+  },
+  "qualifiedDelta": {
+    "exactRawDiffAndThreeCommitChainMatched": true,
+    "ownerPathBodiesPublished": false,
+    "pathCount": 305,
+    "rawIdentity": {
+      "bytes": 70070,
+      "sha256": "fc7aaca37995317cf6285b817b45985670f00ec9d476b975de198c0e47c140e9"
+    },
+    "statusCounts": {
+      "A": 290,
+      "M": 15
+    },
+    "threeCommitParentChain": [
+      [
+        "b4354d2c83b76fed97a19efa87c17ba8f085686b",
+        "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe"
+      ],
+      [
+        "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+        "5f83c6f1cc77d8d36cfe27f1d24f7572b1d5c009"
+      ],
+      [
+        "5f83c6f1cc77d8d36cfe27f1d24f7572b1d5c009",
+        "c45647429f16ad77da8a307c3bd3cd4af4678040"
+      ]
+    ]
+  },
+  "recordedCloseout": {
+    "allRecordedCommandsEndedNormallyWithoutTimeout": true,
+    "closedUTC": "2026-12-09T16:41:49.651731+00:00",
+    "closureScope": "Normal communicate completion reaped the recorded direct children only. No descendant, service or whole-host clearance is established.",
+    "firstFailure": null,
+    "noIndependentPhysicalAbsenceCheck": true,
+    "normalCommunicateReapedRecordedDirectChildren": true,
+    "pidOrWholeHostAbsenceObserved": false,
+    "status": "ROOT_CLOSED_ONE_EXACT_ORIGINAL_GIT_HYDRATION"
+  },
+  "resourceLimit": {
+    "currentOrFutureAdmissionClaim": false,
+    "forecastReleaseStatusReportedByRoot": "RELEASED",
+    "forecastReleaseTimeReportedByRoot": "2026-12-09 16:42 UTC",
+    "forecastsAreNotHardQuotas": true,
+    "historicalAdmissionRewrittenOrReservesRelabeled": false,
+    "historicalAuthorizationIdentity": {
+      "bytes": 2296,
+      "sha256": "962c79df2abe618f6f467bcce133dd772c05e8d1dadea27adf1310c35ab6ec62"
+    },
+    "historicalAuthorizationStatus": "AUTHORIZED_FOR_ONE_ORIGINAL_GIT_HYDRATION",
+    "laterCoordinationInformationAttribution": "PARENT_ROOT_REPORTED_AFTER_THE_OPERATION",
+    "laterOwnerClaimPredatedOperation": true,
+    "ownerInventoryCompletenessOrAtomicityEstablished": false,
+    "releaseIndependentlyObservedByReviewer": false,
+    "resourceFitQualifiedByThisPeer": false
+  },
+  "reviewDisposition": "SAVED_GIT_RESULT_CONSISTENT_WITH_EXPLICIT_LATE_COORDINATION_LIMITATION",
+  "schema": 1,
+  "scope": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "allOriginalAuditGuardsStillRequired": true,
+    "noCheckoutMergePush": true,
+    "noRemainingPublicationGuardBypassed": true,
+    "noRetry": true,
+    "ownerChangesCheckedOutOrIntegrated": false,
+    "productOrRuntimeAcceptanceAdded": false,
+    "publicationAuditStillRequired": true,
+    "publicationExecuted": false,
+    "reviewerGitNetworkResourceProcessDeviceTestOrArchiveActions": 0,
+    "rootOwnsSafeIntakePublicationAndAnyFurtherOperation": true,
+    "sourceCustodyAdded": 0,
+    "sourceTimeAcceptedRows": 237,
+    "sourceTimeUnresolvedRows": 29
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "currentCustodyAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+  "currentCustodyAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+  "custodyAccepted": 237,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "exactPrefixBlobIntakeOnly": true,
+  "existing1935Selector39CIInputsAndFiveProductScopesUnchangedByThisIntake": true,
+  "files": [
+    {
+      "bytes": 418,
+      "origin": {
+        "commit": "d947960d05733154788ce8109f44655e9de34b82",
+        "gitBlobID": "0d7caf1d743756b87900ce7808467e14eeaedef5"
+      },
+      "path": "docs/runtime/linux/owner-b435-hydration-result-peer-20261209/manifest.json",
+      "sha256": "492ec3925548e2a4b9b46657e8d6746e5b30a3c574c31aca84c36d6ff6ba5631"
+    },
+    {
+      "bytes": 18263,
+      "origin": {
+        "commit": "d947960d05733154788ce8109f44655e9de34b82",
+        "gitBlobID": "7feedd988062ec1ca77d5cf149f7238ac4c10b67"
+      },
+      "path": "docs/runtime/linux/owner-b435-hydration-result-peer-20261209/outcome.json",
+      "sha256": "43b4a54ed1d674df5a9f5d411e58a40b1a576f980effa7b4abc8307608c5e1f6"
+    },
+    {
+      "bytes": 7397,
+      "origin": {
+        "commit": "d947960d05733154788ce8109f44655e9de34b82",
+        "gitBlobID": "70dda7f40298201b79715936cdc125c0a8a9a622"
+      },
+      "path": "docs/runtime/linux/owner-b435-hydration-result-peer-20261209/owner-b435-hydration-result-review.json",
+      "sha256": "b5ac948db06919148049e8b1ace2399fbfa09cc8e3ee5f3814e1d0269e054b77"
+    }
+  ],
+  "freshNetworkDeviceProcessOrArchiveBodyRequests": 0,
+  "full237SetReconstructed": false,
+  "fullAncestorIntake": false,
+  "historicalLabelsUnmodified": true,
+  "independentPeerSHA256": "b5ac948db06919148049e8b1ace2399fbfa09cc8e3ee5f3814e1d0269e054b77",
+  "independentReviewFiles": 1,
+  "independentReviewIncludedInSourceFiles": true,
+  "newCustodyRows": 0,
+  "originalOperationsOrTestsReplayed": false,
+  "parentRootCommit": "bedc5e7032896eeccbcc43347d81495c9941a29b",
+  "payloadBytes": 26078,
+  "payloadFiles": 3,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T17:18:38.469543+00:00",
+  "reviewFindings": [],
+  "rootCanonicalAdmissionStatusUnchanged": true,
+  "rootReadSafeResultAndIndependentPeerComplete": true,
+  "savedOutcome": {
+    "comprehensiveOrAtomicCapacityClaim": false,
+    "expectedNegativeOne": 7,
+    "explicitFetches": 1,
+    "fetchDurationOriginalLexeme": "1.218862625",
+    "lateOwnerCoordinationLimitation": true,
+    "normalZero": 14,
+    "outcome": "EXACT_QUALIFIED_AUTHORITY_HYDRATED",
+    "physicalPIDAbsenceClaim": false,
+    "recordedCommands": 21
+  },
+  "schema": 1,
+  "sourceCommit": "d947960d05733154788ce8109f44655e9de34b82",
+  "sourceDirectParent": "6d133a4a31109dbc8c38a442718dc8ddd51fd80c",
+  "sourceFiles": 3,
+  "status": "ONE_ORIGINAL_B435_HYDRATION_RESULT_PEER_RETAINED_WITH_LATE_COORDINATION_LIMITATION",
+  "unresolved": 29
+}
