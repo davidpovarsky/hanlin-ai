@@ -1,0 +1,548 @@
+{
+  "schema": "INDEPENDENT_HANLIN_SDK_B4C_ALIGNMENT_SOURCE_CHECKS01",
+  "status": "PASS_SOURCE_AND_RETAINED_EVIDENCE_ONLY",
+  "utc": "2026-12-09T06:51:33.849786+00:00",
+  "reviewer": "/root/shortcuts_source",
+  "scope": "Static bytes/AST/raw evidence and read-only fixed Git object/index comparison. No original generator/test function imported or executed.",
+  "sourceRoot": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/hanlin-shortcuts-sdk-b4c-alignment-source01",
+  "sourceManifestSHA256": "081bb2611c633025e722348a35b27e142d0ae17279b59c67970fa5383a0c62fa",
+  "verifiedPayloadCount": 59,
+  "verifiedPayloadBytes": 1668450,
+  "exactMembership": true,
+  "base": "b4f82c2e981882056aa0c1df8a41323673d33480",
+  "parent": "41f0a8c45c9256f29550197670ad12e991b9827d",
+  "baseOriginalCount": 25,
+  "baseOriginalProofs": [
+    {
+      "path": "Package.swift",
+      "gitBlob": "dc366432493d261f81fec5e35cfabc90b06b2615",
+      "gitMode": "100644",
+      "baseSHA256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69",
+      "currentSHA256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "gitBlob": "3bdd597cac9c1d89feecdaa4f83a30bec9eae058",
+      "gitMode": "100644",
+      "baseSHA256": "d1ee5f751bd85aeb074d11c066bd767d56a5bbfbef57f1944042d458927199ce",
+      "currentSHA256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/SDK/miniapps_shortcuts.json",
+      "gitBlob": "4a43f6ea522d4db9ce39f48a747df8b8f314553f",
+      "gitMode": "100644",
+      "baseSHA256": "038e3e4099c94cd6fa6dcd6c467afa24233f6aa40da6e4762b8f2c5309c110d2",
+      "currentSHA256": "59460017c89db899898aec4fd58bd2e155cd54c41cf6634c3c2e12ad6edab300",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/SDK/update_project.py",
+      "gitBlob": "0a920bd9d3a11027db7566a9d2456c450f970cc7",
+      "gitMode": "100644",
+      "baseSHA256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+      "currentSHA256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/SDK/tests/test_shortcuts_sdk_host.py",
+      "gitBlob": "e7f4948eddd49dad4b507735e1ac9ea7fde47006",
+      "gitMode": "100644",
+      "baseSHA256": "52b0c61b58c9d03363821a34caa29f2c5b9a945f99c4a762cd7a62573dfb18db",
+      "currentSHA256": "52b0c61b58c9d03363821a34caa29f2c5b9a945f99c4a762cd7a62573dfb18db",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "gitBlob": "8cf7524183075b34a82b4fd64fdf59d989474a53",
+      "gitMode": "100644",
+      "baseSHA256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "currentSHA256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "gitBlob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+      "gitMode": "100644",
+      "baseSHA256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "currentSHA256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "HanlinMiniAppsApp/Info.plist",
+      "gitBlob": "9848c27081d2125812637da26fd585bb0dd68872",
+      "gitMode": "100644",
+      "baseSHA256": "c5b224586798e10740561a18ed312ad1f4296f9b693db761bb69b64357a8f634",
+      "currentSHA256": "c5b224586798e10740561a18ed312ad1f4296f9b693db761bb69b64357a8f634",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniApps.entitlements",
+      "gitBlob": "a242e2d4ef1639de4544e5dcc383e2e1e2b941b6",
+      "gitMode": "100644",
+      "baseSHA256": "3b41191835437afb791dd7d9bfc9287e2051c059ef8c2c368377e8063f31292e",
+      "currentSHA256": "3b41191835437afb791dd7d9bfc9287e2051c059ef8c2c368377e8063f31292e",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/Devices.swift",
+      "gitBlob": "0aab921aae17a1114c1ce0580afc24cfa9da4dea",
+      "gitMode": "100644",
+      "baseSHA256": "01d4eb0e894d0d27d7ebccfb0feaf8a338bf04d6e181fc2b1677ad1268a7e77c",
+      "currentSHA256": "01d4eb0e894d0d27d7ebccfb0feaf8a338bf04d6e181fc2b1677ad1268a7e77c",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/Diagnostics.swift",
+      "gitBlob": "1d20fda04d3596b18c25be45f8069b10683cc21b",
+      "gitMode": "100644",
+      "baseSHA256": "75ab859fbac405174c77819a2d3f4b28051bad1920b95b5e5f7ccee349dcaca1",
+      "currentSHA256": "75ab859fbac405174c77819a2d3f4b28051bad1920b95b5e5f7ccee349dcaca1",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/HostBindings.swift",
+      "gitBlob": "25025c00e20403f24e8d0545288a55b9f120735d",
+      "gitMode": "100644",
+      "baseSHA256": "c7e97a487dbdfa57d93b01497dfdf13b9714e700bdbd9076f1e145e8a1678dc7",
+      "currentSHA256": "c7e97a487dbdfa57d93b01497dfdf13b9714e700bdbd9076f1e145e8a1678dc7",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/NativeData.swift",
+      "gitBlob": "fefc7fc2c7cd539f70d5710d8d8d46c83e1c2c76",
+      "gitMode": "100644",
+      "baseSHA256": "fc523611d9f3bea13248f7b667a557653bfd63da991c79b84fc7c621ac0a372b",
+      "currentSHA256": "fc523611d9f3bea13248f7b667a557653bfd63da991c79b84fc7c621ac0a372b",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/Pickers.swift",
+      "gitBlob": "392e008bef59b2b0916a7bac276724ea278c63dc",
+      "gitMode": "100644",
+      "baseSHA256": "9a0d16a718423b378c70c015eb900b5fe18c57e328e27c26331565e07468f71b",
+      "currentSHA256": "9a0d16a718423b378c70c015eb900b5fe18c57e328e27c26331565e07468f71b",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/Spotlight.swift",
+      "gitBlob": "b615aa027c35f19877b67538a5359dadfd768a5c",
+      "gitMode": "100644",
+      "baseSHA256": "a680792ed1c96f57dd89a5395b21daa2de3a1532de0a44066dd09f8078cbd712",
+      "currentSHA256": "a680792ed1c96f57dd89a5395b21daa2de3a1532de0a44066dd09f8078cbd712",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "gitBlob": "0710bf9759e54e93475b540cc1c6ed64ae6caa5a",
+      "gitMode": "100644",
+      "baseSHA256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+      "currentSHA256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Package.resolved",
+      "gitBlob": "2b7ba99b77a93905bd2cee70069cb5a7dcfcbc57",
+      "gitMode": "100644",
+      "baseSHA256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+      "currentSHA256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "Packages/HanlinCoreAI/Package.resolved",
+      "gitBlob": "56d332f0f4071ff55f76b78610bfe43218b40b6d",
+      "gitMode": "100644",
+      "baseSHA256": "466113493d4f055c20236309c83b8d674465c3a3cd983c182cf0444a9fab689e",
+      "currentSHA256": "466113493d4f055c20236309c83b8d674465c3a3cd983c182cf0444a9fab689e",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "Packages/HanlinParityMiniApp/Package.resolved",
+      "gitBlob": "bf8f3827c1308d7b8897c6111d9476cfe8ccbdeb",
+      "gitMode": "100644",
+      "baseSHA256": "12bab0ef874ee4bc8a1ca62b982a912be3c6b70077ff4eb13cc9e8e9c294f711",
+      "currentSHA256": "12bab0ef874ee4bc8a1ca62b982a912be3c6b70077ff4eb13cc9e8e9c294f711",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.resolved",
+      "gitBlob": "09c0181f5a6df0c2d1b21237c717bfae8f60cca5",
+      "gitMode": "100644",
+      "baseSHA256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+      "currentSHA256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "Packages/HanlinSefariaMiniApp/Package.resolved",
+      "gitBlob": "59ada2a91cb24a8dad9b8e204a4a94f235db82aa",
+      "gitMode": "100644",
+      "baseSHA256": "826482079b436a8eb7fd2cbabe1f47976f1fb049e7461fe2da2a6dfbb0f0c643",
+      "currentSHA256": "826482079b436a8eb7fd2cbabe1f47976f1fb049e7461fe2da2a6dfbb0f0c643",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "Packages/HanlinSkillFormat/Package.resolved",
+      "gitBlob": "304293712b3e38387fd47f9543c21039c4eb8d29",
+      "gitMode": "100644",
+      "baseSHA256": "0ce944410a619261329435970fb8f81509687140af7dff3a134e8aa1efae6d9a",
+      "currentSHA256": "0ce944410a619261329435970fb8f81509687140af7dff3a134e8aa1efae6d9a",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "Packages/HanlinSwiftUIBridgeGenerator/Package.resolved",
+      "gitBlob": "b64e2d80c7f4cd10dd7601c42974271592de2aa1",
+      "gitMode": "100644",
+      "baseSHA256": "572f5b827187c0042186b44ee30fd3ec72e205fb202ea398882a64bc5bb74953",
+      "currentSHA256": "572f5b827187c0042186b44ee30fd3ec72e205fb202ea398882a64bc5bb74953",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "Packages/HanlinTextStudioMiniApp/Package.resolved",
+      "gitBlob": "9097187dcc9c2855032ae2a476c4d5f8313e18cc",
+      "gitMode": "100644",
+      "baseSHA256": "4f501a5aee7c6bc060b8e0edc92735f713c2633d5dc4f6b71718b0c73636b097",
+      "currentSHA256": "4f501a5aee7c6bc060b8e0edc92735f713c2633d5dc4f6b71718b0c73636b097",
+      "physicalMode": 436,
+      "nlink": 1
+    },
+    {
+      "path": "Packages/HanlinWikipediaMiniApp/Package.resolved",
+      "gitBlob": "e3ba7020ac9cd5c34969da36da98f84742188db0",
+      "gitMode": "100644",
+      "baseSHA256": "6c0486d70cbf33a29a3b62bb9bda998fde0163b90295098a694a0d0ac5b8f23f",
+      "currentSHA256": "6c0486d70cbf33a29a3b62bb9bda998fde0163b90295098a694a0d0ac5b8f23f",
+      "physicalMode": 436,
+      "nlink": 1
+    }
+  ],
+  "wholeFileReversals": [
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "occurrences": 1,
+      "beforeSHA256": "d1ee5f751bd85aeb074d11c066bd767d56a5bbfbef57f1944042d458927199ce",
+      "afterSHA256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+      "wholeFileReverseExact": true
+    },
+    {
+      "path": "Scripts/SDK/miniapps_shortcuts.json",
+      "occurrences": 1,
+      "beforeSHA256": "038e3e4099c94cd6fa6dcd6c467afa24233f6aa40da6e4762b8f2c5309c110d2",
+      "afterSHA256": "59460017c89db899898aec4fd58bd2e155cd54c41cf6634c3c2e12ad6edab300",
+      "wholeFileReverseExact": true
+    }
+  ],
+  "canonicalManifestChangedKeys": [
+    "revision"
+  ],
+  "sixOptIns": [
+    "bridge",
+    "pickers",
+    "data",
+    "devices",
+    "spotlight",
+    "diagnostics"
+  ],
+  "pbxObject": "AC1E55973218BB779E3F09F3",
+  "oldPBXObject": "\t\tAC1E55973218BB779E3F09F3 = {\n\t\t\tisa = XCRemoteSwiftPackageReference;\n\t\t\trepositoryURL = \"https://github.com/davidpovarsky/iTorahShortcutsKit\";\n\t\t\trequirement = { kind = revision; revision = 5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed; };\n\t\t};",
+  "newPBXObject": "\t\tAC1E55973218BB779E3F09F3 = {\n\t\t\tisa = XCRemoteSwiftPackageReference;\n\t\t\trepositoryURL = \"https://github.com/davidpovarsky/iTorahShortcutsKit\";\n\t\t\trequirement = { kind = revision; revision = b4c9891f9f941096a31b653615ef2a66c69a4a8d; };\n\t\t};",
+  "outsideObjectBytesExact": true,
+  "liveDiffSHA256": "b1a22c6cd8ab096a3d03a67baefff0cd3fd2ff5be3e72f432178d13425d9c0f6",
+  "liveDiffExactlyFrozen": true,
+  "onlyTwoWorkingChanges": [
+    "AI_HLY.xcodeproj/project.pbxproj",
+    "Scripts/SDK/miniapps_shortcuts.json"
+  ],
+  "indexClean": true,
+  "untrackedAbsent": true,
+  "allOther23SelectedPhysicalInputsExact": true,
+  "sixBindings": [
+    {
+      "module": "bridge",
+      "template": "HostIntegration/HostBindings.swift.template",
+      "installed": "HanlinMiniAppsApp/ShortcutsSDK/HostBindings.swift",
+      "sha256": "c7e97a487dbdfa57d93b01497dfdf13b9714e700bdbd9076f1e145e8a1678dc7",
+      "oldNewInstalledEqual": true
+    },
+    {
+      "module": "pickers",
+      "template": "HostIntegration/Pickers.swift.template",
+      "installed": "HanlinMiniAppsApp/ShortcutsSDK/Pickers.swift",
+      "sha256": "9a0d16a718423b378c70c015eb900b5fe18c57e328e27c26331565e07468f71b",
+      "oldNewInstalledEqual": true
+    },
+    {
+      "module": "data",
+      "template": "HostIntegration/NativeData.swift.template",
+      "installed": "HanlinMiniAppsApp/ShortcutsSDK/NativeData.swift",
+      "sha256": "fc523611d9f3bea13248f7b667a557653bfd63da991c79b84fc7c621ac0a372b",
+      "oldNewInstalledEqual": true
+    },
+    {
+      "module": "devices",
+      "template": "HostIntegration/Devices.swift.template",
+      "installed": "HanlinMiniAppsApp/ShortcutsSDK/Devices.swift",
+      "sha256": "01d4eb0e894d0d27d7ebccfb0feaf8a338bf04d6e181fc2b1677ad1268a7e77c",
+      "oldNewInstalledEqual": true
+    },
+    {
+      "module": "spotlight",
+      "template": "HostIntegration/Spotlight.swift.template",
+      "installed": "HanlinMiniAppsApp/ShortcutsSDK/Spotlight.swift",
+      "sha256": "a680792ed1c96f57dd89a5395b21daa2de3a1532de0a44066dd09f8078cbd712",
+      "oldNewInstalledEqual": true
+    },
+    {
+      "module": "diagnostics",
+      "template": "HostIntegration/Diagnostics.swift.template",
+      "installed": "HanlinMiniAppsApp/ShortcutsSDK/Diagnostics.swift",
+      "sha256": "75ab859fbac405174c77819a2d3f4b28051bad1920b95b5e5f7ccee349dcaca1",
+      "oldNewInstalledEqual": true
+    }
+  ],
+  "tenPhysicalLocksExact": true,
+  "trackedLockIndexRows": 1803,
+  "trackedLockRowsExactBaseAndIndex": true,
+  "all25PhysicalModes": 436,
+  "GitMode": "100644",
+  "evidenceMode": 420,
+  "noChmod": true,
+  "actualOriginalTestMethods": [
+    "test_original_sdk_links_only_into_miniapps",
+    "test_immutable_pin_and_generator_idempotency",
+    "test_pin_update_preserves_every_other_graph_object",
+    "test_moving_ref_is_rejected",
+    "test_compile_opt_in_has_one_executable_owner",
+    "test_existing_extension_and_signing_inventory_is_preserved",
+    "test_storage_namespace_uses_existing_entitled_group",
+    "test_hanlin_keeps_its_original_snippet_and_share_owners"
+  ],
+  "actualTestCounts": {
+    "pass": 8,
+    "fail": 0,
+    "error": 0,
+    "skip": 0
+  },
+  "testFileSHA256": "52b0c61b58c9d03363821a34caa29f2c5b9a945f99c4a762cd7a62573dfb18db",
+  "testRawSHA256": "544b69e0d065a666e997cde25d1606d3473a18d0552d1f2ada169d067cbb3ae0",
+  "testInvocations": 1,
+  "testTimeoutSeconds": 60,
+  "reportedUnittestSeconds": 0.296,
+  "recordedOuterSeconds": 0.5364231229759753,
+  "generationInvocations": 1,
+  "generationTimeoutSeconds": 20,
+  "generatorUnchanged": true,
+  "vector837Intersection": [
+    "AI_HLY.xcodeproj/project.pbxproj"
+  ],
+  "authored14Intersection": [],
+  "frozenPBXMatchesOld": true,
+  "frozenAppLockUnchanged": true,
+  "sixProtectedFrozenProofsExact": true,
+  "sdkPackageInputCount": 21,
+  "sdkPackageIdenticalInputCount": 20,
+  "sdkChangedRuntimeInput": [
+    "Sources/iTorahShortcutsActions/AIComposeInputController.swift"
+  ],
+  "packageSwift": "// swift-tools-version: 6.0\nimport PackageDescription\nlet package = Package(\n    name: \"iTorahShortcutsKit\",\n    defaultLocalization: \"en\",\n    platforms: [.iOS(\"27.0\")],\n    products: [.library(name: \"iTorahShortcutsKit\", targets: [\"iTorahShortcutsKit\"]), .library(name: \"iTorahShortcutsActions\", targets: [\"iTorahShortcutsActions\"])],\n    targets: [.target(name:\"iTorahShortcutsKit\", resources:[.process(\"Resources\")], linkerSettings:[.linkedLibrary(\"sqlite3\")]), .target(name:\"iTorahShortcutsActions\")],\n    swiftLanguageModes: [.v5]\n)\n",
+  "runtimeDiff": "--- 5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed:Sources/iTorahShortcutsActions/AIComposeInputController.swift\n+++ b4c9891f9f941096a31b653615ef2a66c69a4a8d:Sources/iTorahShortcutsActions/AIComposeInputController.swift\n@@ -23,6 +23,12 @@\n         pendingProviders > 0 || waitingForPicker\n     }\n \n+    /// Input readiness shared by host UI and commit. Content and storage\n+    /// validation still runs when committing.\n+    public var isReadyToCommit: Bool {\n+        !isBusy && !cancelled && errors.isEmpty\n+    }\n+\n     public var statusText: String {\n         if isBusy {\n             return \"טוען קבצים…\"\n@@ -102,7 +108,7 @@\n     }\n \n     public func commit(text: String, source: String) throws -> AIComposeDraft {\n-        guard !isBusy, !cancelled, errors.isEmpty else {\n+        guard isReadyToCommit else {\n             throw AIComposeStoreError.invalidAttachment\n         }\n         return try SharedComposeStore.save(\n",
+  "nativeLimits": [
+    "Selected six installed templates are exact; Compose is excluded from generated hosts but its changed source remains part of the linked Actions target.",
+    "No Swift, ABI, Xcode resolution or new lock/native acceptance is claimed.",
+    "Frozen A2UI04 carries the old PBX revision and is not automatically rebound to this tuple.",
+    "Original S3 d3/Q05/Q06 and Mac controls remain untouched."
+  ],
+  "readOnlyGitCommands": [
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-b4c-alignment-3be487f3",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 41,
+      "stdoutSHA256": "39ca49a7a91ae4c7f9cf777398538fc41b6eaf83d528c514c48320876d255369",
+      "stderrBytes": 0,
+      "durationSeconds": 0.0038067690329626203
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-b4c-alignment-3be487f3",
+      "argv": [
+        "git",
+        "show",
+        "-s",
+        "--format=%P",
+        "b4f82c2e981882056aa0c1df8a41323673d33480"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 41,
+      "stdoutSHA256": "8353afa0b8f3c62384888c5c6e4ef06b4def790f3a93c1904525d332df117d69",
+      "stderrBytes": 0,
+      "durationSeconds": 0.04563032498117536
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-b4c-alignment-3be487f3",
+      "argv": [
+        "git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "b4f82c2e981882056aa0c1df8a41323673d33480"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 3998916,
+      "stdoutSHA256": "9056785f552e2c2795958ec01514876e8e1e2316b11755cbed84321f60da9f72",
+      "stderrBytes": 0,
+      "durationSeconds": 0.3941404720535502
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-b4c-alignment-3be487f3",
+      "argv": [
+        "git",
+        "cat-file",
+        "--batch"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 630282,
+      "stdoutSHA256": "54adca0ab55bed9c216f4bd80cce24189a49951ce6b08059d7f98dd625b72889",
+      "stderrBytes": 0,
+      "durationSeconds": 0.05900965095497668
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-b4c-alignment-3be487f3",
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--name-only"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "durationSeconds": 0.08175751392263919
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-b4c-alignment-3be487f3",
+      "argv": [
+        "git",
+        "diff",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--",
+        "AI_HLY.xcodeproj/project.pbxproj",
+        "Scripts/SDK/miniapps_shortcuts.json"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 1101,
+      "stdoutSHA256": "b1a22c6cd8ab096a3d03a67baefff0cd3fd2ff5be3e72f432178d13425d9c0f6",
+      "stderrBytes": 0,
+      "durationSeconds": 0.08263032604008913
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-b4c-alignment-3be487f3",
+      "argv": [
+        "git",
+        "diff",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--name-only"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 69,
+      "stdoutSHA256": "2cb7c30c351e9389a4abddd068b9759b28a581192652148d2ba410b033fec876",
+      "stderrBytes": 0,
+      "durationSeconds": 0.07750903791747987
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-b4c-alignment-3be487f3",
+      "argv": [
+        "git",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "durationSeconds": 0.07308473694138229
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-b4c-alignment-3be487f3",
+      "argv": [
+        "git",
+        "diff",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--check",
+        "--",
+        "AI_HLY.xcodeproj/project.pbxproj",
+        "Scripts/SDK/miniapps_shortcuts.json"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "durationSeconds": 0.07946964399889112
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-b4c-alignment-3be487f3",
+      "argv": [
+        "git",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 3923274,
+      "stdoutSHA256": "39e3f876f6f44c953632d49bce4a023e2d9760f5ac6728858f595193d0429cb2",
+      "stderrBytes": 0,
+      "durationSeconds": 0.07217590708751231
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "argv": [
+        "git",
+        "cat-file",
+        "--batch"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 419007,
+      "stdoutSHA256": "1efbe7765328a3588372d5e0f397057ac3cf0da6b3e6103efcf60944fed77baa",
+      "stderrBytes": 0,
+      "durationSeconds": 0.06301554094534367
+    }
+  ],
+  "testsExecutedByReviewer": 0,
+  "generatorExecutedByReviewer": 0,
+  "MacCalls": 0,
+  "productWrites": 0
+}

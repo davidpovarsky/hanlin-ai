@@ -1,0 +1,60 @@
+{
+  "utc": "2026-12-09T06:51:18.707424+00:00",
+  "status": "NO_BLOCKING_FINDING_IN_ROOT_SOURCE_REVIEW",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "sourceManifestSHA256": "081bb2611c633025e722348a35b27e142d0ae17279b59c67970fa5383a0c62fa",
+  "authorHandoffSHA256": "95c0abca5bd650e8c13e23f7542a838b73f2701335e1963b04ce6127366f0a65",
+  "rootPreliminarySHA256": "5d9d485a3ba2b045a18c974c7c19a62ca36570db49afe54b4e4c699c0ef7a48f",
+  "fullRead": [
+    "1101-byte two-path patch",
+    "full generation wrapper and receipt",
+    "actual test result/rawstderr/case ledger",
+    "HANDOFF/README/authorreadback/837and14impact",
+    "unchanged original host test source previously read"
+  ],
+  "verified": {
+    "status": "ROOT_SOURCE_CUSTODY_AND_EXACT_TWO_LITERAL_REVERSALS_VERIFIED",
+    "payloads": 59,
+    "payloadBytes": 1668450,
+    "source": [
+      {
+        "path": "Scripts/SDK/miniapps_shortcuts.json",
+        "oldSHA256": "038e3e4099c94cd6fa6dcd6c467afa24233f6aa40da6e4762b8f2c5309c110d2",
+        "newSHA256": "59460017c89db899898aec4fd58bd2e155cd54c41cf6634c3c2e12ad6edab300",
+        "wholeByteReverseExact": true
+      },
+      {
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "oldSHA256": "d1ee5f751bd85aeb074d11c066bd767d56a5bbfbef57f1944042d458927199ce",
+        "newSHA256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+        "wholeByteReverseExact": true
+      }
+    ],
+    "testReplay": false,
+    "generatorReplay": false,
+    "integration": false
+  },
+  "scope": "Exactly canonical manifest revision and original remote-package PBX object AC1E55973218BB779E3F09F3 requirement revision to publishedSDKb4c",
+  "sourceFiles": 2,
+  "sixBindingsUnchanged": true,
+  "tenMaterializedLocksUnchanged": true,
+  "noNewResolvedLock": true,
+  "originalGeneratorInvocationsByAuthor": 1,
+  "originalUnmodifiedHostMethodsPassed": 8,
+  "actualTestResultSHA256": "d6a299676fab314ca10449da23ddd9a7086f4555ff3ed5b0446605068f571d9a",
+  "actualCaseLedgerSHA256": "057da2eda36b1748acc52b336e1a07fb8310f5e69b665548d38fc934d478c339",
+  "testsReplayedByRoot": 0,
+  "generatedBindingsOrComposeSnippetAdoption": false,
+  "original104SourceInventoryUnaffected": true,
+  "A2UI837InputChanges": 1,
+  "A2UI14AuthoredChanges": 0,
+  "originalFrozenNativeCohortsUnmodified": true,
+  "nativeAndActualResolverAcceptance": "NOT_RUN",
+  "findings": [],
+  "limitations": [
+    "Version alignment includes additive Compose controller compile input even though sixselected bindings excludeCompose/Snippets",
+    "Fresh actual resolver must prove b4c; oldd3lockreceipts cannotqualifynewpin",
+    "A2UI PBX input must be rebound separately; no hidden nativegrants",
+    "Git100644/physical0664/evidence0644 remain distinct; no sourcechmod"
+  ]
+}

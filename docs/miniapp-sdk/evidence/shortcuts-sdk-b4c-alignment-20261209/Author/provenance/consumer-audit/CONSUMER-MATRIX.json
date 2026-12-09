@@ -1,0 +1,947 @@
+{
+  "schema": "SDK_B4C_SELECTED_CONSUMER_MATRIX01",
+  "fixedHanlin": "41f0a8c45c9256f29550197670ad12e991b9827d",
+  "oldSDK": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+  "newSDK": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+  "sixBindings": [
+    {
+      "module": "bridge",
+      "template": "HostIntegration/HostBindings.swift.template",
+      "installed": "HanlinMiniAppsApp/ShortcutsSDK/HostBindings.swift",
+      "bytes": 28571,
+      "sha256": "c7e97a487dbdfa57d93b01497dfdf13b9714e700bdbd9076f1e145e8a1678dc7",
+      "gitMode": "100644",
+      "threeWayByteEquality": true,
+      "origins": [
+        {
+          "path": "Readset/SDK-original/HostIntegration/HostBindings.swift.template",
+          "repo": "SDK-original",
+          "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+          "sourcePath": "HostIntegration/HostBindings.swift.template",
+          "gitBlob": "25025c00e20403f24e8d0545288a55b9f120735d",
+          "gitMode": "100644",
+          "bytes": 28571,
+          "sha256": "c7e97a487dbdfa57d93b01497dfdf13b9714e700bdbd9076f1e145e8a1678dc7",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        },
+        {
+          "path": "Readset/SDK-current/HostIntegration/HostBindings.swift.template",
+          "repo": "SDK-current",
+          "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+          "sourcePath": "HostIntegration/HostBindings.swift.template",
+          "gitBlob": "25025c00e20403f24e8d0545288a55b9f120735d",
+          "gitMode": "100644",
+          "bytes": 28571,
+          "sha256": "c7e97a487dbdfa57d93b01497dfdf13b9714e700bdbd9076f1e145e8a1678dc7",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        },
+        {
+          "path": "Readset/Hanlin/HanlinMiniAppsApp/ShortcutsSDK/HostBindings.swift",
+          "repo": "Hanlin",
+          "commit": "41f0a8c45c9256f29550197670ad12e991b9827d",
+          "sourcePath": "HanlinMiniAppsApp/ShortcutsSDK/HostBindings.swift",
+          "gitBlob": "25025c00e20403f24e8d0545288a55b9f120735d",
+          "gitMode": "100644",
+          "bytes": 28571,
+          "sha256": "c7e97a487dbdfa57d93b01497dfdf13b9714e700bdbd9076f1e145e8a1678dc7",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        }
+      ]
+    },
+    {
+      "module": "pickers",
+      "template": "HostIntegration/Pickers.swift.template",
+      "installed": "HanlinMiniAppsApp/ShortcutsSDK/Pickers.swift",
+      "bytes": 9534,
+      "sha256": "9a0d16a718423b378c70c015eb900b5fe18c57e328e27c26331565e07468f71b",
+      "gitMode": "100644",
+      "threeWayByteEquality": true,
+      "origins": [
+        {
+          "path": "Readset/SDK-original/HostIntegration/Pickers.swift.template",
+          "repo": "SDK-original",
+          "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+          "sourcePath": "HostIntegration/Pickers.swift.template",
+          "gitBlob": "392e008bef59b2b0916a7bac276724ea278c63dc",
+          "gitMode": "100644",
+          "bytes": 9534,
+          "sha256": "9a0d16a718423b378c70c015eb900b5fe18c57e328e27c26331565e07468f71b",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        },
+        {
+          "path": "Readset/SDK-current/HostIntegration/Pickers.swift.template",
+          "repo": "SDK-current",
+          "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+          "sourcePath": "HostIntegration/Pickers.swift.template",
+          "gitBlob": "392e008bef59b2b0916a7bac276724ea278c63dc",
+          "gitMode": "100644",
+          "bytes": 9534,
+          "sha256": "9a0d16a718423b378c70c015eb900b5fe18c57e328e27c26331565e07468f71b",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        },
+        {
+          "path": "Readset/Hanlin/HanlinMiniAppsApp/ShortcutsSDK/Pickers.swift",
+          "repo": "Hanlin",
+          "commit": "41f0a8c45c9256f29550197670ad12e991b9827d",
+          "sourcePath": "HanlinMiniAppsApp/ShortcutsSDK/Pickers.swift",
+          "gitBlob": "392e008bef59b2b0916a7bac276724ea278c63dc",
+          "gitMode": "100644",
+          "bytes": 9534,
+          "sha256": "9a0d16a718423b378c70c015eb900b5fe18c57e328e27c26331565e07468f71b",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        }
+      ]
+    },
+    {
+      "module": "data",
+      "template": "HostIntegration/NativeData.swift.template",
+      "installed": "HanlinMiniAppsApp/ShortcutsSDK/NativeData.swift",
+      "bytes": 5026,
+      "sha256": "fc523611d9f3bea13248f7b667a557653bfd63da991c79b84fc7c621ac0a372b",
+      "gitMode": "100644",
+      "threeWayByteEquality": true,
+      "origins": [
+        {
+          "path": "Readset/SDK-original/HostIntegration/NativeData.swift.template",
+          "repo": "SDK-original",
+          "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+          "sourcePath": "HostIntegration/NativeData.swift.template",
+          "gitBlob": "fefc7fc2c7cd539f70d5710d8d8d46c83e1c2c76",
+          "gitMode": "100644",
+          "bytes": 5026,
+          "sha256": "fc523611d9f3bea13248f7b667a557653bfd63da991c79b84fc7c621ac0a372b",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        },
+        {
+          "path": "Readset/SDK-current/HostIntegration/NativeData.swift.template",
+          "repo": "SDK-current",
+          "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+          "sourcePath": "HostIntegration/NativeData.swift.template",
+          "gitBlob": "fefc7fc2c7cd539f70d5710d8d8d46c83e1c2c76",
+          "gitMode": "100644",
+          "bytes": 5026,
+          "sha256": "fc523611d9f3bea13248f7b667a557653bfd63da991c79b84fc7c621ac0a372b",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        },
+        {
+          "path": "Readset/Hanlin/HanlinMiniAppsApp/ShortcutsSDK/NativeData.swift",
+          "repo": "Hanlin",
+          "commit": "41f0a8c45c9256f29550197670ad12e991b9827d",
+          "sourcePath": "HanlinMiniAppsApp/ShortcutsSDK/NativeData.swift",
+          "gitBlob": "fefc7fc2c7cd539f70d5710d8d8d46c83e1c2c76",
+          "gitMode": "100644",
+          "bytes": 5026,
+          "sha256": "fc523611d9f3bea13248f7b667a557653bfd63da991c79b84fc7c621ac0a372b",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        }
+      ]
+    },
+    {
+      "module": "devices",
+      "template": "HostIntegration/Devices.swift.template",
+      "installed": "HanlinMiniAppsApp/ShortcutsSDK/Devices.swift",
+      "bytes": 4801,
+      "sha256": "01d4eb0e894d0d27d7ebccfb0feaf8a338bf04d6e181fc2b1677ad1268a7e77c",
+      "gitMode": "100644",
+      "threeWayByteEquality": true,
+      "origins": [
+        {
+          "path": "Readset/SDK-original/HostIntegration/Devices.swift.template",
+          "repo": "SDK-original",
+          "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+          "sourcePath": "HostIntegration/Devices.swift.template",
+          "gitBlob": "0aab921aae17a1114c1ce0580afc24cfa9da4dea",
+          "gitMode": "100644",
+          "bytes": 4801,
+          "sha256": "01d4eb0e894d0d27d7ebccfb0feaf8a338bf04d6e181fc2b1677ad1268a7e77c",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        },
+        {
+          "path": "Readset/SDK-current/HostIntegration/Devices.swift.template",
+          "repo": "SDK-current",
+          "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+          "sourcePath": "HostIntegration/Devices.swift.template",
+          "gitBlob": "0aab921aae17a1114c1ce0580afc24cfa9da4dea",
+          "gitMode": "100644",
+          "bytes": 4801,
+          "sha256": "01d4eb0e894d0d27d7ebccfb0feaf8a338bf04d6e181fc2b1677ad1268a7e77c",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        },
+        {
+          "path": "Readset/Hanlin/HanlinMiniAppsApp/ShortcutsSDK/Devices.swift",
+          "repo": "Hanlin",
+          "commit": "41f0a8c45c9256f29550197670ad12e991b9827d",
+          "sourcePath": "HanlinMiniAppsApp/ShortcutsSDK/Devices.swift",
+          "gitBlob": "0aab921aae17a1114c1ce0580afc24cfa9da4dea",
+          "gitMode": "100644",
+          "bytes": 4801,
+          "sha256": "01d4eb0e894d0d27d7ebccfb0feaf8a338bf04d6e181fc2b1677ad1268a7e77c",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        }
+      ]
+    },
+    {
+      "module": "spotlight",
+      "template": "HostIntegration/Spotlight.swift.template",
+      "installed": "HanlinMiniAppsApp/ShortcutsSDK/Spotlight.swift",
+      "bytes": 1185,
+      "sha256": "a680792ed1c96f57dd89a5395b21daa2de3a1532de0a44066dd09f8078cbd712",
+      "gitMode": "100644",
+      "threeWayByteEquality": true,
+      "origins": [
+        {
+          "path": "Readset/SDK-original/HostIntegration/Spotlight.swift.template",
+          "repo": "SDK-original",
+          "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+          "sourcePath": "HostIntegration/Spotlight.swift.template",
+          "gitBlob": "b615aa027c35f19877b67538a5359dadfd768a5c",
+          "gitMode": "100644",
+          "bytes": 1185,
+          "sha256": "a680792ed1c96f57dd89a5395b21daa2de3a1532de0a44066dd09f8078cbd712",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        },
+        {
+          "path": "Readset/SDK-current/HostIntegration/Spotlight.swift.template",
+          "repo": "SDK-current",
+          "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+          "sourcePath": "HostIntegration/Spotlight.swift.template",
+          "gitBlob": "b615aa027c35f19877b67538a5359dadfd768a5c",
+          "gitMode": "100644",
+          "bytes": 1185,
+          "sha256": "a680792ed1c96f57dd89a5395b21daa2de3a1532de0a44066dd09f8078cbd712",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        },
+        {
+          "path": "Readset/Hanlin/HanlinMiniAppsApp/ShortcutsSDK/Spotlight.swift",
+          "repo": "Hanlin",
+          "commit": "41f0a8c45c9256f29550197670ad12e991b9827d",
+          "sourcePath": "HanlinMiniAppsApp/ShortcutsSDK/Spotlight.swift",
+          "gitBlob": "b615aa027c35f19877b67538a5359dadfd768a5c",
+          "gitMode": "100644",
+          "bytes": 1185,
+          "sha256": "a680792ed1c96f57dd89a5395b21daa2de3a1532de0a44066dd09f8078cbd712",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        }
+      ]
+    },
+    {
+      "module": "diagnostics",
+      "template": "HostIntegration/Diagnostics.swift.template",
+      "installed": "HanlinMiniAppsApp/ShortcutsSDK/Diagnostics.swift",
+      "bytes": 1101,
+      "sha256": "75ab859fbac405174c77819a2d3f4b28051bad1920b95b5e5f7ccee349dcaca1",
+      "gitMode": "100644",
+      "threeWayByteEquality": true,
+      "origins": [
+        {
+          "path": "Readset/SDK-original/HostIntegration/Diagnostics.swift.template",
+          "repo": "SDK-original",
+          "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+          "sourcePath": "HostIntegration/Diagnostics.swift.template",
+          "gitBlob": "1d20fda04d3596b18c25be45f8069b10683cc21b",
+          "gitMode": "100644",
+          "bytes": 1101,
+          "sha256": "75ab859fbac405174c77819a2d3f4b28051bad1920b95b5e5f7ccee349dcaca1",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        },
+        {
+          "path": "Readset/SDK-current/HostIntegration/Diagnostics.swift.template",
+          "repo": "SDK-current",
+          "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+          "sourcePath": "HostIntegration/Diagnostics.swift.template",
+          "gitBlob": "1d20fda04d3596b18c25be45f8069b10683cc21b",
+          "gitMode": "100644",
+          "bytes": 1101,
+          "sha256": "75ab859fbac405174c77819a2d3f4b28051bad1920b95b5e5f7ccee349dcaca1",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        },
+        {
+          "path": "Readset/Hanlin/HanlinMiniAppsApp/ShortcutsSDK/Diagnostics.swift",
+          "repo": "Hanlin",
+          "commit": "41f0a8c45c9256f29550197670ad12e991b9827d",
+          "sourcePath": "HanlinMiniAppsApp/ShortcutsSDK/Diagnostics.swift",
+          "gitBlob": "1d20fda04d3596b18c25be45f8069b10683cc21b",
+          "gitMode": "100644",
+          "bytes": 1101,
+          "sha256": "75ab859fbac405174c77819a2d3f4b28051bad1920b95b5e5f7ccee349dcaca1",
+          "mode": 420,
+          "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+        }
+      ]
+    }
+  ],
+  "packageClosure": [
+    {
+      "path": "Package.swift",
+      "original": {
+        "path": "Readset/SDK-original/Package.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Package.swift",
+        "gitBlob": "3bbef116b038d81a7a5550fa6fe35db09e3a7e13",
+        "gitMode": "100644",
+        "bytes": 539,
+        "sha256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Package.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Package.swift",
+        "gitBlob": "3bbef116b038d81a7a5550fa6fe35db09e3a7e13",
+        "gitMode": "100644",
+        "bytes": 539,
+        "sha256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/AIComposeInputController.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsActions/AIComposeInputController.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsActions/AIComposeInputController.swift",
+        "gitBlob": "420509570d2b74c0a662fc30ea406ab70f72faba",
+        "gitMode": "100644",
+        "bytes": 12053,
+        "sha256": "98aa7c1f645c45aeb6f7a032b19b67a6ee6c3fae5b91b582f918041c0bf7a014",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsActions/AIComposeInputController.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsActions/AIComposeInputController.swift",
+        "gitBlob": "7809c9fb52950cf7a2a255fde7eecac735137a2b",
+        "gitMode": "100644",
+        "bytes": 12248,
+        "sha256": "fa9361f16b73bb08f14d39fe747dbcf5c4bae52f5bce8ba3ba3db138a9ddcbb1",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": false,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/ActionDiagnostics.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsActions/ActionDiagnostics.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsActions/ActionDiagnostics.swift",
+        "gitBlob": "c4b923a23f8c2d00a4a010db0f43a7d0c57e6a08",
+        "gitMode": "100644",
+        "bytes": 2300,
+        "sha256": "94ea559f1e7f444dfb8d68e93d6a431b9b647e576e6dec2561f6ac1fb575937b",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsActions/ActionDiagnostics.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsActions/ActionDiagnostics.swift",
+        "gitBlob": "c4b923a23f8c2d00a4a010db0f43a7d0c57e6a08",
+        "gitMode": "100644",
+        "bytes": 2300,
+        "sha256": "94ea559f1e7f444dfb8d68e93d6a431b9b647e576e6dec2561f6ac1fb575937b",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/ActionStorage.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsActions/ActionStorage.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsActions/ActionStorage.swift",
+        "gitBlob": "4bb0e58ed5a27967a3b5d74f90c1650344e1aada",
+        "gitMode": "100644",
+        "bytes": 8427,
+        "sha256": "0029ec60b049ff42fdd6561025b9ea8db798004fc7219a3c4266c5aa15545f22",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsActions/ActionStorage.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsActions/ActionStorage.swift",
+        "gitBlob": "4bb0e58ed5a27967a3b5d74f90c1650344e1aada",
+        "gitMode": "100644",
+        "bytes": 8427,
+        "sha256": "0029ec60b049ff42fdd6561025b9ea8db798004fc7219a3c4266c5aa15545f22",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/ConnectedDeviceCollector.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsActions/ConnectedDeviceCollector.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsActions/ConnectedDeviceCollector.swift",
+        "gitBlob": "ffa88b008606d49f2cbff6b65b8bd4b7bb2ee734",
+        "gitMode": "100644",
+        "bytes": 11682,
+        "sha256": "f6cefb7dd203e7204ff93f41be13deb35a7be869da0ff2c1f6760cd67c552b41",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsActions/ConnectedDeviceCollector.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsActions/ConnectedDeviceCollector.swift",
+        "gitBlob": "ffa88b008606d49f2cbff6b65b8bd4b7bb2ee734",
+        "gitMode": "100644",
+        "bytes": 11682,
+        "sha256": "f6cefb7dd203e7204ff93f41be13deb35a7be869da0ff2c1f6760cd67c552b41",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/ConnectedDeviceRecord.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsActions/ConnectedDeviceRecord.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsActions/ConnectedDeviceRecord.swift",
+        "gitBlob": "a256f30c019e9f13ce40cd53e3513e1042f59ed6",
+        "gitMode": "100644",
+        "bytes": 1929,
+        "sha256": "0c6ff050071cb6b7c608aaf4bbcb22ae73809a11c01df18e4fe34b97249eec6c",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsActions/ConnectedDeviceRecord.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsActions/ConnectedDeviceRecord.swift",
+        "gitBlob": "a256f30c019e9f13ce40cd53e3513e1042f59ed6",
+        "gitMode": "100644",
+        "bytes": 1929,
+        "sha256": "0c6ff050071cb6b7c608aaf4bbcb22ae73809a11c01df18e4fe34b97249eec6c",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/MixedMenuIconRenderer.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsActions/MixedMenuIconRenderer.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsActions/MixedMenuIconRenderer.swift",
+        "gitBlob": "dba002da46e445ba20a1355abc62838c1b789f02",
+        "gitMode": "100644",
+        "bytes": 2910,
+        "sha256": "aa2562ef16c14a2499098b5dcabb901dc761dc6c444ca00f70d4598fd30c1e76",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsActions/MixedMenuIconRenderer.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsActions/MixedMenuIconRenderer.swift",
+        "gitBlob": "dba002da46e445ba20a1355abc62838c1b789f02",
+        "gitMode": "100644",
+        "bytes": 2910,
+        "sha256": "aa2562ef16c14a2499098b5dcabb901dc761dc6c444ca00f70d4598fd30c1e76",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/MixedMenuParser.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsActions/MixedMenuParser.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsActions/MixedMenuParser.swift",
+        "gitBlob": "a605dd23dd2ec8e677a2deb33c08966a5400cd8e",
+        "gitMode": "100644",
+        "bytes": 7687,
+        "sha256": "0c0e9e546192f7498dcb124d5e7384029277c0e3c6c818cce1eabcc64877db1e",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsActions/MixedMenuParser.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsActions/MixedMenuParser.swift",
+        "gitBlob": "a605dd23dd2ec8e677a2deb33c08966a5400cd8e",
+        "gitMode": "100644",
+        "bytes": 7687,
+        "sha256": "0c0e9e546192f7498dcb124d5e7384029277c0e3c6c818cce1eabcc64877db1e",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/MixedMenuVCardBuilder.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsActions/MixedMenuVCardBuilder.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsActions/MixedMenuVCardBuilder.swift",
+        "gitBlob": "ebf3c9862a309697de2c6bcb05b76b26780a628a",
+        "gitMode": "100644",
+        "bytes": 3030,
+        "sha256": "ec58a643b753cdbbcad4e5bbda997cd0127df58ff13f56378a4730146980daf8",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsActions/MixedMenuVCardBuilder.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsActions/MixedMenuVCardBuilder.swift",
+        "gitBlob": "ebf3c9862a309697de2c6bcb05b76b26780a628a",
+        "gitMode": "100644",
+        "bytes": 3030,
+        "sha256": "ec58a643b753cdbbcad4e5bbda997cd0127df58ff13f56378a4730146980daf8",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/NativeData.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsActions/NativeData.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsActions/NativeData.swift",
+        "gitBlob": "f53f8cc93e66c17b3c85694617b3babeaa1b733c",
+        "gitMode": "100644",
+        "bytes": 7613,
+        "sha256": "92d595ffecc279a0439baeef14672d5c79caacfc2755a1b0778ccdb3573e44dd",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsActions/NativeData.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsActions/NativeData.swift",
+        "gitBlob": "f53f8cc93e66c17b3c85694617b3babeaa1b733c",
+        "gitMode": "100644",
+        "bytes": 7613,
+        "sha256": "92d595ffecc279a0439baeef14672d5c79caacfc2755a1b0778ccdb3573e44dd",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/PickerEngine.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsActions/PickerEngine.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsActions/PickerEngine.swift",
+        "gitBlob": "33aa35764b6539676854298d21bf7061e3e1ea35",
+        "gitMode": "100644",
+        "bytes": 8546,
+        "sha256": "d7f70411acf717361eb789f6873da8656a3bf6f0715142bcee47f78e7384e7e0",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsActions/PickerEngine.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsActions/PickerEngine.swift",
+        "gitBlob": "33aa35764b6539676854298d21bf7061e3e1ea35",
+        "gitMode": "100644",
+        "bytes": 8546,
+        "sha256": "d7f70411acf717361eb789f6873da8656a3bf6f0715142bcee47f78e7384e7e0",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/Presentation.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsActions/Presentation.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsActions/Presentation.swift",
+        "gitBlob": "dee72369c41494c29227a84cd29339d3ac141c55",
+        "gitMode": "100644",
+        "bytes": 4437,
+        "sha256": "2fa51b5cee1e77af902d1c419c356dd398418a988ab42cd8fd05644435f171c4",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsActions/Presentation.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsActions/Presentation.swift",
+        "gitBlob": "dee72369c41494c29227a84cd29339d3ac141c55",
+        "gitMode": "100644",
+        "bytes": 4437,
+        "sha256": "2fa51b5cee1e77af902d1c419c356dd398418a988ab42cd8fd05644435f171c4",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/SharedComposeStore.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsActions/SharedComposeStore.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsActions/SharedComposeStore.swift",
+        "gitBlob": "50b30c3fc8439a93e21d8d466220c87d5cef15eb",
+        "gitMode": "100644",
+        "bytes": 9493,
+        "sha256": "8ce2a165e71fa69d37ad8d1cf4a729fd746ddaac0e385454c626c79e74b7e556",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsActions/SharedComposeStore.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsActions/SharedComposeStore.swift",
+        "gitBlob": "50b30c3fc8439a93e21d8d466220c87d5cef15eb",
+        "gitMode": "100644",
+        "bytes": 9493,
+        "sha256": "8ce2a165e71fa69d37ad8d1cf4a729fd746ddaac0e385454c626c79e74b7e556",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/Spotlight.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsActions/Spotlight.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsActions/Spotlight.swift",
+        "gitBlob": "deffb04f0e5964614f5107c165f2d637486941f9",
+        "gitMode": "100644",
+        "bytes": 4237,
+        "sha256": "28dda9aa4cfd9e969f6fde2726d5da1ea1269276b826da9d7cee4f16e400c795",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsActions/Spotlight.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsActions/Spotlight.swift",
+        "gitBlob": "deffb04f0e5964614f5107c165f2d637486941f9",
+        "gitMode": "100644",
+        "bytes": 4237,
+        "sha256": "28dda9aa4cfd9e969f6fde2726d5da1ea1269276b826da9d7cee4f16e400c795",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsActions/UnifiedPickerParser.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsActions/UnifiedPickerParser.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsActions/UnifiedPickerParser.swift",
+        "gitBlob": "9e0e6cad5024f2ef51d16365600f4adc4af029b8",
+        "gitMode": "100644",
+        "bytes": 10689,
+        "sha256": "631b3e4746d64d90f47522a41a09ccc02e6843871187d9fcd21cadb5923ed6a1",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsActions/UnifiedPickerParser.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsActions/UnifiedPickerParser.swift",
+        "gitBlob": "9e0e6cad5024f2ef51d16365600f4adc4af029b8",
+        "gitMode": "100644",
+        "bytes": 10689,
+        "sha256": "631b3e4746d64d90f47522a41a09ccc02e6843871187d9fcd21cadb5923ed6a1",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsKit/Bridge.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsKit/Bridge.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsKit/Bridge.swift",
+        "gitBlob": "ebdf90cd76108f74f53c5b4f09bf95472ab8c737",
+        "gitMode": "100644",
+        "bytes": 16657,
+        "sha256": "10d8f80134f1e4c88108b6577bcbe9ada62e91de7c4c434ce3dcf705e21f1270",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsKit/Bridge.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsKit/Bridge.swift",
+        "gitBlob": "ebdf90cd76108f74f53c5b4f09bf95472ab8c737",
+        "gitMode": "100644",
+        "bytes": 16657,
+        "sha256": "10d8f80134f1e4c88108b6577bcbe9ada62e91de7c4c434ce3dcf705e21f1270",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsKit/DiagnosticsView.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsKit/DiagnosticsView.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsKit/DiagnosticsView.swift",
+        "gitBlob": "5ea581b0ffea248a5266ba5c42840a1dbef46683",
+        "gitMode": "100644",
+        "bytes": 3733,
+        "sha256": "3359713db2c906590d0477ca8a886b6db8c0534404a48143edcfd732e16bf607",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsKit/DiagnosticsView.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsKit/DiagnosticsView.swift",
+        "gitBlob": "5ea581b0ffea248a5266ba5c42840a1dbef46683",
+        "gitMode": "100644",
+        "bytes": 3733,
+        "sha256": "3359713db2c906590d0477ca8a886b6db8c0534404a48143edcfd732e16bf607",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsKit/Models.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsKit/Models.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsKit/Models.swift",
+        "gitBlob": "2af862d86864316eaab0653e897372d71eaa7665",
+        "gitMode": "100644",
+        "bytes": 14332,
+        "sha256": "958d31e2b1ad5fa1b8d7254c23aebaf55856f984921a99b7276f59c490222dd0",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsKit/Models.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsKit/Models.swift",
+        "gitBlob": "2af862d86864316eaab0653e897372d71eaa7665",
+        "gitMode": "100644",
+        "bytes": 14332,
+        "sha256": "958d31e2b1ad5fa1b8d7254c23aebaf55856f984921a99b7276f59c490222dd0",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsKit/Resources/en.lproj/Localizable.strings",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsKit/Resources/en.lproj/Localizable.strings",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsKit/Resources/en.lproj/Localizable.strings",
+        "gitBlob": "6868f0c07e380bf41a6af0f307120f4f5370b469",
+        "gitMode": "100644",
+        "bytes": 8276,
+        "sha256": "458e26532b27739d9a26a6f0b8f35d2322710eb38f37d792fdf976a786691575",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsKit/Resources/en.lproj/Localizable.strings",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsKit/Resources/en.lproj/Localizable.strings",
+        "gitBlob": "6868f0c07e380bf41a6af0f307120f4f5370b469",
+        "gitMode": "100644",
+        "bytes": 8276,
+        "sha256": "458e26532b27739d9a26a6f0b8f35d2322710eb38f37d792fdf976a786691575",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsKit/Resources/he.lproj/Localizable.strings",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsKit/Resources/he.lproj/Localizable.strings",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsKit/Resources/he.lproj/Localizable.strings",
+        "gitBlob": "57b4754b5bcf235d4ec398de0a48982a10900b5d",
+        "gitMode": "100644",
+        "bytes": 9629,
+        "sha256": "2d13185d1032969608f17865806f0e5a8879190f5b7912f96e4e6a1bae1e2982",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsKit/Resources/he.lproj/Localizable.strings",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsKit/Resources/he.lproj/Localizable.strings",
+        "gitBlob": "57b4754b5bcf235d4ec398de0a48982a10900b5d",
+        "gitMode": "100644",
+        "bytes": 9629,
+        "sha256": "2d13185d1032969608f17865806f0e5a8879190f5b7912f96e4e6a1bae1e2982",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    },
+    {
+      "path": "Sources/iTorahShortcutsKit/Storage.swift",
+      "original": {
+        "path": "Readset/SDK-original/Sources/iTorahShortcutsKit/Storage.swift",
+        "repo": "SDK-original",
+        "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+        "sourcePath": "Sources/iTorahShortcutsKit/Storage.swift",
+        "gitBlob": "6b2fdc5e45195ad106cd6c188b5fc5d47cd09730",
+        "gitMode": "100644",
+        "bytes": 9580,
+        "sha256": "9a5d4f31a67fc2ded7f7094c0ea751b4dad0b5bd2280d558272bebf07c5e4610",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "current": {
+        "path": "Readset/SDK-current/Sources/iTorahShortcutsKit/Storage.swift",
+        "repo": "SDK-current",
+        "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+        "sourcePath": "Sources/iTorahShortcutsKit/Storage.swift",
+        "gitBlob": "6b2fdc5e45195ad106cd6c188b5fc5d47cd09730",
+        "gitMode": "100644",
+        "bytes": 9580,
+        "sha256": "9a5d4f31a67fc2ded7f7094c0ea751b4dad0b5bd2280d558272bebf07c5e4610",
+        "mode": 420,
+        "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+      },
+      "byteEqual": true,
+      "modeEqual": true
+    }
+  ],
+  "counts": {
+    "bindings": 6,
+    "packageManifestSourceResources": 21,
+    "identicalPackageInputs": 20,
+    "changedPackageInputs": 1
+  },
+  "hostInstaller": {
+    "original": {
+      "path": "Readset/SDK-original/HostIntegration/install.py",
+      "repo": "SDK-original",
+      "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+      "sourcePath": "HostIntegration/install.py",
+      "gitBlob": "2f5bd05a5b925523d2d17a1d118b39c8359969e4",
+      "gitMode": "100644",
+      "bytes": 1354,
+      "sha256": "883411badf3299daf437d0aa778ab7dbbc21cb0d5b726f462738776f46147bdf",
+      "mode": 420,
+      "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+    },
+    "current": {
+      "path": "Readset/SDK-current/HostIntegration/install.py",
+      "repo": "SDK-current",
+      "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+      "sourcePath": "HostIntegration/install.py",
+      "gitBlob": "526c6ded500150988cb556b817f1931b8a890b08",
+      "gitMode": "100644",
+      "bytes": 1994,
+      "sha256": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e",
+      "mode": 420,
+      "copyModeScope": "Read-only evidence copy; original Git mode separately recorded."
+    },
+    "changedScope": "Original path-kind/symlink preflight before generated binding writes; selected template bytes are unchanged.",
+    "noInvocationInAudit": true
+  },
+  "hostLocalization": {
+    "oldKeys": 50,
+    "newKeys": 91,
+    "appendedKeys": 41,
+    "oldPrefixExact": true,
+    "copiedByHostInstaller": false,
+    "packageResourcesChanged": false,
+    "HanlinLocalizationCoverageNotAudited": true
+  },
+  "SDKComposeExtensions": "Both changed extension templates remain excluded by the original Hanlin six-module manifest/test. No adoption proposed.",
+  "compileBoundary": "AIComposeInputController belongs to linked iTorahShortcutsActions target; same Package.swift has no target exclusion. Unused UI symbols do not make this an unchanged compiled package.",
+  "runtimeSemanticsBoundary": "The only runtime file delta exposes the existing readiness predicate as a getter and consumes that getter in the original commit guard. This is source equivalence analysis, not Swift/ABI or native qualification."
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "SDK_B4C_HANLIN_CONSUMER_IMPACT_AUDIT01",
+  "status": "READ_ONLY_COMPLETE_SOURCE_SCOPE_REQUIRES_ROOT_DECISION",
+  "utc": "2026-12-09T06:19:52.194620+00:00",
+  "owner": "/root/miniapps_share",
+  "agent": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "fixedHanlin": {
+    "commit": "41f0a8c45c9256f29550197670ad12e991b9827d",
+    "commitBody": "41f0a8c45c9256f29550197670ad12e991b9827d\n48b73d289941fdd018ba63f1910b3acdb2b63947\n0084e8bc6b06a740f7dae8bee753721e0e6229f9\nRecord exact source reviews and retained integration outcomes\n",
+    "repository": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3"
+  },
+  "originalSDK": {
+    "commit": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+    "commitBody": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed\n5d5bd728976837454aa404c8785cc4ea187ff504\nc6b9b33f414d5c40e634ec9d8d9f588b8084150a\nfix: preserve copied notification entity annotations\n",
+    "repository": "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3"
+  },
+  "publishedSDK": {
+    "commit": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+    "commitBody": "b4c9891f9f941096a31b653615ef2a66c69a4a8d\nfffb206f6293a9f07745facac0cf788efb25527f\nb4e9344b34402e172dba864fcecc33b26e442084\nfix: share Compose input readiness across native hosts\n",
+    "repository": "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3"
+  },
+  "publicationScope": "Root supplied published b4c identity; fixed Git commit/tree/parent and exact source were read. No network/ref or working-tree read was needed.",
+  "readset": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-hanlin-consumer-impact-audit01/FIXED-READSET.json",
+    "bytes": 54477,
+    "sha256": "9670c97bf112c42f5dcf0ab837826c855155532c6c3aaa1ecf1731b01fa50ea8",
+    "mode": 420
+  },
+  "supplemental": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-hanlin-consumer-impact-audit01/SUPPLEMENTAL-READSET.json",
+    "bytes": 1130,
+    "sha256": "91c58bf6c2b6f599e774c90936267a752d29fd45c5e3b24b32800b12985a95e5",
+    "mode": 420
+  },
+  "matrix": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-hanlin-consumer-impact-audit01/CONSUMER-MATRIX.json",
+    "bytes": 43489,
+    "sha256": "0ab1dae27fd844fcc57b42b9ddc75cfa8bdd182614123eb4e7711fca622cbadb",
+    "mode": 420
+  },
+  "vectorImpact": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-hanlin-consumer-impact-audit01/SOURCE-VECTOR-IMPACT.json",
+    "bytes": 8018,
+    "sha256": "cd698cd7b7ab147b8a08906186b5372f1d574a38aabed15be7cc9109f5e13ffa",
+    "mode": 420
+  },
+  "lockAuthority": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-hanlin-consumer-impact-audit01/LOCK-AUTHORITY.json",
+    "bytes": 4316,
+    "sha256": "e07021013a8214fbe108f60fcf0833aab6267229bb2848c666bbefcc8b77b6b4",
+    "mode": 420
+  },
+  "findings": [
+    {
+      "id": "selected-six-source-equal",
+      "fact": "All six current Hanlin generated bindings equal both5361 andb4c SDK templates exactly. The corresponding runtime sources and resources are unchanged except the same Actions target contains the Compose readiness getter.",
+      "effect": "No selected-host UI/parser/storage/Bridge/notification behavior fix is delivered by this pin alone."
+    },
+    {
+      "id": "whole-package-not-identical",
+      "fact": "Package.swift plus20 source/resource files contain20 exact entries and one changed AIComposeInputController. Swift language5, iOS27, products/targets/sqlite3/resources remain exact.",
+      "effect": "A new pin is a new package compile input; source equality of selected bindings is not full compiled ABI/native acceptance."
+    },
+    {
+      "id": "original-owner-boundary",
+      "fact": "The canonical manifest selects bridge,pickers,data,devices,spotlight,diagnostics; the original test excludes Compose/snippets and requires exactly six files.",
+      "effect": "No SDK Compose or snippet extension/controller/template should be added to Hanlin."
+    },
+    {
+      "id": "generator-authority",
+      "fact": "wire_miniapps_shortcuts in original update_project.py reads the canonical40-hex revision, validates canonical URL/one reference, binds two products only to HanlinMiniApps, and preserves its compile flag. Its original pin-update test requires exactly one graph object difference.",
+      "effect": "Any alignment is a two-path source change: canonical manifest plus PBX output from this existing generator function, retaining all other objects. No hand-edit of PBX or resolved locks."
+    },
+    {
+      "id": "unified-sdk-exclusion",
+      "fact": "generate_manifest.py deliberately excludes a proven HanlinMiniApps-exclusive remote package from the shared SDK graph via standalone_miniapps_package_references. Root Package.swift does not contain iTorahShortcutsKit.",
+      "effect": "A pin-only update should not add the SDK to HanlinApplication or modify the original shared package producer. Generated outputs remain an expectation to verify, not a run result."
+    },
+    {
+      "id": "localization-not-automatic",
+      "fact": "Standalone HostIntegration Hebrew table appends41 keys, but its installer copies selected Swift templates only; package resource files are unchanged.",
+      "effect": "Updating the pin cannot be credited with updating Hanlin host localization. That separate resource integration is outside this audit."
+    },
+    {
+      "id": "lock-and-vector",
+      "fact": "The current app lock and nine package locks contain no SDK pin. PBX is one of837 immutable A2UI04 inputs; app lock is another.",
+      "effect": "A source pin update requires a separately reviewed packet binding; a later actual resolver lock change would require another exact input comparison. Frozen04 remains immutable."
+    }
+  ],
+  "recommendation": {
+    "decision": "Defer changing the SDK pin in already-frozen A2UI/S3 native cohorts. No required selected-six implementation change is gained from b4c; keep their source identities honest.",
+    "optionalMinimalNewSourceIntegration": "If root chooses version alignment, authorize a separate two-path update using existing wire_miniapps_shortcuts, then run the unchanged eight host contract methods on that new tuple. Do not reinstall six identical files or add Compose/snippets.",
+    "proposedPaths": [
+      "Scripts/SDK/miniapps_shortcuts.json",
+      "AI_HLY.xcodeproj/project.pbxproj"
+    ],
+    "proposedRevision": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+    "generatedPBXSHA256": null,
+    "sourceCommit": null,
+    "newPacketOrControllerSHA256": null,
+    "nativeGrant": false,
+    "originalGeneratorRoute": "Original Scripts/SDK/update_project.py:wire_miniapps_shortcuts, also called by update(); default CLI invokes original swift package dump-package120s. No replacement generator is needed.",
+    "originalPortableGate": [
+      "python3",
+      "Scripts/SDK/tests/test_shortcuts_sdk_host.py"
+    ],
+    "testMethods": [
+      "test_original_sdk_links_only_into_miniapps",
+      "test_immutable_pin_and_generator_idempotency",
+      "test_pin_update_preserves_every_other_graph_object",
+      "test_moving_ref_is_rejected",
+      "test_compile_opt_in_has_one_executable_owner",
+      "test_existing_extension_and_signing_inventory_is_preserved",
+      "test_storage_namespace_uses_existing_entitled_group",
+      "test_hanlin_keeps_its_original_snippet_and_share_owners"
+    ],
+    "fullOriginalGeneratorAndNativeResolution": "Separately admitted original workflow only; no reused old d3 acceptance."
+  },
+  "evidenceLimits": {
+    "productEdits": 0,
+    "generatorRuns": 0,
+    "installerRuns": 0,
+    "testsRun": 0,
+    "SwiftOrNativeRuns": 0,
+    "MacCalls": 0,
+    "workingTreeBytesRead": 0,
+    "branchOrRefChanges": 0,
+    "Q06OperationalFilesChanged": 0
+  },
+  "diagnostics": [
+    "Initial abbreviated mirror lookup failed; full fixed object through root-approved Git -C locator succeeded. This is a locator diagnostic.",
+    "First readset collector stopped at a wrong parser path after six exact evidence copies; original import/ls-tree identified Scripts/CI/IntegrationValidation/project_graph.py and all six copies were verified without overwrite.",
+    "Old5361 has no Tests/HostIntegration/test_install.py; a read attempted it after all source comparisons. The scoped absence is historical, not a product failure.",
+    "Large original-source displays were truncated; all conclusions here derive from complete fixed Git evidence copies and bounded selected projections."
+  ]
+}

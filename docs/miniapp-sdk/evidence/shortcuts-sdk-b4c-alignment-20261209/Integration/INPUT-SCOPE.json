@@ -1,0 +1,176 @@
+{
+  "base": "b4f82c2e981882056aa0c1df8a41323673d33480",
+  "productPaths": [
+    "AI_HLY.xcodeproj/project.pbxproj",
+    "Scripts/SDK/miniapps_shortcuts.json"
+  ],
+  "all25ExactTestedInputHashesPreserved": true,
+  "testedInputs": [
+    {
+      "path": "Package.swift",
+      "bytes": 105829,
+      "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69",
+      "mode": 436
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 341932,
+      "sha256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+      "mode": 436
+    },
+    {
+      "path": "Scripts/SDK/miniapps_shortcuts.json",
+      "bytes": 447,
+      "sha256": "59460017c89db899898aec4fd58bd2e155cd54c41cf6634c3c2e12ad6edab300",
+      "mode": 436
+    },
+    {
+      "path": "Scripts/SDK/update_project.py",
+      "bytes": 57398,
+      "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+      "mode": 436
+    },
+    {
+      "path": "Scripts/SDK/tests/test_shortcuts_sdk_host.py",
+      "bytes": 6795,
+      "sha256": "52b0c61b58c9d03363821a34caa29f2c5b9a945f99c4a762cd7a62573dfb18db",
+      "mode": 436
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "mode": 436
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4427,
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "mode": 436
+    },
+    {
+      "path": "HanlinMiniAppsApp/Info.plist",
+      "bytes": 5823,
+      "sha256": "c5b224586798e10740561a18ed312ad1f4296f9b693db761bb69b64357a8f634",
+      "mode": 436
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniApps.entitlements",
+      "bytes": 1250,
+      "sha256": "3b41191835437afb791dd7d9bfc9287e2051c059ef8c2c368377e8063f31292e",
+      "mode": 436
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/Devices.swift",
+      "bytes": 4801,
+      "sha256": "01d4eb0e894d0d27d7ebccfb0feaf8a338bf04d6e181fc2b1677ad1268a7e77c",
+      "mode": 436
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/Diagnostics.swift",
+      "bytes": 1101,
+      "sha256": "75ab859fbac405174c77819a2d3f4b28051bad1920b95b5e5f7ccee349dcaca1",
+      "mode": 436
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/HostBindings.swift",
+      "bytes": 28571,
+      "sha256": "c7e97a487dbdfa57d93b01497dfdf13b9714e700bdbd9076f1e145e8a1678dc7",
+      "mode": 436
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/NativeData.swift",
+      "bytes": 5026,
+      "sha256": "fc523611d9f3bea13248f7b667a557653bfd63da991c79b84fc7c621ac0a372b",
+      "mode": 436
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/Pickers.swift",
+      "bytes": 9534,
+      "sha256": "9a0d16a718423b378c70c015eb900b5fe18c57e328e27c26331565e07468f71b",
+      "mode": 436
+    },
+    {
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/Spotlight.swift",
+      "bytes": 1185,
+      "sha256": "a680792ed1c96f57dd89a5395b21daa2de3a1532de0a44066dd09f8078cbd712",
+      "mode": 436
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "bytes": 11500,
+      "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+      "mode": 436
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Package.resolved",
+      "bytes": 1771,
+      "sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+      "mode": 436
+    },
+    {
+      "path": "Packages/HanlinCoreAI/Package.resolved",
+      "bytes": 4448,
+      "sha256": "466113493d4f055c20236309c83b8d674465c3a3cd983c182cf0444a9fab689e",
+      "mode": 436
+    },
+    {
+      "path": "Packages/HanlinParityMiniApp/Package.resolved",
+      "bytes": 1771,
+      "sha256": "12bab0ef874ee4bc8a1ca62b982a912be3c6b70077ff4eb13cc9e8e9c294f711",
+      "mode": 436
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.resolved",
+      "bytes": 1771,
+      "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+      "mode": 436
+    },
+    {
+      "path": "Packages/HanlinSefariaMiniApp/Package.resolved",
+      "bytes": 1771,
+      "sha256": "826482079b436a8eb7fd2cbabe1f47976f1fb049e7461fe2da2a6dfbb0f0c643",
+      "mode": 436
+    },
+    {
+      "path": "Packages/HanlinSkillFormat/Package.resolved",
+      "bytes": 374,
+      "sha256": "0ce944410a619261329435970fb8f81509687140af7dff3a134e8aa1efae6d9a",
+      "mode": 436
+    },
+    {
+      "path": "Packages/HanlinSwiftUIBridgeGenerator/Package.resolved",
+      "bytes": 396,
+      "sha256": "572f5b827187c0042186b44ee30fd3ec72e205fb202ea398882a64bc5bb74953",
+      "mode": 436
+    },
+    {
+      "path": "Packages/HanlinTextStudioMiniApp/Package.resolved",
+      "bytes": 1771,
+      "sha256": "4f501a5aee7c6bc060b8e0edc92735f713c2633d5dc4f6b71718b0c73636b097",
+      "mode": 436
+    },
+    {
+      "path": "Packages/HanlinWikipediaMiniApp/Package.resolved",
+      "bytes": 1771,
+      "sha256": "6c0486d70cbf33a29a3b62bb9bda998fde0163b90295098a694a0d0ac5b8f23f",
+      "mode": 436
+    }
+  ],
+  "sourceInventorySHA256": "f4c90eea1eeb971a35c470c022d508856bf9515be628f4815881dbd59d84cf1f",
+  "sourceInventoryInputCount": 104,
+  "all104Unchanged": true,
+  "changedPathsOutside104": true,
+  "affectedA2UI837Inputs": [
+    "AI_HLY.xcodeproj/project.pbxproj"
+  ],
+  "affectedAuthored14Inputs": [],
+  "sixBindingsUnchanged": true,
+  "allTenActiveLocksUnchanged": true,
+  "newLockCreated": false,
+  "A2UIFrozenPacketsChanged": false,
+  "native": "NOT_RUN",
+  "actualResolver": "NOT_RUN",
+  "rootTestReplays": 0,
+  "mapChanged": false
+}

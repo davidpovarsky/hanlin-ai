@@ -1,0 +1,107 @@
+{
+  "schema": "HANLIN_SDK_B4C_ACTUAL_PIN_VECTOR_IMPACT01",
+  "baseCommit": "b4f82c2e981882056aa0c1df8a41323673d33480",
+  "currentUncommittedSource": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/hanlin-shortcuts-sdk-b4c-alignment-source01/SOURCE-MANIFEST.json",
+    "bytes": 1567,
+    "sha256": "39cdd31d86b716ebcbc49a997cf43abf8d63a86ab7eb454b9683efd1b3fd8500",
+    "mode": 420
+  },
+  "frozen837": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-generator-source04/SOURCE-MANIFEST.json",
+    "bytes": 353445,
+    "sha256": "5b4bdfb01f49ed6dda618ecc18a60e0b7a749497505e6b53c68b430da55f56a2",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1
+  },
+  "frozen14": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-extraction-source03/SOURCE-FILES.json",
+    "bytes": 4679,
+    "sha256": "818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1
+  },
+  "actualChangedInputCount837": 1,
+  "actualChangedAuthoredCount14": 0,
+  "actualChangedInputs": [
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "old": {
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "bytes": 341932,
+        "sha256": "d1ee5f751bd85aeb074d11c066bd767d56a5bbfbef57f1944042d458927199ce",
+        "mode": 420,
+        "gitMode": "100644",
+        "baseGitBlob": "3bdd597cac9c1d89feecdaa4f83a30bec9eae058",
+        "authoredOverlay": false,
+        "role": "originalGeneratorInput",
+        "mutableByOriginalGenerator": false
+      },
+      "newBytes": 341932,
+      "newSHA256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+      "sourceMode": 436,
+      "expectedArchiveModeRetainedForFuture": 420,
+      "mutableByOriginalGenerator": false
+    }
+  ],
+  "pinManifestOutside837And14": true,
+  "sixInstalledFilesUnchanged": true,
+  "appLockUnchanged": {
+    "path": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-b4c-alignment-3be487f3/AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "bytes": 11500,
+    "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+    "mode": 436,
+    "uid": 0,
+    "nlink": 1
+  },
+  "futureActualLockRequiresSeparateReconciliation": true,
+  "source04OrControl04Modified": false,
+  "source06OrStage06Modified": false,
+  "frozenInputReadback": {
+    "files": [
+      {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-generator-source04/SOURCE-MANIFEST.json",
+        "sha256": "5b4bdfb01f49ed6dda618ecc18a60e0b7a749497505e6b53c68b430da55f56a2",
+        "bytes": 353445,
+        "mode": 420
+      },
+      {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-generator-source04/SOURCE-PACKET.tar.gz",
+        "sha256": "b1676b883500b921a154e2d20c0183df36211099e6d105e5be33e2611d7981c5",
+        "bytes": 2764352,
+        "mode": 420
+      },
+      {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-generator-control-source04/MANIFEST.json",
+        "sha256": "a20fa020e96e74058353a97706956e817b38832e3e3d95ffe4073eb77f2acc03",
+        "bytes": 12396,
+        "mode": 420
+      },
+      {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-extraction-source03/MANIFEST.json",
+        "sha256": "4aa3bd0db1d9879dd7691641149734e7e3e3b8538367a032eafbff2b1de6b7d2",
+        "bytes": 12944,
+        "mode": 420
+      },
+      {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/s3-darwin-qualifier-diagnostic-source06/MANIFEST.json",
+        "sha256": "90cf33200e8fadc60c34265cafde9129b0ad24e6a88c2b9b716a23728f0b47c3",
+        "bytes": 11320,
+        "mode": 420
+      },
+      {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/s3-darwin-qualifier-diagnostic-stage-source06/MANIFEST.json",
+        "sha256": "2f77a075898e1594916e5466a063243aea1075ad686fae079e4196b9f6217ed8",
+        "bytes": 1438,
+        "mode": 420
+      }
+    ],
+    "writeScope": "Only two files in the new owned worktree; these previous artifacts are read-only."
+  },
+  "requiredFutureStep": "Separate original A2UI package/control successor if root elects to generate on this new source; preserve837/14 identities and original14GiB peer/OS4. No automatic invalidation bypass or output-seed waiver.",
+  "newPacket": null,
+  "nativeGrant": false,
+  "actualResolverResult": null
+}

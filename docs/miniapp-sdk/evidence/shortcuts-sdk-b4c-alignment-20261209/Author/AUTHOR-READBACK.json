@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "sourceRows": [
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 341932,
+      "sha256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+      "gitMode": "100644",
+      "workingMode": 436,
+      "evidenceMode": 420,
+      "originalSHA256": "d1ee5f751bd85aeb074d11c066bd767d56a5bbfbef57f1944042d458927199ce",
+      "copy": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/hanlin-shortcuts-sdk-b4c-alignment-source01/Source/AI_HLY.xcodeproj/project.pbxproj",
+        "bytes": 341932,
+        "sha256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+        "mode": 420
+      }
+    },
+    {
+      "path": "Scripts/SDK/miniapps_shortcuts.json",
+      "bytes": 447,
+      "sha256": "59460017c89db899898aec4fd58bd2e155cd54c41cf6634c3c2e12ad6edab300",
+      "gitMode": "100644",
+      "workingMode": 436,
+      "evidenceMode": 420,
+      "originalSHA256": "038e3e4099c94cd6fa6dcd6c467afa24233f6aa40da6e4762b8f2c5309c110d2",
+      "copy": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/hanlin-shortcuts-sdk-b4c-alignment-source01/Source/Scripts/SDK/miniapps_shortcuts.json",
+        "bytes": 447,
+        "sha256": "59460017c89db899898aec4fd58bd2e155cd54c41cf6634c3c2e12ad6edab300",
+        "mode": 420
+      }
+    }
+  ],
+  "original25InputCount": 25,
+  "unchangedPhysicalCount": 23,
+  "trackedLockCount": 1803,
+  "trackedLocksUnchanged": true,
+  "protectedFrozenRows": 6,
+  "sourceWholeReversal": true,
+  "eightRawCaseSetReconciled": true,
+  "head": "b4f82c2e981882056aa0c1df8a41323673d33480",
+  "indexUnchanged": true,
+  "actualWorkingPaths": [
+    "AI_HLY.xcodeproj/project.pbxproj",
+    "Scripts/SDK/miniapps_shortcuts.json"
+  ],
+  "productDiffCheckExitCode": 0,
+  "MacCalls": 0,
+  "commitOrPush": false
+}

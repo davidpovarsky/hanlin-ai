@@ -1,0 +1,99 @@
+{
+  "schema": "HANLIN_SDK_B4C_ALIGNMENT_FROZEN_HANDOFF01",
+  "status": "SOURCE_GENERATED_ORIGINAL_EIGHT_PASS_UNCOMMITTED_FOR_ROOT_REVIEW",
+  "utc": "2026-12-09T06:34:00.656145+00:00",
+  "owner": "/root/miniapps_share",
+  "agent": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-b4c-alignment-3be487f3",
+  "branch": "fix/hanlin-shortcuts-sdk-b4c-alignment-20261209-3be487f3",
+  "HEAD": "b4f82c2e981882056aa0c1df8a41323673d33480",
+  "parent": "41f0a8c45c9256f29550197670ad12e991b9827d",
+  "baseTree": "9b66a58f3482e7d1d9453fa6cbe60aeb74e480e6",
+  "newCommit": null,
+  "push": false,
+  "source": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/hanlin-shortcuts-sdk-b4c-alignment-source01/SOURCE-MANIFEST.json",
+    "bytes": 1567,
+    "sha256": "39cdd31d86b716ebcbc49a997cf43abf8d63a86ab7eb454b9683efd1b3fd8500",
+    "mode": 420
+  },
+  "patch": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/hanlin-shortcuts-sdk-b4c-alignment-source01/PRODUCT.patch",
+    "bytes": 1101,
+    "sha256": "b1a22c6cd8ab096a3d03a67baefff0cd3fd2ff5be3e72f432178d13425d9c0f6",
+    "mode": 420
+  },
+  "generationReceipt": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/hanlin-shortcuts-sdk-b4c-alignment-source01/generation01/RECEIPT.json",
+    "bytes": 1918,
+    "sha256": "1620875d4da5cbe53647d348745d79b9ef897f0eda771122dde755648e8250eb",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1
+  },
+  "generationExecution": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/hanlin-shortcuts-sdk-b4c-alignment-source01/generation01/EXECUTION.json",
+    "bytes": 1038,
+    "sha256": "5d9665bf1f2c56343453ebcb50272444b0012df540914df03018fce66e8a016d",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1
+  },
+  "caseLedger": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/hanlin-shortcuts-sdk-b4c-alignment-source01/CASE-LEDGER.json",
+    "bytes": 2684,
+    "sha256": "057da2eda36b1748acc52b336e1a07fb8310f5e69b665548d38fc934d478c339",
+    "mode": 420
+  },
+  "preservation": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/hanlin-shortcuts-sdk-b4c-alignment-source01/PRESERVATION.json",
+    "bytes": 551515,
+    "sha256": "a028db36e5ab4139e23243e1bc8b640795c30c8107b2bac84f5d75cde7d1dd10",
+    "mode": 420
+  },
+  "immutableVectorImpact": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/hanlin-shortcuts-sdk-b4c-alignment-source01/IMMUTABLE-VECTOR-IMPACT.json",
+    "bytes": 4759,
+    "sha256": "5b6b6ac37f3b74adeb16560d8b54125511514d0411c6f9bb9975ecb0b04db1ee",
+    "mode": 420
+  },
+  "actualChangedFields": [
+    "miniapps_shortcuts.json/revision",
+    "PBX/AC1E55973218BB779E3F09F3/requirement/revision"
+  ],
+  "sixModules": [
+    "bridge",
+    "pickers",
+    "data",
+    "devices",
+    "spotlight",
+    "diagnostics"
+  ],
+  "excludedOwnersRemain": [
+    "compose",
+    "snippets"
+  ],
+  "originalPackageURL": "https://github.com/davidpovarsky/iTorahShortcutsKit",
+  "SDKRevision": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+  "originalSDKRevision": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+  "nativeAcceptance": "NOT_RUN",
+  "resolverAcceptance": "NOT_RUN",
+  "newLockWritten": false,
+  "MacCalls": 0,
+  "testRuns": 1,
+  "originalMethodsPass": 8,
+  "testSourceModified": false,
+  "baselineReplay": false,
+  "sourceFilesChanged": 2,
+  "indexClean": true,
+  "workingTreeClean": false,
+  "workingTreeDirtyReason": "Exactly the two authorized uncommitted product files; no untracked files or other changes.",
+  "authoringDiagnostic": "Initial pre-edit author guard incorrectly equated Git100644 with physical0644. All25 owned checkout files are actually0664/nlink1; retained diagnostic and corrected separate mode accounting, no chmod or product/test failure.",
+  "limits": [
+    "Source-only version alignment; no new compiled SDK ABI or actual resolved checkout qualification.",
+    "All six generated binding bodies remain exact to old/new SDK; no installer or Compose/snippet host adoption.",
+    "Every original lock remains unchanged. Any future actual resolver output must prove exactb4c and be reviewed separately from oldd3 evidence.",
+    "Existing A2UI04 and S3/Q06 artifacts remain frozen; one PBX837 input now differs in this new worktree and must be bound before any future generator use.",
+    "Root owns review/integration. No commit or push was authorized or performed."
+  ]
+}

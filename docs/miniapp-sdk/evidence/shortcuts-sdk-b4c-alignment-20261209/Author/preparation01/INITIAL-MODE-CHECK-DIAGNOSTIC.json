@@ -1,0 +1,193 @@
+{
+  "rawFailure": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_e1faacdfa7d9449a89c86ff3d887acd3/script.py\", line 32, in <module>\n    assert stat.S_IMODE(s.st_mode)==int(index[p]['gitMode'],8)&511\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "observation": {
+    "HEAD": "b4f82c2e981882056aa0c1df8a41323673d33480",
+    "branch": "fix/hanlin-shortcuts-sdk-b4c-alignment-20261209-3be487f3",
+    "status": "",
+    "materialized": [
+      {
+        "path": "Package.swift",
+        "mode": "0o664",
+        "bytes": 105829,
+        "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69",
+        "nlink": 1
+      },
+      {
+        "path": "HanlinMiniAppsApp/Info.plist",
+        "mode": "0o664",
+        "bytes": 5823,
+        "sha256": "c5b224586798e10740561a18ed312ad1f4296f9b693db761bb69b64357a8f634",
+        "nlink": 1
+      },
+      {
+        "path": "HanlinMiniAppsApp/HanlinMiniApps.entitlements",
+        "mode": "0o664",
+        "bytes": 1250,
+        "sha256": "3b41191835437afb791dd7d9bfc9287e2051c059ef8c2c368377e8063f31292e",
+        "nlink": 1
+      },
+      {
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "mode": "0o664",
+        "bytes": 341932,
+        "sha256": "d1ee5f751bd85aeb074d11c066bd767d56a5bbfbef57f1944042d458927199ce",
+        "nlink": 1
+      },
+      {
+        "path": "HanlinMiniAppsApp/ShortcutsSDK/Diagnostics.swift",
+        "mode": "0o664",
+        "bytes": 1101,
+        "sha256": "75ab859fbac405174c77819a2d3f4b28051bad1920b95b5e5f7ccee349dcaca1",
+        "nlink": 1
+      },
+      {
+        "path": "HanlinMiniAppsApp/ShortcutsSDK/Pickers.swift",
+        "mode": "0o664",
+        "bytes": 9534,
+        "sha256": "9a0d16a718423b378c70c015eb900b5fe18c57e328e27c26331565e07468f71b",
+        "nlink": 1
+      },
+      {
+        "path": "HanlinMiniAppsApp/ShortcutsSDK/NativeData.swift",
+        "mode": "0o664",
+        "bytes": 5026,
+        "sha256": "fc523611d9f3bea13248f7b667a557653bfd63da991c79b84fc7c621ac0a372b",
+        "nlink": 1
+      },
+      {
+        "path": "HanlinMiniAppsApp/ShortcutsSDK/Spotlight.swift",
+        "mode": "0o664",
+        "bytes": 1185,
+        "sha256": "a680792ed1c96f57dd89a5395b21daa2de3a1532de0a44066dd09f8078cbd712",
+        "nlink": 1
+      },
+      {
+        "path": "HanlinMiniAppsApp/ShortcutsSDK/HostBindings.swift",
+        "mode": "0o664",
+        "bytes": 28571,
+        "sha256": "c7e97a487dbdfa57d93b01497dfdf13b9714e700bdbd9076f1e145e8a1678dc7",
+        "nlink": 1
+      },
+      {
+        "path": "HanlinMiniAppsApp/ShortcutsSDK/Devices.swift",
+        "mode": "0o664",
+        "bytes": 4801,
+        "sha256": "01d4eb0e894d0d27d7ebccfb0feaf8a338bf04d6e181fc2b1677ad1268a7e77c",
+        "nlink": 1
+      },
+      {
+        "path": "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "mode": "0o664",
+        "bytes": 11500,
+        "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+        "nlink": 1
+      },
+      {
+        "path": "Packages/HanlinSefariaMiniApp/Package.resolved",
+        "mode": "0o664",
+        "bytes": 1771,
+        "sha256": "826482079b436a8eb7fd2cbabe1f47976f1fb049e7461fe2da2a6dfbb0f0c643",
+        "nlink": 1
+      },
+      {
+        "path": "Packages/HanlinPlatform/Package.resolved",
+        "mode": "0o664",
+        "bytes": 1771,
+        "sha256": "453087cb3345b7c6bb24c00a682f41ffa9708ebd328e60b583f6e04276bf789d",
+        "nlink": 1
+      },
+      {
+        "path": "Packages/HanlinSwiftUIBridgeGenerator/Package.resolved",
+        "mode": "0o664",
+        "bytes": 396,
+        "sha256": "572f5b827187c0042186b44ee30fd3ec72e205fb202ea398882a64bc5bb74953",
+        "nlink": 1
+      },
+      {
+        "path": "Packages/HanlinWikipediaMiniApp/Package.resolved",
+        "mode": "0o664",
+        "bytes": 1771,
+        "sha256": "6c0486d70cbf33a29a3b62bb9bda998fde0163b90295098a694a0d0ac5b8f23f",
+        "nlink": 1
+      },
+      {
+        "path": "Packages/HanlinCoreAI/Package.resolved",
+        "mode": "0o664",
+        "bytes": 4448,
+        "sha256": "466113493d4f055c20236309c83b8d674465c3a3cd983c182cf0444a9fab689e",
+        "nlink": 1
+      },
+      {
+        "path": "Packages/HanlinAgentSDK/Package.resolved",
+        "mode": "0o664",
+        "bytes": 1771,
+        "sha256": "543da4b8e9fe589c8d071fa3599d30034cb39bd57e839ba6130f754cdad701ca",
+        "nlink": 1
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Package.resolved",
+        "mode": "0o664",
+        "bytes": 1771,
+        "sha256": "4f501a5aee7c6bc060b8e0edc92735f713c2633d5dc4f6b71718b0c73636b097",
+        "nlink": 1
+      },
+      {
+        "path": "Packages/HanlinSkillFormat/Package.resolved",
+        "mode": "0o664",
+        "bytes": 374,
+        "sha256": "0ce944410a619261329435970fb8f81509687140af7dff3a134e8aa1efae6d9a",
+        "nlink": 1
+      },
+      {
+        "path": "Packages/HanlinParityMiniApp/Package.resolved",
+        "mode": "0o664",
+        "bytes": 1771,
+        "sha256": "12bab0ef874ee4bc8a1ca62b982a912be3c6b70077ff4eb13cc9e8e9c294f711",
+        "nlink": 1
+      },
+      {
+        "path": "Scripts/SDK/update_project.py",
+        "mode": "0o664",
+        "bytes": 57398,
+        "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+        "nlink": 1
+      },
+      {
+        "path": "Scripts/SDK/miniapps_shortcuts.json",
+        "mode": "0o664",
+        "bytes": 447,
+        "sha256": "038e3e4099c94cd6fa6dcd6c467afa24233f6aa40da6e4762b8f2c5309c110d2",
+        "nlink": 1
+      },
+      {
+        "path": "Scripts/ProductSplit/extension_inventory.py",
+        "mode": "0o664",
+        "bytes": 4427,
+        "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+        "nlink": 1
+      },
+      {
+        "path": "Scripts/SDK/tests/test_shortcuts_sdk_host.py",
+        "mode": "0o664",
+        "bytes": 6795,
+        "sha256": "52b0c61b58c9d03363821a34caa29f2c5b9a945f99c4a762cd7a62573dfb18db",
+        "nlink": 1
+      },
+      {
+        "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+        "mode": "0o664",
+        "bytes": 27514,
+        "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+        "nlink": 1
+      }
+    ],
+    "evidencePaths": [
+      "preparation01/PREFLIGHT.txt",
+      "preparation01/DEPENDENCY-READ.txt"
+    ]
+  },
+  "reason": "Author attempted to equate Git100644 with physical0644. Git checkout on this shared host gives physical0664 for all25 selected regular files. Git executable-bit classification and exact observed physical metadata are separate.",
+  "sourceChmodPerformed": false,
+  "productEditedBeforeCorrection": false,
+  "testsOrGeneratorRun": false
+}
