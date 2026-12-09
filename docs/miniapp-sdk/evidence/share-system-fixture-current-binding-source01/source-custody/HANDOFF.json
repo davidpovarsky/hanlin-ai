@@ -1,0 +1,81 @@
+{
+  "time": "2026-12-09T20:10:29.616472+00:00",
+  "owner": {
+    "agent": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+    "lane": "/root/miniapps_share",
+    "conversation": "conv-3be487f363704f81bcec61339386b15f",
+    "run": "chat-2d21069b401a48239a489dcbb152a1fd"
+  },
+  "base": "005c2e44bf64054362c5fbcfa89a1d24dfaa101d",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+  "branch": "fix/share-system-fixture-binding-20261209-3be487f3",
+  "immutable": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/immutable01",
+  "manifestSHA256": "2dc814c65cf586cd49addef65c71d0db12d9eceb4b0bd1fbbf803dafa1c06014",
+  "readback": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/custody01/READBACK.json",
+    "sha256": "1e42fd556378c6251a00c43f2443824899b327a8a0fa75158cab684e7d359ad9"
+  },
+  "productPaths": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+      "sha256": "0128ab8d3034ec16e8753ad8499d0d1b3c5e66b59046a44c4198fd211886fdb9",
+      "bytes": 14873,
+      "mode": "0o644",
+      "indexAndSourceCopyExact": true
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+      "sha256": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b",
+      "bytes": 7403,
+      "mode": "0o644",
+      "indexAndSourceCopyExact": true
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+      "sha256": "93c710f586418b1ac0b08fa53a9efa4b7fa71b7e340231b1642b2ae6f209625c",
+      "bytes": 1540,
+      "mode": "0o644",
+      "indexAndSourceCopyExact": true
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+      "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633",
+      "bytes": 20009,
+      "mode": "0o644",
+      "indexAndSourceCopyExact": true
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+      "sha256": "92cdcae81b531000605d1d21d2ee0000caefd86ddc1c067bc35c4ae21abb8f9d",
+      "bytes": 10245,
+      "mode": "0o664",
+      "indexAndSourceCopyExact": true
+    },
+    {
+      "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "sha256": "e8f63a7ea76964d3cceee95d7c7a66bb7799512bb70c6f01739eb6395a0c4c2c",
+      "bytes": 30449,
+      "mode": "0o664",
+      "indexAndSourceCopyExact": true
+    }
+  ],
+  "reportSHA256": "948ab26a8a230ded78f517e2f88c57bb2220adac08e370e8119f44a7b57abd2a",
+  "testPlanSHA256": "2d6aee2ae775b2f333bf35432915823de6c329eeff9bf727433b4533e508630b",
+  "patchSHA256": "297693e6d3e9bc60cafb99594a5e36af33f0c936edb129e9f17c81a4349f1b9f",
+  "peerOwner": "/root/presentation_sdk",
+  "state": "Source frozen; peer and Root review before any original portable execution; no commit/push/native grant",
+  "limits": {
+    "sourceDiskBytes": 67108864,
+    "sourceRAMBytes": 268435456,
+    "hostFreeFloorBytes": 5368709120,
+    "hostAvailableRAMFloorBytes": 1073741824
+  },
+  "tests": {
+    "originalPortableMethods": 5,
+    "newPortableMethods": 4,
+    "totalPortableMethods": 9,
+    "newAuthoredScenarioVariants": 15,
+    "originalUIMethods": 11,
+    "status": "NOT_RUN"
+  }
+}

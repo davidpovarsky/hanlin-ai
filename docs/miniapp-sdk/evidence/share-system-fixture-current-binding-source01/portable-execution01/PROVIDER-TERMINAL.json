@@ -1,0 +1,27 @@
+{
+  "source": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/portable-execution01/PROVIDER-RESULT.json",
+    "bytes": 2232,
+    "sha256": "286ddf29fc54a71f3c4f2c0efd89385360b304d74a47493e2fba44be5ebd6a90"
+  },
+  "fieldsCopiedFromActualProvider": {
+    "ok": true,
+    "returncode": 0,
+    "duration": 3.07,
+    "command": [
+      "sudo",
+      "sh",
+      "-c",
+      "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+      "sh",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_bf465b37f46b42ce940ee38d24a192e9/sentinelx_env.sh",
+      "",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_bf465b37f46b42ce940ee38d24a192e9/script.py",
+      "candidate01"
+    ]
+  },
+  "providerOutputSHA256": "e453d100bb85630858c94b9c6e83a7999a02be342f4c5509f694fe32acda5047",
+  "recordedUTC": "2026-12-09T20:24:32.403925+00:00",
+  "notASecondInvocation": true
+}

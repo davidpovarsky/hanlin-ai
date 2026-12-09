@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/SDK/tests",
+    "-p",
+    "test_miniapp_share_adapter.py",
+    "-v"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+  "startedUTC": "2026-12-09T20:23:02.905532+00:00",
+  "endedUTC": "2026-12-09T20:23:05.428451+00:00",
+  "elapsedSeconds": 2.5229186579817906,
+  "pid": 3936681,
+  "pgid": 3936681,
+  "knownClosure": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "returncode": 0,
+  "timedOut": false,
+  "signals": [],
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "092c8e65272d33a2e009c66051d9bee77ef6aa4bdb982016c1273c12d683f8de",
+  "stdout": "",
+  "stderr": "test_adding_adapter_to_legacy_share_or_main_app_is_rejected (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_adding_adapter_to_legacy_share_or_main_app_is_rejected) ... ok\ntest_duplicate_adapter_declaration_is_rejected (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_duplicate_adapter_declaration_is_rejected) ... ok\ntest_optional_adapter_has_one_shipping_owner (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_optional_adapter_has_one_shipping_owner) ... ok\ntest_original_extension_generator_is_idempotent (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_original_extension_generator_is_idempotent) ... ok\ntest_stale_plain_share_dependency_is_rejected (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_stale_plain_share_dependency_is_rejected) ... ok\ntest_optional_preparation_binds_original_targets_storage_and_producers (test_miniapp_share_adapter.OptionalSystemSharePreparationTests.test_optional_preparation_binds_original_targets_storage_and_producers) ... ok\ntest_optional_preparation_preserves_sources_and_exact_original_app_switch (test_miniapp_share_adapter.OptionalSystemSharePreparationTests.test_optional_preparation_preserves_sources_and_exact_original_app_switch) ... ok\ntest_optional_preparation_refuses_occupied_or_overlapping_outputs (test_miniapp_share_adapter.OptionalSystemSharePreparationTests.test_optional_preparation_refuses_occupied_or_overlapping_outputs) ... ok\ntest_optional_preparation_rejects_stale_missing_or_ambiguous_sources (test_miniapp_share_adapter.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_stale_missing_or_ambiguous_sources) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 2.308s\n\nOK\n"
+}

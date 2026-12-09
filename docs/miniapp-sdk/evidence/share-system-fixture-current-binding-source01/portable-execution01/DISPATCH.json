@@ -1,0 +1,36 @@
+{
+  "atUTC": "2026-12-09T20:22:23.022306+00:00",
+  "route": {
+    "link_id": "link_6b037fa8537081919acb0c7a2cb11e3e",
+    "host_id": "host_d9371d7904a92eba",
+    "sudo": true,
+    "interpreter": "python3",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "sourcePath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/portable-driver-source01/RUN.py",
+  "sourceSHA256": "90093dfa5c215eb49429ce4d1081fc94d586c80b2350ce497bdeb5a8ad0fab10",
+  "args": [
+    "candidate01"
+  ],
+  "timeoutSeconds": 180,
+  "rootAuthorization": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/portable-execution01/ROOT-AUTHORIZATION.json",
+    "bytes": 1582,
+    "sha256": "940470c563ca55b8643ce39286e0c85701786f7f0a6a88a4b8b4e503b6ea9699"
+  },
+  "resourceNotice": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/portable-execution01/RESOURCE-NOTICE.json",
+    "bytes": 1581,
+    "sha256": "170edceabbc6a7fbb1fc9800f270253e0f85a40732a48c3874d2745896986bce"
+  },
+  "freshPreflight": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/portable-execution01/FRESH-PREFLIGHT.json",
+    "bytes": 598,
+    "sha256": "c080e5d41f8c27c28b1f7112dcda7784c070c2cd0961d4b87eb37668ac5bbda4"
+  },
+  "sourcePassedAsExactControllerBytes": true,
+  "actualProviderResult": null,
+  "runCountAuthorized": 1
+}

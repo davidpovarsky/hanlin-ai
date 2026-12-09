@@ -1,0 +1,9 @@
+{
+  "kind": "PRESERVED_CLIENT_ORCHESTRATION_DIAGNOSTIC",
+  "observedToolOutput": "Script failed; Script error: SyntaxError: Invalid or unexpected token",
+  "cause": "An unescaped Markdown backtick terminated the JavaScript source string before the remote tool call.",
+  "remoteScriptInvoked": false,
+  "productOrIndexMutation": false,
+  "testsInvoked": false,
+  "correction": "Use plain text in the publication README string. This records a client preparation failure, not a product failure."
+}

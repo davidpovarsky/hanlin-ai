@@ -1,0 +1,66 @@
+{
+  "kind": "ACTUAL_ORIGINAL_NINE_METHOD_OUTCOMES",
+  "rawStderr": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/candidate01/miniapp-share-adapter.stderr",
+    "bytes": 1743,
+    "sha256": "092c8e65272d33a2e009c66051d9bee77ef6aa4bdb982016c1273c12d683f8de"
+  },
+  "rawStdout": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/candidate01/miniapp-share-adapter.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "methodOutcomes": [
+    {
+      "text": "test_adding_adapter_to_legacy_share_or_main_app_is_rejected (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_adding_adapter_to_legacy_share_or_main_app_is_rejected) ... ok",
+      "status": "PASS"
+    },
+    {
+      "text": "test_duplicate_adapter_declaration_is_rejected (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_duplicate_adapter_declaration_is_rejected) ... ok",
+      "status": "PASS"
+    },
+    {
+      "text": "test_optional_adapter_has_one_shipping_owner (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_optional_adapter_has_one_shipping_owner) ... ok",
+      "status": "PASS"
+    },
+    {
+      "text": "test_original_extension_generator_is_idempotent (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_original_extension_generator_is_idempotent) ... ok",
+      "status": "PASS"
+    },
+    {
+      "text": "test_stale_plain_share_dependency_is_rejected (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_stale_plain_share_dependency_is_rejected) ... ok",
+      "status": "PASS"
+    },
+    {
+      "text": "test_optional_preparation_binds_original_targets_storage_and_producers (test_miniapp_share_adapter.OptionalSystemSharePreparationTests.test_optional_preparation_binds_original_targets_storage_and_producers) ... ok",
+      "status": "PASS"
+    },
+    {
+      "text": "test_optional_preparation_preserves_sources_and_exact_original_app_switch (test_miniapp_share_adapter.OptionalSystemSharePreparationTests.test_optional_preparation_preserves_sources_and_exact_original_app_switch) ... ok",
+      "status": "PASS"
+    },
+    {
+      "text": "test_optional_preparation_refuses_occupied_or_overlapping_outputs (test_miniapp_share_adapter.OptionalSystemSharePreparationTests.test_optional_preparation_refuses_occupied_or_overlapping_outputs) ... ok",
+      "status": "PASS"
+    },
+    {
+      "text": "test_optional_preparation_rejects_stale_missing_or_ambiguous_sources (test_miniapp_share_adapter.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_stale_missing_or_ambiguous_sources) ... ok",
+      "status": "PASS"
+    }
+  ],
+  "counts": {
+    "reportedMethods": 9,
+    "PASS": 9,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "sourceAccounting": {
+    "originalMethods": 5,
+    "newMethods": 4,
+    "newPositiveScenarios": 2,
+    "newNegativeVariants": 13
+  },
+  "subtestQualification": "Successful subtests are not separately emitted by this original unittest verbosity. Fifteen new authored scenario variants are source accounting within four passed methods, not fifteen additional raw outcome records.",
+  "nativeUI": "All eleven original UI methods NOT_RUN"
+}

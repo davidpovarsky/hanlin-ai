@@ -1,0 +1,25 @@
+{
+  "baseHeadExact": true,
+  "stagedOnlySixPaths": true,
+  "sixProposalBaseInputsEqual": true,
+  "sourceSyntax": "AST parse only; neither candidate module nor tests imported/executed",
+  "wholeOriginalTestAndREADMEInversesExact": true,
+  "originalMethodAndHelperCount": 7,
+  "originalPortableMethodCount": 5,
+  "newPortableMethodCount": 4,
+  "originalUIFileBytesExact": 20009,
+  "threeOriginalQAByteIdentitiesExact": true,
+  "sevenEmbeddedSDKDataFilesExact": true,
+  "SDK44FixedGitExact": true,
+  "inputVectorIntersectionsZero": true,
+  "canonicalTypedCancellationGuardUnchanged": true,
+  "commonConfigSHA256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+  "productDiffCheck": {
+    "returncode": 0,
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "note": "Raw warnings, if any, are preserved; inherited original bytes are not reformatted."
+  },
+  "nativeTests": "NOT_RUN",
+  "portableTests": "NOT_RUN"
+}

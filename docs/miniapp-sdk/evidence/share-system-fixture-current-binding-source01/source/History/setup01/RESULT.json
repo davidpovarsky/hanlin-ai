@@ -1,0 +1,259 @@
+{
+  "timestamp": "2026-12-09T19:48:40.158966+00:00",
+  "base": "005c2e44bf64054362c5fbcfa89a1d24dfaa101d",
+  "branch": "fix/share-system-fixture-binding-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+  "gitDir": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+  "head": "005c2e44bf64054362c5fbcfa89a1d24dfaa101d",
+  "status": "",
+  "freeBefore": 12078702592,
+  "availableRAMBefore": 7306330112,
+  "hostFloorBytes": {
+    "disk": 5368709120,
+    "ram": 1073741824
+  },
+  "sourceCapBytes": {
+    "disk": 67108864,
+    "ram": 268435456
+  },
+  "allocatedOwnBytes": 5677056,
+  "inputs": [
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+      "bytes": 3474,
+      "sha256": "8ad848d4f85e89b9a1b42283fad6b5da708b55fcded5732aa04a9ddb1b9d170f",
+      "mode": "0o664",
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3/Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "bytes": 4161,
+      "sha256": "710b44213fd54b4424f7c7ee56f5de14fcd0b4a14b84ded664ed81ebcb94b6c1",
+      "mode": "0o664",
+      "nlink": 1
+    }
+  ],
+  "commonConfigBeforeAndAfterSHA256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+  "steps": [
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+        "show-ref",
+        "--verify",
+        "--quiet",
+        "refs/heads/fix/share-system-fixture-binding-20261209-3be487f3"
+      ],
+      "cwd": null,
+      "returncode": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/opt/project-heartbeat/agent_inbox.py",
+        "send",
+        "--agent",
+        "agent-9c293c1cf55e4140a146da3aff2a16c1",
+        "--to",
+        "conversation:conv-3be487f363704f81bcec61339386b15f",
+        "--project",
+        "iTorahShortcutsKit",
+        "--kind",
+        "message",
+        "--subject",
+        "Owned optional ActionsLab six-path source implementation",
+        "--body",
+        "Owned source scope under Root approval: isolated fix/share-system-fixture-binding-20261209-3be487f3 at 005c2e44bf64054362c5fbcfa89a1d24dfaa101d. Exactly prepare_actions_lab.py, HanlinMiniAppsQA/HanlinSystemShareViewController.swift, HanlinMiniAppsQA/Info.plist, HanlinShareSystemTests/HanlinShareSystemTests.swift and README.md under Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures, plus Scripts/SDK/tests/test_miniapp_share_adapter.py. Three QA files restore exact originals; original five portable/eleven UI cases, SDK44, both installers/generator/SecondHost preserved. Source-only 64MiB/256MiB, host 5GiB/1GiB. No generator/install/compiler/test/Mac/locks/push; freeze before portable execution. Source CI and P MediaReplay scopes disjoint.",
+        "--ref",
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01"
+      ],
+      "cwd": null,
+      "returncode": 0,
+      "stdout": "{\"ok\": true, \"id\": \"msg-c210726d13c841b8b198f4087ff92f53\", \"created_at\": 1796845716, \"target\": \"conversation:conv-3be487f363704f81bcec61339386b15f\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/opt/project-heartbeat/heartbeat.py",
+        "--project",
+        "iTorahShortcutsKit",
+        "--run",
+        "chat-2d21069b401a48239a489dcbb152a1fd",
+        "--state",
+        "working",
+        "--stage",
+        "Implement accepted six-path optional ActionsLab binding; no producer/test execution",
+        "--evidence",
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/BASE-PREFLIGHT.json",
+        "--conversation-id",
+        "conv-3be487f363704f81bcec61339386b15f",
+        "--agent-id",
+        "agent-9c293c1cf55e4140a146da3aff2a16c1",
+        "--agent-kind",
+        "chatgpt",
+        "--conversation-title",
+        "iTorahShortcutsKit — Share and MiniApps"
+      ],
+      "cwd": null,
+      "returncode": 0,
+      "stdout": "{\"project\": \"iTorahShortcutsKit\", \"project_id\": \"ddde5fbae7154053fb3fc881ae8bbb6e\", \"run\": \"chat-2d21069b401a48239a489dcbb152a1fd\", \"state\": \"working\", \"stage\": \"Implement accepted six-path optional ActionsLab binding; no producer/test execution\", \"evidence\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/BASE-PREFLIGHT.json\", \"at\": 1796845716, \"conversation_id\": \"conv-3be487f363704f81bcec61339386b15f\", \"agent_id\": \"agent-9c293c1cf55e4140a146da3aff2a16c1\", \"agent_kind\": \"chatgpt\", \"conversation_title\": \"iTorahShortcutsKit — Share and MiniApps\", \"first_at\": 1796649375}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "-b",
+        "fix/share-system-fixture-binding-20261209-3be487f3",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+        "005c2e44bf64054362c5fbcfa89a1d24dfaa101d"
+      ],
+      "cwd": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Preparing worktree (new branch 'fix/share-system-fixture-binding-20261209-3be487f3')\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+        "sparse-checkout",
+        "init",
+        "--no-cone"
+      ],
+      "cwd": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "cwd": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+        "read-tree",
+        "-mu",
+        "HEAD"
+      ],
+      "cwd": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": null,
+      "returncode": 0,
+      "stdout": "005c2e44bf64054362c5fbcfa89a1d24dfaa101d\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": null,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+        "rev-parse",
+        "--absolute-git-dir"
+      ],
+      "cwd": null,
+      "returncode": 0,
+      "stdout": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-system-fixture-binding-3be487f3\n",
+      "stderr": ""
+    }
+  ],
+  "productEdits": false,
+  "producerOrTestsRun": false,
+  "macCalls": 0
+}

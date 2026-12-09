@@ -1,0 +1,136 @@
+{
+  "atUTC": "2026-12-09T20:35:17.938791+00:00",
+  "head": "005c2e44bf64054362c5fbcfa89a1d24dfaa101d",
+  "branch": "fix/share-system-fixture-binding-20261209-3be487f3",
+  "statusHex": "4120205061636b616765732f48616e6c696e417070457874656e73696f6e7353444b2f54657374732f48616e6c696e4d696e694170705368617265554954657374732f53797374656d46697874757265732f48616e6c696e4d696e694170707351412f48616e6c696e53797374656d536861726556696577436f6e74726f6c6c65722e7377696674004120205061636b616765732f48616e6c696e417070457874656e73696f6e7353444b2f54657374732f48616e6c696e4d696e694170705368617265554954657374732f53797374656d46697874757265732f48616e6c696e4d696e694170707351412f496e666f2e706c697374004120205061636b616765732f48616e6c696e417070457874656e73696f6e7353444b2f54657374732f48616e6c696e4d696e694170705368617265554954657374732f53797374656d46697874757265732f48616e6c696e536861726553797374656d54657374732f48616e6c696e536861726553797374656d54657374732e7377696674004d20205061636b616765732f48616e6c696e417070457874656e73696f6e7353444b2f54657374732f48616e6c696e4d696e694170705368617265554954657374732f53797374656d46697874757265732f524541444d452e6d64004120205061636b616765732f48616e6c696e417070457874656e73696f6e7353444b2f54657374732f48616e6c696e4d696e694170705368617265554954657374732f53797374656d46697874757265732f707265706172655f616374696f6e735f6c61622e7079004d2020536372697074732f53444b2f74657374732f746573745f6d696e696170705f73686172655f616461707465722e707900",
+  "unstaged": false,
+  "proofPrefix": "docs/miniapp-sdk/evidence/share-system-fixture-current-binding-source01/",
+  "proofPrefixAbsentAtBase": true,
+  "resource": {
+    "freeBytes": 18561912832,
+    "availableRAMBytes": 8041431040,
+    "hostFloors": {
+      "diskBytes": 5368709120,
+      "RAMBytes": 1073741824
+    },
+    "ownCaps": {
+      "diskBytes": 67108864,
+      "RAMBytes": 268435456
+    }
+  },
+  "protectedBeforePublication": [
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3/.git",
+      "sha256": "a364b6c0825e89d8d74a3d286f6f65d36c12fb160eac82b9a98e86ecf61a6935",
+      "bytes": 115
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-system-fixture-binding-3be487f3/HEAD",
+      "sha256": "a8dbdf74759e27183c8b457194f6674ba70c943439f3b1d6f1186d8e4789d109",
+      "bytes": 67
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-system-fixture-binding-3be487f3/index",
+      "sha256": "7b0604e00d3b39337ef183979421f68c17b788ecd444119f36c31a7ba651cc81",
+      "bytes": 4995374
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-system-fixture-binding-3be487f3/config.worktree",
+      "sha256": "97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13",
+      "bytes": 58
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-system-fixture-binding-3be487f3/info/sparse-checkout",
+      "sha256": "efc42160da131905429c7bb7cf92322ed98e3acf3fa45323485eebbed98f4c4a",
+      "bytes": 513
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-system-fixture-binding-3be487f3/commondir",
+      "sha256": "340ddcb67a6204f742cd1e28e5b462622dde7daaa8ee36001897196aacdc6d47",
+      "bytes": 6
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-system-fixture-binding-3be487f3/gitdir",
+      "sha256": "60f116be8fd60390459abe29a81a10becfa638d8e8942aaa470841413f8b1446",
+      "bytes": 86
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/fix/share-system-fixture-binding-20261209-3be487f3",
+      "sha256": "05861613eaa89a92f8e09d062a20b5ba1249afd9b6750597d0152412763d60d2",
+      "bytes": 41
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/config",
+      "sha256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+      "bytes": 11593
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/immutable01/MANIFEST.json",
+      "sha256": "2dc814c65cf586cd49addef65c71d0db12d9eceb4b0bd1fbbf803dafa1c06014",
+      "bytes": 10745
+    }
+  ],
+  "inbox": [
+    {
+      "agent": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+      "query": [
+        "/usr/bin/python3",
+        "/opt/project-heartbeat/agent_inbox.py",
+        "list",
+        "--agent",
+        "agent-9c293c1cf55e4140a146da3aff2a16c1",
+        "--conversation",
+        "conv-3be487f363704f81bcec61339386b15f",
+        "--limit",
+        "80"
+      ],
+      "stdoutSHA256": "7f6ecc6a29fee077ff9c053733b7f5bb19e3bc10f9cb9da0c50c8eb2e3f0434a",
+      "messages": 80,
+      "GuideOtzReplies": []
+    },
+    {
+      "agent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+      "query": [
+        "/usr/bin/python3",
+        "/opt/project-heartbeat/agent_inbox.py",
+        "list",
+        "--agent",
+        "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+        "--conversation",
+        "conv-3be487f363704f81bcec61339386b15f",
+        "--limit",
+        "80"
+      ],
+      "stdoutSHA256": "de32551562fdc3e6e7a37927282dce2702f465341bfbd7e3219d8b4a1253eefb",
+      "messages": 80,
+      "GuideOtzReplies": []
+    }
+  ],
+  "commitHooks": [
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/hooks/pre-commit",
+      "exists": false,
+      "executable": false
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/hooks/prepare-commit-msg",
+      "exists": false,
+      "executable": false
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/hooks/commit-msg",
+      "exists": false,
+      "executable": false
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/hooks/post-commit",
+      "exists": false,
+      "executable": false
+    }
+  ],
+  "rootExecutionAcceptance": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-current-binding-root-execution-review01.json",
+    "bytes": 2112,
+    "sha256": "0e3f1e5988aed0bbf5bb73112a5348f6cd4b1bd0a76ffd78718dfc5cce3485f6"
+  }
+}

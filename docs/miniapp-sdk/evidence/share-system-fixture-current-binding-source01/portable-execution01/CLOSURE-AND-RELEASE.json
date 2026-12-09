@@ -1,0 +1,37 @@
+{
+  "atUTC": "2026-12-09T20:24:34.771391+00:00",
+  "result": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/candidate01/miniapp-share-adapter.json",
+    "sha256": "49de757bb170d02a4b81d99b7869442744fb0488f04feffe180d9a590f11d8c0",
+    "returncode": 0,
+    "elapsedSeconds": 2.5229186579817906,
+    "pid": 3936681,
+    "pgid": 3936681,
+    "signals": []
+  },
+  "providerTerminal": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/portable-execution01/PROVIDER-TERMINAL.json",
+    "bytes": 1133,
+    "sha256": "a016202d8d46d48478530cbc740b3b991552a292fa34fa9d350a91426f1bca51"
+  },
+  "independentClosure": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/portable-execution01/independent-closure01/OBSERVATION.json",
+    "bytes": 21151,
+    "sha256": "14241924351a208dd82c57ccffd6bc47b3c7327d023c437a1d8089b41e50dd25"
+  },
+  "caseLedger": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/portable-execution01/CASE-LEDGER.json",
+    "bytes": 3338,
+    "sha256": "ac223ee687bafa148dec4c4293e2aa370c45bedaef415de8fc5d24c7c49f09d4"
+  },
+  "release": {
+    "ownedDiskForecastBytes": 67108864,
+    "ownedRAMForecastBytes": 268435456,
+    "onlyThisPortableTestScope": true,
+    "physicalEvidenceRetained": true
+  },
+  "sourcePreserved": true,
+  "nativeAcceptance": false,
+  "actualInvocationCount": 1,
+  "automaticRerun": false
+}

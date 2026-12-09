@@ -1,0 +1,42 @@
+{
+  "time": "2026-12-09T19:59:57.478162+00:00",
+  "head": "005c2e44bf64054362c5fbcfa89a1d24dfaa101d",
+  "branch": "fix/share-system-fixture-binding-20261209-3be487f3",
+  "status": "",
+  "paths": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+      "exists": false
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+      "exists": false
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+      "exists": false
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+      "exists": false
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+      "exists": true,
+      "bytes": 3474,
+      "sha256": "8ad848d4f85e89b9a1b42283fad6b5da708b55fcded5732aa04a9ddb1b9d170f"
+    },
+    {
+      "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "exists": true,
+      "bytes": 4161,
+      "sha256": "710b44213fd54b4424f7c7ee56f5de14fcd0b4a14b84ded664ed81ebcb94b6c1"
+    }
+  ],
+  "knownWorktreeProcessScope": [],
+  "free": 16649306112,
+  "availableRAM": 8736997376,
+  "macCalls": 0,
+  "execution": false,
+  "resumeTransportDiagnostic": "First post-interruption tool call had empty in-memory route; tool rejected before a GCP command. Exact retained original route restored; no competing worktree or source write."
+}

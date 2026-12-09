@@ -1,0 +1,14 @@
+test_adding_adapter_to_legacy_share_or_main_app_is_rejected (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_adding_adapter_to_legacy_share_or_main_app_is_rejected) ... ok
+test_duplicate_adapter_declaration_is_rejected (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_duplicate_adapter_declaration_is_rejected) ... ok
+test_optional_adapter_has_one_shipping_owner (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_optional_adapter_has_one_shipping_owner) ... ok
+test_original_extension_generator_is_idempotent (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_original_extension_generator_is_idempotent) ... ok
+test_stale_plain_share_dependency_is_rejected (test_miniapp_share_adapter.MiniAppShareAdapterTests.test_stale_plain_share_dependency_is_rejected) ... ok
+test_optional_preparation_binds_original_targets_storage_and_producers (test_miniapp_share_adapter.OptionalSystemSharePreparationTests.test_optional_preparation_binds_original_targets_storage_and_producers) ... ok
+test_optional_preparation_preserves_sources_and_exact_original_app_switch (test_miniapp_share_adapter.OptionalSystemSharePreparationTests.test_optional_preparation_preserves_sources_and_exact_original_app_switch) ... ok
+test_optional_preparation_refuses_occupied_or_overlapping_outputs (test_miniapp_share_adapter.OptionalSystemSharePreparationTests.test_optional_preparation_refuses_occupied_or_overlapping_outputs) ... ok
+test_optional_preparation_rejects_stale_missing_or_ambiguous_sources (test_miniapp_share_adapter.OptionalSystemSharePreparationTests.test_optional_preparation_rejects_stale_missing_or_ambiguous_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.308s
+
+OK
