@@ -1,0 +1,21 @@
+{
+  "schema": "MEDIA_WORKSPACE_EXPLICIT_FIXTURE_POLICY_1",
+  "scope": "PRIVATE_MOUNTED_TEST_FIXTURE_ONLY",
+  "pendingRetirementEvents": [
+    "enter user Hide",
+    "enter user Disable",
+    "outer fixture onDisappear"
+  ],
+  "settlement": "existing reject(operationID:error: CancellationError())",
+  "noPending": "No-op, including after committed ACK",
+  "unchanged": [
+    "canonical SDK and Kit",
+    "result owner and snapshot",
+    "ACK identity/key/readOnly checks",
+    "replacement while waiting guard",
+    "committed ACK result",
+    "all16 original method bodies"
+  ],
+  "nativeExecution": "NOT_RUN",
+  "futureProviderAuthority": false
+}

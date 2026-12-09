@@ -1,0 +1,25 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_10e71b5ac61e438abcfd90a3315b502e/script.py\"],\"output\":\"Traceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_10e71b5ac61e438abcfd90a3315b502e/script.py\\\", line 87, in <module>\\n    check=git('diff','--check',C,'--',A,T,P)\\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_10e71b5ac61e438abcfd90a3315b502e/script.py\\\", line 15, in git\\n    assert r.returncode in allowed,(a,r.returncode,r.stderr.decode())\\n           ^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: (('diff', '--check', '0ea778e8f98f528e87e0bb901826d1c5b2a3a496', '--', 'docs/a2ui/MediaReplayUI/App.swift', 'docs/a2ui/MediaReplayUI/MediaReplayUITests.swift', 'docs/a2ui/prepare_media_replay_ui.py'), 128, 'fatal: unable to create threaded lstat: Resource temporarily unavailable\\\\n')\",\"duration\":1.01,\"returncode\":1,\"hub_request_id\":\"hreq_21293340fa8743c9\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_10e71b5ac61e438abcfd90a3315b502e/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_10e71b5ac61e438abcfd90a3315b502e/script.py\", line 87, in <module>\n    check=git('diff','--check',C,'--',A,T,P)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_10e71b5ac61e438abcfd90a3315b502e/script.py\", line 15, in git\n    assert r.returncode in allowed,(a,r.returncode,r.stderr.decode())\n           ^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (('diff', '--check', '0ea778e8f98f528e87e0bb901826d1c5b2a3a496', '--', 'docs/a2ui/MediaReplayUI/App.swift', 'docs/a2ui/MediaReplayUI/MediaReplayUITests.swift', 'docs/a2ui/prepare_media_replay_ui.py'), 128, 'fatal: unable to create threaded lstat: Resource temporarily unavailable\\n')",
+    "duration": 1.01,
+    "returncode": 1,
+    "hub_request_id": "hreq_21293340fa8743c9"
+  },
+  "isError": false
+}

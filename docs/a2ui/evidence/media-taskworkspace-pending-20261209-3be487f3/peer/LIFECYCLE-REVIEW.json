@@ -1,0 +1,162 @@
+{
+  "schema": "INDEPENDENT_MEDIA_TASKWORKSPACE_PENDING_REVIEW_1",
+  "reviewer": {
+    "lane": "/root/shortcuts_source",
+    "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+    "heartbeatRun": "chat-c93670e47e7c45239f4e302f4c335d38"
+  },
+  "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "scope": "Independent read-only review of exactly two private MediaReplayUI fixture files at fixed 0ea, with frozen evidence verification. This is not native execution or generalized task cancellation qualification.",
+  "baseCommit": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "authorManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/MANIFEST.json",
+    "sha256": "5ea8dc5df64284d8e3f2a71fbb8e44245891111a0d9aa7988ff19834b0366278",
+    "bytes": 6772,
+    "payloads": 33,
+    "payloadBytes": 669834
+  },
+  "authorReadback": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/IMMUTABLE01-READBACK.json",
+    "sha256": "ef7b5306dd40c7eebc6db2a24a91362a7999838deba0702cc4d491835d768b79",
+    "bytes": 596
+  },
+  "productPatch": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/PRODUCT.patch",
+    "sha256": "8828f50f68eaf241f912014e8610a61bd407d10874b54deb7587bcc9b5f8a298",
+    "bytes": 8524
+  },
+  "products": [
+    {
+      "path": "docs/a2ui/MediaReplayUI/App.swift",
+      "originalBytes": 22595,
+      "originalSHA256": "ab82ab6f71d3b870f3cc3235ed156bc4a00be06686639b675ff3a87f95093b0b",
+      "candidateBytes": 23181,
+      "candidateSHA256": "26e41fb4e01dd6019d22130bce57f84ed19cbcdba2bdac881f988366663249da",
+      "inverseGroups": 4,
+      "physicalMode": "0664",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "originalBytes": 28530,
+      "originalSHA256": "e40fe8037e4c3e067fcdfc9f322cee2c8f5f7a226f7c9b09b4b4660905df78d7",
+      "candidateBytes": 34241,
+      "candidateSHA256": "401d54c10931c1b785398b9cec27027b9f6b1cc788bdfe79e75b04c45dbfd927",
+      "inverseGroups": 1,
+      "physicalMode": "0664",
+      "gitMode": "100644"
+    }
+  ],
+  "independentEvidence": {
+    "checksPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-media-taskworkspace-pending-source01/SOURCE-CHECKS.json",
+    "checksSHA256": "e38f3f5e7b5db58215cdaa294b80701f17aa4c778661af02fb6aee2bd70f32ce",
+    "checksBytes": 37754,
+    "payloads": "All 33 payload byte counts, SHA256 values and actual modes match; directory membership is exactly those payloads plus MANIFEST.",
+    "origins": "All 22 source-copy-map origins match: 18 retained physical originals, including their recorded physical identities, and four exact 0ea Git blobs with their declared tuples and copy modes.",
+    "reversals": "Five literal reverse groups independently restore both entire original files. The test change is a single insertion: original 22,682-byte prefix and 5,848-byte suffix remain unchanged, reconstructing all 28,530 original bytes.",
+    "liveGit": "Author worktree remains at exact 0ea and the declared branch. Only the two expected unstaged paths exist; cached diff is empty. Whole live diff equals frozen patch. Index, sparse configuration and common config hashes and physical identities are stable through the checks.",
+    "authorState": "The check observes author source before any commit; publication or later integrated HEAD is outside this receipt.",
+    "modeScope": "The original and candidate source copies and live files are 0664 while their Git mode is 100644. Metadata evidence is 0644. These differences were preserved without chmod of author files."
+  },
+  "sourceJudgments": [
+    {
+      "topic": "Pending-only settlement reuses the original operation-ID rejection",
+      "finding": "The new MainActor cancelPendingAction reads the current optional pending tuple and calls existing reject(operationID:error:) with that exact UUID and CancellationError. The original reject guard matches the UUID, clears pending and waiting before resuming the continuation with failure. The helper contains no await and does not dispose the result owner, create another action model, invoke Task.cancel, or claim to discover arbitrary tasks.",
+      "sources": [
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/candidate-source01/docs/a2ui/MediaReplayUI/App.swift",
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/FIXTURE-POLICY.json",
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/REVERSAL.json"
+      ]
+    },
+    {
+      "topic": "Only entering Hide or Disable retires pending fixture work",
+      "finding": "Disable invokes the helper only when transitioning from enabled to disabled; Hide invokes it only when transitioning from visible to hidden. Re-enable and remount do not cancel a newly admitted operation. The additional onDisappear is attached to the outer TaskWorkspaceReplayView container and is the same pending-only settlement, not a canonical SDK result-lifetime change.",
+      "sources": [
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/PRODUCT.patch",
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/candidate-source01/docs/a2ui/MediaReplayUI/App.swift"
+      ]
+    },
+    {
+      "topic": "Acknowledged durable success remains successful",
+      "finding": "Existing acknowledge validates captured identity/key and current writability, appends the typed task, increments commitCount, clears pending and waiting, then resumes successfully. The new helper is a no-op after that clear, including the interval before the awaiting continuation resumes. Existing perform does not add a post-ACK cancellation check; its successful return still increments returnedCount and records acknowledged. Existing reject operation-ID matching also prevents an old cancellation callback from settling a different pending operation.",
+      "sources": [
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/candidate-source01/docs/a2ui/MediaReplayUI/App.swift",
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/readset/current/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/readset/current/Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift"
+      ],
+      "canonicalTestReadScope": "Selected existing canonical test source lines 330–455, including cancellationPropagatesToTheWaitingHostAndPreventsFutureWork, acknowledgedCommitSurvivesLaterRetirementAndCallerCancellation, and original CommitGate. These are source contracts, not executed results."
+    },
+    {
+      "topic": "The production mount and result-owner contracts remain untouched",
+      "finding": "The canonical mount revokes future interaction on disappearance or disable but owns no handle for the already entered host action. The canonical source awaits the host result without a post-return retirement check. The result owner's input-stream task is a separate lifetime; this patch does not claim to cancel it. The fixture owns its explicit pending continuation policy and retains its original result owner, mode, snapshot and captured callback validation.",
+      "sources": [
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/readset/current/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/readset/current/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/readset/current/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIResultOwner.swift",
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/audit/REPORT.json"
+      ]
+    },
+    {
+      "topic": "The UI assertions match the existing Kit error route",
+      "finding": "The pinned TaskWorkspaceView catches handler errors, including CancellationError, and exposes its original Change could not be saved alert. The Disable case expects and dismisses that alert before testing disabled actions. The Hide case removes the mounted Kit view, waits for fixture cancellation, then tests the remounted view and preserved fixture state. Neither case substitutes a fake renderer or an independent completion engine.",
+      "sources": [
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/readset/taskviz-c26/Sources/TaskVisualizationKit/TaskWorkspaceView.swift",
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/candidate-source01/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift"
+      ]
+    }
+  ],
+  "tests": {
+    "originalMethods": 16,
+    "appendedMethods": 2,
+    "totalAuthoredMethods": 18,
+    "status": "NOT_RUN",
+    "originalBytesPreserved": 28530,
+    "newCases": [
+      {
+        "name": "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+        "asserts": "Actual mounted create enters pending; Hide removes the workspace and produces cancellation with actions:1/commits:0/returned:0/outbound:0 and disabled ACK. Remount retains table mode and refreshed snapshot, has no committed task or error alert, and admits a new action whose ACK yields exactly one committed/returned task. A subsequent Hide/remount preserves that acknowledged success."
+      },
+      {
+        "name": "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction",
+        "asserts": "Actual mounted create enters pending; Disable produces cancellation and the original Kit alert with no commit/return/outbound event and no available ACK. After dismissing the alert, action/tab controls remain disabled. Re-enable admits a new action and ACK; subsequent disable/re-enable preserves acknowledged success and produces no new alert."
+      }
+    ],
+    "meaning": "The two added methods exercise the real fixture callback through the existing mounted catalog and inspect both negative settlement and the ability to perform a later valid action. The whole original 16 method bodies, assertions and helper suffix are retained byte-for-byte.",
+    "limits": [
+      "No compiler, XCTest, simulator, Mac or producer was run for this cut or by this reviewer.",
+      "The outer fixture onDisappear hook is source-reviewed only; the two methods do not separately exercise scene or host departure.",
+      "The ACK control reads current pending state. These methods do not deliver an independently captured stale ACK callback.",
+      "The existing mode selector and compact viewport behavior remain an unexecuted native limitation; no geometry or accessibility success is inferred.",
+      "This is a private fixture policy. It does not establish general SwiftUI unmount cancellation, arbitrary Task cancellation, memory release or production native acceptance."
+    ]
+  },
+  "preservedDiagnostics": [
+    "Author inbox-send argument parsing failure is retained alongside the successful ownership message; no source inference follows from that orchestration error.",
+    "Author setup closure entries originally shadowed numeric pid/pgid fields with ABSENT strings. The separate WORKTREE-CLOSURE-ID-JOIN preserves the ordered numeric command identity join; it is not a new independent process observation.",
+    "Reviewer SOURCE-COPY-MAP display KeyError and full-index patch-header comparator failure are retained in REVIEWER-DIAGNOSTICS.json, with the corrected exact metadata results. Neither changed author bytes nor ran product code."
+  ],
+  "readCoverage": {
+    "full": "Both product files' changed flow, full product patch and reversal, policy/plan/ledger/readme/audit report, full canonical source/view/result-owner and pinned Kit view, and the two appended test bodies were read. Original test preservation is independently established by the complete file inverse.",
+    "selected": "Canonical TaskWorkspaceCatalogTests source lines 330–455, existing original fixture test helpers, and exact setup diagnostic metadata.",
+    "custodyOnly": "The remaining original historical metadata/tool payloads were fully byte/mode checked; no claim is made to repeat all historical semantic reviews or all historical inbox ownership decisions."
+  },
+  "execution": {
+    "originalTests": 0,
+    "compiler": 0,
+    "producer": 0,
+    "candidateOrCanonicalHelper": 0,
+    "Mac": 0
+  },
+  "mutations": {
+    "authorProduct": 0,
+    "authorIndex": 0,
+    "authorConfig": 0,
+    "authorRefs": 0,
+    "RootWorktree": 0,
+    "sharedLedger": 0,
+    "commit": 0,
+    "push": 0
+  },
+  "result": "The exact frozen two-file source cut is suitable for Root's source-review and integration decision. All 18 native methods remain NOT_RUN; the receipt grants no execution or publication authority.",
+  "atUTC": "2026-12-09T18:50:11.385412+00:00"
+}

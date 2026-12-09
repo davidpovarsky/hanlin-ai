@@ -1,0 +1,94 @@
+{
+  "schema": "MEDIA_PENDING_THREE_PATH_SOURCE_CONTRACT_1",
+  "baseCommit": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "product": [
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-media-workspace-pending-retirement-3be487f3/docs/a2ui/MediaReplayUI/App.swift",
+      "bytes": 23181,
+      "sha256": "26e41fb4e01dd6019d22130bce57f84ed19cbcdba2bdac881f988366663249da",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-media-workspace-pending-retirement-3be487f3/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "bytes": 34241,
+      "sha256": "401d54c10931c1b785398b9cec27027b9f6b1cc788bdfe79e75b04c45dbfd927",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-media-workspace-pending-retirement-3be487f3/docs/a2ui/prepare_media_replay_ui.py",
+      "bytes": 9340,
+      "sha256": "06f10b57992d58d196cf89386dcab6b871e29bb61abfc16ceb6d0a4dc95c7a40",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1
+    }
+  ],
+  "fullPatch": {
+    "bytes": 9144,
+    "sha256": "dc411dfc70bd54cdb9b09fadc6b30277d655d29be5fa003e67796049d324f1dd"
+  },
+  "inverseGroups": {
+    "priorAppAndTests": 5,
+    "producerTuple": 1,
+    "total": 6
+  },
+  "producerFunctionBodiesUnchanged": [
+    "main",
+    "package_inputs",
+    "plan",
+    "spec",
+    "verify_media_pins"
+  ],
+  "original16MethodNames": [
+    "testHistoryYouTubeAllowsOnlyExplicitLocalMedia",
+    "testHistoryVideoAllowsExplicitLoadAndApprovedSource",
+    "testHistoryAudioAllowsExplicitLoadAndApprovedSource",
+    "testSealingALiveOwnerDoesNotGrantHistoryMediaPermission",
+    "testParentDisabledBlocksAndUnloadsEveryMediaBuilder",
+    "testBoundURLReplacementUnloadsEveryRequestedPlayer",
+    "testBackgroundDisappearanceAndDisposalUnloadEveryPlayer",
+    "testHistoryGalleryLoadsThreeRealSourcesAndNativeQuickLook",
+    "testHistoryLinkPreviewFetchesRealMetadataWithoutGrantingFormAuthority",
+    "testGalleryAndLinkSourceReplacementRequireAnotherRequest",
+    "testGalleryAndLinkParentDisableAndBackgroundRevokeLocalLoading",
+    "testPrivateGalleryAndCredentialedLinkSourcesHaveNoLoadControl",
+    "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+    "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+    "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+    "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions"
+  ],
+  "current18MethodNames": [
+    "testHistoryYouTubeAllowsOnlyExplicitLocalMedia",
+    "testHistoryVideoAllowsExplicitLoadAndApprovedSource",
+    "testHistoryAudioAllowsExplicitLoadAndApprovedSource",
+    "testSealingALiveOwnerDoesNotGrantHistoryMediaPermission",
+    "testParentDisabledBlocksAndUnloadsEveryMediaBuilder",
+    "testBoundURLReplacementUnloadsEveryRequestedPlayer",
+    "testBackgroundDisappearanceAndDisposalUnloadEveryPlayer",
+    "testHistoryGalleryLoadsThreeRealSourcesAndNativeQuickLook",
+    "testHistoryLinkPreviewFetchesRealMetadataWithoutGrantingFormAuthority",
+    "testGalleryAndLinkSourceReplacementRequireAnotherRequest",
+    "testGalleryAndLinkParentDisableAndBackgroundRevokeLocalLoading",
+    "testPrivateGalleryAndCredentialedLinkSourcesHaveNoLoadControl",
+    "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+    "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+    "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+    "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions",
+    "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+    "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+  ],
+  "nativeMethods": "NOT_RUN",
+  "producerInvocation": "NOT_RUN",
+  "parserComparisonsOnly": true,
+  "guardPreserved": "cases == list(MEDIA_CASES + WORKSPACE_CASES) and unique",
+  "stageSelection": "original run_media_replay_ui.sh reads cases from proof-inputs.json; no runner edit",
+  "priorHoldResolvedInSourceOnly": true,
+  "rootOrPeerThreePathAcceptance": null
+}

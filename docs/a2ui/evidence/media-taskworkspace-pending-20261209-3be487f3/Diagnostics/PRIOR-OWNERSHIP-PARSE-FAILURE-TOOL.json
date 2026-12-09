@@ -1,0 +1,26 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_21215ad105db4fb1a806869bfbb9dba1/script.py\"],\"output\":\"Traceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_21215ad105db4fb1a806869bfbb9dba1/script.py\\\", line 17, in <module>\\n    assert r.returncode==0,r.stderr.decode()\\n           ^^^^^^^^^^^^^^^\\nAssertionError: usage: agent_inbox.py [-h] {send,list,ack} ...\\nagent_inbox.py: error: unrecognized arguments: --conversation conv-3be487f363704f81bcec61339386b15f\",\"duration\":0.33,\"returncode\":1,\"_notice\":\"You have 7 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.\",\"hub_request_id\":\"hreq_5bf4f3d2d7a449a8\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_21215ad105db4fb1a806869bfbb9dba1/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_21215ad105db4fb1a806869bfbb9dba1/script.py\", line 17, in <module>\n    assert r.returncode==0,r.stderr.decode()\n           ^^^^^^^^^^^^^^^\nAssertionError: usage: agent_inbox.py [-h] {send,list,ack} ...\nagent_inbox.py: error: unrecognized arguments: --conversation conv-3be487f363704f81bcec61339386b15f",
+    "duration": 0.33,
+    "returncode": 1,
+    "_notice": "You have 7 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.",
+    "hub_request_id": "hreq_5bf4f3d2d7a449a8"
+  },
+  "isError": false
+}

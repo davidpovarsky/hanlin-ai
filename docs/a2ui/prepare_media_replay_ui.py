@@ -39,6 +39,8 @@ WORKSPACE_CASES = (
     'testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure',
     'testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority',
     'testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions',
+    'testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner',
+    'testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction',
 )
 
 

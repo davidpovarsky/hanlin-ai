@@ -389,6 +389,96 @@ final class MediaReplayUITests: XCTestCase {
         record("workspace-history-remains-read-only")
     }
 
+    func testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner() {
+        launchWorkspace()
+        selectWorkspaceMode("table")
+        app.buttons["proof-workspace-snapshot"].tap()
+        XCTAssertTrue(app.staticTexts["Mounted fixture tasks refreshed"].waitForExistence(timeout: 10))
+        app.buttons["task-workspace.create"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "pending"),
+                           on: app.staticTexts["proof-workspace-receipt"]))
+        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                       "actions:1 commits:0 returned:0 outbound:0")
+        app.buttons["proof-workspace-hide"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "exists == false"), on: element("task-workspace")))
+        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "cancelled"),
+                           on: app.staticTexts["proof-workspace-receipt"]))
+        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                       "actions:1 commits:0 returned:0 outbound:0")
+        XCTAssertFalse(app.buttons["proof-workspace-ack"].isEnabled)
+        record("workspace-pending-hide-cancelled-without-commit")
+
+        app.buttons["proof-workspace-hide"].tap()
+        XCTAssertTrue(element("task-workspace").waitForExistence(timeout: 10))
+        XCTAssertEqual(app.staticTexts["proof-workspace-mode"].label, "mode:table")
+        XCTAssertTrue(app.staticTexts["Mounted fixture tasks refreshed"].exists)
+        XCTAssertFalse(app.staticTexts["Acknowledged fixture task 1"].exists)
+        XCTAssertTrue(app.buttons["task-workspace.create"].isEnabled)
+        XCTAssertFalse(app.alerts["Change could not be saved"].exists)
+        app.buttons["task-workspace.create"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "pending"),
+                           on: app.staticTexts["proof-workspace-receipt"]))
+        app.buttons["proof-workspace-ack"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "acknowledged"),
+                           on: app.staticTexts["proof-workspace-receipt"]))
+        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                       "actions:2 commits:1 returned:1 outbound:0")
+        XCTAssertTrue(app.staticTexts["Acknowledged fixture task 1"].waitForExistence(timeout: 10))
+
+        app.buttons["proof-workspace-hide"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "exists == false"), on: element("task-workspace")))
+        app.buttons["proof-workspace-hide"].tap()
+        XCTAssertTrue(element("task-workspace").waitForExistence(timeout: 10))
+        XCTAssertEqual(app.staticTexts["proof-workspace-receipt"].label, "acknowledged")
+        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                       "actions:2 commits:1 returned:1 outbound:0")
+        XCTAssertTrue(app.staticTexts["Acknowledged fixture task 1"].exists)
+        record("workspace-remounted-owner-and-committed-ack-survive-hide")
+    }
+
+    func testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction() {
+        launchWorkspace()
+        app.buttons["task-workspace.create"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "pending"),
+                           on: app.staticTexts["proof-workspace-receipt"]))
+        app.buttons["proof-workspace-disable"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "cancelled"),
+                           on: app.staticTexts["proof-workspace-receipt"]))
+        let cancellation = app.alerts["Change could not be saved"]
+        XCTAssertTrue(cancellation.waitForExistence(timeout: 10))
+        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                       "actions:1 commits:0 returned:0 outbound:0")
+        XCTAssertFalse(app.buttons["proof-workspace-ack"].isEnabled)
+        XCTAssertFalse(app.staticTexts["Acknowledged fixture task 1"].exists)
+        record("workspace-pending-disable-cancelled-without-commit")
+        cancellation.buttons["OK"].tap()
+        XCTAssertFalse(app.buttons["task-workspace.create"].isEnabled)
+        XCTAssertFalse(app.buttons["task-workspace.tab.board"].isEnabled)
+
+        app.buttons["proof-workspace-disable"].tap()
+        XCTAssertTrue(app.buttons["task-workspace.create"].isEnabled)
+        XCTAssertTrue(app.buttons["task-workspace.tab.board"].isEnabled)
+        XCTAssertEqual(app.staticTexts["proof-workspace-mode"].label, "mode:board")
+        app.buttons["task-workspace.create"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "pending"),
+                           on: app.staticTexts["proof-workspace-receipt"]))
+        app.buttons["proof-workspace-ack"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "acknowledged"),
+                           on: app.staticTexts["proof-workspace-receipt"]))
+        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                       "actions:2 commits:1 returned:1 outbound:0")
+        XCTAssertTrue(app.staticTexts["Acknowledged fixture task 1"].waitForExistence(timeout: 10))
+
+        app.buttons["proof-workspace-disable"].tap()
+        app.buttons["proof-workspace-disable"].tap()
+        XCTAssertTrue(app.buttons["task-workspace.create"].isEnabled)
+        XCTAssertEqual(app.staticTexts["proof-workspace-receipt"].label, "acknowledged")
+        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                       "actions:2 commits:1 returned:1 outbound:0")
+        XCTAssertFalse(app.alerts["Change could not be saved"].exists)
+        record("workspace-reenabled-owner-and-committed-ack-survive-disable")
+    }
+
     private func launchWorkspace(_ extra: [String] = []) {
         if app == nil {
             addTeardownBlock { @MainActor [weak self] () async throws in

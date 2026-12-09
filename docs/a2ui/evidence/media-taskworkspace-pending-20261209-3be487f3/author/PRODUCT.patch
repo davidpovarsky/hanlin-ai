@@ -1,0 +1,157 @@
+diff --git a/docs/a2ui/MediaReplayUI/App.swift b/docs/a2ui/MediaReplayUI/App.swift
+index b5842e96212..6288ec767d9 100644
+--- a/docs/a2ui/MediaReplayUI/App.swift
++++ b/docs/a2ui/MediaReplayUI/App.swift
+@@ -291,6 +291,13 @@ private final class TaskWorkspaceReplayFixture: HanlinA2UIResultEventSink {
+         pending.continuation.resume(throwing: error)
+     }
+ 
++    /// This fixture retires only its uncommitted operation, not the result owner.
++    /// An already acknowledged commit has no pending continuation to cancel.
++    func cancelPendingAction() {
++        guard let pending else { return }
++        reject(operationID: pending.id, error: CancellationError())
++    }
++
+     func selectBoardFromModel() { updateMode("board") }
+     func refreshSnapshot() { snapshot.title = "Mounted fixture tasks refreshed" }
+     func toggleUnknownWorkspace() {
+@@ -370,8 +377,14 @@ private struct TaskWorkspaceReplayView: View {
+                 .accessibilityIdentifier("proof-workspace-counts")
+             Text(fixture.receipt).accessibilityIdentifier("proof-workspace-receipt")
+             HStack {
+-                Button("Disable") { fixture.disabled.toggle() }.accessibilityIdentifier("proof-workspace-disable")
+-                Button("Hide") { fixture.visible.toggle() }.accessibilityIdentifier("proof-workspace-hide")
++                Button("Disable") {
++                    if !fixture.disabled { fixture.cancelPendingAction() }
++                    fixture.disabled.toggle()
++                }.accessibilityIdentifier("proof-workspace-disable")
++                Button("Hide") {
++                    if fixture.visible { fixture.cancelPendingAction() }
++                    fixture.visible.toggle()
++                }.accessibilityIdentifier("proof-workspace-hide")
+                 Button("Seal") { fixture.seal() }.accessibilityIdentifier("proof-workspace-seal")
+                 Button("Close") { fixture.close() }.accessibilityIdentifier("proof-workspace-close")
+             }
+@@ -401,6 +414,7 @@ private struct TaskWorkspaceReplayView: View {
+             }
+         }
+         .padding()
++        .onDisappear { fixture.cancelPendingAction() }
+     }
+ }
+ 
+diff --git a/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift b/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift
+index f7188c97a28..2bd865e4500 100644
+--- a/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift
++++ b/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift
+@@ -389,6 +389,96 @@ final class MediaReplayUITests: XCTestCase {
+         record("workspace-history-remains-read-only")
+     }
+ 
++    func testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner() {
++        launchWorkspace()
++        selectWorkspaceMode("table")
++        app.buttons["proof-workspace-snapshot"].tap()
++        XCTAssertTrue(app.staticTexts["Mounted fixture tasks refreshed"].waitForExistence(timeout: 10))
++        app.buttons["task-workspace.create"].tap()
++        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "pending"),
++                           on: app.staticTexts["proof-workspace-receipt"]))
++        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
++                       "actions:1 commits:0 returned:0 outbound:0")
++        app.buttons["proof-workspace-hide"].tap()
++        XCTAssertTrue(wait(NSPredicate(format: "exists == false"), on: element("task-workspace")))
++        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "cancelled"),
++                           on: app.staticTexts["proof-workspace-receipt"]))
++        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
++                       "actions:1 commits:0 returned:0 outbound:0")
++        XCTAssertFalse(app.buttons["proof-workspace-ack"].isEnabled)
++        record("workspace-pending-hide-cancelled-without-commit")
++
++        app.buttons["proof-workspace-hide"].tap()
++        XCTAssertTrue(element("task-workspace").waitForExistence(timeout: 10))
++        XCTAssertEqual(app.staticTexts["proof-workspace-mode"].label, "mode:table")
++        XCTAssertTrue(app.staticTexts["Mounted fixture tasks refreshed"].exists)
++        XCTAssertFalse(app.staticTexts["Acknowledged fixture task 1"].exists)
++        XCTAssertTrue(app.buttons["task-workspace.create"].isEnabled)
++        XCTAssertFalse(app.alerts["Change could not be saved"].exists)
++        app.buttons["task-workspace.create"].tap()
++        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "pending"),
++                           on: app.staticTexts["proof-workspace-receipt"]))
++        app.buttons["proof-workspace-ack"].tap()
++        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "acknowledged"),
++                           on: app.staticTexts["proof-workspace-receipt"]))
++        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
++                       "actions:2 commits:1 returned:1 outbound:0")
++        XCTAssertTrue(app.staticTexts["Acknowledged fixture task 1"].waitForExistence(timeout: 10))
++
++        app.buttons["proof-workspace-hide"].tap()
++        XCTAssertTrue(wait(NSPredicate(format: "exists == false"), on: element("task-workspace")))
++        app.buttons["proof-workspace-hide"].tap()
++        XCTAssertTrue(element("task-workspace").waitForExistence(timeout: 10))
++        XCTAssertEqual(app.staticTexts["proof-workspace-receipt"].label, "acknowledged")
++        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
++                       "actions:2 commits:1 returned:1 outbound:0")
++        XCTAssertTrue(app.staticTexts["Acknowledged fixture task 1"].exists)
++        record("workspace-remounted-owner-and-committed-ack-survive-hide")
++    }
++
++    func testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction() {
++        launchWorkspace()
++        app.buttons["task-workspace.create"].tap()
++        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "pending"),
++                           on: app.staticTexts["proof-workspace-receipt"]))
++        app.buttons["proof-workspace-disable"].tap()
++        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "cancelled"),
++                           on: app.staticTexts["proof-workspace-receipt"]))
++        let cancellation = app.alerts["Change could not be saved"]
++        XCTAssertTrue(cancellation.waitForExistence(timeout: 10))
++        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
++                       "actions:1 commits:0 returned:0 outbound:0")
++        XCTAssertFalse(app.buttons["proof-workspace-ack"].isEnabled)
++        XCTAssertFalse(app.staticTexts["Acknowledged fixture task 1"].exists)
++        record("workspace-pending-disable-cancelled-without-commit")
++        cancellation.buttons["OK"].tap()
++        XCTAssertFalse(app.buttons["task-workspace.create"].isEnabled)
++        XCTAssertFalse(app.buttons["task-workspace.tab.board"].isEnabled)
++
++        app.buttons["proof-workspace-disable"].tap()
++        XCTAssertTrue(app.buttons["task-workspace.create"].isEnabled)
++        XCTAssertTrue(app.buttons["task-workspace.tab.board"].isEnabled)
++        XCTAssertEqual(app.staticTexts["proof-workspace-mode"].label, "mode:board")
++        app.buttons["task-workspace.create"].tap()
++        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "pending"),
++                           on: app.staticTexts["proof-workspace-receipt"]))
++        app.buttons["proof-workspace-ack"].tap()
++        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "acknowledged"),
++                           on: app.staticTexts["proof-workspace-receipt"]))
++        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
++                       "actions:2 commits:1 returned:1 outbound:0")
++        XCTAssertTrue(app.staticTexts["Acknowledged fixture task 1"].waitForExistence(timeout: 10))
++
++        app.buttons["proof-workspace-disable"].tap()
++        app.buttons["proof-workspace-disable"].tap()
++        XCTAssertTrue(app.buttons["task-workspace.create"].isEnabled)
++        XCTAssertEqual(app.staticTexts["proof-workspace-receipt"].label, "acknowledged")
++        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
++                       "actions:2 commits:1 returned:1 outbound:0")
++        XCTAssertFalse(app.alerts["Change could not be saved"].exists)
++        record("workspace-reenabled-owner-and-committed-ack-survive-disable")
++    }
++
+     private func launchWorkspace(_ extra: [String] = []) {
+         if app == nil {
+             addTeardownBlock { @MainActor [weak self] () async throws in
+diff --git a/docs/a2ui/prepare_media_replay_ui.py b/docs/a2ui/prepare_media_replay_ui.py
+index 07af71be229..d15d2bba827 100644
+--- a/docs/a2ui/prepare_media_replay_ui.py
++++ b/docs/a2ui/prepare_media_replay_ui.py
+@@ -39,6 +39,8 @@ WORKSPACE_CASES = (
+     'testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure',
+     'testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority',
+     'testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions',
++    'testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner',
++    'testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction',
+ )
+ 
+ 

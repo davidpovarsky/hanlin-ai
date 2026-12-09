@@ -1,0 +1,79 @@
+{
+  "schema": "MEDIA_PENDING_PRODUCER_POST_EDIT_CUSTODY_1",
+  "head": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "branch": "hanlin/media-workspace-pending-retirement-20261209-3be487f3",
+  "product": [
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-media-workspace-pending-retirement-3be487f3/docs/a2ui/MediaReplayUI/App.swift",
+      "bytes": 23181,
+      "sha256": "26e41fb4e01dd6019d22130bce57f84ed19cbcdba2bdac881f988366663249da",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-media-workspace-pending-retirement-3be487f3/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "bytes": 34241,
+      "sha256": "401d54c10931c1b785398b9cec27027b9f6b1cc788bdfe79e75b04c45dbfd927",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-media-workspace-pending-retirement-3be487f3/docs/a2ui/prepare_media_replay_ui.py",
+      "bytes": 9340,
+      "sha256": "06f10b57992d58d196cf89386dcab6b871e29bb61abfc16ceb6d0a4dc95c7a40",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1
+    }
+  ],
+  "status": " M docs/a2ui/MediaReplayUI/App.swift\n M docs/a2ui/MediaReplayUI/MediaReplayUITests.swift\n M docs/a2ui/prepare_media_replay_ui.py\n",
+  "index": {
+    "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-media-workspace-pending-retirement-3be487f3/index",
+    "bytes": 4978023,
+    "sha256": "e8c43237140bbb59f5e44e984363ceb6b34b4b9f90398876cd0bb91fa5c98903",
+    "mode": 436,
+    "uid": 0,
+    "gid": 1003,
+    "nlink": 1
+  },
+  "sparse": {
+    "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-media-workspace-pending-retirement-3be487f3/info/sparse-checkout",
+    "bytes": 123,
+    "sha256": "c2d4f0e90e8c1231b1ff2026d522e2c9a13d2054ce4f400d22c1b1de21a7b459",
+    "mode": 436,
+    "uid": 0,
+    "gid": 1003,
+    "nlink": 1
+  },
+  "commonConfig": {
+    "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/config",
+    "bytes": 11593,
+    "sha256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+    "mode": 440,
+    "uid": 0,
+    "gid": 1003,
+    "nlink": 1
+  },
+  "rows": "100644 b5842e9621267c769962bfd6fafcad8b3115d062 0\tdocs/a2ui/MediaReplayUI/App.swift\n100644 f7188c97a283e2f468643e58d6733e93214f1477 0\tdocs/a2ui/MediaReplayUI/MediaReplayUITests.swift\n100644 07af71be229f1fa9bee06b2f6860154198c5f40b 0\tdocs/a2ui/prepare_media_replay_ui.py\n",
+  "flags": "H docs/a2ui/MediaReplayUI/App.swift\nH docs/a2ui/MediaReplayUI/MediaReplayUITests.swift\nH docs/a2ui/prepare_media_replay_ui.py\n",
+  "indexBlobEntriesUnchanged": true,
+  "allIndexEntriesStillHEAD": true,
+  "onlyIndexChange": "skip-worktree false for the third exact owned path",
+  "sparseOnlyAddition": "/docs/a2ui/prepare_media_replay_ui.py\n",
+  "diffSHA256": "dc411dfc70bd54cdb9b09fadc6b30277d655d29be5fa003e67796049d324f1dd",
+  "diffBytes": 9144,
+  "diffCheckReturncode": 0,
+  "resource": {
+    "free": 20108214272,
+    "memAvailable": 6290251776,
+    "addressSpaceLimit": 268435456
+  },
+  "prior33PayloadsUnchanged": true,
+  "noProducerCompilerTestsMac": true,
+  "utc": "2026-12-09T18:55:15.314390+00:00"
+}
