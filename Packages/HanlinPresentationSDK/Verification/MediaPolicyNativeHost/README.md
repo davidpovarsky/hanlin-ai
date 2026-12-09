@@ -1,6 +1,6 @@
 # Original SDK live-media native component gate
 
-This is a focused adaptation of the existing checked-in Composer native app-host fixture. It references its unchanged SwiftUI WindowGroup host source, with a distinct application/test bundle name and retained native TEST_HOST/BUNDLE_LOADER dependency. It references the original local HanlinPresentationSDK package and its unchanged manifests, products, dependencies and bundled resources.
+This is a focused adaptation of the existing checked-in Composer native app-host fixture. It references its unchanged SwiftUI WindowGroup host source, with a distinct application/test bundle name and retained native TEST_HOST/BUNDLE_LOADER dependency. It references the original local HanlinPresentationSDK package, products and bundled resources. INPUTS.json binds the actual package manifest at the candidate source; the resolved lock and native evidence identify the precise dependency graph.
 
 The original full Hanlin application and private Motion Lab are not this host. This gate supplies the real UIWindowScene required by the exact original SDK tests. It does not claim full Hanlin/Notebook application, physical-device, performance, release or authenticated-provider acceptance.
 
@@ -13,7 +13,7 @@ Five suites execute because the changed original OpenUI view/configuration, nati
 - OpenUIActionCompletionTests: original renderer/action lifecycle and failure handling.
 - OpenUIToolInvocationWebKitTests: original generation, load failure and explicit refresh route.
 
-The bridge JavaScript, parser/evaluator and catalog bytes do not change; no Node bridge suite is rerun solely for this native media policy. Prior source/evidence attribution stays separate.
+The bridge JavaScript, local parser/evaluator implementation and catalog bytes do not change for this media policy. The composed SwiftSoup compatibility candidate changes the original SDK dependency requirement to exact 2.14.4; its separate SwiftSoupCompatibilityNativeHost gate covers the original metadata/parser lifecycle suites. The earlier 8abc1321 media-policy source and native launch evidence retain their original bba848db dependency identity and are not relabeled as acceptance of this candidate. No Node bridge suite is rerun solely for native media policy.
 
 Use Xcode 27 and a dedicated owned iOS 27 iPad simulator, Debug/Swift 6, the existing native SDK paths, a unique DerivedData directory and a unique SourcePackages directory. No skip-macro/plugin validations, target lowering or assertion changes are part of this graph. Original Debug testability is enabled as required by its @testable imports.
 
