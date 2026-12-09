@@ -1,0 +1,64 @@
+{
+  "fileCount": 9,
+  "files": [
+    {
+      "bytes": 7480,
+      "derivedReview": true,
+      "path": "device-readiness-result-review.json",
+      "sha256": "f4a276fc3626e236ea059551955e061ead0e38964213fcf0a96020a2c2fbd6a0"
+    },
+    {
+      "bytes": 7861,
+      "originalBytesPreserved": true,
+      "path": "mac1/capture-source.py",
+      "sha256": "4290d8e71ef2036643288d559d28ae241a43a9a0272059c523bb4fd63dcbb51f"
+    },
+    {
+      "bytes": 5529,
+      "originalBytesPreserved": true,
+      "path": "mac1/observation.json",
+      "sha256": "bbe6c5a99c8f00f70b51fda967016d160c9b41fc2c374819dc747b3f42b1be44"
+    },
+    {
+      "bytes": 716,
+      "originalBytesPreserved": true,
+      "path": "mac1/preflight.json",
+      "sha256": "6cc429b7af3791786f49a964ec6a358edfef939a8e107b1f70edf56ed05a143c"
+    },
+    {
+      "bytes": 840,
+      "originalBytesPreserved": true,
+      "path": "mac1/source-delta.patch",
+      "sha256": "a76cabdb1e58d3c12236aa27c38c4902fbef6b2e1f9cdaba061cb4bc3481d3ba"
+    },
+    {
+      "bytes": 7861,
+      "originalBytesPreserved": true,
+      "path": "mac2/capture-source.py",
+      "sha256": "1bfd34f3567e93c592330d30a8caeacd3bbd4cfc38878aefe1f9ede49f984416"
+    },
+    {
+      "bytes": 5523,
+      "originalBytesPreserved": true,
+      "path": "mac2/observation.json",
+      "sha256": "cca1a1299a0e51ec08ab1e4ae423d9097861fb329d255c722942ef2a7961e2bb"
+    },
+    {
+      "bytes": 716,
+      "originalBytesPreserved": true,
+      "path": "mac2/preflight.json",
+      "sha256": "6838ea7d63fce1e859507344ac3339547bd4fa233316d7f99e8cbed903acfe65"
+    },
+    {
+      "bytes": 947,
+      "originalBytesPreserved": true,
+      "path": "mac2/source-delta.patch",
+      "sha256": "c2e7c3d649563ef07148906a9b4392f5f4a4b5df0a924b94cbed13618ac72168"
+    }
+  ],
+  "originalObservationsReserialized": false,
+  "rawPrivateDevicePayloadsIncluded": false,
+  "schema": 1,
+  "scope": "Safe two-host device availability observations and attributed retained-record review only. Raw private device records are not included.",
+  "totalBytes": 37473
+}

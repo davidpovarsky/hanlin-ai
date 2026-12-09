@@ -1,0 +1,10 @@
+{
+  "collectorOrRequestExecuted": false,
+  "correction": "Read existing entireOriginalChecksumUniverse key; bounded static source binding repeated only to produce the interrupted observation.",
+  "firstFailure": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_23591598735441ae8b3f5cb992f93f20/script.py\", line 86, in <module>\n    assert binding[\"completeOriginalChecksumUniverse\"]==source_map[\"entireChecksumUniverse\"]\nKeyError: 'completeOriginalChecksumUniverse'",
+  "firstObservationWritten": false,
+  "kind": "REVIEWER_ONLY_SAVED_TEXT_SCHEMA_KEY_MISMATCH",
+  "returncode": 1,
+  "schema": 1,
+  "sourceModified": false
+}

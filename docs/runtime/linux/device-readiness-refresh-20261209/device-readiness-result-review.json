@@ -1,0 +1,172 @@
+{
+  "acceptance": {
+    "distributionAllowed": false,
+    "physicalDeviceAcceptance": false,
+    "physicalExecutionPerformed": false,
+    "productAcceptance": false
+  },
+  "actualDiscoveryInvocations": {
+    "Mac1": 1,
+    "Mac2": 1
+  },
+  "blockingFindings": [],
+  "directoryLabelIsNotObservationTime": true,
+  "directoryTimestampLabel": "20261209T042800Z",
+  "disposition": "BOTH_FRESH_SAVED_LISTS_CONSISTENT_NO_PHYSICAL_ROW_OBSERVED",
+  "independentReviewChecks": [
+    "Each supplied safe observation, private manifest and captured helper matches its exact supplied byte count and SHA-256.",
+    "The original JSON result contains a complete device-object array. Counts were derived from explicit reality fields and matched to the safe observation; names, models and pairing state were not used to infer physical hardware.",
+    "The actual saved JSON reports success and version 651.32 on each host. Original return codes are zero and no timeout, launch error or parse error is recorded.",
+    "All raw JSON/stdout/stderr bindings and private manifest payload hashes match the saved files. Raw file contents stay private.",
+    "All 19 physical-metadata summaries contain zero exposed and zero unexposed physical rows and no observed values. No physical trust, lock or permission state is inferred.",
+    "Host labels and actual recorded timestamps match their preparation evidence. The 042800Z directory suffix is a label; actual observations occurred at 04:26 UTC.",
+    "Exact safe observation bytes were transferred as base64 and restored without JSON number reserialization. Capture sources, literal deltas and preparation files are retained byte-for-byte."
+  ],
+  "observations": [
+    {
+      "captureSource": {
+        "bytes": 7861,
+        "path": "mac1/capture-source.py",
+        "sha256": "4290d8e71ef2036643288d559d28ae241a43a9a0272059c523bb4fd63dcbb51f"
+      },
+      "cliTimeoutSeconds": 15,
+      "counts": {
+        "connectedSimulatedTunnels": 1,
+        "listed": 17,
+        "physical": 0,
+        "simulated": 17,
+        "unknownReality": 0
+      },
+      "durationSeconds": 0.6068446249999999,
+      "finishedUTC": "2026-12-09T04:26:45.792082+00:00",
+      "hostLabel": "Mac1",
+      "processTimeoutSeconds": 20,
+      "returnCode": 0,
+      "safeObservation": {
+        "bytes": 5529,
+        "path": "mac1/observation.json",
+        "sha256": "bbe6c5a99c8f00f70b51fda967016d160c9b41fc2c374819dc747b3f42b1be44"
+      },
+      "startedUTC": "2026-12-09T04:26:45.185103+00:00",
+      "timedOut": false,
+      "toolVersionFromActualJSON": "651.32"
+    },
+    {
+      "captureSource": {
+        "bytes": 7861,
+        "path": "mac2/capture-source.py",
+        "sha256": "1bfd34f3567e93c592330d30a8caeacd3bbd4cfc38878aefe1f9ede49f984416"
+      },
+      "cliTimeoutSeconds": 15,
+      "counts": {
+        "connectedSimulatedTunnels": 9,
+        "listed": 26,
+        "physical": 0,
+        "simulated": 26,
+        "unknownReality": 0
+      },
+      "durationSeconds": 0.684142333,
+      "finishedUTC": "2026-12-09T04:26:42.942620+00:00",
+      "hostLabel": "Mac2",
+      "processTimeoutSeconds": 20,
+      "returnCode": 0,
+      "safeObservation": {
+        "bytes": 5523,
+        "path": "mac2/observation.json",
+        "sha256": "cca1a1299a0e51ec08ab1e4ae423d9097861fb329d255c722942ef2a7961e2bb"
+      },
+      "startedUTC": "2026-12-09T04:26:42.258322+00:00",
+      "timedOut": false,
+      "toolVersionFromActualJSON": "651.32"
+    }
+  ],
+  "privacy": "Original identifiers, device names, serials, JSON info.arguments/info.environment values and raw stdout remain private. The supplied safe observations contain the fixed source-defined list command and own output path only.",
+  "privateOriginalDigestReferences": [
+    {
+      "bytes": 91623,
+      "hostLabel": "Mac1",
+      "logicalName": "device-list.json",
+      "payloadPublished": false,
+      "sha256": "227e6b0d27954e3934e5882ab101626bfee2efdbd2259f5b9fa1275779c26159"
+    },
+    {
+      "bytes": 3002,
+      "hostLabel": "Mac1",
+      "logicalName": "device-list.stdout",
+      "payloadPublished": false,
+      "sha256": "eaacea920d86663d67409e71a9c4f04bb837f7b2b66a03f70c7a1699ba1a3a72"
+    },
+    {
+      "bytes": 0,
+      "hostLabel": "Mac1",
+      "logicalName": "device-list.stderr",
+      "payloadPublished": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1009,
+      "hostLabel": "Mac1",
+      "logicalName": "manifest.json",
+      "payloadPublished": false,
+      "sha256": "d396dbd488f845c6ac34c834d48da452bd0e02463d6ec45febd78b6d65c4e0e8"
+    },
+    {
+      "bytes": 180108,
+      "hostLabel": "Mac2",
+      "logicalName": "device-list.json",
+      "payloadPublished": false,
+      "sha256": "3db539750e3ac0a1f7ed787aaaa06735b1628976a8719f2e352f826c8c0b660d"
+    },
+    {
+      "bytes": 4564,
+      "hostLabel": "Mac2",
+      "logicalName": "device-list.stdout",
+      "payloadPublished": false,
+      "sha256": "bcdc185d2e1aae29b2fb865d3ea979cf1d9cc6df936774dca38d461977507a69"
+    },
+    {
+      "bytes": 0,
+      "hostLabel": "Mac2",
+      "logicalName": "device-list.stderr",
+      "payloadPublished": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1010,
+      "hostLabel": "Mac2",
+      "logicalName": "manifest.json",
+      "payloadPublished": false,
+      "sha256": "853acb02bc70781e31af73cfcd0c8f7df1fa9e5b1a25ecb05f97f0fdf19d4713"
+    }
+  ],
+  "privateReviewEvidenceManifest": {
+    "bytes": 3626,
+    "payloadPublished": false,
+    "sha256": "9776fa0f573e569b7fa2fa315189e6f43017703bdec9bcc29b58bc72abace08e"
+  },
+  "reviewClosedUTC": "2026-12-09T04:32:08.304952+00:00",
+  "reviewer": "/root/quality_upstream",
+  "reviewerHistory": {
+    "boundedCompactSavedFileComparisonUsed": true,
+    "mac2InitialClosedFileTransportTruncated": true,
+    "originalOperationNotRepeated": true,
+    "privateHistoryDigest": {
+      "bytes": 1416,
+      "sha256": "7d12403d8e207f847997459a399f0c4d7a61bd23bc118668dfd4b3dfe660c31e"
+    },
+    "schemaProbeCorrectionHadNoEffectOnOriginalEvidence": true
+  },
+  "rootOwnsCanonicalIntake": true,
+  "schema": 1,
+  "scopeLimits": [
+    "These are point-in-time listings from the original Apple tool. Zero physical rows does not prove that no physical hardware exists outside that tool view.",
+    "Connected simulated tunnels are simulated entries and do not constitute physical-device availability or acceptance.",
+    "Physical connection, trust, lock, developer-mode and permission readiness remain unestablished because no physical row was exposed.",
+    "No device boot, pairing, installation, signing, reset, credential operation, app execution or device test was performed by this refresh.",
+    "The reviewer performed saved-file comparisons only. No device, job, session, process or live network query was issued.",
+    "Historical captures remain unchanged. This refresh does not close any product, physical-device or distribution gate."
+  ],
+  "sourceBaselineSHA256": "cbfa8b25356dc3cc16f454b2308a2621e9da9edd1032be5952dcbf074c391291",
+  "sourceQualification": "The saved preparation binds the original helper, unchanged functions and non-string AST with only fresh output directory, host label and retention owner adaptations. The two actual captured sources independently match on helper and non-string AST digests.",
+  "type": "INDEPENDENT_RETAINED_DEVICE_AVAILABILITY_RESULT_REVIEW"
+}

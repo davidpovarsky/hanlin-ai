@@ -573,6 +573,37 @@
       "physicalDevicesMac2": 0,
       "report": "freshness-1700-20261208/README.md"
     },
+    "currentPhysicalReadiness0426": {
+      "directoryTimestampIsLabelOnly": true,
+      "hostCounts": {
+        "Mac1": {
+          "connectedSimulatedTunnels": 1,
+          "listed": 17,
+          "physical": 0,
+          "simulated": 17,
+          "unknownReality": 0
+        },
+        "Mac2": {
+          "connectedSimulatedTunnels": 9,
+          "listed": 26,
+          "physical": 0,
+          "simulated": 26,
+          "unknownReality": 0
+        }
+      },
+      "observationsUTC": [
+        "2026-12-09T04:26:45.185103+00:00",
+        "2026-12-09T04:26:42.258322+00:00"
+      ],
+      "oneOriginalListingPerHost": true,
+      "outsideToolHardwareAbsenceEstablished": false,
+      "physicalDeviceAcceptance": false,
+      "rawIdentifiersAndCapturedEnvironmentExcluded": true,
+      "review": "docs/runtime/linux/device-readiness-refresh-20261209/device-readiness-result-review.json",
+      "reviewSHA256": "f4a276fc3626e236ea059551955e061ead0e38964213fcf0a96020a2c2fbd6a0",
+      "toolVersionFromActualJSON": "651.32",
+      "trustUnlockReadinessEstablished": false
+    },
     "currentPhysicalReadiness1902": {
       "manifestSHA256": "ed96a225b8e13b27ebb5d60d824c2e3b0711ae0606be648c353c6e9b63bf4b57",
       "physicalDeviceAcceptance": false,
@@ -1219,6 +1250,23 @@
       "signalObservations": 4,
       "status": "EXECUTED_PASS",
       "summarySHA256": "329e7a2a1b64e68f81c77ad76b8e1fc4a68c88f873207ad1acd809147880b082"
+    },
+    "nodejsSingleTemplateSourceQualified": {
+      "G0Approved": false,
+      "actualExecuted": false,
+      "authorizationPending": true,
+      "distributionAllowed": false,
+      "newCustodyRows": 0,
+      "observedAtUTC": "2026-12-09T04:39:26.764030+00:00",
+      "originalChecksumUniverse": 17,
+      "outerSourceSHA256": "59380dc67a8907fbf71886c790fceac954504479db5de5bdbe5725cf3c8ae7fe",
+      "rootIntake": "docs/runtime/linux/nodejs-template-source-20261209/root-intake.json",
+      "selectedInputs": 1,
+      "sourceCommit": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+      "sourceFiles": 13,
+      "sourceManifestSHA256": "9283dd9137dc3f3ffbcaac7a02c321332bf8f679589650e41165dc8dca0b0064",
+      "sourceOnly": true,
+      "sourceReviewSHA256": "d9a901d1c79d8339d729ab2966594182ad8b1240e7601a6380b18cb4321f0add"
     },
     "objectCompilerMetadata0804": {
       "actualObjectInspections": 6,
@@ -2286,7 +2334,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T04:27:59.861327+00:00",
+  "observedAtUTC": "2026-12-09T04:39:26.764030+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,
