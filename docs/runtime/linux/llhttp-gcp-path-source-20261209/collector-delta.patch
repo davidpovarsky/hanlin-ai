@@ -1,0 +1,24 @@
+--- docs/runtime/linux/llhttp-archive-capacity-source-20261209/collect_llhttp_source.py
++++ docs/runtime/linux/llhttp-gcp-path-source-20261209/collect_llhttp_source.py
+@@ -20,9 +20,9 @@
+ import time
+ 
+ 
+-REPO = Path('/Users/m1/builds/hanlin-linux-llhttp-archive-capacity-source-ff770f81')
+-PREFIX = 'docs/runtime/linux/llhttp-archive-capacity-source-20261209'
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-llhttp-archive-ff770f81-r3')
++REPO = Path('/mnt/development/projects/hanlin-linux-llhttp-gcp-path-source-ff770f81')
++PREFIX = 'docs/runtime/linux/llhttp-gcp-path-source-20261209'
++OUTPUT = Path('/mnt/development/projects/hanlin-linux-llhttp-archive-ff770f81-gcp-r1')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+ REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/20-llhttp-main/'
+@@ -580,7 +580,7 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_LLHTTP_STRICT_REDIRECT_CAPACITY_SOURCE_R3', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_LLHTTP_STRICT_REDIRECT_GCP_R1', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,

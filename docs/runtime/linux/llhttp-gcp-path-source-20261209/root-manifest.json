@@ -1,0 +1,123 @@
+{
+  "bytesExcludingManifest": 124677,
+  "fileCountExcludingManifest": 14,
+  "files": [
+    {
+      "bytes": 3112,
+      "origin": {
+        "commit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+        "gitBlobID": "8d0d74ec999906eacb1412dacc6dcc38173f67fb"
+      },
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/README.md",
+      "sha256": "91bb65d98d57ae37997cc20f8a29e3be42bdfcfda80ebb796326af64fdc5f98c"
+    },
+    {
+      "bytes": 38688,
+      "origin": {
+        "commit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+        "gitBlobID": "94c03af3c0b8508ba1b94309471b72f734b1d711"
+      },
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/collect_llhttp_source.py",
+      "sha256": "ace4515f3f5e3f661ba934ea90420883bf9548f317861a2adf4f0c7f5b614c43"
+    },
+    {
+      "bytes": 1499,
+      "origin": {
+        "commit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+        "gitBlobID": "1cd7d3b260ea91c72f36c013f36726ecdd24c25e"
+      },
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/collector-delta.patch",
+      "sha256": "824df2867b383f190412dda870bd232de01a2535d2cb8ea3fdcd8230908b59b4"
+    },
+    {
+      "bytes": 15920,
+      "origin": {
+        "commit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+        "gitBlobID": "5867d850aae5d2f365750cba1ff458238447b14f"
+      },
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/inherited-capacity-plan.json",
+      "sha256": "de7a40faa678f0627c4cd32ba6effa7bb20ff22cbc86b3298ec55d2bedae4c7a"
+    },
+    {
+      "bytes": 3147,
+      "origin": {
+        "commit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+        "gitBlobID": "23ccf6aa737568fe61f884acce8af3941bbf25b9"
+      },
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/lineage.json",
+      "sha256": "f77ec9576fe886d8b9b560b5218e7cf3accdbd64b6dfdb164c5de15f0f188e5a"
+    },
+    {
+      "bytes": 1569,
+      "origin": {
+        "commit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+        "gitBlobID": "b1b6613d7077794efd888482c4d46fd75bb716fd"
+      },
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/manifest.json",
+      "sha256": "2b6986da34c96c6fde645bf3cd0400e3ff0723cacf52d265f5ab5d6e6c67ee2b"
+    },
+    {
+      "bytes": 10870,
+      "origin": {
+        "commit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+        "gitBlobID": "cd542c27cb935cc070b3b8481fe28f914d12b9ff"
+      },
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/plan.json",
+      "sha256": "677270905b401ecdd9a8a4d83b55d4a2edbf2049844429d002f14f129bd6a206"
+    },
+    {
+      "bytes": 2698,
+      "origin": {
+        "commit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+        "gitBlobID": "9949eac34f8207d039f6c2fa604349e52a6b7b33"
+      },
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/reference-bindings.json",
+      "sha256": "76196f7696232fee1611c445c1bb95563de5c45b808495726fab3bed2e2d8437"
+    },
+    {
+      "bytes": 3642,
+      "origin": {
+        "commit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+        "gitBlobID": "aefeaf9e79a7afb00e418828746527880b510b10"
+      },
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/root-fixed-redirect-policy.json",
+      "sha256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2"
+    },
+    {
+      "bytes": 11416,
+      "origin": {
+        "commit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+        "gitBlobID": "dea247d0cd2860e244a43b51107a9a1f774883bb"
+      },
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/source-reuse-analysis.json",
+      "sha256": "4a705e950a00aa00ed2a3f5b0fc3188b8abf09a6f5a3681c2dac79b265cc6e18"
+    },
+    {
+      "bytes": 23760,
+      "origin": {
+        "safeIndependentResultReview": "llhttp-gcp-path-source-review.json"
+      },
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/independent-review/llhttp-gcp-path-source-review.json",
+      "sha256": "680d63d9b3635b3ec519f856fe41628df290857d26cf4a4c18280cc2f1e1c9cf"
+    },
+    {
+      "bytes": 290,
+      "origin": {
+        "safeIndependentResultReview": "manifest.json"
+      },
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/independent-review/manifest.json",
+      "sha256": "00e0aa8d06818a0d7d8a503b1582a42f27dec12108128f4071d177cb60aa3030"
+    },
+    {
+      "bytes": 6605,
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/root-intake.json",
+      "sha256": "20d427ddcbe5ea99477dd7136f6e9a476c4896c22aa190e7edcd38442322dc11"
+    },
+    {
+      "bytes": 1461,
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/root-review-closure.md",
+      "sha256": "d98f54c4df19792a21255af98148f6f95580a221629a97f892d675fa52cd2b5a"
+    }
+  ],
+  "schema": 1
+}

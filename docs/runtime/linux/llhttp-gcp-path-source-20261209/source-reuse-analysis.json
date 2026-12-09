@@ -1,0 +1,342 @@
+{
+  "actualAuthorization": false,
+  "allDefinitions": [
+    "Refusal",
+    "require",
+    "utc",
+    "sha",
+    "git_blob",
+    "git",
+    "read_blob",
+    "digest_file",
+    "write_json",
+    "storage_observation",
+    "safe_name",
+    "safe_link",
+    "physical_tar_inventory",
+    "inspect_archive",
+    "authenticate_references",
+    "collect",
+    "main"
+  ],
+  "allNumericConstantsUnchanged": true,
+  "authenticationBytes": 9029,
+  "authenticationSHA256": "c726f3952b1751d87f4599d21224a89d281a341cb8b14d9f61ada5016626c793",
+  "changes": [
+    {
+      "new": "/mnt/development/projects/hanlin-linux-llhttp-gcp-path-source-ff770f81",
+      "occurrences": 1,
+      "old": "/Users/m1/builds/hanlin-linux-llhttp-archive-capacity-source-ff770f81",
+      "role": "repository"
+    },
+    {
+      "new": "docs/runtime/linux/llhttp-gcp-path-source-20261209",
+      "occurrences": 1,
+      "old": "docs/runtime/linux/llhttp-archive-capacity-source-20261209",
+      "role": "prefix"
+    },
+    {
+      "new": "/mnt/development/projects/hanlin-linux-llhttp-archive-ff770f81-gcp-r1",
+      "occurrences": 1,
+      "old": "/Users/m1/builds/hanlin-linux-llhttp-archive-ff770f81-r3",
+      "role": "output"
+    },
+    {
+      "new": "UNIT7_LLHTTP_STRICT_REDIRECT_GCP_R1",
+      "occurrences": 1,
+      "old": "UNIT7_LLHTTP_STRICT_REDIRECT_CAPACITY_SOURCE_R3",
+      "role": "unit"
+    }
+  ],
+  "definitionIdentities": [
+    {
+      "byteIdentical": true,
+      "name": "Refusal",
+      "originalBytes": 34,
+      "originalSHA256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec",
+      "successorBytes": 34,
+      "successorSHA256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+    },
+    {
+      "byteIdentical": true,
+      "name": "require",
+      "originalBytes": 85,
+      "originalSHA256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61",
+      "successorBytes": 85,
+      "successorSHA256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+    },
+    {
+      "byteIdentical": true,
+      "name": "utc",
+      "originalBytes": 78,
+      "originalSHA256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48",
+      "successorBytes": 78,
+      "successorSHA256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+    },
+    {
+      "byteIdentical": true,
+      "name": "sha",
+      "originalBytes": 58,
+      "originalSHA256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21",
+      "successorBytes": 58,
+      "successorSHA256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+    },
+    {
+      "byteIdentical": true,
+      "name": "git_blob",
+      "originalBytes": 106,
+      "originalSHA256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34",
+      "successorBytes": 106,
+      "successorSHA256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+    },
+    {
+      "byteIdentical": true,
+      "name": "git",
+      "originalBytes": 283,
+      "originalSHA256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d",
+      "successorBytes": 283,
+      "successorSHA256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+    },
+    {
+      "byteIdentical": true,
+      "name": "read_blob",
+      "originalBytes": 479,
+      "originalSHA256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f",
+      "successorBytes": 479,
+      "successorSHA256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+    },
+    {
+      "byteIdentical": true,
+      "name": "digest_file",
+      "originalBytes": 443,
+      "originalSHA256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41",
+      "successorBytes": 443,
+      "successorSHA256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+    },
+    {
+      "byteIdentical": true,
+      "name": "write_json",
+      "originalBytes": 305,
+      "originalSHA256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632",
+      "successorBytes": 305,
+      "successorSHA256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+    },
+    {
+      "byteIdentical": true,
+      "name": "storage_observation",
+      "originalBytes": 809,
+      "originalSHA256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74",
+      "successorBytes": 809,
+      "successorSHA256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+    },
+    {
+      "byteIdentical": true,
+      "name": "safe_name",
+      "originalBytes": 520,
+      "originalSHA256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480",
+      "successorBytes": 520,
+      "successorSHA256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+    },
+    {
+      "byteIdentical": true,
+      "name": "safe_link",
+      "originalBytes": 456,
+      "originalSHA256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281",
+      "successorBytes": 456,
+      "successorSHA256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+    },
+    {
+      "byteIdentical": true,
+      "name": "physical_tar_inventory",
+      "originalBytes": 1718,
+      "originalSHA256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f",
+      "successorBytes": 1718,
+      "successorSHA256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+    },
+    {
+      "byteIdentical": true,
+      "name": "inspect_archive",
+      "originalBytes": 6060,
+      "originalSHA256": "e5a66fc3ba75c583b1f86a7f5561e77ab73767241c01352d14260c6029c6be64",
+      "successorBytes": 6060,
+      "successorSHA256": "e5a66fc3ba75c583b1f86a7f5561e77ab73767241c01352d14260c6029c6be64"
+    },
+    {
+      "byteIdentical": true,
+      "name": "authenticate_references",
+      "originalBytes": 9029,
+      "originalSHA256": "c726f3952b1751d87f4599d21224a89d281a341cb8b14d9f61ada5016626c793",
+      "successorBytes": 9029,
+      "successorSHA256": "c726f3952b1751d87f4599d21224a89d281a341cb8b14d9f61ada5016626c793"
+    },
+    {
+      "byteIdentical": true,
+      "name": "collect",
+      "originalBytes": 10496,
+      "originalSHA256": "2f9d5791d41a18f60624e8366d7859604f0ead825ed66d430941c5c45b9699e2",
+      "successorBytes": 10496,
+      "successorSHA256": "2f9d5791d41a18f60624e8366d7859604f0ead825ed66d430941c5c45b9699e2"
+    },
+    {
+      "byteIdentical": false,
+      "name": "main",
+      "originalBytes": 5228,
+      "originalSHA256": "eadf6f286b6765ebd0f7fd18884a346888927e040317c235cfbfeb754fea9237",
+      "successorBytes": 5216,
+      "successorSHA256": "e9d563298d25c6968dfa01359ffcb4757bd3d1b2885ae40f682e6a96ba54fa52"
+    }
+  ],
+  "exactASTAfterOnlyFourInverseLiterals": true,
+  "fullReverseExact": true,
+  "importsByteASTUnchanged": true,
+  "mainUnitOnly": true,
+  "networkRequests": 0,
+  "newTargetPathsNotProbed": true,
+  "nonStringASTUnchanged": true,
+  "originalFixedPolicyBytesUnchanged": true,
+  "originalFullCapacityPlanBytesUnchanged": true,
+  "originalReferenceBindingBytesUnchanged": true,
+  "originalReferenceDocumentCount": 7,
+  "planEvidenceDifference": "The complete new plan is retained by unchanged collect() as frozen-plan.json. It is intentionally a new source-only plan, not byte-identical historical evidence. Every lookup value is exact except the assigned output path.",
+  "requestParserArchiveNoticeStorageAndCleanupUnchanged": true,
+  "reverseBytes": 38694,
+  "reverseGitBlobID": "55bc2e2da3a6cf68a4a43a141ed2bd109a3da232",
+  "reverseSHA256": "1481f2e6594da41bbd9460d2af78e7796b2265070b3687f230eef95cc78e5864",
+  "runtimePlanRequiredKeys": [
+    "expectedSHA512",
+    "outputDirectory",
+    "redirectPolicy",
+    "referenceBindingsSHA256",
+    "url"
+  ],
+  "runtimePlanUses": [
+    {
+      "kind": "complete-plan-evidence-write",
+      "line": 418,
+      "source": "write_json(OUTPUT / 'frozen-plan.json', plan)"
+    },
+    {
+      "kind": "pass-to-unchanged-collect",
+      "line": 629,
+      "source": "collect(plan, bindings, receipt, deadline)"
+    },
+    {
+      "kind": "fixed-key-read",
+      "line": 613,
+      "source": "plan['referenceBindingsSHA256']"
+    },
+    {
+      "kind": "fixed-key-read",
+      "line": 615,
+      "source": "plan['url']"
+    },
+    {
+      "kind": "fixed-key-read",
+      "line": 615,
+      "source": "plan['expectedSHA512']"
+    },
+    {
+      "kind": "fixed-key-read",
+      "line": 616,
+      "source": "plan['outputDirectory']"
+    },
+    {
+      "kind": "fixed-key-read",
+      "line": 617,
+      "source": "plan['redirectPolicy']"
+    },
+    {
+      "kind": "fixed-key-read",
+      "line": 618,
+      "source": "plan['redirectPolicy']"
+    },
+    {
+      "kind": "fixed-key-read",
+      "line": 619,
+      "source": "plan['redirectPolicy']"
+    },
+    {
+      "kind": "fixed-key-read",
+      "line": 620,
+      "source": "plan['redirectPolicy']"
+    },
+    {
+      "kind": "fixed-key-read",
+      "line": 621,
+      "source": "plan['redirectPolicy']"
+    },
+    {
+      "kind": "fixed-key-read",
+      "line": 622,
+      "source": "plan['redirectPolicy']"
+    },
+    {
+      "kind": "fixed-key-read",
+      "line": 623,
+      "source": "plan['redirectPolicy']"
+    }
+  ],
+  "runtimePlanValueParity": [
+    {
+      "exactExpectedValueMatch": true,
+      "key": "expectedSHA512",
+      "originalValueSHA256": "d729d84380784b3e12961f9fc9268011add48ecd1f326f12c3434e5a579292af",
+      "successorValueSHA256": "d729d84380784b3e12961f9fc9268011add48ecd1f326f12c3434e5a579292af",
+      "unchanged": true
+    },
+    {
+      "exactExpectedValueMatch": true,
+      "key": "outputDirectory",
+      "originalValueSHA256": "738b9ff35d4260f7e4a6bf7182a850bd0744890ff23a09dd29a90e0b22cd1b4e",
+      "successorValueSHA256": "50ea5c29c08834e5fe2cef352bf99dc08b0a271609a6c172264c8806d1b804ef",
+      "unchanged": false
+    },
+    {
+      "exactExpectedValueMatch": true,
+      "key": "redirectPolicy",
+      "originalValueSHA256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2",
+      "successorValueSHA256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2",
+      "unchanged": true
+    },
+    {
+      "exactExpectedValueMatch": true,
+      "key": "referenceBindingsSHA256",
+      "originalValueSHA256": "324d30c5a5a86a6a431d281a5f352ef5e4e7131fdf220ce5d8062fdd65d33d7a",
+      "successorValueSHA256": "324d30c5a5a86a6a431d281a5f352ef5e4e7131fdf220ce5d8062fdd65d33d7a",
+      "unchanged": true
+    },
+    {
+      "exactExpectedValueMatch": true,
+      "key": "url",
+      "originalValueSHA256": "c3f41b90e3b0f33163aeb3d811f29672288365a632ae7e45b45f6ca4e1ba6451",
+      "successorValueSHA256": "c3f41b90e3b0f33163aeb3d811f29672288365a632ae7e45b45f6ca4e1ba6451",
+      "unchanged": true
+    }
+  ],
+  "schema": 1,
+  "sourceImports": 0,
+  "state": "STATIC_SOURCE_COMPARISON_ONLY",
+  "successorBytes": 38688,
+  "successorGitBlobID": "94c03af3c0b8508ba1b94309471b72f734b1d711",
+  "successorSHA256": "ace4515f3f5e3f661ba934ea90420883bf9548f317861a2adf4f0c7f5b614c43",
+  "tests": 0,
+  "unchangedDefinitions": [
+    "Refusal",
+    "require",
+    "utc",
+    "sha",
+    "git_blob",
+    "git",
+    "read_blob",
+    "digest_file",
+    "write_json",
+    "storage_observation",
+    "safe_name",
+    "safe_link",
+    "physical_tar_inventory",
+    "inspect_archive",
+    "authenticate_references",
+    "collect"
+  ],
+  "wholeNodeCommitArchiveNotReleaseOrSubtree": true
+}

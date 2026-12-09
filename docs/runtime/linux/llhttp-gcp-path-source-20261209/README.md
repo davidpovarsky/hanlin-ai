@@ -1,0 +1,15 @@
+# Original LLHTTP collector at explicit GCP paths
+
+This source changes exactly four literal identities in the previously reviewed capacity collector: repository, source prefix, output and unit. The full inverse restores all38,694 original bytes and SHA2561481f2e6. Sixteen definitions and all imports remain byte-identical; main changes only its unit label. No request, authentication, parser, notice, storage, cleanup or numeric limit changes.
+
+The current plan preserves every value read by the unchanged main and collect functions except the requested output path. The whole new plan is recorded as new evidence by the original frozen-plan write. The full inherited capacity plan, reference bindings and original fixed redirect policy are retained as separate byte-identical files.
+
+The artifact remains the exact whole Node commit archive e9c277643b0249c50f6e6de5413be8a88ea11b6a from the original llhttp recipe, with its original alias, SHA512 and expected Node root. The declared deps/llhttp build subtree is not another artifact. No Node release or subtree-only archive is substituted. The original seven Git-authenticated recipe/API/ledger inputs and complete one-row checksum universe remain enforced.
+
+Transport remains at most two GET attempts, one exact allowed first302 follow, zero retries and one shared120-second budget. Compressed/expanded/owned ceilings remain160/1536/1792MiB, plus64MiB free margin. The design sum1708MiB leaves84MiB within the owned ceiling. These are finite policy ceilings, not observed complete sizes, storage peaks or a fit guarantee. Original member, notice, path and time limits remain unchanged. The retained fixed policy's8/64/96MiB fields describe its earlier source stage; the inherited capacity plan records the already-authorized source proposal's larger ceilings.
+
+The GCP repository must contain the exact original authority commits and required blobs before any future invocation. File-only substitution, relaxed authentication and automatic missing-object fetch are not permitted. Root separately qualifies the transferred source, full Git readset, Python/Git/POSIX/TLS behavior and resource/owner allowance, including its applicable independent capacity floor. This source grants no capacity or execution.
+
+Only source files are authored in the isolated Mac worktree. GCP repository, output and outer paths have not been probed or created. No collector or helper import, test, request, archive read or native/process/device operation occurred. No new tests were authored for unchanged logic; a separately admitted original operation must still execute its complete main and reference gates. No outer was prepared.
+
+The installed aarch64 llhttp9.4.4-r0 identity remains provenance. This relocation moves no aarch64 executable environment or product engine and establishes no Linux runtime acceptance. Historical235/31 and later source checkpoint237/29 remain separate. New custody rows are zero; G0/G1/G6 and source completeness, license, security, distribution and product acceptance remain open. Original failures and prior source reviews remain unchanged.
