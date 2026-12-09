@@ -1,0 +1,22 @@
+{
+  "candidatePackages": [
+    {
+      "path": "/usr/share/nodejs/base64-js",
+      "exists": false
+    },
+    {
+      "path": "/usr/lib/node_modules/base64-js",
+      "exists": false
+    },
+    {
+      "path": "/opt/nodejs/lib/node_modules/base64-js",
+      "exists": false
+    }
+  ],
+  "observedDefaultCacheChildren": [
+    "_cacache",
+    "_logs",
+    "_update-notifier-last-checked"
+  ],
+  "scope": "Three explicit standard installed package locations and one already observed cache root only; no global scan or package execution. Existing installation identity is not by itself proof of npm tar integrity."
+}

@@ -1,0 +1,207 @@
+{
+  "at": "2026-12-09T14:47:58.465157+00:00",
+  "base": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+  "branch": "fix/expo-miniapp-commit-ack-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3",
+  "evidence": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01",
+  "sourceWorktree": "/mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3",
+  "head": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+  "tree": "9be472304216216ea7adf07b105f9333279419bf",
+  "commands": [
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3",
+      "args": [
+        "worktree",
+        "add",
+        "--no-checkout",
+        "-b",
+        "fix/expo-miniapp-commit-ack-20261209-3be487f3",
+        "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3",
+        "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe"
+      ],
+      "stdout": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3",
+      "args": [
+        "sparse-checkout",
+        "init",
+        "--no-cone"
+      ],
+      "stdin": null,
+      "stdout": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3",
+      "args": [
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "stdin": "/.gitignore\n/AGENTS.md\n/PROJECT_AGENT_GUIDANCE.md\n/docs/ai-team/TEAM.md\n/docs/ai-team/PROJECT_ASSIGNMENTS.md\n/docs/ai-team/ASANA_POLICY.md\n/.agents/roles/noam.md\n/Packages/HanlinExpoUI/package.json\n/Packages/HanlinExpoUI/src/host-services.ts\n/Packages/HanlinExpoUI/src/miniapp-actions.ts\n/Packages/HanlinExpoUI/src/miniapp-assistant.ts\n/Packages/HanlinExpoUI/src/apple-services.ts\n/Scripts/Expo/package.json\n/Scripts/Expo/package-lock.json\n/Scripts/Expo/Tests/host-services.test.mjs\n",
+      "stdout": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3",
+      "args": [
+        "read-tree",
+        "-mu",
+        "HEAD"
+      ],
+      "stdin": null,
+      "stdout": ""
+    }
+  ],
+  "originals": [
+    {
+      "path": ".gitignore",
+      "bytes": 3795,
+      "sha256": "d0b964be20ee9dae42554572d49925ea7e74b2c60bf73a6617c9f763087096de",
+      "gitBlob": "f576931a47e61c30c22a7b9bb9cf11add87b7028",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 14136,
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+      "gitBlob": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "PROJECT_AGENT_GUIDANCE.md",
+      "bytes": 21181,
+      "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e",
+      "gitBlob": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "docs/ai-team/TEAM.md",
+      "bytes": 7567,
+      "sha256": "1e07b8abc9fc718390a04e7e6faf2516e122b620575782fef04a9f73f8957882",
+      "gitBlob": "914bd46ac31e882f3f3fbb9ea96f5880a95571f6",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "docs/ai-team/PROJECT_ASSIGNMENTS.md",
+      "bytes": 4837,
+      "sha256": "25fa724e2a9a5ea6706ad24ec23bfcfc7c9f58ac1e4d14adee8cb017c86cf6bd",
+      "gitBlob": "d87b147fb675d2a02a455da8b2c8ffade45f3a48",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "docs/ai-team/ASANA_POLICY.md",
+      "bytes": 7325,
+      "sha256": "a7f4e21f6264a05885d959eea9615d379ee6298aca2e80e94d6ca7dcfb21816c",
+      "gitBlob": "645269db0d0c7dc90cb5e35efc637e41c2089aca",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": ".agents/roles/noam.md",
+      "bytes": 844,
+      "sha256": "b2f1aec90b55ec5ff5315eb0dd65b928f2a25bb2d74c76bd7b97572c8b676aef",
+      "gitBlob": "3be1a49a9a4f3d691a54ffa10089b78e13f7a449",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Packages/HanlinExpoUI/package.json",
+      "bytes": 457,
+      "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568",
+      "gitBlob": "ebb835c8b080e4769db7640768d62b8acf84225d",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "bytes": 10449,
+      "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+      "gitBlob": "b79fd604c54a9214686c7fffc49f40106f2b3650",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "bytes": 5153,
+      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+      "gitBlob": "68a05347caefdadf1aebf5cf9018ae050074cdbf",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "bytes": 6692,
+      "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c",
+      "gitBlob": "9759c84d462c473bf72f092db98b4d4cab7dc672",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/apple-services.ts",
+      "bytes": 8503,
+      "sha256": "18136082255e0f14aea33fafebe0f3f58946cba15e91442ad2704ed22b4bfc1b",
+      "gitBlob": "e5b04ed14cd4947b9d8c094d85e935060d565bec",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/Expo/package.json",
+      "bytes": 1759,
+      "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+      "gitBlob": "902a4f2edda773a296f860abb46bac1ca5a51b6f",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/Expo/package-lock.json",
+      "bytes": 336325,
+      "sha256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+      "gitBlob": "88d328637a04350a00f9c955290057e5d0888659",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/Expo/Tests/host-services.test.mjs",
+      "bytes": 6270,
+      "sha256": "5b8d79ec4b0d085a771108575b62b727ee8ea3a07fc108988f5fde9c39ccd720",
+      "gitBlob": "955645d9cad18e28604e6ebc99bce557c2cc4e75",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1
+    }
+  ],
+  "dependencyBindings": [
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/node_modules/typescript",
+      "target": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package"
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/node_modules/base64-js",
+      "target": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package"
+    }
+  ],
+  "compilerRoute": "Exact original locked alias6.0.2 -> existing @typescript/old6.0.3, not a substituted compiler.",
+  "productEdits": 0,
+  "testRuns": 0,
+  "status": ""
+}

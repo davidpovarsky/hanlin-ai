@@ -1,0 +1,210 @@
+{
+  "schema": "EXPO_MINIAPP_ACK_INDEPENDENT_SOURCE_REVIEW_1",
+  "reviewer": {
+    "lane": "/root/shortcuts_source",
+    "agent": "agent-14daa35ad629433db81cee0c1ee427f6",
+    "conversation": "conv-3be487f363704f81bcec61339386b15f"
+  },
+  "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "scope": "Independent source, original consumer contract, preserved test semantics, exact dependency provenance and retained actual portable evidence. This review does not execute the candidate, tests, compiler, recovery helper, generator, Mac or native code.",
+  "author": "/root/miniapps_share",
+  "base": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3",
+  "frozen": {
+    "directory": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/immutable01",
+    "manifestSHA256": "400a98b39012fb51c8db10f013598a973ef33fa216e8f82f66df57fbb9e8dfbc",
+    "payloadCount": 110,
+    "payloadBytes": 2516333,
+    "sourceHandoffSHA256": "938f7804f519cf4a25ce7d3c41e3a3aa4ac5f303e8f5375659a97ecc0856aec1",
+    "sourceReadbackSHA256": "5ad144beb429e7de06d1fb8d370fdced54a94d82e1244e925675ff7d87c3526e"
+  },
+  "product": [
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "originalSHA256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+      "candidateSHA256": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84",
+      "candidateBytes": 10788
+    },
+    {
+      "path": "Scripts/Expo/Tests/host-services.test.mjs",
+      "originalSHA256": "5b8d79ec4b0d085a771108575b62b727ee8ea3a07fc108988f5fde9c39ccd720",
+      "candidateSHA256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+      "candidateBytes": 10796
+    }
+  ],
+  "patch": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/immutable01/PRODUCT.patch",
+    "sha256": "d535ca2fe040e4a68cd4940d7a017239f171d8f10749c75e1f6fcbc3f0e524a8",
+    "bytes": 6064,
+    "fullLiveDiffExact": true,
+    "wholeFileReversals": 2,
+    "reverseSHA256": "c9e1e14e74ea05a9665897be926b542be3ce024b7eba1230ce2ab40bba48fb1d"
+  },
+  "findings": [],
+  "contractReview": [
+    {
+      "subject": "Native commit acknowledgment",
+      "finding": "The original Expo module resolves its AppContext-bound provider and propagates that provider's promise rejection. The adapter delegates miniapps operations to the bound external session. That session returns literal {ok:true} only after awaited completeJSON/finish; finish uses the original mailbox completion path and can throw before return. Both complete and cancel pass returnsToSource:false. The new facade requirement therefore matches the original successful commit contract; it is not a claim that a real Swift provider was observed sending a malformed reply.",
+      "sources": [
+        {
+          "path": "Readset/Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinHostServicesBridge.swift",
+          "sha256": "0127d340d0c0a18c2c83e25d558f1ecaa74a473ce47f27de61397cb29ea8c6ab",
+          "lines": "46–65"
+        },
+        {
+          "path": "Readset/Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinHostServicesModule.swift",
+          "sha256": "eefae45be2782fc2b0cde311c664a774dcd351ebf1e8fbea66ae0f390ff1f588",
+          "lines": "27–39"
+        },
+        {
+          "path": "Readset/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+          "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7",
+          "lines": "76–89"
+        },
+        {
+          "path": "Readset/AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+          "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+          "lines": "159–194; 280–323"
+        }
+      ]
+    },
+    {
+      "subject": "Narrow predicate and original return path",
+      "finding": "Only miniapps.complete and miniapps.cancel require a non-null non-array object with an own ok value exactly true. The unchanged native call and JSON parse happen first, preserving native error identity and malformed-JSON rejection. The entire accepted object is returned unchanged. Both original complete/cancel bodies retain their awaited commit followed by the existing caught best-effort miniapps.return. No new retry, state, callback, catalog, dependency, export or session selection is introduced. Every other operation follows the original JSON parse/return semantics."
+    },
+    {
+      "subject": "Reuse and compatibility",
+      "finding": "The predicate and error text reuse the accepted NativeScript acknowledgment contract retained in the fixed-base Readset. Source outside the private invoke replacement is byte-exact, including captured native module, public exports, payload serialization and complete/cancel/return bodies. This source review and Node evidence do not qualify an actual Expo/Hermes or Apple execution."
+    }
+  ],
+  "testReview": {
+    "originalPrefixBytes": 6270,
+    "oldTopLevelMethods": 6,
+    "newTopLevelMethods": 3,
+    "newNestedCases": 12,
+    "totalTopLevelMethods": 9,
+    "totalReportedOutcomes": 21,
+    "sameBaselineCandidateTestSHA256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+    "originalLoader": "The unchanged facade(native) loads the real four TypeScript modules, transpiles with the original ES2022/CommonJS options, rejects diagnostics and executes them in the original VM with the supplied native-module boundary. The base64 dependency is the real qualified locked package. The native provider itself remains a synthetic fixture.",
+    "newCases": [
+      "Complete/cancel crossed with six invalid parsed receipts: false, absent ok, null, string true, array and scalar. Twelve nested cases assert no return request on invalid acknowledgment, unchanged operation payload and precise error; valid retry on the same facade preserves metadata and produces exactly one later return.",
+      "Both operations await a delayed native reply before settling or requesting return, preserve the full accepted receipt and retain the original ignored return failure. A second facade stays separate.",
+      "Both operations preserve the exact rejected native Error identity and do not request return."
+    ],
+    "baseline": {
+      "result": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/immutable01/actual-baseline01/RESULT.json",
+      "resultSHA256": "a86d3cf59fb6e9dc3899fc4c7f6def1fa257e3c69678b0e551179aa78c066325",
+      "stdoutSHA256": "beb6a67e187271e31cc36c0b802c4ad4e6a88b748724ccb43b06d90e3e695073",
+      "selectedTopLevelMethods": 3,
+      "nestedCases": 12,
+      "pass": 2,
+      "fail": 13,
+      "naturalExit": 1,
+      "elapsedSeconds": 2.3824724970618263,
+      "meaning": "The 13 failures are twelve unwanted-return assertion failures plus their failed aggregate method. Delayed ACK and rejection controls already pass. This is not thirteen independent product defects or a full original-file baseline."
+    },
+    "candidate": {
+      "result": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/immutable01/actual-candidate01/RESULT.json",
+      "resultSHA256": "7ef1243e0c4a628ec88dd2a1afe314ed85948ea783601ac08fe01014edc367e1",
+      "stdoutSHA256": "510b6e1f3db42940ac398d4bbc70b6f63a1ced1f5ab866a37973e04cdc951078",
+      "pass": 21,
+      "fail": 0,
+      "skip": 0,
+      "naturalExit": 0,
+      "elapsedSeconds": 3.7681258959928527,
+      "meaning": "One complete original host-services test file: six original and three appended top-level methods, plus twelve nested cases. Full raw output read; not twenty-one top-level methods."
+    },
+    "controller": "Candidate-to-baseline and baseline-to-original driver reversals independently match. The original 60-second child, 5-second TERM drain, 2-second KILL drain, 5 GiB free disk and 1 GiB available memory conditions remain. Both actual runs ended without timeout or signals.",
+    "closure": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/immutable01/CLOSURE.json",
+      "sha256": "9d3d552cc5af78702830ece149b20a6cc950ebe9a57345397048261b2ae8a948",
+      "knownPairs": [
+        [
+          3727105,
+          3727105
+        ],
+        [
+          3727868,
+          3727868
+        ]
+      ],
+      "meaning": "Saved author record contains paired ESRCH observations for both known PID/PGID pairs, exact eight candidate inputs and thirteen dependencies. Reviewer read and checked the recorded evidence; no fresh process probe or arbitrary descendant claim."
+    }
+  },
+  "dependencyReview": {
+    "qualification": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/immutable01/DEPENDENCY-QUALIFICATION01/RESULT.json",
+      "sha256": "adbcb63b012ef419354801b3b5c61e2114dcbde06bb3617659e8baf65f3f827b",
+      "actualNode": "v24.22.0",
+      "reportedCompiler": "6.0.3",
+      "meaning": "Actual original-loader package resolution and exported function qualification; not an extra product test."
+    },
+    "compiler": {
+      "lockSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+      "alias": "@typescript/typescript6@6.0.2",
+      "aliasBytes": 45,
+      "aliasSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "underlying": "typescript@6.0.3 via @typescript/old",
+      "underlyingSHA256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+      "meaning": "Both node_modules/typescript alias and node_modules/@typescript/old 6.0.3 are explicitly locked by this same Expo lock. The retained original provenance and actual loader output agree. No compiler was substituted or invoked by the reviewer."
+    },
+    "base64": {
+      "qualificationSHA256": "5288ef42fc5bd8d95e95e6480f2921f89dd4c330a7d5c84b455414e1a30d7a25",
+      "archiveSHA256": "b1b7a945b52685269083425216d6597e33d97bf21699d656e92fdb3eb5210a85",
+      "archiveBytes": 4109,
+      "lockedIntegrity": "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==",
+      "members": 6,
+      "meaning": "Independently recomputed locked SHA512 and all six regular 0644 tar-member bytes in memory, matching retained extracted files. Read full original recovery source and natural bounded download record. No extraction, network recovery, npm/install or package execution was repeated."
+    },
+    "physicalCustody": "All thirteen dependency records in qualification pre/post, plan and later closure are exactly equal using Python integers. Current exact same bytes, modes, UID, nlink, device, inode and mtime were independently verified, including the actual compiler file. No metadata drift was observed for this distinct Expo cohort.",
+    "separateHistoricalDisclosure": "The frozen prior NativeScript compiler correction explicitly includes lib/typescript.js among its twenty-two metadata differences. That historical disclosure is retained and is not attributed to this separate Expo compiler."
+  },
+  "preservation": {
+    "independentChecks": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-miniapp-commit-ack-source01/INDEPENDENT-CHECKS.json",
+    "independentChecksSHA256": "ea03cd5a51dd45e68fc2505e986c987693708857a8a3782d37afdea85a8fa078",
+    "all110PayloadBytesModesVerified": true,
+    "exactDirectoryMembership": true,
+    "allCopyMapOriginsVerified": true,
+    "fixedGitCopies": {
+      "original": 15,
+      "readset": 16,
+      "distinctPaths": 25
+    },
+    "eightCandidateInputRowsExact": true,
+    "baselineCandidateInputDifference": "Only host-services.ts; all test bytes and other selected inputs unchanged.",
+    "publicExportLinesUnchanged": 21,
+    "inventory": {
+      "sourceRows": 104,
+      "incrementalChangedRows": 1,
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "preexistingNativeScriptDifferences": 4,
+      "meaning": "Four historical NativeScript source-inventory hash differences already exist in fixed base57d53. This cut adds only the Expo host-services row; the test is not inventoried. No source inventory, reachability or CI command was rerun or edited by the reviewer."
+    },
+    "a2ui": {
+      "currentSource05Count": 837,
+      "historicalSource03Count": 837,
+      "authoredCount": 14,
+      "productMembershipIntersection": [],
+      "meaning": "Exact two changed path membership only. No packet refresh or full-tree equivalence claim."
+    }
+  },
+  "remainingAcceptance": [
+    "Actual Apple/Expo runtime, installed native commit, UI lifecycle and physical-device acceptance remain NOT_RUN for this cut.",
+    "The actual portable baseline proves the facade's response-validation gap under ordinary synthetic native replies; it does not prove that the current Swift provider emitted such replies.",
+    "Root owns combined integration, generated inventory/reachability refresh and public publication. No author worktree, root worktree, shared ledger, branch ref or native packet was changed by this peer."
+  ],
+  "reviewerActions": {
+    "staticChecks": true,
+    "gitObjectsRead": true,
+    "candidateOrTestsExecuted": false,
+    "compilerInvoked": false,
+    "generatorInvoked": false,
+    "helperOrRecoveryInvoked": false,
+    "macCalls": 0,
+    "authorEdits": false,
+    "commit": false,
+    "push": false
+  },
+  "conclusion": "The bounded invoke acknowledgment check is consistent with the original native commit ordering and accepted sibling contract. Preserved-source reversals, qualified original loader/dependencies and the retained same-test baseline/candidate evidence support this exact source change. No additional test replay is required for this source peer.",
+  "at": "2026-12-09T15:04:32.653393+00:00"
+}

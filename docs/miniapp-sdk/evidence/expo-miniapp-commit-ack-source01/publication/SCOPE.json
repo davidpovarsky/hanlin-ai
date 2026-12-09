@@ -1,0 +1,26 @@
+{
+  "schema": "EXPO_ACK_LOCAL_PUBLICATION_SCOPE_1",
+  "base": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+  "branch": "fix/expo-miniapp-commit-ack-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3",
+  "productPaths": {
+    "Packages/HanlinExpoUI/src/host-services.ts": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84",
+    "Scripts/Expo/Tests/host-services.test.mjs": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1"
+  },
+  "authorManifestSHA256": "400a98b39012fb51c8db10f013598a973ef33fa216e8f82f66df57fbb9e8dfbc",
+  "peerReviewSHA256": "5ae3df3ff87425e8361124750bc31a7f5b31f5765793227acb87e41925c10688",
+  "peerLocatorCorrectionSHA256": "0a03fb8cb75c96eccd410d0a343437aa20d74de4aefb88a1960533b53f413446",
+  "rootReviewSHA256": "56fe5b08f7a86dcd05782f62311164d1b75514393ca523155b7bdb408b5885a5",
+  "copyMapSHA256": "b41ca078b67ca299d6afb12dc56ee68a1ea111262207ab265b9f2ce0a3045724",
+  "expectedChangedPaths": 128,
+  "historicalStatusQualification": "Immutable README/manifest record the review-time uncommitted state. The separate local publication receipt supplies actual commit identity; no frozen wording or receipt is amended.",
+  "actualPortableEvidence": {
+    "baseline": "2 PASS/13 FAIL, selected three added methods, same test bytes",
+    "candidate": "21 PASS, original full host-services test file: nine top-level plus twelve nested",
+    "replayedForPublication": false
+  },
+  "nativeAcceptance": "NOT_RUN",
+  "whitespace": "Raw failed baseline and context bytes remain unchanged; product-only diff check is distinguished from the complete evidence diff check. No overall whitespace PASS is presumed.",
+  "dependencyPrecision": "The inherited NativeScript compiler metadata observation includes typescript.js among 22 metadata differences; it is distinct from this qualified Expo TypeScript alias/underlying compiler chain.",
+  "scope": "Only the two reviewed product/test files, exact 124 frozen proof copies, and this publication note/copy map. No public push, PR update, WCI write, generator or test execution."
+}

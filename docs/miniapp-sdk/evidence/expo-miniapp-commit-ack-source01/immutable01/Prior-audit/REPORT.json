@@ -1,0 +1,146 @@
+{
+  "schema": "EXPO_MINIAPP_COMMIT_ACK_READONLY_AUDIT_1",
+  "base": "5f83c6f1cc77d8d36cfe27f1d24f7572b1d5c009",
+  "publicReference": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "all11ReadsetBytesEqualBothFixedCommits": true,
+  "scope": "Read-only counterpart investigation after the NativeScript ACK cut; no Expo edit or execution.",
+  "finding": {
+    "state": "SOURCE_CONTRACT_GAP_NOT_YET_BASELINE_EXECUTED",
+    "entry": "Packages/HanlinExpoUI/src/host-services.ts: private invoke<T>",
+    "mechanism": "Native module Promise<string> result is JSON.parse(response) as T. complete/cancel await this generic result and then request miniapps.return. No runtime object/own Boolean ok:true check occurs.",
+    "nativeTrace": [
+      "HanlinHostServicesModule.invoke resolves the provider bound to the Expo AppContext, awaits provider.invoke and rethrows its actual errors unchanged.",
+      "ExpoHostServicesAdapter.invoke forwards miniapps.* to its captured externalMiniAppOperation.",
+      "HanlinExternalMiniAppSession performs the original store commit and returns literal ok:true only after success. Its native lifecycle/result winner is unchanged."
+    ],
+    "distinction": "No evidence that the authentic Swift producer supplies malformed acknowledgment. This is a facade receipt contract lead, not an observed UI/native failure. NativeScript results cannot be assigned as Expo test evidence."
+  },
+  "existingChecks": {
+    "originalPath": "Scripts/Expo/Tests/host-services.test.mjs",
+    "originalSHA256": "5b8d79ec4b0d085a771108575b62b727ee8ea3a07fc108988f5fde9c39ccd720",
+    "methods": [
+      "file bytes roundtrip without browser globals, including empty and all byte values",
+      "native rejection is preserved; absent Base64 stays distinct from empty data",
+      "Expo assistant uses the actual shared facade through the bound native module",
+      "Apple facade preserves complete native envelopes and schema revisions",
+      "Apple facade does not retry rejected mutations or suppress native failures",
+      "Apple shared Expo facade rejects lossy JSON instead of changing native intent"
+    ],
+    "methodCount": 6,
+    "harness": "Existing facade(native) compiles the real shared TS modules using original ts.transpileModule and isolated vm, binding the fake native module only at requireNativeModule. Existing six methods must stay intact.",
+    "originalCommand": [
+      "node",
+      "--test",
+      "Tests/host-services.test.mjs"
+    ],
+    "originalCWD": "Scripts/Expo",
+    "dependencyContract": "Original file imports ../node_modules/typescript/lib/typescript.js and resolves actual base64-js through Scripts/Expo/package.json. The original package pins typescript alias6.0.2. A future run must qualify existing dependencies and preserve this route; this audit installs, links, or runs nothing.",
+    "otherExistingTest": "Packages/HanlinExpoUI/tests/host-services-publication.test.mjs is one distinct prepared-widget method. It is read-only provenance, not a MiniApps ACK test."
+  },
+  "proposedSmallestScope": {
+    "authoredPaths": [
+      "Packages/HanlinExpoUI/src/host-services.ts",
+      "Scripts/Expo/Tests/host-services.test.mjs"
+    ],
+    "implementation": "Only if an authorized baseline confirms the behavior, add the same existing non-null object/non-array/own ok/stricttrue predicates inside original invoke for complete/cancel only. Preserve every complete/cancel/return body, native thrown identity, other operations, actions.complete ACK loop and provider binding. No module or exported validator.",
+    "meaningfulCases": [
+      "Malformed JSON-object acknowledgment rejects without miniapps.return, including false/missing/null/string/array/scalar receipts; later valid ACK still works.",
+      "Delayed real Promise acknowledgment must hold return until resolution; valid receipt metadata is preserved.",
+      "Actual native Promise rejection remains exact identity and never sends return.",
+      "Original other-operation/publication and action transport contracts remain unaffected."
+    ],
+    "baselineExecuted": false,
+    "candidateAuthored": false,
+    "testsExecuted": false
+  },
+  "ownership": {
+    "miniapps_share": "Read-only audit owner; no new writer yet.",
+    "presentation_sdk": "Explicitly no active writer in these two paths; only miniapp-authoring.mjs and its original tests.",
+    "shortcuts_source": "Explicitly no active writer; independent read-only OpenUI peer only."
+  },
+  "sourceRows": [
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "bytes": 10449,
+      "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+      "baseGitOID": "b79fd604c54a9214686c7fffc49f40106f2b3650",
+      "sameAsPublicC456": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "bytes": 5153,
+      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+      "baseGitOID": "68a05347caefdadf1aebf5cf9018ae050074cdbf",
+      "sameAsPublicC456": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/apple-services.ts",
+      "bytes": 8503,
+      "sha256": "18136082255e0f14aea33fafebe0f3f58946cba15e91442ad2704ed22b4bfc1b",
+      "baseGitOID": "e5b04ed14cd4947b9d8c094d85e935060d565bec",
+      "sameAsPublicC456": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/tests/host-services-publication.test.mjs",
+      "bytes": 3397,
+      "sha256": "6a3afe9ee3704d052d7337828763c80eea5c765d50bd217574836df5124b4a57",
+      "baseGitOID": "8508850edeba21287bbe041a702ec821db95e10b",
+      "sameAsPublicC456": true
+    },
+    {
+      "path": "Scripts/Expo/Tests/host-services.test.mjs",
+      "bytes": 6270,
+      "sha256": "5b8d79ec4b0d085a771108575b62b727ee8ea3a07fc108988f5fde9c39ccd720",
+      "baseGitOID": "955645d9cad18e28604e6ebc99bce557c2cc4e75",
+      "sameAsPublicC456": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/package.json",
+      "bytes": 457,
+      "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568",
+      "baseGitOID": "ebb835c8b080e4769db7640768d62b8acf84225d",
+      "sameAsPublicC456": true
+    },
+    {
+      "path": "Scripts/Expo/package.json",
+      "bytes": 1759,
+      "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+      "baseGitOID": "902a4f2edda773a296f860abb46bac1ca5a51b6f",
+      "sameAsPublicC456": true
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinHostServicesModule.swift",
+      "bytes": 7588,
+      "sha256": "eefae45be2782fc2b0cde311c664a774dcd351ebf1e8fbea66ae0f390ff1f588",
+      "baseGitOID": "f763b284faaf69fa521ab1db869feba628cd52e7",
+      "sameAsPublicC456": true
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostServicesBridge.swift",
+      "bytes": 3426,
+      "sha256": "0127d340d0c0a18c2c83e25d558f1ecaa74a473ce47f27de61397cb29ea8c6ab",
+      "baseGitOID": "5d35da2cd358db8367606ca90811d1ad8785635f",
+      "sameAsPublicC456": true
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "bytes": 23115,
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7",
+      "baseGitOID": "6a24cee7c92d87ee2ae1cda3c947ea4931e9ce08",
+      "sameAsPublicC456": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "bytes": 21702,
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+      "baseGitOID": "b08e5574aefeacabc5f7d3180368238c69ae826b",
+      "sameAsPublicC456": true
+    }
+  ],
+  "limits": [
+    "No native/Swift/UI/Mac execution.",
+    "No WCI, PR, merge, package or lock mutation.",
+    "No claims about unavailable current dependencies or transport acceptance.",
+    "Pending Root scope and a genuine baseline before any source repair."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"sh\",\"-c\",\"if [ -n \\\"$1\\\" ]; then set -a; . \\\"$1\\\" || exit 126; set +a; rm -f -- \\\"$1\\\"; fi; if [ -n \\\"$2\\\" ]; then cd \\\"$2\\\" || { echo \\\"sentinelx: cannot enter $2\\\" >&2; exit 126; }; fi; shift 2; exec \\\"$@\\\"\",\"sh\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_aba3adf1b3734f69b86a4d40fdf9cde8/sentinelx_env.sh\",\"\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_aba3adf1b3734f69b86a4d40fdf9cde8/script.py\"],\"output\":\"{\\\"result\\\": {\\\"url\\\": \\\"https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz\\\", \\\"expectedIntegrity\\\": \\\"sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==\\\", \\\"maximumBytes\\\": 1048576, \\\"maximumSeconds\\\": 20, \\\"argv\\\": [\\\"/usr/bin/curl\\\", \\\"--fail\\\", \\\"--silent\\\", \\\"--show-error\\\", \\\"--location\\\", \\\"--proto\\\", \\\"=https\\\", \\\"--proto-redir\\\", \\\"=https\\\", \\\"--connect-timeout\\\", \\\"5\\\", \\\"--max-time\\\", \\\"20\\\", \\\"--max-filesize\\\", \\\"1048576\\\", \\\"--dump-header\\\", \\\"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/HTTP-HEADERS.raw\\\", \\\"--output\\\", \\\"-\\\", \\\"https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz\\\"], \\\"curlSHA256\\\": \\\"1ccbd3dae948374ba8eef1ebda26c64b783ede50b463196e53666e0880bdac60\\\", \\\"at\\\": \\\"2026-12-09T14:42:09.855921+00:00\\\", \\\"freeBytes\\\": 6518423552, \\\"pid\\\": 3721310, \\\"pgid\\\": 3721310, \\\"exit\\\": 0, \\\"elapsedSeconds\\\": 0.27241841598879546, \\\"timedOut\\\": false, \\\"signals\\\": [], \\\"bytes\\\": 4109, \\\"sha256\\\": \\\"b1b7a945b52685269083425216d6597e33d97bf21699d656e92fdb3eb5210a85\\\", \\\"actualIntegrity\\\": \\\"sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==\\\", \\\"integrityMatches\\\": true, \\\"headersSHA256\\\": \\\"ec2c7403a6c361d2c3ea339aabe0e9a2aa4bc58771c7caefd299a40edca85121\\\", \\\"stderrSHA256\\\": \\\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\\\", \\\"closure\\\": {\\\"pid\\\": \\\"ESRCH\\\", \\\"pgid\\\": \\\"ESRCH\\\"}, \\\"atEnd\\\": \\\"2026-12-09T14:42:10.129169+00:00\\\"}, \\\"package\\\": {\\\"name\\\": \\\"base64-js\\\", \\\"version\\\": \\\"1.5.1\\\", \\\"main\\\": \\\"index.js\\\", \\\"dependencies\\\": null}, \\\"packagePath\\\": \\\"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package\\\", \\\"memberCount\\\": 6, \\\"unpackedBytes\\\": 9624, \\\"qualificationSHA256\\\": \\\"5288ef42fc5bd8d95e95e6480f2921f89dd4c330a7d5c84b455414e1a30d7a25\\\"}\",\"duration\":0.54,\"returncode\":0,\"_notice\":\"You have 16 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "sh",
+      "-c",
+      "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+      "sh",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_aba3adf1b3734f69b86a4d40fdf9cde8/sentinelx_env.sh",
+      "",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_aba3adf1b3734f69b86a4d40fdf9cde8/script.py"
+    ],
+    "output": "{\"result\": {\"url\": \"https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz\", \"expectedIntegrity\": \"sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==\", \"maximumBytes\": 1048576, \"maximumSeconds\": 20, \"argv\": [\"/usr/bin/curl\", \"--fail\", \"--silent\", \"--show-error\", \"--location\", \"--proto\", \"=https\", \"--proto-redir\", \"=https\", \"--connect-timeout\", \"5\", \"--max-time\", \"20\", \"--max-filesize\", \"1048576\", \"--dump-header\", \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/HTTP-HEADERS.raw\", \"--output\", \"-\", \"https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz\"], \"curlSHA256\": \"1ccbd3dae948374ba8eef1ebda26c64b783ede50b463196e53666e0880bdac60\", \"at\": \"2026-12-09T14:42:09.855921+00:00\", \"freeBytes\": 6518423552, \"pid\": 3721310, \"pgid\": 3721310, \"exit\": 0, \"elapsedSeconds\": 0.27241841598879546, \"timedOut\": false, \"signals\": [], \"bytes\": 4109, \"sha256\": \"b1b7a945b52685269083425216d6597e33d97bf21699d656e92fdb3eb5210a85\", \"actualIntegrity\": \"sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==\", \"integrityMatches\": true, \"headersSHA256\": \"ec2c7403a6c361d2c3ea339aabe0e9a2aa4bc58771c7caefd299a40edca85121\", \"stderrSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"closure\": {\"pid\": \"ESRCH\", \"pgid\": \"ESRCH\"}, \"atEnd\": \"2026-12-09T14:42:10.129169+00:00\"}, \"package\": {\"name\": \"base64-js\", \"version\": \"1.5.1\", \"main\": \"index.js\", \"dependencies\": null}, \"packagePath\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package\", \"memberCount\": 6, \"unpackedBytes\": 9624, \"qualificationSHA256\": \"5288ef42fc5bd8d95e95e6480f2921f89dd4c330a7d5c84b455414e1a30d7a25\"}",
+    "duration": 0.54,
+    "returncode": 0,
+    "_notice": "You have 16 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+  },
+  "isError": false
+}

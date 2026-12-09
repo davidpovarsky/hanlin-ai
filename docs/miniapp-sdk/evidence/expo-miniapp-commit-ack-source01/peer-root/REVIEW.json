@@ -1,0 +1,105 @@
+{
+  "utc": "2026-12-09T15:08:52.855270+00:00",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "verdict": "ACCEPT_SCOPED_LOCAL_COMMIT",
+  "base": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+  "manifestSHA256": "400a98b39012fb51c8db10f013598a973ef33fa216e8f82f66df57fbb9e8dfbc",
+  "payloadCount": 110,
+  "payloadBytes": 2516333,
+  "allPayloadBytesModesAndMembershipExact": true,
+  "livePatchSHA256": "d535ca2fe040e4a68cd4940d7a017239f171d8f10749c75e1f6fcbc3f0e524a8",
+  "sourceSHA256": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84",
+  "testSHA256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+  "original6270TestBytesExact": true,
+  "originalSourceWholeInverseExact": true,
+  "peerSHA256": "5ae3df3ff87425e8361124750bc31a7f5b31f5765793227acb87e41925c10688",
+  "peerLocatorCorrectionSHA256": "0a03fb8cb75c96eccd410d0a343437aa20d74de4aefb88a1960533b53f413446",
+  "reasoning": "The narrow original invoke guard requires its own Boolean true receipt only for complete/cancel. JSON parse and captured provider rejection precede the guard; successful full receipts, all other operations and unchanged best-effort return sequencing are preserved. Existing native contract emits true after commit. Original author tests use the real original loader with synthetic native replies; they do not prove native malformed replies occurred.",
+  "actualPortableEvidence": {
+    "baseline": "2 PASS/13 FAIL in selected three new top-level methods, same test bytes; twelve nested failures plus aggregate",
+    "candidate": "21 PASS: nine top-level plus twelve nested; no skip or failure",
+    "commandResults": [
+      {
+        "phase": "actual-baseline01",
+        "sha256": "a86d3cf59fb6e9dc3899fc4c7f6def1fa257e3c69678b0e551179aa78c066325",
+        "record": {
+          "command": [
+            "/opt/nodejs/bin/node",
+            "--test",
+            "--test-name-pattern",
+            "^MiniApps commit ACK",
+            "Tests/host-services.test.mjs"
+          ],
+          "cwd": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo",
+          "authoredFreezeSHA256": "f69417b1a25d21fc01316e63f6da9dc33ecaa8bf86dc30fe98c4f937b69f6dfe",
+          "sourceSHA256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+          "testSHA256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+          "originalHarnessSHA256": "5b8d79ec4b0d085a771108575b62b727ee8ea3a07fc108988f5fde9c39ccd720",
+          "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "compilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+          "at": "2026-12-09T14:50:15.991435+00:00",
+          "freeBytes": 6706958336,
+          "memAvailableBytes": 7724224512,
+          "deadlineSeconds": 60,
+          "drainSeconds": 5,
+          "pid": 3727105,
+          "pgid": 3727105,
+          "exit": 1,
+          "elapsedSeconds": 2.3824724970618263,
+          "timedOut": false,
+          "signals": [],
+          "closure": {
+            "pid": "ESRCH",
+            "pgid": "ESRCH"
+          },
+          "postTestSHA256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+          "stdoutSHA256": "beb6a67e187271e31cc36c0b802c4ad4e6a88b748724ccb43b06d90e3e695073",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "atEnd": "2026-12-09T14:50:18.374735+00:00",
+          "claim": "One unchanged original Expo host-services Node test loader with new ACK selectors against original57d53 source. No generator/native execution."
+        }
+      },
+      {
+        "phase": "actual-candidate01",
+        "sha256": "7ef1243e0c4a628ec88dd2a1afe314ed85948ea783601ac08fe01014edc367e1",
+        "record": {
+          "command": [
+            "/opt/nodejs/bin/node",
+            "--test",
+            "Tests/host-services.test.mjs"
+          ],
+          "cwd": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo",
+          "authoredFreezeSHA256": "79bb4af9ace478215f33747a35eb71fddf0d6c338e3699d19decc71482e30d15",
+          "sourceSHA256": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84",
+          "testSHA256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+          "originalHarnessSHA256": "5b8d79ec4b0d085a771108575b62b727ee8ea3a07fc108988f5fde9c39ccd720",
+          "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+          "compilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+          "at": "2026-12-09T14:51:04.856091+00:00",
+          "freeBytes": 6699118592,
+          "memAvailableBytes": 7720189952,
+          "deadlineSeconds": 60,
+          "drainSeconds": 5,
+          "pid": 3727868,
+          "pgid": 3727868,
+          "exit": 0,
+          "elapsedSeconds": 3.7681258959928527,
+          "timedOut": false,
+          "signals": [],
+          "closure": {
+            "pid": "ESRCH",
+            "pgid": "ESRCH"
+          },
+          "postTestSHA256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+          "stdoutSHA256": "510b6e1f3db42940ac398d4bbc70b6f63a1ced1f5ab866a37973e04cdc951078",
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "atEnd": "2026-12-09T14:51:08.625120+00:00",
+          "claim": "One complete unchanged original Expo host-services Node test file, original six methods plus three new ACK methods, against the minimal invoke guard. No generator/native execution."
+        }
+      }
+    ]
+  },
+  "nativeAcceptance": "NOT_RUN",
+  "noReplay": true,
+  "allowedNext": "Author may commit only two accepted product/test paths and exact frozen author/peer/Root evidence, retain failed evidence, no public push; Root owns combined integration and original audit refresh."
+}

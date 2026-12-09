@@ -1,0 +1,13 @@
+{
+  "path": "Packages/HanlinExpoUI/src/host-services.ts",
+  "oldSHA256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+  "newSHA256": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84",
+  "operations": [
+    {
+      "old": "async function invoke<T>(operation: string, payload: unknown): Promise<T> {\n  const response = await NativeHostServices.invoke(operation, JSON.stringify(payload));\n  return JSON.parse(response) as T;\n}",
+      "new": "async function invoke<T>(operation: string, payload: unknown): Promise<T> {\n  const response = await NativeHostServices.invoke(operation, JSON.stringify(payload));\n  const value: unknown = JSON.parse(response);\n  if ((operation === 'miniapps.complete' || operation === 'miniapps.cancel') &&\n      (value === null || typeof value !== 'object' || Array.isArray(value) ||\n       !Object.hasOwn(value, 'ok') || (value as {ok?: unknown}).ok !== true)) {\n    throw new Error('MiniApps operation was not acknowledged.');\n  }\n  return value as T;\n}",
+      "count": 1
+    }
+  ],
+  "wholeReverseExact": true
+}

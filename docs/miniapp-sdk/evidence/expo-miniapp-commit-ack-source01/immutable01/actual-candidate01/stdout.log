@@ -1,0 +1,30 @@
+✔ file bytes roundtrip without browser globals, including empty and all byte values (638.508672ms)
+✔ native rejection is preserved; absent Base64 stays distinct from empty data (620.087053ms)
+✔ Expo assistant uses the actual shared facade through the bound native module (154.517515ms)
+✔ Apple facade preserves complete native envelopes and schema revisions (104.567639ms)
+✔ Apple facade does not retry rejected mutations or suppress native failures (80.05305ms)
+✔ Apple shared Expo facade rejects lossy JSON instead of changing native intent (99.385657ms)
+▶ MiniApps commit ACK rejects invalid receipts before return and permits a valid retry
+  ✔ complete: false (91.35709ms)
+  ✔ complete: missing (81.062391ms)
+  ✔ complete: null (59.813662ms)
+  ✔ complete: string (61.627044ms)
+  ✔ complete: array (68.782007ms)
+  ✔ complete: scalar (90.377358ms)
+  ✔ cancel: false (65.395937ms)
+  ✔ cancel: missing (60.798055ms)
+  ✔ cancel: null (50.219703ms)
+  ✔ cancel: string (123.969842ms)
+  ✔ cancel: array (64.533058ms)
+  ✔ cancel: scalar (50.280023ms)
+✔ MiniApps commit ACK rejects invalid receipts before return and permits a valid retry (874.077037ms)
+✔ MiniApps commit ACK waits for the bound native response and preserves accepted return behavior (232.070136ms)
+✔ MiniApps commit ACK preserves native rejection identity without requesting return (112.059505ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3683.339556
