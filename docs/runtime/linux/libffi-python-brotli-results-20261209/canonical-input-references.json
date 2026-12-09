@@ -1,0 +1,194 @@
+{
+  "previousFullCustodyBinding": {
+    "bytes": 15436,
+    "gitBlobID": "a8f77bc7837736c92d1524b793c406e00f435533",
+    "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+    "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/cumulative-custody-binding.json",
+    "sha256": "1949d355374c629cb73a164599e5a245a591cba19eb1df8b3dc98958e6fe7406"
+  },
+  "references": [
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 30395,
+        "gitBlobID": "114215582e67ecf60927e32f618f8d60ed84ff60",
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/collect_support.py",
+        "sha256": "ea3678c7be4ffc181c1688d47599d96518c90ff6288b72f4bf3eb735c8ceff04"
+      },
+      "kind": "actual captured collector equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-libffi-local-inputs-ff770f81-r1/collector.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 2478,
+        "gitBlobID": "a505f85d69cfc4b3ad9a5609c1bc3270168d8153",
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/specification.json",
+        "sha256": "e70e2c0c517a18c0878dd2e5c7d0c87f1ffc1a6fd660a1ab9fe26f0bcebc4c0f"
+      },
+      "kind": "actual captured specification equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-libffi-local-inputs-ff770f81-r1/specification.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 4166,
+        "gitBlobID": "47b1ebdc9497d5169a28def3e408d5b390c6306f",
+        "gitCommit": "26b552728b57c20c2612d7a0a3eb04ab76731169",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/outer-preparation/libffi-dispatch.py",
+        "sha256": "2eed7bb934ce5ee34eec10720d2d28dce0c8b014bc4cd0e54f6c729219a103b4"
+      },
+      "kind": "actual dispatcher equals canonical original outer identity adaptation",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-libffi-local-inputs-dispatch-ff770f81/dispatch.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 45629,
+        "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+        "gitBlobID": "d4e943bafa2b35d7e1fd717b40628f7a83692f14",
+        "gitCommit": "26b552728b57c20c2612d7a0a3eb04ab76731169",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/source-review/source-review.json",
+        "sha256": "f7dca57a54047ab49594f95e741b125e1ac68ac4c8a82a73eba092420c7c913e"
+      },
+      "kind": "actual copied attributed source review",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-libffi-local-inputs-dispatch-ff770f81/independent-source-review.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 30333,
+        "gitBlobID": "71274743167f8c9e7234a356f0831bc373f3a67e",
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/collect_support.py",
+        "sha256": "893973f136f29c977a438d3de96d7ccc41c0a7da7f108ed09bd1b405078e3311"
+      },
+      "kind": "actual captured collector equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-python3-local-inputs-ff770f81-r1/collector.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 2303,
+        "gitBlobID": "87a3dff417b0fa01dce0e2eee50ebe6c1ea523a8",
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/specification.json",
+        "sha256": "55aeef86e277e6c71b1caeaf47555b09d5db6a04a745cb000aa32181d24852ba"
+      },
+      "kind": "actual captured specification equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-python3-local-inputs-ff770f81-r1/specification.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 4171,
+        "gitBlobID": "4d64f21301115a11d2b3da590732c9757c11365c",
+        "gitCommit": "26b552728b57c20c2612d7a0a3eb04ab76731169",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/outer-preparation/python3-dispatch.py",
+        "sha256": "8cfcafe0ed02d310893bcd30d65a2d822ba1765d2d12d294230a71a94345cc02"
+      },
+      "kind": "actual dispatcher equals canonical original outer identity adaptation",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-python3-local-inputs-dispatch-ff770f81/dispatch.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 45629,
+        "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+        "gitBlobID": "d4e943bafa2b35d7e1fd717b40628f7a83692f14",
+        "gitCommit": "26b552728b57c20c2612d7a0a3eb04ab76731169",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/source-review/source-review.json",
+        "sha256": "f7dca57a54047ab49594f95e741b125e1ac68ac4c8a82a73eba092420c7c913e"
+      },
+      "kind": "actual copied attributed source review",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-python3-local-inputs-dispatch-ff770f81/independent-source-review.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 30316,
+        "gitBlobID": "d05a2261d655d1f7bf0aee3cfbdb9a24523b368f",
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/collect_support.py",
+        "sha256": "232a5a888faee150f36e8000b72e84aaa335a2ca51ee2f73bbd143c801a55cb5"
+      },
+      "kind": "actual captured collector equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-brotli-local-inputs-ff770f81-r1/collector.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 1750,
+        "gitBlobID": "57f24994ae0f9bd801b230e47e67993df97bbec5",
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/specification.json",
+        "sha256": "179ba42d0062ffe91f773ef6c698e1008a1e0828f7a4af3801f02d444abbdf97"
+      },
+      "kind": "actual captured specification equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-brotli-local-inputs-ff770f81-r1/specification.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 4166,
+        "gitBlobID": "66abf472425d7528238f4ae66b8394aed37f6440",
+        "gitCommit": "26b552728b57c20c2612d7a0a3eb04ab76731169",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/outer-preparation/brotli-dispatch.py",
+        "sha256": "e27983ffa4b85962ecd055a95c878b321e987b64835de171bd76c441760f7e28"
+      },
+      "kind": "actual dispatcher equals canonical original outer identity adaptation",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-brotli-local-inputs-dispatch-ff770f81/dispatch.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 45629,
+        "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+        "gitBlobID": "d4e943bafa2b35d7e1fd717b40628f7a83692f14",
+        "gitCommit": "26b552728b57c20c2612d7a0a3eb04ab76731169",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/source-review/source-review.json",
+        "sha256": "f7dca57a54047ab49594f95e741b125e1ac68ac4c8a82a73eba092420c7c913e"
+      },
+      "kind": "actual copied attributed source review",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-brotli-local-inputs-dispatch-ff770f81/independent-source-review.json"
+    }
+  ],
+  "rootAuthorization": {
+    "bytes": 1015,
+    "gitBlobID": "c536ab02e1c486d2e918504bcb7098b7e39b387e",
+    "gitCommit": "26b552728b57c20c2612d7a0a3eb04ab76731169",
+    "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/outer-preparation/root-authorization.json",
+    "sha256": "04e9dd3a6726af6625159872b324276d6b833eb833315eba732f51d83ac7a941"
+  },
+  "rootCanonicalSourcePeerOuterPayloadsRecopied": false,
+  "schema": 1,
+  "sourceBatch": {
+    "bytes": 6521,
+    "gitBlobID": "29677c9a11a7437cf9904d23a31b79d785e9906d",
+    "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+    "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/batch-plan.json",
+    "sha256": "6333a58e17bfd39939f5d5b8fb39ab9cb5b66d0bc1c825c11621b53e177bd9fd"
+  },
+  "sourceReview": {
+    "bytes": 45629,
+    "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+    "gitBlobID": "d4e943bafa2b35d7e1fd717b40628f7a83692f14",
+    "gitCommit": "26b552728b57c20c2612d7a0a3eb04ab76731169",
+    "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/source-review/source-review.json",
+    "sha256": "f7dca57a54047ab49594f95e741b125e1ac68ac4c8a82a73eba092420c7c913e"
+  }
+}

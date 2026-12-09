@@ -1,0 +1,61 @@
+{
+  "collectorOrOperationReplayed": false,
+  "currentReaderHistoryRetained": [
+    {
+      "bytes": 36256,
+      "name": "reader-attempt-r1.py",
+      "path": "/Users/m1/builds/hanlin-linux-runtime-local-closure-history-ff770f81/reader-attempt-r1.py",
+      "sha256": "50e55ea2e4b1272c77908b007097620ca497e4f8732219494737ef2eaea02a37"
+    },
+    {
+      "bytes": 596,
+      "name": "reader-attempt-r1-result.json",
+      "path": "/Users/m1/builds/hanlin-linux-runtime-local-closure-history-ff770f81/reader-attempt-r1-result.json",
+      "sha256": "f5d50f8e028ec4c35c175bbbfe28bd04e6b9ccd9a9453da1cd5ad94dfb4d1d57"
+    },
+    {
+      "bytes": 1451,
+      "name": "reader-correction.json",
+      "path": "/Users/m1/builds/hanlin-linux-runtime-local-closure-history-ff770f81/reader-correction.json",
+      "sha256": "201d838470db7e743bfa2594d3d689ebf1fee3cec834acb6a9217d7acc9e2a7e"
+    }
+  ],
+  "currentSentinelMarginSeconds": 660,
+  "firstClosureReaderAttemptPassed": false,
+  "initialSavedRecordSchemaReadPassed": true,
+  "laterNumericPIDProbeRequired": {
+    "exit": 1,
+    "stderr": "",
+    "stdout": ""
+  },
+  "legacyNineResultCloseoutBooleanFieldsAssumed": false,
+  "liveProcessQueryPerformed": false,
+  "newRootCloseoutFieldsBound": [
+    "acceptedForSerialNextDecision",
+    "arbitraryDescendantClearanceClaimed",
+    "authenticatedInputs",
+    "captureManifestSHA256",
+    "capturePayloadsVerified",
+    "closedUTC",
+    "collectorSeconds",
+    "decodedBytes",
+    "dispatchSHA256",
+    "jobID",
+    "laterNumericPIDProbe",
+    "normalLeaderReaped",
+    "profile",
+    "responseBytes",
+    "savedPID",
+    "sourceAndSpecUnchanged",
+    "summarySHA256",
+    "terminalSHA256",
+    "tmpEmpty"
+  ],
+  "priorNineReaderHistoryPreservedByReference": {
+    "gitCommit": "f398587cb0a065e1fd2ad9c0f2e50216b7dfcf92",
+    "path": "docs/runtime/linux/ordinary-local-source-results-20261209/analysis/schema-reading-observation.json"
+  },
+  "readerOnlyFailure": "Historical Sentinel timeout assertion 640; saved current terminal values are 660. Original outer and collector bounds were unchanged.",
+  "schema": 1,
+  "serialAdmissionIsProductAcceptance": false
+}
