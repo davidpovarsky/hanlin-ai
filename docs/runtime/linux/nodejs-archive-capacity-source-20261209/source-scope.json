@@ -1,0 +1,430 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualAuthorization": false,
+  "actualFormatSizeRootMembersNoticesAndSourceToBinary": "UNOBSERVED; only the historical first-response Content-Length declaration is recorded separately.",
+  "all16SourceOrPatchContentsNotExecutedOrApplied": true,
+  "automaticCapExpansion": false,
+  "boundaries": {
+    "compressedBytes": 167772160,
+    "expandedBytes": 1610612736,
+    "freeMarginBytes": 67108864,
+    "inventoryBytes": 8388608,
+    "memberCountEach": 10000,
+    "noticeAggregateBytes": 4194304,
+    "noticeFileBytes": 262144,
+    "noticeFileCount": 32,
+    "ownedBytes": 1879048192
+  },
+  "capacityProposal": {
+    "actualAuthorization": false,
+    "anyLaterLimitFailureRemainsTerminal": true,
+    "capacityArithmetic": {
+      "additionalFreeMarginBytes": 67108864,
+      "collectorOwnEnvelopePlusMarginBytes": 1946157056,
+      "collectorOwnEnvelopePlusMarginMiB": 1856,
+      "compressedMiB": 160,
+      "expandedMiB": 1536,
+      "inventoryMiB": 8,
+      "listedStorageComponentsSumBytes": 1790967808,
+      "listedStorageComponentsSumMiB": 1708,
+      "noticeAggregateMiB": 4,
+      "originalAdditionalFreeMarginMiB": 64,
+      "ownedCapBytes": 1879048192,
+      "ownedCapMiB": 1792,
+      "remainingWithinOwnedCapBytes": 88080384,
+      "remainingWithinOwnedCapMiB": 84
+    },
+    "changedNumericConstants": [
+      {
+        "after": "COMPRESSED_CAP = 160 * MIB",
+        "afterBytes": 167772160,
+        "afterMiB": 160,
+        "before": "COMPRESSED_CAP = 8 * MIB",
+        "beforeBytes": 8388608,
+        "beforeMiB": 8,
+        "name": "COMPRESSED_CAP"
+      },
+      {
+        "after": "EXPANDED_CAP = 1536 * MIB",
+        "afterBytes": 1610612736,
+        "afterMiB": 1536,
+        "before": "EXPANDED_CAP = 64 * MIB",
+        "beforeBytes": 67108864,
+        "beforeMiB": 64,
+        "name": "EXPANDED_CAP"
+      },
+      {
+        "after": "STORAGE_CAP = 1792 * MIB",
+        "afterBytes": 1879048192,
+        "afterMiB": 1792,
+        "before": "STORAGE_CAP = 96 * MIB",
+        "beforeBytes": 100663296,
+        "beforeMiB": 96,
+        "name": "STORAGE_CAP"
+      }
+    ],
+    "declaredLengthRationale": {
+      "bodySizeActuallyMeasured": false,
+      "coversThatHistoricalDeclaration": true,
+      "futureResponseLengthPromised": false,
+      "historicalDeclaredBytes": 128969415,
+      "proposedCompressedCapBytes": 167772160
+    },
+    "expandedCapMeaning": "1536MiB is a finite root-selected admission ceiling, not an observed expanded size, compression ratio or proof of fit.",
+    "explicitRootRequestedRevision": true,
+    "newTestsForUnchangedLogicRequiredByThisPreparation": false,
+    "noAutomaticEscalationLoop": true,
+    "noFallbackOrAlternateArtifact": true,
+    "otherBoundsUnchanged": {
+      "SentinelSeconds": 660,
+      "closeoutReserveSeconds": 30,
+      "errorResponsePrefixBytes": 65536,
+      "maximumArchivePathUTF8Bytes": 4096,
+      "maximumGETAttempts": 1,
+      "maximumHTTPHeaderBytes": 65536,
+      "maximumInventoryBytes": 8388608,
+      "maximumNoticeBytes": 4194304,
+      "maximumNoticeFileBytes": 262144,
+      "maximumNoticeFiles": 32,
+      "maximumOwnedOutputPaths": 100,
+      "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+      "outerKILLGraceSeconds": 5,
+      "outerSeconds": 600,
+      "outerTERMGraceSeconds": 10,
+      "redirects": 0,
+      "requestSeconds": 120,
+      "retries": 0,
+      "workSeconds": 570
+    },
+    "rootSeparateAdmission": {
+      "collectorOwnSpaceCheckAloneIsNotRootAdmission": true,
+      "currentCapacityObserved": false,
+      "existing18GBHostFreeFloorRetained": true,
+      "floorEnforcementOwner": "Root must retain the existing floor with its original byte interpretation and fresh capacity/other-owner coordination; this source adds no substitute host gate.",
+      "freshInputAndResourceAuthorizationRequired": true,
+      "otherOwnersAndActiveWorkloadMustBeAccountedFor": true,
+      "requiredBeforeAnyActualOperation": true
+    },
+    "schema": 1,
+    "status": "SOURCE_ONLY_PROPOSED_FINITE_CAPACITY_NOT_ADMISSION",
+    "testsRun": 0,
+    "unknownLaterRefusalPoints": [
+      "Actual future HTTP status, declared length, received bytes, transfer completion and request deadline.",
+      "Original recipeSHA512 match, gzip/tar validity and exact expected archive root.",
+      "Expanded size including all headers and padding, physical and logical member counts.",
+      "Original path/link/type constraints,100 owned-output-path guard and4096-byte archive-path guard.",
+      "Notice count, individual and aggregate notice sizes and8MiB member inventory.",
+      "Actual owned allocation, disk availability, other-owner coordination and remaining570-second work budget."
+    ]
+  },
+  "completeCorrespondingSource": false,
+  "completeLicenseNoticeInventory": false,
+  "currentAuthority": {
+    "bytes": 10890,
+    "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+    "gitCommit": "1bac2fd726d97726f471212b8c4b5fb7b2604319",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+  },
+  "distinctionFromLLHTTP": "This is the recipe-declared node-v26.13.1 release archive, not llhttp origin commit e9c277... archive.",
+  "distributionAllowed": false,
+  "expectedRoot": {
+    "actualArchiveRootObserved": false,
+    "basis": "Fixed saved builddir with the literal version; archive root unobserved.",
+    "candidate": "node-v26.13.1"
+  },
+  "fixedTemplateNameMapping": {
+    "filename": "nodejs.pc.in",
+    "onlyThisTuple": true,
+    "pkgname": "nodejs",
+    "rawToken": "$pkgname.pc.in"
+  },
+  "fixedURLMapping": {
+    "fixedValue": "26.13.1",
+    "genericEvaluation": false,
+    "occurrences": 2,
+    "rawToken": "https://nodejs.org/dist/v$pkgver/node-v$pkgver.tar.gz",
+    "result": "https://nodejs.org/dist/v26.13.1/node-v26.13.1.tar.gz",
+    "token": "$pkgver"
+  },
+  "historicalFirstFailure": {
+    "archiveInspectionStarted": false,
+    "bodyBytesRead": 0,
+    "bodyFileCreated": false,
+    "bodyOpenedHashedOrParsedByThisPreparation": false,
+    "completeBodyOrRecipeChecksumQualified": false,
+    "custodyAfter": 237,
+    "custodyBefore": 237,
+    "declaredArchiveBytes": 128969415,
+    "declaredContentLengthLiteral": "128969415",
+    "declaredLengthIsNotReceivedBodySize": true,
+    "failure": {
+      "message": "HTTP archive length outside cap",
+      "type": "Refusal"
+    },
+    "httpStatus": 200,
+    "noAutomaticRetryOrExpansion": true,
+    "originalCompressedCapBytes": 8388608,
+    "originalNumericTokens": [
+      {
+        "field": "elapsedSeconds",
+        "logicalSource": "receipt",
+        "originalByteEnd": 300,
+        "originalByteStart": 281,
+        "provenance": "Exact token from the already closed root closeout.",
+        "rawToken": "0.48665262500000006",
+        "receiptByteSpanIndependentlyMatched": true
+      },
+      {
+        "field": "workElapsedSeconds",
+        "logicalSource": "receipt",
+        "originalByteEnd": 7657,
+        "originalByteStart": 7638,
+        "provenance": "Exact token from the already closed root closeout.",
+        "rawToken": "0.48561862499999997",
+        "receiptByteSpanIndependentlyMatched": true
+      },
+      {
+        "field": "elapsedSeconds",
+        "logicalSource": "dispatch",
+        "notReopenedByThisPreparation": true,
+        "originalByteEnd": 941,
+        "originalByteStart": 930,
+        "provenance": "Exact token from the already closed root closeout.",
+        "rawToken": "0.782592417",
+        "receiptByteSpanIndependentlyMatched": false
+      },
+      {
+        "field": "duration_s",
+        "logicalSource": "terminal",
+        "notReopenedByThisPreparation": true,
+        "originalByteEnd": 356,
+        "originalByteStart": 352,
+        "provenance": "Exact token from the already closed root closeout.",
+        "rawToken": "0.91",
+        "receiptByteSpanIndependentlyMatched": false
+      }
+    ],
+    "originalOutputAndEvidenceUnchanged": true,
+    "originalPlanSHA256": "c64d70315627479875dbe528455249ffcab21c07bdc066c4a89a2db9927d0bd2",
+    "originalSourceCollectorSHA256": "d1c0248f856f34798133d503a12e528a3d7ff2d4974ae5e74e4970e3d1c0cd1b",
+    "originalSourceCommit": "3023121cb119e82b8e883c7d0196e4170ae63afa",
+    "rawResponseHeaderRuntimeArgvEnvironmentJobAndProcessValuesPublished": false,
+    "receiptIdentity": {
+      "bytes": 7717,
+      "logicalRecord": "closed-first-receipt",
+      "sha256": "27d6c101b599c1cd67a7d930814c1b91840c25b5a73a61b905b629245e255be6"
+    },
+    "redirectsFollowed": 0,
+    "requestCount": 1,
+    "retries": 0,
+    "rootCloseoutIdentity": {
+      "bytes": 2935,
+      "logicalRecord": "closed-first-root-closeout",
+      "sha256": "7ed99034b86c5cb6fdd46c05057bc736e8d0239da785f0fe3d01ee3f7ea50f0a"
+    },
+    "rowsAdded": 0,
+    "schema": 1,
+    "scope": "Safe bounded reference to the closed first failure; not a new operation or replacement result review.",
+    "sourceCustodyQualified": false,
+    "status": "FAILED",
+    "total": 266,
+    "unresolved": 29
+  },
+  "installScriptRecoveryOrBuildToolchainClosureEstablished": false,
+  "installedPackages": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT",
+      "name": "nodejs",
+      "version": "26.13.1-r1"
+    }
+  ],
+  "literalPackageIdentity": {
+    "pkgname": "nodejs",
+    "pkgrel": "1",
+    "pkgver": "26.13.1"
+  },
+  "newCustodyRows": 0,
+  "noNewTestsForUnchangedLogic": true,
+  "originalAuthenticateReferencesByteEqual": true,
+  "originalSourceCommit": "3023121cb119e82b8e883c7d0196e4170ae63afa",
+  "originalSourceScope": {
+    "bytes": 10767,
+    "gitBlobID": "c95f46dcad12e19f3e2285e8e70a91b59ecbc737",
+    "gitCommit": "3023121cb119e82b8e883c7d0196e4170ae63afa",
+    "path": "docs/runtime/linux/nodejs-archive-source-20261209/source-scope.json",
+    "sha256": "a8c6aae392dd6e0353b04282427035b4e011b655835224c0fa0082eb1d2bf78e"
+  },
+  "other16AcceptedCustodyInheritedFromSavedNode1Intake": {
+    "authority": {
+      "bytes": 12927,
+      "gitBlobID": "e5cbd34cb1d3ad0c656336948a28f6acdc8a765b",
+      "gitCommit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/root-intake.json",
+      "sha256": "e61a3c2838621af53393faa828827243a1b6683e670228443e7b566e102f33cc"
+    },
+    "laterTemplateAccepted": true,
+    "priorFixed15Accepted": true,
+    "total16NotRecounted": true
+  },
+  "other16InputsExcluded": [
+    {
+      "declaredSHA512": "f538042ce7830792c4aeb56e65a81c61a0accbb41794187548da40d654e284526683d920789fe88be4e57e6e61444349f42a617f0def05dd70f2394c1e64ff3b",
+      "filename": "remove-unused-openssl-config.patch"
+    },
+    {
+      "declaredSHA512": "6888cacd31c479d4adc219f025bc012f4890d1fdd6a9cc93cc8b3af1bf9211f53eb9d851f621b7f8fe92e94e507358831ab6104b96ff7f8ebfb60e1208a97b47",
+      "filename": "fix-shared-simdutf.patch"
+    },
+    {
+      "declaredSHA512": "c41118cae1f2d0e1ad405e6220b8722b46de2a02641722109d30286a886be39b7d3529c61b04ef42164024e4abbe8a37badd6999f170f7115c64f496e1254890",
+      "filename": "ppc64le-adjust-gcc-toc-flags.patch"
+    },
+    {
+      "declaredSHA512": "c0ae4ca099132c6c166a8dc76a80b95300341e6e252990387ba9e6d905351e40e9626fe76a9a004f7eaafb1525772159ac9bc80c6647bf30f25741188ca25293",
+      "filename": "crates-auditable.patch"
+    },
+    {
+      "declaredSHA512": "0bfd7cded28cd76cd71d6bbe6949244a3694abbaef910a5c4b1616414979f95ea71bc47018b16794081d26321d2e4e4f0a957ed6170fdf319efa424d909c15e8",
+      "filename": "install-no-build.patch"
+    },
+    {
+      "declaredSHA512": "4ad794959735ad46653496e6026e6404356237a5b7c1911a5897dea6c9e1b5989e8506f0dcfc2d237f9d8d15938d6a20c05b018ccef78da043b92755b8911d10",
+      "filename": "v8-riscv-trap-handler.patch"
+    },
+    {
+      "declaredSHA512": "5cf9198a9c391248241aeb681e682d07e47500f30fd41f54970f49acbc096fdc25419f2a07d28bd701d227fd437ad669baa9d80cddf8aa5e69541697cf5b2496",
+      "filename": "v8-no-static-zlib.patch"
+    },
+    {
+      "declaredSHA512": "be11f111280f2f8af99dfdd56d23a5929bc77a19575d6166847ef31af9c1c79f65ba591644e15b95a35ff8dc763486d63b64825be71eb455eb0c90830a0c8092",
+      "filename": "v8-disable-trap-handler-on-riscv-sv39.patch"
+    },
+    {
+      "declaredSHA512": "fb91dfcbc255af41c8a7a7da19f95c8b183b785ab96157940f959a688a36773922596aad789854071c1fa9608f815be8ae8259c58e1763455249038d868530be",
+      "filename": "v8-ppc_vsx-inl.patch"
+    },
+    {
+      "declaredSHA512": "080b511466e3b5132c0ccc8b014af94e7535bdf4ee37a1e8618d955f732c5dd170b5672ebdfdfeae6e19befe9002fd586ff44cbbf8dc5b2ecbbd339749cffa03",
+      "filename": "v8-x86_mm_cvtsi128_si64.patch"
+    },
+    {
+      "declaredSHA512": "452a0ed29a7449cb7b71e40441e8e0109613740333b3ad2449d45b491a51277bd4353d06b117640faa5fd43763cb3a803d4e163b576cc9ad63baa3f3e1e0625e",
+      "filename": "v8-yield-processor.patch"
+    },
+    {
+      "declaredSHA512": "3c10cea0a415d68702d2307112c7d2ac683e1f9b2a6080fa816e8bb7db98240efe8f23b2f360372b8d6c0f050f01df1300629bd66e4d6b9a0ed19d6ea38e680c",
+      "filename": "v8-armhf_fixedtag.patch"
+    },
+    {
+      "declaredSHA512": "3eb297664df47a7ff2e22b73d12889e484f4a0bea27dd79ad3996e1684921e4e5ca06c04fbbdfb3a9e736b125d4233706113304cc78c42c1f72d0cbe686d05f3",
+      "filename": "v8-s390x_mmap.patch"
+    },
+    {
+      "declaredSHA512": "64d27443aea29f2d7a7588e31e1d2721c918f7c55281da7cd0501e92aec17720622f92a4c5921874c115cd9effe5d50fef9c744fb7f10cd251bbed19537bf348",
+      "filename": "v8-maglev-ir-riscv.patch"
+    },
+    {
+      "declaredSHA512": "124b499706553a1f6c5bb1954e67cbe04498a932600e0f27e895235ab4d80b7ff82c27f13cf3cfcafcb214bddfe9fa36b4e65ef8c4efc65d3fea1d6c91f002ae",
+      "filename": "v8-temporal-zoneinfo64-length.patch"
+    },
+    {
+      "declaredSHA512": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+      "filename": "nodejs.pc.in"
+    }
+  ],
+  "productAcceptance": false,
+  "rawBuilddirDeclaration": "builddir=\"$srcdir/node-v$pkgver\"",
+  "rawInitialSourceDeclaration": "source=\"https://nodejs.org/dist/v$pkgver/node-v$pkgver.tar.gz\n\tremove-unused-openssl-config.patch\n\tfix-shared-simdutf.patch\n\tppc64le-adjust-gcc-toc-flags.patch\n\tcrates-auditable.patch\n\tinstall-no-build.patch\n\tv8-riscv-trap-handler.patch\n\tv8-no-static-zlib.patch\n\tv8-disable-trap-handler-on-riscv-sv39.patch\n\tv8-ppc_vsx-inl.patch\n\tv8-x86_mm_cvtsi128_si64.patch\n\tv8-yield-processor.patch\n\tv8-armhf_fixedtag.patch\n\tv8-s390x_mmap.patch\n\tv8-maglev-ir-riscv.patch\n\tv8-temporal-zoneinfo64-length.patch\n\t$pkgname.pc.in\n\t\"",
+  "requestsExecuted": 0,
+  "sameArtifactAsLLHTTPArchive": false,
+  "sameOriginalArtifactAndFull17RowUniverse": true,
+  "schema": 1,
+  "selectedRow": {
+    "declaredSHA512": "0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d",
+    "filename": "node-v26.13.1.tar.gz",
+    "originPackage": "nodejs"
+  },
+  "sourceBaseCommit": "1bac2fd726d97726f471212b8c4b5fb7b2604319",
+  "sourceCodeAndRecipeExecuted": false,
+  "sourceTimeAccepted": 237,
+  "sourceTimeUnresolved": 29,
+  "targetImports": 0,
+  "testsExecuted": 0,
+  "totalLiteralRows": 266,
+  "unit": "UNIT7_NODEJS_ORIGINAL_CAPACITY_SOURCE_R2",
+  "wholeLiteralChecksumUniverse": [
+    {
+      "declaredSHA512": "0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d",
+      "filename": "node-v26.13.1.tar.gz"
+    },
+    {
+      "declaredSHA512": "f538042ce7830792c4aeb56e65a81c61a0accbb41794187548da40d654e284526683d920789fe88be4e57e6e61444349f42a617f0def05dd70f2394c1e64ff3b",
+      "filename": "remove-unused-openssl-config.patch"
+    },
+    {
+      "declaredSHA512": "6888cacd31c479d4adc219f025bc012f4890d1fdd6a9cc93cc8b3af1bf9211f53eb9d851f621b7f8fe92e94e507358831ab6104b96ff7f8ebfb60e1208a97b47",
+      "filename": "fix-shared-simdutf.patch"
+    },
+    {
+      "declaredSHA512": "c41118cae1f2d0e1ad405e6220b8722b46de2a02641722109d30286a886be39b7d3529c61b04ef42164024e4abbe8a37badd6999f170f7115c64f496e1254890",
+      "filename": "ppc64le-adjust-gcc-toc-flags.patch"
+    },
+    {
+      "declaredSHA512": "c0ae4ca099132c6c166a8dc76a80b95300341e6e252990387ba9e6d905351e40e9626fe76a9a004f7eaafb1525772159ac9bc80c6647bf30f25741188ca25293",
+      "filename": "crates-auditable.patch"
+    },
+    {
+      "declaredSHA512": "0bfd7cded28cd76cd71d6bbe6949244a3694abbaef910a5c4b1616414979f95ea71bc47018b16794081d26321d2e4e4f0a957ed6170fdf319efa424d909c15e8",
+      "filename": "install-no-build.patch"
+    },
+    {
+      "declaredSHA512": "4ad794959735ad46653496e6026e6404356237a5b7c1911a5897dea6c9e1b5989e8506f0dcfc2d237f9d8d15938d6a20c05b018ccef78da043b92755b8911d10",
+      "filename": "v8-riscv-trap-handler.patch"
+    },
+    {
+      "declaredSHA512": "5cf9198a9c391248241aeb681e682d07e47500f30fd41f54970f49acbc096fdc25419f2a07d28bd701d227fd437ad669baa9d80cddf8aa5e69541697cf5b2496",
+      "filename": "v8-no-static-zlib.patch"
+    },
+    {
+      "declaredSHA512": "be11f111280f2f8af99dfdd56d23a5929bc77a19575d6166847ef31af9c1c79f65ba591644e15b95a35ff8dc763486d63b64825be71eb455eb0c90830a0c8092",
+      "filename": "v8-disable-trap-handler-on-riscv-sv39.patch"
+    },
+    {
+      "declaredSHA512": "fb91dfcbc255af41c8a7a7da19f95c8b183b785ab96157940f959a688a36773922596aad789854071c1fa9608f815be8ae8259c58e1763455249038d868530be",
+      "filename": "v8-ppc_vsx-inl.patch"
+    },
+    {
+      "declaredSHA512": "080b511466e3b5132c0ccc8b014af94e7535bdf4ee37a1e8618d955f732c5dd170b5672ebdfdfeae6e19befe9002fd586ff44cbbf8dc5b2ecbbd339749cffa03",
+      "filename": "v8-x86_mm_cvtsi128_si64.patch"
+    },
+    {
+      "declaredSHA512": "452a0ed29a7449cb7b71e40441e8e0109613740333b3ad2449d45b491a51277bd4353d06b117640faa5fd43763cb3a803d4e163b576cc9ad63baa3f3e1e0625e",
+      "filename": "v8-yield-processor.patch"
+    },
+    {
+      "declaredSHA512": "3c10cea0a415d68702d2307112c7d2ac683e1f9b2a6080fa816e8bb7db98240efe8f23b2f360372b8d6c0f050f01df1300629bd66e4d6b9a0ed19d6ea38e680c",
+      "filename": "v8-armhf_fixedtag.patch"
+    },
+    {
+      "declaredSHA512": "3eb297664df47a7ff2e22b73d12889e484f4a0bea27dd79ad3996e1684921e4e5ca06c04fbbdfb3a9e736b125d4233706113304cc78c42c1f72d0cbe686d05f3",
+      "filename": "v8-s390x_mmap.patch"
+    },
+    {
+      "declaredSHA512": "64d27443aea29f2d7a7588e31e1d2721c918f7c55281da7cd0501e92aec17720622f92a4c5921874c115cd9effe5d50fef9c744fb7f10cd251bbed19537bf348",
+      "filename": "v8-maglev-ir-riscv.patch"
+    },
+    {
+      "declaredSHA512": "124b499706553a1f6c5bb1954e67cbe04498a932600e0f27e895235ab4d80b7ff82c27f13cf3cfcafcb214bddfe9fa36b4e65ef8c4efc65d3fea1d6c91f002ae",
+      "filename": "v8-temporal-zoneinfo64-length.patch"
+    },
+    {
+      "declaredSHA512": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+      "filename": "nodejs.pc.in"
+    }
+  ],
+  "wholeNodeArchiveNotSubtreeOrAlternate": true
+}
