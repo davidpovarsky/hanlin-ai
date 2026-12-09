@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 import HanlinChatUI
 
 /// Adapts the existing live endpoint to the original composer, without keeping
@@ -8,6 +9,7 @@ struct HanlinMountedComposerContent: View {
     let endpoint: HanlinActiveComposerSessionBridge.Endpoint
     var isInputActive: FocusState<Bool>.Binding
     var availableWorkspaceSize: CGSize
+    @Query(sort: \AllModels.position, order: .forward) private var capabilityModels: [AllModels]
 
     var body: some View {
         ChatViewBottom(
@@ -60,7 +62,7 @@ struct HanlinMountedComposerContent: View {
             availableWorkspaceSize: availableWorkspaceSize,
             readCurrentMessageState: endpoint.readCurrentMessageState,
             capabilityDraft: endpoint.capabilityDraft,
-            composerCapabilities: HanlinComposerCapabilities.catalog()
+            composerCapabilities: HanlinComposerCapabilities.catalog(agentModels: capabilityModels)
         )
         .hanlinPresentationProfileStyle(endpoint.presentationProfile)
     }

@@ -2,6 +2,9 @@ import CryptoKit
 import Foundation
 import HanlinLocalization
 import HanlinPlatformContracts
+#if !HANLIN_ASSISTANT_CAPABILITIES_SDK
+import SwiftData
+#endif
 
 /// Projects existing registries into one picker. Reading this catalog does not
 /// start a MiniApp, connect an MCP server, run a Skill, or change preferences.
@@ -101,6 +104,19 @@ enum HanlinComposerCapabilities {
         }
         #endif
         return result.sorted {
+            let order = $0.title.localizedStandardCompare($1.title)
+            return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
+        }
+    }
+
+    /// The mounted composer reads the original live host rows. Agent and
+    /// workflow exports keep the same provider identity and request authority
+    /// used by AssistantToolBridge; catalog projection executes nothing.
+    static func catalog(agentModels: [AllModels]) -> [HanlinComposerCapabilityDescriptor] {
+        let profiles = agentModels.filter {
+            $0.identity == "agent" && !$0.isDeleted && $0.modelContext != nil
+        }.compactMap { try? $0.agentProfileSnapshot() }
+        return (catalog() + HanlinAgentAssistantToolExports.descriptors(profiles: profiles)).sorted {
             let order = $0.title.localizedStandardCompare($1.title)
             return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
         }

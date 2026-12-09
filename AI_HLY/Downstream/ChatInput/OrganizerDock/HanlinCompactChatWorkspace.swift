@@ -777,7 +777,7 @@ struct HanlinCompactChatWorkspace: View {
                 return sessionBridge.homeDraft.snapshot
             },
             capabilityDraft: endpoint?.capabilityDraft ?? sessionBridge.homeDraft,
-            composerCapabilities: HanlinComposerCapabilities.catalog()
+            composerCapabilities: HanlinComposerCapabilities.catalog(agentModels: allModels)
         )
         .hanlinPresentationProfileStyle(endpoint?.presentationProfile)
         .onGeometryChange(for: CGFloat.self) { geo in

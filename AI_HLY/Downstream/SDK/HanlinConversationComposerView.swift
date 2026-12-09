@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import SwiftUI
+import SwiftData
 import HanlinPlatformContracts
 
 enum HanlinConversationSurface: Equatable { case full, composer }
@@ -37,7 +38,10 @@ public final class HanlinConversationPresentation {
     }
 
     public var availableCapabilities: [HanlinComposerCapabilityDescriptor] {
-        HanlinComposerCapabilities.catalog()
+        guard let rows = try? context.modelContainer.mainContext.fetch(FetchDescriptor<AllModels>()) else {
+            return HanlinComposerCapabilities.catalog()
+        }
+        return HanlinComposerCapabilities.catalog(agentModels: rows)
     }
 
     @discardableResult

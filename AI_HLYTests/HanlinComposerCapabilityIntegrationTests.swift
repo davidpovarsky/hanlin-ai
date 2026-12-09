@@ -1,5 +1,6 @@
 import Foundation
 import HanlinPlatformContracts
+import HanlinHostContracts
 import SwiftData
 import Testing
 @testable import AI_Hanlin
@@ -10,6 +11,103 @@ import Testing
 @MainActor
 @Suite("Per-message composer capabilities through the app", .serialized)
 struct HanlinComposerCapabilityIntegrationTests {
+    @Test
+    func liveComposerCatalogIncludesCanonicalAgentAndWorkflowExportsAcrossReloadAndRevision() throws {
+        let container = try ModelContainer(for: ChatRecords.self, ChatMessages.self, AllModels.self, APIKeys.self, UserInfo.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let context = container.mainContext
+        let first = try composerCatalogAgent(in: context)
+        let second = try composerCatalogAgent(in: context)
+        try context.save()
+        let originalBytes = [first.agentProfileJSON, second.agentProfileJSON]
+
+        let reader = ModelContext(container)
+        let rows = try reader.fetch(FetchDescriptor<AllModels>())
+        let profiles = try rows.compactMap { try $0.agentProfileSnapshot() }
+        let expected = HanlinAgentAssistantToolExports.descriptors(profiles: profiles)
+        let catalog = HanlinComposerCapabilities.catalog(agentModels: rows)
+        #expect(Set(expected.map(\.id)).isSubset(of: Set(catalog.map(\.id))))
+        for descriptor in expected {
+            #expect(catalog.first { $0.id == descriptor.id } == descriptor,
+                    "The picker must retain the original provider, revision, icon and callable identity")
+        }
+        let originalNames = Set(profiles.flatMap { profile in [
+            HanlinAgentAssistantToolExports.toolName(profileID: profile.id, actionID: "review"),
+            HanlinAgentWorkflowTools.toolName(profileID: profile.id, workflowID: profile.workflows[0].id)
+        ] })
+        let sameTitle = catalog.filter { originalNames.contains($0.reference.capabilityID) }
+        #expect(sameTitle.count == 4 && Set(sameTitle.map(\.id)).count == 4,
+                "Equal display names must preserve two distinct agents and their workflows")
+        #expect(sameTitle.allSatisfy { $0.title == "Review" && $0.reference.kind == .tool })
+        #expect(!reader.hasChanges)
+        #expect([first.agentProfileJSON, second.agentProfileJSON] == originalBytes)
+        #expect(try reader.fetchCount(FetchDescriptor<ChatMessages>()) == 0,
+                "Drawing a catalog must not start a conversation or execute a selected action")
+
+        let currentRow = try #require(rows.first { $0.id == first.id })
+        let actionName = HanlinAgentAssistantToolExports.toolName(profileID: first.id, actionID: "review")
+        let selected = try #require(catalog.first { $0.reference.capabilityID == actionName }).makeAttachment()
+        let selectionEncoder = JSONEncoder()
+        selectionEncoder.outputFormatting = [.sortedKeys]
+        let sentBytes = try selectionEncoder.encode(selected)
+        try HanlinComposerCapabilities.validate([selected], catalog: catalog)
+        var changed = try #require(try currentRow.agentProfileSnapshot())
+        changed.summary = "A later saved revision"
+        try currentRow.setAgentProfile(changed)
+        try reader.save()
+        let refreshed = HanlinComposerCapabilities.catalog(agentModels: rows)
+        #expect(refreshed.first { $0.reference.id == selected.reference.id }?.reference.revision == "2")
+        #expect(selected.reference.revision == "1")
+        #expect(throws: HanlinComposerCapabilityError.self) {
+            try HanlinComposerCapabilities.validate([selected], catalog: refreshed)
+        }
+        #expect(try selectionEncoder.encode(selected) == sentBytes,
+                "A live catalog refresh must not rewrite an earlier message selection")
+    }
+
+    @Test
+    func liveComposerCatalogExcludesDeletedDetachedInvalidRowsAndDisabledExports() throws {
+        let container = try ModelContainer(for: ChatRecords.self, ChatMessages.self, AllModels.self, APIKeys.self, UserInfo.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+        let context = container.mainContext
+        let live = try composerCatalogAgent(in: context)
+        let deleted = try composerCatalogAgent(in: context)
+        let invalid = try composerCatalogAgent(in: context)
+        let detached = try composerCatalogAgent()
+        let ordinary = AllModels(name: "ordinary", displayName: "Review", position: 0, company: "fixture")
+        context.insert(ordinary)
+        try context.save()
+        let liveProfile = try #require(try live.agentProfileSnapshot())
+        let unavailableNames = [deleted.id, invalid.id, detached.id, ordinary.id].map {
+            HanlinAgentAssistantToolExports.toolName(profileID: $0, actionID: "review")
+        }
+        invalid.agentProfileJSON = "{invalid"
+        context.delete(deleted)
+        let catalog = HanlinComposerCapabilities.catalog(agentModels: [live, deleted, invalid, detached, ordinary])
+        let names = Set(catalog.map { $0.reference.capabilityID })
+        #expect(unavailableNames.allSatisfy { !names.contains($0) })
+        #expect(names.contains(HanlinAgentAssistantToolExports.toolName(profileID: live.id, actionID: "review")))
+        #expect(!names.contains(HanlinAgentAssistantToolExports.toolName(profileID: live.id, actionID: "disabled")))
+        #expect(names.contains(HanlinAgentWorkflowTools.toolName(profileID: live.id, workflowID: liveProfile.workflows[0].id)))
+        #expect(!names.contains(HanlinAgentWorkflowTools.toolName(profileID: live.id, workflowID: liveProfile.workflows[1].id)))
+        #expect(invalid.agentProfileJSON == "{invalid" && detached.modelContext == nil)
+        #expect(try live.agentProfileSnapshot() == liveProfile)
+    }
+
+    private func composerCatalogAgent(in context: ModelContext? = nil) throws -> AllModels {
+        let profile = HanlinAgentProfile(name: "Same agent", icon: "person.crop.circle",
+            model: .init(provider: "fixture", modelID: "composer-agent-model"),
+            toolExports: [.init(id: "review", title: "Review"),
+                          .init(id: "disabled", title: "Disabled", exposure: .disabled)],
+            workflows: [.init(title: "Review", toolExposure: .deferred),
+                        .init(title: "Disabled", toolExposure: .disabled)])
+        let row = AllModels(id: profile.id, name: "composer-agent-model_agent_" + profile.id.uuidString,
+                            displayName: profile.name, identity: "agent", position: 0, company: "fixture")
+        try row.setAgentProfile(profile, in: context)
+        context?.insert(row)
+        return row
+    }
+
     @Test
     func sentSDKRequestAndPersistedMessageKeepIndependentCapabilitySnapshots() throws {
         let descriptor = HanlinComposerCapabilityDescriptor(
