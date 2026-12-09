@@ -1,0 +1,57 @@
+{
+  "directory": "/mnt/development/projects/evidence/hanlin-linux-freshness-r5-final-ff770f81",
+  "files": [
+    {
+      "bytes": 92,
+      "path": ".storage-pin",
+      "sha256": "956d202b0b4d6745d3793586b895ca79ab28bfab238346133b7d11fab280c77e"
+    },
+    {
+      "bytes": 2764,
+      "path": "capture_coordination_r2.py",
+      "sha256": "c69fccceba05029a696246e16cc831d6efcfb1257585ed5055e3c9c0ce14ff58"
+    },
+    {
+      "bytes": 7378,
+      "path": "coordination-public.json",
+      "sha256": "f9d1df933bfa8be2362462fc07448202275bc2999ec597c4dbebf12daab3f683"
+    },
+    {
+      "bytes": 20278,
+      "path": "coordination-selected-private.json",
+      "sha256": "e25e7c3c9bb8b972548ec5f9785a549836c3b465b08f74a1fb897d7734570259"
+    },
+    {
+      "bytes": 619,
+      "path": "heartbeat-capture.json",
+      "sha256": "85d97ecef47067da08e4ac0f3340bd74abeff8b454cb61b6eb5469bc3dc14916"
+    },
+    {
+      "bytes": 1116860,
+      "path": "heartbeat-source.json",
+      "sha256": "714f2e5ad791c73edced99cc24a27b78ce1d887734ba29c9780bab29caa0b527"
+    },
+    {
+      "bytes": 752,
+      "path": "inbox.command.json",
+      "sha256": "c7fb5cb09f8a4b9824cb8ac7865c0582734f767929d8907454a95a34915ab23d"
+    },
+    {
+      "bytes": 0,
+      "path": "inbox.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 67680,
+      "path": "inbox.stdout",
+      "sha256": "a6045d8572b9472feb5e885ca6b33c4ab0a3c9f19b88c3bec730db7b6e2fdd2f"
+    },
+    {
+      "bytes": 6378,
+      "path": "select_coordination.py",
+      "sha256": "10a7620cc30a207c81dc476085ccbe59964297d47a2845b6d30dd929da614410"
+    }
+  ],
+  "noAdditionalLiveReadDuringSelection": true,
+  "schema": 1
+}
