@@ -1,0 +1,51 @@
+{
+  "GCPSourceAndPeerTransfersPerformedHere": false,
+  "actualAuthority": false,
+  "actualDestinationsProbedOrCreated": false,
+  "closedSourcePeer": {
+    "bytes": 12877,
+    "copiedHere": false,
+    "filename": "py3-pip-gcp-path-source-review.json",
+    "manifestSHA256": "e83618176dcd03b0060ff81a58c4ff642640ebe7adb0a6f8c704ba43ff1b16a8",
+    "sha256": "a3f8073ca9e6ef7f2a223c02f646d72ed886c81d33cf26b7a357371a0936413f"
+  },
+  "privateLiteralDelta": {
+    "bytes": 4771,
+    "sha256": "d17ccc2f8e20e1a23c7eaf9133b66ce231d36d842f9bf84f20d9a5d76af1a87c"
+  },
+  "privateOuter": {
+    "bytes": 4535,
+    "sha256": "a146765923a73435f923e85ac450344468058b88cd9de69642e3f3bafc4a10f2"
+  },
+  "schema": 1,
+  "sourceCommit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+  "sourceFiles": {
+    "collect_py3_pip_source.py": {
+      "bytes": 37786,
+      "commit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+      "gitBlobID": "2f7617eafacd4af227c98378b664d4197ce27411",
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/collect_py3_pip_source.py",
+      "sha256": "bdd951dc901afc667206d69491b1b5ce484c698171f03105a89c6573c37e8412"
+    },
+    "collector-delta.patch": {
+      "bytes": 1512,
+      "commit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+      "gitBlobID": "c59a0e7a2239fa9ebfea27ea83958a9c177f985a",
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/collector-delta.patch",
+      "sha256": "829e91fbda0ad0a3da1410d60c6a2f39580a418b699629dd78dba7c9904ef49d"
+    },
+    "plan.json": {
+      "bytes": 7811,
+      "commit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+      "gitBlobID": "c3d64cb633ca52bec8d08b9a9fbb8249ff6dc1d7",
+      "path": "docs/runtime/linux/py3-pip-gcp-path-source-20261209/plan.json",
+      "sha256": "c9cd556962fe471449dc11f6a6b9e64c17aada67e810d75076e0693488edadcd"
+    }
+  },
+  "sourceManifest": {
+    "bytes": 1481,
+    "sha256": "370c3a3d55373a2b8bf57e2705a1884c524dffb499d854d6a176c331112071ca"
+  },
+  "sourceOnly": true,
+  "sourcePrefix": "docs/runtime/linux/py3-pip-gcp-path-source-20261209"
+}

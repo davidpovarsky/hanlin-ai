@@ -1,0 +1,347 @@
+{
+  "authorizationScope": {
+    "actualCollectorOperationAuthorized": false,
+    "freshResourceAdmissionOrFutureAllocationGranted": false,
+    "networkOperationsAuthorized": 0,
+    "rawResourceSamplesAndOwnershipIdentifiersRemainPrivate": true,
+    "rootAuthorizedOfflineFixturesOnly": true,
+    "savedOwnedCapAccountingConsistent": true
+  },
+  "blockingFindings": [],
+  "cleanupScope": {
+    "arbitraryDescendantSweepOrSystemWideClearanceClaimed": false,
+    "bothSavedLeaderAndOwnedGroupAbsenceFlagsTrue": true,
+    "childReturncode": 0,
+    "noNewProcessOrTemporaryDirectoryInspection": true,
+    "observationsOrderedAfterStartBeforeFinalResult": true,
+    "savedPostWaitObservations": 2,
+    "savedTemporaryRootEmpty": true,
+    "signalsSentCount": 0,
+    "timedOut": false
+  },
+  "closedUTC": "2026-12-09T13:59:58.579285+00:00",
+  "conclusion": "All twelve saved offline control methods passed with zero skips, and the recorded result, streams, five frozen inputs, saved runner and original invocation agree. The original timing lexemes are preserved. This review establishes consistency of the controlled-fixture evidence only; it does not qualify an actual source request, original Git authentication, source archive or product.",
+  "controlsBoundary": {
+    "cancellation": "An injected refusal represents cancellation. Actual OS cancellation delivery and real timer expiration are not tested.",
+    "externalTransport": "Fake HTTPS plus DNS/socket refusal tripwires; no real HTTPS or DNS success is demonstrated. Zero requests is the runner and harness fixture-scope claim, not a packet trace.",
+    "fixtureMethodNamesMatchFrozenHarnessASTAndSavedOKLines": true,
+    "licenseSecurityAndSignatureAcceptance": false,
+    "methodCount": 12,
+    "referenceAuthentication": "The collect fixtures replace original Git/reference authentication. Main-entry fixtures mock Git and stop at the controlled collect boundary.",
+    "skippedMethodCount": 0,
+    "successfulMethodCount": 12,
+    "syntheticArchives": "Fixture bodies and fixture SHA512 values exercise the inspection path. No original upstream body, actual archive custody or source/version correspondence is accepted by this evidence.",
+    "timeAndCapacity": "Fixture clocks and capacity observations are mocked where the harness requires deterministic inputs; root actual admission remains separate."
+  },
+  "custodyAndAcceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "actualArchiveQualified": false,
+    "actualOriginalGitAuthenticationQualified": false,
+    "actualSourceRequestQualified": false,
+    "distributionAllowed": false,
+    "licenseClearance": false,
+    "newCustodyRows": 0,
+    "productAcceptance": false,
+    "securityClearance": false,
+    "signatureVerified": false,
+    "sourceCompleteness": false,
+    "sourceToInstalledCorrespondence": false
+  },
+  "derivedCorrespondence": [
+    {
+      "derivation": "length of saved signalsSent list",
+      "publicField": "signalsSentCount",
+      "value": 0
+    },
+    {
+      "derivation": "two saved rows each assert leaderAbsent true",
+      "publicField": "savedLeaderAbsenceObservationCount",
+      "value": 2
+    },
+    {
+      "derivation": "same two saved rows each assert ownedProcessGroupAbsent true",
+      "publicField": "savedOwnedGroupAbsenceObservationCount",
+      "value": 2
+    }
+  ],
+  "observedResult": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "OSCancellationDeliveryTested": false,
+    "actualReferenceAuthentication": "MOCKED_IN_COLLECT_FIXTURES",
+    "custodyAdded": 0,
+    "methodCount": 12,
+    "methodsPassed": [
+      "test_01_closed_chain_supplies_fixed_identities_without_reviving_old_time_grant",
+      "test_02_five_variable_roles_are_validated_and_original_new_bytes_preserved",
+      "test_03_authority_asset_path_schema_duplicates_blanks_and_escaping_fail_closed",
+      "test_04_every_nonvariable_query_identity_and_fixed_representation_are_bound",
+      "test_05_jwt_and_signature_shapes_and_fixed_claims_are_explicit",
+      "test_06_new_claims_must_cover_remaining_shared_budget_and_finite_intervals",
+      "test_07_original_direct200_path_remains_one_request_with_real_fixture_inspection",
+      "test_08_new302_value_is_persisted_before_exact_second_get_and_no_budget_reset",
+      "test_09_missing_ambiguous_oversize_and_second_redirect_never_get_a_fallback",
+      "test_10_shared_expiry_and_private_write_failure_or_cancellation_stop_before_follow",
+      "test_11_main_accepts_real_frozen_plan_and_policy_before_controlled_collect_boundary",
+      "test_12_main_refuses_policy_hash_embedded_value_and_constant_mismatch_before_collect"
+    ],
+    "productAcceptance": false,
+    "reportedExternalNetworkRequests": 0,
+    "returncode": 0,
+    "savedLeaderAbsenceObservationCount": 2,
+    "savedOwnedGroupAbsenceObservationCount": 2,
+    "savedTemporaryRootEmpty": true,
+    "signalsSentCount": 0,
+    "sourceCommit": "4c1f83bb5a22b8d61fe2e9cf6633ac2501723eac",
+    "status": "PASS",
+    "timedOut": false
+  },
+  "originalRecordIdentities": {
+    "authorization.json": {
+      "bytes": 1521,
+      "sha256": "ae964b462662ac8bd569104eca6964b414b7e3f65419a113360ffbc45d3cd7d2"
+    },
+    "frozen-inputs.json": {
+      "bytes": 871,
+      "sha256": "b74e379d9449739b8e4c98faecb85a418606690b470171ea898447cf1a2db79d"
+    },
+    "original-invocation.private.json": {
+      "bytes": 776,
+      "sha256": "fe2acd57d6b69e7a302d79afdd8eb308dc86463bf3c862e3f66d07aae447d896"
+    },
+    "result.original.json": {
+      "bytes": 2649,
+      "sha256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0"
+    },
+    "runner.py": {
+      "bytes": 158521,
+      "sha256": "45b0eefbcab3267cdae31dbad5881903f6f4c2c3b36adb02095cd4f34ca5d969"
+    },
+    "stderr.txt": {
+      "bytes": 2435,
+      "sha256": "786f4a853090eb24ece4d1d0d4135b5e6fe99d28aefa27afa221036b76d05d0b"
+    },
+    "stdout.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "originalTimingTokens": {
+    "elapsedIsChildWaitInterval": "The runner records elapsed before its two saved post-wait observations. It is not relabeled as the complete start-to-final-result interval.",
+    "elapsedSeconds": {
+      "parsedAsDecimalWithoutReserializingOriginal": true,
+      "sourceByteEnd": 370,
+      "sourceByteStart": 352,
+      "sourceIsASCIIAtAndBeforeSpan": true,
+      "sourceRecordSHA256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0",
+      "token": "0.9812572760274634"
+    },
+    "unittestElapsedSeconds": {
+      "kind": "verbatim unittest stderr duration string",
+      "sourceByteEnd": 2429,
+      "sourceByteStart": 2424,
+      "sourceIsASCIIAtAndBeforeSpan": true,
+      "sourceRecordSHA256": "786f4a853090eb24ece4d1d0d4135b5e6fe99d28aefa27afa221036b76d05d0b",
+      "token": "0.460"
+    }
+  },
+  "privacy": {
+    "rawHeadersLocationsQueriesEnvironmentArgumentsProcessIdentifiersJobsOrPrivatePathsPublished": false,
+    "rawOperationalRecordsAndReaderAndInvocationAndResourceDataRemainPrivate": true,
+    "safeOutput": "Whitelisted result fields, source and record identities, control method names, exact non-private timing tokens and bounded conclusions only."
+  },
+  "privateEvidenceIdentities": [
+    {
+      "bytes": 179819,
+      "role": "saved primary records",
+      "sha256": "7609ce3cc986d0bf9bba5641ab6b4a8145eb60f17ef189306ad5b6297af5fde5"
+    },
+    {
+      "bytes": 147980,
+      "role": "saved streams and frozen input identities",
+      "sha256": "5ba37a3bd3f0aec258011b16ea6ee09ed6bcda6db948197bc355852352d8abf1"
+    },
+    {
+      "bytes": 1738,
+      "role": "stream and method bindings",
+      "sha256": "306ee221c8cb1954f3e4791b5e820ff47adae5efc5f85d500e47045eb094f5b0"
+    },
+    {
+      "bytes": 1159,
+      "role": "final retained-record correspondence",
+      "sha256": "c2f239dbea536916949e8e8a4e2870c8428eb84f5c501c269f61ce05952b9386"
+    }
+  ],
+  "resultCorrespondence": [
+    {
+      "publicField": "status",
+      "sourcePointer": "/status",
+      "sourceRecordSHA256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0",
+      "type": "str",
+      "typedEqualityVerified": true
+    },
+    {
+      "publicField": "sourceCommit",
+      "sourcePointer": "/sourceCommit",
+      "sourceRecordSHA256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0",
+      "type": "str",
+      "typedEqualityVerified": true
+    },
+    {
+      "publicField": "methodCount",
+      "sourcePointer": "/methodCount",
+      "sourceRecordSHA256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0",
+      "type": "int",
+      "typedEqualityVerified": true
+    },
+    {
+      "publicField": "methodsPassed",
+      "sourcePointer": "/methodsPassed",
+      "sourceRecordSHA256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0",
+      "type": "list",
+      "typedEqualityVerified": true
+    },
+    {
+      "publicField": "returncode",
+      "sourcePointer": "/returncode",
+      "sourceRecordSHA256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0",
+      "type": "int",
+      "typedEqualityVerified": true
+    },
+    {
+      "publicField": "timedOut",
+      "sourcePointer": "/timedOut",
+      "sourceRecordSHA256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0",
+      "type": "bool",
+      "typedEqualityVerified": true
+    },
+    {
+      "publicField": "savedTemporaryRootEmpty",
+      "sourcePointer": "/temporaryRootEmpty",
+      "sourceRecordSHA256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0",
+      "type": "bool",
+      "typedEqualityVerified": true
+    },
+    {
+      "publicField": "reportedExternalNetworkRequests",
+      "sourcePointer": "/networkRequests",
+      "sourceRecordSHA256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0",
+      "type": "int",
+      "typedEqualityVerified": true
+    },
+    {
+      "publicField": "custodyAdded",
+      "sourcePointer": "/custodyAdded",
+      "sourceRecordSHA256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0",
+      "type": "int",
+      "typedEqualityVerified": true
+    },
+    {
+      "publicField": "OSCancellationDeliveryTested",
+      "sourcePointer": "/OSCancellationDeliveryTested",
+      "sourceRecordSHA256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0",
+      "type": "bool",
+      "typedEqualityVerified": true
+    },
+    {
+      "publicField": "actualReferenceAuthentication",
+      "sourcePointer": "/actualReferenceAuthentication",
+      "sourceRecordSHA256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0",
+      "type": "str",
+      "typedEqualityVerified": true
+    },
+    {
+      "publicField": "G0Approved",
+      "sourcePointer": "/G0Approved",
+      "sourceRecordSHA256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0",
+      "type": "bool",
+      "typedEqualityVerified": true
+    },
+    {
+      "publicField": "G1Approved",
+      "sourcePointer": "/G1Approved",
+      "sourceRecordSHA256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0",
+      "type": "bool",
+      "typedEqualityVerified": true
+    },
+    {
+      "publicField": "G6Approved",
+      "sourcePointer": "/G6Approved",
+      "sourceRecordSHA256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0",
+      "type": "bool",
+      "typedEqualityVerified": true
+    },
+    {
+      "publicField": "productAcceptance",
+      "sourcePointer": "/productAcceptance",
+      "sourceRecordSHA256": "3a08ffdbcce88a6d64eb007155a7659b371ad105b95d49be21657387238262d0",
+      "type": "bool",
+      "typedEqualityVerified": true
+    }
+  ],
+  "reviewScope": {
+    "archiveBodyReads": 0,
+    "archiveParses": 0,
+    "archivePayloadHashes": 0,
+    "liveProcessQueries": 0,
+    "networkRequestsByReviewer": 0,
+    "originalOperationReplayed": false,
+    "resourceQueries": 0,
+    "savedRecordsOnly": true,
+    "sourceGuardAuditRepeated": false,
+    "targetImports": 0,
+    "testsExecutedByReviewer": 0
+  },
+  "reviewer": {
+    "agent": "/root/mac2_inventory",
+    "operationOwner": "/root",
+    "role": "independent retained-result peer"
+  },
+  "reviewerHistory": {
+    "originalEvidenceModified": false,
+    "reviewerStops": 1,
+    "summary": "A reviewer-only pre-write source-formatting stop was corrected from saved inputs. Python parsing stopped before any validation or publication write; original controls were not replayed."
+  },
+  "schema": 1,
+  "sourceBinding": {
+    "commit": "4c1f83bb5a22b8d61fe2e9cf6633ac2501723eac",
+    "embeddedRunnerInputsEqualExactSavedFiles": true,
+    "files": [
+      {
+        "bytes": 61366,
+        "path": "collect_openssl_source.py",
+        "sha256": "0c46cbce161d0b20f17ea178b562a8133712357a9ad803bea5f7d4991830753a"
+      },
+      {
+        "bytes": 38998,
+        "path": "test_openssl_live_location.py",
+        "sha256": "b3981e509aed9b10209ff63cf81538ac4b5db69ed3dcb0f3efa075008747cd40"
+      },
+      {
+        "bytes": 27359,
+        "path": "plan.json",
+        "sha256": "2bd8ea4b69783ae59d00bcf11ccac80835810ba8d578b27ddd359a3610f84b38"
+      },
+      {
+        "bytes": 2706,
+        "path": "reference-bindings.json",
+        "sha256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614"
+      },
+      {
+        "bytes": 9040,
+        "path": "live-location-policy.json",
+        "sha256": "34593779f258453108466395464239de43c1cca96371df03ee3e608169153c9a"
+      }
+    ],
+    "frozenInputCount": 5,
+    "frozenInputTotalBytes": 139469,
+    "planArgumentMatchesPinnedPlanSHA256": true,
+    "priorSourcePeerNotReaudited": true,
+    "priorSourcePeerSHA256AsBoundByRootAuthorization": "86961dba9f9488e02ed9713af6237594eb6d6d04df627116912ab90bb654c9a2",
+    "sourceCopiesAreNotAnActualGitRepositoryQualification": true
+  },
+  "status": "NO_BLOCKING_RETAINED_RESULT_INCONSISTENCY"
+}

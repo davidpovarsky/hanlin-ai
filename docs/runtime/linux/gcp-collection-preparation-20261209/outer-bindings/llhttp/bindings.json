@@ -1,0 +1,51 @@
+{
+  "GCPSourceAndPeerTransfersPerformedHere": false,
+  "actualAuthority": false,
+  "actualPathsCreatedOrProbed": false,
+  "closedSourcePeer": {
+    "bytes": 23760,
+    "copiedHere": false,
+    "filename": "llhttp-gcp-path-source-review.json",
+    "manifestSHA256": "00e0aa8d06818a0d7d8a503b1582a42f27dec12108128f4071d177cb60aa3030",
+    "sha256": "680d63d9b3635b3ec519f856fe41628df290857d26cf4a4c18280cc2f1e1c9cf"
+  },
+  "privateLiteralDelta": {
+    "bytes": 4748,
+    "sha256": "286bb7380a61374e2440233efba62767491370ba81535c5923b6a4c6d7e2e603"
+  },
+  "privateOuter": {
+    "bytes": 4525,
+    "sha256": "7ef9b6207952140852a52369af70440c97817b0424bbc5e4fb03c025d897c200"
+  },
+  "schema": 1,
+  "sourceCommit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+  "sourceFiles": {
+    "collector": {
+      "bytes": 38688,
+      "commit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+      "gitBlobID": "94c03af3c0b8508ba1b94309471b72f734b1d711",
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/collect_llhttp_source.py",
+      "sha256": "ace4515f3f5e3f661ba934ea90420883bf9548f317861a2adf4f0c7f5b614c43"
+    },
+    "delta": {
+      "bytes": 1499,
+      "commit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+      "gitBlobID": "1cd7d3b260ea91c72f36c013f36726ecdd24c25e",
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/collector-delta.patch",
+      "sha256": "824df2867b383f190412dda870bd232de01a2535d2cb8ea3fdcd8230908b59b4"
+    },
+    "plan": {
+      "bytes": 10870,
+      "commit": "1538860f8ebbda0735ec1e08a9b31b573e2e5e7e",
+      "gitBlobID": "cd542c27cb935cc070b3b8481fe28f914d12b9ff",
+      "path": "docs/runtime/linux/llhttp-gcp-path-source-20261209/plan.json",
+      "sha256": "677270905b401ecdd9a8a4d83b55d4a2edbf2049844429d002f14f129bd6a206"
+    }
+  },
+  "sourceManifest": {
+    "bytes": 1569,
+    "sha256": "2b6986da34c96c6fde645bf3cd0400e3ff0723cacf52d265f5ab5d6e6c67ee2b"
+  },
+  "sourceOnly": true,
+  "sourcePrefix": "docs/runtime/linux/llhttp-gcp-path-source-20261209"
+}
