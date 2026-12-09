@@ -1,0 +1,373 @@
+#!/usr/bin/env python3
+"""Author one fixed source-custody profile from retained Git text; never import it."""
+import ast
+import copy
+import datetime
+import difflib
+import hashlib
+import json
+import pathlib
+import subprocess
+
+REPO = pathlib.Path('/Users/m1/builds/hanlin-linux-nodejs-template-source-ff770f81')
+PREP = pathlib.Path('/Users/m1/builds/hanlin-linux-nodejs-template-author-preparation-ff770f81')
+BASE = '421f6eea391d462bfc91a185c9be1880bf649412'
+PREFIX = 'docs/runtime/linux/nodejs-template-source-20261209'
+OLD = 'd30e9ee98b56263bf6fdc29b8bd4020cae36b6d6'
+OLD_PREFIX = 'docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs'
+UNIT6 = '8d0ae363524dfd3f16233b7bad224a4143b963a6'
+UNIT6_PATH = 'docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py'
+QUAL_ROOT = pathlib.Path('/Users/m1/builds/hanlin-linux-nodejs-pc-template-source-qualification-ff770f81')
+OUTPUT = '/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1'
+OUTER = '/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81'
+TEMPLATE_SHA512 = 'f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6'
+HELPERS = ['StopOperation', 'DeadlineExceeded', 'require', 'sha', 'now', 'encoded', 'unique_json',
+           'EvidenceWriter', 'save', 'url_for', 'NoRedirect', 'deadline_signal', 'cancellation_signal',
+           'arm', 'immutable_blob', 'authenticate_api', 'request_once', 'main']
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def encoded(value):
+    return (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + '\n').encode()
+
+
+def identity(data, **extra):
+    return dict(extra, bytes=len(data), sha256=sha(data))
+
+
+def git(*args):
+    return subprocess.check_output(['git', *args], cwd=REPO, timeout=15, stderr=subprocess.PIPE)
+
+
+def blob(commit, path, expected=None):
+    data = git('cat-file', 'blob', commit + ':' + path)
+    assert len(data) <= 1024 * 1024, path
+    if expected is not None:
+        assert sha(data) == expected, path
+    oid = git('rev-parse', commit + ':' + path).decode().strip()
+    assert hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest() == oid
+    return data, identity(data, gitCommit=commit, path=path, gitBlobID=oid)
+
+
+def replace_once(source, old, new):
+    assert source.count(old) == 1, ('literal anchor', old[:120], source.count(old))
+    return source.replace(old, new, 1)
+
+
+def nodes(source):
+    return {node.name: node for node in ast.parse(source).body
+            if isinstance(node, (ast.FunctionDef, ast.ClassDef))}
+
+
+def segment(source, node):
+    return ''.join(source.splitlines(keepends=True)[node.lineno - 1:node.end_lineno])
+
+
+def replace_assignment(source, name, new):
+    matches = [node for node in ast.parse(source).body if isinstance(node, ast.Assign)
+               and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+               and node.targets[0].id == name]
+    assert len(matches) == 1, name
+    return replace_once(source, segment(source, matches[0]), new + '\n')
+
+
+def string_neutral_ast(node):
+    class Neutral(ast.NodeTransformer):
+        def visit_Constant(self, node):
+            if isinstance(node.value, str):
+                return ast.copy_location(ast.Constant(value='<fixed-string>'), node)
+            return node
+    return ast.dump(Neutral().visit(copy.deepcopy(node)), include_attributes=False)
+
+
+def main():
+    assert git('rev-parse', 'HEAD').decode().strip() == BASE
+    assert not git('status', '--porcelain').strip()
+    destination = REPO / PREFIX
+    assert not destination.exists()
+    assert PREP.is_dir()
+    qualification_refs = []
+    qualification_docs = {}
+    for rel, size, expected in [
+        ('qualification.json', 10601, 'd69a47744782da7e1db86c4e64a9469998541e6bd14bb0a91b9f77e9e1ac3c0b'),
+        ('manifest.json', 2645, '81897fe6cd63f3d664e319c2a68b7eabbc7620af65787f0a189f4fb2bf1a207b'),
+        ('analysis/one-name-source-map.json', 12710, '7a60a42fe38259dfce8cbac413e4080683a9f2fa878add4045740392942ddfd1'),
+        ('candidate-request.json', 742, '1cfa2799495fd14ef7ae25624218e22637de39c13e2111b2b57c38ed95d54f08'),
+    ]:
+        data = (QUAL_ROOT / rel).read_bytes()
+        assert len(data) == size and sha(data) == expected
+        qualification_docs[rel] = json.loads(data)
+        qualification_refs.append(identity(data, path=str(QUAL_ROOT / rel)))
+    qualification = qualification_docs['qualification.json']
+    source_map = qualification_docs['analysis/one-name-source-map.json']
+    assert qualification['disposition'] == 'EXACT_ONE_TEMPLATE_SOURCE_QUALIFICATION_COMPLETE_IMPLEMENTATION_AND_EXECUTION_PENDING'
+    old_raw, old_ref = blob(OLD, OLD_PREFIX + '/collect_support.py', 'bbecafe4d07f2a91326d180224b692245ed96229b952571335d56d18b816d496')
+    old = old_raw.decode()
+    old_spec_raw, old_spec_ref = blob(OLD, OLD_PREFIX + '/specification.json', '5046bdadf64ef44ca86b792343ac70011ec2758db6eb7a189a8c6b87c23cf8e7')
+    old_spec = json.loads(old_spec_raw)
+    old_plan_raw, old_plan_ref = blob(OLD, OLD_PREFIX + '/plan.json', '5dc8fe69d6aa94cffd9a684733f24847ba3073b85d116c5bb4d42807cc9a2f61')
+    unit6_raw, unit6_ref = blob(UNIT6, UNIT6_PATH, '6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb')
+    old_reference_raw, old_reference_ref = blob(OLD, OLD_PREFIX + '/reference-bindings.json')
+    old_references = json.loads(old_reference_raw)
+    references = []
+    reference_data = {}
+    for row in old_references['documents']:
+        data, actual = blob(row['gitCommit'], row['path'], row['sha256'])
+        assert actual == row, row['path']
+        references.append(actual)
+        reference_data[pathlib.PurePosixPath(row['path']).name] = data
+    recipe = reference_data['APKBUILD']
+    lexical = json.loads(reference_data['lexical-declarations.json'])
+    historical_names = [row['filename'] for row in old_spec['inputs']]
+    assert len(historical_names) == 15 and historical_names == source_map['historicalNode15LiteralNames']
+    universe = source_map['entireChecksumUniverse']
+    checksum_names = [row['filename'] for row in universe]
+    assert len(checksum_names) == len(set(checksum_names)) == 17
+    assert set(checksum_names) == set(historical_names) | {'node-v26.13.1.tar.gz', 'nodejs.pc.in'}
+    assert [row['declaredSHA512'] for row in universe if row['filename'] == 'nodejs.pc.in'] == [TEMPLATE_SHA512]
+    proposed = qualification['proposedRequest']
+    assert proposed['ref'] == '6bdcbceabf866c50d9253a5294be9cbe946b4288'
+    assert proposed['filename'] == 'nodejs.pc.in' and proposed['path'] == 'main/nodejs/nodejs.pc.in'
+    assert proposed['expectedSHA512FromExactRecipe'] == TEMPLATE_SHA512
+    assert proposed['expectedBytes'] is None and proposed['expectedSHA256'] is None and proposed['status'] == 'NOT_REQUESTED'
+    literal_binding = {
+        'literalPackageAssignment': 'pkgname=nodejs',
+        'rawSourceToken': '$pkgname.pc.in',
+        'rawTokenLine': '\t$pkgname.pc.in',
+        'filename': 'nodejs.pc.in',
+        'path': 'main/nodejs/nodejs.pc.in',
+        'aportsCommit': '6bdcbceabf866c50d9253a5294be9cbe946b4288',
+        'expectedSHA512FromExactRecipe': TEMPLATE_SHA512,
+        'recipeEvaluation': False,
+        'genericExpansion': False,
+    }
+    old_defs = nodes(old)
+    old_validator = segment(old, old_defs['validate_spec'])
+    validator = replace_once(old_validator, "'exact-nodejs-local-input-custody-profile'", "'exact-nodejs-template-local-input-custody-profile'")
+    anchor = "    source = [d for d in declarations if d['name'] == 'source']\n"
+    fixed_package = """    package_declarations = [d for d in declarations if d['name'] == 'pkgname']
+    require(len(package_declarations) == 1
+            and package_declarations[0]['rawAssignmentOrFirstLine'] == 'pkgname=nodejs'
+            and package_declarations[0]['simpleLexicalCaptureComplete']
+            and package_declarations[0]['interpretation'] == 'LITERAL_ONLY_NO_SHELL_EVALUATION'
+            and recipe.decode('utf-8').splitlines().count('pkgname=nodejs') == 1,
+            'Exact original literal pkgname declaration; no expansion')
+"""
+    validator = replace_once(validator, anchor, fixed_package + anchor)
+    old_names_line = '    source_names = ' + repr(historical_names) + '\n'
+    fixed_map = """    require(raw_source.splitlines().count('\\t$pkgname.pc.in') == 1,
+            'Exact original single raw template token line')
+    literal_binding = """ + repr(literal_binding) + """
+    require(spec['literal_template_binding'] == literal_binding,
+            'One fixed raw-token/name/checksum association; no generic expansion or evaluation')
+    source_names = ['nodejs.pc.in']
+"""
+    validator = replace_once(validator, old_names_line, fixed_map)
+    validator = replace_once(validator, "'Exact 15 declared initial local names; no source URL or shell evaluation'", "'Exact one fixed template name; no source URL or shell evaluation'")
+    checksum_universe_literal = '{' + ', '.join(repr(name) for name in sorted(checksum_names)) + '}'
+    validator = replace_once(validator, "set(checksums) == ALLOWED_FILES | {'node-v26.13.1.tar.gz', 'nodejs.pc.in'}", 'set(checksums) == ' + checksum_universe_literal)
+    validator = replace_once(validator, "    checksum_declarations = [d for d in declarations if d['name'] == 'sha512sums']\n", "    require(checksums['nodejs.pc.in'] == " + repr(TEMPLATE_SHA512) + ",\n            'Exact original template checksum identity')\n    checksum_declarations = [d for d in declarations if d['name'] == 'sha512sums']\n")
+    old_excluded = "    excluded_inputs = frozenset(('$pkgname.pc.in', 'https://nodejs.org/dist/v$pkgver/node-v$pkgver.tar.gz', 'node-v26.13.1.tar.gz', 'nodejs.pc.in'))\n"
+    excluded = historical_names + ['$pkgname.pc.in', 'https://nodejs.org/dist/v$pkgver/node-v$pkgver.tar.gz', 'node-v26.13.1.tar.gz']
+    validator = replace_once(validator, old_excluded, '    excluded_inputs = frozenset(' + repr(tuple(excluded)) + ')\n')
+    validator = replace_once(validator, "'Exact frozen 15-input scope, original literal order and SHA512'", "'Exact frozen one-template scope, fixed filename and original SHA512'")
+    validator = replace_once(validator, "limits = {'maximum_requests': 15,", "limits = {'maximum_requests': 1,")
+    source = replace_once(old, old_validator, validator)
+    source = replace_once(source, 'One bounded exact-recipe nodejs local-input custody operation;', 'One bounded exact-recipe nodejs-template local-input custody operation;')
+    source = replace_assignment(source, 'PREFIX', 'PREFIX = ' + repr(PREFIX))
+    source = replace_assignment(source, 'REPOSITORY', 'REPOSITORY = Path(' + repr(str(REPO)) + ')')
+    source = replace_assignment(source, 'OUTPUT', 'OUTPUT = Path(' + repr(OUTPUT) + ')')
+    source = replace_assignment(source, 'MAX_REQUESTS', 'MAX_REQUESTS = 1')
+    source = replace_assignment(source, 'ALLOWED_FILES', "ALLOWED_FILES = frozenset(('nodejs.pc.in',))")
+    old_run = segment(old, old_defs['run'])
+    new_run = replace_once(old_run, "'Exact 15-file completion required'", "'Exact 1-file completion required'")
+    assert new_run.count('ALL_15_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED') == 2
+    new_run = new_run.replace('ALL_15_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED', 'ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED')
+    source = replace_once(source, old_run, new_run)
+    new_defs = nodes(source)
+    unit6 = unit6_raw.decode()
+    unit6_defs = nodes(unit6)
+    assert set(old_defs) == set(new_defs) == set(unit6_defs)
+    helper_rows = []
+    for name in HELPERS:
+        a, b, c = segment(old, old_defs[name]), segment(source, new_defs[name]), segment(unit6, unit6_defs[name])
+        assert a == b == c, name
+        assert ast.dump(old_defs[name], include_attributes=False) == ast.dump(new_defs[name], include_attributes=False) == ast.dump(unit6_defs[name], include_attributes=False)
+        helper_rows.append({'name': name, 'bytes': len(b.encode()), 'sha256': sha(b.encode()), 'byteEqualNode15AndUnit6': True, 'astEqualNode15AndUnit6': True})
+    old_imports = [segment(old, n) for n in ast.parse(old).body if isinstance(n, (ast.Import, ast.ImportFrom))]
+    new_imports = [segment(source, n) for n in ast.parse(source).body if isinstance(n, (ast.Import, ast.ImportFrom))]
+    unit6_imports = [segment(unit6, n) for n in ast.parse(unit6).body if isinstance(n, (ast.Import, ast.ImportFrom))]
+    assert old_imports == new_imports == unit6_imports
+    assert string_neutral_ast(old_defs['run']) == string_neutral_ast(new_defs['run'])
+    old_strings = [n.value for n in ast.walk(old_defs['run']) if isinstance(n, ast.Constant) and isinstance(n.value, str)]
+    new_strings = [n.value for n in ast.walk(new_defs['run']) if isinstance(n, ast.Constant) and isinstance(n.value, str)]
+    assert len(old_strings) == len(new_strings)
+    run_deltas = [{'old': a, 'new': b} for a, b in zip(old_strings, new_strings) if a != b]
+    assert len(run_deltas) == 3
+    changed_defs = [name for name in new_defs if segment(source, new_defs[name]) != segment(old, old_defs[name])]
+    assert changed_defs == ['validate_spec', 'run']
+    unchanged_limits = ['MAX_RESPONSE', 'MAX_DECODED', 'MAX_AGGREGATE', 'MAX_DECODED_AGGREGATE', 'CAMPAIGN_SECONDS', 'WORK_SECONDS', 'REQUEST_SECONDS', 'ORIGIN', 'API_PREFIX', 'SAFE_HEADER_NAMES']
+    def assignments(s):
+        return {n.targets[0].id: segment(s, n) for n in ast.parse(s).body if isinstance(n, ast.Assign)
+                and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name)}
+    old_assignments, new_assignments = assignments(old), assignments(source)
+    for name in unchanged_limits:
+        assert old_assignments[name] == new_assignments[name], name
+    changed_assignments = [name for name in old_assignments if old_assignments[name] != new_assignments[name]]
+    assert set(changed_assignments) == {'PREFIX', 'REPOSITORY', 'OUTPUT', 'MAX_REQUESTS', 'ALLOWED_FILES'}
+    spec = copy.deepcopy(old_spec)
+    spec['purpose'] = 'exact-nodejs-template-local-input-custody-profile'
+    spec['collector_sha256'] = sha(source.encode())
+    spec['inputs'] = [{k: v for k, v in proposed.items() if k != 'ref'}]
+    assert set(spec['inputs'][0]) == set(old_spec['inputs'][0])
+    spec['limits']['maximum_requests'] = 1
+    spec['output_root'] = OUTPUT
+    spec['literal_template_binding'] = literal_binding
+    spec_raw = encoded(spec)
+    ledger_raw, ledger_ref = blob(BASE, 'docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json', '8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d')
+    ledger = json.loads(ledger_raw)
+    previous = ledger['previousFullCustodyBinding']
+    cumulative_raw, cumulative_ref = blob(previous['gitCommit'], previous['path'], previous['sha256'])
+    assert cumulative_ref == previous
+    cumulative = json.loads(cumulative_raw)
+    original_ref = ledger['originalSourceLedger']
+    original_raw, original_identity = blob(original_ref['gitCommit'], original_ref['path'], original_ref['sha256'])
+    assert original_identity == original_ref
+    original = json.loads(original_raw)
+    all_rows, originally_custodied = {}, set()
+    for group in original['originGroups']:
+        for row in group['literalChecksumRows']:
+            key = (group['originPackage'], row['filename'], row['declaredSHA512'])
+            assert key not in all_rows
+            all_rows[key] = row
+            if row['custody'] != 'NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE':
+                originally_custodied.add(key)
+    assert len(all_rows) == 266 and len(originally_custodied) == 76
+    prior = set(originally_custodied)
+    for delta in reversed(cumulative['savedAdditiveChainNewestFirst']):
+        keys = [(r['origin'], r['filename'], r['declaredSHA512']) for r in delta['rows']]
+        assert len(keys) == len(set(keys)) and set(keys) <= set(all_rows) and not (prior & set(keys))
+        prior.update(keys)
+    assert len(prior) == cumulative['custodiedRowsBefore'] == 148
+    result_keys = [(r['originPackage'], r['declaredFilename'], r['declaredSHA512']) for r in ledger['rows']]
+    assert len(result_keys) == len(set(result_keys)) == 53 and not (prior & set(result_keys))
+    assert set(result_keys) <= set(all_rows)
+    derived = prior | set(result_keys)
+    assert len(derived) == 201
+    selected_key = ('nodejs', 'nodejs.pc.in', TEMPLATE_SHA512)
+    assert selected_key in all_rows and selected_key not in derived
+    assert all_rows[selected_key]['custody'] == 'NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE'
+    selected_group = [g for g in original['originGroups'] if g['originPackage'] == 'nodejs']
+    assert len(selected_group) == 1
+    assert selected_group[0]['aportsCommitDeclared'] == proposed['ref']
+    assert selected_group[0]['exactRecipe']['sha256'] == 'e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf'
+    assert {r['filename']: r['declaredSHA512'] for r in selected_group[0]['literalChecksumRows']} == {r['filename']: r['declaredSHA512'] for r in universe}
+    assert all(('nodejs', r['filename'], r['expectedSHA512FromExactRecipe']) in derived for r in old_spec['inputs'])
+    accounting = {'schema': 1, 'originalLedger': original_ref, 'prior148Binding': cumulative_ref,
+                  'safe53ResultLedger': ledger_ref, 'safe53ResultIndependentReviewAndRootAcceptance': 'PENDING_AT_SOURCE_PREPARATION',
+                  'countsFromExactReferencedRecordsOnly': {'original': 76, 'beforeSafe53': 148, 'safe53Rows': 53, 'derivedAfterSafe53': 201, 'total': 266, 'derivedRemaining': 65},
+                  'selectedRow': {'origin': 'nodejs', 'filename': 'nodejs.pc.in', 'declaredSHA512': TEMPLATE_SHA512, 'originalCustody': all_rows[selected_key]['custody'], 'alreadyIn201ReferencedKeys': False},
+                  'historicalNode15AllAlreadyReferenced': True, 'sourcePreparationAddsCustodyRows': 0,
+                  'prospectiveOnlyAfterBaselineAcceptanceAndSuccessfulOneCollection': {'from': 201, 'to': 202, 'remaining': 64},
+                  'archiveHintsRemainUnchanged': 32, 'completeCorrespondingSource': False, 'productAcceptance': False, 'distributionAllowed': False,
+                  'method': 'Reused hash-bound original ledger and saved cumulative row identities; no new recipe parser, payload custody or repeated result review.'}
+    reference_bindings = {'schema': 1, 'documents': references,
+                         'originalNode15Collector': old_ref, 'originalNode15Spec': old_spec_ref, 'originalNode15Plan': old_plan_ref,
+                         'originalNode15ReferenceBinding': old_reference_ref, 'originalUnit6Collector': unit6_ref,
+                         'collectorRechecks': ['APKBUILD', 'lexical-declarations.json', 'authenticated-source.json'],
+                         'qualificationReferences': qualification_refs,
+                         'qualificationBundleCopied': False,
+                         'scope': 'Exact retained Git/source-qualification references; no network, source evaluation, archive body or runtime operation.'}
+    reuse = {'schema': 1, 'status': 'STATIC_SOURCE_BINDING_ONLY_NO_COLLECTOR_IMPORT_OR_TEST',
+             'baselineNode15': old_ref, 'baselineUnit6': unit6_ref, 'helpers': helper_rows,
+             'importsByteEqual': True, 'importsSHA256': sha(''.join(new_imports).encode()),
+             'runControlNonStringASTEqual': True, 'runChangedStringLiterals': run_deltas,
+             'validatorChange': 'Explicit structural specialization, not a claim of whole-validator literal-only parity: complete raw declaration; exact literal package declaration; fixed raw-token/name association; independent full17 checksum universe; one selected filename; explicit prior15/archive exclusions.',
+             'changedDefinitions': changed_defs, 'changedTopLevelAssignments': changed_assignments,
+             'allOtherTopLevelAssignmentsByteEqual': True, 'unchangedLimitsAndEndpoints': unchanged_limits,
+             'newCollector': identity(source.encode(), path='collect_support.py'),
+             'newSpec': identity(spec_raw, path='specification.json'),
+             'collectorExecuted': False, 'collectorImported': False, 'testsRun': False, 'capacityObserved': False}
+    scope = {'schema': 1, 'profile': 'nodejs-template', 'origin': 'nodejs', 'literalBinding': literal_binding,
+             'rawCompleteSourceDeclaration': [d['rawAssignmentOrFirstLine'] for d in lexical['declarations'] if d['name'] == 'source'][0],
+             'entireOriginalChecksumUniverse': universe, 'requestedFilename': 'nodejs.pc.in',
+             'excludedPrior15AlreadyReferenced': historical_names,
+             'excludedArchive': {'filename': 'node-v26.13.1.tar.gz', 'requestPrepared': False, 'custodyEstablishedByThisProfile': False},
+             'rawTokensNeverRequested': ['$pkgname.pc.in', 'https://nodejs.org/dist/v$pkgver/node-v$pkgver.tar.gz'],
+             'sourceEvaluationOrGenericExpansion': False,
+             'qualificationSourceMap': qualification_refs[2], 'sourceReviewForThisCollector': 'PENDING'}
+    plan = {'schema': 1, 'purpose': 'one-original-nodejs-template-source-custody-preparation', 'status': 'SOURCE_PREPARED_ACTUAL_NOT_RUN',
+            'owner': '/root/mac2_inventory', 'conversationID': 'conv-ff770f81be75451e8b0afb40f1d7e7da',
+            'sourceBase': BASE, 'sourceWorktree': str(REPO), 'prefix': PREFIX,
+            'profile': 'nodejs-template', 'origin': 'nodejs', 'fixedOrder': ['nodejs.pc.in'], 'maximumRequests': 1,
+            'source': identity(source.encode(), path='collect_support.py'), 'specification': identity(spec_raw, path='specification.json'),
+            'originalNode15Collector': old_ref, 'originalUnit6Collector': unit6_ref,
+            'closedRecipeQualification': qualification_refs[0], 'closedQualificationManifest': qualification_refs[1],
+            'literalTemplateBinding': literal_binding, 'inputs': spec['inputs'], 'limits': spec['limits'],
+            'outputRoot': OUTPUT, 'outerRoot': OUTER, 'actualOutputOrOuterCreatedOrProbed': False,
+            'originalOuter': {'gitCommit': 'e18bc0373c4f4316cf3165fa585e91613e584f52', 'path': 'docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py', 'bytes': 4117, 'sha256': 'bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e', 'preparedHere': False, 'outerSeconds': 600, 'proposedSentinelSeconds': 660, 'preserveOriginalTerminationAndEnvironment': True},
+            'proposedEnvelope': {'ownedBytes': 64 * 1024**2, 'additionalPreparationMarginBytes': 64 * 1024**2, 'totalProposedBytes': 128 * 1024**2, 'isCurrentCapacityObservation': False, 'rootCapacityAndReservationDecisionStillRequired': True},
+            'independentCollectorSourceReview': 'PENDING', 'actualDispatchAuthorization': 'NOT_PROVIDED',
+            'rootOwns': ['independent-review intake', 'final original-outer binding', 'fresh resource authorization', 'one actual dispatch', 'terminal retrieval', 'publication and archival custody'],
+            'gates': {'G0Approved': False, 'completeCorrespondingSource': False, 'licenseClearance': False, 'securityClearance': False, 'productAcceptance': False, 'distributionAllowed': False},
+            'actions': {'collectorImports': 0, 'collectorExecutions': 0, 'networkRequests': 0, 'archiveReads': 0, 'capacityOrProcessProbes': 0, 'runtimeOrBuildOrTests': 0, 'sourceOrPatchEvaluation': 0, 'newCustodyRows': 0}}
+    history = {'schema': 1, 'sourcePreparationOnly': True, 'entries': [
+        {'event': 'PRE_WRITE_DESCRIPTION_CORRECTION', 'detail': 'Initial handoff shorthand said run would be byte-equal. Complete retained Node15 source revealed three count15 completion/status strings. Corrected before source authoring to three fixed count1 strings with non-string AST equality; parent and reviewer notified.', 'collectorOrTestExecuted': False},
+        {'event': 'BOUNDED_INSTRUCTION_READ', 'detail': 'Three optional nested AGENTS.md Git paths were absent; their missing-path stderr was observed. Root AGENTS and project/team guidance were read. No source or operation failure.'},
+        {'event': 'SOURCE_ONLY_ISOLATED_WORKTREE', 'base': BASE, 'safe53WorktreeUnchanged': True, 'private48054NotUsedAsAncestor': True},
+    ], 'failuresFromThisAuthoringMethod': []}
+    readme = '''# One original Node pkg-config template source profile
+
+This is a source-only specialization of the already reviewed original Node15 / UNIT6 source-custody collector. It prepares exactly `main/nodejs/nodejs.pc.in` at aports `6bdcbceabf866c50d9253a5294be9cbe946b4288`, with the original recipe SHA512. No request or collector invocation has occurred.
+
+The validator requires the complete original source declaration and all 17 literal checksum rows. It separately binds the raw token `$pkgname.pc.in`, the literal declaration `pkgname=nodejs`, and the fixed filename `nodejs.pc.in`. This association is written as fixed source facts; no variable expansion, shell execution, dynamic filename discovery, or generic recipe evaluator is introduced. All 15 previously captured local filenames and the source archive remain excluded from this operation. Expected payload size and SHA256 remain unknown.
+
+The 18 original helpers and imports remain byte- and AST-equal to Node15 and UNIT6. The original run control differs only in three fixed completion/status strings from 15 to 1. `validate_spec` has an explicitly documented structural specialization; it is not described as a wholly literal-only diff. The request count is reduced to one. Original 20-second request, 570-second work / 30-second closeout, 600-second collector/outer, 1 MiB decoded-file, 2 MiB response, 8 MiB decoded-total, 16 MiB response-total, and 64 MiB owned-storage limits remain.
+
+The closed recipe qualification is referenced by exact hash, without duplicating its evidence bundle. This new collector still requires independent source review and root's separate original-outer/resource/once-dispatch decision. The proposed output and outer directories have not been created or probed. No new downloader, package manager, updater, runtime, or scheduler is introduced.
+
+The source ledger binding retains the 148-row accepted baseline and the safe53 result's derived 201-row set, whose independent result acceptance was pending at preparation. This source profile adds zero custody. A prospective 201-to-202 count is conditional on baseline acceptance, the one future successful collection, and exact result reconciliation. Full source/build/notice/license/security/product/distribution obligations remain open; all product gates are false.
+
+The safe53 result commit `421f6eea391d462bfc91a185c9be1880bf649412` and private raw result `48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0` remain untouched. The latter is not an ancestor of this source branch. No actual process/terminal/environment record is copied into this new source prefix.
+'''
+    files = {
+        'collect_support.py': source.encode(), 'specification.json': spec_raw, 'plan.json': encoded(plan),
+        'reference-bindings.json': encoded(reference_bindings), 'literal-template-binding.json': encoded(scope),
+        'cumulative-row-binding.json': encoded(accounting), 'original-reuse.json': encoded(reuse),
+        'collector-delta.patch': ''.join(difflib.unified_diff(old.splitlines(keepends=True), source.splitlines(keepends=True), fromfile='original-node15/collect_support.py', tofile='nodejs-template/collect_support.py')).encode(),
+        'validator-delta.patch': ''.join(difflib.unified_diff(old_validator.splitlines(keepends=True), validator.splitlines(keepends=True), fromfile='original-node15/validate_spec', tofile='nodejs-template/validate_spec')).encode(),
+        'README.md': readme.encode(), 'analysis/authoring-history.json': encoded(history),
+        'analysis/prepare-source.py.txt': pathlib.Path(__file__).read_bytes(),
+    }
+    assert all(len(data) < 256 * 1024 for data in files.values())
+    assert not git('status', '--porcelain').strip()
+    for rel, data in files.items():
+        path = destination / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    manifest = {'schema': 1, 'status': 'SOURCE_ONLY_NOT_IMPORTED_OR_EXECUTED', 'sourceBase': BASE,
+                'files': [identity(data, path=rel) for rel, data in sorted(files.items())],
+                'payloadFiles': len(files), 'payloadBytes': sum(len(data) for data in files.values()),
+                'scope': 'Only the new fixed one-template collector source/specification and static provenance; no live input custody.'}
+    (destination / 'manifest.json').write_bytes(encoded(manifest))
+    result = {'status': 'SOURCE_PREPARED_STATIC_PARITY_BOUND', 'worktree': str(REPO), 'headBeforeCommit': BASE,
+              'prefix': PREFIX, 'files': len(files) + 1, 'payloadBytes': sum(len(data) for data in files.values()),
+              'collector': identity(source.encode()), 'specification': identity(spec_raw),
+              'plan': identity(encoded(plan)), 'manifest': identity(encoded(manifest)),
+              'helpersByteAndASTEqual': len(helper_rows), 'runChangedStringLiterals': len(run_deltas),
+              'actualOperations': 0, 'newCustodyRows': 0}
+    (PREP / 'author-result.json').write_bytes(encoded(result))
+    print(json.dumps(result, sort_keys=True))
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except BaseException as error:
+        PREP.mkdir(mode=0o700, exist_ok=True)
+        name = 'author-failure-' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '.json'
+        (PREP / name).write_bytes(encoded({'schema': 1, 'type': type(error).__name__, 'message': str(error), 'collectorOrRequestOrRuntimeExecuted': False}))
+        raise

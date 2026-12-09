@@ -1,0 +1,104 @@
+{
+  "collectorRechecks": [
+    "APKBUILD",
+    "lexical-declarations.json",
+    "authenticated-source.json"
+  ],
+  "documents": [
+    {
+      "bytes": 14119,
+      "gitBlobID": "0a0f012237fa82d42fe1a08e99d62cab30355d12",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/APKBUILD",
+      "sha256": "e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf"
+    },
+    {
+      "bytes": 13618,
+      "gitBlobID": "e93fd1faa393ee7d9130cd99c2e06b7117a52987",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/lexical-declarations.json",
+      "sha256": "5efb982d32b461df1cfaa6ac371cd50099ceed829a2707f653ddba27cc00b460"
+    },
+    {
+      "bytes": 1339,
+      "gitBlobID": "db95f59eae3d23dbba93f227008c539c97003477",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/authenticated-source.json",
+      "sha256": "9ad7daabac9bc26facca1a3ad2a5f60f66f68057c438240bafcf3877be2d98d6"
+    },
+    {
+      "bytes": 700,
+      "gitBlobID": "c87018e2622a3ffe6bb6e6ba5027284d7332c571",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/request.json",
+      "sha256": "306fb2211e84e5bdd5ed10070c8703a292fabc30fec3ef304de3973cd5b20cdb"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "originalNode15Collector": {
+    "bytes": 32010,
+    "gitBlobID": "b0668608d06b884641705c991166e14afab9bba0",
+    "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+    "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/collect_support.py",
+    "sha256": "bbecafe4d07f2a91326d180224b692245ed96229b952571335d56d18b816d496"
+  },
+  "originalNode15Plan": {
+    "bytes": 13389,
+    "gitBlobID": "fbfb6c353246cfd586f650209e221a278895f2fc",
+    "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+    "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/plan.json",
+    "sha256": "5dc8fe69d6aa94cffd9a684733f24847ba3073b85d116c5bb4d42807cc9a2f61"
+  },
+  "originalNode15ReferenceBinding": {
+    "bytes": 2216,
+    "gitBlobID": "eb531fa3f9a4d884c94229d29e0c99309fcc848a",
+    "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+    "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/reference-bindings.json",
+    "sha256": "5ec663d45fa182d8ca2107c0c5764d5f889d4b5dbc5136fa0e957135bf81803b"
+  },
+  "originalNode15Spec": {
+    "bytes": 9166,
+    "gitBlobID": "4f3de83f6260fdb42c6bfb00b8fdd25488318ed8",
+    "gitCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+    "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/specification.json",
+    "sha256": "5046bdadf64ef44ca86b792343ac70011ec2758db6eb7a189a8c6b87c23cf8e7"
+  },
+  "originalUnit6Collector": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "qualificationBundleCopied": false,
+  "qualificationReferences": [
+    {
+      "bytes": 10601,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-pc-template-source-qualification-ff770f81/qualification.json",
+      "sha256": "d69a47744782da7e1db86c4e64a9469998541e6bd14bb0a91b9f77e9e1ac3c0b"
+    },
+    {
+      "bytes": 2645,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-pc-template-source-qualification-ff770f81/manifest.json",
+      "sha256": "81897fe6cd63f3d664e319c2a68b7eabbc7620af65787f0a189f4fb2bf1a207b"
+    },
+    {
+      "bytes": 12710,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-pc-template-source-qualification-ff770f81/analysis/one-name-source-map.json",
+      "sha256": "7a60a42fe38259dfce8cbac413e4080683a9f2fa878add4045740392942ddfd1"
+    },
+    {
+      "bytes": 742,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-pc-template-source-qualification-ff770f81/candidate-request.json",
+      "sha256": "1cfa2799495fd14ef7ae25624218e22637de39c13e2111b2b57c38ed95d54f08"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact retained Git/source-qualification references; no network, source evaluation, archive body or runtime operation."
+}
