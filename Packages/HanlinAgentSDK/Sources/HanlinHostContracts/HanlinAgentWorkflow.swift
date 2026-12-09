@@ -42,11 +42,12 @@ public indirect enum HanlinWorkflowValue: Codable, Hashable, Sendable {
             while let start = remaining.range(of: "${") {
                 result += remaining[..<start.lowerBound]
                 let tail = remaining[start.upperBound...]
-                guard let end = tail.firstIndex(of: "}") else { throw HanlinHostError.invalidArguments }
+                let tailScalars = tail.unicodeScalars
+                guard let end = tailScalars.firstIndex(of: "}") else { throw HanlinHostError.invalidArguments }
                 let value = try Self.lookup(String(tail[..<end]), in: root)
                 if case .string(let string) = value { result += string }
                 else { result += String(decoding: try value.canonicalJSONData(), as: UTF8.self) }
-                remaining = tail[tail.index(after: end)...]
+                remaining = tail[tailScalars.index(after: end)...]
             }
             result += remaining
             return .string(result)
