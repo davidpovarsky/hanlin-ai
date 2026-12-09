@@ -1,0 +1,92 @@
+{
+  "additionalPrivateRootRecords": [
+    {
+      "bytes": 2399,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-root-intake-ff770f81/authorization.json",
+      "sha256": "045b8a41bc59eff4e6cb32d486978f2902a351c48b72d753210bbb718342718e"
+    },
+    {
+      "bytes": 7432,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-root-intake-ff770f81/close-profile.py",
+      "sha256": "8c71d544460f927c491ead3d89bc1f031c9dc3fbe9d5d05cf60e0061c1cdee1b"
+    },
+    {
+      "bytes": 238,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-root-intake-ff770f81/closeout-preparation-history.json",
+      "sha256": "5c98c6d7aef55a9555c6e352f958f74396c560a194cedffd221d5d8a6910251e"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 1993,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/dispatch-result.json",
+      "payloadPublished": false,
+      "role": "private-original-outer-record",
+      "sha256": "ae49b27a2fa2ccad9010fc129ca1426718c231ee9f90dce6c8e1671485527430"
+    },
+    {
+      "bytes": 2461,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/sentinel-job.json",
+      "payloadPublished": false,
+      "role": "private-original-outer-record",
+      "sha256": "b69062bcff5f0d68c6863090c003e126fdeb42fcdf71a77620a8d810970336d3"
+    },
+    {
+      "bytes": 1002,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/root-closeout.json",
+      "payloadPublished": false,
+      "role": "private-original-outer-record",
+      "sha256": "37de7134fac22ef44b72f9ed7fed0b700f1b9d245ca8f7276519ca381b6a7974"
+    },
+    {
+      "bytes": 1512,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/dispatch-start.json",
+      "payloadPublished": false,
+      "role": "private-original-outer-record",
+      "sha256": "6047a15f89b22bb1709f8297bb76a4e351fa4be0be6efbd4a0ee89ec70103094"
+    },
+    {
+      "bytes": 505,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/collector.stdout",
+      "payloadPublished": false,
+      "role": "private-original-outer-record",
+      "sha256": "acefa10b5b68a3d08d54ba0d48533d92dcc85998fb7536149f18dd0127bcfa6d"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/collector.stderr",
+      "payloadPublished": false,
+      "role": "private-original-outer-record",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1541,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1/one-campaign-marker.json",
+      "payloadPublished": false,
+      "role": "private-original-campaign-marker",
+      "sha256": "35524bd351e3971cf2c03f7ffd4bf7b8a9a4f9a0f6e690a993b7f3998b5441f2"
+    }
+  ],
+  "privateCustody": {
+    "bytes": 7084,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-template-result-preparation-ff770f81/private-custody.json",
+    "payloadPublished": false,
+    "sha256": "b7c502f6b8257a887e34d7201b9714f4f8d6395316e6aeecf2fb4b37371257ae"
+  },
+  "privateMarkerCount": 1,
+  "privateReader": {
+    "bytes": 40798,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-template-result-preparation-ff770f81/retain-safe-result-r1.py",
+    "payloadPublished": false,
+    "sha256": "f290b68d1b5f3a21e264e42491e7439877ae230c03e0bb7dd00d4fcbb4c72a2b"
+  },
+  "privateValidation": {
+    "bytes": 8123,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-template-result-preparation-ff770f81/private-validation.json",
+    "payloadPublished": false,
+    "sha256": "406349ad32e359e925e13e5e6ddbf62b08f80c2565d99528b7e793f9f5b68c2a"
+  },
+  "rawOuterFileCount": 6,
+  "schema": 1,
+  "scope": "Observed process/start/argument/environment/terminal and marker fields stay private; only whitelisted projections and hash references are public."
+}
