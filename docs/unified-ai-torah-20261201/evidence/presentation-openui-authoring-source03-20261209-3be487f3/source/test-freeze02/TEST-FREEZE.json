@@ -1,0 +1,16 @@
+{
+  "status": "CANDIDATE_ONLY_DEFENSIVE_TESTS_FROZEN_BEFORE_PRODUCT_REVISION",
+  "predecessorSourceSHA256": "871475df8bc9850857ab2a8172c68cd5eb6496e5c4d79841719ca1a435bf52cd",
+  "originalTestPrefixBytes": 47058,
+  "originalTestPrefixSHA256": "972d591437316ae1f032d086f6c85650cd479851799c8e3f0bad1e7924866efb",
+  "newTestSHA256": "3f3af981b709a496a02ee9d7e598c19ec40310bce5e33f85850fe0591a787937",
+  "newTestBytes": 51582,
+  "newMethods": 4,
+  "newAuthoredScenarios": 12,
+  "oldCollisionPathExecuted": false,
+  "testExecution": "NOT_RUN",
+  "paths": [
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs"
+  ]
+}

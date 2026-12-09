@@ -1,0 +1,127 @@
+{
+  "status": "SIX_SELECTED_METHODS_PASS_ON_REVISED_SOURCE_FULL_SUITE_NOT_RUN",
+  "sourceSHA256": "93d6387902dc06e4eeca420588f6b5d8a0da5196d7de9797e7867857be81b533",
+  "testSHA256": "3f3af981b709a496a02ee9d7e598c19ec40310bce5e33f85850fe0591a787937",
+  "methodsAuthored": 35,
+  "originalMethodsPreserved": 27,
+  "predecessorMethodsPreserved": 4,
+  "newDefensiveMethods": 4,
+  "newDefensiveAuthoredScenarios": 12,
+  "currentReportedMethodsPassed": 6,
+  "currentRuns": [
+    {
+      "directory": "successor02-affected01",
+      "resultSHA256": "d904ec50bbd136638d57d1c84c0fae0d048d0151e13f0171f4e79c829832e308",
+      "stdoutSHA256": "af3113033e03296244b856fe4b4b1517813a859de7fbd594b3eab22f951005b8",
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 11.018783597042784,
+      "pid": 3702059,
+      "pgid": 3702059,
+      "completedMethods": [
+        "ScriptWidget keeps original source and its explicit ABI declaration",
+        "OpenUI native presentations preserve original source and exact profile through authoring"
+      ],
+      "reportedMethods": 2,
+      "fixtureResidue": [],
+      "observations": [
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ]
+    },
+    {
+      "directory": "successor02-generated02",
+      "resultSHA256": "304b14d75e142cdc0e47bfd8ee298a68e87ed1c05320ae17047c225257b0bd67",
+      "stdoutSHA256": "ad61f6c672ba7b845776bd456be8aac4ca29b5a07a66b885d89521e4d9ec63ba",
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 13.368558623013087,
+      "pid": 3702309,
+      "pgid": 3702309,
+      "completedMethods": [
+        "OpenUI package copies refuse generated files and directory or ancestor conflicts"
+      ],
+      "reportedMethods": 1,
+      "fixtureResidue": [],
+      "observations": [
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ]
+    },
+    {
+      "directory": "successor02-preserved03",
+      "resultSHA256": "1e584cad94134885ee036f6966e8f9c69abbf06d020d972e6423c1553942cdd5",
+      "stdoutSHA256": "f32a1419ec6337c7ff93337eeae5ef9a4d96b731f26ee1baaf4065ebf0cab7ad",
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 14.663116603041999,
+      "pid": 3702478,
+      "pgid": 3702478,
+      "completedMethods": [
+        "OpenUI package copies preserve retained sources and future authoring receipts"
+      ],
+      "reportedMethods": 1,
+      "fixtureResidue": [],
+      "observations": [
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ]
+    },
+    {
+      "directory": "successor02-resources04",
+      "resultSHA256": "a92463a52d0fdace7c3e9a663b2eeb4592972fd0ddf1abb1918157c4fec9059b",
+      "stdoutSHA256": "002cb500357889d2d0bd490d84b03339f8c3858dbc6aa08268f67b488eb51515",
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 11.264616498025134,
+      "pid": 3703100,
+      "pgid": 3703100,
+      "completedMethods": [
+        "OpenUI final resource copying cannot replace a prepared package manifest",
+        "OpenUI copies preserve identical resources and ordinary sibling names"
+      ],
+      "reportedMethods": 2,
+      "fixtureResidue": [],
+      "observations": [
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ]
+    }
+  ],
+  "predecessorManifestSHA256": "6ada80c3b8e2d5c45ebcb1f302be13603e6aebb762e8f409c43d037434616c48",
+  "predecessorStatus": "REJECTED_FOR_COPY_COLLISION",
+  "predecessorTimedOutGroupStillFailed": true,
+  "predecessorSevenCompletedMethodsNotTransferred": true,
+  "priorInvalidSchemaPathProfileMethodsUnchangedAndNotReplayed": true,
+  "oldCollisionPathExecuted": false,
+  "original120SecondBoundsPreserved": true,
+  "nativeTests": "NOT_RUN",
+  "expoMetroBuild": "NOT_RUN",
+  "installedTypeScript603Qualification": "NOT_RUN",
+  "compilerOverrideVersion": "5.9.3",
+  "nodeVersion": "24.22.0"
+}

@@ -1,0 +1,2880 @@
+{
+  "createdAt": "2026-12-09T14:29:44.979532+00:00",
+  "scope": "Exact304 tracked-input readback and known PID/PGID observations after four final original Node selections",
+  "sourceCommit": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "sourceSHA256": "93d6387902dc06e4eeca420588f6b5d8a0da5196d7de9797e7867857be81b533",
+  "testSHA256": "3f3af981b709a496a02ee9d7e598c19ec40310bce5e33f85850fe0591a787937",
+  "inputClosureRows": 304,
+  "unchangedRows": 302,
+  "changedPaths": [
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs"
+  ],
+  "files": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/PEGJS-LICENSE.txt",
+      "bytes": 1060,
+      "sha256": "e56890ff38a31e1adc0617f57c23056289dd27a9ff6263eaf6137dacd1253d9d",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "a3706aab593dce9b0c237e79cb6eb72f97df1c06",
+      "currentGitBlob": "a3706aab593dce9b0c237e79cb6eb72f97df1c06"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/package.json",
+      "bytes": 101,
+      "sha256": "00e01b16d1e612ae0dd4a4d92a2fafc1f7e52cfc952cb2b5f7e7d30356c12803",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "fe729fdb0ad42d29d60a9b783d9214c58092be99",
+      "currentGitBlob": "fe729fdb0ad42d29d60a9b783d9214c58092be99"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/child-process-bypass/server.mjs",
+      "bytes": 125,
+      "sha256": "7e1521b53b692c7d8a98b58b993c839b4ad4d0ff88671833d85bb4e2111c6d26",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "24dfdb7b0798c211685c2b64be9a293197d87080",
+      "currentGitBlob": "24dfdb7b0798c211685c2b64be9a293197d87080"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/commonjs-spawn-call/package.json",
+      "bytes": 84,
+      "sha256": "8622d224936d7b9f0cd9e0ca3871f274ee47d196e3f3322968800195ebbac52a",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "1142e16d3088348a6a5bae77e4205646697e5a69",
+      "currentGitBlob": "1142e16d3088348a6a5bae77e4205646697e5a69"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/commonjs-spawn-call/server.cjs",
+      "bytes": 89,
+      "sha256": "f1c60042da7ad7b09e38656e645554a683ee4ada24758f4460678c1e7d79dd44",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "e187728f48afc137acca63bbf931bf04304c029c",
+      "currentGitBlob": "e187728f48afc137acca63bbf931bf04304c029c"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/esm-import-only/package.json",
+      "bytes": 96,
+      "sha256": "38acff3bdeae5c7501d06d7a4689e4b375df1f1db014e3c6d6aa8e9ecc2fe6ab",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "dc0ad40f6f857c4a1873e1067bba04f776b04aca",
+      "currentGitBlob": "dc0ad40f6f857c4a1873e1067bba04f776b04aca"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/esm-import-only/server.mjs",
+      "bytes": 590,
+      "sha256": "af757b65e58926dae8f3589bb7dc0c59b02830f745ea6731676aa6ef8db42cd8",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "6eb7a3941dafa478257c96df3173632d8d0ad97c",
+      "currentGitBlob": "6eb7a3941dafa478257c96df3173632d8d0ad97c"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-call/package.json",
+      "bytes": 90,
+      "sha256": "a80e372624f66eb2b4bd96b0fdc369dc77d582c303db8d7b9e0e5b1364b97b97",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "22bf7b45cefb49d78b813c3c553b1c560b4f6b02",
+      "currentGitBlob": "22bf7b45cefb49d78b813c3c553b1c560b4f6b02"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-call/server.mjs",
+      "bytes": 87,
+      "sha256": "bf25ec65bbcc4ad87197761ef3480767a83db0e8acc4f833c7ccca4fa59b1aaf",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "941a31abd8f5be3446c36ba951d5510d8c74ffa8",
+      "currentGitBlob": "941a31abd8f5be3446c36ba951d5510d8c74ffa8"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-call/package.json",
+      "bytes": 95,
+      "sha256": "4d962a17360a513f662edb370115bee50c6aa0e67df4b66493b2ee0f4ecb0c44",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "306ba09d938370f1f5a3ce888443a5fcc3d2f4bf",
+      "currentGitBlob": "306ba09d938370f1f5a3ce888443a5fcc3d2f4bf"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-call/server.mjs",
+      "bytes": 95,
+      "sha256": "1666731ee4e9de5e6dc5fb001b0a70e74e72b023f03fb4295daf0a7651806932",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "c9c889e2e41f7ea751b7bc66021d8b16e4be7599",
+      "currentGitBlob": "c9c889e2e41f7ea751b7bc66021d8b16e4be7599"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-sync-call/package.json",
+      "bytes": 100,
+      "sha256": "d781369bc650080b31ac795cd65b0c1d3ccc4ef372fe0e2ed9f1f0ba64b904a5",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "93d0561f309f4debd0467923679edc7ea05d219b",
+      "currentGitBlob": "93d0561f309f4debd0467923679edc7ea05d219b"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-file-sync-call/server.mjs",
+      "bytes": 103,
+      "sha256": "be8004c181241556663195ccb4ec16be1945e92cadb321e7bad1e710a1fd628c",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "3e4e39660d7a413b39fa2f52cdc891187079463d",
+      "currentGitBlob": "3e4e39660d7a413b39fa2f52cdc891187079463d"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-sync-call/package.json",
+      "bytes": 95,
+      "sha256": "74df0885beac53df29c26fa8a82b2dd405a68b721425be1588e6b78d7afb6ea3",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "8165321332a05a22d511ec06ddd73393dfca022d",
+      "currentGitBlob": "8165321332a05a22d511ec06ddd73393dfca022d"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/exec-sync-call/server.mjs",
+      "bytes": 95,
+      "sha256": "d60241ae2bf053b0def9fb275a50df155e24e3018f4914fdb7c3ade25fe8f6d4",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "f26ac33c0a2a4e9e3961f5a897377bf578980072",
+      "currentGitBlob": "f26ac33c0a2a4e9e3961f5a897377bf578980072"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-call/package.json",
+      "bytes": 90,
+      "sha256": "1b3e7faeb79ae38dc7331ce3f4ca8986e192d1007b1fa0cf4b569dabde29b19c",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "0de2e744762f205f9a6e05bb172cdf64ad76389e",
+      "currentGitBlob": "0de2e744762f205f9a6e05bb172cdf64ad76389e"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-call/server.mjs",
+      "bytes": 87,
+      "sha256": "f48c749f711648c7a2e66a13f9b57ddf02bdf27c79c86bbe010bedaa14469786",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "42355b818f9474fa09ea75a51d781d9f8341552a",
+      "currentGitBlob": "42355b818f9474fa09ea75a51d781d9f8341552a"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-child-call/package.json",
+      "bytes": 96,
+      "sha256": "6899eb61afe0b952925b0d6ffad7cea93b833901650ba3236c221f01bc3eb972",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "5b8071da79271040935eaab2279cd1fdaa0b328b",
+      "currentGitBlob": "5b8071da79271040935eaab2279cd1fdaa0b328b"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/fork-child-call/server.mjs",
+      "bytes": 99,
+      "sha256": "469e6811ee4107c85e9c677ce9671cb97e27d0a09e75cde21b80c2c37cac0e2b",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "12be5cac70c11dc9062b2f1cce559daed0098a4b",
+      "currentGitBlob": "12be5cac70c11dc9062b2f1cce559daed0098a4b"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/get-builtin-call/package.json",
+      "bytes": 97,
+      "sha256": "b27d0c617678bcefe25116729f5d0159165ce46ff7d05033e77f4ca8cd76a5fe",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "1385e6cdd237a7e57f3e321a51a025caf1e280a6",
+      "currentGitBlob": "1385e6cdd237a7e57f3e321a51a025caf1e280a6"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/get-builtin-call/server.mjs",
+      "bytes": 92,
+      "sha256": "97d410354e56192ad76696be8fc87a2667f31e94427b79ea69ee85e625c735ec",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "6f751360cad4301e86d15aeae97cab011e912d46",
+      "currentGitBlob": "6f751360cad4301e86d15aeae97cab011e912d46"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/process-wrap-blocked/package.json",
+      "bytes": 122,
+      "sha256": "288bd243a5bf5ccb282441295f9b2d969185dd3196699860d90fd73147b7be29",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "460faafbf688bb72ece01f6ced9417e6c9ccd3a8",
+      "currentGitBlob": "460faafbf688bb72ece01f6ced9417e6c9ccd3a8"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/process-wrap-blocked/server.mjs",
+      "bytes": 60,
+      "sha256": "f8fa6c96fde4f2ecbf2dde0501c302fe92d126cd7e932244e9d2886e53ba658f",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "c1ed13ebef5708b4fadddcbf4228c05f7a30b9d9",
+      "currentGitBlob": "c1ed13ebef5708b4fadddcbf4228c05f7a30b9d9"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-call/package.json",
+      "bytes": 91,
+      "sha256": "6b721ece791b04f850a6e41bf441ea9829b27c1c9a81b551bef4d9adf8f87b2e",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "ca434551124ecd98d9659359c80df5126f0663f7",
+      "currentGitBlob": "ca434551124ecd98d9659359c80df5126f0663f7"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-call/server.mjs",
+      "bytes": 89,
+      "sha256": "3ad8fcd57978a902487b9cca7f9a7fed05e10e3201cf77308810e934e410a6b6",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "2a0547c5caf5aaece606615bf83d20c53556853e",
+      "currentGitBlob": "2a0547c5caf5aaece606615bf83d20c53556853e"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-sync-call/package.json",
+      "bytes": 96,
+      "sha256": "3ed20ec5e1ba9bbe45afcc79dd3637cd105e0bd50265443921ff611782410e9c",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "3ec84bdebbbead646c41067973e09cb17322f399",
+      "currentGitBlob": "3ec84bdebbbead646c41067973e09cb17322f399"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/spawn-sync-call/server.mjs",
+      "bytes": 97,
+      "sha256": "77e660683b86d631a4ec91a19933d87e88ab23a1b1af33677c95ffa0d350ac67",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "3a195277c807ef35cb5af26d6937cd26009d370e",
+      "currentGitBlob": "3a195277c807ef35cb5af26d6937cd26009d370e"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/transitive-call/module-a.mjs",
+      "bytes": 89,
+      "sha256": "3ad8fcd57978a902487b9cca7f9a7fed05e10e3201cf77308810e934e410a6b6",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "2a0547c5caf5aaece606615bf83d20c53556853e",
+      "currentGitBlob": "2a0547c5caf5aaece606615bf83d20c53556853e"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/transitive-call/package.json",
+      "bytes": 96,
+      "sha256": "073e7cfb564a0dffc4e971f41d1fa5a6c4d4dd4c2bbb4270d9d576f792df530d",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "5f94e9a67815c9985d787a39211853572884c7c8",
+      "currentGitBlob": "5f94e9a67815c9985d787a39211853572884c7c8"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/DownstreamFixtures/transitive-call/server.mjs",
+      "bytes": 52,
+      "sha256": "b475e1821d9ffa16c29e7ee7f84b42c43b97071a013c36450f32274af8ed72f1",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "bfa525f6098cf05b629474594fa727fd2ba3d708",
+      "currentGitBlob": "bfa525f6098cf05b629474594fa727fd2ba3d708"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/binding-blocked/package.json",
+      "bytes": 81,
+      "sha256": "d9558e8ef6ca0b8cf830e098e56036de5588e892031d9b82880bba8a5fee39d0",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "815d8c6243467108292684c5d89ea94bd6305be7",
+      "currentGitBlob": "815d8c6243467108292684c5d89ea94bd6305be7"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/binding-blocked/server.mjs",
+      "bytes": 31,
+      "sha256": "107ad2aec7efd4e2cda5882c8d885fe5fa47e872279b79a1f868c5e7478330fa",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "222c73d8e69bee3e23fe596b79dd45c0956f5e73",
+      "currentGitBlob": "222c73d8e69bee3e23fe596b79dd45c0956f5e73"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/cluster-blocked/package.json",
+      "bytes": 81,
+      "sha256": "520f86a8f824a1a36db10e16751e33e78873e47b71f14569ccc80f17aa9a23df",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "5b8fc7383bfcff7de96d9f6111f08492ffd89243",
+      "currentGitBlob": "5b8fc7383bfcff7de96d9f6111f08492ffd89243"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/cluster-blocked/server.mjs",
+      "bytes": 18,
+      "sha256": "734230e94ef0bdf1ea36dd6fb2cf747ee6793da6253c54156819fd4d070fd50d",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "87fbda20f8f61b60b62192cebb8c281460c9c560",
+      "currentGitBlob": "87fbda20f8f61b60b62192cebb8c281460c9c560"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/commonjs-blocked/package.json",
+      "bytes": 84,
+      "sha256": "5ee27b2f7a1afca8eabba3bc5ff0c2bc06e184e6b84c0fd48492fd9b26b36bd1",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "b5b62abb88e73678ed99acb30313ff4438315bd8",
+      "currentGitBlob": "b5b62abb88e73678ed99acb30313ff4438315bd8"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/commonjs-blocked/server.cjs",
+      "bytes": 602,
+      "sha256": "1c58d346a4326d5167252008021aaddc2f262d313cc8efda04e3d5f1b1f1a94f",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "bd55be319cd55c6d09cac4a61bcde18b5bc0d01d",
+      "currentGitBlob": "bd55be319cd55c6d09cac4a61bcde18b5bc0d01d"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/direct-blocked/package.json",
+      "bytes": 80,
+      "sha256": "ddd0b4c123f16ab60eb0f5baf91b2abed3b2acf12e22718fdc6a3621e4396f90",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "cde88b6a5ed39b4a57bee08ff9fb0ca5361bde2e",
+      "currentGitBlob": "cde88b6a5ed39b4a57bee08ff9fb0ca5361bde2e"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/direct-blocked/server.mjs",
+      "bytes": 586,
+      "sha256": "35ef18067a5ebf605ecce7716a83867e86af0d3e4e962c4e4b6140f9c82e1573",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "e985b195b492a23f8e6a1582e7a4c1c31c91a1fb",
+      "currentGitBlob": "e985b195b492a23f8e6a1582e7a4c1c31c91a1fb"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/dynamic-blocked/package.json",
+      "bytes": 81,
+      "sha256": "06ac762d77ae6b9d7b193d86101b83654f5c8e00d30b0af96050d48e0b52238c",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "89a76116d0c5b8d1519ed5e762ccc54f7440f534",
+      "currentGitBlob": "89a76116d0c5b8d1519ed5e762ccc54f7440f534"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/dynamic-blocked/server.mjs",
+      "bytes": 574,
+      "sha256": "89f6cf99c2588c96b646a27509251e65d3dbcc83162b0f0d16b5d12ef05f9002",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "ea1f03bf720fc743f2db24ecf79ddfa9f3f64c45",
+      "currentGitBlob": "ea1f03bf720fc743f2db24ecf79ddfa9f3f64c45"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/cross-spawn/index.js",
+      "bytes": 66,
+      "sha256": "19a9007ac313dbe6f7dd8aee89b30f278716000e812acdd8f7b29ae5b320d089",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "b0a78594f30519e30f97e432478821a68a42ddc4",
+      "currentGitBlob": "b0a78594f30519e30f97e432478821a68a42ddc4"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/cross-spawn/package.json",
+      "bytes": 75,
+      "sha256": "649338383b3b9be7aee4058f9a5b4aa71253ab2fbed6ceb73bd695f620f4ef7c",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "4a659ff89d6e2f530237389547e38db191ac727e",
+      "currentGitBlob": "4a659ff89d6e2f530237389547e38db191ac727e"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/client/stdio.js",
+      "bytes": 112,
+      "sha256": "3e106c01408b46e7e73871171446e6c08520cb913c0308c408d08518becb9c63",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "8e1244bd344baadf986f5ee87b8bdae77ab2910a",
+      "currentGitBlob": "8e1244bd344baadf986f5ee87b8bdae77ab2910a"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/package.json",
+      "bytes": 146,
+      "sha256": "8eb3dc9742270c91937517cecc77d55873130733c0bea30ddb89f5ef5ca27e0c",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "406a5830acb77ec1d63d9f6bc149f029c715b00f",
+      "currentGitBlob": "406a5830acb77ec1d63d9f6bc149f029c715b00f"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/server/stdio.js",
+      "bytes": 614,
+      "sha256": "0084cf7753dd64d55db54fa6f6fae0d9315e06e9dd2f3e2ab3b2085c3418140d",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "c4d18db1f2eb975b3176674868b0c54b05e19e43",
+      "currentGitBlob": "c4d18db1f2eb975b3176674868b0c54b05e19e43"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/package.json",
+      "bytes": 84,
+      "sha256": "cfc386f20c8abf2edb64079f87d35c65b03e8b8227103a9e842904d97944763a",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "f4120578e1e224ef619f5fda87434680bf7b2bbc",
+      "currentGitBlob": "f4120578e1e224ef619f5fda87434680bf7b2bbc"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/false-positive-sdk/server.mjs",
+      "bytes": 35,
+      "sha256": "e32b05eac2c5aff8741a3789ea663508ba158e32daa351edfc646792095d3ddf",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "7d13135dbe578a77ee2a98bdfd18f57349680b52",
+      "currentGitBlob": "7d13135dbe578a77ee2a98bdfd18f57349680b52"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/fetch-compatibility-probe.mjs",
+      "bytes": 4278,
+      "sha256": "35074bed12cc9b999a442d2df93b52823d2b367e2ce71fad029ae16be2c108c3",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "0bf084f5572e0f6791c8262d403f7b69c2222a93",
+      "currentGitBlob": "0bf084f5572e0f6791c8262d403f7b69c2222a93"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/get-builtin-blocked/package.json",
+      "bytes": 85,
+      "sha256": "5b865d55da12ec8172084346336a14a7c78c9b149c03ca844c0b32b281de1cfa",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "5ea9687d1fa456327ea96823b223e38b91c64ab7",
+      "currentGitBlob": "5ea9687d1fa456327ea96823b223e38b91c64ab7"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/get-builtin-blocked/server.mjs",
+      "bytes": 583,
+      "sha256": "f4aaafa9ee2a7d17a9be772e7248445e0bda288ce76f66859f23f2a89444fde0",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "4cbe0c4f7882991c7f349b98285531d41ad8464b",
+      "currentGitBlob": "4cbe0c4f7882991c7f349b98285531d41ad8464b"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/mcp-reference-lifecycle.mjs",
+      "bytes": 2463,
+      "sha256": "b9731a89cf08147c9ab88b25e517e0935b757ff970f7c808085baf8dfe9fc2f6",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "cbb47c3ddc89b20074373056a4d202f3a8f28eba",
+      "currentGitBlob": "cbb47c3ddc89b20074373056a4d202f3a8f28eba"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/reachable-native/addon.node",
+      "bytes": 24,
+      "sha256": "41b2bfdf8d25d33ec58a2a677b0a78c79c29b5030a7fbd5262a706190aa9a73d",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "b6ae1afc7bb7dd799b7a479d53dab7d2783b08e0",
+      "currentGitBlob": "b6ae1afc7bb7dd799b7a479d53dab7d2783b08e0"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/reachable-native/package.json",
+      "bytes": 84,
+      "sha256": "4bfd432e8f8aa167c2e4847c7841eb7ea70f0aea2940221abbc28b01d7b9c778",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "4db3c37ca4a63d011e17d34368960c51a66784f1",
+      "currentGitBlob": "4db3c37ca4a63d011e17d34368960c51a66784f1"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/reachable-native/server.cjs",
+      "bytes": 25,
+      "sha256": "c9f5901a33f9455a608a8cef81378caf5d4fdd155f63d9cd7e6c2ea2349f76c1",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "c05735ddc6f4fa8d32a3c24729c6e55d71843993",
+      "currentGitBlob": "c05735ddc6f4fa8d32a3c24729c6e55d71843993"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/transitive-blocked/module-a.mjs",
+      "bytes": 29,
+      "sha256": "518dbab9b57fdde73a9d8d7a450ec07dee293c0b2293026ff901a0974cbf0cec",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "9f10477f0cf3f8d66ec818b62b69f94e1ba1eba3",
+      "currentGitBlob": "9f10477f0cf3f8d66ec818b62b69f94e1ba1eba3"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/transitive-blocked/package.json",
+      "bytes": 84,
+      "sha256": "97d7d397153d509c7ddb7e48b000add70b0fecf7d3f62838b6656487b76dc924",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "faa0e8e430eb4c54f735730a54d0f704c9b3fd2e",
+      "currentGitBlob": "faa0e8e430eb4c54f735730a54d0f704c9b3fd2e"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/transitive-blocked/server.mjs",
+      "bytes": 566,
+      "sha256": "777da3779c5b19b5f52aa0d3e0377350771f11d034b0b2ee9b93da71edc88a1d",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "a183aa6cac80c8b87c1abf7cf5b1e7955ba43f47",
+      "currentGitBlob": "a183aa6cac80c8b87c1abf7cf5b1e7955ba43f47"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/typescript-selected/package.json",
+      "bytes": 84,
+      "sha256": "165f5204a88ecf18e31ac4531e57b18d49187f7b83c0d06310070a330ffc1c84",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "caf9c5bb386b6d7763c96388d2004d253d585c38",
+      "currentGitBlob": "caf9c5bb386b6d7763c96388d2004d253d585c38"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/typescript-selected/server.ts",
+      "bytes": 685,
+      "sha256": "6d6a7e2810b2448e84187b0937e7b5090c497255405811598dace1911a97d4f0",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "fc336348e7dde9902d3bb86dbfbda9ad1b52cbcf",
+      "currentGitBlob": "fc336348e7dde9902d3bb86dbfbda9ad1b52cbcf"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/package.json",
+      "bytes": 84,
+      "sha256": "056a752de536a4149bcc9f13f83c3e44452a2e7ddc5ccd8d397fbf3b46234f92",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "cf235e3e26b1f015b437a9a2bc68eed69fc6c85d",
+      "currentGitBlob": "cf235e3e26b1f015b437a9a2bc68eed69fc6c85d"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/server.mjs",
+      "bytes": 537,
+      "sha256": "7e655246f02417a2d116db324363e9aee036ebf7de04d829a2e68bcb8a0670f8",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "60b21b97d958a4c17f5b8d5ba2caa9a6459109c6",
+      "currentGitBlob": "60b21b97d958a4c17f5b8d5ba2caa9a6459109c6"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/unused/addon.node",
+      "bytes": 24,
+      "sha256": "41b2bfdf8d25d33ec58a2a677b0a78c79c29b5030a7fbd5262a706190aa9a73d",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "b6ae1afc7bb7dd799b7a479d53dab7d2783b08e0",
+      "currentGitBlob": "b6ae1afc7bb7dd799b7a479d53dab7d2783b08e0"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/Fixtures/unreachable-native/unused/binding.gyp",
+      "bytes": 15,
+      "sha256": "a758f0791313b284d4e230a4d5f162fb002bbb9c0e814277ddc24b07ace36cb2",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "822c1cd04a06b1aa7c9e3443ef09fb7ea660acdd",
+      "currentGitBlob": "822c1cd04a06b1aa7c9e3443ef09fb7ea660acdd"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/apple-type-overlays.test.mjs",
+      "bytes": 4207,
+      "sha256": "cee86207ee34add9c3232ae9688f82af44d6479eaf918dee2dbab67435c88766",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "f48db1573820738e91cb56c2ec035ff3ad7a01a1",
+      "currentGitBlob": "f48db1573820738e91cb56c2ec035ff3ad7a01a1"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/archive-resources.test.mjs",
+      "bytes": 1757,
+      "sha256": "ef0caf9c8e714e3d943f0f14845c731f3a183c782bae055d9886a2b2a62b8712",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "4e82dff44027038a0c3672bd58acc48cbbc6c961",
+      "currentGitBlob": "4e82dff44027038a0c3672bd58acc48cbbc6c961"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cablate-google-map.integration.mjs",
+      "bytes": 2328,
+      "sha256": "d9adab3a75c797ba3225b1c35f95b9bbc0f21da242f0db37fba94e16afa5bdc9",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "88677f23533cf44ace69fae4f98a5548bd79359c",
+      "currentGitBlob": "88677f23533cf44ace69fae4f98a5548bd79359c"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs",
+      "bytes": 1726,
+      "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+      "currentGitBlob": "6f2b2dad8f39416b8666280264aab8a202f008ef"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/compatibility.test.mjs",
+      "bytes": 16080,
+      "sha256": "f2abaa0927107ca4ed1761637077381967127c48ca4ae4613b83d21ab91e6cce",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "f56c606244632a79670126519b59f5d42013f6ee",
+      "currentGitBlob": "f56c606244632a79670126519b59f5d42013f6ee"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-input.test.mjs",
+      "bytes": 14443,
+      "sha256": "36da4dac42aefe9c0d08e46d8146e848ed642c12618c0fb9aad4ebad4054affb",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "cd8ae33f66b8f0b0c4aa4ebe04dc8149617a310c",
+      "currentGitBlob": "cd8ae33f66b8f0b0c4aa4ebe04dc8149617a310c"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs",
+      "bytes": 23830,
+      "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+      "currentGitBlob": "81cc8b3bfc98c4df177dfabc23cf469f732bad67"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-compatibility.test.mjs",
+      "bytes": 1048,
+      "sha256": "72b68cd74580c9bac8f48f01eb38dec4c8e1ca1541f57191dad29eae9041b7f5",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "5adfd51a628f6e29f876ef64fc527fde9babb73a",
+      "currentGitBlob": "5adfd51a628f6e29f876ef64fc527fde9babb73a"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/fetch-conformance.test.mjs",
+      "bytes": 1549,
+      "sha256": "4057560be54e16a5c1a3193852ff15534c352bdf02ba80ad1258a3c0a5ff8dfe",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "6135391c96f4de97ae79f8b12c3d037aca1a930d",
+      "currentGitBlob": "6135391c96f4de97ae79f8b12c3d037aca1a930d"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-bootstrap.test.mjs",
+      "bytes": 16549,
+      "sha256": "ca82e0de42518863b2275fd613c3fc04bb78f049989d1c0787b1ed726697e9a2",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "355e2bb0031b4147919db9bdedec5779ad0b3963",
+      "currentGitBlob": "355e2bb0031b4147919db9bdedec5779ad0b3963"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-dependency-patches.test.mjs",
+      "bytes": 4424,
+      "sha256": "404fb0ad2f3fca8597e03aaa48b6d4ffc98938ec71774806baaf2bbe3118718a",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "02f91f0c4cf6b8c6795c289b538cf00983818459",
+      "currentGitBlob": "02f91f0c4cf6b8c6795c289b538cf00983818459"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host-operations.test.mjs",
+      "bytes": 7766,
+      "sha256": "d83cacb3e3ce67dbee05d44637067f78a32ef48c991698cdd603b4842ef94f02",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "23318ad396b57f6d2733528df7ced62dfbef3c29",
+      "currentGitBlob": "23318ad396b57f6d2733528df7ced62dfbef3c29"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/host.test.mjs",
+      "bytes": 23804,
+      "sha256": "9ebc3c45ab85b11f66b3d31d6bf8fc92c40772a05b2035d3092b631f130ee42e",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "9c73a5edc778fc7c1a95fc3e9098a715e7fd9c28",
+      "currentGitBlob": "9c73a5edc778fc7c1a95fc3e9098a715e7fd9c28"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/job-terminal-publication.test.mjs",
+      "bytes": 2407,
+      "sha256": "0b01e02fa3c3792e78ed0c8e79817176c62256e732c925438ec2340ffaa25acf",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "706dd58c3923e59b8e69ce3df9e1dc16d8f56d5d",
+      "currentGitBlob": "706dd58c3923e59b8e69ce3df9e1dc16d8f56d5d"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/lifecycle.integration.mjs",
+      "bytes": 15541,
+      "sha256": "250459bbe1026aaea1ff91610c409a783525072ff8ef5c56afb67ee8fd184e77",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "880e4548885465c20934e1e5e83b4e8d2eb8c0cd",
+      "currentGitBlob": "880e4548885465c20934e1e5e83b4e8d2eb8c0cd"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-cancellation-ordering.test.mjs",
+      "bytes": 17905,
+      "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+      "currentGitBlob": "2c8e2c7d462839a04dc62346db9149c30e2609b3"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-event-stream-lifetime.test.mjs",
+      "bytes": 11584,
+      "sha256": "f1d49c40fba7fdd317b13944e6db299da77bbe6b047c3face94bc91938a67756",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "dd6fe0d78010f08e2e0e9fba8ec7f823ea64d6d7",
+      "currentGitBlob": "dd6fe0d78010f08e2e0e9fba8ec7f823ea64d6d7"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-install-lifecycle.test.mjs",
+      "bytes": 4248,
+      "sha256": "2b9b60e58bb374daaa4650c9e3907545f13dea699139b0ec0fb117200cffe2e8",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "8dd6c99c919df9e6fc67d260aaf1e400d1415c23",
+      "currentGitBlob": "8dd6c99c919df9e6fc67d260aaf1e400d1415c23"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-large-probe.test.mjs",
+      "bytes": 4881,
+      "sha256": "a3ebc3f8f39167dc48825a6c6c41bf41dcea071ffbe788d3c775828c90f50df2",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "cfb9691bc9a0485b4162dc4832beef12f695776c",
+      "currentGitBlob": "cfb9691bc9a0485b4162dc4832beef12f695776c"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-large-transport.test.mjs",
+      "bytes": 7580,
+      "sha256": "f3ea855dabb03883ae87db7a06acae4936a6be01a13e344bd1f974e762cf5b7b",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "3d6efbcb2bc35cc11f799ff712f0e45b6fdf03f7",
+      "currentGitBlob": "3d6efbcb2bc35cc11f799ff712f0e45b6fdf03f7"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-package-generations.test.mjs",
+      "bytes": 3499,
+      "sha256": "96ea36d1338f056e0bff77adef5c0bbd60cca586af5d37c3c87436eecdc341dc",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "edd9daef6870c54337e70cf99e426ae3cd93852b",
+      "currentGitBlob": "edd9daef6870c54337e70cf99e426ae3cd93852b"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-server-regression.integration.mjs",
+      "bytes": 2354,
+      "sha256": "9d206b38579703a08800ecdb62b42a4f53666224ccd5611716ab7917ffcadf0b",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "aca7c5537298ad249425d511112651acb2e62b72",
+      "currentGitBlob": "aca7c5537298ad249425d511112651acb2e62b72"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-assistant-tools.test.mjs",
+      "bytes": 17504,
+      "sha256": "b8f86abaa554036ee22b12cbd25f0b61fad536432b98d9ad583dc3bc455c9cda",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "58b839646c4da7b7745d1297d16a767bd89faa64",
+      "currentGitBlob": "58b839646c4da7b7745d1297d16a767bd89faa64"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "bytes": 51582,
+      "sha256": "3f3af981b709a496a02ee9d7e598c19ec40310bce5e33f85850fe0591a787937",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "8cacf616adee20851cf579b4099dd743632d65bd",
+      "currentGitBlob": "37430a689c531492735003265e3c32b5e5c766b8"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-component-outline.test.mjs",
+      "bytes": 11514,
+      "sha256": "40c24d0e5ca1e2f2236f8e9ec722ccfd39830a2cae6c5b18327b9ea0e0f4ad0c",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "af6a771c9ef092f68d433a18bde37596c7d21564",
+      "currentGitBlob": "af6a771c9ef092f68d433a18bde37596c7d21564"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-editor.test.mjs",
+      "bytes": 27580,
+      "sha256": "c14d3e387d9f9e35890a61acee89ac917f911610ef9752425012370697789b6f",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "2a6ee0a22de6b05dab77296a6a85c692148f7a9a",
+      "currentGitBlob": "2a6ee0a22de6b05dab77296a6a85c692148f7a9a"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-native-presentation.integration.mjs",
+      "bytes": 10354,
+      "sha256": "12000ca578a0aab96685faa544a2f70647f7b9462f18df2ea52f5b1e9d0c54b1",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "a6631a718554aa3cd85e8ca44768c584d35181c1",
+      "currentGitBlob": "a6631a718554aa3cd85e8ca44768c584d35181c1"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-sdk-resolution.test.mjs",
+      "bytes": 9062,
+      "sha256": "5feff98ed62727330f2a64abedff0d4a3af9f71d5a8b1f7c8e39396c90e7d65f",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "dc0526867889fc7a5a0e69aa526f5b00bd15cd22",
+      "currentGitBlob": "dc0526867889fc7a5a0e69aa526f5b00bd15cd22"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-bindings.test.mjs",
+      "bytes": 17424,
+      "sha256": "f12a70b217a5d219d0f89e3136ecf915e067b9b00d9401517a596ea1fe93bef1",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "8350db153556decfa002d3008b1335e460152c61",
+      "currentGitBlob": "8350db153556decfa002d3008b1335e460152c61"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-composition.test.mjs",
+      "bytes": 23543,
+      "sha256": "1a7f5f63a17e0ea222af5118e888ee8616950c98e2adba379161af659ab1e9d5",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "17d0b268f21cbd5a3cabb0d8d364e83cc32b3617",
+      "currentGitBlob": "17d0b268f21cbd5a3cabb0d8d364e83cc32b3617"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-native-values.test.mjs",
+      "bytes": 23929,
+      "sha256": "88f90be30e0f17084a8ddcabf551cae0eb7c5bad13d6db3f49538cf81eed69d6",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "e83d21a85ae567232b07d536732651d1dc5e2a18",
+      "currentGitBlob": "e83d21a85ae567232b07d536732651d1dc5e2a18"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-property-insertion.test.mjs",
+      "bytes": 19113,
+      "sha256": "8eb9f046b015329c0fb11a7e5443605028d11e5cea83e0a0a692175028c8f1f3",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "9108ca9a61d0182cc8540670cee2b1660ad93d08",
+      "currentGitBlob": "9108ca9a61d0182cc8540670cee2b1660ad93d08"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structure.test.mjs",
+      "bytes": 20955,
+      "sha256": "48a1da6add60db242f3b4bf729896a02ad2c56265b9705bebe82dd9842ab58ee",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "00fec37799276caf12fd742349ff60f37712ab9b",
+      "currentGitBlob": "00fec37799276caf12fd742349ff60f37712ab9b"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-visual-structured-values.test.mjs",
+      "bytes": 22547,
+      "sha256": "9dae5a3206d1d8bb26f2f9afe1b4df34f3215c2b42c0c9d8cd9d9f31c3541564",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "08f2c251ba3f5cfd2cf439b3564de617bfe0c850",
+      "currentGitBlob": "08f2c251ba3f5cfd2cf439b3564de617bfe0c850"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/native-commands.test.mjs",
+      "bytes": 17520,
+      "sha256": "499815fe8fefeac546c6ef2b494f064ed7e9e5d388c5ebddf374a15b3f0524cd",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "bcdcd3535f505be040a67c5b4f8302e35379d15f",
+      "currentGitBlob": "bcdcd3535f505be040a67c5b4f8302e35379d15f"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/network-diagnostics.test.mjs",
+      "bytes": 2160,
+      "sha256": "8d0c8edfc99e5ca37f75b7bcceb68f04fb0b637c2be7f1d4749ad48a3f5faba5",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "4bc9b53ec5983aa60235c4cd8e734d47dd01b009",
+      "currentGitBlob": "4bc9b53ec5983aa60235c4cd8e734d47dd01b009"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/optional-lifecycle.test.mjs",
+      "bytes": 11245,
+      "sha256": "54d1ed12d8f044fda90e1ab5a81af5f7b33d306aa6c97a29479835912353f0b7",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "a67a14b6940e8335e6106415fbd3ae876908802a",
+      "currentGitBlob": "a67a14b6940e8335e6106415fbd3ae876908802a"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/package-lifecycle.test.mjs",
+      "bytes": 16334,
+      "sha256": "c7d0fb58af6b07e61bfd235e01bdb9d11483254ed0601d4f9363b375c2e0f2f9",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "4a8d94fafd3425a969c29b570edb7edd9d44c326",
+      "currentGitBlob": "4a8d94fafd3425a969c29b570edb7edd9d44c326"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/package-validation.test.mjs",
+      "bytes": 5143,
+      "sha256": "6cfec074c956d98500c6c840f83970d2ec6ee076e1abb9024701af2dc34dc2df",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "4ae2d3c5e195cc11372081f082f3618e962ae470",
+      "currentGitBlob": "4ae2d3c5e195cc11372081f082f3618e962ae470"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/portable-shell.test.mjs",
+      "bytes": 6081,
+      "sha256": "709ad1b564b1f7a0daa87a35059d25dd8f4bd89db28bdcf4f4436a0706801b8a",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "b57202e7151606582f917cbfc3ae64fe0cbd2cdc",
+      "currentGitBlob": "b57202e7151606582f917cbfc3ae64fe0cbd2cdc"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-capabilities.test.mjs",
+      "bytes": 750,
+      "sha256": "2c8fd6849c15517c1af5eb347533a174ab76f4c2d7cd50bc6881f7a7aa51d0ae",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "4c9b462446b60a02a4f322447212e27ae9aaff40",
+      "currentGitBlob": "4c9b462446b60a02a4f322447212e27ae9aaff40"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-command-broker.test.mjs",
+      "bytes": 9794,
+      "sha256": "31d9ba300648b0c13c558d49e99956aa6f6dbde8b833327cad7501ef5778b383",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "aed9b023af051eb9404841e3bfbc7efaaf3b1589",
+      "currentGitBlob": "aed9b023af051eb9404841e3bfbc7efaaf3b1589"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime-package-target.test.mjs",
+      "bytes": 11905,
+      "sha256": "4ec582aa39ccbcb236e5b225f007b84a02127544adbc92c4a3096a349e4f64e0",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "a8c35ecc14ecb66baaeb01e6de3caad8f7649efb",
+      "currentGitBlob": "a8c35ecc14ecb66baaeb01e6de3caad8f7649efb"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/runtime.test.mjs",
+      "bytes": 9258,
+      "sha256": "cbd84f7ef1d192ec3ba171982f6597aafea72e7efa4be14f69e207b9dbfee320",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "8e742f0b2a81c9bb1c5704511c59988600a2ab9d",
+      "currentGitBlob": "8e742f0b2a81c9bb1c5704511c59988600a2ab9d"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/server-everything.integration.mjs",
+      "bytes": 3172,
+      "sha256": "9789308a914581e96608eb80b192cfc39d4af945aac8b7939dcea79d307bc022",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "9b8098f6d5fd46dd43669df0942005579930e818",
+      "currentGitBlob": "9b8098f6d5fd46dd43669df0942005579930e818"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/typescript-jobs.test.mjs",
+      "bytes": 7594,
+      "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+      "currentGitBlob": "0858df1e4af693f0801dbc53cae8c146aec20f30"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/warning-diagnostics.test.mjs",
+      "bytes": 2148,
+      "sha256": "40a6a53c243c06a01bf64b341ac535c6131b143c76fb1d598030fd0708ef28c1",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "92fe0e801683011b50c2970fcd7424d01a5811c4",
+      "currentGitBlob": "92fe0e801683011b50c2970fcd7424d01a5811c4"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/workspace-io.test.mjs",
+      "bytes": 3020,
+      "sha256": "d817d3b2d244013c900dfa2b72287bee4d577a07b4a1cb3aaddd4b681ab9f2a2",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "b28144c0217caca21d66bd3bf0862a037c233fc4",
+      "currentGitBlob": "b28144c0217caca21d66bd3bf0862a037c233fc4"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/UNICODE-LICENSE.txt",
+      "bytes": 1995,
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "56da58912807030b451a4700687d5bd02c72d6ed",
+      "currentGitBlob": "56da58912807030b451a4700687d5bd02c72d6ed"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apple-type-overlays.mjs",
+      "bytes": 4700,
+      "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "8a85c36a02f4ae6b4dec66beca7a67712b7e08bf",
+      "currentGitBlob": "8a85c36a02f4ae6b4dec66beca7a67712b7e08bf"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/apply-host-dependency-patches.mjs",
+      "bytes": 3793,
+      "sha256": "ad74dbf9ffdf23d8fe0a75905f11cf52760a0d815e601813fea9bab1aa2d5d96",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "b546b90c1c8eceb8a3cc65588632ac794c8e192d",
+      "currentGitBlob": "b546b90c1c8eceb8a3cc65588632ac794c8e192d"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/cli-preload.mjs",
+      "bytes": 772,
+      "sha256": "f1443f786a3fe2e80c735c819242c311399f666cbaf80c6d89813e2903e5a833",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "c73d0dfce3b4ab48c697e4b73104a66cb268fcad",
+      "currentGitBlob": "c73d0dfce3b4ab48c697e4b73104a66cb268fcad"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/diagnostic-worker.mjs",
+      "bytes": 288,
+      "sha256": "2b7d4ecd3651521ccef6b3860ca13ba530e03b040e627c96f1e6ec87ffb95ddc",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "d558d30cb3b7964984df3710839d93e254bb5e8b",
+      "currentGitBlob": "d558d30cb3b7964984df3710839d93e254bb5e8b"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-context.mjs",
+      "bytes": 2959,
+      "sha256": "ab9d145b80ffcae8f4e8fccd02e4c8f5db67f15dae57f5cacea49ed84424e4c7",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "711d6c642f3711cba9dda78b1b2b85b270bd639e",
+      "currentGitBlob": "711d6c642f3711cba9dda78b1b2b85b270bd639e"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-input.mjs",
+      "bytes": 3986,
+      "sha256": "127a06f12bb687736c0e28a7fd0a8f6e060325d4b518e487ed37c0bef8b5c3b0",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "d98f3a80b64696802aeaf8cdccc213ac1748b8e5",
+      "currentGitBlob": "d98f3a80b64696802aeaf8cdccc213ac1748b8e5"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-jobs.mjs",
+      "bytes": 27376,
+      "sha256": "2a0f274b8a7e63512fdd53df3f713abfa717a8e6cec8c373d96ed131d3bb98b6",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "b84392284d82610eb34132474c4227f66fb1f3cc",
+      "currentGitBlob": "b84392284d82610eb34132474c4227f66fb1f3cc"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-modules.mjs",
+      "bytes": 3438,
+      "sha256": "3a581b4f68a80b39ae013a0e345d973146533551eb1d6166e09cf970357e0252",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "98b3e5fb752aaa6c5598ed766cc50a5b551f17c7",
+      "currentGitBlob": "98b3e5fb752aaa6c5598ed766cc50a5b551f17c7"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-worker.mjs",
+      "bytes": 1284,
+      "sha256": "92e0368e0ab09270c8ab3f0a4c989b570c0f7bebb0d2a41fda35b7efb9e993f1",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "abfc752bdaa1c7576dc98a4a5953ef6006b9df6d",
+      "currentGitBlob": "abfc752bdaa1c7576dc98a4a5953ef6006b9df6d"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/fetch-compatibility.mjs",
+      "bytes": 2341,
+      "sha256": "e1c2bdbe192a2d9b3f0e0aed7141796d91a730d76ce8746015eef1e4a5fff483",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "287c3105e93e7fbf05f3d7a1c3d1967340a0ebbc",
+      "currentGitBlob": "287c3105e93e7fbf05f3d7a1c3d1967340a0ebbc"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/global-package-manager.mjs",
+      "bytes": 14165,
+      "sha256": "8a6e55845061cad50c7a8bb8ff4ec98714f83de261c51d1c8bca6d223116c010",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "a5a96a3c29442f8250c634b7b679ab4988a36808",
+      "currentGitBlob": "a5a96a3c29442f8250c634b7b679ab4988a36808"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/global-package-state.mjs",
+      "bytes": 4994,
+      "sha256": "1ec7ffe20def4025cec4d228b8432c9d9950d01ccdf5b076a3c4b92dd3a16a5c",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "f385ef9068a2483e0ce69861f1f9602d1b7d5c4c",
+      "currentGitBlob": "f385ef9068a2483e0ce69861f1f9602d1b7d5c4c"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/host-dependency-patches.json",
+      "bytes": 43725,
+      "sha256": "adff17c32c653f0e3b99db277f42718218fb1a19c03a0c158079fceee873fba8",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "980f895de5dc13d60f01b564458f89261c2efb0c",
+      "currentGitBlob": "980f895de5dc13d60f01b564458f89261c2efb0c"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/host.mjs",
+      "bytes": 45339,
+      "sha256": "a1bf74d62317fcfb96dac86dbd0b1919e0473962d431f08e08aa5f6a718c953f",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "0be3b0b7d35b1b4ce0a54f2f2747668188af3428",
+      "currentGitBlob": "0be3b0b7d35b1b4ce0a54f2f2747668188af3428"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/lifecycle-executor.mjs",
+      "bytes": 3041,
+      "sha256": "f989f12f516ab4e9ef4bc2471ba0603cc566716d746444ab5364c1f415653c92",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "ad7900a298c02fb681c16d5e17b7ed7833678214",
+      "currentGitBlob": "ad7900a298c02fb681c16d5e17b7ed7833678214"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/lifecycle-planner.mjs",
+      "bytes": 8117,
+      "sha256": "7e8937094fed66ae25fbdac8bfc3fd5a91779855a51bbe2f97517d313e137b58",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "4dcc0056c5f56ce8e7dad1ba9154117b5443052e",
+      "currentGitBlob": "4dcc0056c5f56ce8e7dad1ba9154117b5443052e"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/mcp-framing.mjs",
+      "bytes": 823,
+      "sha256": "6c558bb28dae24ea4582450a0af7067bbbb7cee9d675e6ccb047ce3140eebffb",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "2847ee2bf2baaa008085358505565e816c6619e4",
+      "currentGitBlob": "2847ee2bf2baaa008085358505565e816c6619e4"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/mcp-package-generations.mjs",
+      "bytes": 4714,
+      "sha256": "67b608d52a7bdc7dea854c50e777ab4d466517958903bcc746a13e98a132d96c",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "481f7a9e90a9d82a1fc480642a65cde1b24967eb",
+      "currentGitBlob": "481f7a9e90a9d82a1fc480642a65cde1b24967eb"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+      "bytes": 15917,
+      "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "9ae72544e35ba17a4c2b55a6112bad6cbd6d794c",
+      "currentGitBlob": "9ae72544e35ba17a4c2b55a6112bad6cbd6d794c"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "bytes": 101964,
+      "sha256": "93d6387902dc06e4eeca420588f6b5d8a0da5196d7de9797e7867857be81b533",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "3f0df731c8f03fc382dca778bd948f851cb4bc52",
+      "currentGitBlob": "f79db9e76fbbfd7b3be6fca03a5fed33b89016cc"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-component-outline.mjs",
+      "bytes": 3884,
+      "sha256": "dca8577d6714a95c56398af188f6b3f2db3e91c16a56a2aa5ad43ac8e1c64145",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "24c238c975181af1cd046f2e3ac02b03e2bf79b4",
+      "currentGitBlob": "24c238c975181af1cd046f2e3ac02b03e2bf79b4"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-bindings.mjs",
+      "bytes": 11252,
+      "sha256": "fdfa080b6bbf98ba2d8beada557ad2056fb3f77890fe818da3cac956f6cb4f2f",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "956ed61740bc0608105c3d3657a81b2cbc2e54b3",
+      "currentGitBlob": "956ed61740bc0608105c3d3657a81b2cbc2e54b3"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-composition.mjs",
+      "bytes": 27975,
+      "sha256": "93fa3c7184f71e7979846a0f7ea6d32949730b55772dd41bd7645a86555e7b6c",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "4b1ccd6432d88cbd3ab8655b0e022e3050facb57",
+      "currentGitBlob": "4b1ccd6432d88cbd3ab8655b0e022e3050facb57"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-native-values.mjs",
+      "bytes": 14657,
+      "sha256": "172e20ca0605da3251258341bf6dec3a336e1485844b6b8fba98f1824a014df8",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de",
+      "currentGitBlob": "e4d90d8d1c5aadfa24e98318e82f7e99df5ed1de"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-property-insertion.mjs",
+      "bytes": 8268,
+      "sha256": "95c90151842e265940bce99c5d6d26d0f39260dc39a24d829c30513ae75809bc",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "e8264deac69f56feb1fe78802ecadd53271adf2c",
+      "currentGitBlob": "e8264deac69f56feb1fe78802ecadd53271adf2c"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structure.mjs",
+      "bytes": 12333,
+      "sha256": "f16ae1954465c3e8289a8cdc41b8fc8287f450bd78c7fbfacb223678d4a6feb1",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "fdaf5fcbe560d5bcfe9ca6aa78aac7de870a8fe6",
+      "currentGitBlob": "fdaf5fcbe560d5bcfe9ca6aa78aac7de870a8fe6"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-visual-structured-values.mjs",
+      "bytes": 20761,
+      "sha256": "90315ba9ec72f4cd01cb38cca3841e727ca3843fba71488f05ab00277525468c",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "162c65946158f602d6319a1b76aa2c4246fde609",
+      "currentGitBlob": "162c65946158f602d6319a1b76aa2c4246fde609"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/native-commands.mjs",
+      "bytes": 7586,
+      "sha256": "352a093ac98735d06c4b03c8660f7618d04857603b6fb589a062a4441bfa0988",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "0f06d41b35690a4090bb535731076d06d631ee59",
+      "currentGitBlob": "0f06d41b35690a4090bb535731076d06d631ee59"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/network-diagnostics.mjs",
+      "bytes": 5777,
+      "sha256": "e8cda97ae01cae485138c1f9d01f246935ece9c26da3cfd5f94e09bd08c6bc26",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "7e5814d86dc3503a7fea82122031a423cb604914",
+      "currentGitBlob": "7e5814d86dc3503a7fea82122031a423cb604914"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/optional-lifecycle.mjs",
+      "bytes": 6601,
+      "sha256": "1f668656e67d4be59536fd606f7ab92ef2587d45d3f9fc1fb509eedd3a8134ba",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "1d462b042b4240a3bb297b1d7da28bd34df606a9",
+      "currentGitBlob": "1d462b042b4240a3bb297b1d7da28bd34df606a9"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-compatibility.mjs",
+      "bytes": 19815,
+      "sha256": "32424b3a6e153d655677c524e85ab6b96a1085941d7d356906cfe3dfd609cd45",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "b4082bc171960648ffae412894b25def19a66e21",
+      "currentGitBlob": "b4082bc171960648ffae412894b25def19a66e21"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-installer.mjs",
+      "bytes": 16910,
+      "sha256": "fbc7c68aafafdbc8b80a8ff70466ab0d2b780a733975d4442a887cb7a884ee05",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "ea7bba8522a0ca0f560fb784a837f61802725638",
+      "currentGitBlob": "ea7bba8522a0ca0f560fb784a837f61802725638"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-lock.json",
+      "bytes": 74848,
+      "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "ccea3044b5412094f6305cd1cb93e18116cc3224",
+      "currentGitBlob": "ccea3044b5412094f6305cd1cb93e18116cc3224"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-validation.mjs",
+      "bytes": 3515,
+      "sha256": "b95da83e38ee55603712c17fed092232c8f23a13ce7c86d3bba1c450d185560c",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "ae22f7957df90c5ad45564ee6d8777f4320414ed",
+      "currentGitBlob": "ae22f7957df90c5ad45564ee6d8777f4320414ed"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+      "bytes": 816,
+      "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+      "currentGitBlob": "37a539d83cc91716ea585fd1eb443a987c2b92b4"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/portable-shell.mjs",
+      "bytes": 5259,
+      "sha256": "2059b49ae6e86d45d8533e2a2bd66e2f9604307c73b3784f04c370f8c87b91f3",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "6e0c5d1594f37685f939202d825e2bb41d6e7323",
+      "currentGitBlob": "6e0c5d1594f37685f939202d825e2bb41d6e7323"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/runtime-capabilities.mjs",
+      "bytes": 2133,
+      "sha256": "43bd9d0fe8696a9578ec6df30b5c7e86b7f265c77013ee11f1bd28234180b2fa",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "85b052685a09778fc789fb5bcc8fd9734202b40c",
+      "currentGitBlob": "85b052685a09778fc789fb5bcc8fd9734202b40c"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/runtime-command-broker.mjs",
+      "bytes": 5880,
+      "sha256": "4e208da349560179aa791745fa415b077b5e4ea463008154b2f377833036dffc",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "7b660b174a4b961090b3ff5350e24120502872c1",
+      "currentGitBlob": "7b660b174a4b961090b3ff5350e24120502872c1"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/runtime-command-client.mjs",
+      "bytes": 3434,
+      "sha256": "621af880e349fd99b6ec888e0d8cefa0fa4b447c64d96a7216c4d8d2803d1bc7",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "3b9a31348d315ce8aaa7c540240275458ae33249",
+      "currentGitBlob": "3b9a31348d315ce8aaa7c540240275458ae33249"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/runtime-command-resolution.mjs",
+      "bytes": 2326,
+      "sha256": "827f8862daff087ab3526ff713c9014b3f87593a28b987ef072094ba2a540328",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "a11a58a6bb11658ea8153c88c870d66606286d80",
+      "currentGitBlob": "a11a58a6bb11658ea8153c88c870d66606286d80"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/runtime-dependency-overrides.json",
+      "bytes": 362,
+      "sha256": "20f62dcb9696e3c85825bf4297bff5af7527b87dd19bc290daabeea78077dea8",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "97c17033df09117077461449634aa70a3e17ac30",
+      "currentGitBlob": "97c17033df09117077461449634aa70a3e17ac30"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/runtime-probe.mjs",
+      "bytes": 14737,
+      "sha256": "8f6c140c337ea0524747450162ce8a712bc9c0142e305ad6fc3c24de2ba442b7",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "d1cb19d030253fd834d3c71663d56241588c4449",
+      "currentGitBlob": "d1cb19d030253fd834d3c71663d56241588c4449"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/server-worker.mjs",
+      "bytes": 13404,
+      "sha256": "53255b3b3d1cd77671219afa2dde6440636250804b3719e32b2d50e2add8a2d1",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "e4409eb574caf16275cf646383790a8787201a72",
+      "currentGitBlob": "e4409eb574caf16275cf646383790a8787201a72"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/typescript-compiler.mjs",
+      "bytes": 9112,
+      "sha256": "5087914fff6d01aa9c264d99c6620aa45f70cf55630261590fc696bb952b95b7",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "619e0ecdc6af3475465d83389a817e8304f10787",
+      "currentGitBlob": "619e0ecdc6af3475465d83389a817e8304f10787"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/warning-diagnostics.mjs",
+      "bytes": 585,
+      "sha256": "b2d4111e9f22f2ae9c1ef61716040646b9e1e5aa7f93d4b7fc2a16ae3fe73d08",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "40c4718d82174c2a5f3c3b9cf76bbb60dedc38da",
+      "currentGitBlob": "40c4718d82174c2a5f3c3b9cf76bbb60dedc38da"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+      "bytes": 5106,
+      "sha256": "de88661fd744b0ac27f78f0dd3afeff9b3048d693e2ba3ab61de427219c6b659",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "d247358eb3084fee21837eda447c921f5da57593",
+      "currentGitBlob": "d247358eb3084fee21837eda447c921f5da57593"
+    },
+    {
+      "path": "Scripts/MiniApps/AssistantExamples/index.json",
+      "bytes": 245,
+      "sha256": "f22ca190775eb7722dee3e1b2edcf9a9740bb6fb9084fa59cedf4c595d5c44c7",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "9e5d72969b6beb1b08da689f4493d06be15cf083",
+      "currentGitBlob": "9e5d72969b6beb1b08da689f4493d06be15cf083"
+    },
+    {
+      "path": "Scripts/MiniApps/AssistantExamples/map-places/README.md",
+      "bytes": 781,
+      "sha256": "a74468fefbd232dc21572ed1d676a1c776e468fa8175a5b8cc6b8930623ff852",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "577d01a48a29ab966c11aad7b3c73e59fc57017a",
+      "currentGitBlob": "577d01a48a29ab966c11aad7b3c73e59fc57017a"
+    },
+    {
+      "path": "Scripts/MiniApps/AssistantExamples/map-places/hanlin.authoring.json",
+      "bytes": 167,
+      "sha256": "e368e6f6428e54f9ef65be4874242700bb55915175d4d2ff0ab307c64ecad0dc",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "e68e723b959dea55198ba7042c19eb7addd77872",
+      "currentGitBlob": "e68e723b959dea55198ba7042c19eb7addd77872"
+    },
+    {
+      "path": "Scripts/MiniApps/AssistantExamples/map-places/index.ts",
+      "bytes": 323,
+      "sha256": "d6d786b16ee1aef0b59b07f48af0ef1cbafee957689fdf3c60bcd7d08d917d11",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "0cfddda3d3e4983b68b97deafed2be38002d8070",
+      "currentGitBlob": "0cfddda3d3e4983b68b97deafed2be38002d8070"
+    },
+    {
+      "path": "Scripts/MiniApps/AssistantExamples/map-places/package.json",
+      "bytes": 86,
+      "sha256": "b81c3ef348c00b861d634fe5e85a867bef3b5d9ff85ee42a826ed13106b28642",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "74c9199559af86225d5da68ac531c5211b9cc580",
+      "currentGitBlob": "74c9199559af86225d5da68ac531c5211b9cc580"
+    },
+    {
+      "path": "Scripts/MiniApps/AssistantExamples/map-places/places.ts",
+      "bytes": 1717,
+      "sha256": "f1017c8865b0579687a7fe786c0151d734869de1e8984bb1eb2e63f1ffe1bfba",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "53e066ebab74ab3873a33d64ff55018cea3d18d9",
+      "currentGitBlob": "53e066ebab74ab3873a33d64ff55018cea3d18d9"
+    },
+    {
+      "path": "Scripts/MiniApps/AssistantExamples/map-places/script.json",
+      "bytes": 2797,
+      "sha256": "abf26b0dd2388324cbc8ee44594a72e1688b859d4a0906f5eb396aeb946173a4",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "87c171c86fc2e296b24a37696f7d65f280f78c0e",
+      "currentGitBlob": "87c171c86fc2e296b24a37696f7d65f280f78c0e"
+    },
+    {
+      "path": "Scripts/MiniApps/AssistantExamples/map-places/tsconfig.json",
+      "bytes": 184,
+      "sha256": "3ca50125dceef4b99c0faf4a5c4488252b930a88c93ff77e6673c68cacba69ed",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "0f7375920c57a0bbe605a7e5cd51155189ffb035",
+      "currentGitBlob": "0f7375920c57a0bbe605a7e5cd51155189ffb035"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/App.tsx",
+      "bytes": 11839,
+      "sha256": "8e78d62bd36730c040682fb65f7a4ce4e2af230e7f6159a00b49e452a5792133",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "a2528f9812de264dfbf6c593718e57a0fb65519d",
+      "currentGitBlob": "a2528f9812de264dfbf6c593718e57a0fb65519d"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/README.md",
+      "bytes": 5377,
+      "sha256": "b6e42a59ffe62f88004263cfadd3e4b2ff7e261f78d72cc5c3a7dc6204ceeec1",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "f0845085b100b50d90dcaa22800a55e9b5c78e81",
+      "currentGitBlob": "f0845085b100b50d90dcaa22800a55e9b5c78e81"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/hanlin.authoring.json",
+      "bytes": 99,
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "d8d0098be9b8d15ae32bf468f4317db710e1f565",
+      "currentGitBlob": "d8d0098be9b8d15ae32bf468f4317db710e1f565"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/index.ts",
+      "bytes": 117,
+      "sha256": "e6ff990a5f73c39cebfecc539611b23872e530f1287c6b0d0d8447fbc9a832ee",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "3a07b1fa2536a70032db56a4772cbac9e8d3f8e4",
+      "currentGitBlob": "3a07b1fa2536a70032db56a4772cbac9e8d3f8e4"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/json-state.ts",
+      "bytes": 1433,
+      "sha256": "db90477cd3e863d2e9988f8803d9cc14603859198811b863e833aaba1f058244",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "aef509b695b50137b3331f6e390e82dd3e3e0207",
+      "currentGitBlob": "aef509b695b50137b3331f6e390e82dd3e3e0207"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/model.ts",
+      "bytes": 4378,
+      "sha256": "0cbd1af8f40ee15471f5d5565276a3c827f491bf4f665f4682c17caa8836a101",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "af25226cb619c5bb81e3ee75f4f967d49cabbbb3",
+      "currentGitBlob": "af25226cb619c5bb81e3ee75f4f967d49cabbbb3"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/package.json",
+      "bytes": 253,
+      "sha256": "66ec62751747c803e5bd55a18f7dc9e40d08e2f97a08310dea5d22c5384c34ad",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "790ba40f50074449770e178195dd1925663d8d63",
+      "currentGitBlob": "790ba40f50074449770e178195dd1925663d8d63"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/script.json",
+      "bytes": 721,
+      "sha256": "78201a5ca9024aeeffadc7e1aff5e78a2d18e675d38af6173a1f79d711167275",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "f84a214e87d81adb9b44a8a455257b6d16d1a31b",
+      "currentGitBlob": "f84a214e87d81adb9b44a8a455257b6d16d1a31b"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/storage.ts",
+      "bytes": 630,
+      "sha256": "b8be7b4fe75cfb792c51050f76aa2cf499803611d5017604ea14ac3576d49c4a",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "627b538b0dce99ae78bec2e1c6630c113a86deec",
+      "currentGitBlob": "627b538b0dce99ae78bec2e1c6630c113a86deec"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-form-quiz/tsconfig.json",
+      "bytes": 108,
+      "sha256": "30407f05006038338c54fb23cc5f8f66db470785714f8140ca59102127237881",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "ddbc9971fb932ae1b2b8a38e631d8b5aa4312586",
+      "currentGitBlob": "ddbc9971fb932ae1b2b8a38e631d8b5aa4312586"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-hello-world/App.tsx",
+      "bytes": 478,
+      "sha256": "e0ec9b33bbe972668b0be87b6f8263faff0977e5bfea7654334c7f7f68b95531",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "baa9c7fd7d0f56f329168ab12f0454433340b605",
+      "currentGitBlob": "baa9c7fd7d0f56f329168ab12f0454433340b605"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-hello-world/README.md",
+      "bytes": 831,
+      "sha256": "367e2b77ec0d06230ed8b7a3756cc5ef6bd2b4328c2405977e383f8ecc52b403",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "5cb9936cfc9b853db8ccce471a75403e6fab5945",
+      "currentGitBlob": "5cb9936cfc9b853db8ccce471a75403e6fab5945"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-hello-world/hanlin.authoring.json",
+      "bytes": 99,
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "d8d0098be9b8d15ae32bf468f4317db710e1f565",
+      "currentGitBlob": "d8d0098be9b8d15ae32bf468f4317db710e1f565"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-hello-world/index.ts",
+      "bytes": 120,
+      "sha256": "f3532a443c0193cbb6866cb1a7474d0f5055917ffdc7f5e60efe35159e544d19",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "effeb00373d4472e8c26dd3a9ccabd842b679142",
+      "currentGitBlob": "effeb00373d4472e8c26dd3a9ccabd842b679142"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-hello-world/notification-event.ts",
+      "bytes": 650,
+      "sha256": "3faaf31c55f30954b8c3a74cce95d0461bdef531269bcd7832a886be4ac390de",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "4e4d7211db7159b8d486b89a056a27493af857aa",
+      "currentGitBlob": "4e4d7211db7159b8d486b89a056a27493af857aa"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-hello-world/package.json",
+      "bytes": 223,
+      "sha256": "ce6b14d9dd58a68d245000b2d9997086754acba6b3213087e9531b59701cd9bc",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "f67c7abba3c4d314ad591579bf6d5497a14d0971",
+      "currentGitBlob": "f67c7abba3c4d314ad591579bf6d5497a14d0971"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-hello-world/script.json",
+      "bytes": 264,
+      "sha256": "308768a8274c3f58254c4f6daafa7b16a07f0c68dc519f17d3e5feae895dcafb",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "e26674cd6d987644dd34450b74a9e9f021889411",
+      "currentGitBlob": "e26674cd6d987644dd34450b74a9e9f021889411"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-hello-world/tsconfig.json",
+      "bytes": 82,
+      "sha256": "989df0a97a5ac05cb6b26df1d7f2d18896e2627da8ac72d4d35e66a60da84b19",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "9103acc6b1c856bf4d5592bb61484fa6981c668a",
+      "currentGitBlob": "9103acc6b1c856bf4d5592bb61484fa6981c668a"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/App.tsx",
+      "bytes": 12743,
+      "sha256": "8d044a915b8690de25fc83ace0bd26fa7f0cf04a40c39ddc2691e98b12cea498",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "4d307c050ff8fa06d29782383d484a73b6f830f2",
+      "currentGitBlob": "4d307c050ff8fa06d29782383d484a73b6f830f2"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/README.md",
+      "bytes": 5257,
+      "sha256": "a7cc669ec67458ad42691d3d5409dbbe12e37897ffe1081113ade8288d2fb0a2",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "2d089dbc6acd58a287b6a652f226c417c9f58caf",
+      "currentGitBlob": "2d089dbc6acd58a287b6a652f226c417c9f58caf"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/hanlin.authoring.json",
+      "bytes": 99,
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "d8d0098be9b8d15ae32bf468f4317db710e1f565",
+      "currentGitBlob": "d8d0098be9b8d15ae32bf468f4317db710e1f565"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/index.ts",
+      "bytes": 117,
+      "sha256": "e6ff990a5f73c39cebfecc539611b23872e530f1287c6b0d0d8447fbc9a832ee",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "3a07b1fa2536a70032db56a4772cbac9e8d3f8e4",
+      "currentGitBlob": "3a07b1fa2536a70032db56a4772cbac9e8d3f8e4"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/json-state.ts",
+      "bytes": 1433,
+      "sha256": "db90477cd3e863d2e9988f8803d9cc14603859198811b863e833aaba1f058244",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "aef509b695b50137b3331f6e390e82dd3e3e0207",
+      "currentGitBlob": "aef509b695b50137b3331f6e390e82dd3e3e0207"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/model.ts",
+      "bytes": 3225,
+      "sha256": "b3c37a5507cf167895c806d9b5ff45697db7c596cf3d654387fee6b2f30b0460",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "bf6da14414a27dced657fce1c630e8e13dfcc139",
+      "currentGitBlob": "bf6da14414a27dced657fce1c630e8e13dfcc139"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/package.json",
+      "bytes": 255,
+      "sha256": "c6638960d19eaac6b30c3b1e68c5f87c118b5c8743ed1af92379658a9e5d0fc1",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "bda3fe17589e6bfdafed02553b6c47951ccee9fd",
+      "currentGitBlob": "bda3fe17589e6bfdafed02553b6c47951ccee9fd"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/script.json",
+      "bytes": 742,
+      "sha256": "ff064ce9f1625b992d23fa93fb92bac845d122aa404d98da9432093a9027afab",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "d7eb1c820d550e528276efd8889bdb55e5b4d944",
+      "currentGitBlob": "d7eb1c820d550e528276efd8889bdb55e5b4d944"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/storage.ts",
+      "bytes": 640,
+      "sha256": "f960e2988a295eeeedcb7b6e88f4c24a7cded0faf4607c87f5c91d6d52e6c486",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "1eb1d9ecbd1905ab72bc436d859e44c351146d45",
+      "currentGitBlob": "1eb1d9ecbd1905ab72bc436d859e44c351146d45"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-lights-game/tsconfig.json",
+      "bytes": 108,
+      "sha256": "30407f05006038338c54fb23cc5f8f66db470785714f8140ca59102127237881",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "ddbc9971fb932ae1b2b8a38e631d8b5aa4312586",
+      "currentGitBlob": "ddbc9971fb932ae1b2b8a38e631d8b5aa4312586"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/App.tsx",
+      "bytes": 12673,
+      "sha256": "1b9c9645e7c650f46d0464dda7b0ffc770a55e9076d3afd4f2d93090805c8e64",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "7f10bea4c79b340ac04629026c2309decab84410",
+      "currentGitBlob": "7f10bea4c79b340ac04629026c2309decab84410"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/README.md",
+      "bytes": 5535,
+      "sha256": "c593df3d9c5f5dbde451823c6873fe1882b8352572c5bf6ae70adfbf81092e2c",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "e754b04db2cb9c3465d9853b549af5e01463412f",
+      "currentGitBlob": "e754b04db2cb9c3465d9853b549af5e01463412f"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/hanlin.authoring.json",
+      "bytes": 99,
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "d8d0098be9b8d15ae32bf468f4317db710e1f565",
+      "currentGitBlob": "d8d0098be9b8d15ae32bf468f4317db710e1f565"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/index.ts",
+      "bytes": 117,
+      "sha256": "e6ff990a5f73c39cebfecc539611b23872e530f1287c6b0d0d8447fbc9a832ee",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "3a07b1fa2536a70032db56a4772cbac9e8d3f8e4",
+      "currentGitBlob": "3a07b1fa2536a70032db56a4772cbac9e8d3f8e4"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/json-state.ts",
+      "bytes": 1433,
+      "sha256": "db90477cd3e863d2e9988f8803d9cc14603859198811b863e833aaba1f058244",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "aef509b695b50137b3331f6e390e82dd3e3e0207",
+      "currentGitBlob": "aef509b695b50137b3331f6e390e82dd3e3e0207"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/model.ts",
+      "bytes": 4574,
+      "sha256": "b096f6c11025c4efb4cd6549b013a719dc03a64f0381dd903c4d43b594980e13",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "d9b7c012f2538fa1c52ad41eb7799562a89a2ad6",
+      "currentGitBlob": "d9b7c012f2538fa1c52ad41eb7799562a89a2ad6"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/package.json",
+      "bytes": 257,
+      "sha256": "3ba7d6f1d3385c9f101884925920e1ff8991e6cd0a8f289fd7e46bc38321f0d5",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "a614ed7c0321a493f4e64fd233c1a1a3fa5419ac",
+      "currentGitBlob": "a614ed7c0321a493f4e64fd233c1a1a3fa5419ac"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/script.json",
+      "bytes": 748,
+      "sha256": "cb2e06e4824d1af96ea1016bbcfa8f0c7bd8cd6547b8c06a39014eac954dca4d",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "97771b419a1e6db8ba62060ce48e37fc4a654629",
+      "currentGitBlob": "97771b419a1e6db8ba62060ce48e37fc4a654629"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/storage.ts",
+      "bytes": 643,
+      "sha256": "252a4e11088596b2f7e0ded4a7d245dff4713c11171ac9736192331a5d3b37af",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "6de645bca0adf7c7d21915934152dbbfefc9cd11",
+      "currentGitBlob": "6de645bca0adf7c7d21915934152dbbfefc9cd11"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-reading-study/tsconfig.json",
+      "bytes": 108,
+      "sha256": "30407f05006038338c54fb23cc5f8f66db470785714f8140ca59102127237881",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "ddbc9971fb932ae1b2b8a38e631d8b5aa4312586",
+      "currentGitBlob": "ddbc9971fb932ae1b2b8a38e631d8b5aa4312586"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/App.tsx",
+      "bytes": 12773,
+      "sha256": "8421c6ff296ac158d73c04c9152bbe658b7439cea0fb94b020f77bf8719142ae",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "516b1b5d5fa8b466c6f58cd0f689cc1690b52d4f",
+      "currentGitBlob": "516b1b5d5fa8b466c6f58cd0f689cc1690b52d4f"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/README.md",
+      "bytes": 5190,
+      "sha256": "e31c90fe8fb5b5c29d7c5344e9e2bdae2c7398388d7c27f36eef59c4a4798da1",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "67facea1f31cb9cb4b87fc78794ef0696400e0a3",
+      "currentGitBlob": "67facea1f31cb9cb4b87fc78794ef0696400e0a3"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/hanlin.authoring.json",
+      "bytes": 99,
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "d8d0098be9b8d15ae32bf468f4317db710e1f565",
+      "currentGitBlob": "d8d0098be9b8d15ae32bf468f4317db710e1f565"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/index.ts",
+      "bytes": 117,
+      "sha256": "e6ff990a5f73c39cebfecc539611b23872e530f1287c6b0d0d8447fbc9a832ee",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "3a07b1fa2536a70032db56a4772cbac9e8d3f8e4",
+      "currentGitBlob": "3a07b1fa2536a70032db56a4772cbac9e8d3f8e4"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/json-state.ts",
+      "bytes": 1433,
+      "sha256": "db90477cd3e863d2e9988f8803d9cc14603859198811b863e833aaba1f058244",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "aef509b695b50137b3331f6e390e82dd3e3e0207",
+      "currentGitBlob": "aef509b695b50137b3331f6e390e82dd3e3e0207"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/model.ts",
+      "bytes": 2855,
+      "sha256": "f66ae11623aa9f48912cacf0ed611c842eb0261502480d0e72693af86c7e09c9",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "e171d8f2855116f1cdf912ecb648d67f5afa736e",
+      "currentGitBlob": "e171d8f2855116f1cdf912ecb648d67f5afa736e"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/package.json",
+      "bytes": 259,
+      "sha256": "955f2066e6e5fe8cf337c540d48467aa2ecc62e9f6821b5048388b75c5993a3c",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "efd740a75962e2e433f2ac65a1cfcd54b0a75038",
+      "currentGitBlob": "efd740a75962e2e433f2ac65a1cfcd54b0a75038"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/script.json",
+      "bytes": 785,
+      "sha256": "30ae6f29bfaae3894a8bd03d6e77f1519c540b6f7e743f96acb28d23dff33eb3",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "64d44ff955b52cc2f29944b128c12ee89f2c02ec",
+      "currentGitBlob": "64d44ff955b52cc2f29944b128c12ee89f2c02ec"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/storage.ts",
+      "bytes": 659,
+      "sha256": "3ce5dcb9599cd54964fa7ad761f99164021e4b8fc21a74a9aafe8a06ea9ac74d",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "d4a5a8189e17428f3eeb82435ff7dab1d4781f81",
+      "currentGitBlob": "d4a5a8189e17428f3eeb82435ff7dab1d4781f81"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/expo-study-dashboard/tsconfig.json",
+      "bytes": 108,
+      "sha256": "30407f05006038338c54fb23cc5f8f66db470785714f8140ca59102127237881",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "ddbc9971fb932ae1b2b8a38e631d8b5aa4312586",
+      "currentGitBlob": "ddbc9971fb932ae1b2b8a38e631d8b5aa4312586"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/index.json",
+      "bytes": 1682,
+      "sha256": "3ff4691e1568eeaf43d209aa3a09ac9a59324ef26d5bf4f41d396b4e0da126f7",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "3dae2ad27eff962278c4ab335ea96eab46af0bdf",
+      "currentGitBlob": "3dae2ad27eff962278c4ab335ea96eab46af0bdf"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-hello-world/README.md",
+      "bytes": 914,
+      "sha256": "aae06c1b3c963f8a6cf246ea52642d73f5e6ec237cfb19fc4737dd4072570e6a",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "4caf0838d133edb1e8401e5a65f345f759cb4fb0",
+      "currentGitBlob": "4caf0838d133edb1e8401e5a65f345f759cb4fb0"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-hello-world/hanlin.authoring.json",
+      "bytes": 107,
+      "sha256": "1bf949fb4ba1fd14481df380299652fe9b587aa5c30afdb6621fe23be6c02094",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "821a6c61937b33d0572433a36cf5505d59ff1b79",
+      "currentGitBlob": "821a6c61937b33d0572433a36cf5505d59ff1b79"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-hello-world/index.ts",
+      "bytes": 991,
+      "sha256": "bfb34d9b7ac0f50488468a5cf8200d55cefbb9d0d345d080bb652323a1df9bf6",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "c37bf5a59cd8b48092b142bdbb9ca2b099710bac",
+      "currentGitBlob": "c37bf5a59cd8b48092b142bdbb9ca2b099710bac"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-hello-world/notification-event.ts",
+      "bytes": 650,
+      "sha256": "3faaf31c55f30954b8c3a74cce95d0461bdef531269bcd7832a886be4ac390de",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "4e4d7211db7159b8d486b89a056a27493af857aa",
+      "currentGitBlob": "4e4d7211db7159b8d486b89a056a27493af857aa"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-hello-world/package.json",
+      "bytes": 225,
+      "sha256": "ab65e0e388ac19daf337b29965fd030e6196faf90cee439c786de9e1c3f49cb6",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "e6ffb7f4602a5fd21fe5f0b798beb3769d91f1af",
+      "currentGitBlob": "e6ffb7f4602a5fd21fe5f0b798beb3769d91f1af"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-hello-world/script.json",
+      "bytes": 320,
+      "sha256": "521f9d8332544a7858dca222d635cf8530e13d72cfb4e2e62d4196acc3a249cb",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "07277ede1d1ae5a9dceeb962857dd04bd3dd909b",
+      "currentGitBlob": "07277ede1d1ae5a9dceeb962857dd04bd3dd909b"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-hello-world/tsconfig.json",
+      "bytes": 67,
+      "sha256": "089155f616dd73ff0bebb1469f21fda41c51ad93c7b7db83d2745fa5e88ce0e5",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "fedc9d16175664eec9efe21e965bf873a93b1aa3",
+      "currentGitBlob": "fedc9d16175664eec9efe21e965bf873a93b1aa3"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/README.md",
+      "bytes": 5742,
+      "sha256": "520c2f36b86c2da8839a0d5d8cc7013c643752f13f882b10d54daea4ec73b826",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "c8bd3c00194e837c89d6635345c57750d3cf9874",
+      "currentGitBlob": "c8bd3c00194e837c89d6635345c57750d3cf9874"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/drawing.ts",
+      "bytes": 4027,
+      "sha256": "0d6b26a7908444c8cab5e7e2e777e3d8b134e2dbf1075c52c9dea14e79a89a52",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "c3053e2d77d87cf0448e2007d505793827f10188",
+      "currentGitBlob": "c3053e2d77d87cf0448e2007d505793827f10188"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/hanlin.authoring.json",
+      "bytes": 107,
+      "sha256": "1bf949fb4ba1fd14481df380299652fe9b587aa5c30afdb6621fe23be6c02094",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "821a6c61937b33d0572433a36cf5505d59ff1b79",
+      "currentGitBlob": "821a6c61937b33d0572433a36cf5505d59ff1b79"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/index.ts",
+      "bytes": 14377,
+      "sha256": "bb117c46ad1dc0f7aaa0e2f040a74261b589c3acc9820fb90a0f7d03dbee454f",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "47596ea2a7aa448abcfbed635d27fb34e11bf4f3",
+      "currentGitBlob": "47596ea2a7aa448abcfbed635d27fb34e11bf4f3"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/model.ts",
+      "bytes": 4998,
+      "sha256": "d0920de37b580f27bd82c07e95b5a4b5e151f265704f84663478bd866294d844",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "b3b310c12b0cfbbb9b46090b8b49dee10ec6c516",
+      "currentGitBlob": "b3b310c12b0cfbbb9b46090b8b49dee10ec6c516"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/package.json",
+      "bytes": 265,
+      "sha256": "1afd6a35ddbded83f27fa826ecc553ce6440db2d4eb5e22057f5e5a766671c06",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "6f5b015011acb6bac3497abfd3b43ce8290b3a48",
+      "currentGitBlob": "6f5b015011acb6bac3497abfd3b43ce8290b3a48"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/script.json",
+      "bytes": 799,
+      "sha256": "3a3f7653954774d3196d5267a066c5aafa4bd54fd1e9a43ba272e64ac1d5dfaa",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "34bfa06ebf55cf4e8ccad87f17f76b2b038152ad",
+      "currentGitBlob": "34bfa06ebf55cf4e8ccad87f17f76b2b038152ad"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/storage.ts",
+      "bytes": 1760,
+      "sha256": "8cb889359c0ff6dbe5a387d98e3d92d14fedae4801508b58cb1e14fae99a6a5f",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "e83a84b80ea6acf69af631df1ff86cea0420a2e4",
+      "currentGitBlob": "e83a84b80ea6acf69af631df1ff86cea0420a2e4"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/nativescript-image-drawing/tsconfig.json",
+      "bytes": 90,
+      "sha256": "9aab0800f3d148d07cbc5c48ca3e0c0843b9b920f8a7bcc2365d6af94d343191",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "32408acb7becd9449f021da2e92dab48970ea424",
+      "currentGitBlob": "32408acb7becd9449f021da2e92dab48970ea424"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-departure-budget/App.tsx",
+      "bytes": 4556,
+      "sha256": "b2cdbefb1cdfc9c392294692e0c2d4aec7f79176505f3fd4714585716920e0f6",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "9f0d31c1161579ef4c1812dec1c565c9bbd6acae",
+      "currentGitBlob": "9f0d31c1161579ef4c1812dec1c565c9bbd6acae"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-departure-budget/README.md",
+      "bytes": 636,
+      "sha256": "2e14a982ddb34ee47eeba68605d938f580c0706333d58756544037f05a32f192",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "85f502d93e32beb8366ac8a6e85253c075dc22ae",
+      "currentGitBlob": "85f502d93e32beb8366ac8a6e85253c075dc22ae"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-departure-budget/hanlin.authoring.json",
+      "bytes": 99,
+      "sha256": "23628daa17919961823da4ebc9a4166ab9e1d7a9b3ec2ff47fdc70d7b444bf94",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "d8d0098be9b8d15ae32bf468f4317db710e1f565",
+      "currentGitBlob": "d8d0098be9b8d15ae32bf468f4317db710e1f565"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-departure-budget/index.ts",
+      "bytes": 120,
+      "sha256": "f3532a443c0193cbb6866cb1a7474d0f5055917ffdc7f5e60efe35159e544d19",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "effeb00373d4472e8c26dd3a9ccabd842b679142",
+      "currentGitBlob": "effeb00373d4472e8c26dd3a9ccabd842b679142"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-departure-budget/model.ts",
+      "bytes": 809,
+      "sha256": "b1b7c165ad8bce614aaf59657750eb508ce867f2e03dedf76119cf76270e05eb",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "1141751ad540e3cf77e193e2fc86a741d84cdd7f",
+      "currentGitBlob": "1141751ad540e3cf77e193e2fc86a741d84cdd7f"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-departure-budget/package.json",
+      "bytes": 223,
+      "sha256": "eaca3101f64376e4a2f23475839757d2215fc565b8be582d5e40e0542c89734b",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "a2ccd33776cc298417bb0eb3f821ea57e90199db",
+      "currentGitBlob": "a2ccd33776cc298417bb0eb3f821ea57e90199db"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-departure-budget/script.json",
+      "bytes": 268,
+      "sha256": "fce829f1ede25e2a95377b3d270c36b974a342c61dd9d8038ae8682d26361a60",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "15dd8359a50772c68b8f4d945a93f284f1274d75",
+      "currentGitBlob": "15dd8359a50772c68b8f4d945a93f284f1274d75"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-departure-budget/tsconfig.json",
+      "bytes": 69,
+      "sha256": "48dc261d79c7417b5e10c2ab83bdce581d8be8f16b70e867789ae7b3f5c9eb59",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "93d88f0a805307f88fac7b7cadabc4a93429fecc",
+      "currentGitBlob": "93d88f0a805307f88fac7b7cadabc4a93429fecc"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-table-share/README.md",
+      "bytes": 773,
+      "sha256": "2ca21af20c04538813dc2799b29d7b2e44525cd4c92b77ce985361b509a6951f",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "a32f118aaf1118e8195cd35801a9612cae0a9bfe",
+      "currentGitBlob": "a32f118aaf1118e8195cd35801a9612cae0a9bfe"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-table-share/hanlin.authoring.json",
+      "bytes": 107,
+      "sha256": "1bf949fb4ba1fd14481df380299652fe9b587aa5c30afdb6621fe23be6c02094",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "821a6c61937b33d0572433a36cf5505d59ff1b79",
+      "currentGitBlob": "821a6c61937b33d0572433a36cf5505d59ff1b79"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-table-share/index.ts",
+      "bytes": 4782,
+      "sha256": "afbfe5116695db1f0a2641a19e474493c3559f5c9f6e470bf0b72d500c9c461c",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "610035cd98042a56dac1a90f76aa61df40098f4c",
+      "currentGitBlob": "610035cd98042a56dac1a90f76aa61df40098f4c"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-table-share/model.ts",
+      "bytes": 1491,
+      "sha256": "f9fbaa39afdd00df325ada8177d0bb8213557672a9af7c54fc98936f00d95e9e",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "1b0bbbef3efd70cf51b644c989bb31633c106447",
+      "currentGitBlob": "1b0bbbef3efd70cf51b644c989bb31633c106447"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-table-share/package.json",
+      "bytes": 212,
+      "sha256": "1341e9a334dcd928fcdee84456d6069e5476a54440395e1bf1732c271836bccb",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "3de6d69f5191c1035fa19648c1a2b692a6480991",
+      "currentGitBlob": "3de6d69f5191c1035fa19648c1a2b692a6480991"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-table-share/script.json",
+      "bytes": 306,
+      "sha256": "1cd5129c60227b1ab53e2752e27b3acc29b73d8161de9495d46b2470393653f1",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "b0c259801c32dbcf3e73246129a6b28b8f49d180",
+      "currentGitBlob": "b0c259801c32dbcf3e73246129a6b28b8f49d180"
+    },
+    {
+      "path": "Scripts/MiniApps/Examples/sdk-only-table-share/tsconfig.json",
+      "bytes": 54,
+      "sha256": "b70b632b881af38c566610fa375116ee8172fc20ed495f58b0d0261f0226ac0f",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "6d7977fbd2a73ce7986ef5bcb7b9a225faaaac17",
+      "currentGitBlob": "6d7977fbd2a73ce7986ef5bcb7b9a225faaaac17"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/Fixtures/expo-ui-58.0.29/SlotView.swift",
+      "bytes": 1220,
+      "sha256": "cdaa678a318b3a57c40305235feaa5c1a50e052179f2900a335cafced9772747",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "f6645b2990a7cfd6a8cee8aeee20e671744ff556",
+      "currentGitBlob": "f6645b2990a7cfd6a8cee8aeee20e671744ff556"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/Fixtures/scriptwidget-4da256d5/ClockHandRotationEffect.swift",
+      "bytes": 6140,
+      "sha256": "3158af2c8f4b3aed89c478f58484933b70e1235035fbcec4e2ed5b8ae2b549f8",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "75a6f1301cfed1a5a7e95c7f7cf5f704eddbd778",
+      "currentGitBlob": "75a6f1301cfed1a5a7e95c7f7cf5f704eddbd778"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/Fixtures/scriptwidget-4da256d5/ScriptWidgetElementTagStack.swift",
+      "bytes": 8493,
+      "sha256": "2214ccbb0a035d72630cb4b3825afca6ff1146bf9d9d55405a7dff3aea3996f0",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "97cb355ccd4a7acd214a3e53c8ab10f5ad6fecbb",
+      "currentGitBlob": "97cb355ccd4a7acd214a3e53c8ab10f5ad6fecbb"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/authoring-examples.test.mjs",
+      "bytes": 8683,
+      "sha256": "e40ace95a429ba0ee013f2832a00e1d0d004106a18e2f7709ecd6275726c682e",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "9c18648c2928ed4e68e6b4836eccd7630e9e9248",
+      "currentGitBlob": "9c18648c2928ed4e68e6b4836eccd7630e9e9248"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/installed-tooling.test.mjs",
+      "bytes": 10141,
+      "sha256": "76bd5330e9a052739a4001e81a8ac17219f6c794ca687356b19b8b31c5946577",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "87eac83288807355261200f4e262560535397172",
+      "currentGitBlob": "87eac83288807355261200f4e262560535397172"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/native-presentation-effects.test.mjs",
+      "bytes": 2793,
+      "sha256": "aa7af1c777817ecc0b47ac1e1f26fd047b8ca9de8e7b2c6fbe67cc7332ae37db",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "190409fe1a5392f0bda4b8734613ba21293e5d4c",
+      "currentGitBlob": "190409fe1a5392f0bda4b8734613ba21293e5d4c"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/notification-events.test.mjs",
+      "bytes": 3470,
+      "sha256": "b4c7753bbcd8ebfc757a54b9c4783bc40280125f982c48fe12e953097e853d80",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "0920e8595a83cb446c5b8eab2f0264417660adc3",
+      "currentGitBlob": "0920e8595a83cb446c5b8eab2f0264417660adc3"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/original-clock-refresh.test.mjs",
+      "bytes": 2270,
+      "sha256": "1ea3dc7128114a5ce27326ee837083da616f284bba7114e3fe11bf1bfa8ab3af",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "a2dc3dbce2992926389f2bd308b0c6cbd21d4acc",
+      "currentGitBlob": "a2dc3dbce2992926389f2bd308b0c6cbd21d4acc"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/original-tag-list-refresh.test.mjs",
+      "bytes": 3068,
+      "sha256": "abf7bf30a5e4030658a2e59045419a40e3f9ab824b2ddca090fe5853752c6ba2",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "7c3d2ff5df729638c949ea3b0a89bc96f9ee3828",
+      "currentGitBlob": "7c3d2ff5df729638c949ea3b0a89bc96f9ee3828"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-manifest.test.mjs",
+      "bytes": 14469,
+      "sha256": "441d35fa0a2307164dd2344aa3b51814f0932348e9f50dbbfec3103ad5c52696",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "ecdb4be88d62f5440f7efcffc2362b3d1e08d598",
+      "currentGitBlob": "ecdb4be88d62f5440f7efcffc2362b3d1e08d598"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "bytes": 20394,
+      "sha256": "01b4d33e8b73e3811382e0485e315f9d3bec49ce9a7ad053755d154244ba75c1",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "24fa8050268c804d7f0c023a76c5a5120b6839a8",
+      "currentGitBlob": "24fa8050268c804d7f0c023a76c5a5120b6839a8"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/sdk-archive-extraction.test.mjs",
+      "bytes": 11026,
+      "sha256": "03ba74c5a067ab210055d245b5bb46fb964804567e232a476e0cd6d64cfac47f",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "78faeedbc20cef5739682312d420f351c19e7250",
+      "currentGitBlob": "78faeedbc20cef5739682312d420f351c19e7250"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/stage-sdk.test.mjs",
+      "bytes": 11432,
+      "sha256": "b64daa4c0a11d3750c1724f220c97d455ff715012704594d0479b34e521cf176",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "bc57a939a956bad2302ab1ebef54f69841282b04",
+      "currentGitBlob": "bc57a939a956bad2302ab1ebef54f69841282b04"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/test_action_payload_capacity.py",
+      "bytes": 7488,
+      "sha256": "776d40731f13cb9f3152d4ef2ada1cd06a6ed238d58d1e2099b10bf6dd2c9ac1",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "f58d13e345bc6a9b08df337a883cd35bcc3e7d9a",
+      "currentGitBlob": "f58d13e345bc6a9b08df337a883cd35bcc3e7d9a"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/test_archive_import_policy.py",
+      "bytes": 11695,
+      "sha256": "fd9a842d4ec979d35c6572b8b1d6968e93cd701ee5ade12dda70973242ec5a77",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "9de5fd764c80a886285e3dbf28711343b9227879",
+      "currentGitBlob": "9de5fd764c80a886285e3dbf28711343b9227879"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/upstream-fetch.test.mjs",
+      "bytes": 4527,
+      "sha256": "c3890797d86d7a6e2fc0f5e77a35f7e70687996c390255e252fe54cfcdbb8fa1",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "3c072ea046f9c1253fd688308eadb8ec6a918656",
+      "currentGitBlob": "3c072ea046f9c1253fd688308eadb8ec6a918656"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+      "bytes": 9882,
+      "sha256": "2b8ab415f6343b2cdf33cf9029aa5b39f52b5a9959f6d52dd31a3fd7e3cea16e",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "561d96b99e2ee37f36bfb97f46281dcc107ed098",
+      "currentGitBlob": "561d96b99e2ee37f36bfb97f46281dcc107ed098"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/w4-dashboard-game-models.test.mjs",
+      "bytes": 9949,
+      "sha256": "239c6cbeb64f322e406316f6015f8264841b4fe0f761599964bec0b61236558d",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "c8624eb6c2d0535b2f9d3fc010d1badfb1c0ec1e",
+      "currentGitBlob": "c8624eb6c2d0535b2f9d3fc010d1badfb1c0ec1e"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/w4-demo-models.test.mjs",
+      "bytes": 9756,
+      "sha256": "c408ea2e095465a16b2fa1dfbe35f8aff680f77283dfb3e5631f3a00ae332f08",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "039956bec3912584af71473c077f308d82f5f258",
+      "currentGitBlob": "039956bec3912584af71473c077f308d82f5f258"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/w4-image-editor-model.test.mjs",
+      "bytes": 6956,
+      "sha256": "67b7553c9c59a21950808242c778b78321b968332b6ef4d3021f72a536633c9f",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "9fd68d10d39fc60702e80988d76965b25f71c5ec",
+      "currentGitBlob": "9fd68d10d39fc60702e80988d76965b25f71c5ec"
+    },
+    {
+      "path": "Scripts/MiniApps/assistant-tools.d.ts",
+      "bytes": 3013,
+      "sha256": "f374737be4a83317327a1442a56d509b7a9fc711ef26263d1fa58ee90fe45587",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "ee7fbe1032d1b25c39c278d0496ffcb36dbdb756",
+      "currentGitBlob": "ee7fbe1032d1b25c39c278d0496ffcb36dbdb756"
+    },
+    {
+      "path": "Scripts/MiniApps/assistant-tools.schema.json",
+      "bytes": 5502,
+      "sha256": "c0acc08107c2a62ab30027d1c605bd4186efdc938de547913d1f911db0b25701",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "4ef2cf89e44abc281ef6223fa9180bda11d75040",
+      "currentGitBlob": "4ef2cf89e44abc281ef6223fa9180bda11d75040"
+    },
+    {
+      "path": "Scripts/MiniApps/authoring-examples.json",
+      "bytes": 4606,
+      "sha256": "3ff3b2272bb77eb22fcc3df81063aab3994ec555b1e78562ee9e256b3cd0aa26",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "abede8e4acb0ba43aeb3b90458de78a83da24c7c",
+      "currentGitBlob": "abede8e4acb0ba43aeb3b90458de78a83da24c7c"
+    },
+    {
+      "path": "Scripts/MiniApps/check-authoring-examples.mjs",
+      "bytes": 18028,
+      "sha256": "7e64e0347f476a0134e2c3ad99b23c97b6dcee7253afa78b43d47981eadf92b6",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "840c8d456452f4b051f7bc588b1c72a05c46b61c",
+      "currentGitBlob": "840c8d456452f4b051f7bc588b1c72a05c46b61c"
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+      "bytes": 12810,
+      "sha256": "2c768de46884937c6ac6e99a0430c754be99257c32571e80c6a7210dbe049aff",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "7914cb2f31e68d130d7016b7f51c5f201c0e0556",
+      "currentGitBlob": "7914cb2f31e68d130d7016b7f51c5f201c0e0556"
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "bytes": 16532,
+      "sha256": "43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "e919666e3be5261b962c831489acf7df70b47c5b",
+      "currentGitBlob": "e919666e3be5261b962c831489acf7df70b47c5b"
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-types.mjs",
+      "bytes": 2623,
+      "sha256": "1bfd0374d0340080c9dd256126eef9b03b3f1d579a874fdd921cd87bc372ae13",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "52c840d15eeb61db4ddcaa90367c21b7cba2e641",
+      "currentGitBlob": "52c840d15eeb61db4ddcaa90367c21b7cba2e641"
+    },
+    {
+      "path": "Scripts/MiniApps/install-tooling.mjs",
+      "bytes": 10914,
+      "sha256": "6fb5f130d1a381d628ffa5042eff7ce36d48431ed7636a36c28fec20e5b79120",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "b7689a96c3760d896d547f77c2fbcbd52c692594",
+      "currentGitBlob": "b7689a96c3760d896d547f77c2fbcbd52c692594"
+    },
+    {
+      "path": "Scripts/MiniApps/miniapp.mjs",
+      "bytes": 4101,
+      "sha256": "1c256c00392c626a54ebee2abe3ededaa792c5bfa6dd9b6c5aceb89be84e5b30",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "782e44105c78e31460f0ad4a0fae6a8941568595",
+      "currentGitBlob": "782e44105c78e31460f0ad4a0fae6a8941568595"
+    },
+    {
+      "path": "Scripts/MiniApps/native-presentations.d.ts",
+      "bytes": 8757,
+      "sha256": "c9796cab2185ade8db90b46e5e7e9de59120cb58d70b4f853937ea86ad874106",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+      "currentGitBlob": "93fb15d06c84b39fbd73a98a46863b2c12dd939d"
+    },
+    {
+      "path": "Scripts/MiniApps/notification-events/index.d.ts",
+      "bytes": 1306,
+      "sha256": "1fca542efed873474b4541f09945af3db035b570c691be63982a3ddf9ae2f837",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "4f09aa01597a3730c43a32a4979d63198505737d",
+      "currentGitBlob": "4f09aa01597a3730c43a32a4979d63198505737d"
+    },
+    {
+      "path": "Scripts/MiniApps/notification-events/package.json",
+      "bytes": 134,
+      "sha256": "b6ec9ece2d15d32b029e720cd5dde983a681cba511e807cd5766862d79ef8456",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "65d82dd6fb515c15bffd1c7a3f0a6be682bf3cfd",
+      "currentGitBlob": "65d82dd6fb515c15bffd1c7a3f0a6be682bf3cfd"
+    },
+    {
+      "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+      "bytes": 31046,
+      "sha256": "2c05b6b7273e13fac12c520e3e33659c2ba67c572bc50d884e2d897911cf6987",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "fb0a196f446632c28a0bbd3a371aaa798eee72a8",
+      "currentGitBlob": "fb0a196f446632c28a0bbd3a371aaa798eee72a8"
+    },
+    {
+      "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+      "bytes": 30118,
+      "sha256": "2e2c0e7673d4d360e0b874fcc8eb50609a0dda554d37b1657bf282060bad8515",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "fa3d873abd8dd1f851e9fb198bbd9e69749db963",
+      "currentGitBlob": "fa3d873abd8dd1f851e9fb198bbd9e69749db963"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/components.d.ts",
+      "bytes": 5240,
+      "sha256": "6a58b4510a4f6ed0b4fb35ced943f25d9748bcd4d9f290af021ee4cad3263651",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595",
+      "currentGitBlob": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/host-globals.d.ts",
+      "bytes": 2528,
+      "sha256": "603148dada2fd81794f8bd2953e6da8aa3f4aaf8bed1176d50435c31b1136c7a",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "357e2a8801701cd7a9673c147c16f4b451075bed",
+      "currentGitBlob": "357e2a8801701cd7a9673c147c16f4b451075bed"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+      "bytes": 13048,
+      "sha256": "c03efaa9e68fda4e54cef6cdc056563299c46312c78b7e578dd5a0dd7fc86396",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "91f4bef37a7d66ddc1247a7a81199d97e72ef321",
+      "currentGitBlob": "91f4bef37a7d66ddc1247a7a81199d97e72ef321"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+      "bytes": 74124,
+      "sha256": "89c0bb10bc1ce51ddfa4e62cb5c7c63410f1dffb812bfd81a2ff831297789cdd",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "de0e0b12132c20e0a78833f7fe61a970b06fa1bf",
+      "currentGitBlob": "de0e0b12132c20e0a78833f7fe61a970b06fa1bf"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+      "bytes": 21535,
+      "sha256": "83de4813d9cae927d86292fa4c30ad26946c26d9078295cf5fe9368439d1e358",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "9f63e3bf73e8f787d2f541e290fdeb05e41a86db",
+      "currentGitBlob": "9f63e3bf73e8f787d2f541e290fdeb05e41a86db"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+      "bytes": 3988,
+      "sha256": "eed9da2be6229161f5781c29ee47c2535383b36bfa1c09556a67008ea073a57d",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "3b5a426176d7c9d579c7fcb69a8ce5fb58e0c3d5",
+      "currentGitBlob": "3b5a426176d7c9d579c7fcb69a8ce5fb58e0c3d5"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+      "bytes": 6854,
+      "sha256": "6f9d698a64440d307d568e2b1b857e63b06cc4868ea03ccdb44fc5efa4c44273",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "5841a4481b5d75ba3c3541ab82062b6c7dace915",
+      "currentGitBlob": "5841a4481b5d75ba3c3541ab82062b6c7dace915"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/tsconfig.json",
+      "bytes": 362,
+      "sha256": "7c3f30d1c5e0e38a5250930cc62aea4a47e1cfd9a9dbe5110f5796f0e6bf2e2b",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "8c971f725492ff7ec6f5134b3755df18abb8af27",
+      "currentGitBlob": "8c971f725492ff7ec6f5134b3755df18abb8af27"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "currentGitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/NOTICE",
+      "bytes": 592,
+      "sha256": "39d8aedeb5890cc1a1cda786d80b0133faf27f72df1158beacd1406ed275c249",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "885cae4bc3587ea750e8f15e543d2358d4306c54",
+      "currentGitBlob": "885cae4bc3587ea750e8f15e543d2358d4306c54"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/dataAPICatalog.js",
+      "bytes": 45974,
+      "sha256": "71958adac054862f6fe41100c6709bdbbdae7ed59a07f322f934ad2f73d70e88",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "79c5d104b91db1c0e4cffc3f9b6eb03a0db0a4a7",
+      "currentGitBlob": "79c5d104b91db1c0e4cffc3f9b6eb03a0db0a4a7"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/package.json",
+      "bytes": 18,
+      "sha256": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "089153bcb5adf57dc25f206a9dad3114c9cff80d",
+      "currentGitBlob": "089153bcb5adf57dc25f206a9dad3114c9cff80d"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/provenance.json",
+      "bytes": 1868,
+      "sha256": "425e5bae37920bd571a469c273c923471cb9f1cad5a945e7f28bf972fff8b0d1",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "33f2ac24d746a4fb5e68e4d8ecc7edefbff76967",
+      "currentGitBlob": "33f2ac24d746a4fb5e68e4d8ecc7edefbff76967"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/scriptWidgetAPI.js",
+      "bytes": 15914,
+      "sha256": "d021101c46f554cd9ba77a83c088295ff2523e011424982facec8d1c9462ec9e",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "7794d373aa243eab3637bc860e6a8f4abaefb6b0",
+      "currentGitBlob": "7794d373aa243eab3637bc860e6a8f4abaefb6b0"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/storageAPICatalog.js",
+      "bytes": 2067,
+      "sha256": "9b9cb5e46575b38697d56d0263fa147d50cd9bef6685f82ddd175ebe561b9f45",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "00cc0440463e0d9f88f61325a6fe7f78f0c99c58",
+      "currentGitBlob": "00cc0440463e0d9f88f61325a6fe7f78f0c99c58"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/systemAPICatalog.js",
+      "bytes": 23085,
+      "sha256": "78f83702de1766718ebfde97151a373094fe38f2e480d0b915d99e968b862c90",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "73a003e7444444f2278e4398499c1cfbf8abb0ae",
+      "currentGitBlob": "73a003e7444444f2278e4398499c1cfbf8abb0ae"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/widget-manifest.d.ts",
+      "bytes": 2052,
+      "sha256": "6d9d086bb8d8289390f5b3454b17a435aea0f148724f897c9befb62bf31d5e8f",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "8059edc4a9617fb8e4177954e66b4aac02efb3f6",
+      "currentGitBlob": "8059edc4a9617fb8e4177954e66b4aac02efb3f6"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
+      "bytes": 13230,
+      "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "31fafcc6cc8758a73bd8b9dc244672d0e8a925ae",
+      "currentGitBlob": "31fafcc6cc8758a73bd8b9dc244672d0e8a925ae"
+    },
+    {
+      "path": "Scripts/MiniApps/stage-sdk.mjs",
+      "bytes": 28382,
+      "sha256": "3bc949927e1e992e648bf993b0f0f94a252709675dc6fe3f6621cab040d8c2e3",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+      "currentGitBlob": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4"
+    },
+    {
+      "path": "Scripts/MiniApps/system-surfaces/package.json",
+      "bytes": 247,
+      "sha256": "460965f57d3689b8931f7fffa3fd491045ff2a6dbf136eefa966266b7deddada",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "64c14597d886bc9fc85bbe64e71c3aa4fa54b77b",
+      "currentGitBlob": "64c14597d886bc9fc85bbe64e71c3aa4fa54b77b"
+    },
+    {
+      "path": "Scripts/MiniApps/test-native-presentations.mjs",
+      "bytes": 12204,
+      "sha256": "ae87ca8277e7c65e61e0c91bda06062f1a5fa9e1009645acdb81328893accff7",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "1fbbfc75093fc98597990ab823543540f73468cf",
+      "currentGitBlob": "1fbbfc75093fc98597990ab823543540f73468cf"
+    },
+    {
+      "path": "Scripts/MiniApps/upstream-fetch.mjs",
+      "bytes": 2220,
+      "sha256": "762ec94347f12c2ae7cc8bf3b6f4296d5d730c6980b8689f67abf8427df59743",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "fa754ceaa8b1b310aeedbe35c5744373d72e8f9a",
+      "currentGitBlob": "fa754ceaa8b1b310aeedbe35c5744373d72e8f9a"
+    },
+    {
+      "path": "Scripts/MiniApps/upstream-resolution.json",
+      "bytes": 15092,
+      "sha256": "a2491cd97db234c8a88e9e21b34538862a76c5e28f13b17678c4e8870968e1ad",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "6a9440bd9ceb0d531da6210b08df08e53b5c7fbe",
+      "currentGitBlob": "6a9440bd9ceb0d531da6210b08df08e53b5c7fbe"
+    },
+    {
+      "path": "Scripts/MiniApps/verify-sefaria-live.mjs",
+      "bytes": 2717,
+      "sha256": "dfba32975b1cafdf226ecbcab73afdcdece4fa86979f84ab4a3a13e5b1457e1c",
+      "physicalMode": 436,
+      "gitMode": "100644",
+      "originalGitBlob": "2e5040d548fc374c364be7127b49105182bfbcd8",
+      "currentGitBlob": "2e5040d548fc374c364be7127b49105182bfbcd8"
+    }
+  ],
+  "fullReverseToPredecessorExact": true,
+  "fullReverseToOriginalExact": true,
+  "predecessorTestPrefixBytes": 47058,
+  "originalTestPrefixBytes": 38723,
+  "bothPrefixesExact": true,
+  "originalMethods": 27,
+  "predecessorNewMethods": 4,
+  "successorNewMethods": 4,
+  "authoredTotalMethods": 35,
+  "livePatchSHA256": "3e9ea943d81bebaabee4ef640b25f1d43cb865d4d854c4069ba1cf9cd2028c96",
+  "status": " M AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs\n M AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs\n",
+  "runs": [
+    {
+      "directory": "successor02-affected01",
+      "resultSHA256": "d904ec50bbd136638d57d1c84c0fae0d048d0151e13f0171f4e79c829832e308",
+      "stdoutSHA256": "af3113033e03296244b856fe4b4b1517813a859de7fbd594b3eab22f951005b8",
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 11.018783597042784,
+      "pid": 3702059,
+      "pgid": 3702059,
+      "completedMethods": [
+        "ScriptWidget keeps original source and its explicit ABI declaration",
+        "OpenUI native presentations preserve original source and exact profile through authoring"
+      ],
+      "reportedMethods": 2,
+      "fixtureResidue": [],
+      "observations": [
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ]
+    },
+    {
+      "directory": "successor02-generated02",
+      "resultSHA256": "304b14d75e142cdc0e47bfd8ee298a68e87ed1c05320ae17047c225257b0bd67",
+      "stdoutSHA256": "ad61f6c672ba7b845776bd456be8aac4ca29b5a07a66b885d89521e4d9ec63ba",
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 13.368558623013087,
+      "pid": 3702309,
+      "pgid": 3702309,
+      "completedMethods": [
+        "OpenUI package copies refuse generated files and directory or ancestor conflicts"
+      ],
+      "reportedMethods": 1,
+      "fixtureResidue": [],
+      "observations": [
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ]
+    },
+    {
+      "directory": "successor02-preserved03",
+      "resultSHA256": "1e584cad94134885ee036f6966e8f9c69abbf06d020d972e6423c1553942cdd5",
+      "stdoutSHA256": "f32a1419ec6337c7ff93337eeae5ef9a4d96b731f26ee1baaf4065ebf0cab7ad",
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 14.663116603041999,
+      "pid": 3702478,
+      "pgid": 3702478,
+      "completedMethods": [
+        "OpenUI package copies preserve retained sources and future authoring receipts"
+      ],
+      "reportedMethods": 1,
+      "fixtureResidue": [],
+      "observations": [
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ]
+    },
+    {
+      "directory": "successor02-resources04",
+      "resultSHA256": "a92463a52d0fdace7c3e9a663b2eeb4592972fd0ddf1abb1918157c4fec9059b",
+      "stdoutSHA256": "002cb500357889d2d0bd490d84b03339f8c3858dbc6aa08268f67b488eb51515",
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 11.264616498025134,
+      "pid": 3703100,
+      "pgid": 3703100,
+      "completedMethods": [
+        "OpenUI final resource copying cannot replace a prepared package manifest",
+        "OpenUI copies preserve identical resources and ordinary sibling names"
+      ],
+      "reportedMethods": 2,
+      "fixtureResidue": [],
+      "observations": [
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ]
+    }
+  ],
+  "knownScopeOnly": true,
+  "signalsSent": 0,
+  "cleanupPerformed": false,
+  "predecessorTimedOutFixtureStillPresent": true,
+  "compiler": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+    "sha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+    "observedMode": 436,
+    "observedLinks": 23,
+    "borrowedUnmodified": true
+  },
+  "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+  "nativeTests": "NOT_RUN",
+  "noSharedWCIOrMacCalls": true
+}

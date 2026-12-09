@@ -1,0 +1,104 @@
+{
+  "status": "FIVE_SELECTED_METHODS_PASS_ON_FINAL_SOURCE_FULL_SUITE_NOT_RUN",
+  "sourceSHA256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+  "testSHA256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a",
+  "methodsAuthored": 37,
+  "originalMethodsPreserved": 27,
+  "priorAddedMethodsPreserved": 8,
+  "newComparisonMethods": 2,
+  "newComparisonAuthoredScenarios": 6,
+  "currentReportedMethodsPassed": 5,
+  "currentRuns": [
+    {
+      "directory": "successor03-alias01",
+      "resultSHA256": "97b025b80c811bd95023e37bcaff93b4adafa0f6d1c0f12d39e6d9d22adb38ff",
+      "stdoutSHA256": "32384797ca6db2e7483ede4ad0bf70018ac2a6c443cc9fae67989a8512171028",
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 25.15388050104957,
+      "pid": 3716221,
+      "pgid": 3716221,
+      "completedMethods": [
+        "OpenUI protected paths use the original archive collision identity"
+      ],
+      "reportedMethods": 1,
+      "fixtureResidue": [],
+      "observations": [
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ]
+    },
+    {
+      "directory": "successor03-reference02",
+      "resultSHA256": "7cb09e6dd0a014851c7b09a3bc6a4c1be55177374508de43225a413a5296e0f3",
+      "stdoutSHA256": "d60d211f28d9149f6aeedecd9eafd6c4024ba16f67521d372ac655696e85d393",
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 41.573226138949394,
+      "pid": 3716571,
+      "pgid": 3716571,
+      "completedMethods": [
+        "OpenUI package copies preserve retained sources and future authoring receipts",
+        "OpenUI archive identity comparison preserves raw ordinary sibling paths"
+      ],
+      "reportedMethods": 2,
+      "fixtureResidue": [],
+      "observations": [
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ]
+    },
+    {
+      "directory": "successor03-positive03",
+      "resultSHA256": "fbfa7b9a4dae9ff7e8f41db845b5110b038f4cd3c58843e612c181a6a4cccd97",
+      "stdoutSHA256": "b19968ba03c5b23979ebbd651902e31fa02d00d3a8b66c3b0f4628d3928156e3",
+      "returncode": 0,
+      "timedOut": false,
+      "durationSeconds": 35.515365633997135,
+      "pid": 3718859,
+      "pgid": 3718859,
+      "completedMethods": [
+        "OpenUI native presentations preserve original source and exact profile through authoring",
+        "OpenUI copies preserve identical resources and ordinary sibling names"
+      ],
+      "reportedMethods": 2,
+      "fixtureResidue": [],
+      "observations": [
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ]
+    }
+  ],
+  "source02ManifestSHA256": "c62ea39ce0f15d007923e5178b33ea6d5bd8ff4644edcf9296aa6d109fa47cfc",
+  "source02SixPASSRemain93dOnly": true,
+  "source01ManifestSHA256": "6ada80c3b8e2d5c45ebcb1f302be13603e6aebb762e8f409c43d037434616c48",
+  "source01Status": "REJECTED_FOR_COPY_COLLISION",
+  "source01TimedOutGroupStillFailed": true,
+  "priorUnchangedSchemaPathProfileMethodsNotReplayed": true,
+  "oldCollisionOrAliasPathExecuted": false,
+  "original120SecondBoundsPreserved": true,
+  "appleFilesystemExecution": "NOT_RUN",
+  "nativeTests": "NOT_RUN",
+  "expoMetroBuild": "NOT_RUN",
+  "installedTypeScript603Qualification": "NOT_RUN",
+  "compilerOverrideVersion": "5.9.3",
+  "nodeVersion": "24.22.0"
+}

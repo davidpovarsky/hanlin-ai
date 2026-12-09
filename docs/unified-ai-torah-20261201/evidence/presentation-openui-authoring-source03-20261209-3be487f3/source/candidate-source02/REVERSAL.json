@@ -1,0 +1,57 @@
+{
+  "status": "SOURCE_ONLY_DEFENSIVE_SUCCESSOR",
+  "predecessorSHA256": "871475df8bc9850857ab2a8172c68cd5eb6496e5c4d79841719ca1a435bf52cd",
+  "sourceSHA256": "93d6387902dc06e4eeca420588f6b5d8a0da5196d7de9797e7867857be81b533",
+  "testSHA256": "3f3af981b709a496a02ee9d7e598c19ec40310bce5e33f85850fe0591a787937",
+  "productPatchSHA256": "3e9ea943d81bebaabee4ef640b25f1d43cb865d4d854c4069ba1cf9cd2028c96",
+  "successorPatchSHA256": "0609a52c88d58dbcd3dc2dd3576a16c9316a90af8509bf8eb17e5b0b5b4266a5",
+  "operations": [
+    {
+      "old": "async function copyNativePresentationSources(input, programs, stage, declaredSources = []) {\n  const sources = new Set(declaredSources);",
+      "new": "async function copyNativePresentationSources(input, programs, stage, declaredSources = [], protectedPaths = []) {\n  const sources = new Set(declaredSources);\n  const openUISources = new Set(Object.values(input.script.nativePresentations ?? {})\n    .filter(presentation => presentation?.contentType === 'openUI')\n    .map(presentation => child(input.sourceRoot, presentation.sourcePath)));\n  const mayCopyOpenUI = async (relative, bytes, target) => {\n    const conflict = () => Object.assign(\n      new Error('OpenUI presentation sources and resources must not replace generated or retained package content: ' + relative),\n      {miniAppCode: 'MINIAPP_PRESENTATION_OUTPUT_CONFLICT', filename: child(input.sourceRoot, relative)});\n    if (protectedPaths.some(owned => inside(owned, target) || inside(target, owned))) throw conflict();\n    // Check actual output ancestors as well as the leaf; an absent leaf below a\n    // link or non-directory must not be treated as an available destination.\n    for (let directory = path.dirname(target); inside(stage, directory); directory = path.dirname(directory)) {\n      try {\n        const info = await fs.lstat(directory);\n        if (!info.isDirectory() || info.isSymbolicLink()) throw conflict();\n      } catch (error) { if (error.code !== 'ENOENT') throw error; }\n      if (directory === stage) break;\n    }\n    let info;\n    try { info = await fs.lstat(target); }\n    catch (error) { if (error.code !== 'ENOENT') throw error; return true; }\n    if (!info.isFile() || info.isSymbolicLink()) throw conflict();\n    if (!(await fs.readFile(target)).equals(bytes)) throw conflict();\n    return false; // Preserve an already identical regular output without rewriting it.\n  };"
+    },
+    {
+      "old": "  for (const source of sources) {\n    const target = child(stage, path.relative(input.sourceRoot, source));\n    await fs.mkdir(path.dirname(target), {recursive: true});",
+      "new": "  for (const source of sources) {\n    const relative = path.relative(input.sourceRoot, source);\n    const target = child(stage, relative);\n    if (openUISources.has(source) && !await mayCopyOpenUI(relative, await fs.readFile(source), target)) continue;\n    await fs.mkdir(path.dirname(target), {recursive: true});"
+    },
+    {
+      "old": "  if (sources.size && input.engine === 'nativescript') await copyResources(input, stage);",
+      "new": "  if (sources.size && input.engine === 'nativescript')\n    await copyResources(input, stage, undefined, stage, openUISources.size ? mayCopyOpenUI : undefined);"
+    },
+    {
+      "old": "  await copyResources(input, destination, (name, bytes) => { hashes[name] = sha256(bytes); }, stage);\n  return hashes;",
+      "new": "  await copyResources(input, destination, (name, bytes) => { hashes[name] = sha256(bytes); }, stage);\n  return {hashes, destination};"
+    },
+    {
+      "old": "async function copyResources(input, root, didCopy, excludedRoot = root) {",
+      "new": "async function copyResources(input, root, didCopy, excludedRoot = root, willCopy) {"
+    },
+    {
+      "old": "    const bytes = await fs.readFile(actual);\n    const target = child(root, relative);\n    await fs.mkdir(path.dirname(target), {recursive: true});",
+      "new": "    const bytes = await fs.readFile(actual);\n    const target = child(root, relative);\n    if (willCopy && !await willCopy(relative, bytes, target)) return;\n    await fs.mkdir(path.dirname(target), {recursive: true});"
+    },
+    {
+      "old": "    const sourceHashes = await retainSources(input, stage, parsed, native.programs);",
+      "new": "    const {hashes: sourceHashes, destination: retainedSourceDirectory} = await retainSources(input, stage, parsed, native.programs);\n    const authoringPath = path.join(stage, 'hanlin.authoring.json');\n    const validationPath = path.join(stage, 'hanlin.validation.json');"
+    },
+    {
+      "old": "    await copyNativePresentationSources(input, native.programs, stage, native.sourceFiles);",
+      "new": "    await copyNativePresentationSources(input, native.programs, stage, native.sourceFiles,\n      [retainedSourceDirectory, authoringPath, validationPath]);"
+    },
+    {
+      "old": "    await writeJSON(path.join(stage, 'hanlin.authoring.json'), {",
+      "new": "    await writeJSON(authoringPath, {"
+    },
+    {
+      "old": "    await writeJSON(path.join(stage, 'hanlin.validation.json'), {...report, succeeded: true,",
+      "new": "    await writeJSON(validationPath, {...report, succeeded: true,"
+    }
+  ],
+  "wholeSourceReverseExact": true,
+  "oldTestPrefixExact": true,
+  "oldTests": 31,
+  "newMethods": 4,
+  "newAuthoredScenarios": 12,
+  "collisionBaselineExecution": false,
+  "nativeTests": "NOT_RUN"
+}

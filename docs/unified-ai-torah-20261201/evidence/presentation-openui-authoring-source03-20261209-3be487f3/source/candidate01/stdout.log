@@ -1,0 +1,24 @@
+✔ ScriptWidget keeps original source and its explicit ABI declaration (6155.605742ms)
+✔ the exported system-surface declaration is checked by the real TypeScript compiler (11460.041065ms)
+✔ system native presentations require keyboard and notification source declarations (3515.695478ms)
+✔ OpenUI native presentations preserve original source and exact profile through authoring (8607.6496ms)
+✔ OpenUI native declarations reject invalid profile pins and widget-only fields (49278.364073ms)
+
+Interrupted while running:
+
+⚠ /mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs (AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs:1:1)
+✖ /mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs (119828.669882ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 1
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119847.003763
+
+✖ failing tests:
+
+test at AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs:1:1
+✖ /mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs (119828.669882ms)
+  'Promise resolution is still pending but the event loop has already resolved'

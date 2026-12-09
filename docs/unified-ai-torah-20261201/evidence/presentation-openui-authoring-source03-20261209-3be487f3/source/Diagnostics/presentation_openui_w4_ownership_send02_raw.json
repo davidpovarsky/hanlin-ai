@@ -1,0 +1,15 @@
+{
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ecea7469c6674ba190da87cce58e61fb/script.py"
+  ],
+  "cwd": null,
+  "duration": 0.21,
+  "interpreter": "python3",
+  "ok": true,
+  "output": "{\"argv\": [\"/usr/bin/python3\", \"/opt/project-heartbeat/agent_inbox.py\", \"send\", \"--agent\", \"agent-ba2fd4f17e2148db9585aa5634288be4\", \"--to\", \"agent-9c19f2bbacf14d8287c58455fe2947e9\", \"--project\", \"iTorahShortcutsKit\", \"--kind\", \"update\", \"--subject\", \"W4 ownership: original OpenUI native-presentation authoring validator\", \"--body\", \"Root authorizes a narrow isolated GCP fix at c45647429f16ad77da8a307c3bd3cd4af4678040, only AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs and its original Tests/miniapp-authoring.test.mjs. Public OpenUIPresentationDefinition and native package preparation support contentType=openUI, but original Node validator unconditionally requires Expo/ScriptWidget engine+sourceFormat and rejects it. I am reading original native validation/copy semantics before a baseline and focused fix. No renderer/runtime/Share/type-generator edits or Mac work. Please report any active writer on these two paths; Share confirms no overlap. Existing W4 contracts remain authoritative.\", \"--ref\", \"1221078484607767\"], \"returncode\": 2, \"stdout\": \"\", \"stderr\": \"{\\\"ok\\\": false, \\\"error\\\": \\\"target must be all or agent:/conversation:/project:/host:\\\"}\\n\"}",
+  "returncode": 0,
+  "sudo": true
+}

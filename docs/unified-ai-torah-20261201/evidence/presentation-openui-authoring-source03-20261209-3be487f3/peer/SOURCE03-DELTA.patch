@@ -1,0 +1,15 @@
+--- source02/AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs
++++ source03/AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs
+@@ -537,7 +537,11 @@
+     const conflict = () => Object.assign(
+       new Error('OpenUI presentation sources and resources must not replace generated or retained package content: ' + relative),
+       {miniAppCode: 'MINIAPP_PRESENTATION_OUTPUT_CONFLICT', filename: child(input.sourceRoot, relative)});
+-    if (protectedPaths.some(owned => inside(owned, target) || inside(target, owned))) throw conflict();
++    // Match the original archive collision policy for comparison only; do not
++    // change filesystem paths or the caller's raw source/profile/result keys.
++    const pathKey = value => value.normalize('NFC').toLowerCase();
++    const targetKey = pathKey(target);
++    if (protectedPaths.some(owned => inside(pathKey(owned), targetKey) || inside(targetKey, pathKey(owned)))) throw conflict();
+     // Check actual output ancestors as well as the leaf; an absent leaf below a
+     // link or non-directory must not be treated as an available destination.
+     for (let directory = path.dirname(target); inside(stage, directory); directory = path.dirname(directory)) {

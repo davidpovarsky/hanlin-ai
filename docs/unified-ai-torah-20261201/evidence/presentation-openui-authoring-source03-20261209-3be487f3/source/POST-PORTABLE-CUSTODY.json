@@ -1,0 +1,100 @@
+{
+  "createdAt": "2026-12-09T14:04:21.496879+00:00",
+  "scope": "Read-only source/known-process custody after original portable phases",
+  "signalsSent": 0,
+  "cleanupPerformed": false,
+  "runs": [
+    {
+      "directory": "baseline01",
+      "resultSHA256": "e29c348c7badd296351a53bf17245d1750a91ec8704a888f7c49d9bdef2d86c3",
+      "returncode": 1,
+      "timedOut": false,
+      "pid": 3681306,
+      "pgid": 3681306,
+      "observations": [
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "fixtureResidue": []
+    },
+    {
+      "directory": "candidate01",
+      "resultSHA256": "28e1c7a51433a18f9521dceb963e5dfc9221ba1843284da0451417e7819a613f",
+      "returncode": 1,
+      "timedOut": true,
+      "pid": 3684396,
+      "pgid": 3684396,
+      "observations": [
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "fixtureResidue": [
+        "hanlin-authoring-vVhCIt"
+      ]
+    },
+    {
+      "directory": "remaining-source02",
+      "resultSHA256": "e90186fed9ab0167fe7937a397ce2767f9575d081ad839129c7489b30c4addec",
+      "returncode": 0,
+      "timedOut": false,
+      "pid": 3688453,
+      "pgid": 3688453,
+      "observations": [
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "fixtureResidue": []
+    },
+    {
+      "directory": "remaining-widget03",
+      "resultSHA256": "a24dfbd4b5053877950850d0de4c8055dabe659d86c600023a01038b05affe98",
+      "returncode": 0,
+      "timedOut": false,
+      "pid": 3689117,
+      "pgid": 3689117,
+      "observations": [
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "fixtureResidue": []
+    }
+  ],
+  "inputClosureRows": 304,
+  "changedPaths": [
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs"
+  ],
+  "fullProductReverseExact": true,
+  "oldTestPrefixBytes": 38723,
+  "oldTestPrefixExact": true,
+  "oldMethods": 27,
+  "newMethods": 4,
+  "livePatchSHA256": "a95e6e8a1276a31d1e0eb90c4a47e155a23ee080d1d2a7c91b6fc785c7709d4d",
+  "status": " M AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs\n M AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs\n",
+  "compilerSHA256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+  "retainedFixtureInventoryRows": 18
+}

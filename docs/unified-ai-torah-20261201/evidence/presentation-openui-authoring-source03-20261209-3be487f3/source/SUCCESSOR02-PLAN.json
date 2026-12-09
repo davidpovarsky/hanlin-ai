@@ -1,0 +1,206 @@
+{
+  "scope": "OpenUI authoring copy-contract successor on original c456; two product/test files only",
+  "authoringBase": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "predecessor": {
+    "manifestSHA256": "6ada80c3b8e2d5c45ebcb1f302be13603e6aebb762e8f409c43d037434616c48",
+    "status": "REJECTED_PREDECESSOR_SOURCE_PRESERVED",
+    "timeoutRetained": true,
+    "retainedFixture": "candidate01/tmp/hanlin-authoring-vVhCIt"
+  },
+  "sourceSHA256": "93d6387902dc06e4eeca420588f6b5d8a0da5196d7de9797e7867857be81b533",
+  "testSHA256": "3f3af981b709a496a02ee9d7e598c19ec40310bce5e33f85850fe0591a787937",
+  "reviewFinding": "Source interim01 0e2f4568 generated-destination collision; candidate-only defensive tests, no pre-fix collision execution",
+  "sourceScope": [
+    "OpenUI-only exact existing-target and ancestor guard in original native presentation copier",
+    "Actual retained-source destination and original late writer path operands passed by sole caller",
+    "Same guard on final NativeScript resource pass via optional original copier callback",
+    "Legacy non-OpenUI callers retain default behavior and all original compiler/renderer/profile paths"
+  ],
+  "acceptanceLimits": [
+    "No native render/profile acceptance",
+    "No actual Expo Metro build in supplied synthetic fixture",
+    "Retained original compiler API override is TypeScript5.9.3, not installed6.0.3 acceptance",
+    "No concurrent writer or race protection claim",
+    "Destination symlink/nonregular handling is source-reviewed; no test-only stage mutation hook"
+  ],
+  "selectedRuns": [
+    {
+      "directory": "successor02-affected01",
+      "driver": "execution-source/SUCCESSOR02-AFFECTED01.py",
+      "pattern": "^(?:ScriptWidget keeps original source and its explicit ABI declaration|OpenUI native presentations preserve original source and exact profile through authoring)$",
+      "expectedReportedMethods": 2
+    },
+    {
+      "directory": "successor02-generated02",
+      "driver": "execution-source/SUCCESSOR02-GENERATED02.py",
+      "pattern": "^OpenUI package copies refuse generated files and directory or ancestor conflicts$",
+      "expectedReportedMethods": 1
+    },
+    {
+      "directory": "successor02-preserved03",
+      "driver": "execution-source/SUCCESSOR02-PRESERVED03.py",
+      "pattern": "^OpenUI package copies preserve retained sources and future authoring receipts$",
+      "expectedReportedMethods": 1
+    },
+    {
+      "directory": "successor02-resources04",
+      "driver": "execution-source/SUCCESSOR02-RESOURCES04.py",
+      "pattern": "^(?:OpenUI final resource copying cannot replace a prepared package manifest|OpenUI copies preserve identical resources and ordinary sibling names)$",
+      "expectedReportedMethods": 2
+    }
+  ],
+  "deadlines": {
+    "perNodeChildSeconds": 120,
+    "termDrainSeconds": 5,
+    "killDrainSeconds": 5,
+    "toolRequestedSeconds": 140,
+    "source": "same existing captured original Node driver"
+  },
+  "forecasts": {
+    "gcpDiskBytes": 268435456,
+    "gcpRAMBytes": 1073741824,
+    "kind": "forecast, not measured enforcement",
+    "macDiskBytes": 0,
+    "macRAMBytes": 0,
+    "nativeAllocation": 0,
+    "executionSequential": true
+  },
+  "preservation": {
+    "priorTestPrefixBytes": 47058,
+    "originalMethods": 27,
+    "predecessorNewMethods": 4,
+    "successorNewMethods": 4,
+    "successorAuthoredScenarios": 12,
+    "priorResultsRemainSourceBound": true,
+    "fullTestFileRun": false,
+    "oldProfileAndPathGroupsReplay": false
+  },
+  "grant": "Root authorized GCP source fix and changed/affected original Node methods under unchanged120s; no Mac/commit/merge/push",
+  "status": "SOURCE_FROZEN_EXECUTION_NOT_STARTED",
+  "driverRecords": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/execution-source/SUCCESSOR02-AFFECTED01.py",
+      "bytes": 3640,
+      "sha256": "2434c4ca2475d365e7bb9bdaca35bd82b998570b624734b03da13c352c03fe9f",
+      "replacements": [
+        [
+          "D=E/'remaining-widget03'",
+          "D=E/\"successor02-affected01\""
+        ],
+        [
+          "871475df8bc9850857ab2a8172c68cd5eb6496e5c4d79841719ca1a435bf52cd",
+          "93d6387902dc06e4eeca420588f6b5d8a0da5196d7de9797e7867857be81b533"
+        ],
+        [
+          "972d591437316ae1f032d086f6c85650cd479851799c8e3f0bad1e7924866efb",
+          "3f3af981b709a496a02ee9d7e598c19ec40310bce5e33f85850fe0591a787937"
+        ],
+        [
+          "--test-name-pattern=^native widget presentation discriminators preserve legacy declarations and reject unknown types$",
+          "--test-name-pattern=^(?:ScriptWidget keeps original source and its explicit ABI declaration|OpenUI native presentations preserve original source and exact profile through authoring)$"
+        ],
+        [
+          "execution-source/REMAINING-WIDGET03.py",
+          "execution-source/SUCCESSOR02-AFFECTED01.py"
+        ],
+        [
+          "Only the previously unstarted original-file legacy widget discriminator method; same frozen source/test bytes and120s limit. No completed method is selected again.",
+          "Revised source affected-call verification: the unchanged original ScriptWidget source-retention method and existing OpenUI positive build/revalidation method. Prior-source PASS is not transferred. Original Node file harness and120s limit."
+        ]
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/execution-source/SUCCESSOR02-GENERATED02.py",
+      "bytes": 3517,
+      "sha256": "1c76cd415d7c52bdd6d650fa1acb27a4634d4ae59b7d049fa29ad9dd1f39481f",
+      "replacements": [
+        [
+          "D=E/'remaining-widget03'",
+          "D=E/\"successor02-generated02\""
+        ],
+        [
+          "871475df8bc9850857ab2a8172c68cd5eb6496e5c4d79841719ca1a435bf52cd",
+          "93d6387902dc06e4eeca420588f6b5d8a0da5196d7de9797e7867857be81b533"
+        ],
+        [
+          "972d591437316ae1f032d086f6c85650cd479851799c8e3f0bad1e7924866efb",
+          "3f3af981b709a496a02ee9d7e598c19ec40310bce5e33f85850fe0591a787937"
+        ],
+        [
+          "--test-name-pattern=^native widget presentation discriminators preserve legacy declarations and reject unknown types$",
+          "--test-name-pattern=^OpenUI package copies refuse generated files and directory or ancestor conflicts$"
+        ],
+        [
+          "execution-source/REMAINING-WIDGET03.py",
+          "execution-source/SUCCESSOR02-GENERATED02.py"
+        ],
+        [
+          "Only the previously unstarted original-file legacy widget discriminator method; same frozen source/test bytes and120s limit. No completed method is selected again.",
+          "Candidate-only defensive verification of the original copier refusing four generated-file/directory/ancestor conflicts. No pre-fix collision execution; original Node file harness and120s limit."
+        ]
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/execution-source/SUCCESSOR02-PRESERVED03.py",
+      "bytes": 3489,
+      "sha256": "be04c77d964c31c17d8b742bc808ed5e92902871bb2c9c36a53bdb7790658787",
+      "replacements": [
+        [
+          "D=E/'remaining-widget03'",
+          "D=E/\"successor02-preserved03\""
+        ],
+        [
+          "871475df8bc9850857ab2a8172c68cd5eb6496e5c4d79841719ca1a435bf52cd",
+          "93d6387902dc06e4eeca420588f6b5d8a0da5196d7de9797e7867857be81b533"
+        ],
+        [
+          "972d591437316ae1f032d086f6c85650cd479851799c8e3f0bad1e7924866efb",
+          "3f3af981b709a496a02ee9d7e598c19ec40310bce5e33f85850fe0591a787937"
+        ],
+        [
+          "--test-name-pattern=^native widget presentation discriminators preserve legacy declarations and reject unknown types$",
+          "--test-name-pattern=^OpenUI package copies preserve retained sources and future authoring receipts$"
+        ],
+        [
+          "execution-source/REMAINING-WIDGET03.py",
+          "execution-source/SUCCESSOR02-PRESERVED03.py"
+        ],
+        [
+          "Only the previously unstarted original-file legacy widget discriminator method; same frozen source/test bytes and120s limit. No completed method is selected again.",
+          "Candidate-only defensive verification of four retained-source/future-writer destination conflicts through the existing copier. Original Node file harness and120s limit."
+        ]
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/execution-source/SUCCESSOR02-RESOURCES04.py",
+      "bytes": 3559,
+      "sha256": "6ed65da15ff99b5aa5d86b80396b8c502e5587f54d9ab5bc3b7c2360c1917c2e",
+      "replacements": [
+        [
+          "D=E/'remaining-widget03'",
+          "D=E/\"successor02-resources04\""
+        ],
+        [
+          "871475df8bc9850857ab2a8172c68cd5eb6496e5c4d79841719ca1a435bf52cd",
+          "93d6387902dc06e4eeca420588f6b5d8a0da5196d7de9797e7867857be81b533"
+        ],
+        [
+          "972d591437316ae1f032d086f6c85650cd479851799c8e3f0bad1e7924866efb",
+          "3f3af981b709a496a02ee9d7e598c19ec40310bce5e33f85850fe0591a787937"
+        ],
+        [
+          "--test-name-pattern=^native widget presentation discriminators preserve legacy declarations and reject unknown types$",
+          "--test-name-pattern=^(?:OpenUI final resource copying cannot replace a prepared package manifest|OpenUI copies preserve identical resources and ordinary sibling names)$"
+        ],
+        [
+          "execution-source/REMAINING-WIDGET03.py",
+          "execution-source/SUCCESSOR02-RESOURCES04.py"
+        ],
+        [
+          "Only the previously unstarted original-file legacy widget discriminator method; same frozen source/test bytes and120s limit. No completed method is selected again.",
+          "Candidate-only final-resource conflict refusal plus positive identical regular resource and ordinary sibling-name preservation. Original Node file harness and120s limit."
+        ]
+      ]
+    }
+  ]
+}

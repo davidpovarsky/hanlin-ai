@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_325c0330d3e3439bbad0d192bd276747/script.py"
+  ],
+  "output": "{\"result\": {\"scope\": \"Revised comparison affected positive OpenUI build/revalidation and identical-resource/sibling cases. Prior-source PASS is not transferred; unchanged original120s per invocation.\", \"argv\": [\"/opt/nodejs/bin/node\", \"--test\", \"--test-name-pattern=^(?:OpenUI native presentations preserve original source and exact profile through authoring|OpenUI copies preserve identical resources and ordinary sibling names)$\", \"/mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs\"], \"cwd\": \"/mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3\", \"environmentBindings\": {\"HANLIN_AUTHORING_TYPESCRIPT\": \"file:///mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js\", \"HANLIN_AUTHORING_TMP\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/successor03-positive03/tmp\", \"HANLIN_MINIAPP_REPOSITORY_ROOT\": \"/mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3\"}, \"beganAt\": \"2026-12-09T14:38:36.297543+00:00\", \"endedAt\": \"2026-12-09T14:39:11.812836+00:00\", \"durationSeconds\": 35.515365633997135, \"timeoutSeconds\": 120, \"returncode\": 0, \"timedOut\": false, \"pid\": 3718859, \"pgid\": 3718859, \"signals\": [], \"knownScopeObservations\": [{\"pid\": \"ESRCH\", \"pgid\": \"ESRCH\"}, {\"pid\": \"ESRCH\", \"pgid\": \"ESRCH\"}], \"fixtureResidue\": [], \"productSHA256\": \"3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e\", \"testSHA256\": \"2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a\", \"logs\": [{\"path\": \"stdout.log\", \"bytes\": 318, \"sha256\": \"b19968ba03c5b23979ebbd651902e31fa02d00d3a8b66c3b0f4628d3928156e3\"}, {\"path\": \"stderr.log\", \"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}], \"nativeTests\": \"NOT_RUN\"}, \"resultSHA256\": \"fbfa7b9a4dae9ff7e8f41db845b5110b038f4cd3c58843e612c181a6a4cccd97\", \"stdout\": \"✔ OpenUI native presentations preserve original source and exact profile through authoring (17460.885194ms)\\n✔ OpenUI copies preserve identical resources and ordinary sibling names (14372.460735ms)\\nℹ tests 2\\nℹ suites 0\\nℹ pass 2\\nℹ fail 0\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 34947.180232\\n\", \"stderr\": \"\"}",
+  "duration": 35.84,
+  "returncode": 0
+}
