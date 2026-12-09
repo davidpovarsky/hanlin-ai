@@ -24,7 +24,7 @@ import sys
 import time
 from typing import Dict, List, Optional, Set, Tuple
 
-STAMP_SCHEMA_VERSION = 3
+STAMP_SCHEMA_VERSION = 4
 
 REQUIRED_DERIVED_DATA_HEADERS = [
     "React/React-umbrella.h",
@@ -217,8 +217,9 @@ def resign_xcframework(xcf_path: Path) -> bool:
     return res.returncode == 0
 
 
-def verify_derived_data_completeness(derived_data_dir: Path, configurations: List[str]) -> bool:
-    """Verify that all required headers exist in the DerivedData destination folders."""
+def verify_derived_data_completeness(derived_data_dir: Path, configurations: List[str],
+                                     react_module_map: bytes) -> bool:
+    """Verify required headers and the original React module map in both destinations."""
     if not derived_data_dir.is_dir():
         return False
     for cfg in configurations:
@@ -234,6 +235,10 @@ def verify_derived_data_completeness(derived_data_dir: Path, configurations: Lis
                     return False
                 if not folly_dyn.is_file():
                     return False
+                if fw == "React.framework":
+                    module_map = dst_hdr.parent / "Modules" / "module.modulemap"
+                    if not module_map.is_file() or module_map.read_bytes() != react_module_map:
+                        return False
     return True
 
 
@@ -251,6 +256,15 @@ def stage_modular_headers(
     expo_artifacts_dir = expo_artifacts_dir.resolve()
     configurations = sorted(list(set(configurations or ["Debug", "Release"])))
 
+    # Xcode also discovers the staged PackageFrameworks copy. Its headers and
+    # module map must describe the same original React module as Products.
+    # Read the canonical input before writing any destinations or stamps.
+    react_module_map = None
+    if derived_data_dir:
+        react_module_map = (expo_artifacts_dir / "React.xcframework"
+                            / "ios-arm64_x86_64-simulator" / "React.framework"
+                            / "Modules" / "module.modulemap").read_bytes()
+
     # Compute stable inputs fingerprint based on immutable/unpatched source artifacts
     # Hash React modular headers, dependency headers and the script itself
     script_path = Path(__file__).resolve()
@@ -259,6 +273,8 @@ def stage_modular_headers(
     # Base sources fingerprint
     inputs_hasher = hashlib.sha256()
     inputs_hasher.update(script_hash.encode("utf-8"))
+    if react_module_map is not None:
+        inputs_hasher.update(hashlib.sha256(react_module_map).digest())
     for cfg in configurations:
         inputs_hasher.update(cfg.encode("utf-8"))
 
@@ -303,11 +319,12 @@ def stage_modular_headers(
         if all_stamps_match:
             # Completeness verification: if derived_data_dir was specified, verify headers actually exist!
             if derived_data_dir:
-                completeness = verify_derived_data_completeness(derived_data_dir.resolve(), configurations)
+                completeness = verify_derived_data_completeness(
+                    derived_data_dir.resolve(), configurations, react_module_map)
                 if completeness:
                     stamp_hit = True
                 else:
-                    print("[stage_modular_headers] Stamp exists but DerivedData is missing required headers. Re-staging.")
+                    print("[stage_modular_headers] Stamp exists but DerivedData headers or React module maps are incomplete. Re-staging.")
             else:
                 stamp_hit = True
 
@@ -409,6 +426,16 @@ def stage_modular_headers(
                 for prefix in ("", "PackageFrameworks/"):
                     dst_hdr = dd / "Build" / "Products" / f"{cfg}-iphonesimulator" / prefix / framework_name / "Headers"
                     dst_hdr.mkdir(parents=True, exist_ok=True)
+
+                    # The lowercase react.framework can be a distinct non-modular
+                    # header wrapper. Only the original uppercase React owner gets
+                    # this map; case-insensitive aliases naturally share its bytes.
+                    if framework_name == "React.framework":
+                        dst_map = dst_hdr.parent / "Modules" / "module.modulemap"
+                        if not dst_map.is_file() or dst_map.read_bytes() != react_module_map:
+                            dst_map.parent.mkdir(parents=True, exist_ok=True)
+                            dst_map.write_bytes(react_module_map)
+                            updated_files += 1
 
                     if rn_all_headers.is_dir():
                         updated_files += copy_tree_if_needed(rn_all_headers, dst_hdr)
