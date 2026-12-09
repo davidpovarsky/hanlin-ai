@@ -1,0 +1,56 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualArchiveFormatSizesRootsMembersAndNotices": "UNOBSERVED; original final SHA512 and archive/notice gates remain mandatory.",
+  "actualOutputOrCapacityProbes": 0,
+  "actualRequests": 0,
+  "allowedNextLocations": [
+    "https://codeload.github.com/HdrHistogram/HdrHistogram_c/tar.gz/0.12.1",
+    "https://codeload.github.com/HdrHistogram/HdrHistogram_c/tar.gz/refs/tags/0.12.1"
+  ],
+  "archiveReads": 0,
+  "currentSourceCustody": {
+    "accepted": 235,
+    "newRows": 0,
+    "total": 266,
+    "unresolved": 31
+  },
+  "distributionAllowed": false,
+  "fixedMapping": "Two exact Location strings map directly to two constant codeload paths; no resolver, normalization, shell evaluation or lookup.",
+  "historicalHDRSourceAndFirstFailureAcceptedRows": 234,
+  "historicalProjectNameLexicalCoverage": false,
+  "initialURL": "https://github.com/HdrHistogram/HdrHistogram_c/archive/0.12.1/HdrHistogram_c-0.12.1.tar.gz",
+  "installedPackages": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "BSD-2-Clause",
+      "name": "hdrhistogram-c",
+      "version": "0.12.1-r0"
+    }
+  ],
+  "limitsWidenedExceptExplicitGETRedirectPolicy": false,
+  "locationComparison": "Compare the HTTP parser-returned field value exactly, with no additional normalization; no raw-wire whitespace preservation claim.",
+  "origin": "hdrhistogram-c",
+  "originalFirstFailurePreserved": true,
+  "originalFixedAuthenticatorByteUnchanged": true,
+  "originalLocationNotRetainedOrInferred": true,
+  "privateHopEvidence": "Status, decision, timing and header/Location identities remain private. A single Location value is retained only within the 8192-byte cap; oversize values retain identity and omission status.",
+  "productAcceptance": false,
+  "projectNameEvidence": "Exactly one raw _projname=HdrHistogram_c line in the already authenticated original recipe; no historical lexical _projname coverage is asserted.",
+  "publicFailureBoundary": "Only future whitelisted projections may be published. No observed Location, raw headers, outer environment/argv/PID/job records or private readers are included here.",
+  "rawBuilddirDeclaration": "builddir=\"$srcdir/$_projname-$pkgver\"",
+  "rawSourceDeclaration": "source=\"https://github.com/HdrHistogram/HdrHistogram_c/archive/$pkgver/$_projname-$pkgver.tar.gz\"",
+  "redirectCountMeaning": "A followed redirect is counted when its second GET attempt begins. An approved Location without a second attempt is a decision only.",
+  "redirectSourceChange": "Structural specialization of existing collect transport and main policy/count admission, not unchanged transport or a new general downloader.",
+  "schema": 1,
+  "selectedRow": {
+    "filename": "HdrHistogram_c-0.12.1.tar.gz",
+    "origin": "hdrhistogram-c",
+    "sha512": "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8"
+  },
+  "targetImports": 0,
+  "tests": 0,
+  "unit": "UNIT7_HDRHISTOGRAM_C_STRICT_REDIRECT_SOURCE_R2",
+  "wholeChecksumUniverseRows": 1
+}

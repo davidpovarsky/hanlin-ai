@@ -1,0 +1,54 @@
+{
+  "actualPathOrCapacityProbes": 0,
+  "archiveBodyReads": 0,
+  "authoringAdjustments": [
+    "Draft fixture error text aligned to exact saved safe_name message before writing, with no test execution.",
+    "Redirect count advances only when second attempt starts; approved-but-unstarted follow is a decision only.",
+    "Descriptive module docstring now says at most two GET attempts; original imports/unrelated globals unchanged."
+  ],
+  "authoringHistory": [
+    {
+      "classification": "LOCAL_TEMPLATE_PARSE_STOP",
+      "description": "An unescaped Markdown delimiter stopped the local authoring-template parser before any remote write. Corrected source template retained privately; no target action repeated.",
+      "sourceOrRemoteOperationStarted": false
+    }
+  ],
+  "baseCommit": "4b3de0c664f08e1e6a5e7579367f5fa4c1860b77",
+  "collector": {
+    "bytes": 38221,
+    "sha256": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9"
+  },
+  "fixtureExecution": "NOT_RUN",
+  "fixtureHarness": {
+    "bytes": 20537,
+    "sha256": "746b18dc17a39f40ef74ca5d76bde33dcd850baf6e8ea9ba3bbc4c11bbb01805"
+  },
+  "fixtureMethodsAuthored": 17,
+  "mainAndTransportChangeExplicit": true,
+  "newCustodyRows": 0,
+  "original14HelpersPlusAuthenticatorUnchanged": true,
+  "originalCollector": {
+    "bytes": 31077,
+    "sha256": "4f8d9c2816de1b05fa18e27dd423b604c3c1af752971f6f17625f079c14d9f18"
+  },
+  "originalFirstFailurePreserved": true,
+  "owner": "/root/mac2_inventory",
+  "plan": {
+    "bytes": 14489,
+    "sha256": "43924ce8cfa277001d4ebdb6f243477e2949aa820bc7eff3c05c424fac1be8f4"
+  },
+  "privateAuthorHistoryPublished": false,
+  "requests": 0,
+  "reverseByteProof": true,
+  "rootMustSeparatelyAuthorizeTestsAndActual": true,
+  "rootPolicy": {
+    "bytes": 3549,
+    "sha256": "6fb7746a88cf48ad4af04c3d4488c64d361a97a28607cc74b5f15ab0a872a54f"
+  },
+  "schema": 1,
+  "sourceTimeAcceptedRows": 235,
+  "staticASTParsingOnly": true,
+  "status": "SOURCE_ONLY_STATIC_AUTHORING_COMPLETE_PENDING_INDEPENDENT_REVIEW",
+  "targetImports": 0,
+  "testsRun": 0
+}
