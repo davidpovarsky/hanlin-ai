@@ -1,0 +1,24 @@
+{
+  "actualDispatchState": "NO_DISPATCH_TEMPORAL_BLOCKER_AT_SOURCE_PREPARATION",
+  "expiredTargetPolicy": "Freeze/refuse; never refresh or broaden target policy.",
+  "fixtureMethods": [
+    "test_01_exact_chain_preserves_opaque_path_query_and_safe_identity",
+    "test_02_every_private_record_requires_exact_bytes_and_digest",
+    "test_03_file_type_missing_read_failure_and_cancellation_are_not_accepted",
+    "test_04_hash_bound_records_must_still_form_the_exact_closed_chain",
+    "test_05_exact_fixed_authority_and_byte_identity_reject_alternatives",
+    "test_06_declared_expiry_window_is_strict_and_not_remote_validity",
+    "test_07_expiry_stops_before_allocation_and_is_rechecked_before_request",
+    "test_08_original_collect_uses_one_saved_target_get_and_never_follows"
+  ],
+  "missingRuntimeEvidence": [
+    "No current target usability",
+    "No new HTTP response",
+    "No full OpenSSL archive identity or notice inventory"
+  ],
+  "requiredBeforeAnyRootRuntimeDecision": true,
+  "rootAloneExecutesOnceAfterReview": true,
+  "schema": 1,
+  "status": "FOCUSED_SOURCE_GUARDS_AUTHORED_NOT_RUN",
+  "timeWindowMayExpireBeforeReviewOrTesting": true
+}
