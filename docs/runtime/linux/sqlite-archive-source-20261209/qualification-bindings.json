@@ -1,0 +1,371 @@
+{
+  "current222ArchiveDisjointnessSHA256": "627f4c4ba2a5834c8a929a0423024bab9d2877c76d6bceb8f7203b57cc2b76b4",
+  "fixed32Map": {
+    "bytes": 201015,
+    "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571"
+  },
+  "gzipTriage": {
+    "bytes": 45477,
+    "sha256": "3c719f143c2267786aa59b9d95a8020d02521f7228e24d6bb5a565cf95860346"
+  },
+  "newActualOperation": "NOT_RUN",
+  "newSourcePeerStatus": "PENDING",
+  "originalQualification": {
+    "bytes": 7358,
+    "sha256": "2b2cfc1338bb48d1d2ee8d714cfa366ab8504b84f17d00b90246b321fe179c1b"
+  },
+  "retainedRecipeGroup": {
+    "aportsRevisionDeclaredInInstalledLedger": "f8081b25590214e2695a4faa77c7892bd902a4e8",
+    "checksumSyntaxUnresolved": [],
+    "installedPackages": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "blessing",
+        "name": "sqlite-libs",
+        "version": "3.54.1-r0"
+      }
+    ],
+    "methodOnlyLexicalEvidence": [],
+    "origin": "sqlite",
+    "recipeBehaviorEvaluated": false,
+    "references": [
+      {
+        "bytes": 2972,
+        "gitBlob": "8e8d31c21bb22078a3cce37830d948e212cde0dd",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "kind": "recipe",
+        "origin": "sqlite",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/APKBUILD",
+        "sha256": "de648fc75c4ec249f958c9cf557793ab35a5a9e90b7d8758a3ec654f483117bd"
+      },
+      {
+        "bytes": 1336,
+        "gitBlob": "6712b1a4da24028874d67f121a5691038a643975",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "kind": "authentication",
+        "origin": "sqlite",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/authenticated-source.json",
+        "sha256": "9e13158615d28125fd80fc5ea6f1b3823a85d89d09da6118fbe7b48230ef66cf"
+      },
+      {
+        "bytes": 6173,
+        "gitBlob": "c58f43cb224354f40cb5a9ad438e06a67bf7f98f",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "kind": "lexical",
+        "origin": "sqlite",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/lexical-declarations.json",
+        "sha256": "d285d699763e3fc3db2f4eafe512ca14b60ebc7ee654db32f700552e5fafbffc"
+      }
+    ],
+    "wholeLiteralChecksumUniverse": [
+      {
+        "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+        "declarationStartLine": 114,
+        "declaredSHA512": "3df4348f54f5cd0554eec6d91e1d08a70535b7b78f497b2c6f24910b5087f6ef70483c9e35fa388bd8f38483cb8d1cb84e98ccdd58b9f525a10e0cf48c8c6742",
+        "filename": "sqlite-autoconf-3540100.tar.gz",
+        "filenameHintOnly": "archive_filename_hint"
+      },
+      {
+        "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+        "declarationStartLine": 114,
+        "declaredSHA512": "1c728b93da228d2c135096a5896728934d7d3eda4bdaa2dd05bb02812691ed56c8a4a9181b3b00215f5849d5cd8a191a7cbbc132f11b1fa2ebb6f8abaa92c677",
+        "filename": "sqlite-src-3540100.zip",
+        "filenameHintOnly": "archive_filename_hint"
+      }
+    ]
+  },
+  "safeProjectionPeer": {
+    "scope": "Prior metadata projection only; not approval of this new SQLite collector.",
+    "sha256": "9636486a7a0dc95472385c27afb2bce070329d971effe5ccb01f6bf3719add5f"
+  },
+  "schema": 1,
+  "scope": "References to already closed metadata qualification; no new body or independent requalification claim.",
+  "sqliteTar": {
+    "SHA512Guarantee": "Expected byte identity anchored in the exact retained authenticated Alpine recipe; no new body has been received or verified.",
+    "URLFinalPathName": "sqlite-autoconf-3540100.tar.gz",
+    "actualContentFormat": "UNOBSERVED",
+    "aportsRevision": "f8081b25590214e2695a4faa77c7892bd902a4e8",
+    "blockers": [
+      "NO_OPERATION_AUTHORIZATION_OR_FRESH_CAPACITY_ADMISSION",
+      "RECEIVED_BODY_SHA256_BYTES_FORMAT_ROOT_MEMBERS_AND_NOTICES_UNOBSERVED",
+      "HTTP_STATUS_REDIRECT_BEHAVIOR_AND_AVAILABILITY_UNOBSERVED",
+      "COMPRESSED_AND_EXPANDED_SOURCE_SIZES_UNKNOWN_DO_NOT_USE_APK_PACKAGE_SIZES",
+      "EXACT_FUTURE_PROFILE_AND_NOTICE_SCOPE_REQUIRE_REVIEW"
+    ],
+    "categoryFromClosedClassification": "OTHER_RELEASE_OR_SOURCE_DISTRIBUTION_ARCHIVE_DECLARATION",
+    "collection": "NOT_RUN",
+    "contentsAndNotices": "UNOBSERVED",
+    "custodyAdded": 0,
+    "declaredSHA512": "3df4348f54f5cd0554eec6d91e1d08a70535b7b78f497b2c6f24910b5087f6ef70483c9e35fa388bd8f38483cb8d1cb84e98ccdd58b9f525a10e0cf48c8c6742",
+    "exactRawTokenOccurrences": [
+      {
+        "line": 33,
+        "literalComment": false,
+        "raw": "source=\"https://www.sqlite.org/2026/sqlite-autoconf-$_ver.tar.gz"
+      }
+    ],
+    "expectedCompressedBytes": null,
+    "expectedExpandedBytes": null,
+    "expectedSHA256": null,
+    "explicitDownloadAlias": null,
+    "filename": "sqlite-autoconf-3540100.tar.gz",
+    "filenameFormatHint": "gzip_tar_filename_hint",
+    "fixedLiteralBindings": [
+      {
+        "allRawColumnZeroAssignments": [
+          {
+            "line": 30,
+            "raw": "_ver=${_a}${_b}${_c}$_d"
+          }
+        ],
+        "fixedValue": "3540100",
+        "name": "_ver",
+        "shellEvaluated": false
+      }
+    ],
+    "fixedURL": "https://www.sqlite.org/2026/sqlite-autoconf-3540100.tar.gz",
+    "installedPackages": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "blessing",
+        "name": "sqlite-libs",
+        "version": "3.54.1-r0"
+      }
+    ],
+    "origin": "sqlite",
+    "originalBuildDirectoryDeclarations": [
+      {
+        "line": 36,
+        "raw": "builddir=\"$srcdir/$pkgname-autoconf-$_ver\""
+      }
+    ],
+    "originalGzipParserMayBeConsideredOnlyAfterNewProfileReview": true,
+    "originalRecipe": {
+      "bytes": 2972,
+      "gitBlob": "8e8d31c21bb22078a3cce37830d948e212cde0dd",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/APKBUILD",
+      "sha256": "de648fc75c4ec249f958c9cf557793ab35a5a9e90b7d8758a3ec654f483117bd"
+    },
+    "originalRecipeAuthentication": {
+      "bytes": 1336,
+      "gitBlob": "6712b1a4da24028874d67f121a5691038a643975",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/authenticated-source.json",
+      "sha256": "9e13158615d28125fd80fc5ea6f1b3823a85d89d09da6118fbe7b48230ef66cf"
+    },
+    "originalTransportPolicy": {
+      "HTTPS": true,
+      "alternateURLs": 0,
+      "firstNon200Stops": true,
+      "maximumRequests": 1,
+      "redirects": 0,
+      "retries": 0
+    },
+    "rawSourceToken": "https://www.sqlite.org/2026/sqlite-autoconf-$_ver.tar.gz",
+    "redirectBehavior": "UNOBSERVED",
+    "remoteImmutableCommitVerified": false,
+    "remoteReferenceKind": "VERSIONED_RELEASE_URL_NOT_REMOTE_VERIFIED",
+    "rowKey": {
+      "declaredSHA512": "3df4348f54f5cd0554eec6d91e1d08a70535b7b78f497b2c6f24910b5087f6ef70483c9e35fa388bd8f38483cb8d1cb84e98ccdd58b9f525a10e0cf48c8c6742",
+      "filename": "sqlite-autoconf-3540100.tar.gz",
+      "originPackage": "sqlite"
+    },
+    "sourceCorrespondence": "UNOBSERVED",
+    "specialFixedMappingExplanation": {
+      "basis": "Both exact checksum filenames carry 3540100; saved pkgver=3.54.1 and lines18-30 retain the original component/zero-padding case declarations. The two fixed URL mappings are filename-anchored metadata, not execution of those branches.",
+      "binding": "_ver=3540100",
+      "sourceLineNumbers": [
+        5,
+        7,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        33,
+        34,
+        35
+      ]
+    },
+    "topLevelRootCandidate": {
+      "actualArchiveRootObserved": false,
+      "basis": "Fixed checksum-filename identifier and saved builddir; no case/recipe evaluation or root observation.",
+      "candidate": "sqlite-autoconf-3540100"
+    },
+    "unselectedChecksumRows": [
+      {
+        "declaredSHA512": "1c728b93da228d2c135096a5896728934d7d3eda4bdaa2dd05bb02812691ed56c8a4a9181b3b00215f5849d5cd8a191a7cbbc132f11b1fa2ebb6f8abaa92c677",
+        "filename": "sqlite-src-3540100.zip"
+      }
+    ],
+    "wholeChecksumUniverseIdentity": {
+      "count": 2,
+      "originMap": "analysis/forty-origin-installed-recipe-checksum-map.json",
+      "recipeSHA256": "de648fc75c4ec249f958c9cf557793ab35a5a9e90b7d8758a3ec654f483117bd"
+    },
+    "wholeInitialSourceDeclarations": [
+      {
+        "endLine": 35,
+        "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+        "literalValueIfUnambiguous": null,
+        "name": "source",
+        "rawAssignmentOrFirstLine": "source=\"https://www.sqlite.org/2026/sqlite-autoconf-$_ver.tar.gz\n\thttps://www.sqlite.org/2026/sqlite-src-$_ver.zip\n\t\"",
+        "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+        "simpleLexicalCaptureComplete": true,
+        "startLine": 33
+      }
+    ]
+  },
+  "sqliteZip": {
+    "SHA512Guarantee": "Expected byte identity anchored in the exact retained authenticated Alpine recipe; no new body has been received or verified.",
+    "URLFinalPathName": "sqlite-src-3540100.zip",
+    "actualContentFormat": "UNOBSERVED",
+    "aportsRevision": "f8081b25590214e2695a4faa77c7892bd902a4e8",
+    "blockers": [
+      "NO_OPERATION_AUTHORIZATION_OR_FRESH_CAPACITY_ADMISSION",
+      "RECEIVED_BODY_SHA256_BYTES_FORMAT_ROOT_MEMBERS_AND_NOTICES_UNOBSERVED",
+      "HTTP_STATUS_REDIRECT_BEHAVIOR_AND_AVAILABILITY_UNOBSERVED",
+      "COMPRESSED_AND_EXPANDED_SOURCE_SIZES_UNKNOWN_DO_NOT_USE_APK_PACKAGE_SIZES",
+      "EXACT_FUTURE_PROFILE_AND_NOTICE_SCOPE_REQUIRE_REVIEW",
+      "FORMAT_OUTSIDE_REVIEWED_UNIT7_UNIT5_GZIP_TAR_PARSER_NO_EXPANSION_AUTHORIZED",
+      "NO_EXPLICIT_TOP_LEVEL_ROOT_CANDIDATE_QUALIFIED_FROM_RETAINED_BUILDDIR"
+    ],
+    "categoryFromClosedClassification": "OTHER_RELEASE_OR_SOURCE_DISTRIBUTION_ARCHIVE_DECLARATION",
+    "collection": "NOT_RUN",
+    "contentsAndNotices": "UNOBSERVED",
+    "custodyAdded": 0,
+    "declaredSHA512": "1c728b93da228d2c135096a5896728934d7d3eda4bdaa2dd05bb02812691ed56c8a4a9181b3b00215f5849d5cd8a191a7cbbc132f11b1fa2ebb6f8abaa92c677",
+    "exactRawTokenOccurrences": [
+      {
+        "line": 34,
+        "literalComment": false,
+        "raw": "\thttps://www.sqlite.org/2026/sqlite-src-$_ver.zip"
+      }
+    ],
+    "expectedCompressedBytes": null,
+    "expectedExpandedBytes": null,
+    "expectedSHA256": null,
+    "explicitDownloadAlias": null,
+    "filename": "sqlite-src-3540100.zip",
+    "filenameFormatHint": "zip_filename_hint",
+    "fixedLiteralBindings": [
+      {
+        "allRawColumnZeroAssignments": [
+          {
+            "line": 30,
+            "raw": "_ver=${_a}${_b}${_c}$_d"
+          }
+        ],
+        "fixedValue": "3540100",
+        "name": "_ver",
+        "shellEvaluated": false
+      }
+    ],
+    "fixedURL": "https://www.sqlite.org/2026/sqlite-src-3540100.zip",
+    "installedPackages": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "blessing",
+        "name": "sqlite-libs",
+        "version": "3.54.1-r0"
+      }
+    ],
+    "origin": "sqlite",
+    "originalBuildDirectoryDeclarations": [
+      {
+        "line": 36,
+        "raw": "builddir=\"$srcdir/$pkgname-autoconf-$_ver\""
+      }
+    ],
+    "originalGzipParserMayBeConsideredOnlyAfterNewProfileReview": false,
+    "originalRecipe": {
+      "bytes": 2972,
+      "gitBlob": "8e8d31c21bb22078a3cce37830d948e212cde0dd",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/APKBUILD",
+      "sha256": "de648fc75c4ec249f958c9cf557793ab35a5a9e90b7d8758a3ec654f483117bd"
+    },
+    "originalRecipeAuthentication": {
+      "bytes": 1336,
+      "gitBlob": "6712b1a4da24028874d67f121a5691038a643975",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/authenticated-source.json",
+      "sha256": "9e13158615d28125fd80fc5ea6f1b3823a85d89d09da6118fbe7b48230ef66cf"
+    },
+    "originalTransportPolicy": {
+      "HTTPS": true,
+      "alternateURLs": 0,
+      "firstNon200Stops": true,
+      "maximumRequests": 1,
+      "redirects": 0,
+      "retries": 0
+    },
+    "rawSourceToken": "https://www.sqlite.org/2026/sqlite-src-$_ver.zip",
+    "redirectBehavior": "UNOBSERVED",
+    "remoteImmutableCommitVerified": false,
+    "remoteReferenceKind": "VERSIONED_RELEASE_URL_NOT_REMOTE_VERIFIED",
+    "rowKey": {
+      "declaredSHA512": "1c728b93da228d2c135096a5896728934d7d3eda4bdaa2dd05bb02812691ed56c8a4a9181b3b00215f5849d5cd8a191a7cbbc132f11b1fa2ebb6f8abaa92c677",
+      "filename": "sqlite-src-3540100.zip",
+      "originPackage": "sqlite"
+    },
+    "sourceCorrespondence": "UNOBSERVED",
+    "specialFixedMappingExplanation": {
+      "basis": "Both exact checksum filenames carry 3540100; saved pkgver=3.54.1 and lines18-30 retain the original component/zero-padding case declarations. The two fixed URL mappings are filename-anchored metadata, not execution of those branches.",
+      "binding": "_ver=3540100",
+      "sourceLineNumbers": [
+        5,
+        7,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        33,
+        34,
+        35
+      ]
+    },
+    "topLevelRootCandidate": null,
+    "unselectedChecksumRows": [
+      {
+        "declaredSHA512": "3df4348f54f5cd0554eec6d91e1d08a70535b7b78f497b2c6f24910b5087f6ef70483c9e35fa388bd8f38483cb8d1cb84e98ccdd58b9f525a10e0cf48c8c6742",
+        "filename": "sqlite-autoconf-3540100.tar.gz"
+      }
+    ],
+    "wholeChecksumUniverseIdentity": {
+      "count": 2,
+      "originMap": "analysis/forty-origin-installed-recipe-checksum-map.json",
+      "recipeSHA256": "de648fc75c4ec249f958c9cf557793ab35a5a9e90b7d8758a3ec654f483117bd"
+    },
+    "wholeInitialSourceDeclarations": [
+      {
+        "endLine": 35,
+        "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+        "literalValueIfUnambiguous": null,
+        "name": "source",
+        "rawAssignmentOrFirstLine": "source=\"https://www.sqlite.org/2026/sqlite-autoconf-$_ver.tar.gz\n\thttps://www.sqlite.org/2026/sqlite-src-$_ver.zip\n\t\"",
+        "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+        "simpleLexicalCaptureComplete": true,
+        "startLine": 33
+      }
+    ]
+  }
+}
