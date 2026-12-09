@@ -1,0 +1,233 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G4Complete": false,
+    "G6Approved": false,
+    "SwiftBrokerAcceptance": false,
+    "bothAppsEndToEndAcceptance": false,
+    "distributionAllowed": false,
+    "embeddedNodeMobileAcceptance": false,
+    "performanceOrRoutingAcceptance": false,
+    "physicalMatrixAccepted": false,
+    "securityClearance": false
+  },
+  "actualOperationStatus": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+  "assertionEvidenceLimit": "The original TAP success and exact source binding support the executed assertions. Successful original fixture cleanup removes its temporary roots; no complete retained HTTP/IPC transcript or independently observed wire trace is claimed.",
+  "assertionScope": [
+    {
+      "mechanism": "Original fixture holds its own real filesystem spool rm await. Original Host starts a real Worker, real stdout reaches spool, and real loopback HTTP attaches. After actual owner Stop enters stopping/stopped, stream.ended must resolve naturally before the barrier is released; no client abort is used as success. Exact Unicode output and final stopped state are asserted.",
+      "name": "pending MCP replay reaches natural HTTP EOF when Stop overlaps spool removal"
+    },
+    {
+      "mechanism": "Original fixture holds its own real appendFile completion after persistence. It asserts two genuine stdout frames were observed in one Worker batch, attaches the real event stream, releases the original persistence barrier, then asserts older-spool followed by next-frame output exactly and natural end after Stop.",
+      "name": "pending MCP attachment preserves older spool before the next frame in the same Worker batch"
+    }
+  ],
+  "bindings": {
+    "actualCommandEqualsApprovedFixedCommand": true,
+    "all12OriginalRawReceiptHashesMatch": true,
+    "all6QualificationFilesMatch": true,
+    "all8InvocationPreparationFilesMatch": true,
+    "commandReceiptEqualsOperationExecution": true,
+    "executedInvocationEqualsPreparedSource": true,
+    "fiveOperationReferencedReceiptHashesMatch": true,
+    "invocationSHA256": "aab92a2907b49de7bb0fa4186c02e2fc7b1b42ca1b44178de684c063f7fb6f62",
+    "profileEqualsRootAuthorizationIntentAndOutcome": true,
+    "profileSHA256": "118edd50092fb2a0caf4b919ef87ebed28772098d105fad51dfb32bc219e5de6",
+    "rootAuthorizationSHA256": "a7125599f3c564877da850bcb4a6cf7d3c21a625092c29a53665e45b87777065",
+    "terminalOutputEqualsOriginalOperationExceptOmittedEnvironment": true
+  },
+  "blockingFindings": [],
+  "cleanupConclusion": "The original command exited normally and the guard observer closed without a reason. Each of the two fixture Host children has a distinct private PID and an actual SIGTERM exit diagnostic, closed=true and forced=false. Those children were not captured by the two guard samples. This does not assert arbitrary descendant or host-wide absence.",
+  "disposition": "RETAINED_ORIGINAL_MCP_EVENT_STREAM_EXECUTION_EVIDENCE_CONSISTENT",
+  "exactCaseNames": [
+    "pending MCP replay reaches natural HTTP EOF when Stop overlaps spool removal",
+    "pending MCP attachment preserves older spool before the next frame in the same Worker batch"
+  ],
+  "executedRootCommit": "f1b17fbda8cd0deace0afbb67cbe88f783ec4953",
+  "executor": "/root",
+  "fixtureHostClosures": [
+    {
+      "actualPidRetainedPrivately": true,
+      "closed": true,
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM"
+      },
+      "fixtureOrdinal": 1,
+      "forced": false,
+      "signals": [
+        {
+          "accepted": true,
+          "signal": "SIGTERM"
+        }
+      ],
+      "spawnError": null
+    },
+    {
+      "actualPidRetainedPrivately": true,
+      "closed": true,
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM"
+      },
+      "fixtureOrdinal": 2,
+      "forced": false,
+      "signals": [
+        {
+          "accepted": true,
+          "signal": "SIGTERM"
+        }
+      ],
+      "spawnError": null
+    }
+  ],
+  "history": {
+    "authorizationNotYetRunLabelPreserved": true,
+    "originalIntentStatusPreserved": "STARTED",
+    "resultReviewReaderErrors": [],
+    "rootReadOnlyFilenameErrorRetained": "root-authorization/read-history.json",
+    "rootReaderErrorMeaning": "The saved record identifies nonexistent plan.json during a read-only source inspection; no execution or write occurred in that read. It is separate from the successful actual operation.",
+    "sourceQualificationAndPreparationNotRunLabelsPreserved": true
+  },
+  "job": {
+    "duration_s": 1.81,
+    "exit_code": 0,
+    "finished_at": "2026-12-09T03:13:47.772197+00:00",
+    "id": "job_9b9bca3f482e",
+    "output_truncated": false,
+    "started_at": "2026-12-09T03:13:45.961802+00:00",
+    "status": "succeeded",
+    "timeout_s": 240
+  },
+  "newOperationsDuringReview": {
+    "binaryRehash": 0,
+    "helperImport": 0,
+    "jobQuery": 0,
+    "native": 0,
+    "network": 0,
+    "processOrDeviceProbe": 0,
+    "rootMutation": 0,
+    "test": 0
+  },
+  "originalCommandResult": {
+    "duration_seconds": 1.490823042,
+    "exit": 0,
+    "finished_at": "2026-12-09T03:13:47.712686+00:00",
+    "started_at": "2026-12-09T03:13:46.221894+00:00",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "04068465b3a0944064ff7185e49c5535c7dcef0702ab5886bb27b5f4ef390105",
+    "timed_out": false,
+    "timeout_seconds": 180
+  },
+  "priorCoverage": {
+    "newDesktopPasses": 2,
+    "originalPhysicalMatrixRowsPromoted": 0,
+    "previousDesktopPasses": 13,
+    "priorGroupsReplayed": false,
+    "scopedDesktopTotal": 15
+  },
+  "privacy": {
+    "actualRawReceiptHashesPublished": true,
+    "all12ActualRawReceiptsRemainPrivate": true,
+    "explicitProjectionsPublished": true,
+    "historicalStartedAndNotRunLabelsUnchanged": true,
+    "invocationPreparationFilesCopiedExactly": 8,
+    "knownDescendantsActuallyInspected": true,
+    "knownDescendantsCount": 0,
+    "noLiveOperationsDuringReview": true,
+    "projectionDescription": "Public projections preserve exact expected test names/results, timing, guard limits, sampled resource values and child closure outcomes. Process command lines, environment values, PIDs and raw terminal output remain private. No original raw receipt is rewritten.",
+    "rawEnvironmentAndProcessRecordsPublished": false,
+    "rawMCPTokenOrStreamCaptureAdded": false,
+    "rawTAPPublished": false,
+    "rawTerminalOutputPublished": false,
+    "rootAuthorizationFilesCopiedExactly": 5,
+    "schema": 1,
+    "sourceQualificationFilesCopiedExactly": 6
+  },
+  "resourceSampleCoverage": "Both samples contain only the test-runner leader. Neither of the two fixture Host children appears in the samples; known_descendants is empty. Fixture TAP exit diagnostics supply their scoped closure observations. No process-tree-wide clearance or memory peak is inferred.",
+  "resources": {
+    "knownDescendantCount": 0,
+    "limits": {
+      "build_deadline_seconds": 180,
+      "build_jobs": 2,
+      "maximum_owned_allocated_bytes": 2147483648,
+      "maximum_owned_group_rss_bytes": 4294967296,
+      "maximum_raw_log_bytes": 33554432,
+      "minimum_host_free_disk_bytes": 6442450944,
+      "minimum_memory_pressure_free_percent": 20,
+      "nice": 19,
+      "root_archive_reservation_bytes": 0,
+      "runtime_deadline_seconds": 180,
+      "sample_seconds": 1
+    },
+    "maximumObservedOwnedAllocatedBytes": 36864,
+    "maximumObservedSampledGroupRSSBytes": 32768,
+    "memorySamples": [
+      {
+        "at": "2026-12-09T03:13:46.472082+00:00",
+        "freePercent": 71
+      }
+    ],
+    "minimumObservedFreeDiskBytes": 12919189504,
+    "reason": null,
+    "sampledLeaderIdentitySHA256": "4c560af7435ad77de47d47a7c716ecdd1647b78271794b5c6fe3f44717714228",
+    "sampledProcessIdentity": "One test-runner leader; exact PID/PPID/PGID/start/command retained privately.",
+    "samples": 2,
+    "samples_sha256": "544d05756d8f5e3cb27c9a98da09e6e5800ad258aad6520bf5b259433b2e0490",
+    "thread_closed": true
+  },
+  "reviewEvidence": {
+    "originalSnapshotManifest": {
+      "bytes": 16016,
+      "sha256": "875d5a2561499646e8448d278000db35a54a6b69310049aa8e36e7d8bba4c0a7"
+    },
+    "retainedResultReader": {
+      "bytes": 14843,
+      "sha256": "c1d76e3773e928148cd083a14a3648cfd8c8b9290d15d024f2f47e0090768c54"
+    },
+    "validatedPrivateObservation": {
+      "bytes": 6672,
+      "sha256": "5dd5e5bf26d87e09e11c484911b6e3052daeeaf5b074efe753dd151ed8e96d50"
+    }
+  },
+  "reviewer": "/root/upstream_gate",
+  "reviewerDidNotDispatchOrExecuteOperation": true,
+  "reviewerPreparedInvocationSource": true,
+  "schema": 1,
+  "scope": "Independent retained-result review of one root-dispatched two-case original desktop Host group; no runtime, test, helper import, network, device, process or job replay.",
+  "sourceAndLockCustody": {
+    "guardSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "installedLockSHA256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2",
+    "launcherSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "liveBinaryOrStagingRehashByReviewer": false,
+    "lockAfterEvidence": "The exact executed controller asserts the same lock SHA after bind_source and before status PASS. There is no separately emitted after-lock hash receipt.",
+    "nodeBinarySHA256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329",
+    "sourceCountAfterRecorded": 162,
+    "sourceCountBeforeVerifiedByOriginalCodeAndRootAuthorization": 162,
+    "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0"
+  },
+  "sourceSnapshots": {
+    "fixtureQualificationHistorical": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+    "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "latestClosedReconciliation": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+    "materialized": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "reconciliationSHA256": "c3be96541b9254133410cc34e333876f9b259a6622feb46a1acfa7f76d956e19"
+  },
+  "tapSummary": {
+    "cancelled": 0,
+    "fail": 0,
+    "pass": 2,
+    "skipped": 0,
+    "suites": 0,
+    "tests": 2,
+    "todo": 0
+  },
+  "versionScope": {
+    "actualDesktopNode": "24.22.1",
+    "declaredHostNode": "24.5.0",
+    "exactDeclaredVersionAcceptance": false,
+    "explicitAlternateVersion": true
+  }
+}

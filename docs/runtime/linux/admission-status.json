@@ -547,6 +547,23 @@
       "publishedPR48Head": "69a8ee5af611303677d73bea6945038cdabc44db",
       "report": "current-candidate-gates-r5-20261209/README.md"
     },
+    "currentDesktopHostFunctionalTotal": {
+      "actualOriginalCommands": 5,
+      "embeddedOrBrokerOrBothAppAcceptance": false,
+      "exactDeclaredVersionAcceptance": false,
+      "groups": {
+        "cli": 3,
+        "mcpEventStreamLifetime": 2,
+        "mcpOrdering": 5,
+        "typescript": 2,
+        "workerLifecycle": 3
+      },
+      "independentRetainedResultReviewsClosed": 3,
+      "passed": 15,
+      "performanceRoutingAccepted": false,
+      "physicalMatrixAccepted": false,
+      "scope": "Original desktop Host functional observations on alternate Node24.22.1"
+    },
     "currentOwnershipAndDevices1700": {
       "byteIdenticalRuntimeContracts": 8,
       "latestReviewedIntegration": "9fa65d7fae4a4bb421c61501a704d2f7d761ed3b",
@@ -1650,6 +1667,39 @@
       "status": "EXECUTED_PASS_AND_INDEPENDENT_GIT_PARITY_PASS",
       "workingTreeOverrides": []
     },
+    "originalMCPEventStreamDesktopG4": {
+      "actualDesktopNode": "24.22.1",
+      "commandExit": 0,
+      "commandSeconds": 1.490823042,
+      "declaredHostNode": "24.5.0",
+      "distributionAllowed": false,
+      "executedRootCommit": "f1b17fbda8cd0deace0afbb67cbe88f783ec4953",
+      "failed": 0,
+      "finishedUTC": "2026-12-09T03:13:47.772197+00:00",
+      "fixtureSourcesModified": false,
+      "fullG4Acceptance": false,
+      "guardSampleScope": "Only the test-runner leader was sampled; two fixture Host child exits are separately recorded by the original fixture",
+      "guardSamples": 2,
+      "jobID": "job_9b9bca3f482e",
+      "knownDescendantsSampled": 0,
+      "passed": 2,
+      "physicalMatrixRowsPromoted": 0,
+      "previousCommandsReplayed": false,
+      "productAcceptance": false,
+      "rawReceiptsPrivate": 12,
+      "review": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/review.json",
+      "reviewSHA256": "f0b9b7c9eb88d6a4a00ce5721a86723403f6dd81d27ee63d9229d5be8bb475ad",
+      "rootIntake": "docs/runtime/linux/g4-original-mcp-event-stream-results-20261209/root-intake.json",
+      "skipped": 0,
+      "sourceFileCount": 162,
+      "startedUTC": "2026-12-09T03:13:45.961802+00:00",
+      "status": "TWO_ORIGINAL_DESKTOP_EVENT_STREAM_TESTS_PASS_WITH_RETAINED_RESULT_REVIEW_CLOSED",
+      "testNames": [
+        "pending MCP replay reaches natural HTTP EOF when Stop overlaps spool removal",
+        "pending MCP attachment preserves older spool before the next frame in the same Worker batch"
+      ],
+      "tests": 2
+    },
     "originalNodeHostDesktopG4": {
       "actualNode": "24.22.1",
       "automaticRoutingAllowed": false,
@@ -2101,7 +2151,7 @@
     },
     {
       "id": "G1",
-      "reason": "Published0804 canonical12 checks and original datafixture19 rows PASS. Actual local0804 producer/rebuilt consumer12/12 PASS; hosted Apple0steps/runner0 capacity failure remains. Supplemental comparison covers all340members/6slices with actual non-DWARF differences, no equivalence/reproducibility claim. Original VMM12/12 and native pairing8/8 PASS. Ordinary package R6 now actually passed all6 gates,40 authenticated downloads,56 installed and all7 sh/git/bash/Python/Node/npm/pip fixtures; independent closure retained. Earlier R1\u2013R5 failures remain immutable and there was no automatic retry. Full source/build closure, advisory/security assessment, complete Apple CPython/application coexistence, physical-device and product acceptance remain open. Current0804 Simulator R3 and R4 each passed original Git-cache admission, SwiftPM resolution, generated-lock and slice admission, then failed before target build/XCTest. R3 reached its120s readiness deadline; R4 stopped early when its runtime device-allocation du probe exceeded3s, not the240s readiness deadline. Both outcomes and independent reviews are retained; neither accepts Simulator/product/device behavior. R5 also passed original cache/SwiftPM/lock/slice admission, then reached240.131416583s readiness timeout before target build/XCTest. Its independent record review is closed; underlying migration delay cause remains unestablished. No R6 or current0804 Simulator/product/device acceptance. Separately,13 original desktop Host tests on alternate Node24.22.1 passed with closed independent reviews; declared24.5, embedded Node/Broker/both-app/device acceptance is not transferred.",
+      "reason": "Published0804 canonical12 checks and original datafixture19 rows PASS. Actual local0804 producer/rebuilt consumer12/12 PASS; hosted Apple0steps/runner0 capacity failure remains. Supplemental comparison covers all340members/6slices with actual non-DWARF differences, no equivalence/reproducibility claim. Original VMM12/12 and native pairing8/8 PASS. Ordinary package R6 now actually passed all6 gates,40 authenticated downloads,56 installed and all7 sh/git/bash/Python/Node/npm/pip fixtures; independent closure retained. Earlier R1\u2013R5 failures remain immutable and there was no automatic retry. Full source/build closure, advisory/security assessment, complete Apple CPython/application coexistence, physical-device and product acceptance remain open. Current0804 Simulator R3 and R4 each passed original Git-cache admission, SwiftPM resolution, generated-lock and slice admission, then failed before target build/XCTest. R3 reached its120s readiness deadline; R4 stopped early when its runtime device-allocation du probe exceeded3s, not the240s readiness deadline. Both outcomes and independent reviews are retained; neither accepts Simulator/product/device behavior. R5 also passed original cache/SwiftPM/lock/slice admission, then reached240.131416583s readiness timeout before target build/XCTest. Its independent record review is closed; underlying migration delay cause remains unestablished. No R6 or current0804 Simulator/product/device acceptance. Separately,15 original desktop Host tests on alternate Node24.22.1 passed with closed independent reviews; declared24.5, embedded Node/Broker/both-app/device acceptance is not transferred.",
       "status": "IN_PROGRESS",
       "tasks": [
         "1221274730156742",
@@ -2128,7 +2178,7 @@
     },
     {
       "id": "G4",
-      "reason": "Historical70 iSH/0801 Mac2 invocations and actual0801 1800s soak retain original limits. New exact0804 native/VMM Mac1 campaign ran once with70 independent invocations,5warmups+30timed per route, alternating order and exact output/exit PASS. Original intake accepted descriptive host measurements only; different kernel/harness stacks, energy/thermal unavailable, comparisons[] and routingfalse. Raw closure and independent806-payload result consistency review are complete within scope. Full physical/product/energy/all-engine matrix remains unaccepted. Thirteen original desktop Host functional cases pass; sparse monitoring and single-command durations do not close energy, physical/product, exact-version or all-engine comparison requirements.",
+      "reason": "Historical70 iSH/0801 Mac2 invocations and actual0801 1800s soak retain original limits. New exact0804 native/VMM Mac1 campaign ran once with70 independent invocations,5warmups+30timed per route, alternating order and exact output/exit PASS. Original intake accepted descriptive host measurements only; different kernel/harness stacks, energy/thermal unavailable, comparisons[] and routingfalse. Raw closure and independent806-payload result consistency review are complete within scope. Full physical/product/energy/all-engine matrix remains unaccepted. Fifteen original desktop Host functional cases pass; sparse monitoring and single-command durations do not close energy, physical/product, exact-version or all-engine comparison requirements.",
       "status": "IN_PROGRESS",
       "tasks": [
         "1221274717703468"
@@ -2153,7 +2203,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T03:20:47.834761+00:00",
+  "observedAtUTC": "2026-12-09T03:24:10.921544+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,

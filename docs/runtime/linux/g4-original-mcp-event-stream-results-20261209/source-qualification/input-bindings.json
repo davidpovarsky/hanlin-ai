@@ -1,0 +1,167 @@
+{
+  "campaign": {
+    "bytes": 588547,
+    "gitBlobID": "40be4e8c2ef0e19606c167fffae32bdcd80a2963",
+    "path": "docs/runtime/linux/benchmark-current.json",
+    "sha256": "04e6df576fa19312f86830556c4fd1eb9d5c3168a8e9dbc5840887f7b6085c78"
+  },
+  "closure": {
+    "bytes": 10412,
+    "path": "docs/runtime/linux/g4-original-node-host-results-20261209/original-results/closure.json",
+    "sha256": "56f4bc155dcecc739e100913724810a6006526baf1ead39be4e380639610cf72"
+  },
+  "completedOperations": [
+    {
+      "bytes": 5399,
+      "gitBlobID": "045c54bf0531617a9abbd6e817175c17ee65d054",
+      "path": "docs/runtime/linux/g4-original-node-host-results-20261209/original-results/receipts/g4-node-lifecycle-operation.json",
+      "ref": "db97a082004248672ec99e5380e43da5590c5527",
+      "sha256": "874d90ec428cdc10705a63fec7c2df1b4e156f8f4a0914985cd7a9b2967dbfd1"
+    },
+    {
+      "bytes": 4528,
+      "gitBlobID": "ad30301c4ba2151d4220f9e130e7e5d140c38e8f",
+      "path": "docs/runtime/linux/g4-original-node-host-results-20261209/original-results/receipts/g4-node-mcp-ordering-operation.json",
+      "ref": "db97a082004248672ec99e5380e43da5590c5527",
+      "sha256": "1986d4e117560823b13a8b829855b63c73f7a30f8a4f282b88daf29dc5eaf0c7"
+    },
+    {
+      "bytes": 5214,
+      "gitBlobID": "2c34c04a1a47b649f7e155616478823aa997ae48",
+      "path": "docs/runtime/linux/g4-original-node-host-results-20261209/original-results/receipts/g4-node-typescript-operation.json",
+      "ref": "db97a082004248672ec99e5380e43da5590c5527",
+      "sha256": "c1eb1d7860031835f592040760984bce89455024459beebb78235528b9ee5e4c"
+    },
+    {
+      "bytes": 7211,
+      "gitBlobID": "a90f7507089b386ac7b6a22f86214bb063c6ef02",
+      "path": "docs/runtime/linux/g4-original-node-cli-results-20261209/original-receipts/g4-node-cli-alternate-24221-operation.json",
+      "ref": "db97a082004248672ec99e5380e43da5590c5527",
+      "sha256": "98576d995e8b24dac7ad4fcefab6b29292ec20f0af0ae1b6b7a403646c2555e6"
+    }
+  ],
+  "fixture": {
+    "bytes": 11584,
+    "gitBlobID": "dd6fe0d78010f08e2e0e9fba8ec7f823ea64d6d7",
+    "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-event-stream-lifetime.test.mjs",
+    "ref": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+    "sha256": "f1d49c40fba7fdd317b13944e6db299da77bbe6b047c3face94bc91938a67756"
+  },
+  "guards": {
+    "Scripts/Runtime/linux-poc/run_poc.py": {
+      "bytes": 25105,
+      "gitBlobID": "37d6f4e1097c59ea011360221f9071fbf0e91eca",
+      "path": "Scripts/Runtime/linux-poc/run_poc.py",
+      "ref": "db97a082004248672ec99e5380e43da5590c5527",
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+    },
+    "Scripts/Runtime/linux-poc/vmm_driver.py": {
+      "bytes": 35819,
+      "gitBlobID": "c2bbc9a105ffe46acb69db9e0265b761e08393b9",
+      "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+      "ref": "db97a082004248672ec99e5380e43da5590c5527",
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+    }
+  },
+  "noRuntimeOrNetworkOperation": true,
+  "packageManifest": {
+    "bytes": 816,
+    "gitBlobID": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+    "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+    "ref": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+    "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968"
+  },
+  "rawFilesRemainPrivate": true,
+  "schema": 1,
+  "selectedStagedRecords": [
+    {
+      "bytes": 11584,
+      "gitID": "dd6fe0d78010f08e2e0e9fba8ec7f823ea64d6d7",
+      "gitMode": "100644",
+      "sha256": "f1d49c40fba7fdd317b13944e6db299da77bbe6b047c3face94bc91938a67756",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-event-stream-lifetime.test.mjs",
+      "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "stagedPath": "Host/Tests/mcp-event-stream-lifetime.test.mjs"
+    },
+    {
+      "bytes": 45339,
+      "gitID": "0be3b0b7d35b1b4ce0a54f2f2747668188af3428",
+      "gitMode": "100644",
+      "sha256": "a1bf74d62317fcfb96dac86dbd0b1919e0473962d431f08e08aa5f6a718c953f",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/host.mjs",
+      "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "stagedPath": "Host/host.mjs"
+    },
+    {
+      "bytes": 823,
+      "gitID": "2847ee2bf2baaa008085358505565e816c6619e4",
+      "gitMode": "100644",
+      "sha256": "6c558bb28dae24ea4582450a0af7067bbbb7cee9d675e6ccb047ce3140eebffb",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/mcp-framing.mjs",
+      "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "stagedPath": "Host/mcp-framing.mjs"
+    },
+    {
+      "bytes": 74848,
+      "gitID": "ccea3044b5412094f6305cd1cb93e18116cc3224",
+      "gitMode": "100644",
+      "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-lock.json",
+      "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "stagedPath": "Host/package-lock.json"
+    },
+    {
+      "bytes": 816,
+      "gitID": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+      "gitMode": "100644",
+      "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+      "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "stagedPath": "Host/package.json"
+    },
+    {
+      "bytes": 11363,
+      "gitID": "9370601ea228d348f9747b0885f2dacf42c81753",
+      "gitMode": "100644",
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+      "sourcePath": "Scripts/Runtime/linux-poc/candidate_identity.py",
+      "sourceRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+      "stagedPath": "original-poc/candidate_identity.py"
+    },
+    {
+      "bytes": 18624,
+      "gitID": "51654ca6be91b49cef0c08d6fc41ddcd87bfbbb4",
+      "gitMode": "100644",
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+      "sourcePath": "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "sourceRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+      "stagedPath": "original-poc/rehearsal_driver.py"
+    },
+    {
+      "bytes": 25105,
+      "gitID": "37d6f4e1097c59ea011360221f9071fbf0e91eca",
+      "gitMode": "100644",
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+      "sourcePath": "Scripts/Runtime/linux-poc/run_poc.py",
+      "sourceRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+      "stagedPath": "original-poc/run_poc.py"
+    },
+    {
+      "bytes": 35819,
+      "gitID": "c2bbc9a105ffe46acb69db9e0265b761e08393b9",
+      "gitMode": "100644",
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+      "sourcePath": "Scripts/Runtime/linux-poc/vmm_driver.py",
+      "sourceRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+      "stagedPath": "original-poc/vmm_driver.py"
+    }
+  ],
+  "sourceManifest": {
+    "bytes": 71780,
+    "gitBlobID": "d84da999feeffc4a173fd23a88af1ffae0d7f4d4",
+    "path": "docs/runtime/linux/g4-original-node-host-results-20261209/original-results/receipts/source-manifest.json",
+    "ref": "db97a082004248672ec99e5380e43da5590c5527",
+    "sha256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0"
+  },
+  "sourceSnapshot": "db97a082004248672ec99e5380e43da5590c5527"
+}

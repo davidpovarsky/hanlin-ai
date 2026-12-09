@@ -1,0 +1,102 @@
+{
+  "actualOutputDirCreatedOrProbed": false,
+  "actualRuntimeImports": 0,
+  "adaptedInvocationSHA256": "aab92a2907b49de7bb0fa4186c02e2fc7b1b42ca1b44178de684c063f7fb6f62",
+  "automaticRetry": false,
+  "callerDeadlineSeconds": 200,
+  "commandSeconds": 180,
+  "currentQualifiedHostRevision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "exactEdits": [
+    {
+      "after": "work=Path('/Users/m1/builds/hanlin-linux-g4-node-mcp-event-stream-lifetime-ff770f81-r1')",
+      "before": "work=Path('/Users/m1/builds/hanlin-linux-g4-node-cli-ff770f81-r1')",
+      "originalOccurrences": 1,
+      "reason": "fresh owned work path"
+    },
+    {
+      "after": "original MCP event-stream lifetime alternate-version evidence; root-owned",
+      "before": "original CLI alternate-version evidence; root-owned",
+      "originalOccurrences": 1,
+      "reason": "owned marker description"
+    },
+    {
+      "after": "assert stem=='g4-node-mcp-event-stream-lifetime'",
+      "before": "assert stem=='g4-node-cli-alternate-24221'",
+      "originalOccurrences": 1,
+      "reason": "new original-fixture operation stem"
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-g4-owner-drift-reconciliation-ff770f81-2b9/reconciliation.json",
+      "before": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/reconciliation.json",
+      "originalOccurrences": 1,
+      "reason": "closed latest source-reconciliation path"
+    },
+    {
+      "after": "c3be96541b9254133410cc34e333876f9b259a6622feb46a1acfa7f76d956e19",
+      "before": "f43b0c49869de5a6a2e02bf664639067bc7cef72934618ad2c441375c75f12c7",
+      "originalOccurrences": 1,
+      "reason": "closed latest source-reconciliation SHA"
+    },
+    {
+      "after": "assert len(tests)==1",
+      "before": "assert len(tests)==2",
+      "originalOccurrences": 1,
+      "reason": "one complete original test file"
+    },
+    {
+      "after": "",
+      "before": "assert sha(staging/'Host/cli-preload.mjs')=='f1443f786a3fe2e80c735c819242c311399f666cbaf80c6d89813e2903e5a833'\n",
+      "originalOccurrences": 1,
+      "reason": "remove redundant CLI-only separate preload assertion; full 162-file guard remains"
+    },
+    {
+      "after": "ORIGINAL_NODE_HOST_MCP_EVENT_STREAM_LIFETIME_ALTERNATE_DESKTOP_VERSION_FIXTURE",
+      "before": "ORIGINAL_NODE_HOST_CLI_ALTERNATE_DESKTOP_VERSION_FIXTURE",
+      "originalOccurrences": 1,
+      "reason": "new operation description"
+    },
+    {
+      "after": "'currentQualifiedHostRevision':'2b9beac4be47617b669bf09dc64eeb73db0f9a75'",
+      "before": "'currentQualifiedHostRevision':'82b6bdcf6409d5d0fe02392e15fc3fe54c810959'",
+      "originalOccurrences": 1,
+      "reason": "actual latest closed source ref"
+    }
+  ],
+  "full162SourceGuardPreservesCLIPreload": true,
+  "historicalFixtureQualification": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "importsUnchanged": true,
+  "moduleIntegerChange": "Only len(tests) == 2 becomes == 1 for one complete original test file",
+  "moduleNonStringASTEqualAfterDeclaredSingleCardinalityAndRedundantCLIAssertionDelta": true,
+  "nativeOperations": 0,
+  "networkRequests": 0,
+  "originalInvocationSHA256": "ce7f2d98c1860489f8f534639cd045cd9f497b295379153bb2fc2a5ad61c44dd",
+  "plannedRootToolTimeoutSeconds": 240,
+  "resourceOrProcessProbes": 0,
+  "retainedReferencesReboundWithoutDuplication": [
+    {
+      "bytes": 21921,
+      "path": "/Users/m1/builds/hanlin-linux-g4-qualitylab-next-source-review-ff770f81/closed/qualification.json",
+      "role": "Historical original fixture source qualification",
+      "sha256": "8dca72d85da4273539f1972c672bc37539db07459cdb0d728965cf58a309cafe"
+    },
+    {
+      "bytes": 27330,
+      "path": "/Users/m1/builds/hanlin-linux-g4-owner-drift-reconciliation-ff770f81-2b9/reconciliation.json",
+      "role": "Closed latest Host-tree equality; no new ref read",
+      "sha256": "c3be96541b9254133410cc34e333876f9b259a6622feb46a1acfa7f76d956e19"
+    }
+  ],
+  "rootGitMutation": false,
+  "schema": 1,
+  "status": "SOURCE_ONLY_AWAITING_ROOT_REVIEW_AND_SEPARATE_AUTHORIZATION",
+  "tests": 0,
+  "wholeFunctionCountUnchanged": 5,
+  "wholeFunctionNamesUnchanged": [
+    "now",
+    "sha",
+    "write",
+    "bind_source",
+    "pending"
+  ]
+}

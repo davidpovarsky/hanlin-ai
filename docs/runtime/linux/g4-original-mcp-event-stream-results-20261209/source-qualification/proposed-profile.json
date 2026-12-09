@@ -1,0 +1,60 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/mcp-event-stream-lifetime.test.mjs"
+  ],
+  "engineID": "hanlin.node",
+  "expectedCancelled": 0,
+  "expectedFail": 0,
+  "expectedPass": 2,
+  "expectedSkipped": 0,
+  "expectedTodo": 0,
+  "file": "Tests/mcp-event-stream-lifetime.test.mjs",
+  "gitBlobID": "dd6fe0d78010f08e2e0e9fba8ec7f823ea64d6d7",
+  "guardModified": false,
+  "installedLockSHA256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2",
+  "lockedInstallOperationSHA256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095",
+  "mcpEvidence": false,
+  "names": [
+    "pending MCP replay reaches natural HTTP EOF when Stop overlaps spool removal",
+    "pending MCP attachment preserves older spool before the next frame in the same Worker batch"
+  ],
+  "newCampaignCreated": false,
+  "newWorkDirectoryCreatedOrProbed": false,
+  "node": {
+    "actualAvailableVersionFromClosedReceipts": "24.22.1",
+    "declaredHostVersion": "24.5.0",
+    "exactDeclaredVersionAcceptance": false,
+    "path": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+    "sha256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329"
+  },
+  "originalGuard": {
+    "cancellationDeadlineSeconds": 200,
+    "entry": "guarded_invoke",
+    "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/original-poc/vmm_driver.py",
+    "proposedOuterSeconds": 240,
+    "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "timeoutSeconds": 180
+  },
+  "originalHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "originalSourceRef": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "pattern": null,
+  "physicalMatrixRowsExecuted": false,
+  "proposedNewOwnedWorkDirectory": "/Users/m1/builds/hanlin-linux-g4-node-mcp-event-stream-lifetime-ff770f81-r1",
+  "proposedReadOnlyStaging": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1",
+  "proposedStem": "g4-node-mcp-event-stream-lifetime",
+  "rootAloneDispatches": true,
+  "schema": 1,
+  "sha256": "f1d49c40fba7fdd317b13944e6db299da77bbe6b047c3face94bc91938a67756",
+  "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0",
+  "sourceModified": false,
+  "status": "SOURCE_QUALIFIED_PROPOSAL_NOT_EXECUTED_NOT_AUTHORIZED",
+  "testsExecuted": false,
+  "wrapperAdaptationStillRequired": true
+}
