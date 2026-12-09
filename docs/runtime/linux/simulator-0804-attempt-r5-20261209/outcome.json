@@ -1,0 +1,560 @@
+{
+  "acceptance": {
+    "G0": false,
+    "G1": false,
+    "current0804Simulator": false,
+    "distributionAllowed": false,
+    "physicalDevice": false,
+    "product": false,
+    "securityClearance": false
+  },
+  "actual": {
+    "actual_test_and_current_simulator_acceptance": "NOT_ESTABLISHED_NO_TARGET_BUILD_OR_XCTEST",
+    "causal_claim": "Data Migration is an observed nonterminal readiness state, not established root cause. No engine/guest code executed in this attempt.",
+    "cleanup": {
+      "complete": true,
+      "controller_pid_reaped_separately": 62453,
+      "delete_erase_or_restart_requested": false,
+      "errors": [],
+      "final_owned_device_allocated_bytes": 478920704,
+      "final_owned_device_state": "Shutdown",
+      "observed_pid_start_identity_count": 6,
+      "observed_pids": [
+        62480,
+        62483,
+        62520,
+        62535,
+        62536,
+        62571
+      ],
+      "other_devices_targeted": false,
+      "owned_udid": "EC4E0E5C-D3A0-4ADF-8352-0F12C49F38BD",
+      "remaining_matching_identities": [],
+      "source_rows_and_summary_identity_union_matches_cleanup": true
+    },
+    "command_stream_pairs_verified": 18,
+    "commands": [
+      {
+        "duration_seconds": null,
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c4c3eb8102786f8003a5a0ce477c0768261aa513c68629dd734c5c718d678446",
+        "stem": "cleanup-owned-device-after",
+        "timed_out": false
+      },
+      {
+        "duration_seconds": null,
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "619915a6a1010f9508ac9142f2bf22d1063ac7d5d6d657bdf3cefb5ebfb9e79b",
+        "stem": "cleanup-owned-device-before",
+        "timed_out": false
+      },
+      {
+        "duration_seconds": null,
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stem": "cleanup-owned-device-shutdown",
+        "timed_out": false
+      },
+      {
+        "duration_seconds": null,
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "1ea4a4920686a663e9935cd00936aa828ec1030846629b186f074c95fd51e43b",
+        "stem": "cleanup-owned-device-storage",
+        "timed_out": false
+      },
+      {
+        "duration_seconds": null,
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74",
+        "stem": "copied-cache-bare",
+        "timed_out": false
+      },
+      {
+        "duration_seconds": null,
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "43cb019b70258cfb00a9c376f85d09e33b69c206c830ef657636f2d8119faf1c",
+        "stem": "copied-cache-commit",
+        "timed_out": false
+      },
+      {
+        "duration_seconds": null,
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+        "stem": "copied-cache-manifest",
+        "timed_out": false
+      },
+      {
+        "duration_seconds": 3.383577417,
+        "exit": 0,
+        "stderr_sha256": "9106338d861840f84088ae67ca3cb39600d40dbcd40912da66bf360f887f99a8",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stem": "original-resolver",
+        "timed_out": false
+      },
+      {
+        "duration_seconds": null,
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "301ed64c55404a1ba0bf4bd68e61794dfaf1cea82fae50c0e130e48b3b585a36",
+        "stem": "preflight-load-observation",
+        "timed_out": false
+      },
+      {
+        "duration_seconds": null,
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a",
+        "stem": "preflight-simulator-sdk",
+        "timed_out": false
+      },
+      {
+        "duration_seconds": null,
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "45e9cb3bca30a6e97d9c365dc52b6ccbdd05091c31a4e2779cb40b626493b5b1",
+        "stem": "preflight-swap",
+        "timed_out": false
+      },
+      {
+        "duration_seconds": null,
+        "exit": 0,
+        "stderr_sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+        "stdout_sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83",
+        "stem": "preflight-swift-version",
+        "timed_out": false
+      },
+      {
+        "duration_seconds": null,
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "d229af5b659d39341d441b29428ba2bbdd5d9e1c4bc3df46ed357591729b86b8",
+        "stem": "preflight-vm-stat",
+        "timed_out": false
+      },
+      {
+        "duration_seconds": null,
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77",
+        "stem": "preflight-xcode-version",
+        "timed_out": false
+      },
+      {
+        "duration_seconds": null,
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "222c62750feb288d3ec95613028bf5f172abf8bf2e95068917345a30c9eae785",
+        "stem": "simulator-availability",
+        "timed_out": false
+      },
+      {
+        "duration_seconds": null,
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e70addedf27bbe1c45ce5362969bacf0cd4ee5bbee5717a1ffd79dbf071eb4a5",
+        "stem": "simulator-create",
+        "timed_out": false
+      },
+      {
+        "duration_seconds": null,
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "58f8a0b1dcde6d9f77e1ceaa87aab3bf5c5165797ab0c40de37b19bf456b63a6",
+        "stem": "simulator-created-identity",
+        "timed_out": false
+      },
+      {
+        "duration_seconds": 240.131416583,
+        "exit": -9,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "cbc802e1839ee31c1d7ee1b66bb427cb519863bc8ea8ed1107fa3561e0600b3c",
+        "stem": "simulator-readiness",
+        "timed_out": true
+      }
+    ],
+    "consumed": {
+      "actual_simulator_slices": [
+        {
+          "bytes": 18825496,
+          "path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/SourcePackages/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm",
+          "sha256": "8949e8c4797adebacb27978f0454aba21a1af0f360a24acbd0e11db44dbb4d33",
+          "target": "LibSwipterm"
+        },
+        {
+          "bytes": 22662576,
+          "path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/SourcePackages/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel",
+          "sha256": "7002eaf20280187de9eff5a54d7c78e0c98f098cc516f27f9a0209d3226ef037",
+          "target": "LibSwiptermKernel"
+        }
+      ],
+      "at": "2026-12-09T00:11:07.562729+00:00",
+      "checkout_object_alternates": [
+        "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/SourcePackages/repositories/SwiptermKit-6a01125a/objects"
+      ],
+      "checkout_origin": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/SourcePackages/repositories/SwiptermKit-6a01125a",
+      "generated_lock_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/Package.resolved",
+      "lock_authored_by_dispatcher": false,
+      "lock_sha256": "d1676027544bf5f6c8a57386a3a0fa387824f8426c8d5fa2702bb5d1842e06de",
+      "package_revision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "resolved": {
+        "originHash": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673",
+        "pins": [
+          {
+            "identity": "swiptermkit",
+            "kind": "remoteSourceControl",
+            "location": "https://github.com/swipt-automation/SwiptermKit.git",
+            "state": {
+              "revision": "12384d711b95fce50da5ec43acba78e3be45c0b6"
+            }
+          }
+        ],
+        "version": 3
+      },
+      "source_of_binary_expectations": "closed prior published/donor receipts",
+      "upstream_manifest_sha256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+      "workspace_state_sha256": "d279ed811f8df79a56bc68de40be4a1529d51a0e8134fe8148fa9dae957bee9e"
+    },
+    "controller": {
+      "attempt": 5,
+      "duration_seconds": 250.343511584,
+      "error": "RuntimeError: simulator-readiness failed: exit=-9, timed_out=True; see /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/receipts",
+      "failed_phase": "single-owned-simulator-boot",
+      "finished": "2026-12-09T00:15:13.389320+00:00",
+      "started": "2026-12-09T00:11:03.046483+00:00"
+    },
+    "copied_cache": {
+      "actual_copied_directories": [
+        ".",
+        "hooks",
+        "info",
+        "objects",
+        "objects/info",
+        "objects/pack",
+        "refs",
+        "refs/heads",
+        "refs/tags"
+      ],
+      "empty_directories_preserved": true,
+      "regular_file_bytes": 2935335,
+      "regular_files_copied": 22
+    },
+    "device_allocation_samples": {
+      "count": 39,
+      "first": {
+        "allocated_bytes": 18345984,
+        "at": "2026-12-09T00:11:08.917554+00:00",
+        "udid": "EC4E0E5C-D3A0-4ADF-8352-0F12C49F38BD"
+      },
+      "last": {
+        "allocated_bytes": 480202752,
+        "at": "2026-12-09T00:15:04.909519+00:00",
+        "udid": "EC4E0E5C-D3A0-4ADF-8352-0F12C49F38BD"
+      },
+      "maximum_bytes": 482082816,
+      "minimum_bytes": 18345984,
+      "probe_durations_recorded": false
+    },
+    "final_host_free_disk_bytes": 14137192448,
+    "final_workspace_allocated_bytes": 196444160,
+    "job": {
+      "duration_seconds": 250.66,
+      "finished": "2026-12-09T00:15:13.525468+00:00",
+      "id": "job_3630c546e687",
+      "output_truncated": false,
+      "started": "2026-12-09T00:11:02.866570+00:00",
+      "status": "succeeded",
+      "terminal_output_equals_saved_outer_result": true,
+      "wrapper_exit": 0
+    },
+    "original_input_custody": {
+      "after_failure_at": "2026-12-09T00:15:08.865832+00:00",
+      "after_failure_sha256": "df5894ffa05bbc4533c00e9ea97c6f7ae56583e56f797b50fe4125f619964f5f",
+      "all_input_records_equal": true,
+      "before_at": "2026-12-09T00:11:03.935406+00:00",
+      "before_sha256": "51dd4f9f3179693d9846c504bd1f2cb99db24b1b09c92c73f5d110d6ebe71c3b",
+      "binary_rehashes_during_closeout": false,
+      "input_record_count": 30,
+      "success_path_inputs_after_exists": false
+    },
+    "outer": {
+      "controller_exit": 1,
+      "controller_pid": 62453,
+      "controller_reaped": true,
+      "duration_seconds": 250.512750625,
+      "finished": "2026-12-09T00:15:13.518936+00:00",
+      "outer_timed_out": false,
+      "signals_sent": [],
+      "started": "2026-12-09T00:11:03.006683+00:00"
+    },
+    "readiness": {
+      "duration_seconds": 240.131416583,
+      "exit": -9,
+      "finished_at": "2026-12-09T00:15:08.750716+00:00",
+      "owned_pid": 62571,
+      "owned_process_group": 62571,
+      "started_at": "2026-12-09T00:11:08.619997+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "cbc802e1839ee31c1d7ee1b66bb427cb519863bc8ea8ed1107fa3561e0600b3c",
+      "timed_out": true,
+      "timeout_seconds": 240
+    },
+    "readiness_log": {
+      "bytes": 51576,
+      "last_lines": [
+        "\tWaiting on Data Migration",
+        "\t\tReason:Running plugin com.apple.addressbook.migrator (AddressBookLegacy.migrator)",
+        "\t\tMigration Elapsed:03:56 seconds",
+        "",
+        "[2026-12-09 00:15:08 +0000] Status=2, isTerminal=NO, Elapsed=03:59.",
+        "\tWaiting on Data Migration",
+        "\t\tReason:Running plugin com.apple.addressbook.migrator (AddressBookLegacy.migrator)",
+        "\t\tMigration Elapsed:03:57 seconds",
+        ""
+      ],
+      "lines": 1198,
+      "sha256": "cbc802e1839ee31c1d7ee1b66bb427cb519863bc8ea8ed1107fa3561e0600b3c",
+      "status_record_count": 240,
+      "stderr_bytes": 0
+    },
+    "resolver": {
+      "duration_seconds": 3.383577417,
+      "exit": 0,
+      "finished_at": "2026-12-09T00:11:07.371253+00:00",
+      "owned_pid": 62480,
+      "owned_process_group": 62480,
+      "started_at": "2026-12-09T00:11:03.987711+00:00",
+      "stderr_sha256": "9106338d861840f84088ae67ca3cb39600d40dbcd40912da66bf360f887f99a8",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    "resource": {
+      "original-resolver": {
+        "available_memory_pressure_samples": 1,
+        "error_rows": [],
+        "maximum_sampled_owned_allocated_bytes": 148275200,
+        "maximum_sampled_owned_rss_bytes": 142295040,
+        "memory_pressure_free_percent_range": [
+          69,
+          69
+        ],
+        "minimum_sampled_host_free_disk_bytes": 15686688768,
+        "raw_rows": 3,
+        "reason": null,
+        "recorded_sample_count": 3,
+        "successful_rows": 3,
+        "thread_closed": true
+      },
+      "simulator-readiness": {
+        "available_memory_pressure_samples": 41,
+        "error_rows": [],
+        "maximum_sampled_owned_allocated_bytes": 196132864,
+        "maximum_sampled_owned_rss_bytes": 17383424,
+        "memory_pressure_free_percent_range": [
+          61,
+          69
+        ],
+        "minimum_sampled_host_free_disk_bytes": 14135304192,
+        "raw_rows": 185,
+        "reason": null,
+        "recorded_sample_count": 185,
+        "successful_rows": 185,
+        "thread_closed": true
+      }
+    },
+    "schema": 1,
+    "scope": "Read-only derivation from frozen text snapshot only; no native/job/device/process/helper/help/API/cache/archive action or binary input rehash.",
+    "source": {
+      "allowed_untracked_ownership_marker": ".storage-pin",
+      "controller_revision": "f85b80ef69daf6dad2ec0786eb342ce9d08ccefc",
+      "full_status_lines": [
+        "?? .storage-pin"
+      ],
+      "observed_head": "6f90ae7ffeea94661a6d019f4cfef69b34b6ff5e",
+      "source_files": {
+        "Scripts/Runtime/linux-poc/candidate_identity.py": {
+          "bytes": 11363,
+          "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+        },
+        "Scripts/Runtime/linux-poc/rehearsal_driver.py": {
+          "bytes": 18624,
+          "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+        },
+        "Scripts/Runtime/linux-poc/run_poc.py": {
+          "bytes": 25105,
+          "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+        },
+        "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift": {
+          "bytes": 8721,
+          "sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d"
+        },
+        "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/Resources/README.md": {
+          "bytes": 101,
+          "sha256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7"
+        },
+        "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift": {
+          "bytes": 736,
+          "sha256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673"
+        },
+        "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py": {
+          "bytes": 48500,
+          "sha256": "a6ec6c697a9733f89ea80639d4e0ebaddc857e5c20528ac7ce60f7b1951155cc"
+        },
+        "Scripts/Runtime/linux-poc/vmm_driver.py": {
+          "bytes": 35819,
+          "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+        }
+      },
+      "specification_sha256": "8ebae96babb18c98d0320f9561bf19622aa65a9c1a44905aab66b3a38ceb91f6"
+    }
+  },
+  "classification": "ORIGINAL_SIMCTL_READINESS_240_SECOND_TIMEOUT_BEFORE_TARGET_BUILD_OR_XCTEST",
+  "independentOutcomeReview": "PENDING_AT_THIS_IMMUTABLE_FREEZE",
+  "interpretation": [
+    "Original copied-cache Git admissions and the current pinned resolver succeeded; actual generated lock/state and two Simulator slice receipts are retained.",
+    "The original readiness command had timeout240 and timed_out=true. Its final nonterminal Data Migration/AddressBookLegacy.migrator state does not establish the cause.",
+    "Both shared-resource observers closed with reason=null and no recorded error rows;39 successful device-allocation samples do not prove future probe latency.",
+    "Original package-manifest compilation during resolution is distinct from target/library build and XCTest, which were not reached. No guest fixture row ran.",
+    "Inherited networkScope status remains source-plan text. It does not override observed resolver execution or provide an endpoint trace.",
+    "Resource extrema are sampled owned-process/owned-workspace and shared-host observations, not whole-host peaks or engine-performance results.",
+    "Original input custody comes from retained actual before/after-failure receipts; no binary, rootfs or framework rehash was repeated for closure.",
+    "Existing six observed PID/start absence and separately reaped controller records cover closure. No fresh process/device/du/cache/help/API/job/helper/native/signature/archive action occurred.",
+    "R1-R4 failures, source-review status and historical PENDING fields remain unchanged; review is additive."
+  ],
+  "nextAction": "Saved-log diagnosis is separate. No R6 source change, timeout increase or actual operation authorized.",
+  "rootDispatchBindings": {
+    "outer/approved-outer.py": "e669860a1000f4a054776fdc8f99e21e20cef292f53818c53e7f52382be55c0f",
+    "outer/independent-source-review.json": "1f014f500922db2de64d4eb119ace02f50e63c98aeaf627b7f84f9c5557addca",
+    "outer/preflight-source.py": "9255889e1beff8cc223f0565a362ef7f83fa125adb49cec717a9e892163caea3",
+    "outer/preflight.json": "d4d290cc822ef6f7f364a43280b9208e628b9201e06bd60399752422fd7fce34",
+    "outer/root-authorization.json": "5b2480b3b2bbfd2147d27a4d6d12f69a841ff32845f0472cfce9a92256c35226"
+  },
+  "rootPreflightAuthoring": "R5 preflight-source.py is a newly retained one-off read-only observer. Historical R4 authoring source was unavailable; no false byte-reuse claim.",
+  "schema": 1,
+  "snapshot": {
+    "actualAbsences": [
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/attachments/manifest.json"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/consumed-after-test.json"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/fixed-staged-after.json"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/inputs-after.json"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/original-xctest-resource-summary.json"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/original-xctest-resources.jsonl"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/original-xctest-running.json"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/original-xctest.json"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/original-xctest.stderr.log"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/original-xctest.stdout.log"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/simulator-ready-identity.json"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/simulator-ready-identity.stderr.log"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/simulator-ready-identity.stdout.log"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/test-platform.json"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/test-platform.stderr.log"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/test-platform.stdout.log"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/test-signature-display.json"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/test-signature-display.stderr.log"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/test-signature-display.stdout.log"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/test-signature-verify.json"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/test-signature-verify.stderr.log"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/test-signature-verify.stdout.log"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/xcresult-attachments.json"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/xcresult-attachments.stderr.log"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/xcresult-attachments.stdout.log"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/xcresult-summary.json"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/xcresult-summary.stderr.log"
+      },
+      {
+        "classification": "ABSENT_AT_POST_TERMINAL_RETENTION",
+        "path": "inner/receipts/xcresult-summary.stdout.log"
+      }
+    ],
+    "rawTextBytes": 1007084,
+    "rawTextFiles": 93
+  },
+  "status": "FAILED_CURRENT0804_SIMULATOR_READINESS_TIMEOUT"
+}
