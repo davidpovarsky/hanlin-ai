@@ -1,0 +1,132 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualControlledFixtureExecution": true,
+  "actualOriginalArchiveOperation": false,
+  "archiveBodyReadsHashesOrParsesDuringRetention": 0,
+  "author": "quality_upstream",
+  "authorizationProjection": "authorization-projection.json",
+  "canonicalFixtureMetadata": {
+    "bytes": 3194,
+    "gitBlob": "d6c6c9824896cbdf2d11ee5ffad2f2d3957ca6f6",
+    "gitCommit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd",
+    "gitPath": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/fixture-controls.json",
+    "name": "source/fixture-controls.json",
+    "sha256": "d2c8491845f9a6a0e686a8d69219ded52f7fa84c4f908c34e570bec8557e26e4"
+  },
+  "canonicalSourceManifest": {
+    "bytes": 2516,
+    "gitBlob": "3b555e4d8418f1368ef8777cf69abe971e6791bf",
+    "gitCommit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd",
+    "gitPath": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/manifest.json",
+    "name": "source/manifest.json",
+    "sha256": "68d41d72d1fdfe5900a8e605508f9038965653ccfb4622831677363e7eeee96f"
+  },
+  "cleanupScope": "Saved result reports the owned temporary directory empty and the fixture operation completed. No fresh process/TMP probe and no arbitrary descendant-clearance claim.",
+  "custody": {
+    "added": 0,
+    "after": 235,
+    "before": 235,
+    "kind": "Controlled fixture outcome, not original source-byte custody",
+    "totalLiteralRows": 266,
+    "unresolved": 31
+  },
+  "distributionAllowed": false,
+  "fakeDependenciesFromFrozenMetadata": [
+    "HTTPSConnection",
+    "TLS context",
+    "monotonic clock",
+    "signal.setitimer",
+    "reference authentication",
+    "disk capacity"
+  ],
+  "fixtureMethodNamesAndAll17SavedOkRowsAgree": true,
+  "historicalSourceAndOuterNotRunLabelsUnchanged": true,
+  "methodProjection": "method-results.json",
+  "newCollectorOrNetworkOperation": false,
+  "noDesktopFixtureCountOrHistoricalCICountIncrementClaimed": true,
+  "notValidated": [
+    "Real HTTP, DNS, TLS or an upstream archive",
+    "Real recipe/API/reference authentication and original recipe SHA-512",
+    "main, original outer, Git/clean-HEAD admission and process-group controls",
+    "Actual SIGALRM timing, actual output directories or host resource/capacity behavior",
+    "Product, full-suite, controlled-version, source-to-binary, legal, security or distribution acceptance"
+  ],
+  "originalFixtureOperationReplayedDuringRetention": false,
+  "originalManifestSixEntryIdentitiesReconciled": true,
+  "originalRecordIdentities": [
+    {
+      "bytes": 1976,
+      "name": "result.json",
+      "sha256": "1b0a166d3281e37c9cbb11e61f81afc11b37fbe26a552eb0e52d6427e148700b"
+    },
+    {
+      "bytes": 919,
+      "name": "manifest.json",
+      "sha256": "4d8d543bb7aa1bd3a932f918880f5a57c8f816342a80791ae917f48292290615"
+    },
+    {
+      "bytes": 1456,
+      "name": "authorization.json",
+      "sha256": "bf761902b713de15b2467626e6f409ba7b5ceb765af3d0ada43b2353d9f35687"
+    },
+    {
+      "bytes": 1849,
+      "name": "stderr.txt",
+      "sha256": "968fb0a2a77feec46c5171a2d88cf5de00a09feed2a88d8065725914d3e5dc24"
+    },
+    {
+      "bytes": 954,
+      "name": "sentinel-job.json",
+      "sha256": "3012689f92f2a71e5d1dbc437ee1137b640bcad21ff21f20a0ccb9bc893e9326"
+    },
+    {
+      "bytes": 1410,
+      "name": "root-retention.json",
+      "sha256": "b1d8e4e0297fbb6c4d441e34263cbb2ff2862439963eb5d17638324b26d09418"
+    },
+    {
+      "bytes": 423,
+      "name": "terminal-output-json",
+      "sha256": "f275c846a642fc28ab626ba9aff8621d349ec0836cff81f6677e4a44c51b4642"
+    }
+  ],
+  "preparedAtUTC": "2026-12-09T09:59:36.430986+00:00",
+  "priorSourceHistory": "fixture-controls.json remains SOURCE_ONLY_NOT_IMPORTED_OR_EXECUTED with testsRun=0 at the frozen source snapshot; this result is additive and does not rewrite that preparation record.",
+  "productAcceptance": false,
+  "publicBaseCommit": "d56aa71a5fa7c4b62d8ff1c74074fad9ef218f14",
+  "rawStreamsOperationalPathsArgvEnvironmentRuntimeCapacityAndIdentifiersPublic": false,
+  "realCodeScopeFromFrozenMetadata": [
+    "collect finite transport",
+    "digest_file and exact digest comparison against fixture digest",
+    "original unchanged archive/notice inspectors",
+    "owned fixture storage checks"
+  ],
+  "recordedEmptyStdoutIdentityNotReopened": true,
+  "resultProjection": "result-projection.json",
+  "schema": 1,
+  "sourceBindings": [
+    {
+      "bytes": 38221,
+      "path": "collect_hdrhistogram_c_source.py",
+      "sha256": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9"
+    },
+    {
+      "bytes": 20537,
+      "path": "test_hdr_redirect_transport.py",
+      "sha256": "746b18dc17a39f40ef74ca5d76bde33dcd850baf6e8ea9ba3bbc4c11bbb01805"
+    },
+    {
+      "bytes": 14489,
+      "path": "plan.json",
+      "sha256": "43924ce8cfa277001d4ebdb6f243477e2949aa820bc7eff3c05c424fac1be8f4"
+    }
+  ],
+  "sourceBytesAndWorktreeUnchangedAreSavedResultObservations": true,
+  "sourceCommit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd",
+  "sourcePeerSHA256": "53f48d598b07953dab85ace764a813be9125794d46e161dff8070cb986a3aed5",
+  "status": "ORIGINAL_CONTROLLED_HDR_REDIRECT_FIXTURE_17_METHODS_PASS_PENDING_INDEPENDENT_RESULT_REVIEW",
+  "terminalEmbeddedResultMatchesSavedResultTypedFieldsAndExactElapsedToken": true,
+  "terminalProjection": "terminal-projection.json"
+}

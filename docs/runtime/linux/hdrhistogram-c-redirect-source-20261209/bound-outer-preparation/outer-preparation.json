@@ -1,0 +1,125 @@
+{
+  "actualOperationStatus": "NOT_RUN",
+  "boundOuter": {
+    "bytes": 4597,
+    "privateLogicalPath": "private/dispatch.py",
+    "sha256": "eed162276114f9b7ec399b0a6adf199db6f6599cb2c4a997b6892142c24f821b"
+  },
+  "controlledFixtureGate": {
+    "actualOutcome": "NOT_RUN",
+    "actualReceipt": null,
+    "controlsIdentity": {
+      "bytes": 3194,
+      "logicalPath": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/fixture-controls.json",
+      "sha256": "d2c8491845f9a6a0e686a8d69219ded52f7fa84c4f908c34e570bec8557e26e4"
+    },
+    "gateEnforcement": "Root authorization prerequisite; original outer control code is unchanged.",
+    "harnessIdentity": {
+      "bytes": 20537,
+      "logicalPath": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/test_hdr_redirect_transport.py",
+      "sha256": "746b18dc17a39f40ef74ca5d76bde33dcd850baf6e8ea9ba3bbc4c11bbb01805"
+    },
+    "methodsAuthored": 17,
+    "rootMustRecordAndReviewActualOutcomeBeforeArchiveAuthorization": true,
+    "testAuthorizationGrantedByOuterPreparation": false
+  },
+  "currentSourceTimeAcceptedRows": 235,
+  "historicalHDRSourceAcceptedRows": 234,
+  "independentSourceReview": {
+    "actualOperationAuthorized": false,
+    "bytes": 21577,
+    "logicalName": "hdrhistogram-c-redirect-source-review.json",
+    "manifest": {
+      "bytes": 340,
+      "sha256": "232b3dfe5bab60f6d46508bc839d266b6865187c7d5410c54a798e21e7a850af"
+    },
+    "sha256": "53f48d598b07953dab85ace764a813be9125794d46e161dff8070cb986a3aed5",
+    "sourceCommitPointer": "/frozenSource/commit",
+    "status": "NO_BLOCKING_SOURCE_FINDINGS",
+    "statusPointer": "/status"
+  },
+  "newCustodyRows": 0,
+  "originalOuter": {
+    "bytes": 4355,
+    "logicalName": "reviewed-original-unit7-dispatch.py",
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "originalR1AndFirstFailureUnchanged": true,
+  "pathBindingScope": "Declared isolated source and distinct r2 output/outer identities are fixed private literals. No actual path was inspected or created.",
+  "rootOwnsFixtureAdmissionDispatchAndPublication": true,
+  "rootPolicySHA256": "6fb7746a88cf48ad4af04c3d4488c64d361a97a28607cc74b5f15ab0a872a54f",
+  "schema": 1,
+  "sourceAuditOrReferenceQualificationRepeated": false,
+  "sourceBaseCommit": "4b3de0c664f08e1e6a5e7579367f5fa4c1860b77",
+  "sourceCommit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd",
+  "sourceReferences": {
+    "collect_hdrhistogram_c_source.py": {
+      "bytes": 38221,
+      "gitBlobID": "d8970b663d758c3f06255ff9781f2b24d0a76e62",
+      "logicalPath": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/collect_hdrhistogram_c_source.py",
+      "sha256": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9"
+    },
+    "collector-delta.patch": {
+      "bytes": 17012,
+      "gitBlobID": "315f0ce7f0899ff0bfec121c13900277f124008a",
+      "logicalPath": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/collector-delta.patch",
+      "sha256": "931e40ff801538cefa3d088f53df7fbfa7b69c7d630e4fdea5d9f8ebbfec696c"
+    },
+    "fixture-controls.json": {
+      "bytes": 3194,
+      "gitBlobID": "d6c6c9824896cbdf2d11ee5ffad2f2d3957ca6f6",
+      "logicalPath": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/fixture-controls.json",
+      "sha256": "d2c8491845f9a6a0e686a8d69219ded52f7fa84c4f908c34e570bec8557e26e4"
+    },
+    "manifest.json": {
+      "bytes": 2516,
+      "gitBlobID": "3b555e4d8418f1368ef8777cf69abe971e6791bf",
+      "logicalPath": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/manifest.json",
+      "sha256": "68d41d72d1fdfe5900a8e605508f9038965653ccfb4622831677363e7eeee96f"
+    },
+    "plan.json": {
+      "bytes": 14489,
+      "gitBlobID": "e4b1cd7f2a7428f85315bf5a37a54f42bd19a27d",
+      "logicalPath": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/plan.json",
+      "sha256": "43924ce8cfa277001d4ebdb6f243477e2949aa820bc7eff3c05c424fac1be8f4"
+    },
+    "test_hdr_redirect_transport.py": {
+      "bytes": 20537,
+      "gitBlobID": "9ab852cb0c5e4f0b26b396d16335c7014716249e",
+      "logicalPath": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/test_hdr_redirect_transport.py",
+      "sha256": "746b18dc17a39f40ef74ca5d76bde33dcd850baf6e8ea9ba3bbc4c11bbb01805"
+    }
+  },
+  "state": "FROZEN_BOUND_SOURCE_ONLY_FIXTURE_AND_ROOT_ACTUAL_GATES_PENDING",
+  "storagePlan": {
+    "additionalFreeMarginBytes": 67108864,
+    "compressedCapBytes": 8388608,
+    "expandedCapBytes": 67108864,
+    "fitOrNoticeCompletenessGuaranteed": false,
+    "futureAdmissionTotalBytes": 167772160,
+    "liveCapacityObserved": false,
+    "originalStorageAndNoticeCapsUnchanged": true,
+    "ownedBytes": 100663296
+  },
+  "timeBoundsSeconds": {
+    "collectorCloseoutReserve": 30,
+    "collectorWork": 570,
+    "killGrace": 5,
+    "outerWait": 600,
+    "requiredExternalSentinelTimeout": 660,
+    "sharedRequestWindow": 120,
+    "terminationGrace": 10
+  },
+  "transportPolicy": {
+    "alternateInitialURLs": 0,
+    "exactLocationMappingOnly": true,
+    "initialRecipeURLUnchanged": true,
+    "maximum302Follows": 1,
+    "maximumGETAttempts": 2,
+    "maximumLocationBytes": 8192,
+    "priorLocationValueKnownOrInferred": false,
+    "retries": 0,
+    "sharedTransportSeconds": 120
+  },
+  "unit": "UNIT7_HDRHISTOGRAM_C_STRICT_REDIRECT_SOURCE_R2"
+}
