@@ -221,7 +221,7 @@ public actor HanlinMiniAppRequestBroker {
             recordAudit(request: request, allowed: true, outcome: "\(error)", bytes: payloadBytes)
             throw error
         } catch {
-            recordAudit(request: request, allowed: true, outcome: "failure: \(error)", bytes: payloadBytes)
+            recordAudit(request: request, allowed: true, outcome: "failure: action_failed", bytes: payloadBytes)
             throw error
         }
     }

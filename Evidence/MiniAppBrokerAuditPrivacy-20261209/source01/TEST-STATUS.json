@@ -1,0 +1,103 @@
+{
+  "schema": "AUTHORED-SWIFT-STATUS01",
+  "engine": "Original Swift Testing target HanlinMiniAppCoreTests",
+  "baseline": "NOT_RUN",
+  "candidate": "NOT_RUN",
+  "nativeOrCompilerExecution": false,
+  "reason": "No GCP Swift compiler; no native authority for this source cut; no alternate harness.",
+  "originalMethods": 8,
+  "originalExpandedCases": 13,
+  "originalTestBytesPreserved": true,
+  "newMethod": "HanlinMiniAppResponseValidationTests.genericFailuresKeepErrorIdentityWithoutAuditingDescriptions",
+  "cases": [
+    {
+      "timed": false,
+      "stage": "preparation",
+      "status": "NOT_RUN",
+      "assertions": [
+        "Same marker Error object thrown",
+        "No success response",
+        "Exactly one audit event",
+        "Original request/caller/target/action/allowed/payloadBytes retained",
+        "Fixed failure classification",
+        "Marker absent from serialized audit events",
+        "No premature handler or validator"
+      ]
+    },
+    {
+      "timed": false,
+      "stage": "handler",
+      "status": "NOT_RUN",
+      "assertions": [
+        "Same marker Error object thrown",
+        "No success response",
+        "Exactly one audit event",
+        "Original request/caller/target/action/allowed/payloadBytes retained",
+        "Fixed failure classification",
+        "Marker absent from serialized audit events",
+        "No premature handler or validator"
+      ]
+    },
+    {
+      "timed": false,
+      "stage": "validation",
+      "status": "NOT_RUN",
+      "assertions": [
+        "Same marker Error object thrown",
+        "No success response",
+        "Exactly one audit event",
+        "Original request/caller/target/action/allowed/payloadBytes retained",
+        "Fixed failure classification",
+        "Marker absent from serialized audit events",
+        "No premature handler or validator"
+      ]
+    },
+    {
+      "timed": true,
+      "stage": "preparation",
+      "status": "NOT_RUN",
+      "assertions": [
+        "Same marker Error object thrown",
+        "No success response",
+        "Exactly one audit event",
+        "Original request/caller/target/action/allowed/payloadBytes retained",
+        "Fixed failure classification",
+        "Marker absent from serialized audit events",
+        "No premature handler or validator"
+      ]
+    },
+    {
+      "timed": true,
+      "stage": "handler",
+      "status": "NOT_RUN",
+      "assertions": [
+        "Same marker Error object thrown",
+        "No success response",
+        "Exactly one audit event",
+        "Original request/caller/target/action/allowed/payloadBytes retained",
+        "Fixed failure classification",
+        "Marker absent from serialized audit events",
+        "No premature handler or validator"
+      ]
+    },
+    {
+      "timed": true,
+      "stage": "validation",
+      "status": "NOT_RUN",
+      "assertions": [
+        "Same marker Error object thrown",
+        "No success response",
+        "Exactly one audit event",
+        "Original request/caller/target/action/allowed/payloadBytes retained",
+        "Fixed failure classification",
+        "Marker absent from serialized audit events",
+        "No premature handler or validator"
+      ]
+    }
+  ],
+  "newMethods": 1,
+  "newExpandedCases": 6,
+  "totalMethods": 9,
+  "totalExpandedCases": 19,
+  "previousAcceptanceReused": false
+}

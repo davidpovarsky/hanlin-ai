@@ -1,0 +1,65 @@
+{
+  "schema": "BROKER-PUBLICATION-NOTES01",
+  "status": "SOURCE_ONLY_REVIEWED_NATIVE_NOT_RUN",
+  "baseCommit": "3a57178d0739a852b12180ebcb6bd41bfa653d6b",
+  "sourceManifestSHA256": "2b52c63db27e7bccdf06fbe59d0d0075edf3873e9822f24996d5c52fd1cfeddb",
+  "peerReviewSHA256": "c7cdfaf9bf52bf063378866add1f85620af72eae1c0c2c2381da5aa444e0299c",
+  "originalFailureClassificationPrefix": "failure: ",
+  "newGenericOutcome": "failure: action_failed",
+  "originalThrownErrorPreserved": true,
+  "productDiffCheckExit": 0,
+  "fullRawEvidenceDiffCheckExit": 2,
+  "rawEvidenceWarnings": [
+    "ADDED-ERROR-FIXTURE.swift.txt has its original literal-reversal blank line at EOF",
+    "PRODUCT.patch has its original unified-diff blank context space"
+  ],
+  "fullDiffCheckPassClaim": false,
+  "rawArtifactsChangedToSuppressWarnings": false,
+  "peerFiles": [
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/peer01/INDEPENDENT-CHECKS.json",
+      "bytes": 20766,
+      "sha256": "e67dc3583fad528136898d8fb31e45cf1fb4d63bd6264508fe9d3a8ea80a8157",
+      "mode": "0644"
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/peer01/INDEPENDENT-READ.py",
+      "bytes": 4014,
+      "sha256": "3d6147739b3df36f425d4d002b87fb0a585a7050dc88e0811866208c4eb18513",
+      "mode": "0644"
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/peer01/MANIFEST.json",
+      "bytes": 1069,
+      "sha256": "90d56b3e5788f9cc801572bdd029de49e46f7a569146aafc127c14946559d095",
+      "mode": "0644"
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/peer01/README.md",
+      "bytes": 1011,
+      "sha256": "abdf143ff2ff7a1ea1fbf29050fc380de245c3d2638ce06b15ae19ab3a97e4db",
+      "mode": "0644"
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/peer01/REVIEW.json",
+      "bytes": 7830,
+      "sha256": "c7cdfaf9bf52bf063378866add1f85620af72eae1c0c2c2381da5aa444e0299c",
+      "mode": "0644"
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/peer01/REVIEWER-MODE-SHAPE-DIAGNOSTIC.json",
+      "bytes": 1418,
+      "sha256": "24f14cf2d4246ad99e3c7f55644dd4df09e4c95f58eabe808215faf6d9e2e083",
+      "mode": "0644"
+    }
+  ],
+  "sourceTests": {
+    "oldMethods": 8,
+    "oldCases": 13,
+    "newMethods": 1,
+    "newCases": 6,
+    "baseline": "NOT_RUN",
+    "candidate": "NOT_RUN"
+  },
+  "nativeAction": false
+}

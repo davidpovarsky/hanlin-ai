@@ -1,0 +1,56 @@
+{
+  "schema": "MINIAPP-BROKER-AUDIT-PRIVACY-SCOPE01",
+  "createdUTC": "2026-12-09T00:29:08.717247+00:00",
+  "owner": "/root/miniapps_share",
+  "baseCommit": "3a57178d0739a852b12180ebcb6bd41bfa653d6b",
+  "originalSources": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "bytes": 9597,
+      "sha256": "8accb3b52b709278286efd50c1b21de363d0968ec76cefb289cbc210eae7d004"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "bytes": 9583,
+      "sha256": "9afd8e86f1754df5b4222e6f3ac2ff4b28126112f920da9a404c1f5d931cf1f4"
+    }
+  ],
+  "task": "INT02 1220373923201005; ARCH 1221233946586333",
+  "newWorktree": "/mnt/development/projects/worktrees/hanlin-miniapp-broker-audit-privacy-3be487f3",
+  "branch": "hanlin/miniapp-broker-audit-privacy-20261209-3be487f3",
+  "approvedProductPaths": [
+    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+    "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift"
+  ],
+  "finding": {
+    "source": "Generic catch appends arbitrary Error description to the public in-memory audit event outcome. No production leak, network transmission, or persisted audit store is demonstrated.",
+    "originalOutcome": "failure: \\(error)",
+    "proposedOutcome": "failure: action_failed",
+    "classificationPrefixRetained": "failure: "
+  },
+  "consumerRead": {
+    "observed": "Original response/lifetime/integration tests inspect success, cancelled, unauthorized, allowed and request identity. No generic description parser was found in the scoped production/SDK search.",
+    "references": [
+      "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+      "AI_HLYTests/HanlinAppSplitOriginTests.swift",
+      "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppRequestLifetimeTests.swift"
+    ],
+    "unchangedExecutorReferenceSHA256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57"
+  },
+  "plannedChecks": {
+    "authored": "Synthetic marker error at preparation, handler and response validation; timed and untimed paths; same error object propagated; audit request identity and fixed outcome; original tests unchanged.",
+    "baselineSwift": "NOT_RUN",
+    "candidateSwift": "NOT_RUN",
+    "reason": "No Swift compiler on GCP and no native execution authorization for this source phase. No substitute harness."
+  },
+  "constraints": [
+    "Same throw error",
+    "Typed built-in and cancellation outcomes unchanged",
+    "No ordering, API, limit, deadline or audit retention change",
+    "Original broker engine/store only",
+    "Only own isolated worktree; root WCs and native fixtures untouched"
+  ],
+  "nativeActions": false,
+  "productEditsAtScopeCapture": false
+}

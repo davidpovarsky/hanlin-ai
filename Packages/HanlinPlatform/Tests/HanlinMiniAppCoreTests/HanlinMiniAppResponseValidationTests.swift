@@ -8,6 +8,16 @@ private enum ResponseContractFailure: Error, Equatable {
     case rejected
 }
 
+private final class AuditDescriptionFailure: Error, CustomStringConvertible, Sendable {
+    let marker: String
+
+    init(marker: String) {
+        self.marker = marker
+    }
+
+    var description: String { marker }
+}
+
 private actor ResponseContractGate {
     private var started = false
     private var entered: [CheckedContinuation<Void, Never>] = []
@@ -219,5 +229,51 @@ struct HanlinMiniAppResponseValidationTests {
         #expect(second.requestID == current.id)
         #expect(second.value == current.payload)
         #expect(await broker.auditEvents().filter { $0.outcome == "success" }.count == 2)
+    }
+
+    @Test(arguments: [false, true], ["preparation", "handler", "validation"])
+    func genericFailuresKeepErrorIdentityWithoutAuditingDescriptions(timed: Bool, stage: String) async throws {
+        let broker = broker(timed: timed)
+        let request = try request(.string("public request"))
+        let failure = AuditDescriptionFailure(marker: "synthetic-private-\(stage)-\(timed)")
+        await broker.register(target: request.target, action: request.action,
+                              capability: request.capability,
+                              prepareResponseValidation: {
+            if stage == "preparation" { throw failure }
+            return { value in
+                #expect(stage == "validation")
+                #expect(value == request.payload)
+                throw failure
+            }
+        }) { received in
+            #expect(received == request)
+            if stage == "preparation" {
+                Issue.record("Failed preparation reached its handler")
+            }
+            if stage == "handler" { throw failure }
+            return received.payload
+        }
+
+        do {
+            _ = try await broker.request(request)
+            Issue.record("A failed action returned a successful response")
+        } catch {
+            let received = try #require(error as? AuditDescriptionFailure)
+            #expect(received === failure)
+            #expect(String(describing: error) == failure.marker)
+        }
+
+        let events = await broker.auditEvents()
+        #expect(events.count == 1)
+        let event = try #require(events.first)
+        #expect(event.requestID == request.id)
+        #expect(event.caller == request.caller)
+        #expect(event.target == request.target)
+        #expect(event.action == request.action)
+        #expect(event.allowed)
+        #expect(event.payloadBytes == (try JSONEncoder().encode(request.payload)).count)
+        #expect(event.outcome == "failure: action_failed")
+        let encodedAudit = try JSONEncoder().encode(events)
+        #expect(!String(decoding: encodedAudit, as: UTF8.self).contains(failure.marker))
     }
 }

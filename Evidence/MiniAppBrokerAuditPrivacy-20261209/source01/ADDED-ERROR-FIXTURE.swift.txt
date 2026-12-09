@@ -1,0 +1,10 @@
+private final class AuditDescriptionFailure: Error, CustomStringConvertible, Sendable {
+    let marker: String
+
+    init(marker: String) {
+        self.marker = marker
+    }
+
+    var description: String { marker }
+}
+

@@ -1,0 +1,85 @@
+diff --git a/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift b/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift
+index 5e2c71e996f..a2f42f72859 100644
+--- a/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift
++++ b/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift
+@@ -221,7 +221,7 @@ public actor HanlinMiniAppRequestBroker {
+             recordAudit(request: request, allowed: true, outcome: "\(error)", bytes: payloadBytes)
+             throw error
+         } catch {
+-            recordAudit(request: request, allowed: true, outcome: "failure: \(error)", bytes: payloadBytes)
++            recordAudit(request: request, allowed: true, outcome: "failure: action_failed", bytes: payloadBytes)
+             throw error
+         }
+     }
+diff --git a/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift b/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift
+index adb06709b71..d0b6e8f5299 100644
+--- a/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift
++++ b/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift
+@@ -8,6 +8,16 @@ private enum ResponseContractFailure: Error, Equatable {
+     case rejected
+ }
+ 
++private final class AuditDescriptionFailure: Error, CustomStringConvertible, Sendable {
++    let marker: String
++
++    init(marker: String) {
++        self.marker = marker
++    }
++
++    var description: String { marker }
++}
++
+ private actor ResponseContractGate {
+     private var started = false
+     private var entered: [CheckedContinuation<Void, Never>] = []
+@@ -220,4 +230,50 @@ struct HanlinMiniAppResponseValidationTests {
+         #expect(second.value == current.payload)
+         #expect(await broker.auditEvents().filter { $0.outcome == "success" }.count == 2)
+     }
++
++    @Test(arguments: [false, true], ["preparation", "handler", "validation"])
++    func genericFailuresKeepErrorIdentityWithoutAuditingDescriptions(timed: Bool, stage: String) async throws {
++        let broker = broker(timed: timed)
++        let request = try request(.string("public request"))
++        let failure = AuditDescriptionFailure(marker: "synthetic-private-\(stage)-\(timed)")
++        await broker.register(target: request.target, action: request.action,
++                              capability: request.capability,
++                              prepareResponseValidation: {
++            if stage == "preparation" { throw failure }
++            return { value in
++                #expect(stage == "validation")
++                #expect(value == request.payload)
++                throw failure
++            }
++        }) { received in
++            #expect(received == request)
++            if stage == "preparation" {
++                Issue.record("Failed preparation reached its handler")
++            }
++            if stage == "handler" { throw failure }
++            return received.payload
++        }
++
++        do {
++            _ = try await broker.request(request)
++            Issue.record("A failed action returned a successful response")
++        } catch {
++            let received = try #require(error as? AuditDescriptionFailure)
++            #expect(received === failure)
++            #expect(String(describing: error) == failure.marker)
++        }
++
++        let events = await broker.auditEvents()
++        #expect(events.count == 1)
++        let event = try #require(events.first)
++        #expect(event.requestID == request.id)
++        #expect(event.caller == request.caller)
++        #expect(event.target == request.target)
++        #expect(event.action == request.action)
++        #expect(event.allowed)
++        #expect(event.payloadBytes == (try JSONEncoder().encode(request.payload)).count)
++        #expect(event.outcome == "failure: action_failed")
++        let encodedAudit = try JSONEncoder().encode(events)
++        #expect(!String(decoding: encodedAudit, as: UTF8.self).contains(failure.marker))
++    }
+ }
