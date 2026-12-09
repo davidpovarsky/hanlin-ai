@@ -9,6 +9,12 @@ import HanlinChatUIControls
 
 struct RegressionRoot: View {
     @State private var temperature = 0.8
+    @State private var showDocument = false
+    @State private var documentStatus = "Preparing file"
+    private let documentText = "Hanlin native document content\nמסמך תצוגה מקדימה מקורי"
+    private var documentURL: URL {
+        FileManager.default.temporaryDirectory.appendingPathComponent("hanlin-native-quicklook.txt")
+    }
     @State private var runtime = OpenUIBridgeModel()
     private let arguments = ProcessInfo.processInfo.arguments
     private var chartCase: Bool { arguments.contains("-chart") }
@@ -17,10 +23,34 @@ struct RegressionRoot: View {
 
     var body: some View {
         NavigationStack {
-            if arguments.contains("-inference") { inference } else if chartCase { chart } else { photos }
+            if arguments.contains("-quicklook") { document } else if arguments.contains("-inference") { inference } else if chartCase { chart } else { photos }
         }
         .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
         .preferredColorScheme(arguments.contains("-dark") ? .dark : .light)
+    }
+
+
+    private var document: some View {
+        VStack(spacing: 24) {
+            Button("Open original native document") { showDocument = true }
+                .accessibilityIdentifier("regression-open-document")
+                .disabled(documentStatus == "Preparing file")
+            Text(documentStatus).accessibilityIdentifier("regression-document-status")
+        }
+        .task {
+            do {
+                try documentText.write(to: documentURL, atomically: true, encoding: .utf8)
+                documentStatus = "File ready"
+            } catch {
+                documentStatus = "File error: \(error.localizedDescription)"
+            }
+        }
+        .fullScreenCover(isPresented: $showDocument, onDismiss: {
+            let retained = try? String(contentsOf: documentURL, encoding: .utf8)
+            documentStatus = retained == documentText ? "File retained" : "File missing or changed"
+        }) {
+            HanlinFileQuickLook(file: documentURL, closeLabel: "Close document")
+        }
     }
 
     private var inference: some View {
