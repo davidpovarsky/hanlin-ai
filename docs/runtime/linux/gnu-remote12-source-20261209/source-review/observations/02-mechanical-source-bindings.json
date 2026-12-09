@@ -1,0 +1,81 @@
+{
+  "allDefinitionsByteEqualAcrossProfiles": true,
+  "behavioralTests": false,
+  "importsDifferenceFromUNIT6": {
+    "added": [
+      "Import(names=[alias(name='http.client')])"
+    ],
+    "removed": [
+      "Import(names=[alias(name='urllib.error')])",
+      "Import(names=[alias(name='urllib.parse')])",
+      "Import(names=[alias(name='urllib.request')])"
+    ]
+  },
+  "importsEqualAcrossProfiles": true,
+  "manifestPayloadsVerified": 22,
+  "profiles": [
+    {
+      "collectorSHA256": "cd93f0ce42dca24186f7f2b56539f5b4f534fd9cd4ba893d82d01e3d4892a262",
+      "constantSpecificationEqualities": 10,
+      "exactWholeUNIT6Delta": true,
+      "immutableBlobOnlyRevisionParameterDelta": true,
+      "noOriginalQualificationReexecuted": true,
+      "profile": "bash9",
+      "qualifiedFixedMapRowsMatch": 9,
+      "qualifiedFullDeclarationsAndInstalledComponentMatch": true,
+      "qualifiedWholeChecksumRowsMatch": 13,
+      "runReversed18TransformSourceExactlyEqualsUNIT6": true,
+      "sourceAuthenticationPerformed": false,
+      "specificationSHA256": "195a2ba15a7bc13ab5dc4ed35b2c5e5eebe161d6f2005d5a09174dc1e47b66a7",
+      "unchangedDefinitionCount": 13,
+      "unchangedDefinitionNames": [
+        "StopOperation",
+        "DeadlineExceeded",
+        "require",
+        "sha",
+        "now",
+        "encoded",
+        "unique_json",
+        "EvidenceWriter",
+        "save",
+        "deadline_signal",
+        "cancellation_signal",
+        "arm",
+        "main"
+      ]
+    },
+    {
+      "collectorSHA256": "a3cfbbb260d1ca68d27a31694ee86b27b1b9f5c81ca6bb4e9358b0900ee215b6",
+      "constantSpecificationEqualities": 10,
+      "exactWholeUNIT6Delta": true,
+      "immutableBlobOnlyRevisionParameterDelta": true,
+      "noOriginalQualificationReexecuted": true,
+      "profile": "readline3",
+      "qualifiedFixedMapRowsMatch": 3,
+      "qualifiedFullDeclarationsAndInstalledComponentMatch": true,
+      "qualifiedWholeChecksumRowsMatch": 6,
+      "runReversed18TransformSourceExactlyEqualsUNIT6": true,
+      "sourceAuthenticationPerformed": false,
+      "specificationSHA256": "9bfd851e52b022fccfefe0a09f62d979f663597c374f20b6587aeb1baf32682d",
+      "unchangedDefinitionCount": 13,
+      "unchangedDefinitionNames": [
+        "StopOperation",
+        "DeadlineExceeded",
+        "require",
+        "sha",
+        "now",
+        "encoded",
+        "unique_json",
+        "EvidenceWriter",
+        "save",
+        "deadline_signal",
+        "cancellation_signal",
+        "arm",
+        "main"
+      ]
+    }
+  ],
+  "schema": 1,
+  "sourceCommit": "d01f18cb42479c703f76cf66deb6b4cc90527cbe",
+  "sourceImportedOrExecuted": false
+}

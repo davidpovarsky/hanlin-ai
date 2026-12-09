@@ -1,0 +1,274 @@
+{
+  "append_loop": "_i=1\nwhile [ $_i -le ${pkgver##*.} ]; do\n\t_patch=$(printf \"%03d\" $_i)\n\t_name=$pkgname${_myver//./}-$_patch\n\tsource=\"$source\n\t\t$_name.patch::https://ftp.gnu.org/gnu/readline/readline-$_myver-patches/$_name\"\n\t_i=$((_i+1))\ndone",
+  "checksum_universe": [
+    {
+      "filename": "readline-8.3.tar.gz",
+      "sha512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344"
+    },
+    {
+      "filename": "fix-ncurses-underlinking.patch",
+      "sha512": "3fa096385feee5f6c01866ef220a92ba646dcebf59c6bba701bc5a3d234df899c37c8f7954b900aa2738c70697b7444da2c9b76dc64ba33c68dec02ac2244371"
+    },
+    {
+      "filename": "inputrc",
+      "sha512": "5dbe872e94166aaed7ca2edec5a34ef9b13b254381e252cc6d851877b461579903cbb5b5dc588eabececcf1ebe636f6cb4da406cd01b64757f8c7e7f62e9a276"
+    },
+    {
+      "filename": "readline83-001.patch",
+      "sha512": "ced50af353ed527f6ec0eac5f65261f2ed208825ec72fe2acf5f0217f34f84f33dcbf01b895325f6b33664b5a426bac99506193e2ddb6eea8c79ccad37364b89"
+    },
+    {
+      "filename": "readline83-002.patch",
+      "sha512": "e45ad6443bd4e271ec8e8ab883de561b6420aec362b0b7f0256086cb5a023d946df55994ed99c76ceb191e8a25e8059ae9b553ef1d546626d671b80af292f04d"
+    },
+    {
+      "filename": "readline83-003.patch",
+      "sha512": "6b3ebffe994d0cd4d3466b15e3aee9a73613109283a4442f3bf10e28edcd1204df824c71356d66d01ac21014a806023a101fedf94526a19f6f590d9ffdc864cd"
+    }
+  ],
+  "collector_sha256": "2ed7ff1c492f0b2a988ca1bde2c591ef0b906440f131c6a912d698338f7f9ff6",
+  "excluded_checksum_names": [
+    "readline-8.3.tar.gz",
+    "fix-ncurses-underlinking.patch",
+    "inputrc"
+  ],
+  "execution_envelope": {
+    "outer_process_seconds": 600,
+    "sentinel_seconds": 660
+  },
+  "historical_ledger_scope": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "acceptedSourceTimeBaseline": {
+      "acceptedCount": 201,
+      "acceptedRoot": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+      "authority": "Root acceptance handoff04:28UTC; exact existing Git bytes verified here.",
+      "currentCustodyDelta": 0,
+      "ledger": {
+        "bytes": 76192,
+        "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+        "gitCommit": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+        "path": "docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json",
+        "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+      },
+      "newResultVerificationPerformed": false,
+      "nodeTemplateNotCounted": true,
+      "schema": 1,
+      "total": 266
+    },
+    "literalChecksumRowAccountingOnly": {
+      "acceptedAtSourceFreeze": 201,
+      "conditionalAfterNetbaseAcceptance": 203,
+      "conditionalIfRootSeparatelyAcceptsNode1AndNetbase": 204,
+      "conditionalUnresolvedAfterNetbaseAcceptance": 63,
+      "conditionalUnresolvedIfBothSeparatelyAccepted": 62,
+      "currentRootAcceptedTotalNotAsserted": true,
+      "netbaseAdditionalRows": 2,
+      "separateNode1AddedHere": 0,
+      "total": 266,
+      "withoutReferencedCustodyAtSourceFreeze": 65
+    },
+    "newDistinctRows": 2,
+    "priorSnapshotModified": false,
+    "rootAcceptance": "PENDING",
+    "schema": 1,
+    "type": "two_additive_original_netbase_raw_text_custody_rows"
+  },
+  "initial_source_declaration": "source=\"https://ftp.gnu.org/gnu/readline/readline-$_myver.tar.gz\n\tfix-ncurses-underlinking.patch\n\tinputrc\n\t\"",
+  "inputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "ced50af353ed527f6ec0eac5f65261f2ed208825ec72fe2acf5f0217f34f84f33dcbf01b895325f6b33664b5a426bac99506193e2ddb6eea8c79ccad37364b89",
+      "filename": "readline83-001.patch",
+      "path": "/gnu/readline/readline-8.3-patches/readline83-001",
+      "status": "NOT_REQUESTED",
+      "url": "https://ftp.gnu.org/gnu/readline/readline-8.3-patches/readline83-001"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "e45ad6443bd4e271ec8e8ab883de561b6420aec362b0b7f0256086cb5a023d946df55994ed99c76ceb191e8a25e8059ae9b553ef1d546626d671b80af292f04d",
+      "filename": "readline83-002.patch",
+      "path": "/gnu/readline/readline-8.3-patches/readline83-002",
+      "status": "NOT_REQUESTED",
+      "url": "https://ftp.gnu.org/gnu/readline/readline-8.3-patches/readline83-002"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "6b3ebffe994d0cd4d3466b15e3aee9a73613109283a4442f3bf10e28edcd1204df824c71356d66d01ac21014a806023a101fedf94526a19f6f590d9ffdc864cd",
+      "filename": "readline83-003.patch",
+      "path": "/gnu/readline/readline-8.3-patches/readline83-003",
+      "status": "NOT_REQUESTED",
+      "url": "https://ftp.gnu.org/gnu/readline/readline-8.3-patches/readline83-003"
+    }
+  ],
+  "installed_component": {
+    "apkControlChecksum": "Q1QXpUotkNNmRE755xRYKAX+nZQMs=",
+    "aportsCommitDeclared": "a854c03acdac188901fb012f7acbee70a36e8041",
+    "architecture": "aarch64",
+    "authenticatedIndexRecordSHA256Inherited": "9f6f9ae23d52bfcef0a0b8945ded29e2bf392b30c7744def65afa86558777326",
+    "binaryReadOrRehashByThisTask": false,
+    "componentID": "apk:aarch64/readline@8.3.3-r1",
+    "controlChecksumIsWholeAPKHash": false,
+    "declaredLicenseExpression": "GPL-3.0-or-later",
+    "historicalSBOMSourceCoverage": {
+      "completeCorrespondingSource": "NOT_ESTABLISHED",
+      "declaredOriginAndCommitAreNotSourceRetrievalProof": true,
+      "exactRecipeEvidence": "NOT_ESTABLISHED_IN_REFERENCED_EVIDENCE",
+      "originCoverageKey": null
+    },
+    "historicalSourceCoverageRewritten": false,
+    "installedSBOM": {
+      "bytes": 321447,
+      "gitBlobID": "5ddb51051af3b680ad55125c864d165d0dbb2283",
+      "gitCommit": "20ae47d8fdddb1935ce3de84bf7d7a0c2d294293",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/runtime-apk-sbom.json",
+      "sha256": "ad786157f25cc2ee14245daa1e1b349b02361d8ae297cd5088ddb6913d1ce1b4"
+    },
+    "installedStatus": [
+      "installed"
+    ],
+    "name": "readline",
+    "originPackage": "readline",
+    "version": "8.3.3-r1",
+    "wholeAPKIdentityInherited": {
+      "authenticatedPayloadReceipt": {
+        "bytes": 8723,
+        "gitBlob": "8d026378bf9907af32721a084806021e1ab82a6f",
+        "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/receipts/authenticated-package-payloads.json",
+        "sha256": "49ea442001c4762644620c4572b32776baa28c6c6f25ab07b28a5af6e0717aa3"
+      },
+      "bytes": 129706,
+      "filename": "readline-8.3.3-r1.apk",
+      "sha256": "cb6835c250e155df7dc6a183e676a01c7e8858c08119769c167dd64a397e79da"
+    }
+  },
+  "limits": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "expected_requests": 3,
+    "maximum_aggregate_response_bytes": 8388608,
+    "maximum_error_prefix_bytes": 65536,
+    "maximum_header_bytes": 65536,
+    "maximum_owned_bytes": 67108864,
+    "maximum_requests": 14,
+    "maximum_response_bytes": 1048576,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "output_root": "/Users/m1/builds/hanlin-linux-gnu-readline3-raw-text-ff770f81-r1",
+  "profile": "readline3",
+  "purpose": "exact-gnu-remote12-raw-text-custody",
+  "recipe": {
+    "aportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+    "bytes": 2415,
+    "gitBlobID": "4e3e8299678264484b5650e7fd2fc18d0f83e2de",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/APKBUILD",
+    "sha256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9",
+    "upstreamRecipePath": "main/readline/APKBUILD"
+  },
+  "references": [
+    {
+      "bytes": 2415,
+      "gitBlobID": "4e3e8299678264484b5650e7fd2fc18d0f83e2de",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 2415,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/APKBUILD",
+      "role": "recipe",
+      "sha256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9"
+    },
+    {
+      "bytes": 3652,
+      "gitBlobID": "a9a04770a64356b53676e4f7f2de829d25303240",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 3652,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/response.body",
+      "role": "recipeAPI",
+      "sha256": "6c871902c64d0c74f896481e9c5dffd629216f17391904a59f8a9a916bc9584b"
+    },
+    {
+      "bytes": 1924,
+      "gitBlobID": "b309869bc5104a3c2cb4009de131191d52fd71a6",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 1924,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/response-receipt.json",
+      "role": "recipeResponse",
+      "sha256": "ea97c52f888aae5b6996e829cc992befc0cce98b9c7bf43b7ed76bb3ee0b5819"
+    },
+    {
+      "bytes": 707,
+      "gitBlobID": "96cadcd6dc7b5233b0f94fbc7b510faabf2864c8",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 707,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/request.json",
+      "role": "recipeRequest",
+      "sha256": "df97f686b5d97d3906b14d83652e54994d996fac1f656d195f63f0c40e087a04"
+    },
+    {
+      "bytes": 1340,
+      "gitBlobID": "2467a19d7c31ebd9fc5726013a970b0f46aa0a01",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 1340,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/authenticated-source.json",
+      "role": "recipeAuthentication",
+      "sha256": "8df6f150be82e3bb577cee7150403e71a53239f22bebfc80bfaf68af4968d2cc"
+    },
+    {
+      "bytes": 7367,
+      "gitBlobID": "e29a177c0352105c8c913cc81501d2a993dc80ec",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "maximumBytes": 7367,
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/lexical-declarations.json",
+      "role": "recipeLexical",
+      "sha256": "cfd0bee9047697e392204607316484cbd226db627d60dcfd7401a895b4a85f90"
+    },
+    {
+      "bytes": 321447,
+      "gitBlobID": "5ddb51051af3b680ad55125c864d165d0dbb2283",
+      "gitCommit": "20ae47d8fdddb1935ce3de84bf7d7a0c2d294293",
+      "maximumBytes": 321447,
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/runtime-apk-sbom.json",
+      "role": "installedSBOM",
+      "sha256": "ad786157f25cc2ee14245daa1e1b349b02361d8ae297cd5088ddb6913d1ce1b4"
+    },
+    {
+      "bytes": 16546,
+      "gitBlobID": "799f183d30f68d7f28b9b1ad7e0a542efb50f3f5",
+      "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+      "maximumBytes": 16546,
+      "path": "docs/runtime/linux/netbase-raw-text-results-20261209/ledger-delta.json",
+      "role": "currentLedger",
+      "sha256": "e950aeef11ac77c2032180f8289f67f22dfb959e5be2c5c0588badc07ab0330f"
+    },
+    {
+      "bytes": 11724,
+      "gitBlobID": "e9f0ed9d9297033de4f0ff526682487da4f76bf3",
+      "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+      "maximumBytes": 11724,
+      "path": "docs/runtime/linux/netbase-raw-text-results-20261209/root-intake.json",
+      "role": "currentIntake",
+      "sha256": "0836fd661e5831d57036638f114eade6d552a3643c935f1ec220f65a52c6dc5d"
+    }
+  ],
+  "schema": 1,
+  "source_qualification": {
+    "historicalAcceptedCustodyAtQualification": 202,
+    "manifestBytes": 1446,
+    "manifestPath": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-qualification-ff770f81/public/manifest.json",
+    "manifestSHA256": "09df1219e51abe8bef48b57201d80684b996bfcc4b6ae63ee47a9c17c83e20e2",
+    "reportBytes": 11165,
+    "reportPath": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-qualification-ff770f81/public/qualification.json",
+    "reportSHA256": "fd47d33851e09d1ad9c40eaa3931d71695b9f7ee1a4b5a7f2ee5a18a43f09aad"
+  },
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "version_assignments": [
+    "pkgname=readline",
+    "pkgver=8.3.3",
+    "pkgrel=1",
+    "_myver=${pkgver%.*}"
+  ]
+}

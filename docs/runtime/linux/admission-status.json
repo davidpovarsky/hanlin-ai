@@ -1114,6 +1114,45 @@
       "report": "source-retention-fix-20261208/README.md",
       "status": "IMPLEMENTED_AND_SCOPED_CONTROLS_PASS"
     },
+    "gnuRemote12SourceQualified": {
+      "G0Approved": false,
+      "G1Approved": false,
+      "actualExecuted": false,
+      "authorizationPending": true,
+      "correctedHistoricalObjectGuardAccepted": true,
+      "distributionAllowed": false,
+      "fixedInputs": {
+        "bash9": 9,
+        "readline3": 3
+      },
+      "initialLedgerSchemaFindingPreserved": true,
+      "newCustodyRows": 0,
+      "observedAtUTC": "2026-12-09T06:08:05.817470+00:00",
+      "outerBindings": [
+        {
+          "bytes": 4175,
+          "collectorSHA256": "81592973d0a3e2f0f98d497098407ddde0465cf405dbdbfe6799cdc33c1038d7",
+          "profile": "bash9",
+          "sha256": "244e4a80862351c4f288bfe2e0afbf46195f6540a1350fac5d1ef160f5c1e074",
+          "specificationSHA256": "a6ef850f19b1d1c339f31d27354c910233ef95c1d5409a84c304ced84287c6fe"
+        },
+        {
+          "bytes": 4195,
+          "collectorSHA256": "2ed7ff1c492f0b2a988ca1bde2c591ef0b906440f131c6a912d698338f7f9ff6",
+          "profile": "readline3",
+          "sha256": "188f555749bb1f345917f4d7d918e056b41039e7818f0496d9e28e0b67f0a96c",
+          "specificationSHA256": "0ea052376c1afb7cb855df6d04a516879b559e243dad04575081a2b257fa9426"
+        }
+      ],
+      "referencedCustodyUnchanged": 222,
+      "rootIntake": "docs/runtime/linux/gnu-remote12-source-20261209/root-intake.json",
+      "sourceCommit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+      "sourceFiles": 26,
+      "sourceManifestSHA256": "bc2c6b175e3cf6f6eb0a2988cc43c3ad45792c70835b3f6757fe3c648f80130d",
+      "sourceOnly": true,
+      "sourceReviewSHA256": "884d6bb262aaa99240ce8c88116115f855fcb9f8605bffb558099c17eeb72af6",
+      "unresolvedUnchanged": 44
+    },
     "historicalUnqualified0804Checkpoint": {
       "binaryTag": "binary.b5c4478e10b3",
       "nativeRuns": 0,
@@ -2554,7 +2593,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T05:56:16.902164+00:00",
+  "observedAtUTC": "2026-12-09T06:08:05.817470+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,

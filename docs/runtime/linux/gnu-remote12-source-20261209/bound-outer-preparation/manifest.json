@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "bytes": 2563,
+      "path": "README.md",
+      "sha256": "c443484f1ec02e05aba22dde213aa9037a84651d825a5cb92f29cdd4aa8ab7bf"
+    },
+    {
+      "bytes": 669,
+      "path": "bash9-identity-delta.patch",
+      "sha256": "5806a96fc8407c91c87c81f400121360902782ded6eeda24264cbfd14b05f692"
+    },
+    {
+      "bytes": 2581,
+      "path": "identity-substitutions.json",
+      "sha256": "3db3783ded01003add3a7717be3f7be7c10cccfbdece9fd1fec705df34584494"
+    },
+    {
+      "bytes": 2656,
+      "path": "plan.json",
+      "sha256": "e739567933dbc89a98cb80ecb267576337a24eff531d1e25112132a46242400b"
+    },
+    {
+      "bytes": 4955,
+      "path": "preparation.json",
+      "sha256": "2be0f0b2cd59d477607370e0df7ce0bdc85f5082ce1947b52846b80bced4e7c5"
+    },
+    {
+      "bytes": 1188,
+      "path": "privacy-boundary.json",
+      "sha256": "e4cc84efed4433d4191c421a7d257ab53fc5a55a53b80f7abc5f1fa00227e327"
+    },
+    {
+      "bytes": 677,
+      "path": "readline3-identity-delta.patch",
+      "sha256": "7134dd76ba960379fb540ad9c21dd0ac724fb1b55d50dc23350240ab95203fb4"
+    },
+    {
+      "bytes": 4330,
+      "path": "reuse-proof.json",
+      "sha256": "ef152bc42900484efeeef0a95b768d141e86a323ecadbfd64d088cf36f223a1d"
+    },
+    {
+      "bytes": 4343,
+      "path": "source-bindings.json",
+      "sha256": "5b7aa25feaed656d2894aebcf6eb6e5a2045775e1bdabaa956de6ae750ab68db"
+    }
+  ],
+  "schema": 1,
+  "scope": "Safe source-only bound original outer preparation; manifest itself excluded"
+}

@@ -1,0 +1,100 @@
+{
+  "actualAuthorization": "NOT_GRANTED_BY_THIS_PREPARATION",
+  "actualPathProbes": 0,
+  "authorAgent": "/root/upstream_gate",
+  "capacityOrProcessOrDeviceProbes": 0,
+  "collectorExecutions": 0,
+  "collectorImports": 0,
+  "inputSnapshot": {
+    "bytes": 29710,
+    "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-bound-outer-preparation-ff770f81/private/input-snapshot.json",
+    "sha256": "236f061ee4ad4454e5714af70c2c8684d2bc40127d11f72ff7c9021ee1fdc07b"
+  },
+  "newAcceptedCustody": 0,
+  "predecessorPreserved": true,
+  "preparedAtUTC": "2026-12-09T06:06:38.465309+00:00",
+  "privatePreparationManifest": {
+    "bytes": 1227,
+    "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-bound-outer-preparation-ff770f81/private/manifest.json",
+    "sha256": "ac0bd5a882c20b1f23f2df35f6f1a22785382a95ee19ffc247096d7c7ebc8352"
+  },
+  "profiles": [
+    {
+      "actualPathStringsUnchanged": true,
+      "actualPathsProbed": false,
+      "collectorGitPath": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/collect_raw_text.py",
+      "collectorOutputPathString": "/Users/m1/builds/hanlin-linux-gnu-bash9-raw-text-ff770f81-r1",
+      "collectorSHA256": "81592973d0a3e2f0f98d497098407ddde0465cf405dbdbfe6799cdc33c1038d7",
+      "expectedRequests": 9,
+      "outerOutputPathString": "/Users/m1/builds/hanlin-linux-gnu-bash9-raw-text-dispatch-ff770f81",
+      "predecessorTemplate": {
+        "bytes": 4155,
+        "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-outer-preparation-ff770f81/private/pending-review/bash9/dispatch.py",
+        "sha256": "05d9f3d4ccf187b0c8c9b27bf00206baf0ac9e4f3ff9ae5b4b6c578135141174"
+      },
+      "profile": "bash9",
+      "sourceCommit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+      "sourceReview": {
+        "bytes": 9029,
+        "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-review-ff770f81/closed/gnu-remote12-source-review.json",
+        "sha256": "884d6bb262aaa99240ce8c88116115f855fcb9f8605bffb558099c17eeb72af6"
+      },
+      "specGitPath": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/specification.json",
+      "specSHA256": "a6ef850f19b1d1c339f31d27354c910233ef95c1d5409a84c304ced84287c6fe",
+      "template": {
+        "bytes": 4175,
+        "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-bound-outer-preparation-ff770f81/private/bound/bash9/dispatch.py",
+        "sha256": "244e4a80862351c4f288bfe2e0afbf46195f6540a1350fac5d1ef160f5c1e074"
+      }
+    },
+    {
+      "actualPathStringsUnchanged": true,
+      "actualPathsProbed": false,
+      "collectorGitPath": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/collect_raw_text.py",
+      "collectorOutputPathString": "/Users/m1/builds/hanlin-linux-gnu-readline3-raw-text-ff770f81-r1",
+      "collectorSHA256": "2ed7ff1c492f0b2a988ca1bde2c591ef0b906440f131c6a912d698338f7f9ff6",
+      "expectedRequests": 3,
+      "outerOutputPathString": "/Users/m1/builds/hanlin-linux-gnu-readline3-raw-text-dispatch-ff770f81",
+      "predecessorTemplate": {
+        "bytes": 4175,
+        "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-outer-preparation-ff770f81/private/pending-review/readline3/dispatch.py",
+        "sha256": "e24555f1a133318c527ec23c75e337df32243c7e132c6416dc9958f546f10fa2"
+      },
+      "profile": "readline3",
+      "sourceCommit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+      "sourceReview": {
+        "bytes": 9029,
+        "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-review-ff770f81/closed/gnu-remote12-source-review.json",
+        "sha256": "884d6bb262aaa99240ce8c88116115f855fcb9f8605bffb558099c17eeb72af6"
+      },
+      "specGitPath": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/specification.json",
+      "specSHA256": "0ea052376c1afb7cb855df6d04a516879b559e243dad04575081a2b257fa9426",
+      "template": {
+        "bytes": 4195,
+        "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-bound-outer-preparation-ff770f81/private/bound/readline3/dispatch.py",
+        "sha256": "188f555749bb1f345917f4d7d918e056b41039e7818f0496d9e28e0b67f0a96c"
+      }
+    }
+  ],
+  "requests": 0,
+  "review": {
+    "bytes": 9029,
+    "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-source-review-ff770f81/closed/gnu-remote12-source-review.json",
+    "sha256": "884d6bb262aaa99240ce8c88116115f855fcb9f8605bffb558099c17eeb72af6"
+  },
+  "rootRepositoryModified": false,
+  "rootSoleActualDispatcher": true,
+  "schema": 1,
+  "sourceAuthoringScript": {
+    "bytes": 46801,
+    "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-bound-outer-preparation-ff770f81/private/prepare_bound_outers.py",
+    "sha256": "7703660fe5c1a38f653929c056a8ff4d756b22a98d76df041d9f1674f3aa8ee0"
+  },
+  "sourceCommit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+  "sourceWorktreeModified": false,
+  "status": "SOURCE_ONLY_ROOT_OUTER_REVIEW_PENDING",
+  "tests": 0,
+  "type": "two_fixed_identity_bound_original_GNU12_outer_sources",
+  "wrapperExecutions": 0,
+  "wrapperImports": 0
+}

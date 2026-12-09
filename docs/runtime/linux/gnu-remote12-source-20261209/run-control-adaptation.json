@@ -1,0 +1,99 @@
+{
+  "adaptedRunSourceSHA256": "b96945b7fa6a7986e64b5ee4dfd21cca250db60c3f2c1cc87bca19ba8cce0d33",
+  "baselineRunSourceSHA256": "964add8296f36fffaca147cd0e11bfb03a677975066b4de2a60e371eb68091cf",
+  "schema": 1,
+  "scope": "Text/AST proof only; no collector import or behavior execution",
+  "sourceRecoveredExactly": true,
+  "transformations": [
+    {
+      "count": 1,
+      "new": "spec, spec_raw, admissions = validate_spec(args)",
+      "old": "spec, spec_raw = validate_spec(args)"
+    },
+    {
+      "count": 5,
+      "new": "authenticated_aggregate",
+      "old": "decoded_aggregate"
+    },
+    {
+      "count": 1,
+      "new": "'purpose': spec['purpose'], 'profile': PROFILE, 'startedAtUTC': started,",
+      "old": "'purpose': spec['purpose'], 'startedAtUTC': started,"
+    },
+    {
+      "count": 1,
+      "new": "        save(out / 'reference-admission.json', {'schema': 1, 'references': admissions,\n                                               'acceptedCustodyAtFrozenSource': 204,\n                                               'newCustodyFromSourcePreparation': 0})",
+      "old": "        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect(),\n                                             urllib.request.HTTPSHandler(context=ssl.create_default_context()))"
+    },
+    {
+      "count": 1,
+      "new": "'origin': PACKAGE",
+      "old": "'origin': 'musl'"
+    },
+    {
+      "count": 1,
+      "new": "'httpPath': candidate['path'], 'recipeAportsCommit': APORTS_COMMIT",
+      "old": "'expectedPath': candidate['path'], 'expectedAportsCommit': APORTS_COMMIT"
+    },
+    {
+      "count": 1,
+      "new": "request_once(out",
+      "old": "request_once(opener, out"
+    },
+    {
+      "count": 3,
+      "new": "AUTHENTICATED_EXACT_RECIPE_RAW_TEXT",
+      "old": "AUTHENTICATED_EXACT_RECIPE_SUPPORT_CONTENT"
+    },
+    {
+      "count": 1,
+      "new": "'Required raw-text authentication failed'",
+      "old": "'Required support authentication failed'"
+    },
+    {
+      "count": 1,
+      "new": "            row.update({'status': state['status'], 'httpStatus': state['httpStatus'], 'requestDirectory': relative,\n                        'rawPayloadPath': relative + '/' + candidate['filename'], 'rawBytes': identity['rawBytes'],\n                        'rawSHA256': identity['rawSHA256'], 'rawSHA512': identity['rawSHA512'],\n                        'remoteCommitVerified': False})",
+      "old": "            row.update({'status': state['status'], 'httpStatus': state['httpStatus'], 'requestDirectory': relative,\n                        'decodedSourcePath': relative + '/decoded-source.txt', 'decodedBytes': identity['decodedBytes'],\n                        'decodedSHA256': identity['decodedSHA256'], 'decodedSHA512': identity['decodedSHA512'],\n                        'gitBlob': identity['computedGitBlob']})"
+    },
+    {
+      "count": 1,
+      "new": "'raw_text_closed'",
+      "old": "'support_file_closed'"
+    },
+    {
+      "count": 3,
+      "new": "'aggregateAuthenticatedRawBytes'",
+      "old": "'aggregateDecodedBytes'"
+    },
+    {
+      "count": 1,
+      "new": "count == EXPECTED_REQUESTS",
+      "old": "count == MAX_REQUESTS"
+    },
+    {
+      "count": 1,
+      "new": "'Exact fixed-profile completion required'",
+      "old": "'Exact14-file completion required'"
+    },
+    {
+      "count": 2,
+      "new": "ALL_FIXED_GNU_RAW_TEXTS_AUTHENTICATED",
+      "old": "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+    },
+    {
+      "count": 1,
+      "new": "'recipeGitBlob': RECIPE_BLOB, 'recipeAportsCommit': APORTS_COMMIT",
+      "old": "'recipeGitBlob': RECIPE_BLOB, 'aportsCommit': APORTS_COMMIT"
+    },
+    {
+      "count": 1,
+      "new": "'controllerCommit': args.expected_commit, 'specSHA256': args.expected_spec_sha256,\n                   'collectorSHA256': spec['collector_sha256'], 'profile': PROFILE,\n                   'remoteCommitVerified': False, 'acceptedCustodyAtFrozenSource': 204",
+      "old": "'controllerCommit': args.expected_commit, 'specSHA256': args.expected_spec_sha256,\n                   'collectorSHA256': spec['collector_sha256']"
+    },
+    {
+      "count": 1,
+      "new": "Exact fixed GNU raw-text/recipe checksum custody only; no upstream Git identity, patch application, behavior test, archive fetch or execution",
+      "old": "Exact declared local source text/API custody only; no patch application, behavior test, archive fetch or execution"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "actualCollectorImports": 0,
+  "actualDryRunsOrTests": 0,
+  "actualPatchBodies": 0,
+  "actualRequests": 0,
+  "baseCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+  "currentAcceptedCustody": 204,
+  "fullBatchOwnedEnvelopeBytes": 134217728,
+  "key18PendingNotCounted": true,
+  "ledgerSchemaCorrection": {
+    "correctedSourceStatus": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+    "currentAcceptedCustodyAuthorityUnchanged": 204,
+    "issue": "GNU12-SOURCE-001",
+    "predecessorCommit": "d01f18cb42479c703f76cf66deb6b4cc90527cbe",
+    "predecessorStatus": "SOURCE_BLOCKED_BEFORE_ANY_REQUEST"
+  },
+  "liveCapacityQualified": false,
+  "maximumOriginalPerProfileCeiling": 14,
+  "newAcceptedRows": 0,
+  "noIndependentAcceptanceClaimByAuthor": true,
+  "noNewExecutorOrPackageEngine": true,
+  "orderedProfileNames": [
+    "bash9",
+    "readline3"
+  ],
+  "originalLimitsRaised": false,
+  "originalUNIT6MaximumRequestsActually14": true,
+  "perProfileStorage": {
+    "aggregateRawBytes": 8388608,
+    "minimumHostFreeBytes": 134217728,
+    "ownedBytes": 67108864,
+    "perBodyBytes": 1048576
+  },
+  "profileTimeLimits": {
+    "closeoutSeconds": 30,
+    "outerSeconds": 600,
+    "requestSeconds": 20,
+    "sentinelSeconds": 660,
+    "workSeconds": 570
+  },
+  "profiles": [
+    {
+      "ceiling": 14,
+      "collector": {
+        "bytes": 46798,
+        "path": "bash9/collect_raw_text.py",
+        "sha256": "81592973d0a3e2f0f98d497098407ddde0465cf405dbdbfe6799cdc33c1038d7"
+      },
+      "plan": {
+        "bytes": 14966,
+        "path": "bash9/plan.json",
+        "sha256": "e52bf6a937a8be029bc34edbb26e49edc9e5a6dcfc09bf1948ec0b7139511db1"
+      },
+      "profile": "bash9",
+      "requiredRequests": 9,
+      "sourceOnly": true,
+      "specification": {
+        "bytes": 16072,
+        "path": "bash9/specification.json",
+        "sha256": "a6ef850f19b1d1c339f31d27354c910233ef95c1d5409a84c304ced84287c6fe"
+      }
+    },
+    {
+      "ceiling": 14,
+      "collector": {
+        "bytes": 43462,
+        "path": "readline3/collect_raw_text.py",
+        "sha256": "2ed7ff1c492f0b2a988ca1bde2c591ef0b906440f131c6a912d698338f7f9ff6"
+      },
+      "plan": {
+        "bytes": 11184,
+        "path": "readline3/plan.json",
+        "sha256": "dd97c6ba7abd47eb1dc3175c16f23d3c680b05cfda0a0dca888cb503c441cb28"
+      },
+      "profile": "readline3",
+      "requiredRequests": 3,
+      "sourceOnly": true,
+      "specification": {
+        "bytes": 12230,
+        "path": "readline3/specification.json",
+        "sha256": "0ea052376c1afb7cb855df6d04a516879b559e243dad04575081a2b257fa9426"
+      }
+    }
+  ],
+  "proposedSerialOnly": true,
+  "schema": 1,
+  "sourceQualificationHistorical202Unchanged": true,
+  "status": "SOURCE_ONLY_NOT_RUN_PENDING_INDEPENDENT_REVIEW",
+  "totalPossibleRequests": 12,
+  "totalRows": 266,
+  "unresolved": 62
+}

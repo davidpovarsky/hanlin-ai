@@ -1,0 +1,45 @@
+{
+  "actualOutputOrCapacityProbes": 0,
+  "behavioralTests": 0,
+  "existingManifestPayloadByteParity": 21,
+  "oldManifestRetainedPrivately": true,
+  "oldPrecommitManifestSHA256": "5f8fb067c9414c9509cad7d51fa041b713e196123aca98e81555b28246327bcd",
+  "profiles": [
+    {
+      "capacityProbePerformed": false,
+      "collectorBytes": 44999,
+      "collectorSHA256": "cd93f0ce42dca24186f7f2b56539f5b4f534fd9cd4ba893d82d01e3d4892a262",
+      "fixedRequestCount": 9,
+      "literalConstantSpecEqualities": 11,
+      "networkConstructorSites": 1,
+      "noProjectImportsOrInvocation": true,
+      "outputPathComparedAsStringOnly": true,
+      "profile": "bash9",
+      "requestCeiling": 14,
+      "sourceOnlyASTParsing": true,
+      "specBytes": 14559,
+      "specSHA256": "195a2ba15a7bc13ab5dc4ed35b2c5e5eebe161d6f2005d5a09174dc1e47b66a7"
+    },
+    {
+      "capacityProbePerformed": false,
+      "collectorBytes": 41663,
+      "collectorSHA256": "a3cfbbb260d1ca68d27a31694ee86b27b1b9f5c81ca6bb4e9358b0900ee215b6",
+      "fixedRequestCount": 3,
+      "literalConstantSpecEqualities": 11,
+      "networkConstructorSites": 1,
+      "noProjectImportsOrInvocation": true,
+      "outputPathComparedAsStringOnly": true,
+      "profile": "readline3",
+      "requestCeiling": 14,
+      "sourceOnlyASTParsing": true,
+      "specBytes": 10717,
+      "specSHA256": "9bfd851e52b022fccfefe0a09f62d979f663597c374f20b6587aeb1baf32682d"
+    }
+  ],
+  "recordedUTC": "2026-12-09T05:43:00.457663+00:00",
+  "requestsOrPatchBodies": 0,
+  "schema": 1,
+  "sourceConstantAndSpecificationCorrespondence": true,
+  "sourceFilesImportedOrExecuted": 0,
+  "sourceOnly": true
+}
