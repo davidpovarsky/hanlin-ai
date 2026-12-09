@@ -1,0 +1,27 @@
+{
+  "HTTPStatus": 302,
+  "acceptedRowsAdded": 0,
+  "archiveReceivedOrParsed": false,
+  "bodyBytes": 0,
+  "closedAssessment": {
+    "bytes": 10698,
+    "logicalRecord": "closed-saved-Location-blocker",
+    "sha256": "c57fc1fbdf9373e2c20f580f8ef66b5fb87bc81070737a9b801542fc93b3d346"
+  },
+  "meaning": "The new source is a distinct one-request evidence-retention revision, not a reinterpretation or retry of the closed original operation.",
+  "oldEvidenceAndSourceUnchanged": true,
+  "originalFailedCaptureManifestSHA256": "87862e6d1b1099165ce1071e05cf48c2098c66b64142317a5eb463436d31c009",
+  "originalFailureReceipt": {
+    "bytes": 4917,
+    "sha256": "703bbce1af6bc8b19e2def58a3d25e5a2fc1434d693b7d3c9ffedebb81f8397c"
+  },
+  "originalLocationHeaderNameObserved": true,
+  "originalLocationValueRetained": false,
+  "originalOperationReplayed": false,
+  "originalRootCloseoutSHA256": "25bccc333d8e3a72fdb1d846f720720cd04888ae13394793cb9134d30b3f532a",
+  "rawHeaderValuesAndRuntimeRecordsCopiedToSource": false,
+  "recipeSHA512Verified": false,
+  "requests": 1,
+  "schema": 1,
+  "status": "FAILED"
+}

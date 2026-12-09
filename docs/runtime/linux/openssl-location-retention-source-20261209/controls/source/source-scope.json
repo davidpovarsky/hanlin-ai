@@ -1,0 +1,55 @@
+{
+  "actualOperations": {
+    "HTTP": 0,
+    "actualOutputProbes": 0,
+    "archiveBodyReads": 0,
+    "capacityProbes": 0,
+    "collectorImports": 0,
+    "deviceProbes": 0,
+    "harnessImports": 0,
+    "processProbes": 0,
+    "tests": 0
+  },
+  "authoringHistory": {
+    "preRemoteJavaScriptCompositionStops": 1,
+    "remoteAuthorRetries": 0,
+    "scope": "A JavaScript delimiter error before any remote call; private history retained."
+  },
+  "authoringReads": "Saved immutable source and fixture snapshots; finite Git identity operations.",
+  "baseCommit": "8bb2f747146ff7957c76c79c8ed1e6262258bf7c",
+  "custodyAdded": 0,
+  "historicalLabelsUnchanged": true,
+  "legalClearance": false,
+  "onlyPrefix": "docs/runtime/linux/openssl-location-controls-source-20261209",
+  "originalCollectorAndCoverageUnchanged": true,
+  "preservedSourcePeer": {
+    "bytes": 19518,
+    "meaning": "Source-only; no executed controls claimed.",
+    "sha256": "ad7468f103a2466f294a08200090ad3254dfa6ccc16ca84ab7672fc7f7d4d2e0"
+  },
+  "productAcceptance": false,
+  "rootOnlyFutureActions": [
+    "source review",
+    "concrete bounded invocation",
+    "controlled execution",
+    "result acceptance"
+  ],
+  "schema": 1,
+  "scope": "Eight requested private Location-retention controls. No broader suite or runtime framework.",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "targetCollector": {
+    "bytes": 33152,
+    "commit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+    "gitBlobID": "9bef2c9b971ac69871100216e7eb33306e63e603",
+    "path": "docs/runtime/linux/openssl-location-retention-source-20261209/collect_openssl_source.py",
+    "scope": "Exact source binding only; target not imported or invoked during authoring.",
+    "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d"
+  },
+  "targetCoverage": {
+    "bytes": 2299,
+    "commit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+    "gitBlobID": "fafe6d538ec627e55026bef76afaac9da84ae990",
+    "path": "docs/runtime/linux/openssl-location-retention-source-20261209/coverage-assessment.json",
+    "sha256": "000ad44c7ae5eee61752acf0041436ac64055d8c9941254ea66ca4f763fde7de"
+  }
+}

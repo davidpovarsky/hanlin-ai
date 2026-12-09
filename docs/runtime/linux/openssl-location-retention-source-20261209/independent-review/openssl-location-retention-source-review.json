@@ -1,0 +1,443 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "blockingFindings": [],
+  "closedUTC": "2026-12-09T11:43:50.401053+00:00",
+  "coverage": {
+    "assessmentSHA256": "000ad44c7ae5eee61752acf0041436ac64055d8c9941254ea66ca4f763fde7de",
+    "cases": [
+      {
+        "case": "No Location field",
+        "execution": "NOT_RUN",
+        "sourceExpected": "Private trace reports NO_LOCATION_FIELD, count0 and no value; existing status/body path continues."
+      },
+      {
+        "case": "Exactly one empty or nonempty value within8192 UTF-8bytes",
+        "execution": "NOT_RUN",
+        "sourceExpected": "Retain the unchanged returned string privately and its exact byte length/digest; no URL parsing or validity conclusion."
+      },
+      {
+        "case": "Exactly one value at8192 versus8193 UTF-8bytes",
+        "execution": "NOT_RUN",
+        "sourceExpected": "Inclusive8192 retention;8193 records identity and explicit oversize omission without truncation or follow."
+      },
+      {
+        "case": "Multiple Location fields, equal or different",
+        "execution": "NOT_RUN",
+        "sourceExpected": "Retain ordered index/byte/digest identities only; explicit ambiguity, no full values and no selection."
+      },
+      {
+        "case": "Non-ASCII and JSON-escaped returned header strings",
+        "execution": "NOT_RUN",
+        "sourceExpected": "Digest UTF-8 of the returned logical string, not wire bytes; private JSON round-trip preserves that string."
+      },
+      {
+        "case": "Header total exceeds original65536 character-accounting cap",
+        "execution": "NOT_RUN",
+        "sourceExpected": "The original refusal happens before Location collection; no promised trace. Original header cap semantics are unchanged."
+      },
+      {
+        "case": "Original302 and original200 response paths",
+        "execution": "NOT_RUN",
+        "sourceExpected": "One unchanged request only;302 still reads its bounded error prefix then refuses;200 proceeds through unchanged length/encoding/body/SHA512/parser guards."
+      },
+      {
+        "case": "Trace write error or cancellation within original deadline",
+        "execution": "NOT_RUN",
+        "sourceExpected": "Existing failure/closeout applies; no retry and no claimed trace identity before a successful write. New evidence I/O uses existing request/work/storage budgets."
+      }
+    ],
+    "executed": 0,
+    "existingHDR17ControlsTransferredAsAcceptance": false,
+    "focusedCasesListed": 8,
+    "newHarnessImportedOrRun": false,
+    "remainingDecision": "Root owns the focused controlled-coverage decision, original outer binding, fresh admission and any distinct actual operation. This review grants none of those actions."
+  },
+  "custodyAndHistory": {
+    "alreadyAcceptedAuxvPatchNotRecounted": true,
+    "currentAuthority": {
+      "bytes": 10890,
+      "gitCommit": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+      "logicalRecord": "canonical-current-237-authority",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "currentRootSuppliedAccepted": 237,
+    "currentRootSuppliedUnresolved": 29,
+    "historicalPendingAndNotRunLabelsPreserved": true,
+    "newRowsAdded": 0,
+    "noFull237SetReconstruction": true,
+    "noRuntimeCIProductLegalDistributionAcceptance": true,
+    "originalFailedOperationNotReinterpreted": true,
+    "originalFailureAccepted": 235,
+    "originalFailureRowsAdded": 0,
+    "originalSourceAccepted": 234,
+    "originalSourceUnresolved": 32,
+    "totalLiteralRows": 266,
+    "wholeOriginalChecksumUniverse": 2
+  },
+  "distributionAllowed": false,
+  "executionAuthorizedByThisReview": false,
+  "fixedArtifact": {
+    "aportsRecipeSHA256": "5f4d05b707bfbf6769d8973b6ba9b80a912898ae8897d941baddc3a94e28208c",
+    "aportsRevision": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+    "archiveFilename": "openssl-3.5.10.tar.gz",
+    "expectedRootDirectory": "openssl-3.5.10",
+    "expectedSHA512": "49493c3a39e46275140dba404d6f0130a5c9a55523284ac2982954fb4797eeb04ae5bccd01efc86f97444cff2416b3a1f684a664be8d7ca098455d9a741987dd",
+    "rawBuilddirDeclaration": "builddir=\"$srcdir/openssl-$pkgver\"",
+    "rawRecipeSourceDeclaration": "source=\"https://github.com/openssl/openssl/releases/download/openssl-$pkgver/openssl-$pkgver.tar.gz\n\tauxv.patch\n\t\"",
+    "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz"
+  },
+  "installedPackages": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "Apache-2.0",
+      "name": "libcrypto3",
+      "version": "3.5.10-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "Apache-2.0",
+      "name": "libssl3",
+      "version": "3.5.10-r0"
+    }
+  ],
+  "locationRetentionReview": {
+    "capAppliesTo": "One complete returned Location value encoded as UTF-8, not to the complete JSON file or all identity metadata.",
+    "caseOutcomes": [
+      {
+        "case": "No Location fields",
+        "result": "NO_LOCATION_FIELD; count0, no private value."
+      },
+      {
+        "case": "Exactly one field with UTF-8 length0 through8192 inclusive",
+        "result": "The complete unchanged value is retained in the private evidence file. Empty remains observed empty, without usability or redirect validity claims."
+      },
+      {
+        "case": "Exactly one field above8192 UTF-8bytes",
+        "result": "Length and SHA256 identity only; explicit omission. No prefix/truncation or follow."
+      },
+      {
+        "case": "Multiple Location fields, including equal values",
+        "result": "Ordered index/length/SHA256 identities and explicit multiple-field outcome; no full values, target selection or follow."
+      }
+    ],
+    "directoryAndFilePrivacy": "Original output mkdir0700, umask0077 and exclusive write_json creation remain byte-identical.",
+    "headerAdmission": "The original sum(len(name)+len(value)+4) limit is65536 returned-string characters/accounting units. It is not newly represented as a raw-wire byte cap.",
+    "newFileLogicalName": "location-evidence.private.json",
+    "newValueLimitUTF8Bytes": 8192,
+    "noLocationBehaviorHasExecutedInThisReview": true,
+    "ordinaryReceiptWhitelist": [
+      "responseStatus",
+      "locationFieldCount",
+      "maximumLocationValueBytes",
+      "outcome",
+      "completeValueRetained",
+      "singleFieldIdentity only for exactly one field",
+      "private evidence logical filename/byte count/SHA256"
+    ],
+    "placement": "After original aggregate returned-header admission and the unchanged filtered HTTP receipt, before content-length/status/body logic; inside the existing request try/finally and alarm.",
+    "rawValueInReceiptOrStdout": false,
+    "rawValuesRemainPrivateOnly": true,
+    "safeHeaderAllowlistUnchangedAndExcludesLocation": true,
+    "valueSemantics": "Unmodified HTTPResponse.getheaders() values. No raw-wire identity assertion, URL normalization, URL parsing, target selection or destination contact."
+  },
+  "originalLineage": {
+    "UNIT7AncestorRecorded": {
+      "bytes": 30028,
+      "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+      "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+    },
+    "baselineCollectorBytes": 30967,
+    "baselineCollectorSHA256": "a0fa30630324899c34903aeeb0e18a8030bfcf03021399efca4d76cd19256f3e",
+    "baselineCommit": "c1137cb81dfab203834797eefcb6953ef8f885f3",
+    "baselinePlanSHA256": "732aa6ef89115f16bef4eb61bc8931891655674d440cb2240524dc8549cf55d2",
+    "closedOriginalSourcePeerRecorded": {
+      "bytes": 27273,
+      "scope": "Inherited original source qualification; no successor approval inferred.",
+      "sha256": "2089beb495701a32a585f6668df726dd0883cc3c691ca01b082daa7ba049ffa6"
+    },
+    "completeOriginalByteInverse": {
+      "bytes": 30967,
+      "entireOriginalBytesRecovered": true,
+      "sha256": "a0fa30630324899c34903aeeb0e18a8030bfcf03021399efca4d76cd19256f3e"
+    },
+    "fourFixedIdentityLiteralsOnlyOutsideAddedConstantAndBlock": true,
+    "fullAndRegionalDiffsExact": true,
+    "importsASTEqual": true,
+    "mainAfterUnitStringReversalByteEqual": true,
+    "newBlock": {
+      "bytes": 2118,
+      "sha256": "79a1c24a1c109da0239fa4a483d6fb080423360fe602bfde04a6378184312a15"
+    },
+    "newConstant": {
+      "name": "LOCATION_CAP",
+      "value": 8192
+    },
+    "originalCollectAfterBlockRemovalByteEqual": true,
+    "originalRecipeAPIAndLedgerAuditNotRepeated": true,
+    "referenceBindingsExactOriginalGitBytes": true,
+    "referenceBindingsSHA256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614",
+    "unchanged14HelpersClassAndAuthenticator": [
+      {
+        "byteAndASTEqual": true,
+        "bytes": 34,
+        "name": "Refusal",
+        "sha256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 85,
+        "name": "require",
+        "sha256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 78,
+        "name": "utc",
+        "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 58,
+        "name": "sha",
+        "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 106,
+        "name": "git_blob",
+        "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 283,
+        "name": "git",
+        "sha256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 479,
+        "name": "read_blob",
+        "sha256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 443,
+        "name": "digest_file",
+        "sha256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 305,
+        "name": "write_json",
+        "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 809,
+        "name": "storage_observation",
+        "sha256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 520,
+        "name": "safe_name",
+        "sha256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 456,
+        "name": "safe_link",
+        "sha256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 1718,
+        "name": "physical_tar_inventory",
+        "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 6060,
+        "name": "inspect_archive",
+        "sha256": "e5a66fc3ba75c583b1f86a7f5561e77ab73767241c01352d14260c6029c6be64"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 8408,
+        "name": "authenticate_references",
+        "sha256": "42e7338d2d5e252f59c48b782134b96af8a80321761f22e99f9132be060c1f46"
+      }
+    ]
+  },
+  "preservedBounds": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "productAcceptance": false,
+  "reviewEvidence": {
+    "authorFreezeSHA256": "c88fd36dbaf7a722d067d44120b0edff9e6ddae3afdd8b7c761c626c8e578193",
+    "baselineSnapshotSHA256": "ecc1627bb243e110bef6bb69db4f36ef7dd4fe0aa9fd4ffb4b98606417458805",
+    "privateReadersAndSnapshotsExcludedFromPublicPeer": true,
+    "sourceSnapshotSHA256": "6ef2e62410eb6ac4f9b7e7e89399579a74f759757cce4ba7de26d38b5f92e800",
+    "staticLineageObservationSHA256": "9a1fe10f01bd3356044ccd34577d401d46a63053d0143837ae646511f1304345"
+  },
+  "reviewOperations": {
+    "actualOutputOrResourceProbes": 0,
+    "archiveBodyReadsOrParsing": 0,
+    "deviceProcessOrJobQueries": 0,
+    "existingRecipeAndSourceAuditReplay": 0,
+    "requests": 0,
+    "rootMutations": 0,
+    "sourceEdits": 0,
+    "sourceTextASTAndFixedGitBlobReadsOnly": true,
+    "targetExecutions": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "reviewScope": "Read-only static review of the new private Location evidence block, exact original-code inverse, privacy, timer/exception placement, source metadata and unchanged custody scope. No collector imports, execution, tests, requests, archive bodies, actual paths or live probes.",
+  "reviewer": "quality_upstream",
+  "reviewerHistory": [],
+  "schema": 1,
+  "sourceOnly": true,
+  "status": "SOURCE_ONLY_NO_BLOCKING_FINDING_PENDING_ROOT_CONTROLLED_COVERAGE_AND_DISPATCH_DECISION",
+  "subject": {
+    "bytes": 90757,
+    "collectorSHA256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d",
+    "commit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+    "directParent": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+    "files": 13,
+    "frozenFiles": [
+      {
+        "bytes": 3037,
+        "gitBlobID": "b4e381961eaaead14c230fdd2cd531c9f928f802",
+        "path": "README.md",
+        "sha256": "7aa664e1e094aeeda7779f5d283c79743b7ae83f318a20cdb7822ba5a1783446"
+      },
+      {
+        "bytes": 33152,
+        "gitBlobID": "9bef2c9b971ac69871100216e7eb33306e63e603",
+        "path": "collect_openssl_source.py",
+        "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d"
+      },
+      {
+        "bytes": 4450,
+        "gitBlobID": "35f55c01594e258163a3013635f3e5efd886bdc2",
+        "path": "collector-delta.patch",
+        "sha256": "b277057c10fe3ef85802838a7f9eb92668d3d17e1edd343e5a8251045ec04fbd"
+      },
+      {
+        "bytes": 2299,
+        "gitBlobID": "fafe6d538ec627e55026bef76afaac9da84ae990",
+        "path": "coverage-assessment.json",
+        "sha256": "000ad44c7ae5eee61752acf0041436ac64055d8c9941254ea66ca4f763fde7de"
+      },
+      {
+        "bytes": 2477,
+        "gitBlobID": "f4c0b1be14bb35011e50e347bd5267750b1c0c3f",
+        "path": "lineage.json",
+        "sha256": "f693ae8e97dbbd8505a825093c23631eaafc525371a68cf1178dd85bb33daa08"
+      },
+      {
+        "bytes": 2731,
+        "gitBlobID": "31589fc7fd25ad1d9c4ae93459414ab48f5135e6",
+        "path": "location-retention-delta.patch",
+        "sha256": "646f4a02c2b850c178eaa159cf6330fd270d6956018de2b8a5daf9c55feaf1b3"
+      },
+      {
+        "bytes": 11738,
+        "gitBlobID": "9a6e701b8e7f018daf18407f9272f12ea009cccd",
+        "path": "plan-delta.patch",
+        "sha256": "cd1c381849e6e28dffd0976c239899f596fa32d08742051feb04839c73c8b3b1"
+      },
+      {
+        "bytes": 11947,
+        "gitBlobID": "fc6d06f921fdd2303e31f033a925264c52924b74",
+        "path": "plan.json",
+        "sha256": "1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1"
+      },
+      {
+        "bytes": 1097,
+        "gitBlobID": "82bb70ebc1c33d4c0263cc67d9e35b40c6e6b441",
+        "path": "prior-failure-reference.json",
+        "sha256": "053bc60b36852149236a0b78b53112b9978e62273eacc72ac584509b1754b17a"
+      },
+      {
+        "bytes": 2706,
+        "gitBlobID": "3a12c3c536ef8d513d5ad76a217ea8f3131841fc",
+        "path": "reference-bindings.json",
+        "sha256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614"
+      },
+      {
+        "bytes": 6838,
+        "gitBlobID": "36e1a11bf8fac1581e50412a7eba50417669b494",
+        "path": "reuse-analysis.json",
+        "sha256": "58f202a35b71e296aedcde8d7e9e9a68bd20c2548a40bf8c7093db3f1a858ce3"
+      },
+      {
+        "bytes": 6326,
+        "gitBlobID": "5ddcb188037a6cc0fbcd6870ae00540c7c6261aa",
+        "path": "source-scope.json",
+        "sha256": "40bdf0830443c1f5f33da2c5958ad4dc1964ef585855a6ae0fbaf4a6363f8f92"
+      },
+      {
+        "bytes": 1959,
+        "gitBlobID": "4b015bd3bdaf68ecc874e299d776951ef479af81",
+        "path": "manifest.json",
+        "sha256": "ab03399ab826afe28feda919e383d76589f7ff0b30df668f6606fcdbee512e3d"
+      }
+    ],
+    "fullDeltaSHA256": "b277057c10fe3ef85802838a7f9eb92668d3d17e1edd343e5a8251045ec04fbd",
+    "manifestSHA256": "ab03399ab826afe28feda919e383d76589f7ff0b30df668f6606fcdbee512e3d",
+    "planSHA256": "1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1",
+    "prefix": "docs/runtime/linux/openssl-location-retention-source-20261209",
+    "retentionDeltaSHA256": "646f4a02c2b850c178eaa159cf6330fd270d6956018de2b8a5daf9c55feaf1b3"
+  },
+  "timerFailureAndCleanupReview": {
+    "alternateURLs": 0,
+    "closeoutLimitation": "The original closeout is itself bounded and can be interrupted; this review does not guarantee a completed receipt or hard syscall wall time.",
+    "identityAssignmentOrdering": "The receipt evidence identity is assigned only after write_json returns. An interrupted or failed write can leave no trace or a partial private file without a valid identity; the source does not guarantee a complete trace.",
+    "newEvidenceIOLivesInsideExistingRequestAlarm": true,
+    "noSuccessEquivalenceClaimForNewIOFailure": true,
+    "originalConnectionFinallyAndWorkAlarmRestorationUnchanged": true,
+    "originalSIGALRMAndSIGTERMFailureHandlingUnchanged": true,
+    "ownedStorage": "New evidence uses the existing8MiB metadata and96MiB owned-storage allowances. Original periodic/final storage observations remain, with no new quota or claim that every write has a pre-write whole-directory admission.",
+    "redirectsFollowed": 0,
+    "requestCount": 1,
+    "retries": 0,
+    "unchangedCloseoutReserveSeconds": 30,
+    "unchangedRequestBudgetSeconds": 120,
+    "unchangedTotalBudgetSeconds": 600,
+    "unchangedWorkBudgetSeconds": 570,
+    "writeFailureOrCancellation": "An encoding, metadata-cap, exclusive-create, write or cancellation failure propagates to the original failure/closeout path before subsequent body handling. There is no retry or fallback."
+  },
+  "unchangedRuntimePaths": {
+    "authentication": true,
+    "digestAndArchiveParser": true,
+    "futureObservedValuesUnknown": true,
+    "noticeCollection": true,
+    "oneOriginalHTTPSConnectionAndGETExpression": true,
+    "original200Disposition": "Original length/encoding/body/completion/SHA512/archive inspection/success label unchanged.",
+    "originalNon200Disposition": "Original bounded error-body prefix and status refusal unchanged; a later302 can still fail after private evidence retention.",
+    "sourceSuccessLabel": "ORIGINAL_OPENSSL_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED"
+  }
+}

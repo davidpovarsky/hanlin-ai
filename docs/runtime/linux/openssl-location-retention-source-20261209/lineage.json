@@ -1,0 +1,60 @@
+{
+  "closedOriginalSourcePeer": {
+    "bytes": 27273,
+    "scope": "Inherited original source qualification; no successor approval inferred.",
+    "sha256": "2089beb495701a32a585f6668df726dd0883cc3c691ca01b082daa7ba049ffa6"
+  },
+  "closedSavedEvidenceAssessment": {
+    "bytes": 10698,
+    "logicalRecord": "closed-saved-Location-blocker",
+    "sha256": "c57fc1fbdf9373e2c20f580f8ef66b5fb87bc81070737a9b801542fc93b3d346"
+  },
+  "currentRootAuthority": {
+    "bytes": 10890,
+    "gitCommit": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+    "logicalRecord": "canonical-current-237-authority",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+  },
+  "operationAuthorization": false,
+  "originalInputs": [
+    {
+      "bytes": 30967,
+      "gitCommit": "c1137cb81dfab203834797eefcb6953ef8f885f3",
+      "logicalRecord": "original-collector",
+      "path": "docs/runtime/linux/openssl-archive-source-20261209/collect_openssl_source.py",
+      "sha256": "a0fa30630324899c34903aeeb0e18a8030bfcf03021399efca4d76cd19256f3e"
+    },
+    {
+      "bytes": 7566,
+      "gitCommit": "c1137cb81dfab203834797eefcb6953ef8f885f3",
+      "logicalRecord": "original-plan",
+      "path": "docs/runtime/linux/openssl-archive-source-20261209/plan.json",
+      "sha256": "732aa6ef89115f16bef4eb61bc8931891655674d440cb2240524dc8549cf55d2"
+    },
+    {
+      "bytes": 2706,
+      "gitBlobID": "3a12c3c536ef8d513d5ad76a217ea8f3131841fc",
+      "gitCommit": "c1137cb81dfab203834797eefcb6953ef8f885f3",
+      "logicalRecord": "unchanged-original-reference-bindings",
+      "path": "docs/runtime/linux/openssl-archive-source-20261209/reference-bindings.json",
+      "sha256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614"
+    }
+  ],
+  "originalUNIT7Ancestor": {
+    "bytes": 30028,
+    "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+    "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+  },
+  "parentCommit": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+  "rootRequestedPolicy": {
+    "maximumSingleLocationUTF8Bytes": 8192,
+    "oneGETNoFollowNoRetry": true,
+    "originalHeaderCap": 65536,
+    "rawDestinationParsingForbidden": true,
+    "retentionPrivateOnly": true,
+    "sameOriginalURLAndRecipeSHA512": true
+  },
+  "schema": 1
+}

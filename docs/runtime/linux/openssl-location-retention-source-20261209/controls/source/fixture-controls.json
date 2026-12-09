@@ -1,0 +1,127 @@
+{
+  "allOriginalCapsUnchanged": true,
+  "cases": [
+    {
+      "caseIndex": 1,
+      "execution": "NOT_RUN",
+      "originalCase": "No Location field",
+      "sourceExpected": "Private trace reports NO_LOCATION_FIELD, count0 and no value; existing status/body path continues.",
+      "testMethod": "test_absent_location_keeps_zero_count_and_original_status_refusal"
+    },
+    {
+      "caseIndex": 2,
+      "execution": "NOT_RUN",
+      "originalCase": "Exactly one empty or nonempty value within8192 UTF-8bytes",
+      "sourceExpected": "Retain the unchanged returned string privately and its exact byte length/digest; no URL parsing or validity conclusion.",
+      "testMethod": "test_single_empty_and_nonempty_values_are_retained_privately"
+    },
+    {
+      "caseIndex": 3,
+      "execution": "NOT_RUN",
+      "originalCase": "Exactly one value at8192 versus8193 UTF-8bytes",
+      "sourceExpected": "Inclusive8192 retention;8193 records identity and explicit oversize omission without truncation or follow.",
+      "testMethod": "test_utf8_8192_boundary_is_inclusive_and_8193_is_not_truncated"
+    },
+    {
+      "caseIndex": 4,
+      "execution": "NOT_RUN",
+      "originalCase": "Multiple Location fields, equal or different",
+      "sourceExpected": "Retain ordered index/byte/digest identities only; explicit ambiguity, no full values and no selection.",
+      "testMethod": "test_duplicate_equal_and_different_fields_keep_ordered_identities_only"
+    },
+    {
+      "caseIndex": 5,
+      "execution": "NOT_RUN",
+      "originalCase": "Non-ASCII and JSON-escaped returned header strings",
+      "sourceExpected": "Digest UTF-8 of the returned logical string, not wire bytes; private JSON round-trip preserves that string.",
+      "testMethod": "test_unicode_and_json_escapes_preserve_the_returned_string"
+    },
+    {
+      "caseIndex": 6,
+      "execution": "NOT_RUN",
+      "originalCase": "Header total exceeds original65536 character-accounting cap",
+      "sourceExpected": "The original refusal happens before Location collection; no promised trace. Original header cap semantics are unchanged.",
+      "testMethod": "test_original_header_cap_refuses_before_location_trace"
+    },
+    {
+      "caseIndex": 7,
+      "execution": "NOT_RUN",
+      "originalCase": "Original302 and original200 response paths",
+      "sourceExpected": "One unchanged request only;302 still reads its bounded error prefix then refuses;200 proceeds through unchanged length/encoding/body/SHA512/parser guards.",
+      "testMethod": "test_original_302_prefix_and_200_body_guards_remain_in_force"
+    },
+    {
+      "caseIndex": 8,
+      "execution": "NOT_RUN",
+      "originalCase": "Trace write error or cancellation within original deadline",
+      "sourceExpected": "Existing failure/closeout applies; no retry and no claimed trace identity before a successful write. New evidence I/O uses existing request/work/storage budgets.",
+      "testMethod": "test_write_failure_and_cancellation_propagate_without_receipt_identity"
+    }
+  ],
+  "collector": {
+    "bytes": 33152,
+    "commit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+    "gitBlobID": "9bef2c9b971ac69871100216e7eb33306e63e603",
+    "path": "docs/runtime/linux/openssl-location-retention-source-20261209/collect_openssl_source.py",
+    "scope": "Exact source binding only; target not imported or invoked during authoring.",
+    "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d"
+  },
+  "collectorImports": 0,
+  "controlledBoundaries": {
+    "HTTPS": "original FixtureHTTPS/FixtureResponse with one response",
+    "TLS": "fixture context",
+    "alarms": "recorded setitimer calls, no real alarm",
+    "archiveInspector": "wraps unchanged original inspector",
+    "authentication": "explicit fixture stub",
+    "clock": "original FixtureClock",
+    "expectedDigest": "SHA512 of the authored fixture, or explicit mismatch",
+    "freeSpace": "fixed statvfs fixture",
+    "networkTripwires": [
+      "socket.create_connection",
+      "socket.socket",
+      "socket.getaddrinfo"
+    ],
+    "output": "one TemporaryDirectory per scenario",
+    "traceWriteFaults": "Path.open wrapper only for the owned trace xb stream"
+  },
+  "coverageAssessment": {
+    "bytes": 2299,
+    "commit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+    "gitBlobID": "fafe6d538ec627e55026bef76afaac9da84ae990",
+    "path": "docs/runtime/linux/openssl-location-retention-source-20261209/coverage-assessment.json",
+    "sha256": "000ad44c7ae5eee61752acf0041436ac64055d8c9941254ea66ca4f763fde7de"
+  },
+  "custodyAdded": 0,
+  "limitations": [
+    "No real network, HTTP response, redirect destination, upstream archive, recipe/reference authentication or actual collector output is exercised.",
+    "The collector is loaded only in a future explicit invocation after exact size and SHA256 checks. Authoring used AST parsing only.",
+    "Original collect/write_json/digest comparison/archive inspector and all caps remain unchanged. A small authored USTAR/gzip fixture and its expected SHA512 are controlled inputs.",
+    "Authentication, free space, monotonic clock, alarm delivery, TLS and HTTPS are mocked. Real disk capacity and OS signal/timer delivery are not validated.",
+    "An OSError or original Refusal is injected through the owned trace stream. A zero-byte or partial private trace may remain until temporary-directory cleanup; no successful receipt identity is expected.",
+    "Location identities are UTF-8 of returned logical strings, not HTTP wire bytes or real-header/URL validity.",
+    "main, Git/recipe/API authentication, original outer/process cleanup, real deadlines, signature/product/distribution/legal acceptance remain outside the suite.",
+    "The historical seventeen HDR controls are source-pattern provenance only and are not rerun or transferred as acceptance."
+  ],
+  "methodCount": 8,
+  "methodNames": [
+    "test_absent_location_keeps_zero_count_and_original_status_refusal",
+    "test_single_empty_and_nonempty_values_are_retained_privately",
+    "test_utf8_8192_boundary_is_inclusive_and_8193_is_not_truncated",
+    "test_duplicate_equal_and_different_fields_keep_ordered_identities_only",
+    "test_unicode_and_json_escapes_preserve_the_returned_string",
+    "test_original_header_cap_refuses_before_location_trace",
+    "test_original_302_prefix_and_200_body_guards_remain_in_force",
+    "test_write_failure_and_cancellation_propagate_without_receipt_identity"
+  ],
+  "originalCollectorSourceRewritten": false,
+  "realRequests": 0,
+  "schema": 1,
+  "sourceBaseCommit": "8bb2f747146ff7957c76c79c8ed1e6262258bf7c",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "testFileIdentity": {
+    "bytes": 28323,
+    "path": "test_openssl_location_retention.py",
+    "sha256": "2dae2303cb34f8d8aace7b1150ba8a9c7c40d02de639eb2c564bfca272e76995"
+  },
+  "testsExecuted": 0
+}

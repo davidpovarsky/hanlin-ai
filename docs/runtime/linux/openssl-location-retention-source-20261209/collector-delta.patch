@@ -1,0 +1,72 @@
+--- original-c1137cb8/collect_openssl_source.py
++++ openssl-location-retention/collect_openssl_source.py
+@@ -20,9 +20,9 @@
+ import time
+ 
+ 
+-REPO = Path('/Users/m1/builds/hanlin-linux-openssl-archive-source-ff770f81')
+-PREFIX = 'docs/runtime/linux/openssl-archive-source-20261209'
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-openssl-archive-ff770f81-r1')
++REPO = Path('/Users/m1/builds/hanlin-linux-openssl-location-retention-source-ff770f81')
++PREFIX = 'docs/runtime/linux/openssl-location-retention-source-20261209'
++OUTPUT = Path('/Users/m1/builds/hanlin-linux-openssl-location-retention-ff770f81-r1')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+ REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/'
+@@ -46,6 +46,7 @@
+ TOTAL_SECONDS = 600
+ WORK_SECONDS = 570
+ REQUEST_SECONDS = 120
++LOCATION_CAP = 8 * 1024
+ SAFE_HEADERS = frozenset(['date', 'content-type', 'content-length', 'content-encoding',
+                          'transfer-encoding', 'content-disposition', 'etag',
+                          'last-modified', 'cache-control', 'retry-after',
+@@ -420,6 +421,39 @@
+                            'safeHeaders': [[k, v] for k, v in headers if k.lower() in SAFE_HEADERS],
+                            'omittedHeaderNames': sorted({k for k, v in headers if k.lower() not in SAFE_HEADERS}),
+                            'redirectsFollowed': 0, 'entityBytesOnlyNotHTTPFraming': True}
++        # Retain Location evidence privately; it never selects a request target.
++        location_values = [v for k, v in headers if k.lower() == 'location']
++        location_bytes = [value.encode('utf-8') for value in location_values]
++        location_identities = [
++            {'index': index, 'bytes': len(value), 'sha256': sha(value)}
++            for index, value in enumerate(location_bytes)]
++        location_trace = {
++            'schema': 1, 'privateOnly': True, 'responseStatus': response.status,
++            'locationFieldCount': len(location_values),
++            'maximumLocationValueBytes': LOCATION_CAP,
++            'valueEncoding': 'UTF-8 of each unchanged HTTPResponse.getheaders() value; not HTTP wire bytes',
++            'fieldIdentities': location_identities, 'completeValueRetained': False,
++            'destinationParsedNormalizedOrContacted': False,
++            'redirectsFollowed': 0, 'priorLocationValueInferred': False}
++        if not location_values:
++            location_trace['outcome'] = 'NO_LOCATION_FIELD'
++        elif len(location_values) != 1:
++            location_trace['outcome'] = 'MULTIPLE_LOCATION_FIELDS_VALUES_NOT_RETAINED'
++        elif len(location_bytes[0]) > LOCATION_CAP:
++            location_trace['outcome'] = 'SINGLE_LOCATION_EXCEEDS_CAP_VALUE_NOT_RETAINED'
++        else:
++            location_trace['outcome'] = 'SINGLE_COMPLETE_LOCATION_VALUE_RETAINED'
++            location_trace['completeValueRetained'] = True
++            location_trace['privateLocationValue'] = location_values[0]
++        receipt['locationEvidenceIdentity'] = dict(
++            write_json(OUTPUT / 'location-evidence.private.json', location_trace),
++            logicalName='location-evidence.private.json', privateOnly=True)
++        receipt['locationEvidenceSummary'] = {
++            key: location_trace[key]
++            for key in ('responseStatus', 'locationFieldCount', 'maximumLocationValueBytes',
++                        'outcome', 'completeValueRetained')}
++        if len(location_identities) == 1:
++            receipt['locationEvidenceSummary']['singleFieldIdentity'] = location_identities[0]
+         lengths = [v for k, v in headers if k.lower() == 'content-length']
+         require(len(lengths) <= 1, 'ambiguous HTTP content length')
+         length = int(lengths[0]) if lengths else None
+@@ -472,7 +506,7 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_OPENSSL_ORIGINAL_SOURCE', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_OPENSSL_LOCATION_RETENTION_SOURCE', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,
