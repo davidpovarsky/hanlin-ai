@@ -86,7 +86,7 @@ public struct HanlinShareInboxStore: Sendable {
         let destination = files.appending(path: id.uuidString.lowercased())
         let scoped = source.startAccessingSecurityScopedResource()
         defer { if scoped { source.stopAccessingSecurityScopedResource() } }
-        let inputFD = open(source.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
+        let inputFD = open(source.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK)
         guard inputFD >= 0 else { throw HanlinShareInboxError.invalidFile }
         let input = FileHandle(fileDescriptor: inputFD, closeOnDealloc: true)
         defer { try? input.close() }
@@ -327,7 +327,7 @@ public struct HanlinShareInboxStore: Sendable {
         try Self.requireDirectory(files)
         guard item.file == item.id.uuidString.lowercased() else { throw HanlinShareInboxError.invalidFile }
         let url = files.appending(path: item.id.uuidString.lowercased())
-        let fd = open(url.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
+        let fd = open(url.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK)
         guard fd >= 0 else { throw HanlinShareInboxError.invalidFile }
         let handle = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
         defer { try? handle.close() }
@@ -380,7 +380,7 @@ public struct HanlinShareInboxStore: Sendable {
     }
 
     private static func readRegularFile(_ url: URL) throws -> Data {
-        let fd = open(url.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
+        let fd = open(url.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK)
         guard fd >= 0 else { throw HanlinShareInboxError.invalidFile }
         let handle = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
         defer { try? handle.close() }

@@ -1,0 +1,198 @@
+[
+  {
+    "gid": "1220373923201005",
+    "assignee": null,
+    "completed": false,
+    "modified_at": "2026-12-09T01:11:26.639Z",
+    "name": "[INT-02][CORE] Unified MiniApp Invocation Router, typed envelope, durable AppGroup inbox/outbox",
+    "parent": {
+      "gid": "1220374212463856",
+      "resource_type": "task"
+    },
+    "permalink_url": "https://app.asana.com/1/1219597879016953/task/1220373923201005",
+    "comments": [
+      {
+        "gid": "1221157243520812",
+        "created_at": "2026-12-04T06:38:33.538Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "[HANLIN-FINAL-05 | actual result אחרי cancellation — GREEN תחום ומסירה]\nאטימה 3bef040a29b5e2add94b91341df0a3edbfa28177 בענף hanlin/final05-bridge-20261204. שרשרת: test-only bb00db23642e1f1dfbb947e34d57e8aa5915730d → תיקון f5a93c18583fd55198e2cbc0a1b6791ca267b1d8 → ראיות3bef. root קיבל לקליטה ב-PR38 הקיים; אין טענה שהמקור כבר פורסם.\n\nBaseline אמיתי: 2 מקרי admission נכשלו באובדן התוצאה; בקרת deadline עברה. Candidate job_20e090809947 ב-06:31:26–06:31:42 UTC, Swift exit0: אותן2 פונקציות/3 מקרים עברו, ועוד2 בקרות מקוריות שלא שונו עברו — סה״כ4 פונקציות/5 מקרים. handler entry, כתיבת קובץ בינארי, אות ביטול אמיתי, running לפני הניקוז, typed result, cold reopen ו-no replay נבדקו. deadline נשאר expired ו-cooperative CancellationError נשאר cancelled. אין טענה לכל סדרי האירועים האפשריים של deadline וביטול יחד.\n\n33 חברי RAW נשמרו בדיוק ונבדקו מחדש; כל493 שורות מקור בכל phase הושוו ל-Git, כל497 inputs והשישה pins נשארו pre/post זהים. ההבדל היחיד בין phases הוא Executor131cda5f. VERIFICATION b806574251ac34fc3ac62d6f56942706deb2933cd3a892423e0b94c7c287a2d8; RAW JSON7de80ae87b9240ecfaad839da031d3f257c8ab4dca8e6d616dec6377a2514f75. נתיב docs/product-split/evidence/final05-invocation-outcome-cancellation-20261204. ביקורת מקור עצמאית UX CLEAR; לא הריצה בדיקות מחדש.\n\nזהו מקור/store/executor/קבצים אמיתיים בגרף Platform המקורי, לא Expo/NativeScript action או iOS system ingress. AppIntent, AppGroup פיזי, UI/מכשיר ו-TestFlight נשארים שערים נפרדים. התיקון משנה Node/SDK source input; אינו חלק מ-native16 או ScriptWidget41 ברשימות המקור שנבדקו. INT02 וכלל המטריצה אינם מסומנים הושלמו על בסיס רכיב זה. Mac2 graph/cache הוחזר במפורש ל-root ללא job/writer פעיל; עבודות אחרים וראיות Widget נשמרו.",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      },
+      {
+        "gid": "1221305829287482",
+        "created_at": "2026-12-09T00:40:04.166Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "[נועם | DEV] [SUBAGENT] /root/miniapps_share — תיקון פרטיות מצומצם ב־broker המקורי פורסם למיזוג של root.\n\nCommit 78e3b6f7ccc9e4616176543cd1a394e7ebb9c982; parent 3a57178d0739a852b12180ebcb6bd41bfa653d6b; tree 6f5559586010d72aee8f33d23438ac2389403b98. Branch hanlin/miniapp-broker-audit-privacy-20261209-3be487f3, normal push ו־remote readback exact, worktree נקי. שני קובצי מוצר/בדיקה ו־24 קובצי ראיות בלבד.\n\nהממצא הוא במקור: generic Error description הועתק אל outcome של auditEvents הציבורי שבזיכרון. לא נטענת דליפה שנצפתה בייצור, ברשת או באחסון. השינוי היחיד ב־HanlinMiniAppRequestBroker הוא outcome קבוע \"failure: action_failed\", עם אותה קידומת classification. אותו throw error נשמר. ה־typed built-in outcomes, cancellation, IDs, סדר authorization/preparation/handler/validation, schema וכל budgets נשמרו byte-exact. בדיקת הצרכנים הממוקדת מצאה שימושים ב־success/cancelled/unauthorized/allowed ובזהויות, ללא parser של התיאור החופשי.\n\nבדיקה מקורית חדשה אחת: preparation/handler/validation × timed/untimed =6 מקרים שנכתבו. היא דורשת אותו מופע Error עם אותו תיאור למתקשר, event יחיד וזהויות הבקשה המקוריות, וסירוב לשמור synthetic marker ב־audit המקודד. כל8 המתודות /13 המקרים הקודמים נשמרו; סה״כ מקור9 מתודות /19 מקרים.\n\nסטטוס: Swift baseline וגם candidate NOT_RUN. לא קיים compiler ב־GCP ולא בוצעה הרצת Mac או harness חלופי. reverse של שני המקורות מדויק ו־product-only diff check0. Full staged diff check2 נשמר בגלל רווחי raw evidence בלבד; אין טענת PASS כוללת. סקירת מקור עצמאית P c7cdfaf9bf52bf063378866add1f85620af72eae1c0c2c2381da5aa444e0299c ללא ממצא חוסם; אינה קבלת native.\n\nRoot מחזיק באינטגרציה ובשערי ההרצה המקוריים. המשימה והקבלה הכוללת נשארות פתוחות.\nhttps://github.com/davidpovarsky/hanlin-ai/tree/78e3b6f7ccc9e4616176543cd1a394e7ebb9c982/Evidence/MiniAppBrokerAuditPrivacy-20261209",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      },
+      {
+        "gid": "1221306125546248",
+        "created_at": "2026-12-09T01:11:26.638Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "[נועם | DEV] [SUBAGENT] /root/miniapps_share — תיקון snapshot של תוצאת action במנוע Expo המקורי, מקור ובדיקות Node.\n\nCommit 4b59f29b9731d3aad148cd3a89faad3342556cb1; parent 78e3b6f7ccc9e4616176543cd1a394e7ebb9c982. Branch hanlin/expo-action-json-snapshot-20261209-3be487f3, normal push ו־remote readback exact, worktree נקי. רק שני קובצי מוצר/בדיקה: Packages/HanlinExpoUI/src/miniapp-actions.ts ו־tests/miniapp-actions.test.mjs; שאר הקבצים הם הראיות הקפואות והסקירה.\n\nBaseline אמיתי, דרך oneRequest ו־serveMiniAppActions המקוריים: getter שנבדק כ־7 והחזיר NaN בקריאה השנייה, וגם toJSON לא־enumerable ששינה את הנתון, הסתיימו שניהם ב־success עם count:null. שתי בדיקות נבחרות נכשלו; raw0b887/9c855 נשמרים. לא נטענת תקלה שנצפתה ביישום native.\n\nהתיקון מרחיב את ה־walk הפרטי המקורי כך שיחזיר snapshot שנבדק. stringify/parse המקוריים מקבלים אותו בלבד. finite/cycles/plain objects/undefined נשמרים; null-prototype snapshot שומר own __proto__/constructor כנתונים. אין validator, serializer, queue, schema או API חדש. deliveryID/ACK/cancel loop וכל שאר service body נשמרו byte-exact לאחר היפוך הדלתא.\n\nהרצה ממשית של קובץ הבדיקות המקורי כולו, Node v24.22.0, exit0: 30 תוצאות מדווחות =14 מתודות ראשיות +16 subtests מקוריים, 0fail/cancel/skip/todo. כל עשר המתודות המקוריות/11,073 bytes נשמרו; ארבע נוספו. הבדיקה השלילית החדשה כוללת8 וריאציות בתוך מתודה אחת, ללא ניפוח הספירה. אותן בדיקות חדשות501b שימשו ב־baseline וב־candidate. Getter/toJSON, shared references, own special keys וכללי דחייה נבדקו; בדיקות ה־ACK והביטול המקוריות עברו באותה הרצה.\n\nCandidate0c0c/test501b, manifest5ecd096d, patch e8e180b1, actual focused d2c2c0b3/raw821df. Independent peer bc087f5404b8ed5a2f0bb9c24adcf29810e3fe3c0a5a416380683a51be7e296d. Product-only diff check0; raw evidence whitespace warnings נשמרו. Swift/Expo native/Mac/device NOT_RUN; אין קבלת INT02 מלאה או סגירת משימה. Root מחזיק באינטגרציה ובשערי native.\n\nhttps://github.com/davidpovarsky/hanlin-ai/tree/4b59f29b9731d3aad148cd3a89faad3342556cb1/Evidence/ExpoActionJSONSnapshot-20261209",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      }
+    ]
+  },
+  {
+    "gid": "1220374076182161",
+    "assignee": null,
+    "completed": false,
+    "modified_at": "2026-12-09T00:11:21.503Z",
+    "name": "[INT-04][SHARE] Complete Share Extension -> MiniApp action dispatch, attachments and receipts",
+    "parent": {
+      "gid": "1220374212463856",
+      "resource_type": "task"
+    },
+    "permalink_url": "https://app.asana.com/1/1219597879016953/task/1220374076182161",
+    "comments": [
+      {
+        "gid": "1221265550247528",
+        "created_at": "2026-12-08T00:57:31.018Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "עדכון מקור וראיות בפועל — 08.12.2026, 02:56 Asia/Hebron. שיחה conv-3be487f363704f81bcec61339386b15f; root agent-d14b8a6f85cc47e1a22c53d1d47477a3. העבודה נמשכת בענף מבודד, ללא שינוי בעלות main/הפצה.\n\nהמסלול המקורי מתוך Shortcuts הגיע בפועל למסך הרשאת השיתוף. AllowOnce02 אימת את כל המעטפת של invocation 8F728DCE-0056-418F-931A-43131F56E7D7 ולחץ Allow Once פעם אחת: בדיקת השלב עברה, 7.224 שניות; בקר36.019 שניות/exit0; מקור535 ותוצרים639 נשארו זהים והאפליקציה הראשית נשארה ברקע בנקודות הבדיקה. זה אינו PASS למסלול המוצר.\n\nביומן Apple המקורי, ש־Root קרא עצמאית, WFFileRepresentation מחק את MiniApp Request.hanlin-share.json וביטל URL ב־00:22:23.078–.080UTC. קריאה מאוחרת נכשלה Cocoa260/POSIX2 ואז WFDictionaryContentItem במהלך Share prewarm העלה data parameter is nil ו־ShortcutsUI נסגר בחריגה. לא הייתה כניסה מוכחת להרחבה. ביקורת167 קבצים ונתיבי queue/receipt המדויקים לא מצאה את אותו UUID. לכן Share interaction / Get Result / שימוש בפלט בפעולה הבאה נשארים NOT_COMPLETED.\n\nראיות גולמיות:35 קבצים שולבו ללא שינוי,28 payloads אומתו לפי bytes/hash; raw log SHA256 2b3d69cdf2797a85a95866b4006d941212c52096f274696fa8287c152d313f4e. קובצי מדיה ו־xcresult המקוריים נשמרו במחשב Mac וממופים, ללא טענת שחזור ארכיון.\nhttps://github.com/davidpovarsky/hanlin-ai/tree/490348ffbb4548da386b898c3c047c075bcaafbc/Evidence/ShortcutsExecutionTargets-20261207/apple-ui-runtime02\n\nתיקון מקור חדש לאחר שתי סקירות עצמאיות:\nHanlinSharedMiniAppRequestFile.make משתמש ב־HanlinScriptExtensionStore.materializeResources/storeArtifact המקורי ומחזיר IntentFile(fileURL:) עם removedOnCompletion=false. שם הקובץ ו־public.json נשארו ללא שינוי. ה־URL נשען על hash התוכן בתוך generation המקורי, ולכן בקשות שונות עם אותו שם תצוגה אינן דורסות זו את זו. נשמרים אימות זהות/דור/תוקף/סכמות וגודל, הארטיפקט מאומת לפני החזרה, ולא נוצרות queue entry או receipt בשלב Prepare. ה־Prepare המקורי משתמש באותו store. Share Inbox/loader/routing והמסלול הרגיל אינם מוחלפים.\n\nמקור af437518b474f38bacec7325d0fc888d1b79483c נקלט כ־066c6771f7bd2f2f9e19bc8aa2300a6b58554fba; ענף האינטגרציה נקי ונדחף ב־5fd3c6d69edfd03d2b621cfddd1ea2c88ee6bf0b.\nhttps://github.com/davidpovarsky/hanlin-ai/tree/5fd3c6d69edfd03d2b621cfddd1ea2c88ee6bf0b/Evidence/ShortcutsRequestFile-20261208\n\nנכתבו9 מתודות/11 מקרים, כולם עדיין NOT_RUN: חיי URL ובייטים לאחר סיום IntentFile, הפרדת מזהים מקביליים, כתיבה חוזרת, זיוף קובץ קיים, דור/השבתה/פקיעה, גודל, כניסה ל־Inbox המקורי, duplicateIdentity וביטול מוקדם. בדיקת הביטול החדשה היא חוזה כניסה מפורש; resolve המקורי כבר בדק ביטול, ולכן אין טענה שהמועמד הקודם כתב בקשה שכבר בוטלה. אין טענת rollback אטומי באמצע IO.\n\nמגבלה פתוחה ומפורשת: פקיעת בקשה מונעת ביצוע אך אינה מוחקת את בייטי הקלט שנשמרו כאובייקט generation. אין TTL/prune מקורי שנמצא ואין טענת אחסון זמני או גידול חסום. מדיניות retention באמצעות האחסון המקורי נבדקת לפני הפצה רחבה.\n\nהמשך: שער native ממוקד על כל המקור המקורי, בניית Prepare ו־metadata, ואז invocation חדש בקיצור המקורי והוכחת שיתוף→אינטראקציה→קבלה→Get לפי UUID→הפעולה הבאה. הסימולטור המקורי כובה ונמסר בתיאום למסלול הבדיקות הבא; הנתונים לא נמחקו. אין קבלה במכשיר פיזי או הפצה חדשה.",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      },
+      {
+        "gid": "1221303839435275",
+        "created_at": "2026-12-08T23:10:11.773Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "[נועם | DEV] [SUBAGENT] /root/miniapps_share — המשך מקור מתואם ל־INT-04/ARCH-01, ללא קבלת Share UI או native.\n\nתיקון השירות של פעולות Expo פורסם בענף המבודד hanlin/expo-action-cancellation-20261208-3be487f3, commit cfeb6c757e50a5b23e320b42e764a44b68465642. מסלול ה־channel המקורי מקבל ACK חד־פעמי רק למסירה המזוהה שבוטלה, כדי שהשלמת handler מאוחרת לא תפסיק את שירות הבקשות הבא באותה session. הקריאה המבוטלת נשארת CancellationError; תוצאתה אינה מתפרסמת. מזהים לא מוכרים/לא נמסרים, UUID חוזר עם token ישן, close, ושגיאות הרשאה/תעבורה אינם נבלעים. generic next/complete המקוריים נשמרים.\n\nbaseline אמיתי של שירות TS נכשל לפני בקשה2 ונשמר. הבדיקות הממוקדות עברו בפועל: 10 top-level / 26 Node outcomes כולל16 nested; הן מפעילות את לולאת TS המקורית מול transport fixtures, ללא Swift. 12 מתודות Swift ו־Expo/Share/system/physical acceptance נשארים NOT_RUN. שירות Expo ישן בלי delivery token ממשיך בהתנהגות המקורית; התיקון דורש את שני צדי המקור המעודכנים.\n\nשישה קובצי מקור/בדיקות/תיעוד ו־34 קובצי ראיות; ביקורות עצמאיות5fe20/3791/4cde. Root מחזיק בשילוב. לא שיניתי את ה־Share Inbox/loader/store, את מנוע OpenUI, את main או PR47. שער השיתוף המקורי → אינטראקציה → קבלה → Get Result לפי UUID → פעולה הבאה עדיין נדרש בנפרד.\nhttps://github.com/davidpovarsky/hanlin-ai/tree/cfeb6c757e50a5b23e320b42e764a44b68465642/Evidence/ExpoActionCancellation-20261208",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      },
+      {
+        "gid": "1221305110553989",
+        "created_at": "2026-12-09T00:11:21.503Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "[נועם | DEV] [SUBAGENT] /root/miniapps_share — מסירת מקור מתואמת למסלול הקבצים של Share, ללא הרחבת קבלת INT-04.\n\nהמקור 3a57178d0739a852b12180ebcb6bd41bfa653d6b פורסם ואומת בענף hanlin/share-package-ingress-reuse-20261208-3be487f3. זהו reuse ממוקד של ingress/preview המקורי 8a5cf4f/4b0184f ושל תיקון ZIP בשני קבצי33771f7, על בסיס039c הכולל את תיקוני Form ו־Expo cancellation. אין parser, inbox, queue או runtime חדש.\n\nב־HanlinShareViewController נוספו רק import CoreFoundation וה־Darwin wake המקורי, אחרי store.commit / didCommitBatch ולפני hook committed-batch הקיים. הסרתם משחזרת את כל בקר039c byte-for-byte, כולל cancel/drain/terminal. השינוי אינו מחליף את HanlinMiniAppShareUI, את dispatch/receipts או את החזרת התוצאה לפי invocation ID. החבילות שייכות ל־store המקורי ועוברות ל־preview ואימות מלא דרך PackageCenter; אין התקנה או פעולת MiniApp אוטומטית.\n\nהביקורת העצמאית43598033 נסגרה לאחר תיקון import הלוקליזציה בלבד. שני checks של generator המקורי עברו; ניסיון המתקין הסתיים בארבע שגיאות סביבה בשתי מתודות ונשמר. שמונה בדיקות Swift/OS של ingress והקבלה המלאה Share → אינטראקציה → receipt → Get Result לפי UUID → פעולה הבאה נשארות NOT_RUN/OPEN. אין העברת PASS היסטורי למקור החדש. Root מחזיק בשילוב ובשערים המקוריים.\n\nhttps://github.com/davidpovarsky/hanlin-ai/tree/3a57178d0739a852b12180ebcb6bd41bfa653d6b/Evidence/SharePackageIngress-20261208",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      }
+    ]
+  },
+  {
+    "gid": "1220917834401761",
+    "assignee": null,
+    "completed": false,
+    "modified_at": "2026-12-08T01:04:26.753Z",
+    "name": "[P0][MINIAPPS-SCRIPTABLE-1.8] השלמת יכולות מערכת, ווידג׳טים, Shortcuts ו־SDK — פערים ואימות מלא",
+    "parent": null,
+    "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220917834401761",
+    "comments": [
+      {
+        "gid": "1221233888191140",
+        "created_at": "2026-12-07T13:00:12.209Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "תיאום ארכיטקטורה לפי בקשת הבעלים 07.12.2026 — מסמך מקור משותף: https://app.asana.com/0/1220973088114721/1221233946586333\nמשימת אב Shortcuts × MiniApps: https://app.asana.com/0/1220973088114721/1221079871767235\nSCRIPTABLE-1.8: Run MiniApp Action המקורית כבר כוללת LongRunning/Cancellable ו-IntentFile + Snippet; Wait for MiniApp Result כולל openAppWhenRun=true במקור7de4. לשמר פעולה וחתימות legacy, להרחיב exact result/background, typed conversion ו-native snippet. Persistent data/WidgetKit/ActivityKit דרך המקור הקיים; לא להקים מנוע או תור נוסף.\nזהו עדכון תיעוד/תכנון בלבד. הבעלות וההוראות הקיימות נשמרות, אין הקצאת writer נוספת, פתיחת build מתחרה, שינוי קוד, מיזוג, סגירת משימה או טענת PASS חדשה.",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      },
+      {
+        "gid": "1221236090568257",
+        "created_at": "2026-12-07T13:48:54.267Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "מסירת מקור ממוקדת — 07.12.2026, מסלול /root/miniapps_share בשיחה conv-3be487f363704f81bcec61339386b15f.\n\nבהתאם להוראת הבעלים הנוכחית לביצוע, נוסף Get MiniApp Result במקור HanlinScriptExtensions: App Intent רקע עם UUID מדויק ותוצאת IntentFile, דרך HanlinScriptExtensionStore וה-receipt המקוריים. queued/running/failure/acknowledged אינם הצלחה; cancelled נשמר כביטול. אין enqueue, claim, replay, חיפוש latest או store נוסף. פעולת Wait for MiniApp Result והחתימות הישנות לא השתנו.\n\nנוסף helper ציבורי יחיד HanlinShortcutResultFile.make(_:) לשימוש משותף של Get Result, Snippet והפעולה הישירה: אותם filenames ו-UTTypes הקיימים, UTF-8/bytes/JSON באמצעות HanlinShortcutValueCodec המקורי. הקואורדינטור ובעל מסלול Presentation מתאמים אימוץ שלו.\n\nמקור: 53bb576e5fdba98f8f9c40af03908f216872d2af + תיקון בדיקה 88da2df7c6a8393fb104af079ac2f79cfa24f59f.\nענף pushed ומאומת: hanlin/shortcuts-result-20261207-3be487f3; head ראיות 8a99aa6cd59fffc1ead85f6cdd08881f5d676b5b.\nhttps://github.com/davidpovarsky/hanlin-ai/commit/88da2df7c6a8393fb104af079ac2f79cfa24f59f\n\nאימות שבוצע:\n• הוספת ארבעה מפתחות en/he/zh-Hans במקור HanlinLocalization והפקת טבלת HanlinAppIntents באמצעות generator המקורי; 73 keys, כל 1,432 הרשומות הקודמות נשמרו.\n• Native compiler boundary PASS ב-Xcode 27.2 / Swift 6.4.2 מול מודולי המקור השמורים של 7de4: emit של שני קבצי production ו-typecheck לסוויטה.\n• נשמרו שני ניסיונות שנכשלו: תצורת module maps ישנה ולאחריה שגיאת throwing inference ב-macro בדיקה. השגיאה תוקנה בלי לשנות assertion; ניסיון שלישי עבר.\n• 14 מקרים נכתבו, אך runtimeTestsExecuted=0. אין לייחס להם PASS של הרצה.\n• Full original target/app build, metadata extraction, Shortcuts next-action consumption, Share roundtrip, Snippet ומכשיר פיזי: NOT_RUN.\n\nראיות וגבולות הקבלה המלאים, כולל raw compiler logs/recipes/hash:\nhttps://github.com/davidpovarsky/hanlin-ai/blob/8a99aa6cd59fffc1ead85f6cdd08881f5d676b5b/docs/miniapp-sdk/evidence/background-invocation-result-20261207/README.md\n\nהמשך מאושר: חוזה בקשת Share ואימות admission על המנגנון המקורי, בתיאום עם controller/UI שבבעלות הקואורדינטור. המשימה נשארת פתוחה.",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      }
+    ]
+  },
+  {
+    "gid": "1221233946586333",
+    "assignee": null,
+    "completed": false,
+    "modified_at": "2026-12-09T01:11:28.299Z",
+    "name": "[ARCH-01][SDK MAP] מפת ספריות ומנועים קנוניים — Hanlin, MiniApps, Shortcuts, GSD/Lorvex ו-iTorah",
+    "parent": {
+      "gid": "1221079871767235",
+      "resource_type": "task"
+    },
+    "permalink_url": "https://app.asana.com/1/1219597879016953/project/1220973088114721/task/1221233946586333",
+    "comments": [
+      {
+        "gid": "1221305924135563",
+        "created_at": "2026-12-09T00:44:31.287Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "ARCH-01 source/consumer map update — actual published root head9cc53b98, standalone SDKabd9b55.\n\n1. HanlinShareExtensionUI / original Share Inbox / ScriptingPackageImportView / PackageCenter. Source reused from8a5/4b018/33771, reviewed7-file cut3a571, integratedba49 and published9cc. Existing durable commit, security-scoped copy, batch ID, explicit preview/install, Quick Look, cancel/retry and interactive hook APIs preserved. Owners: original AppExtensions/ScriptStore/ScriptCompiler and MiniApps host; consumers: HanlinApplicationScene and standalone HanlinMiniAppsApp. No new inbox, parser, installer or renderer. Darwin wake is payload-free after commit. Peer43598033;8 Swift/OS cases NOT_RUN.\n\n2. HanlinPresentationSDK/HanlinLocalization canonical cataloge697abb. Three existing-flow alert keys added for EN/HE/zh-Hans;1462 earlier entries and101 AppIntents projection exact. MiniApps receives explicit import; source-level acceptance only. New native localization fixture remains unadmitted, not covered by old catalog PASS.\n\n3. Original SDK authority/reachability producers. Actual four generation/check commands PASS c55f1098 on combined sources.104 sources/223 exports/100 cells unchanged; only4 refs and snapshot metadata update. Original CI plan987e selects real existing gates, no extra engine/catalog or execution inference. Map69 exact source-evidence additions, old770 patterns preserved; root proofs use existing docs/**.\n\n4. Independent iTorahShortcutsKit host resources. Sourceabd9b552/PR3: supplied he.lproj catalog gains13 missing iTorahNativeValue labels; five values reuse Bridge localization,50 prior entries exact. ActionsLab/other hosts consume the original optional resource merge contract. No Hanlin dependency, Swift/template/API or package-graph change. One actual real-installer method baseline13 missing labels→PASS;12 retained methods not rerun. Peerfee71/rootb41a.\n\n5. Pending and separate: original MiniAppCore audit privacy78e3 (peer c7cdf) is published on its isolated branch, root integration next;6 new Swift cases NOT_RUN. Original A2UI product extraction/source generator controls remain unaccepted on Apple. Python3.9.6 import closure blocker020031de is recorded in peer b5ba9060; P is correcting only the original annotation module and required packet hashes. Existing TaskViz/native controllers and original limits remain; no new generator/runtime/interpreter. No Mac staging or release claim.\n\nhttps://github.com/davidpovarsky/hanlin-ai/pull/47\nhttps://github.com/davidpovarsky/iTorahShortcutsKit/pull/3\nhttps://github.com/davidpovarsky/hanlin-ai/tree/9cc53b984dab9f1960d3a17885eb74a18087ad07/docs/miniapp-sdk/evidence/share-ingress-integration-20261209",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      },
+      {
+        "gid": "1221305926823832",
+        "created_at": "2026-12-09T00:57:55.809Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "ARCH-01 delta — canonical HanlinMiniAppCore audit ownership, integrated PR47d691168f.\n\nSource78e3/merge004c changes one original broker audit literal and its existing ResponseValidationTests. Original module retains authorization, lifetime, response validation, IDs, typed errors, audit retention/schema and the same Error rethrow. Generic public in-memory outcome is now fixed failure: action_failed. No additional audit store, error wrapper, parser or runtime. Consumers reviewed: original CanonicalMiniAppIntegrationTests, HanlinAppSplitOriginTests, RequestLifetimeTests; external consumers not exhaustively claimed. Peerc7cdf/root93d95; old8methods/13cases exact, new6casesNOT_RUN.\n\nExisting source-authority/reachability producers updated the sole broker source SHA;104source/223export/100cell contract unchanged, four actual commands passed3a75. Original CI combined plan005742 adds platform-contract gate to prior Share route; planned41 suites are not runtime evidence. Source evidence24 exact paths extends existing839 patterns; no new documentation mapping.\n\nPublished sources/proofs: https://github.com/davidpovarsky/hanlin-ai/tree/d691168fc02e2f658efde5b447ff6c8230d42bc0/docs/miniapp-sdk/evidence/broker-audit-integration-20261209\n\nPending source-only work: same original HanlinExpoUI action-result walk is being extended to serialize one validated snapshot after real portable loss reproduction; no second validator. Original A2UI generator import module uses Optional for Python3.9 with peer494e; before actual Mac generation,3 existing ingress files are refreshed from root004c in the837-file original packet, preserving834 other rows and original guards. No new engine/catalog/renderer, source ownership or native acceptance is inferred.",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      },
+      {
+        "gid": "1221306125712627",
+        "created_at": "2026-12-09T01:11:28.299Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "[נועם | DEV] [SUBAGENT] /root/miniapps_share — ARCH-01: תיקון snapshot בתוצאת action, מסירת מקור 4b59f29b9731d3aad148cd3a89faad3342556cb1.\n\nבעלים קנוני: Packages/HanlinExpoUI/src/miniapp-actions.ts ממשיך להחזיק serveMiniAppActions(invoke, handlers), MiniAppActionInvocation/Handlers/Invoke ו־MiniAppJSONValue. כל exported types/signatures נשמרו. השינוי הוא ב־walk הפרטי הקיים: assertJSONValue הוחלף באותו walk מחזיר snapshotJSONValue, וה־stringify המקורי מקבל את הנתון שנבדק. אין מנוע validation/serialization נפרד, אין dependency/package/catalog/schema/store/queue חדש.\n\nהתלויות והחוזה עם native channel נשארו: actions.register→actions.next→handler→actions.complete, אותה invocation identity, deliveryID, ACK validation ו־sequential cancellation behavior. קטע ה־service שמחוץ לקריאת ה־snapshot מתהפך byte-exact; Swift/ExpoAdapter לא שונו. Source owner /root/miniapps_share, peer /root/presentation_sdk, integration owner /root. Broker78e3 נשאר קפוא ו־root שילב אותו בנפרד.\n\nדרישה: INT02 typed result/error ללא הצלחה שקטה; מדריך SDK המקורי finite acyclic JSON. Baseline2FAIL הוכיח שבדיקה וסריאליזציה של אותו object בשתי קריאות איבדו7 ל־null. Candidate actual Node30PASS (14 top-level +16 nested reported outcomes), אותו oneRequest מקורי ואותו test501b; כל10 methods המקוריים נשמרו. ארבע המתודות החדשות בודקות getters פעם אחת, no hidden toJSON execution, JSON key/reference preservation, וכללי הדחייה המקוריים.\n\nManifest5ecd096d/patch e8e180b1; peer bc087f5404b8ed5a2f0bb9c24adcf29810e3fe3c0a5a416380683a51be7e296d. Source inventory audit/regeneration הוא שלב האינטגרציה המקורי של root; אין שינוי מקור producer בענף זה. Swift/native/device NOT_RUN, no native identity or overall acceptance claim; משימת ARCH והמטריצה נשארות פתוחות.\n\nhttps://github.com/davidpovarsky/hanlin-ai/tree/4b59f29b9731d3aad148cd3a89faad3342556cb1/Evidence/ExpoActionJSONSnapshot-20261209",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      }
+    ]
+  }
+]

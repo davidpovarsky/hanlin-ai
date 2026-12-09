@@ -1,0 +1,55 @@
+{
+  "schema": "SHARE_INBOX_INPUT_KIND_REVERSAL_01",
+  "observedUTC": "2026-12-09T01:31:17.189293+00:00",
+  "base": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "sourceChanges": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+      "beforeSHA256": "36b6a5d9217f3dad964afaf8c83c8fdd03fd0773789f2e8e91e8c99baf941c2d",
+      "afterSHA256": "014323f8ca30d56d27646fa9300534ef2127792bab1608d14043d9d111880176",
+      "bytes": 19943,
+      "literalAdditions": 3,
+      "reverseExact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift",
+      "beforeSHA256": "ef8e5d32329e00a040a307d2c31a372d439657a83f61356134158d5f1cadfd12",
+      "afterSHA256": "d286a54914b2ee71b0af0ba9bb15d2c2340a43d84df48487e3e75ab7d806681e",
+      "bytes": 23192,
+      "addedSpanSHA256": "6a236352d63f79a4aa1d3bddce306db50390ead9c6f5c0e1bc300e1d1aa58fc6",
+      "reverseExact": true
+    }
+  ],
+  "originalTestMethods": [
+    "copiedFilesSurviveProviderDeletionAndPublishOnlyWithTheirWholeBatch",
+    "independentConcurrentBatchesNeverOverwriteEachOtherOrHistoricalInbox",
+    "existingInboxPathsMustBeRealDirectoriesWhenReopened",
+    "cancelledStagingAndCorruptBatchesCannotRemoveOrStarveHealthyItems",
+    "tamperedPathsLinksAndBytesCannotBecomeVerifiedOwnedFiles",
+    "realItemProvidersCopyFilesAndPreserveTextURLAndPerItemErrors",
+    "removingOneBatchPersistsWithoutDeletingFilesOrBreakingQueuedPayloadReads",
+    "legacyRemovalNeverRewritesHistoricalMetadataAndUsesAnIndependentNamespace",
+    "explicitRetriesUseOneDurableSuccessorAndPreserveMixedInput",
+    "concurrentRetryRequestsCannotProduceMultipleExecutableSuccessors",
+    "rejectedAndTamperedInputNeverBecomesARetry",
+    "corruptRemovalRecordsCannotHideOtherBatchesOrOverwriteOriginalData"
+  ],
+  "addedTestMethods": [
+    "directorySourceIsRejectedAndOrdinaryFileStillCommits",
+    "directoryOwnedFileIsRejectedWithoutChangingHealthyBatchOrRetryRecords",
+    "directoryBatchMetadataIsRejectedWithoutStarvingHealthyIngress"
+  ],
+  "finalTestMethodCount": 15,
+  "allOriginalTestBytesPreserved": true,
+  "allOriginalProductionBytesPreservedAfterThreeFlagRemoval": true,
+  "productDiffCheck": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "swiftBaseline": "NOT_RUN",
+  "swiftCandidate": "NOT_RUN",
+  "nativeExecution": false,
+  "alternativeHarness": false,
+  "newInputs": "Bounded directory fixtures plus ordinary files only; no FIFO/live extension/Shortcuts hang test."
+}

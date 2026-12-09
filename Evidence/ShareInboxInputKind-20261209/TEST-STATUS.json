@@ -1,0 +1,45 @@
+{
+  "schema": "ORIGINAL_SHARE_INBOX_TEST_STATUS_01",
+  "target": "HanlinScriptStoreTests",
+  "suite": "HanlinShareInboxStoreTests",
+  "originalMethods": [
+    "copiedFilesSurviveProviderDeletionAndPublishOnlyWithTheirWholeBatch",
+    "independentConcurrentBatchesNeverOverwriteEachOtherOrHistoricalInbox",
+    "existingInboxPathsMustBeRealDirectoriesWhenReopened",
+    "cancelledStagingAndCorruptBatchesCannotRemoveOrStarveHealthyItems",
+    "tamperedPathsLinksAndBytesCannotBecomeVerifiedOwnedFiles",
+    "realItemProvidersCopyFilesAndPreserveTextURLAndPerItemErrors",
+    "removingOneBatchPersistsWithoutDeletingFilesOrBreakingQueuedPayloadReads",
+    "legacyRemovalNeverRewritesHistoricalMetadataAndUsesAnIndependentNamespace",
+    "explicitRetriesUseOneDurableSuccessorAndPreserveMixedInput",
+    "concurrentRetryRequestsCannotProduceMultipleExecutableSuccessors",
+    "rejectedAndTamperedInputNeverBecomesARetry",
+    "corruptRemovalRecordsCannotHideOtherBatchesOrOverwriteOriginalData"
+  ],
+  "newMethods": [
+    "directorySourceIsRejectedAndOrdinaryFileStillCommits",
+    "directoryOwnedFileIsRejectedWithoutChangingHealthyBatchOrRetryRecords",
+    "directoryBatchMetadataIsRejectedWithoutStarvingHealthyIngress"
+  ],
+  "authoredMethodCount": 15,
+  "baseline": {
+    "status": "NOT_RUN",
+    "reason": "Swift unavailable in GCP; no original Apple run authorized or invoked."
+  },
+  "candidate": {
+    "status": "NOT_RUN",
+    "reason": "Same original Swift target remains the required native gate."
+  },
+  "swiftPath": null,
+  "executedSwiftMethods": 0,
+  "reusedSwiftPasses": 0,
+  "macCalls": 0,
+  "liveExtensionOrShortcutsScenario": false,
+  "unmodifiedBlockingPathRun": false,
+  "inputs": "Private bounded directory and ordinary-file fixtures; no FIFO or special-device construction.",
+  "sourceChecks": [
+    "Exact three flag additions reverse production",
+    "Exact one added test span removal restores all prior tests",
+    "Product-only git diff --check exit 0"
+  ]
+}
