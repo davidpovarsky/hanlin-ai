@@ -1,0 +1,32 @@
+{
+  "atUTC": "2026-12-09T22:13:58.633287+00:00",
+  "actualProvider": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-root-integration01/ci-plan01/PROVIDER-TERMINAL.json",
+    "bytes": 3042,
+    "sha256": "5b000b2a7ef0bb9349e628720e819af2428f2dc0b261ddf762f6ec348b2d6135"
+  },
+  "resultSHA256": "8dfc457c8d3606c4520ee0860d85a8e4e7d13b7cffa4ad84a20543a710d50fce",
+  "samples": [
+    {
+      "atUTC": "2026-12-09T22:13:58.359850+00:00",
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    },
+    {
+      "atUTC": "2026-12-09T22:13:58.560114+00:00",
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    }
+  ],
+  "all6Inputs9Metadata2ToolsExact": true,
+  "observedPIDsOnly": [
+    3992769
+  ],
+  "observedPGIDsOnly": [
+    3992769
+  ],
+  "noSignalsSent": true,
+  "resultAcceptance": "Natural0 within original60s; output semantic peer pending",
+  "planSHA256": "0d95a4b2ad58b5c0a95124419ede58988897c113aee84569e5e7f1025c5255e5",
+  "originalFailurePreserved": true
+}

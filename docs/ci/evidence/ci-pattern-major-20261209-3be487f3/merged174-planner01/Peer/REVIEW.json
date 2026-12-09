@@ -1,0 +1,192 @@
+{
+  "schema": "INDEPENDENT_SAVED_PLANNER_OUTPUT_REVIEW_1",
+  "atUTC": "2026-12-09T22:30:58.660473+00:00",
+  "reviewer": "/root/presentation_sdk",
+  "verdict": "NO_BLOCKING_SCOPED_SEMANTIC_FINDING",
+  "scope": "Independent source, saved raw execution, and declarative output-invariant review of the one actual original planner invocation on merged174.",
+  "actualHead": "17449361a75d9baf9232efad31a4158041e12f04",
+  "actualBase": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+  "evidence": {
+    "checks": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-pattern-major-merged-planner-actual01/CHECKS.json",
+      "bytes": 15076,
+      "sha256": "9b98822ca4e45f636e84d663b74132f45a0df49c9e3fee36d0997b00c7795ded",
+      "mode": 420
+    },
+    "result": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-pattern-major-merged-planner-actual01/Actual/RESULT.json",
+      "bytes": 1717,
+      "sha256": "8dfc457c8d3606c4520ee0860d85a8e4e7d13b7cffa4ad84a20543a710d50fce",
+      "mode": 420
+    },
+    "plan": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-pattern-major-merged-planner-actual01/Actual/CI-PLAN.json",
+      "bytes": 452855,
+      "sha256": "0d95a4b2ad58b5c0a95124419ede58988897c113aee84569e5e7f1025c5255e5",
+      "mode": 420
+    },
+    "provider": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-pattern-major-merged-planner-actual01/Actual/PROVIDER-TERMINAL.json",
+      "bytes": 3042,
+      "sha256": "5b000b2a7ef0bb9349e628720e819af2428f2dc0b261ddf762f6ec348b2d6135",
+      "mode": 420
+    },
+    "pairedClosure": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-pattern-major-merged-planner-actual01/Actual/POSTRUN-CUSTODY.json",
+      "bytes": 1011,
+      "sha256": "5f3304c2ae43298a2971313b51230fe56282c240f8fb14881e28cf13ec628fc8",
+      "mode": 420
+    },
+    "rootActualAcceptance": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-pattern-major-merged-planner-actual01/Root/ACTUAL-ACCEPTANCE.json",
+      "bytes": 1915,
+      "sha256": "b6ab909426a650552a6cbfd9efdec3ed8f041fe66ecfbda24f0fb002a16afe2c",
+      "mode": 420
+    },
+    "sourceAdmission": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-pattern-major-merged-planner-actual01/Root/SOURCE-ADMISSION-REVIEW.json",
+      "bytes": 989,
+      "sha256": "4f2a87a58ee6087345567d27fb977ef6362443bbe9d8caff81a5c3744589f3e4",
+      "mode": 420
+    },
+    "sourceBinding": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-pattern-major-merged-planner-actual01/Bindings/BINDING.json",
+      "bytes": 3325,
+      "sha256": "7647d68ecedc57a878e1a60152cffd0a83a2268a8dfcf4accf7f9e57a2813505",
+      "mode": 420
+    },
+    "sourceInputClosure": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-pattern-major-merged-planner-actual01/Bindings/INPUT-CLOSURE.json",
+      "bytes": 10680,
+      "sha256": "69fbe60a3111b27ef4c17536884cf91a0e61bd4003c37484f82648b679635a1f",
+      "mode": 420
+    },
+    "sourceControls": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-pattern-major-merged-planner-actual01/Bindings/SOURCE-CHECKS.json",
+      "bytes": 934,
+      "sha256": "e02fd4779c89e07077f2a0594c135ef0b1185ec4e1214304301faf90843b27f2",
+      "mode": 420
+    },
+    "originalB9aFailure": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-pattern-major-merged-planner-actual01/Baseline-b9a/RESULT.json",
+      "bytes": 1611,
+      "sha256": "d3dae9862124bfe2c0795f87c2863e7a7cc194911ddde9c1ae5a3697a3a0af56",
+      "mode": 420
+    },
+    "reviewerCorrection": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-pattern-major-merged-planner-actual01/Diagnostics/REVIEWER-CHECK-CORRECTION.json",
+      "bytes": 2422,
+      "sha256": "41125d5b1e1b9a83ff30deaa0019c87f839fd69d2697d72d6841a2724740b544",
+      "mode": 420
+    }
+  },
+  "actualExecution": {
+    "invocations": 1,
+    "providerJob": "job_65a142916ec2",
+    "providerNaturalExit": 0,
+    "providerSeconds": 27.67,
+    "childPID": 3992769,
+    "childPGID": 3992769,
+    "childNaturalExit": 0,
+    "childSeconds": 25.150018288986757,
+    "secondsLimit": 60,
+    "TERMDrainSeconds": 5,
+    "KILLWaitSeconds": 2,
+    "childAddressSpaceBytes": 536870912,
+    "perFileOutputLimitBytes": 8388608,
+    "recordedDiskEnvelopeBytes": 33554432,
+    "measuredActualPhaseAllocatedBytes": 507904,
+    "timedOut": false,
+    "signals": [],
+    "stdoutBytes": 14426,
+    "stderrBytes": 0
+  },
+  "semanticChecks": {
+    "changedPathOrderExactlyJoinsFixedSourceVector": 1731,
+    "partition": {
+      "directComponentFiles": 64,
+      "manualOnlyFiles": 3,
+      "noImpactFiles": 1664,
+      "disjointComplete": true
+    },
+    "affectedComponents": 19,
+    "selectedGroups": [
+      "runtimecore_host",
+      "node_runtime",
+      "simulator_mcp_acceptance",
+      "app_unit_tests",
+      "device_build",
+      "simulator_targeted_ui",
+      "nativescript_runtime",
+      "platform_contracts",
+      "ci_router",
+      "nativescript_dependencies",
+      "python_runtime",
+      "simulator_shell_acceptance",
+      "ios_system",
+      "ipa_packaging",
+      "runtimecore_bundle",
+      "simulator_smoke_launch"
+    ],
+    "groupReasonsAndTransitiveConsumersMatchOriginalMap": true,
+    "allPrerequisitesPresent": true,
+    "manualValidation": {
+      "job": "a2ui-media-replay-ui",
+      "target_validation_group": "a2ui_media_replay_ui",
+      "affected_files": [
+        "docs/a2ui/MediaReplayUI/App.swift",
+        "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+        "docs/a2ui/prepare_media_replay_ui.py"
+      ],
+      "executionStatus": "NOT_RUN"
+    },
+    "manualRequirementNotAnAutomatedGroup": true,
+    "selectedConfiguredIdentifiers": 36,
+    "unitConfiguredIdentifiers": 33,
+    "UIConfiguredIdentifiers": 3,
+    "notRequiredConfiguredIdentifiers": 91,
+    "reusedIdentifiers": 0,
+    "filtersBuildArgsStepOutputsAndSavedMarkdownConsistent": true,
+    "explicitOverrides": [],
+    "fullValidation": false,
+    "unknownPathBehavior": "Original raise UnmappedPathsError remains before override routing; source/AST inspected, not executed.",
+    "workflowGate": "Original workflow_dispatch plus explicit a2ui_media_replay_ui selector and no testflight_upload remains unchanged.",
+    "skippedExpensiveConfiguredGroups": 3
+  },
+  "sourceAndCustody": {
+    "sixInputsNineMetadataTwoToolsRehashedExact": true,
+    "rootHead174CleanAtReview": true,
+    "sourceAndMetadataCopiesPreserveBytesModes": true,
+    "boundDriverD0fExactInActualPhase": true,
+    "savedRootPairedPIDAndPGIDAbsenceAuthenticated": true,
+    "newReviewerProcessObservation": false,
+    "rootGitMetadataReadsOnly": true
+  },
+  "priorAcceptance": {
+    "source130Methods": "Already accepted and committed as 130 distinct outcomes across A30/B30/C48/D22. This review neither reruns them nor claims one full-module run.",
+    "root130Receipt": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-root-final-review01.json",
+    "root130SHA256": "5852cf1a1e92749365cbf2be0d14304650a02982ac48514b2eec024e7c525aaa",
+    "oldB9aTimeout": "Preserved as FAILED_TIMEOUT; the successful174 run does not relabel the previous attempt."
+  },
+  "qualifications": [
+    "Actual25.150018s is one successful execution within the original60s cap. The1731-file vector differs from b9a1507; no controlled speedup ratio or measured cache-cause claim is made.",
+    "36 selected and91 not-required are configured selector strings, not actual tests executed or a native skip ledger. Some suite and method identifiers can overlap in eventual native execution.",
+    "The three dedicated MediaReplay inputs remain a pending manual NOT_RUN obligation. No workflow, tests, native compiler, generator, simulator, or device was invoked by this review.",
+    "Original component-first matching means some nested copied proof filenames still trigger component rules despite docs/**. Existing precedence is preserved; the reviewer does not claim all proof paths are no-impact.",
+    "Original32MiB is a recorded envelope and forecast, not an aggregate enforcement assertion in the driver. Actual phase allocation is independently measured; per-file8MiB and childAS512MiB remain the original source limits.",
+    "Root provided the physical process-closure observations. This reviewer authenticates their exact receipts and identity joins without claiming an additional live process observation.",
+    "Any subsequent proof-only commit contains evidence of the174 execution; it is not itself a new planner execution or new native acceptance."
+  ],
+  "reviewerOperations": {
+    "plannerImports": 0,
+    "plannerExecutions": 0,
+    "testsExecuted": 0,
+    "nativeCalls": 0,
+    "rootWorktreeWrites": 0,
+    "sourceEdits": 0
+  },
+  "resourceScopeNotice": "msg-31ee6a46503b49bab49b5c40b2b8842b",
+  "scopeMaximumDiskBytes": 16777216,
+  "scopeMaximumRAMBytes": 134217728,
+  "followthrough": "Compact exact-origin publication packet will be prepared separately under this same source-only resource scope. Root owns any later materialization, commit, or push."
+}

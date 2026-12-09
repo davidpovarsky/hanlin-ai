@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_65a142916ec2",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796854303.9653003,
+    "started_at": "2026-12-09T22:11:44.063462+00:00",
+    "finished_at": "2026-12-09T22:12:11.732215+00:00",
+    "duration_s": 27.67,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 120,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"admitted\": true, \"reviewSHA256\": \"4f2a87a58ee6087345567d27fb977ef6362443bbe9d8caff81a5c3744589f3e4\", \"notice\": {\"ok\": true, \"id\": \"msg-c8561223a1224f58953f9c96679ad9d4\", \"created_at\": 1796854306, \"target\": \"all\"}, \"head\": \"17449361a75d9baf9232efad31a4158041e12f04\", \"output\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-root-integration01/ci-plan01\"}\n{\"result\": {\"atUTC\": \"2026-12-09T22:11:46.435138+00:00\", \"head\": \"17449361a75d9baf9232efad31a4158041e12f04\", \"argv\": [\"/usr/bin/python3\", \"-B\", \"Scripts/CI/plan_affected_validation.py\", \"--base-sha\", \"1f05e66d2d8a3cc2d4e8499eac516070a8dd3227\", \"--head-sha\", \"17449361a75d9baf9232efad31a4158041e12f04\", \"--event-name\", \"workflow_dispatch\", \"--json-output\", \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-root-integration01/ci-plan01/CI-PLAN.json\"], \"cwd\": \"/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3\", \"plannerSHA256\": \"7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48\", \"purpose\": \"Original affected-validation planning only; no workflow dispatch or tests\", \"limits\": {\"seconds\": 60, \"TERMDrain\": 5, \"KILLWait\": 2, \"childAddressSpaceBytes\": 536870912, \"perFileBytes\": 8388608, \"diskCapBytes\": 33554432}, \"preflight\": {\"freeBytes\": 12289986560, \"availableRAMBytes\": 7619133440}, \"endedUTC\": \"2026-12-09T22:12:11.586779+00:00\", \"pid\": 3992769, \"pgid\": 3992769, \"returncode\": 0, \"elapsedSeconds\": 25.150018288986757, \"timedOut\": false, \"signals\": [], \"knownPostWaitClosure\": {\"pid\": \"ESRCH\", \"pgid\": \"ESRCH\"}, \"stdoutSHA256\": \"c0b7688e88fd267255c296a6e9d73d83847232b1c098c30c31651cf4d2e3faa4\", \"stderrSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stdoutBytes\": 14426, \"stderrBytes\": 0, \"planFile\": {\"bytes\": 452855, \"sha256\": \"0d95a4b2ad58b5c0a95124419ede58988897c113aee84569e5e7f1025c5255e5\"}, \"rootHeadUnchanged\": true, \"rootClean\": true}, \"receipt\": {\"path\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-root-integration01/ci-plan01/RESULT.json\", \"bytes\": 1717, \"sha256\": \"8dfc457c8d3606c4520ee0860d85a8e4e7d13b7cffa4ad84a20543a710d50fce\"}, \"stderr\": \"\"}"
+  }
+}

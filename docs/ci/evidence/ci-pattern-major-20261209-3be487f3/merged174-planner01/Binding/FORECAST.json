@@ -1,0 +1,46 @@
+{
+  "atUTC": "2026-12-09T22:09:20.916207+00:00",
+  "scope": "SOURCE_DATA_SIZE_FORECAST_NOT_RUNTIME_OR_PASS_CLAIM",
+  "historical0ea": {
+    "changedFiles": 1299,
+    "jsonBytes": 362581,
+    "stdoutBytes": 13207,
+    "elapsedSeconds": 55.1805203279946,
+    "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-manual-validation-planner-binding-source01/FORECAST.json",
+    "sha256": "53864fdc02ee38fc2d227f42be803e3672876bdcc45254514d64f26fc0ef3127"
+  },
+  "failedB9a": {
+    "changedFiles": 1507,
+    "elapsedSeconds": 60.00715067295823,
+    "returncode": -15,
+    "timedOut": true,
+    "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-merged-planner-binding-source01/Baseline-b9a/RESULT.json",
+    "sha256": "d3dae9862124bfe2c0795f87c2863e7a7cc194911ddde9c1ae5a3697a3a0af56",
+    "outcome": "FAILED_TIMEOUT_REMAINS_FAILED"
+  },
+  "current": {
+    "head": "17449361a75d9baf9232efad31a4158041e12f04",
+    "changedFiles": 1731,
+    "additionalNamesSinceB9a": 224,
+    "removedNamesSinceB9a": 0,
+    "serializedChangedNamesBytes": 207202,
+    "manualRequirementCountExpectedFromExactIntersection": 1,
+    "manualAffectedFiles": [
+      "docs/a2ui/MediaReplayUI/App.swift",
+      "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "docs/a2ui/prepare_media_replay_ui.py"
+    ]
+  },
+  "conservativeOutputAllocationForecastBytes": {
+    "CI_PLAN_json": 2097152,
+    "stdout_original": 524288,
+    "stderr_original": 524288,
+    "STARTED_RESULT_metadata": 262144
+  },
+  "forecastTotalBytes": 3407872,
+  "originalRecordedDiskEnvelopeBytes": 33554432,
+  "originalPerFileHardLimitBytes": 8388608,
+  "runtimeDuration": "Current standalone planner is NOT_RUN. The accepted130 method outcomes do not establish completion within60s or a measured cache-cause/speedup. Preserve original deadline and any actual failure.",
+  "forecastQualification": "Retains prior conservative3,407,872B forecast after checking current filename volume; this is not a formal serialized-output bound. Original8MiB per-file hard limit remains.",
+  "originalDiskCapEnforcement": "Original driver records32MiB but contains no aggregate allocated-byte assertion. No new enforcement or implied historical enforcement is added."
+}

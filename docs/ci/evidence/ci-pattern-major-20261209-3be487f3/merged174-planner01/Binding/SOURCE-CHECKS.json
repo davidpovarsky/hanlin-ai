@@ -1,0 +1,27 @@
+{
+  "atUTC": "2026-12-09T22:09:20.913806+00:00",
+  "originalSHA256": "76aa3c9afb8d7d1b2a135169b29d769877bafba8708afcbd331cab4b2a5173cc",
+  "candidateSHA256": "d0f73c9bee73655fac43bba1691ef6003edfb9bbab212f3cfd580d56c30de666",
+  "wholeInverseByteExact": true,
+  "literalGroups": 3,
+  "occurrences": 3,
+  "unchangedFunctions": [
+    {
+      "name": "git",
+      "bytes": 99,
+      "sha256": "0d240a685aea06aeb401117f989f9f8ff8ab9f2c1dd102297ee26ed4a255295f",
+      "byteAndASTExact": true
+    },
+    {
+      "name": "limits",
+      "bytes": 135,
+      "sha256": "3fe21d6f842eb6255fe070bc66afd9bfde3b4c202e8feb420ca34a7502c91738",
+      "byteAndASTExact": true
+    }
+  ],
+  "originalLimitsAndProcessResultSuffixBytes": 1908,
+  "originalProcessResultSuffixSHA256": "1fadc44ee9e8ac5d6f9759acc445a3fef855bbf51e472336df8ad1b9372b7aa0",
+  "ASTParsedOnly": true,
+  "originalOrCandidateDriverExecutions": 0,
+  "plannerOrTestsExecuted": false
+}
