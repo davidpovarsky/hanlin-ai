@@ -17,7 +17,7 @@ enum HanlinAgentPresentation {
               let version = profile.presentationProfileVersion else { return }
         let host = try OpenUICatalogs.host(
             appID: HanlinApplicationContextRegistry.configuration(for: context.container).appIdentifier,
-            capabilities: ["original-host-actions"])
+            capabilities: ["original-host-actions"], motion: true, motionV2: true)
         let assignment = ConversationPresentationAssignment(conversationID: conversationID,
             profile: .init(profileID, version: version))
         _ = try ProfileResolver.resolve(host: host, conversationID: conversationID, assignment: assignment)

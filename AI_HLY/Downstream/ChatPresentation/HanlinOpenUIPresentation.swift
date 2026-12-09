@@ -131,20 +131,27 @@ final class HanlinAppRichPresentation {
 
     func profile(for conversation: ChatRecords, conversationID: UUID) throws -> ResolvedPresentationProfile {
         _ = try temporaryBinding?.requireCurrent(conversation: conversation, conversationID: conversationID)
-        if descriptor == nil { descriptor = try OpenUICatalogs.host(appID: appID(for: conversation), capabilities: ["original-host-actions"]) }
+        if descriptor == nil { descriptor = try OpenUICatalogs.host(appID: appID(for: conversation), capabilities: ["original-host-actions"], motion: true, motionV2: true) }
         guard let descriptor else { throw PresentationResolutionError.profileUnavailable }
         let assignment = try conversation.presentationAssignmentData.map { try JSONDecoder().decode(ConversationPresentationAssignment.self, from: $0) }
         return try ProfileResolver.resolve(host: descriptor, conversationID: conversationID, assignment: assignment)
     }
 
     func select(_ profileID: String, conversation: ChatRecords, conversationID: UUID, context: ModelContext, temporary: Bool) {
+        select(PresentationReference(profileID), conversation: conversation, conversationID: conversationID,
+               context: context, temporary: temporary)
+    }
+
+    /// Keep the host-selected version when pinning a conversation presentation.
+    func select(_ profile: PresentationReference, conversation: ChatRecords, conversationID: UUID,
+                context: ModelContext, temporary: Bool) {
         let scope = captureWriteScope(for: conversation, in: context)
         do {
             if temporaryBinding != nil && !temporary { throw HanlinHostError.staleContext }
             let owner = try temporaryBinding?.requireCurrent(conversation: conversation,
                 conversationID: conversationID, context: context)
-            let assignment = ConversationPresentationAssignment(conversationID: conversationID, profile: .init(profileID))
-            if descriptor == nil { descriptor = try OpenUICatalogs.host(appID: appID(for: conversation), capabilities: ["original-host-actions"]) }
+            let assignment = ConversationPresentationAssignment(conversationID: conversationID, profile: profile)
+            if descriptor == nil { descriptor = try OpenUICatalogs.host(appID: appID(for: conversation), capabilities: ["original-host-actions"], motion: true, motionV2: true) }
             if let descriptor { _ = try ProfileResolver.resolve(host: descriptor, conversationID: conversationID, assignment: assignment) }
             let bytes = try JSONEncoder().encode(assignment)
             guard !conversation.isDeleted,

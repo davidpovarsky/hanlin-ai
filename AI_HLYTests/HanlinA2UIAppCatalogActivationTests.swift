@@ -116,6 +116,27 @@ struct HanlinA2UIAppCatalogActivationTests {
         }
     }
 
+    @Test func motionProfileSerializesOnlyItsInstalledA2UISubset() throws {
+        let session = try identity()
+        for reference in [OpenUICatalogs.motionProfileReference, OpenUICatalogs.motionV2ProfileReference] {
+            let selected = try HanlinA2UIAppCatalogSelection.resolve(
+                profile: profile(reference: reference), session: session)
+            #expect(selected.reference == reference)
+            #expect(Set(selected.configuration.extensionReferences) == [
+                HanlinRichCatalog.reference, HanlinChartCatalog.reference
+            ])
+            let envelope = try #require(try JSONSerialization.jsonObject(with: selected.capabilityBytes) as? [String: Any])
+            let version = try #require(envelope["1.0"] as? [String: Any])
+            let catalogs = try #require(version["inlineCatalogs"] as? [[String: Any]])
+            #expect(Set(catalogs.compactMap { $0["catalogId"] as? String }) == Set(selected.configuration.catalogIDs))
+            let components = Set(catalogs.flatMap { ($0["components"] as? [String: Any])?.keys.map { $0 } ?? [] })
+            #expect(components.contains("DataTable") && components.contains("DataChart"))
+            #expect(!components.contains("MotionStudyCard") && !components.contains("MotionParallaxPhotos"))
+            #expect(selected.instructions.contains(String(decoding: selected.capabilityBytes, as: UTF8.self)))
+            #expect(selected.instructions.contains("Motion components use the OpenUI catalog."))
+        }
+    }
+
     @Test(.timeLimit(.minutes(1)))
     func preparationFreezesOriginalConfigurationAndCleanupCannotClearAnotherReference() async throws {
         let identity = try identity(), message = UUID(), uiRun = UUID()

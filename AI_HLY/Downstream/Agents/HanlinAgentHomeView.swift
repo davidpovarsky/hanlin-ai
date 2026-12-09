@@ -852,7 +852,7 @@ struct HanlinAgentHomeView: View {
             throw HanlinAgentProfileError.invalid(text("Unable to display this home page."))
         }
         let appID = HanlinApplicationContextRegistry.configuration(for: modelContext.container).appIdentifier
-        let host = try OpenUICatalogs.host(appID: appID, capabilities: ["original-host-actions"])
+        let host = try OpenUICatalogs.host(appID: appID, capabilities: ["original-host-actions"], motion: true, motionV2: true)
         let identity = PresentationMessageIdentity(appID: appID,
             conversationID: conversationID ?? profile.id, messageID: profile.id)
         var reference = host.defaultProfile

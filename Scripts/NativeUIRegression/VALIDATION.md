@@ -81,3 +81,34 @@ On the allocated Mac2 lane:
 The two native suites do not establish the complete product's acceptance.
 The release owner must compose this patch, opt in any intended host profile,
 and complete the full app gates against the exact release candidate.
+
+## Original Quick Look follow-up
+
+A separate incremental run06 executed
+`testOriginalQuickLookOpensDocumentAndRetainsFileAfterDismissal`: one case
+passed in 21.171 seconds, with zero skipped/failed cases and no runtime warnings.
+It performed two open/close cycles against the exact original shared
+`HanlinFileQuickLook` source from 07be0a4d, SHA256
+`f00c2c00ab13083381d2a985291a5dd7c49db8829989f311105c29ffa5e88be3`.
+
+The assertions required the native filename, full-width top navigation,
+actual English/Hebrew document text, the localized original close action,
+and unchanged file contents after both dismissals. The native screenshot
+was visually inspected. This does not cover attachment picker permissions,
+security-scoped imports, or the complete product.
+
+- `NativeQuickLook06.xcresult`, `native-quicklook06.log`,
+  `native06-attachments/manifest.json`.
+- `native-quicklook06-result.json` SHA256
+  `f6d138c294b43d38ece2cf72fa1f2287527e781d89ed8c6f53a3bd754ad60472`.
+- `native-quicklook06-summary.json` SHA256
+  `2bb18e747a1e87b778a80733dd161c073cc4f25ead5cc45241489214748965ee`.
+- `native-quicklook06-inputs.json` captured the exact native source/resource
+  inputs before launch.
+- PID/process group 4436 finished normally and its absence was verified in
+  `native-quicklook06-closure.json`.
+- All 66 recorded shared source inputs from run05 also match the corresponding
+  Git blobs in published commit 178b8eeaefd1a81ff47bcceed19d26d2732b03f6;
+  see `published-native05-source-validation.json`.
+
+The three run05 cases and unchanged earlier inference case were not rerun.

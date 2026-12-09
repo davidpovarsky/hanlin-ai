@@ -100,6 +100,37 @@ import XCTest
         capture(app, "original-inference-rtl-decrement")
     }
 
+    func testOriginalQuickLookOpensDocumentAndRetainsFileAfterDismissal() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-quicklook", "-rtl", "-dark"]
+        app.launch()
+        let open = app.buttons["regression-open-document"]
+        XCTAssertTrue(open.waitForExistence(timeout: 10))
+        let status = app.staticTexts["regression-document-status"]
+        expectation(for: NSPredicate(format: "label == %@", "File ready"), evaluatedWith: status)
+        waitForExpectations(timeout: 5)
+        for iteration in 0..<2 {
+            open.tap()
+            let close = app.buttons["hanlin-file-quicklook-close"]
+            XCTAssertTrue(close.waitForExistence(timeout: 10))
+            XCTAssertEqual(close.label, "Close document")
+            let title = app.navigationBars.matching(
+                NSPredicate(format: "identifier CONTAINS[cd] %@", "hanlin-native-quicklook")).firstMatch
+            XCTAssertTrue(title.waitForExistence(timeout: 10), "The original Quick Look must load the supplied local file")
+            XCTAssertGreaterThan(title.frame.width, app.frame.width * 0.9)
+            XCTAssertLessThan(title.frame.minY, app.frame.height * 0.15)
+            let documentText = app.descendants(matching: .any).matching(
+                NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@",
+                            "Hanlin native document content", "Hanlin native document content")).firstMatch
+            XCTAssertTrue(documentText.waitForExistence(timeout: 10), "Quick Look must render real document contents")
+            capture(app, "original-native-quicklook-open-\(iteration)")
+            close.tap()
+            XCTAssertTrue(open.waitForExistence(timeout: 5))
+            XCTAssertEqual(status.label, "File retained")
+        }
+        capture(app, "original-native-quicklook-dismissed-file-retained")
+    }
+
     private func capture(_ app: XCUIApplication, _ name: String) {
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name

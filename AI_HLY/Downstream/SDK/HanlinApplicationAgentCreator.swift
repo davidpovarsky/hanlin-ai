@@ -30,7 +30,7 @@ public extension HanlinApplicationContext {
                 features: available.modelFeatures.sorted { $0.rawValue < $1.rawValue },
                 unavailabilityReason: available.unavailabilityReason)
         }
-        let presentation = try OpenUICatalogs.host(appID: configuration.appIdentifier, capabilities: ["original-host-actions"])
+        let presentation = try OpenUICatalogs.host(appID: configuration.appIdentifier, capabilities: ["original-host-actions"], motion: true, motionV2: true)
         // Reuse original discovery providers directly. This does not mount a
         // launch host, register invocation routes or open a runtime.
         BuiltinCanonicalRegistrations.ensureRegistered()

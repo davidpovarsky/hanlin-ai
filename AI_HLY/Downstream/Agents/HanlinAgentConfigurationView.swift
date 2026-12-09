@@ -178,7 +178,7 @@ struct HanlinAgentConfigurationView: View {
             do {
                 presentation = try OpenUICatalogs.host(
                     appID: HanlinApplicationContextRegistry.configuration(for: modelContext.container).appIdentifier,
-                    capabilities: ["original-host-actions"])
+                    capabilities: ["original-host-actions"], motion: true, motionV2: true)
             } catch { self.error = error.localizedDescription }
             await catalogSession.prepare(modelContext: modelContext)
             let otherProfiles = models.filter { $0.identity == "agent" && $0.id != profile.id }

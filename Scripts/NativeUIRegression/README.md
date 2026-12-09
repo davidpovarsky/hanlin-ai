@@ -1,7 +1,7 @@
 # Original native interaction regressions
 
 This focused iOS host compiles the original HanlinRichUI, HanlinPresentationKit,
-HanlinLocalization, and HanlinPlatformContracts sources. Three original composer
+HanlinLocalization, and HanlinPlatformContracts sources. Four original ChatUI
 files form a test-only controls module; it is not another product SDK or renderer.
 The host uses the existing native components and supplied data. It does not
 replace the original parser, WebKit, full-chat or physical-device acceptance.
@@ -15,7 +15,9 @@ whose lease you own:
 Cases verify original chart tap and horizontal drag selection, vertical transcript
 scroll beginning inside the plot in LTR and RTL, 44-point photo selectors with
 stable accessibility identifiers, native image inspection/zoom/dismissal, and the
-original inference control's real host binding with an explicit accent.
+original inference control's real host binding with an explicit accent, and
+two native Quick Look open/dismiss cycles with rendered document text and
+retention of the original file.
 
 The chart fixture includes substantial content before the chart so the vertical
 scroll assertion cannot be satisfied or blocked by the transcript's leading
