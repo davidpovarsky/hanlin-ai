@@ -337,9 +337,9 @@ def authenticate_references(bindings):
     literal_pkgver = '0.12.1'
     archive_version = literal_pkgver
     project_name = 'HdrHistogram_c'
-    require(text.splitlines().count('_projname=' + project_name) == 1 and
-            [d['literalValueIfUnambiguous'] for d in declarations if d['name'] == '_projname'] == [project_name],
-            'sole fixed original project-name declaration mismatch')
+    # The historical lexical snapshot omits _projname; the exact raw recipe is bound above.
+    require(text.splitlines().count('_projname=' + project_name) == 1,
+            'sole fixed raw project-name declaration mismatch')
     require(literal_pkgver == ORIGINAL_VERSION == '0.12.1', 'fixed original version mismatch')
     raw_builddir = 'builddir="$srcdir/$_projname-$pkgver"'
     require(text.splitlines().count(raw_builddir) == 1 and

@@ -36,6 +36,19 @@
   "newDownloaderParserSchedulerExecutor": false,
   "reverseReplacementRecoversOriginalByteForByte": true,
   "schema": 1,
+  "sourceReviewCorrection": {
+    "correctedCollectorSHA256": "4f8d9c2816de1b05fa18e27dd423b604c3c1af752971f6f17625f079c14d9f18",
+    "exactRawProjectAssignmentRequired": true,
+    "finding": "HDR-SOURCE-001",
+    "fullReverseToOriginalUNIT7ByteEqual": true,
+    "historicalLexicalRecordsModified": false,
+    "onlyChangedDefinitionFromFirstFreeze": "authenticate_references",
+    "original14DefinitionsRemainByteAndASTEqual": true,
+    "originalCollectorSHA256": "f282ee99f4ee197399f51fe5102780aeba83563e5121b447566dddfa3a632d50",
+    "originalCommit": "4465e37a369235efafc582cd83e84ef97b66e3c6",
+    "removedImpossibleLexicalProjectPredicate": true,
+    "reverseCorrectionRestoresFirstFreezeByteForByte": true
+  },
   "targetImportsOrExecutions": 0,
   "templateReadAsInertASTLiteralOnly": true,
   "unchangedClass": "Refusal",
@@ -146,7 +159,7 @@
   ],
   "unchangedHelperFunctionCount": 13,
   "validatorStructuralChanges": [
-    "Bind sole exact auxiliary project-name declaration in both raw recipe and retained lexical evidence.",
+    "Bind the sole exact auxiliary project-name assignment from the already SHA/API/Git-bound raw recipe. The historical lexical snapshot omits _projname and is preserved unchanged.",
     "Bind raw builddir and fixed expected root from exact project/version literals.",
     "Require exactly two pkgver and one _projname occurrences in the pinned complete URL, then apply only those two fixed substitutions.",
     "Require sole checksum dictionary, one installed package and zero additional local inputs."

@@ -14,7 +14,7 @@ This profile was selected for the smallest declared input scope. No claim about 
 
 The original UNIT7 transport, gzip/tar and notice inspectors remain intact. Fourteen top-level definitions (13 helpers and Refusal), imports and numeric limits are unchanged. The only non-identity specialization is the explicit validator for the exact project/version/source/builddir/checksum declarations. It evaluates no recipe or shell statement and introduces no generic resolver.
 
-The exact reverse delta to UNIT7, structural delta to the inert ordinary-gzip AUTH_TEMPLATE, and seven canonical reference identities are retained. No npm-specific package/LICENSE guard is inherited.
+The exact reverse delta to UNIT7, structural delta to the inert ordinary-gzip AUTH_TEMPLATE, and seven canonical reference identities are retained. The historical lexical snapshot has no _projname entry. After source review identified that mismatch in the first unexecuted freeze, the successor binds the sole exact raw assignment in the same authenticated recipe. Historical captures remain unchanged. No npm-specific package/LICENSE guard is inherited.
 
 ## Unknowns and limits
 

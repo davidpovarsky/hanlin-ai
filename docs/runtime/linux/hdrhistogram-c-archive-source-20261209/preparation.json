@@ -20,6 +20,19 @@
   "rootAndOtherWorktreesUnchanged": true,
   "schema": 1,
   "sourceOnly": true,
+  "sourceReviewCorrection": {
+    "blockedSourceCommit": "4465e37a369235efafc582cd83e84ef97b66e3c6",
+    "collectorRequests": 0,
+    "disposition": "The retained historical lexer omits _projname. The successor requires its sole exact raw assignment from the same authenticated recipe and leaves historical records unchanged.",
+    "finding": "HDR-SOURCE-001",
+    "findingObservation": {
+      "bytes": 2631,
+      "sha256": "cad4e50674930d11f7ee842e4f614e775197499dff011d9072b0f24368fb6e95"
+    },
+    "originalSourceExecuted": false,
+    "targetImports": 0,
+    "tests": 0
+  },
   "targetImports": 0,
   "tests": 0
 }
