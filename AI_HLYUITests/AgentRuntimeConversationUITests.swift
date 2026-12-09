@@ -833,7 +833,7 @@ final class AgentRuntimeConversationUITests: XCTestCase {
             "hanlin-reasoning-expanded-text", "ACTIVITY_FIRST_CHECKPOINT")).firstMatch
         XCTAssertTrue(first.waitForExistence(timeout: 20),
                       "The actual streamed reasoning must arrive before this test can cancel its request")
-        let activity = app.descendants(matching: .any)["hanlin-reasoning-toggle"].firstMatch
+        let activity = app.buttons["hanlin-reasoning-toggle"].firstMatch
         XCTAssertTrue(activity.waitForExistence(timeout: 5) && activity.isHittable)
         tapElement(activity)
         XCTAssertTrue(first.waitForNonExistence(timeout: 5))
