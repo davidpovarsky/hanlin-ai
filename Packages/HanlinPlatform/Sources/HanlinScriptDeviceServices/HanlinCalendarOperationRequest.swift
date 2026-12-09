@@ -448,7 +448,7 @@ public struct HanlinCalendarOperationRequest: Decodable, Sendable {
                 throw HanlinCalendarRequestError.invalidTitle
             }
             if let color = calendar.color,
-               color.range(of: "^#[0-9A-Fa-f]{6}$", options: .regularExpression) == nil {
+               color.range(of: #"\A#[0-9A-Fa-f]{6}\z"#, options: .regularExpression) == nil {
                 throw HanlinCalendarRequestError.invalidField("calendar.color must be #RRGGBB")
             }
             if operation == .updateCalendar, calendar.sourceIdentifier != nil {
