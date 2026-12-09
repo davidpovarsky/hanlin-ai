@@ -1,0 +1,101 @@
+{
+  "allOriginalChecksumRows": [
+    {
+      "declaredSHA512": "35e863cb05ee0a36ac8ecaea1754be7931ed41da3b43f1b65e36abc0581de3cd4b0a020b78d20283502acd6d34385584f8bb5d15d94422c2bab444982b957af6",
+      "filename": "libffi-3.8.2.tar.gz"
+    },
+    {
+      "declaredSHA512": "8575b74cca8838a36e7a286d478de5d6c7887fde7a8aacc284ee2754e953122e4558bec1c0c833a448220d1dd1977ebc5991a1c289bbe221197b3f713a05bd2f",
+      "filename": "fix-tests-fortify.patch"
+    },
+    {
+      "declaredSHA512": "29db8f49cc346d3bff1e76f4621dd64b1e70d714d17b541fca8d1faad991c3efc05cff30c175617606983d8f18985db0fae599a234393cdbfb5b0f92ca22c64d",
+      "filename": "LoongArch-align-the-by-value-aggregate-arguments-wit.patch"
+    },
+    {
+      "declaredSHA512": "5813df66ee7b4f0e0b265821f41cd2fd8b3661054fd93214fc675b46518880cb541046cf0db55714b647b5a3fe534289f0f81be7ee9b5365c0396a4d58146684",
+      "filename": "test-cls-struct-overaligned.patch"
+    }
+  ],
+  "aportsRevision": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+  "archivePayloadOperations": 0,
+  "completeCorrespondingSource": false,
+  "conditionalRecipeScopeEvaluated": false,
+  "countsAreFilenameClassificationsOnly": true,
+  "exactRecipe": {
+    "bytes": 1501,
+    "gitBlobID": "197d9b802b984b91513d7b243e7d39566ac9e3da",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/16-libffi-main/APKBUILD",
+    "sha256": "7617e4bfccd3eb287d097e8e0c46950547156b43d6a4819ac2e6c09b304e2c1f"
+  },
+  "excludedAppendedUpstreamPatches": [],
+  "excludedUncollectedArchive": {
+    "archivePayloadOpened": false,
+    "archiveRequestPrepared": false,
+    "declaredSHA512": "35e863cb05ee0a36ac8ecaea1754be7931ed41da3b43f1b65e36abc0581de3cd4b0a020b78d20283502acd6d34385584f8bb5d15d94422c2bab444982b957af6",
+    "filename": "libffi-3.8.2.tar.gz",
+    "originalSourceFirstLine": "source=\"https://github.com/libffi/libffi/releases/download/v$pkgver/libffi-$pkgver.tar.gz",
+    "referencedCustodyEstablished": false
+  },
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT",
+      "name": "libffi",
+      "version": "3.8.2-r1"
+    }
+  ],
+  "limits": [
+    "Literal checksum custody is not target-selected build-input or complete corresponding-source proof.",
+    "No source, shell, patch, control flow, build or security behavior is evaluated or executed.",
+    "Received original text headers/notices stay byte-exact; checksum custody is not redistribution approval."
+  ],
+  "networkRequests": 0,
+  "noticeInventoryComplete": false,
+  "originPackage": "libffi",
+  "originalChecksumRowCount": 4,
+  "otherSupportFilenameCount": 0,
+  "patchFilenameCount": 3,
+  "rawControlFlowHintsNotEvaluated": [],
+  "rawInitialSourceDeclaration": "source=\"https://github.com/libffi/libffi/releases/download/v$pkgver/libffi-$pkgver.tar.gz\n\tfix-tests-fortify.patch\n\tLoongArch-align-the-by-value-aggregate-arguments-wit.patch\n\ttest-cls-struct-overaligned.patch\n\t\"",
+  "schema": 1,
+  "selectedLiteralLocalInputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "8575b74cca8838a36e7a286d478de5d6c7887fde7a8aacc284ee2754e953122e4558bec1c0c833a448220d1dd1977ebc5991a1c289bbe221197b3f713a05bd2f",
+      "filename": "fix-tests-fortify.patch",
+      "path": "main/libffi/fix-tests-fortify.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Flibffi%2Ffix-tests-fortify.patch?ref=aa6e8637fb04989a94a2584544a9a161b17d42a0"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "29db8f49cc346d3bff1e76f4621dd64b1e70d714d17b541fca8d1faad991c3efc05cff30c175617606983d8f18985db0fae599a234393cdbfb5b0f92ca22c64d",
+      "filename": "LoongArch-align-the-by-value-aggregate-arguments-wit.patch",
+      "path": "main/libffi/LoongArch-align-the-by-value-aggregate-arguments-wit.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Flibffi%2FLoongArch-align-the-by-value-aggregate-arguments-wit.patch?ref=aa6e8637fb04989a94a2584544a9a161b17d42a0"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "5813df66ee7b4f0e0b265821f41cd2fd8b3661054fd93214fc675b46518880cb541046cf0db55714b647b5a3fe534289f0f81be7ee9b5365c0396a4d58146684",
+      "filename": "test-cls-struct-overaligned.patch",
+      "path": "main/libffi/test-cls-struct-overaligned.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Flibffi%2Ftest-cls-struct-overaligned.patch?ref=aa6e8637fb04989a94a2584544a9a161b17d42a0"
+    }
+  ],
+  "selectedLocalInputCount": 3,
+  "sourceDeclarationLines": {
+    "end": 17,
+    "start": 13
+  },
+  "sourceExecuted": false,
+  "sourceOrPatchBehaviorAnalyzed": false,
+  "status": "PREPARED_NOT_REQUESTED",
+  "testsExecuted": 0
+}

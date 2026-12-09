@@ -1,0 +1,137 @@
+{
+  "G0Approved": false,
+  "archivePayloadOperations": 0,
+  "collectorBaseline": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "collectorImportsOrExecutions": 0,
+  "completeCorrespondingSource": false,
+  "currentCoverage": {
+    "reference": {
+      "bytes": 13378,
+      "gitBlobID": "6fdfcabc8fe74d31bc486c28893e5b60588b9ba6",
+      "gitCommit": "f398587cb0a065e1fd2ad9c0f2e50216b7dfcf92",
+      "path": "docs/runtime/linux/ordinary-local-source-results-20261209/ledger-delta.json",
+      "sha256": "f03bded1aac06391af2bad4307bf8cb9f6dd67b84f059601e76cd793e6c3950c"
+    },
+    "total": 266,
+    "withReferencedCustody": 106,
+    "withoutReferencedCustody": 160
+  },
+  "distributionAllowed": false,
+  "eachOuterOriginalTimeoutSeconds": 600,
+  "envelopeMeaning": "192MiB maximum own outputs plus original64MiB margin; no current capacity observation or guarantee.",
+  "excludedUncollectedArchiveCount": 3,
+  "excludedUncollectedArchives": [
+    {
+      "archivePayloadOpened": false,
+      "archiveRequestPrepared": false,
+      "declaredSHA512": "35e863cb05ee0a36ac8ecaea1754be7931ed41da3b43f1b65e36abc0581de3cd4b0a020b78d20283502acd6d34385584f8bb5d15d94422c2bab444982b957af6",
+      "filename": "libffi-3.8.2.tar.gz",
+      "originalSourceFirstLine": "source=\"https://github.com/libffi/libffi/releases/download/v$pkgver/libffi-$pkgver.tar.gz",
+      "referencedCustodyEstablished": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "archiveRequestPrepared": false,
+      "declaredSHA512": "730ea64f7e8815a5e1a4280b1205d77719875de630e6807b3140987b44e7b91215918cf75ed77250cf6feb5de98ff4175555cbba96eaf32564d2f421e723994a",
+      "filename": "Python-3.14.10.tar.xz",
+      "originalSourceFirstLine": "source=\"https://www.python.org/ftp/python/$pkgver/Python-$pkgver.tar.xz",
+      "referencedCustodyEstablished": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "archiveRequestPrepared": false,
+      "declaredSHA512": "460591287d428c8b5a8a2766b5b424d14501fcda12c7118b8f3cc4bfae44b90ac75ca156557f07b6e22542612724d904533e5f70019be07dbbb604c46f03ab69",
+      "filename": "brotli-1.2.1.tar.gz",
+      "originalSourceFirstLine": "source=\"$pkgname-$pkgver.tar.gz::https://github.com/google/brotli/archive/refs/tags/v$pkgver.tar.gz",
+      "referencedCustodyEstablished": false
+    }
+  ],
+  "excludedUpstreamPatchCount": 0,
+  "excludedUpstreamPatches": [],
+  "fixedInitialLocalInputsQualified": true,
+  "hypotheticalCoverageIfAllEightLaterQualify": 114,
+  "hypotheticalMissingRowsAfter": 152,
+  "legalClearance": false,
+  "limitsPerProfile": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "maximumOwnRetainedStorageBytesAcrossProfiles": 201326592,
+  "maximumPotentialAdditionalRowsOnlyAfterActualVerifiedCustody": 8,
+  "maximumProfiles": 3,
+  "maximumTotalCollectorTimeSecondsIfAllThreePass": 1800,
+  "maximumTotalRequestsIfAllPredecessorsPass": 8,
+  "newBatchRunnerOrScheduler": false,
+  "newRowsAfterPreparation": 0,
+  "originalOuterBaseline": {
+    "bytes": 4117,
+    "gitBlobID": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+    "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+  },
+  "outerKillGraceSeconds": 5,
+  "outerTerminationGraceSeconds": 10,
+  "priorFrozenSourceOrResultFilesChanged": false,
+  "productAcceptance": false,
+  "profilesInRootDecisionOrder": [
+    {
+      "aportsRevision": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+      "collectorSHA256": "ea3678c7be4ffc181c1688d47599d96518c90ff6288b72f4bf3eb735c8ceff04",
+      "inputCount": 3,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-libffi-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-libffi-local-inputs-ff770f81-r1",
+      "planSHA256": "da01e2735ecad6d6a9d45df875d5a141bbf57b0af8235ffb703a64f570944825",
+      "profile": "libffi",
+      "recipeSHA256": "7617e4bfccd3eb287d097e8e0c46950547156b43d6a4819ac2e6c09b304e2c1f",
+      "specificationSHA256": "e70e2c0c517a18c0878dd2e5c7d0c87f1ffc1a6fd660a1ab9fe26f0bcebc4c0f"
+    },
+    {
+      "aportsRevision": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+      "collectorSHA256": "893973f136f29c977a438d3de96d7ccc41c0a7da7f108ed09bd1b405078e3311",
+      "inputCount": 3,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-python3-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-python3-local-inputs-ff770f81-r1",
+      "planSHA256": "7b8bd13b1c8c0a2529957198a29c221569815d0f05b374b223fc189064e33f89",
+      "profile": "python3",
+      "recipeSHA256": "0163243dd05588f9bb74f4c61c8aee0a4b0ae0fab218389d07f0a8009ce07297",
+      "specificationSHA256": "55aeef86e277e6c71b1caeaf47555b09d5db6a04a745cb000aa32181d24852ba"
+    },
+    {
+      "aportsRevision": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+      "collectorSHA256": "232a5a888faee150f36e8000b72e84aaa335a2ca51ee2f73bbd143c801a55cb5",
+      "inputCount": 2,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-brotli-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-brotli-local-inputs-ff770f81-r1",
+      "planSHA256": "23c473be693afbebdfa3afe7b2d6728ed5f6f26d601e70054993ae6a8fc9cfa0",
+      "profile": "brotli",
+      "recipeSHA256": "f9a8f0e7a72518e32c90098916a889a18469aa0148fa0c088be4e4c5d9473f29",
+      "specificationSHA256": "179ba42d0062ffe91f773ef6c698e1008a1e0828f7a4af3801f02d444abbdf97"
+    }
+  ],
+  "proposedBatchFreeSpaceEnvelopeBytes": 268435456,
+  "rootAloneDispatchesEachOriginalOuter": true,
+  "schema": 1,
+  "securityClearance": false,
+  "serialOnly": true,
+  "sizesAreProposedCapsNotObservedDownloads": true,
+  "sourceAppendLoopEvaluated": false,
+  "sourcePreparationRequests": 0,
+  "status": "SOURCE_PREPARED_ACTUAL_NOT_RUN",
+  "stopAfterFirstNonAcceptingOrUnknownOutcome": true,
+  "testsExecuted": 0
+}

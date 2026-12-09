@@ -1,0 +1,132 @@
+{
+  "allOriginalChecksumRows": [
+    {
+      "declaredSHA512": "730ea64f7e8815a5e1a4280b1205d77719875de630e6807b3140987b44e7b91215918cf75ed77250cf6feb5de98ff4175555cbba96eaf32564d2f421e723994a",
+      "filename": "Python-3.14.10.tar.xz"
+    },
+    {
+      "declaredSHA512": "f1ecb004871dc7e0c794eebe94ca1084b211924ecc97edc57f32a7c8df5d572e9ca6cdc45d6fc08009e480eb9a2c9f3d359d46989dc72c03679eb94ad97a2916",
+      "filename": "idle.desktop"
+    },
+    {
+      "declaredSHA512": "46dd8230ee2ab66e9c4157c10b2bd9c414fd7f30be0bee73e21a9eea88f63fff362d47828e0fc77ddc59df097b414b21505f8b5f98bc866381115c58ae3f4862",
+      "filename": "externally-managed"
+    },
+    {
+      "declaredSHA512": "ab8eaa2858d5109049b1f9f553198d40e0ef8d78211ad6455f7b491af525bffb16738fed60fc84e960c4889568d25753b9e4a1494834fea48291b33f07000ec2",
+      "filename": "musl-find_library.patch"
+    }
+  ],
+  "aportsRevision": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+  "archivePayloadOperations": 0,
+  "completeCorrespondingSource": false,
+  "conditionalRecipeScopeEvaluated": false,
+  "countsAreFilenameClassificationsOnly": true,
+  "exactRecipe": {
+    "bytes": 8689,
+    "gitBlobID": "67878f566044b54d994ce724643513ee48ad8029",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/31-python3-main/APKBUILD",
+    "sha256": "0163243dd05588f9bb74f4c61c8aee0a4b0ae0fab218389d07f0a8009ce07297"
+  },
+  "excludedAppendedUpstreamPatches": [],
+  "excludedUncollectedArchive": {
+    "archivePayloadOpened": false,
+    "archiveRequestPrepared": false,
+    "declaredSHA512": "730ea64f7e8815a5e1a4280b1205d77719875de630e6807b3140987b44e7b91215918cf75ed77250cf6feb5de98ff4175555cbba96eaf32564d2f421e723994a",
+    "filename": "Python-3.14.10.tar.xz",
+    "originalSourceFirstLine": "source=\"https://www.python.org/ftp/python/$pkgver/Python-$pkgver.tar.xz",
+    "referencedCustodyEstablished": false
+  },
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "PSF-2.0",
+      "name": "pyc",
+      "version": "3.14.10-r1"
+    },
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "PSF-2.0",
+      "name": "python3",
+      "version": "3.14.10-r1"
+    },
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "PSF-2.0",
+      "name": "python3-pyc",
+      "version": "3.14.10-r1"
+    },
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "PSF-2.0",
+      "name": "python3-pycache-pyc0",
+      "version": "3.14.10-r1"
+    }
+  ],
+  "limits": [
+    "Literal checksum custody is not target-selected build-input or complete corresponding-source proof.",
+    "No source, shell, patch, control flow, build or security behavior is evaluated or executed.",
+    "Received original text headers/notices stay byte-exact; checksum custody is not redistribution approval."
+  ],
+  "networkRequests": 0,
+  "noticeInventoryComplete": false,
+  "originPackage": "python3",
+  "originalChecksumRowCount": 4,
+  "otherSupportFilenameCount": 2,
+  "patchFilenameCount": 1,
+  "rawControlFlowHintsNotEvaluated": [
+    {
+      "line": 156,
+      "raw": "\tcase \"$CARCH\" in"
+    },
+    {
+      "line": 224,
+      "raw": "\tcase \"$CARCH\" in"
+    },
+    {
+      "line": 254,
+      "raw": "\tfor size in 16 32 48 256; do"
+    }
+  ],
+  "rawInitialSourceDeclaration": "source=\"https://www.python.org/ftp/python/$pkgver/Python-$pkgver.tar.xz\n\tidle.desktop\n\texternally-managed\n\tmusl-find_library.patch\n\t\"",
+  "schema": 1,
+  "selectedLiteralLocalInputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "f1ecb004871dc7e0c794eebe94ca1084b211924ecc97edc57f32a7c8df5d572e9ca6cdc45d6fc08009e480eb9a2c9f3d359d46989dc72c03679eb94ad97a2916",
+      "filename": "idle.desktop",
+      "path": "main/python3/idle.desktop",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpython3%2Fidle.desktop?ref=576bdecb74452b7f9dbc0b7086d746880bf1afc6"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "46dd8230ee2ab66e9c4157c10b2bd9c414fd7f30be0bee73e21a9eea88f63fff362d47828e0fc77ddc59df097b414b21505f8b5f98bc866381115c58ae3f4862",
+      "filename": "externally-managed",
+      "path": "main/python3/externally-managed",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpython3%2Fexternally-managed?ref=576bdecb74452b7f9dbc0b7086d746880bf1afc6"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "ab8eaa2858d5109049b1f9f553198d40e0ef8d78211ad6455f7b491af525bffb16738fed60fc84e960c4889568d25753b9e4a1494834fea48291b33f07000ec2",
+      "filename": "musl-find_library.patch",
+      "path": "main/python3/musl-find_library.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpython3%2Fmusl-find_library.patch?ref=576bdecb74452b7f9dbc0b7086d746880bf1afc6"
+    }
+  ],
+  "selectedLocalInputCount": 3,
+  "sourceDeclarationLines": {
+    "end": 49,
+    "start": 45
+  },
+  "sourceExecuted": false,
+  "sourceOrPatchBehaviorAnalyzed": false,
+  "status": "PREPARED_NOT_REQUESTED",
+  "testsExecuted": 0
+}

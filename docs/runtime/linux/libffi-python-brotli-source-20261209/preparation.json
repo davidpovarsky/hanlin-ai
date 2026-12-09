@@ -1,0 +1,55 @@
+{
+  "archivePayloadOperations": 0,
+  "baseHead": "f398587cb0a065e1fd2ad9c0f2e50216b7dfcf92",
+  "collectorImportsOrCalls": 0,
+  "finishedAtUTC": "2026-12-09T01:24:44.251636+00:00",
+  "networkRequests": 0,
+  "newFunctionDefinitions": 0,
+  "outerIdentityMapPendingNewReview": true,
+  "perProfileChangedDefinitions": [
+    "validate_spec",
+    "run"
+  ],
+  "perProfileUnchangedDefinitions": 18,
+  "priorFilesChanged": false,
+  "profiles": [
+    {
+      "aportsRevision": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+      "collectorSHA256": "ea3678c7be4ffc181c1688d47599d96518c90ff6288b72f4bf3eb735c8ceff04",
+      "inputCount": 3,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-libffi-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-libffi-local-inputs-ff770f81-r1",
+      "planSHA256": "da01e2735ecad6d6a9d45df875d5a141bbf57b0af8235ffb703a64f570944825",
+      "profile": "libffi",
+      "recipeSHA256": "7617e4bfccd3eb287d097e8e0c46950547156b43d6a4819ac2e6c09b304e2c1f",
+      "specificationSHA256": "e70e2c0c517a18c0878dd2e5c7d0c87f1ffc1a6fd660a1ab9fe26f0bcebc4c0f"
+    },
+    {
+      "aportsRevision": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+      "collectorSHA256": "893973f136f29c977a438d3de96d7ccc41c0a7da7f108ed09bd1b405078e3311",
+      "inputCount": 3,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-python3-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-python3-local-inputs-ff770f81-r1",
+      "planSHA256": "7b8bd13b1c8c0a2529957198a29c221569815d0f05b374b223fc189064e33f89",
+      "profile": "python3",
+      "recipeSHA256": "0163243dd05588f9bb74f4c61c8aee0a4b0ae0fab218389d07f0a8009ce07297",
+      "specificationSHA256": "55aeef86e277e6c71b1caeaf47555b09d5db6a04a745cb000aa32181d24852ba"
+    },
+    {
+      "aportsRevision": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+      "collectorSHA256": "232a5a888faee150f36e8000b72e84aaa335a2ca51ee2f73bbd143c801a55cb5",
+      "inputCount": 2,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-brotli-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-brotli-local-inputs-ff770f81-r1",
+      "planSHA256": "23c473be693afbebdfa3afe7b2d6728ed5f6f26d601e70054993ae6a8fc9cfa0",
+      "profile": "brotli",
+      "recipeSHA256": "f9a8f0e7a72518e32c90098916a889a18469aa0148fa0c088be4e4c5d9473f29",
+      "specificationSHA256": "179ba42d0062ffe91f773ef6c698e1008a1e0828f7a4af3801f02d444abbdf97"
+    }
+  ],
+  "retainedReferenceCount": 15,
+  "schema": 1,
+  "sourceOnly": true,
+  "sourceOnlyAuthoringScriptSHA256": "cdf7cea3228d163db4bb73aa693ab420eb7ff6a419e1db6e92df227333d75e36",
+  "testsExecuted": 0
+}

@@ -1,0 +1,101 @@
+{
+  "allOriginalChecksumRows": [
+    {
+      "declaredSHA512": "460591287d428c8b5a8a2766b5b424d14501fcda12c7118b8f3cc4bfae44b90ac75ca156557f07b6e22542612724d904533e5f70019be07dbbb604c46f03ab69",
+      "filename": "brotli-1.2.1.tar.gz"
+    },
+    {
+      "declaredSHA512": "73b1fc67d7680d9841d90be020d224b158bab047e0641d129ce3f9cafe0d39a375b803ace3b3e0e0dc94b982dc566367b2c1407c120edaa32ab8f3bdf83740d7",
+      "filename": "optimize-mips.patch"
+    },
+    {
+      "declaredSHA512": "6fa19d521a50ba473be2b2cd6b13c3f9b9b988420b51a515823bd61db1b5142b51d2043c394feb815ba3ddab6e6cdc7b9c49acfe6efab59a58714cf29532fe6d",
+      "filename": "fix-lp64.patch"
+    }
+  ],
+  "aportsRevision": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+  "archivePayloadOperations": 0,
+  "completeCorrespondingSource": false,
+  "conditionalRecipeScopeEvaluated": false,
+  "countsAreFilenameClassificationsOnly": true,
+  "exactRecipe": {
+    "bytes": 2460,
+    "gitBlobID": "fc05f72e7cee892a5696413b25aae0604622e5bc",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/06-brotli-main/APKBUILD",
+    "sha256": "f9a8f0e7a72518e32c90098916a889a18469aa0148fa0c088be4e4c5d9473f29"
+  },
+  "excludedAppendedUpstreamPatches": [],
+  "excludedUncollectedArchive": {
+    "archivePayloadOpened": false,
+    "archiveRequestPrepared": false,
+    "declaredSHA512": "460591287d428c8b5a8a2766b5b424d14501fcda12c7118b8f3cc4bfae44b90ac75ca156557f07b6e22542612724d904533e5f70019be07dbbb604c46f03ab69",
+    "filename": "brotli-1.2.1.tar.gz",
+    "originalSourceFirstLine": "source=\"$pkgname-$pkgver.tar.gz::https://github.com/google/brotli/archive/refs/tags/v$pkgver.tar.gz",
+    "referencedCustodyEstablished": false
+  },
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT",
+      "name": "brotli-libs",
+      "version": "1.2.1-r0"
+    }
+  ],
+  "limits": [
+    "Literal checksum custody is not target-selected build-input or complete corresponding-source proof.",
+    "No source, shell, patch, control flow, build or security behavior is evaluated or executed.",
+    "Received original text headers/notices stay byte-exact; checksum custody is not redistribution approval."
+  ],
+  "networkRequests": 0,
+  "noticeInventoryComplete": false,
+  "originPackage": "brotli",
+  "originalChecksumRowCount": 3,
+  "otherSupportFilenameCount": 0,
+  "patchFilenameCount": 2,
+  "rawControlFlowHintsNotEvaluated": [
+    {
+      "line": 18,
+      "raw": "if [ -z \"$BOOTSTRAP\" ]; then"
+    },
+    {
+      "line": 52,
+      "raw": "\tif [ -z \"$BOOTSTRAP\" ]; then"
+    },
+    {
+      "line": 79,
+      "raw": "\tif [ -z \"$BOOTSTRAP\" ]; then"
+    }
+  ],
+  "rawInitialSourceDeclaration": "source=\"$pkgname-$pkgver.tar.gz::https://github.com/google/brotli/archive/refs/tags/v$pkgver.tar.gz\n\toptimize-mips.patch\n\tfix-lp64.patch\n\t\"",
+  "schema": 1,
+  "selectedLiteralLocalInputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "73b1fc67d7680d9841d90be020d224b158bab047e0641d129ce3f9cafe0d39a375b803ace3b3e0e0dc94b982dc566367b2c1407c120edaa32ab8f3bdf83740d7",
+      "filename": "optimize-mips.patch",
+      "path": "main/brotli/optimize-mips.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbrotli%2Foptimize-mips.patch?ref=e3aa9d35acbcb4c1f595629ed44299f586ccca59"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "6fa19d521a50ba473be2b2cd6b13c3f9b9b988420b51a515823bd61db1b5142b51d2043c394feb815ba3ddab6e6cdc7b9c49acfe6efab59a58714cf29532fe6d",
+      "filename": "fix-lp64.patch",
+      "path": "main/brotli/fix-lp64.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbrotli%2Ffix-lp64.patch?ref=e3aa9d35acbcb4c1f595629ed44299f586ccca59"
+    }
+  ],
+  "selectedLocalInputCount": 2,
+  "sourceDeclarationLines": {
+    "end": 25,
+    "start": 22
+  },
+  "sourceExecuted": false,
+  "sourceOrPatchBehaviorAnalyzed": false,
+  "status": "PREPARED_NOT_REQUESTED",
+  "testsExecuted": 0
+}
