@@ -1,0 +1,203 @@
+{
+  "alreadyAcceptedLocalInput": {
+    "acceptedHistoricalTranche": {
+      "after": 117,
+      "before": 114
+    },
+    "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+    "bytes": 14603,
+    "canonicalLedger": {
+      "bytes": 6661,
+      "gitBlobID": "115b950facb81ffb587ca1d5a2af41b3972ec93c",
+      "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "path": "docs/runtime/linux/npm-pip-local-results-20261209/ledger-delta.json",
+      "role": "priorLocalPipLedger",
+      "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+    },
+    "canonicalRootIntake": {
+      "bytes": 23422,
+      "gitBlobID": "66dd7bf9fdd10cd65ba66e18ae4ec8aef2da1bd9",
+      "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "path": "docs/runtime/linux/npm-pip-local-results-20261209/root-intake.json",
+      "role": "priorLocalPipIntake",
+      "sha256": "b28768be702e3711b9b5830e80600b86823a3261260384b0ee96a6c9a3f16e43"
+    },
+    "gitBlobID": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+    "identity": [
+      "py3-pip",
+      "certifi-cacert-2026.10.23.patch",
+      "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4"
+    ],
+    "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+    "retrievedOrRecountedByThisProfile": false,
+    "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c"
+  },
+  "closed17GzipTriage": {
+    "bytes": 45477,
+    "sha256": "3c719f143c2267786aa59b9d95a8020d02521f7228e24d6bb5a565cf95860346"
+  },
+  "currentAcceptedBaseline": {
+    "accepted": 234,
+    "alreadyAcceptedLocalInputIn234": true,
+    "alreadyClosedIndependent234SetSHA256": "a0aa9465c16650c1a1b483af66cff20ce19724f27834022b1544ef5f42082d35",
+    "currentGNU12Ledger": {
+      "bytes": 18239,
+      "gitBlobID": "542e607984339e330d2ccaf84631fd374fa88bd1",
+      "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/ledger-delta.json",
+      "role": "current234Ledger",
+      "sha256": "28fedb266a6dbcb97131d86695f2699cf50b9b54a67ed25d415b07a2b3b8e3f8"
+    },
+    "currentRootIntake": {
+      "bytes": 15483,
+      "gitBlobID": "b961a31e5b9b2ec4fc52b77962c0ea32f1bb25ab",
+      "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+      "role": "current234Intake",
+      "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+    },
+    "newCustodyRows": 0,
+    "priorIndependentSetObservationSHA256": "35a407b0dc47b3def8037be4f1f3d4d62c5ac793d01f3b0bef5995fafa3709dc",
+    "selectedArchiveInRemaining32": true,
+    "sourceCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+    "total": 266,
+    "unresolved": 32
+  },
+  "fixed32Map": {
+    "bytes": 201015,
+    "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571"
+  },
+  "newActualOperation": "NOT_RUN",
+  "newProfileReview": "PENDING",
+  "safe32PeerSHA256": "9636486a7a0dc95472385c27afb2bce070329d971effe5ccb01f6bf3719add5f",
+  "schema": 1,
+  "scope": "Closed mappings reused; no new body, endpoint, format, notice or immutable-commit qualification.",
+  "selectedOriginalMap": {
+    "SHA512Guarantee": "Expected byte identity anchored in the exact retained authenticated Alpine recipe; no new body has been received or verified.",
+    "URLFinalPathName": "pip-26.2.1.tar.gz",
+    "actualContentFormat": "UNOBSERVED",
+    "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+    "blockers": [
+      "NO_OPERATION_AUTHORIZATION_OR_FRESH_CAPACITY_ADMISSION",
+      "RECEIVED_BODY_SHA256_BYTES_FORMAT_ROOT_MEMBERS_AND_NOTICES_UNOBSERVED",
+      "HTTP_STATUS_REDIRECT_BEHAVIOR_AND_AVAILABILITY_UNOBSERVED",
+      "COMPRESSED_AND_EXPANDED_SOURCE_SIZES_UNKNOWN_DO_NOT_USE_APK_PACKAGE_SIZES",
+      "EXACT_FUTURE_PROFILE_AND_NOTICE_SCOPE_REQUIRE_REVIEW"
+    ],
+    "categoryFromClosedClassification": "OTHER_RELEASE_OR_SOURCE_DISTRIBUTION_ARCHIVE_DECLARATION",
+    "collection": "NOT_RUN",
+    "contentsAndNotices": "UNOBSERVED",
+    "custodyAdded": 0,
+    "declaredSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+    "exactRawTokenOccurrences": [
+      {
+        "line": 35,
+        "literalComment": false,
+        "raw": "source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz"
+      }
+    ],
+    "expectedCompressedBytes": null,
+    "expectedExpandedBytes": null,
+    "expectedSHA256": null,
+    "explicitDownloadAlias": null,
+    "filename": "pip-26.2.1.tar.gz",
+    "filenameFormatHint": "gzip_tar_filename_hint",
+    "fixedLiteralBindings": [
+      {
+        "allRawColumnZeroAssignments": [
+          {
+            "line": 4,
+            "raw": "pkgver=26.2.1"
+          }
+        ],
+        "fixedValue": "26.2.1",
+        "name": "pkgver",
+        "shellEvaluated": false
+      }
+    ],
+    "fixedURL": "https://github.com/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz",
+    "installedPackages": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "py3-pip",
+        "version": "26.2.1-r1"
+      },
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "py3-pip-pyc",
+        "version": "26.2.1-r1"
+      }
+    ],
+    "origin": "py3-pip",
+    "originalBuildDirectoryDeclarations": [
+      {
+        "line": 38,
+        "raw": "builddir=\"$srcdir/pip-$pkgver\""
+      }
+    ],
+    "originalGzipParserMayBeConsideredOnlyAfterNewProfileReview": true,
+    "originalRecipe": {
+      "bytes": 3697,
+      "gitBlob": "613537515239e15dcebcee5236c864f4b19da1f8",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/APKBUILD",
+      "sha256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745"
+    },
+    "originalRecipeAuthentication": {
+      "bytes": 1338,
+      "gitBlob": "1681408700f17869df1ae6015e3506c11a7aeb9f",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/authenticated-source.json",
+      "sha256": "0455eb7fbf13aac004bbf3bc28c1cf94c47e201e34ff8a53bcff327d30584f71"
+    },
+    "originalTransportPolicy": {
+      "HTTPS": true,
+      "alternateURLs": 0,
+      "firstNon200Stops": true,
+      "maximumRequests": 1,
+      "redirects": 0,
+      "retries": 0
+    },
+    "rawSourceToken": "https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz",
+    "redirectBehavior": "UNOBSERVED",
+    "remoteImmutableCommitVerified": false,
+    "remoteReferenceKind": "NAMED_TAG_ARCHIVE_URL_NOT_REMOTE_VERIFIED",
+    "rowKey": {
+      "declaredSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+      "filename": "pip-26.2.1.tar.gz",
+      "originPackage": "py3-pip"
+    },
+    "sourceCorrespondence": "UNOBSERVED",
+    "specialFixedMappingExplanation": null,
+    "topLevelRootCandidate": {
+      "actualArchiveRootObserved": false,
+      "basis": "Fixed saved builddir with the literal version; archive root unobserved.",
+      "candidate": "pip-26.2.1"
+    },
+    "unselectedChecksumRows": [
+      {
+        "declaredSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+        "filename": "certifi-cacert-2026.10.23.patch"
+      }
+    ],
+    "wholeChecksumUniverseIdentity": {
+      "count": 2,
+      "originMap": "analysis/forty-origin-installed-recipe-checksum-map.json",
+      "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745"
+    },
+    "wholeInitialSourceDeclarations": [
+      {
+        "endLine": 37,
+        "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+        "literalValueIfUnambiguous": null,
+        "name": "source",
+        "rawAssignmentOrFirstLine": "source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz\n\tcertifi-cacert-2026.10.23.patch\n\t\"",
+        "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+        "simpleLexicalCaptureComplete": true,
+        "startLine": 35
+      }
+    ]
+  }
+}
