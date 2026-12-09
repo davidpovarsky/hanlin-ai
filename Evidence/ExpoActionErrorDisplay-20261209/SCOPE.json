@@ -1,0 +1,27 @@
+{
+  "owner": "/root/miniapps_share",
+  "agentID": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "baseCommit": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "branch": "hanlin/expo-action-error-display-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-expo-action-error-display-3be487f3",
+  "productPaths": [
+    "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+    "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+  ],
+  "authorization": "Root read exact6a8c audit and4893B original0a3dad service, then authorized only the existing catch plus finite original-test regressions, same new tests baseline/candidate, original runner/caps, peer before localcommit.",
+  "behavior": "Try the original Error.message or String(error) formatting within the handler catch. Accept only a string, including empty text. If display conversion throws or produces a non-string Error.message, send the existing failed response shape with fixed Action failed.",
+  "preserved": [
+    "Captured invocationID/deliveryID",
+    "Original snapshotJSONValue and serialization",
+    "Single sequential handler followed by completion ACK before next read",
+    "actions.register/next/complete failures outside the handler catch",
+    "Unknown/malformed/unrelated ACK failures and cancellation dispositions",
+    "All original17 top-level methods/16 nested outcomes and public exports"
+  ],
+  "noClaims": [
+    "No guarantee about arbitrary non-terminating user accessors or whole-operation latency",
+    "No Swift/native adapter execution or full Share/Shortcuts acceptance",
+    "No new error engine, exported helper, dependency, store or schema"
+  ],
+  "native": "NOT_RUN"
+}

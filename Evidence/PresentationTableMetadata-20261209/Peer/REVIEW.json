@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/miniapps_share",
+  "author": "/root/presentation_sdk",
+  "status": "SOURCE_REVIEW_COMPLETE_NO_BLOCKING_FINDING",
+  "scope": "Independent source-only review of the two-file Table/Col immutable01 metadata extension.",
+  "candidate": {
+    "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-table-metadata-source01/immutable01",
+    "manifestSHA256": "34639120710f396d4e59bccf110cb77e81e7ac6f52263d7e617973d34230c635",
+    "base": "d78ad756534baa07a46c6b84e6f4c8f0922b96a2",
+    "productPatchSHA256": "e77e96c9abebf58cc151eda9e059d1d7af5f38e81e1e686bdfb3e479474ea407",
+    "source": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+        "reverseOperations": 2,
+        "originalGitSHA256": "a0fb2767562a41791a7583730b40abcaf99b3a39644fcabe5a7db7c153e5ce07",
+        "candidateSHA256": "2a60cd96df9c9514b4b66e3dfad726b3b946d35563c48edd4d3e7f318f5061df",
+        "wholeReverseExact": true,
+        "wholeForwardExact": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+        "reverseOperations": 3,
+        "originalGitSHA256": "e472b42c673565dea2b42e6ae97604100e1cd92624f8880eeb1b8b6fa8fb01ab",
+        "candidateSHA256": "05009fc0a5482f1485c58b8fd2181ef8673c3031ac23dd7c5d42c2d7471659e0",
+        "wholeReverseExact": true,
+        "wholeForwardExact": true
+      }
+    ]
+  },
+  "findingCount": 0,
+  "assessment": [
+    {
+      "boundary": "Original component contract",
+      "conclusion": "The retained installed react-ui 0.18.9 Table/index.tsx declares only columns: Col[]; Col/schema.ts declares label:string, data:any and optional type in string/number/action. The two additions match these definitions using the existing definition helper, canonical HanlinValueSchema.any and the existing optional projection. Original child topology and requiredness remain the protocol's responsibility.",
+      "evidence": [
+        "Readset/react-ui/src/genui-lib/Table/schema.ts",
+        "Readset/react-ui/src/genui-lib/Table/index.tsx",
+        "Readset/react-ui/src/genui-lib/helpers.ts",
+        "Readset/Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinComponentDefinition.swift"
+      ]
+    },
+    {
+      "boundary": "Data semantics",
+      "conclusion": "The .any value describes documentation data without adding a row DTO, parser or instance validator. Col label/data are required metadata properties; the retained original ZodAny and handlePropertyResult excerpts explain the missing-key distinction. The optional enum is projected through the unchanged existing helper. I read the canonical schema/encoding definitions; none is changed."
+    },
+    {
+      "boundary": "Child-only and actions",
+      "conclusion": "Col is added to the existing filtered/sorted child-only names. Table is not child-only. Both added definitions have no binding or action slots. The action display hint does not create action authority; nested cell content remains with the existing evaluator/renderer. No query, sort, page or selection state is added."
+    },
+    {
+      "boundary": "Consumer and authority",
+      "conclusion": "I read the retained original gallery metadata callback, Studio design-reference guard and profile/catalog policy excerpts. The callback uses exact current metadata/catalog identity, retains parent context and does not automatically run authoring. This two-file patch does not edit those consumers, a profile, registration, renderer, asset, manifest, package, A2UI packet or native controller."
+    },
+    {
+      "boundary": "Unchanged source",
+      "conclusion": "All five literal operations independently reverse and forward to the exact base Git bytes. All 18 existing definition bodies/order and all four reviewed resource tuples remain unchanged. Candidate Git diff equals the frozen patch and has only the declared two paths. All 26 payloads/372719B, file modes and complete file set match the frozen manifest."
+    },
+    {
+      "boundary": "Existing tests",
+      "conclusion": "The full old seven methods/nine authored cases remain after reversing only the two necessary aggregate membership additions. No old assertion is removed or lowered. Whole-file reversal also preserves the existing requiredMetadata helper and test ordering."
+    },
+    {
+      "boundary": "New tests",
+      "conclusion": "The new tableMetadataPreservesOriginalColumnAndLocalStateBoundaries method covers both original and torah catalog mappings, exact child/property/accessibility schema and absent bindings/actions. columnMetadataRoundTripsUnconstrainedExampleData has five supplied values (null, string, number, heterogeneous array, nested object) and uses existing validateMetadata plus Codable equality. It checks metadata data preservation and does not claim instance validation or cell rendering."
+    }
+  ],
+  "independentChecks": {
+    "payloadCount": 26,
+    "payloadBytes": 372719,
+    "allRowsAndModes": true,
+    "wholeReverseOperations": 5,
+    "wholeForwardOperations": 5,
+    "productDiffExact": true,
+    "originalReadsetOriginsVerified": 6,
+    "productDiffCheckExit": 0,
+    "candidateSourceExecuted": false
+  },
+  "authoredVersusExecuted": {
+    "oldMethods": 7,
+    "oldCases": 9,
+    "newMethods": 2,
+    "newCases": 7,
+    "totalMethods": 9,
+    "totalCases": 16,
+    "swift": "NOT_RUN",
+    "native": "NOT_RUN",
+    "reviewerTestsRun": 0,
+    "reviewerMacCalls": 0
+  },
+  "limits": [
+    "This is source acceptance for the exact frozen cut, not Swift compilation, a test PASS or native/UI acceptance.",
+    "Metadata validateMetadata validates metadata structure and encoding; no wire or arbitrary-instance validation is inferred.",
+    "Original React asArray normalization accepts scalar/null while the retained native projection expects array data. The patch intentionally preserves both implementations and does not claim cross-renderer scalar equivalence.",
+    "Accessibility and render-target declarations are existing renderer obligations, not newly measured conformance or grants.",
+    "The four immutable resource tuples and availability filter remain authoritative; unknown references and unreviewed assets remain unavailable.",
+    "Original authority excerpts are preserved historical evidence; no current task completion, ownership transfer or new runtime grant is inferred."
+  ],
+  "reviewMethod": {
+    "fullCandidateAndTestsRead": true,
+    "fullProductPatchRead": true,
+    "originalTableSchemaAndRendererRead": true,
+    "canonicalMetadataContractRead": true,
+    "retainedTaskAndConsumerExcerptsRead": true,
+    "staticScriptOnly": true,
+    "authorSetupDiagnosticsPreserved": "Original materialization/absent-ref/static-count diagnostics are in the frozen Setup and REVIEW-METHOD files. They are distinct from candidate test results.",
+    "reviewerDiagnostics": "The first tool output exceeded the model display budget; the already-returned exact bytes were read from the retained tool store in smaller pieces. No candidate source changed and no test was replayed."
+  },
+  "outputs": {
+    "verification": "SOURCE-VERIFICATION.json",
+    "verificationScript": "VERIFY-SOURCE.py",
+    "method": "REVIEW-METHOD.json"
+  }
+}

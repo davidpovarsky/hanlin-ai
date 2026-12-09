@@ -1,0 +1,25 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_99ef582c3cc842cba7ea653194ac22d3/script.py\"],\"output\":\"Traceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_99ef582c3cc842cba7ea653194ac22d3/script.py\\\", line 18, in <module>\\n    assert status==\\\"\\\",repr(status[:500])\\n           ^^^^^^^^^^\\nAssertionError: ' D Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift\\\\n D Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift\\\\n'\",\"duration\":0.96,\"returncode\":1,\"hub_request_id\":\"hreq_d27bd7bc5f3a4444\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_99ef582c3cc842cba7ea653194ac22d3/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_99ef582c3cc842cba7ea653194ac22d3/script.py\", line 18, in <module>\n    assert status==\"\",repr(status[:500])\n           ^^^^^^^^^^\nAssertionError: ' D Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift\\n D Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift\\n'",
+    "duration": 0.96,
+    "returncode": 1,
+    "hub_request_id": "hreq_d27bd7bc5f3a4444"
+  },
+  "isError": false
+}

@@ -30,7 +30,7 @@ struct OpenUIComponentMetadataTests {
         #expect(names.count == metadata.definitions.count)
         #expect(!names.isEmpty)
         #expect(metadata.childOnlyComponentNames == [
-            "CheckBoxItem", "RadioItem", "SelectItem", "SwitchItem", "TabItem"
+            "CheckBoxItem", "Col", "RadioItem", "SelectItem", "SwitchItem", "TabItem"
         ])
         #expect(Set(metadata.childOnlyComponentNames).isSubset(of: names))
         #expect(names.isSubset(of: Set(catalog.componentNames)))
@@ -184,7 +184,7 @@ struct OpenUIComponentMetadataTests {
         #expect(names == [
             "Input", "TextArea", "Select", "SelectItem", "Slider", "Button", "Buttons",
             "Form", "FormControl", "Label", "CheckBoxGroup", "CheckBoxItem",
-            "SwitchGroup", "SwitchItem", "RadioGroup", "RadioItem", "Tabs", "TabItem"
+            "SwitchGroup", "SwitchItem", "RadioGroup", "RadioItem", "Tabs", "TabItem", "Table", "Col"
         ])
         let tabs = try #require(metadata.definition(named: "Tabs"))
         let item = try #require(metadata.definition(named: "TabItem"))
@@ -255,6 +255,80 @@ struct OpenUIComponentMetadataTests {
         #expect(torahInput.reference == input.reference)
         #expect(torahInput.mapping.catalog != input.mapping.catalog)
         #expect(torahInput.resolvedPropertySchema == input.resolvedPropertySchema)
+    }
+
+    @Test(arguments: ["original", "torah"])
+    func tableMetadataPreservesOriginalColumnAndLocalStateBoundaries(_ key: String) async throws {
+        let catalog = try key == "torah" ? OpenUICatalogs.torah() : OpenUICatalogs.original()
+        let metadata = try await requiredMetadata(catalog.reference)
+        let table = try #require(metadata.definition(named: "Table"))
+        let column = try #require(metadata.definition(named: "Col"))
+        #expect(table.reference == .init("hanlin.component.table"))
+        #expect(column.reference == .init("hanlin.component.table-column"))
+
+        // The original schema owns column topology. Local paging, search and
+        // sorting are not additional model-writable properties or bindings.
+        #expect(table.resolvedPropertySchema == .object(
+            properties: [:], required: [], additionalProperties: false
+        ))
+        #expect(table.childSlots == [.init(property: "columns", cardinality: .list)])
+        let string: HanlinValueSchema = .string(minLength: nil, maxLength: nil, pattern: nil)
+        #expect(column.resolvedPropertySchema == .object(
+            properties: [
+                "label": string, "data": .any,
+                "type": .oneOf([
+                    .enumeration([.string("string"), .string("number"), .string("action")]), .null
+                ])
+            ], required: ["label", "data"], additionalProperties: false
+        ))
+        #expect(column.childSlots.isEmpty)
+        #expect(column.requirements.accessibility.labelSource == .property("label"))
+        for definition in [table, column] {
+            try definition.validateMetadata()
+            #expect(definition.bindings.isEmpty)
+            #expect(definition.actions.isEmpty)
+            #expect(definition.requirements.accessibility.valueProperty == nil)
+            #expect(definition.mapping.catalog == catalog.reference)
+            #expect(!metadata.unavailableComponentNames.contains(definition.mapping.typeName))
+        }
+        // An "action" display hint does not grant an action. The original
+        // evaluator/renderer still owns nested cell actions and their context.
+        #expect(metadata.childOnlyComponentNames.contains("Col"))
+        #expect(!metadata.childOnlyComponentNames.contains("Table"))
+    }
+
+    @Test(arguments: [
+        PresentationValue.null,
+        .string("scalar"),
+        .number(3),
+        .array([.string("First"), .number(2), .null]),
+        .object(["label": .string("Continue"), "nested": .array([.object(["enabled": .bool(true)])])])
+    ])
+    func columnMetadataRoundTripsUnconstrainedExampleData(_ data: PresentationValue) async throws {
+        let metadata = try await requiredMetadata(.init("openui.original"))
+        let column = try #require(metadata.definition(named: "Col"))
+        let example = HanlinComponentDefinition(
+            reference: column.reference, mapping: column.mapping, usage: column.usage,
+            resolvedPropertySchema: column.resolvedPropertySchema,
+            exampleProperties: ["label": .string("Example"), "data": data],
+            bindings: column.bindings, actions: column.actions,
+            childSlots: column.childSlots, requirements: column.requirements
+        )
+        // Metadata validates and encodes documentation data only. It neither
+        // validates a wire program nor evaluates or renders these cell values.
+        try example.validateMetadata()
+        let restored = try JSONDecoder().decode(
+            HanlinComponentDefinition.self, from: JSONEncoder().encode(example)
+        )
+        #expect(restored == example)
+        #expect(restored.exampleProperties["data"] == data)
+        guard case let .object(properties, required, _) = restored.resolvedPropertySchema else {
+            Issue.record("Expected original column property object"); return
+        }
+        #expect(properties["data"] == .any)
+        #expect(required == ["label", "data"])
+        #expect(restored.bindings.isEmpty)
+        #expect(restored.actions.isEmpty)
     }
 }
 

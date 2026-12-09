@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "sourceOnly": true,
+  "base": "d78ad756534baa07a46c6b84e6f4c8f0922b96a2",
+  "sourceRows": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "bytes": 19715,
+      "sha256": "2a60cd96df9c9514b4b66e3dfad726b3b946d35563c48edd4d3e7f318f5061df",
+      "originalSHA256": "a0fb2767562a41791a7583730b40abcaf99b3a39644fcabe5a7db7c153e5ce07"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "bytes": 19297,
+      "sha256": "05009fc0a5482f1485c58b8fd2181ef8673c3031ac23dd7c5d42c2d7471659e0",
+      "originalSHA256": "e472b42c673565dea2b42e6ae97604100e1cd92624f8880eeb1b8b6fa8fb01ab"
+    }
+  ],
+  "literalReversals": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "operations": 2,
+      "restoredSHA256": "a0fb2767562a41791a7583730b40abcaf99b3a39644fcabe5a7db7c153e5ce07",
+      "byteExact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "operations": 3,
+      "restoredSHA256": "e472b42c673565dea2b42e6ae97604100e1cd92624f8880eeb1b8b6fa8fb01ab",
+      "byteExact": true
+    }
+  ],
+  "originalDefinitions": [
+    "Tabs",
+    "TabItem",
+    "Input",
+    "TextArea",
+    "Select",
+    "SelectItem",
+    "Slider",
+    "Button",
+    "Buttons",
+    "Form",
+    "FormControl",
+    "Label",
+    "CheckBoxGroup",
+    "CheckBoxItem",
+    "SwitchGroup",
+    "SwitchItem",
+    "RadioGroup",
+    "RadioItem"
+  ],
+  "currentDefinitions": [
+    "Table",
+    "Col",
+    "Tabs",
+    "TabItem",
+    "Input",
+    "TextArea",
+    "Select",
+    "SelectItem",
+    "Slider",
+    "Button",
+    "Buttons",
+    "Form",
+    "FormControl",
+    "Label",
+    "CheckBoxGroup",
+    "CheckBoxItem",
+    "SwitchGroup",
+    "SwitchItem",
+    "RadioGroup",
+    "RadioItem"
+  ],
+  "originalDefinitionOrderPreserved": true,
+  "resourceTuplesByteExact": true,
+  "originalMethods": [
+    "exactBundledProvenanceAndExistingMappings",
+    "descriptionsDoNotMutateHistoricalProfilesOrInstallCatalogs",
+    "unsupportedReferencesAndUnmappedComponentsRemainUnavailable",
+    "changedBundledInterpreterCannotReuseReviewedDescriptions",
+    "mixedReviewedResourceTuplesRemainUnavailable",
+    "tabsMetadataPreservesOriginalChildAndSelectionBoundaries",
+    "fieldAndActionMetadataPreservesOriginalProtocolBoundaries"
+  ],
+  "currentMethods": [
+    "exactBundledProvenanceAndExistingMappings",
+    "descriptionsDoNotMutateHistoricalProfilesOrInstallCatalogs",
+    "unsupportedReferencesAndUnmappedComponentsRemainUnavailable",
+    "changedBundledInterpreterCannotReuseReviewedDescriptions",
+    "mixedReviewedResourceTuplesRemainUnavailable",
+    "tabsMetadataPreservesOriginalChildAndSelectionBoundaries",
+    "fieldAndActionMetadataPreservesOriginalProtocolBoundaries",
+    "tableMetadataPreservesOriginalColumnAndLocalStateBoundaries",
+    "columnMetadataRoundTripsUnconstrainedExampleData"
+  ],
+  "originalMethodsPreservedExceptTwoAggregateMembers": true,
+  "diffCheck": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "SwiftExecuted": false,
+  "testsExecuted": 0,
+  "MacCalls": 0
+}

@@ -1,0 +1,379 @@
+{
+  "kind": "INDEPENDENT_PARSE_OF_RETAINED_NODE_OUTPUT_NO_REPLAY",
+  "baselineFailureFooterExcludedFromCaseCounts": true,
+  "ordinaryTextFourVariantsRemainOneTopLevelMethod": true,
+  "runs": {
+    "baseline01": {
+      "resultSHA256": "31b320a99403e9ec78e122480558adb5c38b5c32b4eb703f96aac5d891a85630",
+      "stdoutSHA256": "5f5ceda6311fa956ebbf1f95832f3075996fb5effe5ec9e7c427b239f5d8ee1a",
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "--test-name-pattern",
+        "^(an\\ unformattable\\ handler\\ rejection\\ is\\ a\\ failed\\ reply\\ and\\ the\\ next\\ request\\ is\\ serviced|an\\ unreadable\\ Error\\ message\\ still\\ produces\\ a\\ failed\\ completion|a\\ non\\-string\\ Error\\ message\\ cannot\\ become\\ a\\ successful\\ reply|ordinary\\ Error\\ and\\ string\\ rejections\\ retain\\ their\\ exact\\ display\\ text)$",
+        "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+      ],
+      "exitCode": 1,
+      "counts": {
+        "tests": 4,
+        "suites": 0,
+        "pass": 1,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        {
+          "id": "an unformattable handler rejection is a failed reply and the next request is serviced",
+          "name": "an unformattable handler rejection is a failed reply and the next request is serviced",
+          "parent": null,
+          "nested": false,
+          "status": "FAIL",
+          "reportedMilliseconds": 6.598827
+        },
+        {
+          "id": "an unreadable Error message still produces a failed completion",
+          "name": "an unreadable Error message still produces a failed completion",
+          "parent": null,
+          "nested": false,
+          "status": "FAIL",
+          "reportedMilliseconds": 0.77321
+        },
+        {
+          "id": "a non-string Error message cannot become a successful reply",
+          "name": "a non-string Error message cannot become a successful reply",
+          "parent": null,
+          "nested": false,
+          "status": "FAIL",
+          "reportedMilliseconds": 3.300179
+        },
+        {
+          "id": "ordinary Error and string rejections retain their exact display text",
+          "name": "ordinary Error and string rejections retain their exact display text",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 1.253037
+        }
+      ]
+    },
+    "focused01": {
+      "resultSHA256": "759a9ce8c26e0926413f22341a0c23d70d7c109f9fa8f083e6ecb38a198106de",
+      "stdoutSHA256": "31a09f70a594f32f35ca911b2cdaabb078916971b59c24ca0f02075dbbf428cf",
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+      ],
+      "exitCode": 0,
+      "counts": {
+        "tests": 37,
+        "suites": 0,
+        "pass": 37,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        {
+          "id": "registers handlers and returns the actual awaited result with the same invocation id",
+          "name": "registers handlers and returns the actual awaited result with the same invocation id",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 4.289176
+        },
+        {
+          "id": "handler rejection is a failed reply and does not claim a successful value",
+          "name": "handler rejection is a failed reply and does not claim a successful value",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 2.562621
+        },
+        {
+          "id": "non-JSON and cyclic results are explicit failures rather than lossy successes",
+          "name": "non-JSON and cyclic results are explicit failures rather than lossy successes",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 1.475245
+        },
+        {
+          "id": "a cancelled delivered invocation is acknowledged and the same service handles the next request",
+          "name": "a cancelled delivered invocation is acknowledged and the same service handles the next request",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 1.548994
+        },
+        {
+          "id": "the original loop awaits both its one handler and its completion ACK before reading again",
+          "name": "the original loop awaits both its one handler and its completion ACK before reading again",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 0.887021
+        },
+        {
+          "id": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements / wrong invocation",
+          "name": "wrong invocation",
+          "parent": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements",
+          "nested": true,
+          "status": "PASS",
+          "reportedMilliseconds": 0.706173
+        },
+        {
+          "id": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements / wrong delivery",
+          "name": "wrong delivery",
+          "parent": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements",
+          "nested": true,
+          "status": "PASS",
+          "reportedMilliseconds": 0.2749
+        },
+        {
+          "id": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements / missing delivery",
+          "name": "missing delivery",
+          "parent": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements",
+          "nested": true,
+          "status": "PASS",
+          "reportedMilliseconds": 0.340478
+        },
+        {
+          "id": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements / unknown disposition",
+          "name": "unknown disposition",
+          "parent": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements",
+          "nested": true,
+          "status": "PASS",
+          "reportedMilliseconds": 0.479904
+        },
+        {
+          "id": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements / negative ACK",
+          "name": "negative ACK",
+          "parent": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements",
+          "nested": true,
+          "status": "PASS",
+          "reportedMilliseconds": 0.411938
+        },
+        {
+          "id": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements / legacy ACK for a token-aware delivery",
+          "name": "legacy ACK for a token-aware delivery",
+          "parent": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements",
+          "nested": true,
+          "status": "PASS",
+          "reportedMilliseconds": 0.187225
+        },
+        {
+          "id": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements / null ACK",
+          "name": "null ACK",
+          "parent": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements",
+          "nested": true,
+          "status": "PASS",
+          "reportedMilliseconds": 0.231809
+        },
+        {
+          "id": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements / string ACK",
+          "name": "string ACK",
+          "parent": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements",
+          "nested": true,
+          "status": "PASS",
+          "reportedMilliseconds": 0.179348
+        },
+        {
+          "id": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements",
+          "name": "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 6.04262
+        },
+        {
+          "id": "transport, authorization and native identity errors are never treated as cancellation / unknownInvocation",
+          "name": "unknownInvocation",
+          "parent": "transport, authorization and native identity errors are never treated as cancellation",
+          "nested": true,
+          "status": "PASS",
+          "reportedMilliseconds": 0.485267
+        },
+        {
+          "id": "transport, authorization and native identity errors are never treated as cancellation / invalid invocation id",
+          "name": "invalid invocation id",
+          "parent": "transport, authorization and native identity errors are never treated as cancellation",
+          "nested": true,
+          "status": "PASS",
+          "reportedMilliseconds": 0.247858
+        },
+        {
+          "id": "transport, authorization and native identity errors are never treated as cancellation / unauthorized",
+          "name": "unauthorized",
+          "parent": "transport, authorization and native identity errors are never treated as cancellation",
+          "nested": true,
+          "status": "PASS",
+          "reportedMilliseconds": 0.264206
+        },
+        {
+          "id": "transport, authorization and native identity errors are never treated as cancellation / transport disconnected",
+          "name": "transport disconnected",
+          "parent": "transport, authorization and native identity errors are never treated as cancellation",
+          "nested": true,
+          "status": "PASS",
+          "reportedMilliseconds": 0.154784
+        },
+        {
+          "id": "transport, authorization and native identity errors are never treated as cancellation",
+          "name": "transport, authorization and native identity errors are never treated as cancellation",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 1.874697
+        },
+        {
+          "id": "a token-aware handler failure remains a failed reply and the next request is serviced",
+          "name": "a token-aware handler failure remains a failed reply and the next request is serviced",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 0.685566
+        },
+        {
+          "id": "an invalid delivery token fails before invoking the handler or sending completion / null",
+          "name": "null",
+          "parent": "an invalid delivery token fails before invoking the handler or sending completion",
+          "nested": true,
+          "status": "PASS",
+          "reportedMilliseconds": 0.454306
+        },
+        {
+          "id": "an invalid delivery token fails before invoking the handler or sending completion / \"\"",
+          "name": "\"\"",
+          "parent": "an invalid delivery token fails before invoking the handler or sending completion",
+          "nested": true,
+          "status": "PASS",
+          "reportedMilliseconds": 0.162503
+        },
+        {
+          "id": "an invalid delivery token fails before invoking the handler or sending completion / 4",
+          "name": "4",
+          "parent": "an invalid delivery token fails before invoking the handler or sending completion",
+          "nested": true,
+          "status": "PASS",
+          "reportedMilliseconds": 0.142287
+        },
+        {
+          "id": "an invalid delivery token fails before invoking the handler or sending completion / false",
+          "name": "false",
+          "parent": "an invalid delivery token fails before invoking the handler or sending completion",
+          "nested": true,
+          "status": "PASS",
+          "reportedMilliseconds": 0.199877
+        },
+        {
+          "id": "an invalid delivery token fails before invoking the handler or sending completion",
+          "name": "an invalid delivery token fails before invoking the handler or sending completion",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 1.858658
+        },
+        {
+          "id": "an unversioned request cannot accept an unsolicited cancellation acknowledgement",
+          "name": "an unversioned request cannot accept an unsolicited cancellation acknowledgement",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 0.484841
+        },
+        {
+          "id": "action result snapshot captures each getter once",
+          "name": "action result snapshot captures each getter once",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 0.871168
+        },
+        {
+          "id": "action result snapshot ignores hidden serialization hooks",
+          "name": "action result snapshot ignores hidden serialization hooks",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 0.676082
+        },
+        {
+          "id": "snapshot walk preserves null-prototype objects, shared values and own special keys",
+          "name": "snapshot walk preserves null-prototype objects, shared values and own special keys",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 0.814726
+        },
+        {
+          "id": "snapshot walk preserves original rejection rules for nested and non-plain values",
+          "name": "snapshot walk preserves original rejection rules for nested and non-plain values",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 1.810374
+        },
+        {
+          "id": "handler-side identity mutation preserves the delivered id in a successful reply",
+          "name": "handler-side identity mutation preserves the delivered id in a successful reply",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 0.478522
+        },
+        {
+          "id": "handler-side identity mutation preserves the delivered id in a failed reply",
+          "name": "handler-side identity mutation preserves the delivered id in a failed reply",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 0.453872
+        },
+        {
+          "id": "completion ACK uses the delivered id after handler return and then services the next request",
+          "name": "completion ACK uses the delivered id after handler return and then services the next request",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 0.742173
+        },
+        {
+          "id": "an unformattable handler rejection is a failed reply and the next request is serviced",
+          "name": "an unformattable handler rejection is a failed reply and the next request is serviced",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 0.596039
+        },
+        {
+          "id": "an unreadable Error message still produces a failed completion",
+          "name": "an unreadable Error message still produces a failed completion",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 0.428345
+        },
+        {
+          "id": "a non-string Error message cannot become a successful reply",
+          "name": "a non-string Error message cannot become a successful reply",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 0.388969
+        },
+        {
+          "id": "ordinary Error and string rejections retain their exact display text",
+          "name": "ordinary Error and string rejections retain their exact display text",
+          "parent": null,
+          "nested": false,
+          "status": "PASS",
+          "reportedMilliseconds": 1.184453
+        }
+      ]
+    }
+  }
+}

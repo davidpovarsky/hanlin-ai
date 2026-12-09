@@ -1,0 +1,21 @@
+{
+  "baseCommit": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "sourceOldSHA256": "0a3dadfffffece0c851400e0d2a8cdd5fb59b0ad3211e9985fdfacbf27d6fa58",
+  "sourceNewSHA256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+  "literalReverse": {
+    "find": "      let message = 'Action failed.';\n      try {\n        const displayed = error instanceof Error ? error.message : String(error);\n        if (typeof displayed === 'string') message = displayed;\n      } catch {\n        // A rejected value must not turn display formatting into a transport failure.\n      }\n      response = { id: invocationID, error: message };",
+    "replace": "      response = { id: invocationID, error: error instanceof Error ? error.message : String(error) };",
+    "occurrences": 1,
+    "wholeSourceRestoresOriginal": true
+  },
+  "testReverse": {
+    "removeExactSuffixFile": "ADDED-TESTS.mjs.txt",
+    "wholeTestRestoresOriginal": true
+  },
+  "allOriginal17366TestBytesExact": true,
+  "original17TopLevel16NestedRetained": true,
+  "sameBaselineTestBytes": true,
+  "snapshotAndEntireServiceOutsideCatchExact": true,
+  "publicExportsUnchanged": true,
+  "SwiftAdapterAndChannelUnchanged": true
+}

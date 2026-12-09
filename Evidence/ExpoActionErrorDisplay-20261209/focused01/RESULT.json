@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_TS_HANDLER_ERROR_DISPLAY_FOCUSED_TESTS",
+  "scope": "One complete directly affected original Node test-file execution; original17 top-level methods and16 nested outcomes plus4 new finite synthetic error-display methods. No Swift/native/foreign invocation.",
+  "startUTC": "2026-12-09T02:56:44.020512+00:00",
+  "elapsedSeconds": 0.3726736070821062,
+  "argv": [
+    "/usr/local/bin/node",
+    "--test",
+    "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-expo-action-error-display-3be487f3",
+  "nodeVersion": "v24.22.0",
+  "exitCode": 0,
+  "timeoutOccurred": false,
+  "outerTestSeconds": 15,
+  "files": [
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "sha256": "a11c19882eb0a0c80df113bea304db46e1408cbac49cf9cc836c47af8f2da822"
+    }
+  ],
+  "sourcesUnchangedDuringRun": true,
+  "sameBaselineTests": true,
+  "reportedNodeCounts": {
+    "tests": 37,
+    "suites": 0,
+    "pass": 37,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "stdoutSHA256": "31a09f70a594f32f35ca911b2cdaabb078916971b59c24ca0f02075dbbf428cf",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "nativeSwift": "NOT_RUN",
+  "externalService": false
+}

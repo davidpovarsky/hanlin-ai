@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "old": "childOnlyComponentNames: [\"CheckBoxItem\", \"RadioItem\", \"SelectItem\", \"SwitchItem\", \"TabItem\"]",
+      "new": "childOnlyComponentNames: [\"CheckBoxItem\", \"Col\", \"RadioItem\", \"SelectItem\", \"SwitchItem\", \"TabItem\"]"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "old": "        return [\n            // Original react-ui 0.18.9 owns the item/content schemas and",
+      "new": "        return [\n            // Original react-ui 0.18.9 owns column topology and cell contents.\n            // Paging/search/sort are renderer-local; Col.type is a display hint.\n            definition(\"Table\", semanticID: \"hanlin.component.table\",\n                properties: [:], children: [.init(property: \"columns\", cardinality: .list)],\n                interactive: true),\n            definition(\"Col\", semanticID: \"hanlin.component.table-column\",\n                properties: [\"label\": string, \"data\": .any,\n                    \"type\": optional(values([\"string\", \"number\", \"action\"]))],\n                required: [\"label\", \"data\"],\n                examples: [\"label\": .string(\"Example\"),\n                    \"data\": .array([.string(\"First\"), .string(\"Second\")])],\n                label: .property(\"label\")),\n            // Original react-ui 0.18.9 owns the item/content schemas and"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "old": "            \"CheckBoxItem\", \"RadioItem\", \"SelectItem\", \"SwitchItem\", \"TabItem\"\n",
+      "new": "            \"CheckBoxItem\", \"Col\", \"RadioItem\", \"SelectItem\", \"SwitchItem\", \"TabItem\"\n"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "old": "            \"SwitchGroup\", \"SwitchItem\", \"RadioGroup\", \"RadioItem\", \"Tabs\", \"TabItem\"\n",
+      "new": "            \"SwitchGroup\", \"SwitchItem\", \"RadioGroup\", \"RadioItem\", \"Tabs\", \"TabItem\", \"Table\", \"Col\"\n"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "old": "\n}\n\nprivate func requiredMetadata",
+      "new": "\n\n    @Test(arguments: [\"original\", \"torah\"])\n    func tableMetadataPreservesOriginalColumnAndLocalStateBoundaries(_ key: String) async throws {\n        let catalog = try key == \"torah\" ? OpenUICatalogs.torah() : OpenUICatalogs.original()\n        let metadata = try await requiredMetadata(catalog.reference)\n        let table = try #require(metadata.definition(named: \"Table\"))\n        let column = try #require(metadata.definition(named: \"Col\"))\n        #expect(table.reference == .init(\"hanlin.component.table\"))\n        #expect(column.reference == .init(\"hanlin.component.table-column\"))\n\n        // The original schema owns column topology. Local paging, search and\n        // sorting are not additional model-writable properties or bindings.\n        #expect(table.resolvedPropertySchema == .object(\n            properties: [:], required: [], additionalProperties: false\n        ))\n        #expect(table.childSlots == [.init(property: \"columns\", cardinality: .list)])\n        let string: HanlinValueSchema = .string(minLength: nil, maxLength: nil, pattern: nil)\n        #expect(column.resolvedPropertySchema == .object(\n            properties: [\n                \"label\": string, \"data\": .any,\n                \"type\": .oneOf([\n                    .enumeration([.string(\"string\"), .string(\"number\"), .string(\"action\")]), .null\n                ])\n            ], required: [\"label\", \"data\"], additionalProperties: false\n        ))\n        #expect(column.childSlots.isEmpty)\n        #expect(column.requirements.accessibility.labelSource == .property(\"label\"))\n        for definition in [table, column] {\n            try definition.validateMetadata()\n            #expect(definition.bindings.isEmpty)\n            #expect(definition.actions.isEmpty)\n            #expect(definition.requirements.accessibility.valueProperty == nil)\n            #expect(definition.mapping.catalog == catalog.reference)\n            #expect(!metadata.unavailableComponentNames.contains(definition.mapping.typeName))\n        }\n        // An \"action\" display hint does not grant an action. The original\n        // evaluator/renderer still owns nested cell actions and their context.\n        #expect(metadata.childOnlyComponentNames.contains(\"Col\"))\n        #expect(!metadata.childOnlyComponentNames.contains(\"Table\"))\n    }\n\n    @Test(arguments: [\n        PresentationValue.null,\n        .string(\"scalar\"),\n        .number(3),\n        .array([.string(\"First\"), .number(2), .null]),\n        .object([\"label\": .string(\"Continue\"), \"nested\": .array([.object([\"enabled\": .bool(true)])])])\n    ])\n    func columnMetadataRoundTripsUnconstrainedExampleData(_ data: PresentationValue) async throws {\n        let metadata = try await requiredMetadata(.init(\"openui.original\"))\n        let column = try #require(metadata.definition(named: \"Col\"))\n        let example = HanlinComponentDefinition(\n            reference: column.reference, mapping: column.mapping, usage: column.usage,\n            resolvedPropertySchema: column.resolvedPropertySchema,\n            exampleProperties: [\"label\": .string(\"Example\"), \"data\": data],\n            bindings: column.bindings, actions: column.actions,\n            childSlots: column.childSlots, requirements: column.requirements\n        )\n        // Metadata validates and encodes documentation data only. It neither\n        // validates a wire program nor evaluates or renders these cell values.\n        try example.validateMetadata()\n        let restored = try JSONDecoder().decode(\n            HanlinComponentDefinition.self, from: JSONEncoder().encode(example)\n        )\n        #expect(restored == example)\n        #expect(restored.exampleProperties[\"data\"] == data)\n        guard case let .object(properties, required, _) = restored.resolvedPropertySchema else {\n            Issue.record(\"Expected original column property object\"); return\n        }\n        #expect(properties[\"data\"] == .any)\n        #expect(required == [\"label\", \"data\"])\n        #expect(restored.bindings.isEmpty)\n        #expect(restored.actions.isEmpty)\n    }\n}\n\nprivate func requiredMetadata"
+    }
+  ],
+  "results": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "operations": 2,
+      "restoredSHA256": "a0fb2767562a41791a7583730b40abcaf99b3a39644fcabe5a7db7c153e5ce07",
+      "byteExact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "operations": 3,
+      "restoredSHA256": "e472b42c673565dea2b42e6ae97604100e1cd92624f8880eeb1b8b6fa8fb01ab",
+      "byteExact": true
+    }
+  ]
+}

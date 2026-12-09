@@ -1,0 +1,88 @@
+✖ an unformattable handler rejection is a failed reply and the next request is serviced (6.598827ms)
+✖ an unreadable Error message still produces a failed completion (0.77321ms)
+✖ a non-string Error message cannot become a successful reply (3.300179ms)
+✔ ordinary Error and string rejections retain their exact display text (1.253037ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 257.184588
+
+✖ failing tests:
+
+test at Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:423:1
+✖ an unformattable handler rejection is a failed reply and the next request is serviced (6.598827ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  TypeError: Cannot convert object to primitive value
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-action-error-display-3be487f3/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:442:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: TypeError: Cannot convert object to primitive value
+        at String (<anonymous>)
+        at serveMiniAppActions (file:///mnt/development/projects/worktrees/hanlin-expo-action-error-display-3be487f3/Packages/HanlinExpoUI/src/miniapp-actions.ts:70:86)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-action-error-display-3be487f3/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:442:3)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:456:1
+✖ an unreadable Error message still produces a failed completion (0.77321ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  Error: synthetic display unavailable
+      at async oneRequest (file:///mnt/development/projects/worktrees/hanlin-expo-action-error-display-3be487f3/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:17:3)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-action-error-display-3be487f3/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:461:15)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: synthetic display unavailable
+        at Error.get (file:///mnt/development/projects/worktrees/hanlin-expo-action-error-display-3be487f3/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:459:19)
+        at serveMiniAppActions (file:///mnt/development/projects/worktrees/hanlin-expo-action-error-display-3be487f3/Packages/HanlinExpoUI/src/miniapp-actions.ts:70:76)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async oneRequest (file:///mnt/development/projects/worktrees/hanlin-expo-action-error-display-3be487f3/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:17:3)
+        at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-action-error-display-3be487f3/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:461:15)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:466:1
+✖ a non-string Error message cannot become a successful reply (3.300179ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   error: {
+  +     reason: 'synthetic non-string display'
+  +   },
+  -   error: 'Action failed.',
+      id: 'request-1'
+    }
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-action-error-display-3be487f3/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:471:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { id: 'request-1', error: { reason: 'synthetic non-string display' } },
+    expected: { id: 'request-1', error: 'Action failed.' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

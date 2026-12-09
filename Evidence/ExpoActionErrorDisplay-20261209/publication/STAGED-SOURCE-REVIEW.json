@@ -1,0 +1,56 @@
+{
+  "atUTC": "2026-12-09T03:00:34.352981+00:00",
+  "baseCommit": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "branch": "hanlin/expo-action-error-display-20261209-3be487f3",
+  "manifestSHA256": "1313037db14e3a3ffe106b484eb3212fd6f7f4af8fe249e1a43245a6eff6c323",
+  "stagedPaths": [
+    "Evidence/ExpoActionErrorDisplay-20261209/ADDED-TESTS.mjs.txt",
+    "Evidence/ExpoActionErrorDisplay-20261209/MANIFEST.json",
+    "Evidence/ExpoActionErrorDisplay-20261209/OWNERSHIP.json",
+    "Evidence/ExpoActionErrorDisplay-20261209/PRODUCT.patch",
+    "Evidence/ExpoActionErrorDisplay-20261209/README.md",
+    "Evidence/ExpoActionErrorDisplay-20261209/READSET-REFERENCE.json",
+    "Evidence/ExpoActionErrorDisplay-20261209/REQUIREMENTS.json",
+    "Evidence/ExpoActionErrorDisplay-20261209/REVERSAL.json",
+    "Evidence/ExpoActionErrorDisplay-20261209/SCOPE.json",
+    "Evidence/ExpoActionErrorDisplay-20261209/SOURCE-BOUNDARIES.json",
+    "Evidence/ExpoActionErrorDisplay-20261209/TEST-LEDGER.json",
+    "Evidence/ExpoActionErrorDisplay-20261209/WORKTREE-SETUP.json",
+    "Evidence/ExpoActionErrorDisplay-20261209/baseline01/RESULT.json",
+    "Evidence/ExpoActionErrorDisplay-20261209/baseline01/stderr.log",
+    "Evidence/ExpoActionErrorDisplay-20261209/baseline01/stdout.log",
+    "Evidence/ExpoActionErrorDisplay-20261209/focused01/RESULT.json",
+    "Evidence/ExpoActionErrorDisplay-20261209/focused01/stderr.log",
+    "Evidence/ExpoActionErrorDisplay-20261209/focused01/stdout.log",
+    "Evidence/ExpoActionErrorDisplay-20261209/original/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+    "Evidence/ExpoActionErrorDisplay-20261209/original/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+    "Evidence/ExpoActionErrorDisplay-20261209/source/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+    "Evidence/ExpoActionErrorDisplay-20261209/source/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+    "Evidence/ExpoActionErrorDisplay-20261209/test-before-product-edit/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+    "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+    "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+  ],
+  "productCount": 2,
+  "evidenceCount": 23,
+  "evidenceBytes": 111149,
+  "allCopiedBytesModesExact": true,
+  "unstagedEmpty": true,
+  "untrackedEmpty": true,
+  "checks": {
+    "product": {
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "full": {
+      "exitCode": 2,
+      "stdout": "Evidence/ExpoActionErrorDisplay-20261209/baseline01/stdout.log:19: trailing whitespace.\n+  \nEvidence/ExpoActionErrorDisplay-20261209/baseline01/stdout.log:21: trailing whitespace.\n+  \nEvidence/ExpoActionErrorDisplay-20261209/baseline01/stdout.log:43: trailing whitespace.\n+  \nEvidence/ExpoActionErrorDisplay-20261209/baseline01/stdout.log:45: trailing whitespace.\n+  \nEvidence/ExpoActionErrorDisplay-20261209/baseline01/stdout.log:70: trailing whitespace.\n+  \nEvidence/ExpoActionErrorDisplay-20261209/baseline01/stdout.log:78: trailing whitespace.\n+  \n",
+      "stderr": ""
+    }
+  },
+  "publicationAdjustment": "The initial ordinary git add staged21 paths and reported ignored .log files. Exact4 already-hash-verified raw stdout/stderr files were then explicitly added with -f; no ignore/config/source/test change. Two read-only diagnostics retained in this publication directory.",
+  "peer": "PENDING",
+  "localCommitPerformed": false,
+  "native": "NOT_RUN",
+  "warningPolicy": "Raw evidence whitespace remains byte-exact; no full-diff PASS claim."
+}

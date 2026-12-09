@@ -1,0 +1,74 @@
+{
+  "baseline": {
+    "path": "baseline01/RESULT.json",
+    "sha256": "31b320a99403e9ec78e122480558adb5c38b5c32b4eb703f96aac5d891a85630",
+    "counts": {
+      "tests": 4,
+      "suites": 0,
+      "pass": 1,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "sourceSHA256": "0a3dadfffffece0c851400e0d2a8cdd5fb59b0ad3211e9985fdfacbf27d6fa58",
+    "testSHA256": "a11c19882eb0a0c80df113bea304db46e1408cbac49cf9cc836c47af8f2da822",
+    "interpretation": "Three true failures retained: String conversion throws before completion; Error.message getter throws before completion; non-string message is emitted as a non-string error field. Ordinary Error/string/empty text aggregate passes. No native success or receipt was observed."
+  },
+  "candidate": {
+    "path": "focused01/RESULT.json",
+    "sha256": "759a9ce8c26e0926413f22341a0c23d70d7c109f9fa8f083e6ecb38a198106de",
+    "counts": {
+      "tests": 37,
+      "suites": 0,
+      "pass": 37,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "sourceSHA256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+    "testSHA256": "a11c19882eb0a0c80df113bea304db46e1408cbac49cf9cc836c47af8f2da822",
+    "runs": 1,
+    "topLevelMethods": 21,
+    "nestedOriginalOutcomes": 16,
+    "oldReportedOutcomes": 33,
+    "newReportedOutcomes": 4
+  },
+  "newMethods": [
+    {
+      "name": "an unformattable handler rejection is a failed reply and the next request is serviced",
+      "behavior": "Original firstDelivery/secondDelivery/completionACK transport fixture; null-prototype thrown data produces a failed reply, matching token/id ACK, then second result; exact six-operation order."
+    },
+    {
+      "name": "an unreadable Error message still produces a failed completion",
+      "behavior": "Original oneRequest; throwing message getter becomes string failed completion and next read."
+    },
+    {
+      "name": "a non-string Error message cannot become a successful reply",
+      "behavior": "Original oneRequest; object-valued Error.message becomes string failed completion with no value. Native adapter behavior is read-only source evidence, not executed."
+    },
+    {
+      "name": "ordinary Error and string rejections retain their exact display text",
+      "behavior": "Four finite Error/string/empty variants inside one aggregate top-level method; exactly one reported outcome, not four."
+    }
+  ],
+  "originalRunner": {
+    "node": "/usr/local/bin/node",
+    "version": "v24.22.0",
+    "candidateArgv": [
+      "/usr/local/bin/node",
+      "--test",
+      "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+    ],
+    "outerTestSeconds": 15,
+    "priorExactRecipe": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-delivered-id-source01/focused01/RESULT.json",
+    "priorRecipeSHA256": "4859b864b77cb5b73b3a232acbc1e2b983e50df19dc840269a7914e9b9f7721b"
+  },
+  "sameNewTestBytesBaselineCandidate": true,
+  "sourceChangedDuringRuns": false,
+  "NodeTestsExecuted": true,
+  "Swift": "NOT_RUN",
+  "MacCalls": 0,
+  "externalService": false
+}

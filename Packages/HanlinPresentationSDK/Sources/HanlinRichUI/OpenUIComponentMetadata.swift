@@ -141,7 +141,7 @@ enum OpenUIComponentMetadataSource {
             schemaVersion: 1, catalog: reference,
             sourcePackages: manifest.packages, resourceSHA256: hashes,
             definitions: definitions,
-            childOnlyComponentNames: ["CheckBoxItem", "RadioItem", "SelectItem", "SwitchItem", "TabItem"]
+            childOnlyComponentNames: ["CheckBoxItem", "Col", "RadioItem", "SelectItem", "SwitchItem", "TabItem"]
                 .filter { name in definitions.contains { $0.mapping.typeName == name } }.sorted(),
             unavailableComponentNames: catalog.components.filter { name in
                 !definitions.contains { $0.mapping.typeName == name }
@@ -227,6 +227,18 @@ enum OpenUIComponentMetadataSource {
         }
 
         return [
+            // Original react-ui 0.18.9 owns column topology and cell contents.
+            // Paging/search/sort are renderer-local; Col.type is a display hint.
+            definition("Table", semanticID: "hanlin.component.table",
+                properties: [:], children: [.init(property: "columns", cardinality: .list)],
+                interactive: true),
+            definition("Col", semanticID: "hanlin.component.table-column",
+                properties: ["label": string, "data": .any,
+                    "type": optional(values(["string", "number", "action"]))],
+                required: ["label", "data"],
+                examples: ["label": .string("Example"),
+                    "data": .array([.string("First"), .string("Second")])],
+                label: .property("label")),
             // Original react-ui 0.18.9 owns the item/content schemas and
             // selection lifecycle. A TabItem value is identity, not a $binding.
             definition("Tabs", semanticID: "hanlin.component.tabs",

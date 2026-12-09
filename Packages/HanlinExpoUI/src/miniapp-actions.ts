@@ -67,7 +67,14 @@ export async function serveMiniAppActions(invoke: MiniAppInvoke, handlers: MiniA
       if (encoded === undefined) throw new Error('Action result is not JSON serializable.');
       response = { id: invocationID, value: JSON.parse(encoded) as MiniAppJSONValue };
     } catch (error) {
-      response = { id: invocationID, error: error instanceof Error ? error.message : String(error) };
+      let message = 'Action failed.';
+      try {
+        const displayed = error instanceof Error ? error.message : String(error);
+        if (typeof displayed === 'string') message = displayed;
+      } catch {
+        // A rejected value must not turn display formatting into a transport failure.
+      }
+      response = { id: invocationID, error: message };
     }
     if (deliveryID !== undefined) response.deliveryID = deliveryID;
     // Deliberately outside the handler catch: unknown IDs, malformed tokens,

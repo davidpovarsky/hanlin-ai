@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "owner": "/root/presentation_sdk",
+  "reviewer": "/root/miniapps_share",
+  "state": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "base": "d78ad756534baa07a46c6b84e6f4c8f0922b96a2",
+  "branch": "hanlin/table-metadata-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-table-metadata-3be487f3",
+  "productPaths": [
+    "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+    "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift"
+  ],
+  "authority": "Root exact two-file authorization after FINDING c97911c01eef35917f0bf1092ea6052f2eda5948ac57d79e333446886ce42281",
+  "behavior": "Expose original Table and child-only Col through existing immutable metadata. Gallery/Studio already consume this accessor; no consumer or renderer change.",
+  "sourceSchema": {
+    "package": "@openuidev/react-ui",
+    "version": "0.18.9",
+    "Table": "columns child list",
+    "Col": {
+      "required": [
+        "label",
+        "data"
+      ],
+      "properties": {
+        "label": "string",
+        "data": "canonical HanlinValueSchema.any",
+        "type": "optional original string/number/action display hint"
+      }
+    }
+  },
+  "retained": {
+    "definitions": 18,
+    "resourceTuples": 4,
+    "oldTestMethods": 7,
+    "oldAuthoredCases": 9,
+    "aggregateAdjustments": [
+      "child-only list adds Col",
+      "exact mapped name set adds Table and Col"
+    ],
+    "rendererProfileCatalogStudioAssets": "byte-exact base; no diff",
+    "A2UIPacket03": "unchanged; same two paths already proven outside 837/14 by Tabs peer cec258af"
+  },
+  "newTests": {
+    "methods": 2,
+    "authoredCases": 7,
+    "suiteMethods": 9,
+    "suiteAuthoredCases": 16,
+    "execution": "NOT_RUN"
+  },
+  "limits": [
+    "Metadata validateMetadata checks structure and example encoding; it does not validate arbitrary instances or wire programs.",
+    "Examples exercise existing Codable data preservation only, never evaluate cells/actions.",
+    "Original React scalar normalization and native array projection remain unchanged and are not claimed equivalent.",
+    "Table local paging/search/sort remain renderer-owned; no new state, actions, bindings or capabilities.",
+    "No Mac, Swift, generator, packet, compile, renderer or device acceptance."
+  ],
+  "independentPeer": "PENDING: /root/miniapps_share; original Source assignment superseded before either agent began this peer"
+}
