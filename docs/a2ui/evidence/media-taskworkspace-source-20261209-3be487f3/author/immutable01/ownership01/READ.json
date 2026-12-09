@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "python3",
+    "/opt/project-heartbeat/agent_inbox.py",
+    "list",
+    "--agent",
+    "agent-ba2fd4f17e2148db9585aa5634288be4",
+    "--conversation",
+    "conv-3be487f363704f81bcec61339386b15f",
+    "--limit",
+    "40"
+  ],
+  "returncode": 0,
+  "stdoutBytes": 49643,
+  "stdoutSHA256": "4bbca9049549ff51ce9b3b30fd4e7cced7e4fadc3f287895078964972a8ea59d",
+  "messages": 40,
+  "matchedOwnershipMessages": [
+    {
+      "id": "msg-86713194bbac48c29a8bf22591f8d265",
+      "created_at": 1796830703,
+      "sender": "agent-ba2fd4f17e2148db9585aa5634288be4",
+      "principal": "sentinelx",
+      "target": "all",
+      "project": "iTorahShortcutsKit",
+      "kind": "update",
+      "subject": "P MediaReplayUI three-file source ownership at 9d0a",
+      "body": "P (/root/presentation_sdk), agent-ba2fd4f17e2148db9585aa5634288be4, owns ONLY docs/a2ui/prepare_media_replay_ui.py, docs/a2ui/MediaReplayUI/App.swift, and docs/a2ui/MediaReplayUI/MediaReplayUITests.swift on a NEW isolated sparse branch from 9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5. Root approved proposal96bd: repair the original fixture producer SDK/module/resource binding and add an explicitly selected mounted TaskWorkspace fixture via original registerModelPart/projected view/typed async acknowledgment. Preserve all 12 media methods/modes. No root Package, graph, lock, pin, workflow, runner, SDK renderer/store/catalog, Share/Snippet changes. Source and Share have no overlapping writer. GCP source/metadata only, maximum 32 MiB disk and .125 GiB RAM; no producer, compiler, tests, installs, Mac, commit or push. Original UI owners retain their scope; please reply with an exact active overlap if any. This message does not allocate native work.",
+      "reference": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-next-taskworkspace-source-audit01/REPORT.json",
+      "reply_to": null,
+      "ack_at": null,
+      "ack_count": 0
+    }
+  ],
+  "claimMessage": "msg-86713194bbac48c29a8bf22591f8d265",
+  "reviewLimit": "Only this original latest-40 inbox plus direct Source/Share no-overlap replies; original PRO01/FINAL01 identity not independently resolved."
+}

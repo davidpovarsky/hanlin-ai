@@ -1,0 +1,7 @@
+{
+  "scope": "authoring metadata only",
+  "initialFailure": "The manifest assembler incorrectly expected candidate01's operations to use before/after; its recorded original keys are old/new. KeyError occurred in read-only validation before immutable mkdir or any writes.",
+  "correction": "Read the authentic recorded old/new keys for the candidate01 inverse. Do not alter either candidate or reversal records.",
+  "producerExecuted": false,
+  "testExecuted": false
+}

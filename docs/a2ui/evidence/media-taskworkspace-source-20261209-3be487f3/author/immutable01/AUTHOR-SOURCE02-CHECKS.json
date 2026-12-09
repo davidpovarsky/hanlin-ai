@@ -1,0 +1,48 @@
+{
+  "status": "SOURCE_AUTHORED_NOT_EXECUTED",
+  "base": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+  "predecessor": "candidate-source01",
+  "files": [
+    {
+      "path": "docs/a2ui/prepare_media_replay_ui.py",
+      "bytes": 9200,
+      "sha256": "e7567054579c256f8a086bd4dadce0bfd00bf1ec50f46a3d314c8863450c3f31",
+      "predecessorSHA256": "89b83ef21166b92623df54f24865e8ee2304bd520f92293837f02a770f68dddb",
+      "operations": 1,
+      "physicalMode": 436
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/App.swift",
+      "bytes": 22595,
+      "sha256": "ab82ab6f71d3b870f3cc3235ed156bc4a00be06686639b675ff3a87f95093b0b",
+      "predecessorSHA256": "3c50cab72d3d630a99f946002b84cd4fa3a4bccf8b59b9ff1ed7218fe182e576",
+      "operations": 5,
+      "physicalMode": 436
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "bytes": 28530,
+      "sha256": "e40fe8037e4c3e067fcdfc9f322cee2c8f5f7a226f7c9b09b4b4660905df78d7",
+      "predecessorSHA256": "7a2bfe2d1946b77c69fa587c4e46aa86d0f996a93c22189d6f4f6b1e4deacf29",
+      "operations": 2,
+      "physicalMode": 436
+    }
+  ],
+  "fullPatchSHA256": "a94b937cd2e24bc6f856b067b72ba84f83f731e358e92e725493078b783a6b2a",
+  "patchBytes": 34243,
+  "wholeFileReversalsToCandidate01Exact": true,
+  "originalMediaMethods": 12,
+  "newMountedMethods": 4,
+  "allNativeMethods": "NOT_RUN",
+  "producerExecuted": false,
+  "compilerExecuted": false,
+  "testsExecuted": 0,
+  "macCalls": 0,
+  "gitDiffCheck": 0,
+  "scopeClaim": "msg-86713194bbac48c29a8bf22591f8d265",
+  "corrections": [
+    "Public fixture uses its own unavailable error because the production enum is internal.",
+    "Pending acknowledgment captures the original identity/key and revalidates immediately before its fixture commit. Successful commit before sealing remains successful.",
+    "Producer docstring identifies the shared SDK path without claiming execution."
+  ]
+}

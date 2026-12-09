@@ -1,0 +1,34 @@
+{
+  "scope": "Read from the original source, NOT invoked or requalified",
+  "producer": "python3 docs/a2ui/prepare_media_replay_ui.py --output \"$scratch/host\"",
+  "planOnly": "python3 docs/a2ui/prepare_media_replay_ui.py (original no-output branch; not invoked here)",
+  "generator": "xcodegen generate --spec \"$scratch/host/project.json\" --project \"$scratch/host\"",
+  "resolver": "xcodebuild -resolvePackageDependencies -project \"$project\" -scheme MediaReplay",
+  "runner": "bash docs/a2ui/run_media_replay_ui.sh",
+  "manualSelector": {
+    "workflow": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "job": "a2ui-media-replay-ui",
+    "event": "workflow_dispatch",
+    "target_validation_group": "a2ui_media_replay_ui",
+    "testflight_upload": false,
+    "environment": "A2UI_MEDIA_UI_TESTS = inputs.exact_test_selector",
+    "runner": "xcode-27",
+    "timeoutMinutes": 35
+  },
+  "originalTests": [
+    "testHistoryYouTubeAllowsOnlyExplicitLocalMedia",
+    "testHistoryVideoAllowsExplicitLoadAndApprovedSource",
+    "testHistoryAudioAllowsExplicitLoadAndApprovedSource",
+    "testSealingALiveOwnerDoesNotGrantHistoryMediaPermission",
+    "testParentDisabledBlocksAndUnloadsEveryMediaBuilder",
+    "testBoundURLReplacementUnloadsEveryRequestedPlayer",
+    "testBackgroundDisappearanceAndDisposalUnloadEveryPlayer",
+    "testHistoryGalleryLoadsThreeRealSourcesAndNativeQuickLook",
+    "testHistoryLinkPreviewFetchesRealMetadataWithoutGrantingFormAuthority",
+    "testGalleryAndLinkSourceReplacementRequireAnotherRequest",
+    "testGalleryAndLinkParentDisableAndBackgroundRevokeLocalLoading",
+    "testPrivateGalleryAndCredentialedLinkSourcesHaveNoLoadControl"
+  ],
+  "testCommand": "xcodebuild test -project \"$project\" -scheme MediaReplay -configuration Debug -destination \"platform=iOS Simulator,id=$device\" -parallel-testing-enabled NO -destination-timeout 60 -test-timeouts-enabled YES -default-test-execution-time-allowance 180 -maximum-test-execution-time-allowance 240 -derivedDataPath \"$scratch/DerivedData\" -resultBundlePath \"$scratch/MediaReplay.xcresult\" -disableAutomaticPackageResolution -skipPackagePluginValidation -skipMacroValidation \"${selectors[@]}\"",
+  "limits": "The original shell includes simulator creation/shutdown, optional XcodeGen installation and native test/result work; it must not be invoked as a read-only planning command. No changes to its flags/timeouts/resource assumptions are proposed in this read-only cut."
+}

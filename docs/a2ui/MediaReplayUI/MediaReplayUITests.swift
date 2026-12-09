@@ -245,6 +245,172 @@ final class MediaReplayUITests: XCTestCase {
         }
     }
 
+
+    func testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding() {
+        launchWorkspace()
+        XCTAssertEqual(app.staticTexts["proof-workspace-catalog"].label, "TaskWorkspace")
+        XCTAssertTrue(element("task-workspace").exists)
+        XCTAssertGreaterThan(element("task-workspace").frame.height, 340)
+        XCTAssertTrue(app.staticTexts["Mounted fixture tasks"].exists)
+        XCTAssertEqual(app.staticTexts["proof-workspace-mode"].label, "mode:board")
+        for mode in ["graph", "board", "timeline", "network", "table"] {
+            selectWorkspaceMode(mode)
+            XCTAssertTrue(wait(NSPredicate(format: "label == %@", "mode:" + mode),
+                               on: app.staticTexts["proof-workspace-mode"]))
+            XCTAssertTrue(app.buttons["task-workspace.tab." + mode].isSelected)
+            XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                           "actions:0 commits:0 returned:0 outbound:0")
+            record("workspace-original-mode-" + mode)
+        }
+        app.buttons["proof-workspace-snapshot"].tap()
+        XCTAssertTrue(app.staticTexts["Mounted fixture tasks refreshed"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.staticTexts["proof-workspace-mode"].label, "mode:table")
+        app.buttons["proof-workspace-model"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "mode:board"),
+                           on: app.staticTexts["proof-workspace-mode"]))
+        XCTAssertTrue(app.buttons["task-workspace.tab.board"].isSelected)
+        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                       "actions:0 commits:0 returned:0 outbound:0")
+        record("workspace-model-binding-and-snapshot-refresh")
+    }
+
+    func testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure() {
+        launchWorkspace()
+        app.buttons["task-workspace.create"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "pending"),
+                           on: app.staticTexts["proof-workspace-receipt"]))
+        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                       "actions:1 commits:0 returned:0 outbound:0")
+        XCTAssertTrue(app.progressIndicators["Saving"].exists)
+        XCTAssertFalse(app.staticTexts["Acknowledged fixture task 1"].exists)
+        record("workspace-original-handler-awaiting-ack")
+        app.buttons["proof-workspace-ack"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "acknowledged"),
+                           on: app.staticTexts["proof-workspace-receipt"]))
+        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                       "actions:1 commits:1 returned:1 outbound:0")
+        XCTAssertTrue(app.staticTexts["Acknowledged fixture task 1"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.progressIndicators["Saving"].exists)
+        app.buttons["task-workspace.create"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "pending"),
+                           on: app.staticTexts["proof-workspace-receipt"]))
+        app.buttons["proof-workspace-reject"].tap()
+        let failure = app.alerts["Change could not be saved"]
+        XCTAssertTrue(failure.waitForExistence(timeout: 10))
+        XCTAssertTrue(failure.staticTexts["Fixture action rejected"].exists)
+        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                       "actions:2 commits:1 returned:1 outbound:0")
+        XCTAssertEqual(app.staticTexts["proof-workspace-receipt"].label, "rejected")
+        XCTAssertFalse(app.staticTexts["Acknowledged fixture task 2"].exists)
+        record("workspace-original-error-without-commit")
+        failure.buttons["OK"].tap()
+    }
+
+    func testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority() {
+        launchWorkspace()
+        app.buttons["proof-workspace-disable"].tap()
+        XCTAssertFalse(app.buttons["task-workspace.create"].isEnabled)
+        XCTAssertFalse(app.buttons["task-workspace.tab.board"].isEnabled)
+        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                       "actions:0 commits:0 returned:0 outbound:0")
+        app.buttons["proof-workspace-disable"].tap()
+        XCTAssertTrue(app.buttons["task-workspace.create"].isEnabled)
+        selectWorkspaceMode("table")
+        app.buttons["proof-workspace-hide"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "exists == false"), on: element("task-workspace")))
+        XCTAssertFalse(app.buttons["task-workspace.create"].exists)
+        app.buttons["proof-workspace-hide"].tap()
+        XCTAssertTrue(element("task-workspace").waitForExistence(timeout: 10))
+        XCTAssertEqual(app.staticTexts["proof-workspace-mode"].label, "mode:table")
+        app.buttons["task-workspace.create"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "pending"),
+                           on: app.staticTexts["proof-workspace-receipt"]))
+        app.buttons["proof-workspace-seal"].tap()
+        app.buttons["proof-workspace-ack"].tap()
+        let retired = app.alerts["Change could not be saved"]
+        XCTAssertTrue(retired.waitForExistence(timeout: 10))
+        XCTAssertTrue(retired.staticTexts["Fixture workspace unavailable"].exists)
+        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                       "actions:1 commits:0 returned:0 outbound:0")
+        XCTAssertEqual(app.staticTexts["proof-workspace-receipt"].label, "rejected")
+        record("workspace-retired-before-commit-is-rejected")
+        retired.buttons["OK"].tap()
+        app.buttons["proof-workspace-close"].tap()
+        app.buttons["proof-workspace-replace"].tap()
+        XCTAssertTrue(element("task-workspace").waitForExistence(timeout: 10))
+        app.buttons["task-workspace.create"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "pending"),
+                           on: app.staticTexts["proof-workspace-receipt"]))
+        app.buttons["proof-workspace-ack-seal"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "acknowledged"),
+                           on: app.staticTexts["proof-workspace-receipt"]))
+        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                       "actions:2 commits:1 returned:1 outbound:0")
+        XCTAssertFalse(app.buttons["task-workspace.create"].isEnabled)
+        XCTAssertFalse(app.buttons["task-workspace.tab.table"].isEnabled)
+        XCTAssertFalse(app.alerts["Change could not be saved"].exists,
+                       "A committed original callback must not become failure after sealing")
+        record("workspace-acknowledged-before-retirement")
+        app.buttons["proof-workspace-close"].tap()
+        XCTAssertTrue(wait(NSPredicate(format: "exists == false"), on: element("task-workspace")))
+        app.buttons["proof-workspace-replace"].tap()
+        XCTAssertTrue(element("task-workspace").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["task-workspace.create"].isEnabled)
+        XCTAssertEqual(app.staticTexts["proof-workspace-mode"].label, "mode:board")
+        selectWorkspaceMode("network")
+        XCTAssertTrue(wait(NSPredicate(format: "label == %@", "mode:network"),
+                           on: app.staticTexts["proof-workspace-mode"]))
+        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                       "actions:2 commits:1 returned:1 outbound:0")
+        record("workspace-fresh-owner-after-close")
+    }
+
+    func testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions() {
+        launchWorkspace()
+        app.buttons["proof-workspace-unknown"].tap()
+        XCTAssertTrue(element("hanlin-a2ui-task-workspace-unavailable").waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["task-workspace.create"].exists)
+        app.buttons["proof-workspace-unknown"].tap()
+        XCTAssertTrue(element("task-workspace").waitForExistence(timeout: 10))
+        app.buttons["proof-workspace-invalid"].tap()
+        XCTAssertTrue(element("hanlin-a2ui-task-workspace-unavailable").waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["task-workspace.create"].exists)
+        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                       "actions:0 commits:0 returned:0 outbound:0")
+        app.buttons["proof-workspace-invalid"].tap()
+        XCTAssertTrue(element("task-workspace").waitForExistence(timeout: 10))
+        record("workspace-invalid-source-and-mode-recovered")
+        launchWorkspace(["--workspace-history"])
+        XCTAssertTrue(element("task-workspace").exists)
+        XCTAssertFalse(app.buttons["task-workspace.create"].isEnabled)
+        XCTAssertFalse(app.buttons["task-workspace.tab.board"].isEnabled)
+        XCTAssertEqual(app.staticTexts["proof-workspace-counts"].label,
+                       "actions:0 commits:0 returned:0 outbound:0")
+        record("workspace-history-remains-read-only")
+    }
+
+    private func launchWorkspace(_ extra: [String] = []) {
+        if app == nil {
+            addTeardownBlock { @MainActor [weak self] () async throws in
+                guard let self, let app = self.app else { return }
+                self.record("final"); app.terminate(); self.app = nil
+            }
+        }
+        app?.terminate()
+        app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "--task-workspace"] + extra
+        app.launch()
+        XCTAssertTrue(element("task-workspace").waitForExistence(timeout: 20))
+    }
+
+    private func selectWorkspaceMode(_ mode: String) {
+        let button = app.buttons["task-workspace.tab." + mode]
+        let picker = app.scrollViews.containing(.button, identifier: "task-workspace.tab.graph").firstMatch
+        if !button.isHittable { picker.swipeLeft() }
+        XCTAssertTrue(button.isHittable)
+        button.tap()
+    }
+
     private func checkNativeHistory(_ kind: String) {
         launch(kind)
         XCTAssertFalse(player().exists)

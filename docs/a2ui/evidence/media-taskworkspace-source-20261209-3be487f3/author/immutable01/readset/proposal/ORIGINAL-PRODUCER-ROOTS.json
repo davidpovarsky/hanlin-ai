@@ -1,0 +1,73 @@
+{
+  "commit": "b4354d2c83b76fed97a19efa87c17ba8f085686b",
+  "roots": {
+    "AI_HLY/Downstream/ChatPresentation/A2UI": {
+      "allTracked": 10,
+      "immediateSwiftFiles": [
+        "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UIContentLimits.swift",
+        "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UIFrameLifetime.swift",
+        "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UIIngress.swift",
+        "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UILocalMedia.swift",
+        "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UIResultOwner.swift",
+        "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UIResultProjectionSource.swift",
+        "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UIResultView.swift",
+        "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UISession.swift",
+        "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinChatContentProjection.swift",
+        "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinMediaCatalog.swift"
+      ]
+    },
+    "AI_HLY/Downstream/ChatPresentation/Media": {
+      "allTracked": 9,
+      "immediateSwiftFiles": [
+        "AI_HLY/Downstream/ChatPresentation/Media/HanlinA2UIMediaURLGate.swift",
+        "AI_HLY/Downstream/ChatPresentation/Media/HanlinMediaAddressPolicy.swift",
+        "AI_HLY/Downstream/ChatPresentation/Media/HanlinMediaCatalogImplementation.swift",
+        "AI_HLY/Downstream/ChatPresentation/Media/HanlinRemoteMediaURL.swift",
+        "AI_HLY/Downstream/ChatPresentation/Media/HanlinRichMediaStore.swift",
+        "AI_HLY/Downstream/ChatPresentation/Media/HanlinRichMediaViews.swift",
+        "AI_HLY/Downstream/ChatPresentation/Media/HanlinYouTubeDocument.swift",
+        "AI_HLY/Downstream/ChatPresentation/Media/HanlinYouTubePlayerView.swift",
+        "AI_HLY/Downstream/ChatPresentation/Media/HanlinYouTubeVideo.swift"
+      ]
+    },
+    "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI": {
+      "allTracked": 14,
+      "immediateSwiftFiles": [
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIContentLimits.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIFrameLifetime.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIIngress.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UILocalMedia.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIResultOwner.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIResultProjectionSource.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIResultView.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UISession.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinChartCatalog.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinChatContentProjection.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinMapCatalog.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinMediaCatalog.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinRichCatalog.swift"
+      ]
+    },
+    "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media": {
+      "allTracked": 9,
+      "immediateSwiftFiles": [
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinA2UIMediaURLGate.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinMediaAddressPolicy.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinMediaCatalogImplementation.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinRemoteMediaURL.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinRichMediaStore.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinRichMediaViews.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinYouTubeDocument.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinYouTubePlayerView.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinYouTubeVideo.swift"
+      ]
+    }
+  },
+  "originalFixture": {
+    "path": "AI_HLYUITests/Fixtures/A2UIReplayMedia.jsonl",
+    "bytes": 760,
+    "sha256": "1f0fbb0926011673b95bfae719babede6bc138119559156543b81a97acc5cb1e",
+    "lines": 3
+  }
+}

@@ -1,7 +1,11 @@
 import A2UICore
 import Foundation
+import HanlinA2UI
+import HanlinPresentationKit
+import HanlinTaskVisualizationUI
 import Observation
 import SwiftUI
+import TaskVisualizationKit
 
 /// Disposable component UI host: exact production owner/renderer/catalog/media sources,
 /// no app database, provider, Session or business Host. Full app acceptance is separate.
@@ -144,11 +148,271 @@ final class MediaReplayFixture: HanlinA2UIResultEventSink {
     }
 }
 
+
+/// Mounted UI fixture over the original catalog, result owner and typed Kit source.
+/// The explicit acknowledgment below is a fixture boundary, not app persistence.
+@MainActor @Observable
+private final class TaskWorkspaceReplayFixture: HanlinA2UIResultEventSink {
+    let store = HanlinA2UIResultStore()
+    let historical = ProcessInfo.processInfo.arguments.contains("--workspace-history")
+    private(set) var projection: HanlinA2UIResultProjection!
+    private(set) var capabilityComponents = ""
+    private(set) var actionCount = 0
+    private(set) var commitCount = 0
+    private(set) var returnedCount = 0
+    private(set) var outbound = 0
+    private(set) var receipt = "idle"
+    private(set) var waiting = false
+    var disabled = false
+    var visible = true
+    var snapshot = TaskWorkspaceSnapshot(title: "Mounted fixture tasks", tasks: [
+        VisualTask(id: "one", title: "Existing fixture task", laneID: "todo")
+    ], lanes: [VisualTaskLane(id: "todo", title: "To do")])
+    var displayState = TaskWorkspacePresentationState()
+    private var identity = PresentationMessageIdentity(
+        appID: "ai.hanlin.media-replay-proof", conversationID: UUID(), messageID: UUID())
+    private var sequence: UInt64 = 0
+    private var unknownWorkspace = false
+    private var invalidMode = false
+    private var configuration: HanlinA2UICatalogConfiguration!
+    @ObservationIgnored private var pending: (id: UUID, identity: PresentationMessageIdentity,
+        key: HanlinA2UIResultKey, continuation: CheckedContinuation<Void, any Error>)?
+
+    init() {
+        do {
+            configuration = try HanlinA2UICatalogConfiguration(extensions: [
+                HanlinTaskWorkspaceCatalog.makeExtension { [weak self] id in self?.resolve(id) }
+            ])
+            let data = try configuration.rendererCapabilitiesJSON(includeInlineCatalogs: true)
+            let root = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+            let version = root?["1.0"] as? [String: Any]
+            let catalogs = version?["inlineCatalogs"] as? [[String: Any]]
+            let installed = catalogs?.first { $0["catalogId"] as? String == HanlinTaskWorkspaceCatalog.catalogID }
+            guard let components = installed?["components"] as? [String: Any] else {
+                throw FixtureError.unavailable
+            }
+            capabilityComponents = components.keys.sorted().joined(separator: ",")
+            try registerOwner()
+        } catch { fatalError("TaskWorkspace fixture setup failed: \(error)") }
+    }
+
+    private enum FixtureError: LocalizedError {
+        case unavailable, unsupportedAction, busy, denied
+        var errorDescription: String? {
+            switch self {
+            case .unavailable: "Fixture workspace unavailable"
+            case .unsupportedAction: "Fixture supports only the original create task action"
+            case .busy: "Fixture acknowledgment already pending"
+            case .denied: "Fixture action rejected"
+            }
+        }
+    }
+
+    var mode: String {
+        projection?.surface("workspace")?.dataModel.get("/mode")?.stringValue ?? "unavailable"
+    }
+
+    func receive(_ event: RendererToAgentMessage, for key: HanlinA2UIResultKey) { outbound += 1 }
+
+    private func resolve(_ workspaceID: String) -> HanlinTaskWorkspaceSource? {
+        guard workspaceID == "tasks", let projection else { return nil }
+        let issuedIdentity = identity, issuedKey = projection.key
+        return HanlinTaskWorkspaceSource(
+            identity: issuedIdentity, snapshot: snapshot,
+            presentationState: Binding(get: { self.displayState }, set: { self.displayState = $0 }),
+            isActive: { [weak self] in
+                guard let self, let current = self.projection else { return false }
+                return self.identity == issuedIdentity && current.key == issuedKey && !current.isReadOnly
+            }
+        ) { [weak self] action in
+            guard let self, let current = self.projection,
+                  self.identity == issuedIdentity, current.key == issuedKey, !current.isReadOnly else {
+                throw FixtureError.unavailable
+            }
+            try await self.perform(action)
+        }
+    }
+
+    private func perform(_ action: TaskWorkspaceAction) async throws {
+        try Task.checkCancellation()
+        guard case .createTask = action else { throw FixtureError.unsupportedAction }
+        guard pending == nil else { throw FixtureError.busy }
+        guard let projection, !projection.isReadOnly else { throw FixtureError.unavailable }
+        let issuedIdentity = identity, issuedKey = projection.key
+        let operationID = UUID()
+        actionCount += 1
+        do {
+            try await withTaskCancellationHandler {
+                try Task.checkCancellation()
+                try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
+                    pending = (operationID, issuedIdentity, issuedKey, continuation)
+                    waiting = true
+                    receipt = "pending"
+                }
+            } onCancel: {
+                Task { @MainActor [weak self] in
+                    self?.reject(operationID: operationID, error: CancellationError())
+                }
+            }
+            // An acknowledged fixture commit stays successful after late retirement.
+            returnedCount += 1
+            receipt = "acknowledged"
+        } catch {
+            receipt = error is CancellationError ? "cancelled" : "rejected"
+            throw error
+        }
+    }
+
+    func acknowledge(sealAfterCommit: Bool = false) {
+        guard let pending else { return }
+        guard let current = projection, identity == pending.identity,
+              current.key == pending.key, !current.isReadOnly else {
+            reject(operationID: pending.id, error: FixtureError.unavailable)
+            return
+        }
+        snapshot.tasks.append(VisualTask(id: "created-\(commitCount + 1)",
+            title: "Acknowledged fixture task \(commitCount + 1)", laneID: "todo"))
+        commitCount += 1
+        self.pending = nil
+        waiting = false
+        pending.continuation.resume()
+        if sealAfterCommit { seal() }
+    }
+
+    func reject() {
+        guard let pending else { return }
+        reject(operationID: pending.id, error: FixtureError.denied)
+    }
+
+    private func reject(operationID: UUID, error: any Error) {
+        guard let pending, pending.id == operationID else { return }
+        self.pending = nil
+        waiting = false
+        pending.continuation.resume(throwing: error)
+    }
+
+    func selectBoardFromModel() { updateMode("board") }
+    func refreshSnapshot() { snapshot.title = "Mounted fixture tasks refreshed" }
+    func toggleUnknownWorkspace() {
+        unknownWorkspace.toggle()
+        apply { try replaceComponent() }
+    }
+    func toggleInvalidMode() {
+        invalidMode.toggle()
+        updateMode(invalidMode ? "unsupported" : "board")
+    }
+    func seal() { if let projection { _ = store.seal(projection.key) } }
+    func close() { if let projection { _ = store.discard(projection.key) } }
+
+    func replaceOwner() {
+        guard !waiting else { return }
+        close()
+        identity = PresentationMessageIdentity(
+            appID: "ai.hanlin.media-replay-proof", conversationID: UUID(), messageID: UUID())
+        unknownWorkspace = false
+        invalidMode = false
+        disabled = false
+        visible = true
+        apply { try registerOwner() }
+    }
+
+    private func registerOwner() throws {
+        guard let registered = store.registerModelPart(
+            runID: identity.conversationID, messageID: identity.messageID, partID: UUID(),
+            presentation: historical ? .history : .live, catalogs: configuration, sink: self)
+        else { throw FixtureError.unavailable }
+        projection = registered
+        sequence = 0
+        try send(["version": "1.0", "createSurface": [
+            "surfaceId": "workspace", "catalogId": HanlinTaskWorkspaceCatalog.catalogID]])
+        try send(["version": "1.0", "updateDataModel": [
+            "surfaceId": "workspace", "path": "/", "value": ["mode": "board"]]])
+        try replaceComponent()
+        if historical { seal() }
+    }
+
+    private func replaceComponent() throws {
+        try send(["version": "1.0", "updateComponents": [
+            "surfaceId": "workspace", "components": [
+                ["id": "root", "component": "TaskWorkspace",
+                 "workspaceID": unknownWorkspace ? "unknown" : "tasks",
+                 "presentation": ["@path": "/mode"]]
+            ]]])
+    }
+
+    private func updateMode(_ value: String) {
+        apply { try send(["version": "1.0", "updateDataModel": [
+            "surfaceId": "workspace", "path": "/mode", "value": value]]) }
+    }
+
+    private func send(_ frame: [String: Any]) throws {
+        guard let projection else { throw FixtureError.unavailable }
+        let text = String(decoding: try JSONSerialization.data(withJSONObject: frame), as: UTF8.self)
+        defer { sequence += 1 }
+        try store.receive(text, sequence: sequence, for: projection.key).get()
+    }
+
+    private func apply(_ operation: () throws -> Void) {
+        do { try operation() }
+        catch { receipt = "fixture-update-failed: \(error)" }
+    }
+}
+
+@MainActor
+private struct TaskWorkspaceReplayView: View {
+    @State private var fixture = TaskWorkspaceReplayFixture()
+
+    var body: some View {
+        VStack(spacing: 8) {
+            Text(fixture.capabilityComponents).accessibilityIdentifier("proof-workspace-catalog")
+            Text("mode:\(fixture.mode)").accessibilityIdentifier("proof-workspace-mode")
+            Text("actions:\(fixture.actionCount) commits:\(fixture.commitCount) returned:\(fixture.returnedCount) outbound:\(fixture.outbound)")
+                .accessibilityIdentifier("proof-workspace-counts")
+            Text(fixture.receipt).accessibilityIdentifier("proof-workspace-receipt")
+            HStack {
+                Button("Disable") { fixture.disabled.toggle() }.accessibilityIdentifier("proof-workspace-disable")
+                Button("Hide") { fixture.visible.toggle() }.accessibilityIdentifier("proof-workspace-hide")
+                Button("Seal") { fixture.seal() }.accessibilityIdentifier("proof-workspace-seal")
+                Button("Close") { fixture.close() }.accessibilityIdentifier("proof-workspace-close")
+            }
+            HStack {
+                Button("Model: board") { fixture.selectBoardFromModel() }.accessibilityIdentifier("proof-workspace-model")
+                Button("Snapshot") { fixture.refreshSnapshot() }.accessibilityIdentifier("proof-workspace-snapshot")
+                Button("Unknown") { fixture.toggleUnknownWorkspace() }.accessibilityIdentifier("proof-workspace-unknown")
+                Button("Invalid mode") { fixture.toggleInvalidMode() }.accessibilityIdentifier("proof-workspace-invalid")
+            }
+            .disabled(fixture.projection?.isReadOnly != false)
+            HStack {
+                Button("Acknowledge") { fixture.acknowledge() }.accessibilityIdentifier("proof-workspace-ack")
+                    .disabled(!fixture.waiting)
+                Button("Reject") { fixture.reject() }.accessibilityIdentifier("proof-workspace-reject")
+                    .disabled(!fixture.waiting)
+                Button("Ack + seal") { fixture.acknowledge(sealAfterCommit: true) }
+                    .accessibilityIdentifier("proof-workspace-ack-seal").disabled(!fixture.waiting)
+                Button("New owner") { fixture.replaceOwner() }.accessibilityIdentifier("proof-workspace-replace")
+                    .disabled(fixture.waiting)
+            }
+            if fixture.visible, let projection = fixture.projection {
+                // The original workspace owns scrolling; do not nest it in the media ScrollView.
+                HanlinA2UIProjectedResultView(projection: projection)
+                    .id(projection.key.generation)
+                    .disabled(fixture.disabled)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+        .padding()
+    }
+}
+
 @main @MainActor
 struct MediaReplayUIApp: App {
-    @State private var fixture = MediaReplayFixture()
+    @State private var fixture: MediaReplayFixture? = ProcessInfo.processInfo.arguments.contains("--task-workspace")
+        ? nil : MediaReplayFixture()
     var body: some Scene {
         WindowGroup {
+            if ProcessInfo.processInfo.arguments.contains("--task-workspace") {
+                TaskWorkspaceReplayView()
+            } else if let fixture {
             VStack(spacing: 8) {
                 Text("outbound:\(fixture.outbound)").accessibilityIdentifier("proof-outbound")
                 Text(fixture.probeReceipt).accessibilityIdentifier("proof-probe-result")
@@ -171,6 +435,7 @@ struct MediaReplayUIApp: App {
                     }
                 }
             }.padding()
+            }
         }
     }
 }
