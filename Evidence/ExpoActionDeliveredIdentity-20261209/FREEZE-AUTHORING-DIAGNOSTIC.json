@@ -1,0 +1,9 @@
+{
+  "stage": "functions JavaScript parse, before remote tool dispatch",
+  "rawError": "SyntaxError: Invalid or unexpected token",
+  "cause": "Unescaped Markdown backticks in the orchestration template literal.",
+  "remoteCallExecuted": false,
+  "candidateSourceChanged": false,
+  "testsReplayed": false,
+  "correction": "Pass the same prose as a separately JSON-escaped string; no operational source or test changes."
+}

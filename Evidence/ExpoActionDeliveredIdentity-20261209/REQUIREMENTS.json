@@ -1,0 +1,42 @@
+{
+  "taskID": "1220373923201005",
+  "name": "[INT-02][CORE] Unified MiniApp Invocation Router, typed envelope, durable AppGroup inbox/outbox",
+  "notes": "OPEN / NOT IMPLEMENTED. לממש על בסיס HanlinMiniAppHost/HanlinMiniAppRequestBroker, HanlinScriptExtensionStore, HanlinHostCallContext, HanlinRuntimeBroker/AppRuntimeCore — לא ליצור Runtime Engine חדש.\nTyped envelope versioned: invocationID, appID/installedPackageID/generation/entrypointID/actionID, source share|shortcuts|translation|widget|notification|foreground, typed payload text/URL/image/file references/JSON, provenance, expected result, bounded deadline, cancellability, userGesture/canPresentUI, capability metadata, retry/idempotency, receipt/status PASS/RUNNING/QUEUED/NEEDS_FOREGROUND/DEFERRED/FAILED/CANCELLED/STALE; per-installation/instance state, TTL and migration. Cross-process AppGroup atomic write/rename and durable result/error inbox/outbox; lease, dedup across relaunch/activation; no raw untrusted path traversal/poisoned input, avoid secrets in shared snapshot. Do not run Node/Python/Shell inside extension automatically; extension can defer to app foreground via official continuation.\nOne canonical action registration/resolution across engines; unknown package, stale generation, disabled/removed, unavailable host -> actionable error/deferred queue, never silent success. Session-bound identity, strict cleanup uninstall/rollback, preserve widget state revision/nonce and existing refresh hooks.\nTests: binary/json compatible envelope, 2 apps+2 concurrent events, duplicate delivery, process interruption, locked device, huge attachments, malformed store, stale generations, TTL expiry, cancellation, retry, errors forwarded, no read outside AppGroup/storage scope. Unit and on-device evidence; no new Hanlin permission prompts.\nתלוי INT-01, prerequisite INT-03/04/05 and work in existing Expo/Translation/WX tasks.",
+  "modifiedAt": "2026-12-09T01:11:26.639Z",
+  "latestStoryIDs": [
+    "1221157243520812",
+    "1221305829287482",
+    "1221306125546248"
+  ],
+  "canonicalShareTask": "1220374076182161",
+  "archTask": "1221233946586333",
+  "readOnlyAudit": true,
+  "relatedLatestStories": [
+    {
+      "task": "1220373923201005",
+      "modifiedAt": "2026-12-09T01:11:26.639Z",
+      "stories": [
+        "1221157243520812",
+        "1221305829287482",
+        "1221306125546248"
+      ]
+    },
+    {
+      "task": "1220917834401761",
+      "modifiedAt": "2026-12-08T01:04:26.753Z",
+      "stories": [
+        "1221233888191140",
+        "1221236090568257"
+      ]
+    },
+    {
+      "task": "1221233946586333",
+      "modifiedAt": "2026-12-09T01:43:22.271Z",
+      "stories": [
+        "1221306125712627",
+        "1221306514661533",
+        "1221306738254201"
+      ]
+    }
+  ]
+}

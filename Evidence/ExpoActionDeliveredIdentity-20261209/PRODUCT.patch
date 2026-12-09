@@ -1,0 +1,124 @@
+diff --git a/Packages/HanlinExpoUI/src/miniapp-actions.ts b/Packages/HanlinExpoUI/src/miniapp-actions.ts
+index 17ab33bfb7a..f11541ffc6d 100644
+--- a/Packages/HanlinExpoUI/src/miniapp-actions.ts
++++ b/Packages/HanlinExpoUI/src/miniapp-actions.ts
+@@ -47,6 +47,8 @@ export async function serveMiniAppActions(invoke: MiniAppInvoke, handlers: MiniA
+   await invoke('actions.register', { names: Object.keys(handlers) });
+   for (;;) {
+     const request = await invoke<MiniAppActionInvocation>('actions.next', {});
++    // Pin transport identity before the mutable invocation reaches user code.
++    const invocationID = request.id;
+     const deliveryID = request.deliveryID;
+     if (deliveryID !== undefined && (typeof deliveryID !== 'string' || deliveryID.length === 0)) {
+       throw new Error('Invalid action delivery identity.');
+@@ -63,9 +65,9 @@ export async function serveMiniAppActions(invoke: MiniAppInvoke, handlers: MiniA
+       const snapshot = snapshotJSONValue(value);
+       const encoded = JSON.stringify(snapshot);
+       if (encoded === undefined) throw new Error('Action result is not JSON serializable.');
+-      response = { id: request.id, value: JSON.parse(encoded) as MiniAppJSONValue };
++      response = { id: invocationID, value: JSON.parse(encoded) as MiniAppJSONValue };
+     } catch (error) {
+-      response = { id: request.id, error: error instanceof Error ? error.message : String(error) };
++      response = { id: invocationID, error: error instanceof Error ? error.message : String(error) };
+     }
+     if (deliveryID !== undefined) response.deliveryID = deliveryID;
+     // Deliberately outside the handler catch: unknown IDs, malformed tokens,
+@@ -74,7 +76,7 @@ export async function serveMiniAppActions(invoke: MiniAppInvoke, handlers: MiniA
+     const ack = acknowledgement !== null && typeof acknowledgement === 'object'
+       ? acknowledgement as Record<string, unknown> : undefined;
+     if (deliveryID !== undefined) {
+-      if (ack?.ok !== true || ack.id !== request.id || ack.deliveryID !== deliveryID ||
++      if (ack?.ok !== true || ack.id !== invocationID || ack.deliveryID !== deliveryID ||
+           (ack.disposition !== 'completed' && ack.disposition !== 'cancelled')) {
+         throw new Error('Invalid action completion acknowledgement.');
+       }
+diff --git a/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs b/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs
+index c006a0ac283..026fc188f3f 100644
+--- a/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs
++++ b/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs
+@@ -337,3 +337,85 @@ test('snapshot walk preserves original rejection rules for nested and non-plain
+     assert.equal(Object.hasOwn(completion, 'value'), false, label);
+   }
+ });
++
++test('handler-side identity mutation preserves the delivered id in a successful reply', async () => {
++  let delivered;
++  const ops = await oneRequest(async request => {
++    delivered = request;
++    request.id = 'handler-local-note';
++    request.deliveryID = 'handler-local-token';
++    await Promise.resolve();
++    return { received: request.parameters.query, total: 7 };
++  });
++  assert.equal(delivered.id, 'handler-local-note', 'the public invocation object is not frozen or rewritten');
++  assert.equal(delivered.deliveryID, 'handler-local-token');
++  assert.deepEqual(ops.find(x => x.operation === 'actions.complete').payload,
++    { id: 'request-1', value: { received: 'שלום', total: 7 } });
++});
++
++test('handler-side identity mutation preserves the delivered id in a failed reply', async () => {
++  const failure = new Error('synthetic handler failure');
++  let delivered;
++  const ops = await oneRequest(async request => {
++    delivered = request;
++    request.id = 'handler-local-note';
++    await Promise.resolve();
++    throw failure;
++  });
++  assert.equal(delivered.id, 'handler-local-note');
++  assert.deepEqual(ops.find(x => x.operation === 'actions.complete').payload,
++    { id: 'request-1', error: failure.message });
++});
++
++test('completion ACK uses the delivered id after handler return and then services the next request', async () => {
++  const first = { ...firstDelivery, parameters: { ...firstDelivery.parameters } };
++  const second = { ...secondDelivery, parameters: { ...secondDelivery.parameters } };
++  const completionStarted = Promise.withResolvers();
++  const finishCompletion = Promise.withResolvers();
++  const closed = new Error('test session closed');
++  const operations = [];
++  let reads = 0;
++  let delivered;
++  const invoke = async (operation, payload) => {
++    operations.push({ operation, payload });
++    if (operation === 'actions.register') return { ok: true };
++    if (operation === 'actions.next') {
++      if (reads === 0) { reads++; return first; }
++      if (reads === 1) { reads++; return second; }
++      throw closed;
++    }
++    assert.equal(operation, 'actions.complete');
++    if (payload.id === firstDelivery.id) {
++      assert.deepEqual(payload, {
++        id: firstDelivery.id, deliveryID: firstDelivery.deliveryID, value: 'first-result'
++      });
++      completionStarted.resolve();
++      return await finishCompletion.promise;
++    }
++    assert.deepEqual(payload, {
++      id: secondDelivery.id, deliveryID: secondDelivery.deliveryID, value: 'second-result'
++    });
++    return completionACK(secondDelivery);
++  };
++  const served = serveMiniAppActions(invoke, { search: request => {
++    if (request === first) {
++      delivered = request;
++      return 'first-result';
++    }
++    assert.equal(request, second);
++    return 'second-result';
++  } });
++  const ended = assert.rejects(served, error => error === closed);
++  await completionStarted.promise;
++  assert.equal(reads, 1, 'the service still waits for the first completion ACK');
++  delivered.id = 'handler-local-note-after-return';
++  delivered.deliveryID = 'handler-local-token-after-return';
++  finishCompletion.resolve(completionACK(firstDelivery));
++  await ended;
++  assert.equal(reads, 2);
++  assert.equal(delivered.id, 'handler-local-note-after-return');
++  assert.deepEqual(operations.map(x => x.operation), [
++    'actions.register', 'actions.next', 'actions.complete',
++    'actions.next', 'actions.complete', 'actions.next'
++  ]);
++});

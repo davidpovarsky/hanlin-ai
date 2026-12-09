@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "status": "FROZEN_SOURCE_WITH_ORIGINAL_NODE_TEST_EVIDENCE",
+  "baseCommit": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "branch": "hanlin/expo-action-delivered-id-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-expo-delivered-id-3be487f3",
+  "fileCount": 23,
+  "payloadBytes": 98704,
+  "files": [
+    {
+      "path": "ADDED-TESTS.mjs.txt",
+      "bytes": 3412,
+      "sha256": "64e57474f86a430d341b6deaf97eedea4baf85acda833bdf8130862ff48ff3cb",
+      "mode": "0644"
+    },
+    {
+      "path": "FREEZE-AUTHORING-DIAGNOSTIC.json",
+      "bytes": 420,
+      "sha256": "203c45813515338814dc63ce8d283558660b8db581dfeb327e97324153e289d4",
+      "mode": "0644"
+    },
+    {
+      "path": "OWNERSHIP.json",
+      "bytes": 1119,
+      "sha256": "5ff83bee37a67d2db55b8f235bb7ff25fdb9cb82ae735cb61fd23fcc402f0ae2",
+      "mode": "0644"
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 6257,
+      "sha256": "daaf5b18daa737c7682258024ce06efc41bd19985381f6df4dd81094e62d8337",
+      "mode": "0644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4655,
+      "sha256": "3adedf5548b79c2f0f8669b33a1879b31b6fcf8d32ed8f7d514182083fb5a30a",
+      "mode": "0644"
+    },
+    {
+      "path": "READSET-REFERENCE.json",
+      "bytes": 425,
+      "sha256": "cde9d82840bd1db9d99743d7dbf8234c9d8cfa086abe75903421463497511f88",
+      "mode": "0644"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "bytes": 2799,
+      "sha256": "39c687f021ff910aa55412806d1d72572f2231f0f0fa814822ae3114321ab987",
+      "mode": "0644"
+    },
+    {
+      "path": "REVERSAL.json",
+      "bytes": 1269,
+      "sha256": "cc482a98053db1d7a316c3ae280bdef3f07e15b52e9b79bf97eb4898917ee617",
+      "mode": "0644"
+    },
+    {
+      "path": "SCOPE.json",
+      "bytes": 2212,
+      "sha256": "20df9a13cfd6e18d96167294eb6c1d5748589855c5bc358216cd442dfd4b86b9",
+      "mode": "0644"
+    },
+    {
+      "path": "SOURCE-BOUNDARIES.json",
+      "bytes": 1345,
+      "sha256": "c86a5b27aa599892540bd3be915bdd0efb10164344b862191e103c655263b81c",
+      "mode": "0644"
+    },
+    {
+      "path": "TEST-LEDGER.json",
+      "bytes": 3454,
+      "sha256": "8d834ab94b3083e978f21f5bbf63cf71124a82ecaa6dbb30ef6396e2c47fb2bb",
+      "mode": "0644"
+    },
+    {
+      "path": "WORKTREE-SETUP.json",
+      "bytes": 3330,
+      "sha256": "a36d29c2f7109e4405394f04472a7407a691a41f6987d18c445f4d589ce8ca89",
+      "mode": "0644"
+    },
+    {
+      "path": "baseline01/RESULT.json",
+      "bytes": 1811,
+      "sha256": "3a20a110409ebf852ebceaf7bf70ba9bd661f861b657ca5a41a1dcbc34410cd8",
+      "mode": "0644"
+    },
+    {
+      "path": "baseline01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0644"
+    },
+    {
+      "path": "baseline01/stdout.log",
+      "bytes": 3831,
+      "sha256": "c79edf9d6ded4d6c6d66a9660bec9b0bf8d913e699e50a341f4b6cb8d285f8a5",
+      "mode": "0644"
+    },
+    {
+      "path": "focused01/RESULT.json",
+      "bytes": 1446,
+      "sha256": "4859b864b77cb5b73b3a232acbc1e2b983e50df19dc840269a7914e9b9f7721b",
+      "mode": "0644"
+    },
+    {
+      "path": "focused01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0644"
+    },
+    {
+      "path": "focused01/stdout.log",
+      "bytes": 2569,
+      "sha256": "c693be8919bcaf827e178692127d2327322a99a29b8aa73f15892e6c20791627",
+      "mode": "0644"
+    },
+    {
+      "path": "original/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "bytes": 4771,
+      "sha256": "0c0c5d4c481a2e87aa04795d41916475bf24341f1028148522e28463e109bc6a",
+      "mode": "0644"
+    },
+    {
+      "path": "original/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "bytes": 13954,
+      "sha256": "501b4f831da0d8ebd158aea06f199ee11ef431b42937794fe8e35f502bedced6",
+      "mode": "0644"
+    },
+    {
+      "path": "source/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "bytes": 4893,
+      "sha256": "0a3dadfffffece0c851400e0d2a8cdd5fb59b0ad3211e9985fdfacbf27d6fa58",
+      "mode": "0644"
+    },
+    {
+      "path": "source/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "bytes": 17366,
+      "sha256": "88f79e97a9f6b3dbf00be43edbde6926a7506cd007427513f8bf3f4be62e1d3a",
+      "mode": "0644"
+    },
+    {
+      "path": "test-before-product-edit/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "bytes": 17366,
+      "sha256": "88f79e97a9f6b3dbf00be43edbde6926a7506cd007427513f8bf3f4be62e1d3a",
+      "mode": "0644"
+    }
+  ],
+  "native": "NOT_RUN",
+  "peerReview": "PENDING"
+}
