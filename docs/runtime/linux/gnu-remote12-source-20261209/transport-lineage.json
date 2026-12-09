@@ -1,0 +1,36 @@
+{
+  "explicitStructuralChanges": [
+    "Pinned full recipe/API/SBOM/current204 references and fixed ordered GNU URL aliases replace musl-only GitLab scope.",
+    "Direct HTTPSConnection replaces urllib GitLab opener; no redirect handling, proxies or fallback.",
+    "Raw entity bytes replace JSON/base64 response decoding; recipe SHA512 then strict UTF8/no NUL; no claim of GNU Git identity.",
+    "Response cap reduces2MiB to1MiB; raw aggregate cap8MiB uses the original8MiB decoded allowance. Writer64MiB, free128MiB and14 request ceiling unchanged.",
+    "Non200 responses retain a bounded64KiB prefix then fail. Partial IncompleteRead bytes are retained within the same byte budget.",
+    "Raw response is renamed only after checksum/text admission, preserving exact bytes without a second full payload copy.",
+    "Request finally closes response and connection under the remaining600-second campaign timer, then restores remaining570-second work timer.",
+    "Current source qualification report remains at historical202 while fixed current intake binds204; pending key18 adds0."
+  ],
+  "notClaimed": [
+    "Entire validate_spec/run/request_once AST parity",
+    "Archive-parser reuse for raw patches",
+    "GitLab API identity for GNU payloads",
+    "Live network/encoding/size acceptance",
+    "Actual capacity or any collector execution"
+  ],
+  "originalGNUUNIT7": {
+    "commit": "579a452ef1b8d75661f8226527f3373d410ff212",
+    "role": "Original direct ftp.gnu.org HTTPS and finite stream/error/deadline lineage; archive tail removed",
+    "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+  },
+  "originalNetbase": {
+    "commit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+    "role": "Raw SHA512-before-UTF8/no-NUL/rename-to-alias semantics and finite direct HTTPS stream",
+    "sha256": "ad570279beecc4cea11717ef456e78fb159bc3ac8ba488eadfbd9084cbd45a7f"
+  },
+  "originalUNIT6": {
+    "commit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "role": "Sequential campaign, writer, deadlines, exceptions, summary and custody accounting",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "schema": 1,
+  "sourceOnly": true
+}

@@ -1,0 +1,230 @@
+--- original-Netbase/collect
++++ bash9/request_once-and-authenticate_raw_body
+@@ -1,80 +1,157 @@
+-def collect(plan, bindings, receipt, deadline):
+-    receipt['referenceAuthentication'] = authenticate_references(bindings)
+-    require(not OUTPUT.exists() and not OUTPUT.is_symlink(), 'one-run output path already exists')
+-    require(OUTPUT.parent.resolve() == OUTPUT.parent, 'owned output parent is a symlink')
+-    free = os.statvfs(OUTPUT.parent).f_bavail * os.statvfs(OUTPUT.parent).f_frsize
+-    require(free >= STORAGE_CAP + 64 * MIB, 'insufficient space for own fixed envelope and64MiB margin')
+-    OUTPUT.mkdir(mode=0o700)
+-    receipt['outputCreatedByThisInvocation'] = True
+-    write_json(OUTPUT / 'one-request-marker.json', {'startedUTC': receipt['startedUTC'],
+-               'url': URL, 'maximumRequests': 1, 'controllerCommit': receipt['controllerCommit']})
+-    write_json(OUTPUT / 'frozen-plan.json', plan)
+-    write_json(OUTPUT / 'reference-bindings.json', bindings)
+-    receipt['freeDiskBytesBefore'] = free
+-    raw = OUTPUT / 'response-body.bin'
+-    connection = http.client.HTTPSConnection('salsa.debian.org', timeout=REQUEST_SECONDS,
+-                                            context=ssl.create_default_context())
++def request_once(out, number, row, candidate, aggregate, authenticated_aggregate, deadline):
++    require(number <= MAX_REQUESTS and number <= EXPECTED_REQUESTS, 'Request count cap')
+     request_deadline = min(deadline, time.monotonic() + REQUEST_SECONDS)
+-    signal.setitimer(signal.ITIMER_REAL, max(0.001, request_deadline - time.monotonic()))
++    arm(request_deadline)
++    name = str(number).zfill(2) + '-' + candidate['filename']
++    target = out / 'requests' / name
++    target.mkdir(parents=True, exist_ok=False)
++    request_data = {'number': number, 'method': 'GET', 'url': candidate['url'],
++                    'origin': PACKAGE, 'recipeAportsCommit': APORTS_COMMIT,
++                    'localAlias': candidate['filename'], 'httpPath': candidate['path'],
++                    'expectedRecipeSHA512': candidate['expectedSHA512FromExactRecipe'],
++                    'startedAtUTC': now(), 'startedMonotonic': time.monotonic(),
++                    'requestDeadlineSeconds': max(0.0, request_deadline - time.monotonic()),
++                    'requestHeaders': {'Accept': 'text/plain, application/octet-stream',
++                                       'Accept-Encoding': 'identity', 'Connection': 'close',
++                                       'User-Agent': 'Hanlin-Source-Custody/1'},
++                    'authorizationOrCookiesSent': False, 'redirectsAllowed': False, 'retries': 0}
++    save(target / 'request.json', request_data)
++    capture_path = target / 'response.body'
++    state = {'schema': 1, 'status': 'STARTED', 'httpStatus': None, 'safeHeaders': {},
++             'responseBodyPath': 'response.body', 'responseBodyBytes': 0,
++             'responseBodyComplete': False, 'aggregateResponseBytesBefore': aggregate[0],
++             'errorBodyIsBoundedPrefix': False, 'entityBytesOnlyNotHTTPFraming': True,
++             'redirectsFollowed': 0, 'error': None}
++    connection, stream = None, None
++    body = bytearray()
++    identity = None
+     try:
+-        receipt['requestCount'] = 1
+-        receipt['requestStartedUTC'] = utc()
+-        connection.request('GET', HTTP_PATH, headers={'Accept': 'text/plain, application/octet-stream',
+-                           'Accept-Encoding': 'identity', 'User-Agent': 'Hanlin-Source-Custody/1', 'Connection': 'close'})
+-        response = connection.getresponse()
+-        headers = response.getheaders()
++        require(time.monotonic() < request_deadline, 'Request deadline before connection')
++        connection = http.client.HTTPSConnection(HOST,
++                        timeout=min(REQUEST_SECONDS, max(0.001, request_deadline - time.monotonic())),
++                        context=ssl.create_default_context())
++        connection.request('GET', candidate['path'], headers=request_data['requestHeaders'])
++        stream = connection.getresponse()
++        state['httpStatus'] = stream.status
++        state['responseRequestedURL'] = candidate['url']
++        headers = stream.getheaders()
+         require(sum(len(k) + len(v) + 4 for k, v in headers) <= 65536, 'HTTP header size exceeded')
+-        receipt['http'] = {'status': response.status, 'reason': response.reason,
+-                           'safeHeaders': [[k, v] for k, v in headers if k.lower() in SAFE_HEADERS],
+-                           'omittedHeaderNames': sorted({k for k, v in headers if k.lower() not in SAFE_HEADERS}),
+-                           'redirectsFollowed': 0, 'entityBytesOnlyNotHTTPFraming': True}
+-        lengths = [v for k, v in headers if k.lower() == 'content-length']
+-        require(len(lengths) <= 1, 'ambiguous HTTP content length')
+-        length = int(lengths[0]) if lengths else None
+-        if response.status != 200:
+-            with raw.open('xb') as stream:
+-                stream.write(response.read(65536))
+-            receipt['errorBodyIsBoundedPrefix'] = length is None or raw.stat().st_size < length
+-            raise Refusal('HTTP status refused without retry: ' + str(response.status))
+-        require(length is None or 0 < length <= BODY_CAP, 'HTTP raw-text length outside cap')
+-        encodings = [v.lower().strip() for k, v in headers if k.lower() == 'content-encoding']
+-        require(not encodings or encodings == ['identity'], 'unexpected HTTP content encoding')
+-        count = 0
+-        with raw.open('xb') as stream:
++        safe_headers = {}
++        for key, value in headers:
++            lower = key.lower()
++            if lower in SAFE_HEADER_NAMES:
++                require(lower not in safe_headers, 'Duplicate relevant response header: ' + lower)
++                require(len(value) <= 8192, 'Oversized retained header value')
++                safe_headers[lower] = value
++        state['safeHeaders'] = safe_headers
++        require(len(encoded(safe_headers)) <= 32768, 'Retained header capture exceeds32KiB')
++        require(safe_headers.get('content-encoding', 'identity').strip().lower() == 'identity',
++                'Unexpected HTTP content encoding')
++        transfer = safe_headers.get('transfer-encoding')
++        require(transfer is None or transfer.strip().lower() == 'chunked', 'Unsupported HTTP transfer encoding')
++        length = safe_headers.get('content-length')
++        require(length is None or transfer is None, 'Ambiguous length and transfer encoding')
++        if length is not None:
++            require(re.fullmatch(r'[0-9]+', length), 'Ambiguous content length')
++            length = int(length)
++        successful_http = state['httpStatus'] == 200
++        capture_cap = MAX_RESPONSE if successful_http else 65536
++        if successful_http and length is not None:
++            require(0 < length <= MAX_RESPONSE and length <= MAX_AGGREGATE - aggregate[0],
++                    'Declared raw response exceeds per-file or remaining aggregate cap')
++        with capture_path.open('xb') as handle:
+             while True:
+-                require(time.monotonic() < request_deadline, 'single request deadline exceeded')
+-                if count == BODY_CAP:
+-                    require(length == count, 'raw-body cap reached without exact declared completion')
++                require(time.monotonic() < request_deadline, 'Request deadline during raw body')
++                remaining = min(capture_cap - len(body), MAX_AGGREGATE - aggregate[0])
++                if length is not None:
++                    remaining = min(remaining, length - len(body))
++                    if remaining == 0 and len(body) == length:
++                        state['responseBodyComplete'] = True
++                        break
++                if remaining <= 0 and not successful_http:
++                    state['errorBodyIsBoundedPrefix'] = True
+                     break
+-                block = response.read(min(65536, BODY_CAP - count))
+-                if not block:
++                require(remaining > 0, 'Raw byte cap reached without proven EOF')
++                read_error = None
++                try:
++                    chunk = stream.read(min(65536, remaining))
++                except http.client.IncompleteRead as error:
++                    chunk, read_error = error.partial, error
++                require(isinstance(chunk, bytes) and len(chunk) <= remaining,
++                        'HTTP reader exceeded requested byte bound')
++                if chunk:
++                    aggregate[0] += len(chunk)
++                    body.extend(chunk)
++                    WRITER.charge(len(chunk))
++                    handle.write(chunk)
++                if read_error is not None:
++                    raise read_error
++                if not chunk:
++                    state['responseBodyComplete'] = True
+                     break
+-                stream.write(block)
+-                count += len(block)
+-                if count % MIB < 65536:
+-                    storage_observation()
+-        require(count > 0 and (length is None or count == length), 'incomplete HTTP raw-text body')
+-        receipt['responseBodyComplete'] = True
+-        receipt['requestFinishedUTC'] = utc()
++            if length is not None and len(body) != length:
++                state['responseBodyComplete'] = False
++                if successful_http:
++                    raise StopOperation('Truncated raw response body')
++                state['errorBodyIsBoundedPrefix'] = True
++        require(successful_http, 'Terminal HTTP status without retry/redirect/fallback: ' + str(state['httpStatus']))
++        require(state['responseBodyComplete'], 'Complete raw HTTP entity required')
++        require(time.monotonic() < request_deadline, 'Request deadline before raw authentication')
++        identity = authenticate_raw_body(bytes(body), candidate)
++        require(authenticated_aggregate[0] + len(body) <= MAX_AGGREGATE, 'Authenticated raw aggregate cap')
++        payload_path = target / candidate['filename']
++        require(not payload_path.exists() and not payload_path.is_symlink(), 'Raw alias path must be fresh')
++        capture_path.rename(payload_path)
++        capture_path = payload_path
++        state['responseBodyPath'] = candidate['filename']
++        authenticated_aggregate[0] += len(body)
++        save(target / 'authenticated-source.json', identity)
++        require(time.monotonic() < request_deadline, 'Request deadline during raw authentication closure')
++        state.update({'status': 'AUTHENTICATED_EXACT_RECIPE_RAW_TEXT',
++                      'rawSHA256': identity['rawSHA256'], 'rawSHA512': identity['rawSHA512'],
++                      'rawBytes': identity['rawBytes'], 'remoteCommitVerified': False})
++        return state, identity, target.relative_to(out).as_posix()
++    except BaseException as error:
++        state['status'] = 'FAILED_STOPPED'
++        state['error'] = {'type': type(error).__name__, 'message': str(error)}
++        raise
+     finally:
+-        connection.close()
+-        signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline - time.monotonic()))
+-    identity = digest_file(raw)
+-    receipt['receivedBodyIdentity'] = identity
+-    require(identity['sha512'] == EXPECTED_SHA512, 'exact APKBUILD SHA512 mismatch; bytes retained')
+-    body = raw.read_bytes()
+-    require(len(body) == identity['bytes'] and 0 < len(body) <= BODY_CAP,
+-            'bounded received raw-text identity mismatch')
++        # Original bounded closure pattern, with the30-second campaign reserve
++        # still armed while closing a partial raw response. No child process.
++        signal.setitimer(signal.ITIMER_REAL, max(0.001, deadline + 30 - time.monotonic()))
++        if stream is not None:
++            stream.close()
++        if connection is not None:
++            connection.close()
++        if not capture_path.exists():
++            WRITER.write(capture_path, b'', final=True)
++        captured_body = capture_path.read_bytes()
++        require(len(captured_body) <= MAX_RESPONSE, 'Owned raw capture exceeds per-file cap')
++        state['responseBytesObserved'] = len(body)
++        state['responseBodyBytes'] = len(captured_body)
++        state['responseBodySHA256'] = sha(captured_body)
++        if len(captured_body) != len(body):
++            state['responseBodyComplete'] = False
++        state['aggregateResponseBytesAfter'] = aggregate[0]
++        state['finishedAtUTC'] = now()
++        state['durationSeconds'] = time.monotonic() - request_data['startedMonotonic']
++        save(target / 'response-receipt.json', state, final=True)
++        remaining = deadline - time.monotonic()
++        if remaining > 0:
++            signal.setitimer(signal.ITIMER_REAL, remaining)
++
++
++def authenticate_raw_body(body, candidate):
++    require(0 < len(body) <= MAX_RESPONSE, 'Empty or oversized raw text')
++    digest512 = hashlib.sha512(body).hexdigest()
++    require(digest512 == candidate['expectedSHA512FromExactRecipe'],
++            'Raw bytes differ from exact original APKBUILD SHA512; capture retained')
+     body.decode('utf-8', errors='strict')
+     require(b'\x00' not in body, 'NUL is not accepted in these fixed text inputs')
+-    payload = OUTPUT / PAYLOAD_NAME
+-    raw.rename(payload)
+-    receipt['qualifiedRawText'] = dict(identity, filename=PAYLOAD_NAME, privatePath=str(payload))
+-    receipt['recipePayloadSHA512Verified'] = True
+-    receipt['textUTF8ValidatedAfterChecksum'] = True
+-    receipt['bytesNormalizedOrRewritten'] = False
+-    receipt['archiveParsingPerformed'] = False
+-    receipt['sourceOrPatchExecuted'] = False
+-    receipt['remoteCommitVerified'] = False
+-    receipt['sourceCustodyQualified'] = True
+-    receipt['status'] = 'ORIGINAL_NETBASE_PROTOCOLS_RAW_TEXT_RECIPE_SHA512_VERIFIED'+    return {'filename': candidate['filename'], 'requestURL': candidate['url'],
++            'rawBytes': len(body), 'rawSHA256': sha(body), 'rawSHA512': digest512,
++            'recipeAportsCommit': APORTS_COMMIT, 'recipeSHA256': RECIPE_SHA,
++            'originalRecipeSHA512Verified': True, 'textUTF8ValidatedAfterChecksum': True,
++            'bytesNormalizedOrRewritten': False, 'archiveParsingPerformed': False,
++            'sourceOrPatchExecuted': False, 'remoteCommitVerified': False,
++            'attestationScope': 'Exact raw HTTPS entity bytes and retained recipe SHA512 custody only; no upstream Git identity, build correspondence or legal acceptance.'}

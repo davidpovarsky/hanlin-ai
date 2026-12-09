@@ -1,0 +1,85 @@
+{
+  "actualCollectorImports": 0,
+  "actualDryRunsOrTests": 0,
+  "actualPatchBodies": 0,
+  "actualRequests": 0,
+  "baseCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+  "currentAcceptedCustody": 204,
+  "fullBatchOwnedEnvelopeBytes": 134217728,
+  "key18PendingNotCounted": true,
+  "liveCapacityQualified": false,
+  "maximumOriginalPerProfileCeiling": 14,
+  "newAcceptedRows": 0,
+  "noIndependentAcceptanceClaimByAuthor": true,
+  "noNewExecutorOrPackageEngine": true,
+  "orderedProfileNames": [
+    "bash9",
+    "readline3"
+  ],
+  "originalLimitsRaised": false,
+  "originalUNIT6MaximumRequestsActually14": true,
+  "perProfileStorage": {
+    "aggregateRawBytes": 8388608,
+    "minimumHostFreeBytes": 134217728,
+    "ownedBytes": 67108864,
+    "perBodyBytes": 1048576
+  },
+  "profileTimeLimits": {
+    "closeoutSeconds": 30,
+    "outerSeconds": 600,
+    "requestSeconds": 20,
+    "sentinelSeconds": 660,
+    "workSeconds": 570
+  },
+  "profiles": [
+    {
+      "ceiling": 14,
+      "collector": {
+        "bytes": 44999,
+        "path": "bash9/collect_raw_text.py",
+        "sha256": "cd93f0ce42dca24186f7f2b56539f5b4f534fd9cd4ba893d82d01e3d4892a262"
+      },
+      "plan": {
+        "bytes": 13048,
+        "path": "bash9/plan.json",
+        "sha256": "4227896c726357f8f390a53818154aa8eecc0c20e47049962cc5a68e5ea287c6"
+      },
+      "profile": "bash9",
+      "requiredRequests": 9,
+      "sourceOnly": true,
+      "specification": {
+        "bytes": 14559,
+        "path": "bash9/specification.json",
+        "sha256": "195a2ba15a7bc13ab5dc4ed35b2c5e5eebe161d6f2005d5a09174dc1e47b66a7"
+      }
+    },
+    {
+      "ceiling": 14,
+      "collector": {
+        "bytes": 41663,
+        "path": "readline3/collect_raw_text.py",
+        "sha256": "a3cfbbb260d1ca68d27a31694ee86b27b1b9f5c81ca6bb4e9358b0900ee215b6"
+      },
+      "plan": {
+        "bytes": 9266,
+        "path": "readline3/plan.json",
+        "sha256": "fd8cbeae4fff47b6303631a0642624c43f095eec6e314e76946bf037cddb3330"
+      },
+      "profile": "readline3",
+      "requiredRequests": 3,
+      "sourceOnly": true,
+      "specification": {
+        "bytes": 10717,
+        "path": "readline3/specification.json",
+        "sha256": "9bfd851e52b022fccfefe0a09f62d979f663597c374f20b6587aeb1baf32682d"
+      }
+    }
+  ],
+  "proposedSerialOnly": true,
+  "schema": 1,
+  "sourceQualificationHistorical202Unchanged": true,
+  "status": "SOURCE_ONLY_NOT_RUN_PENDING_INDEPENDENT_REVIEW",
+  "totalPossibleRequests": 12,
+  "totalRows": 266,
+  "unresolved": 62
+}
