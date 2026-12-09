@@ -1,0 +1,119 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualImportsOrTestsOrRequests": 0,
+  "alreadyAcceptedLocalInputNotRecounted": {
+    "actualHTTPStatus": 200,
+    "aportsRevision": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+    "bytes": 661,
+    "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+    "declaredFilename": "use-any-simdjson-version.patch",
+    "declaredSHA512": "fe62c9a1e79be553ef40c59f74aba8f226464cd138efe83fb6a23b553bea9a2a4a9d64ed2d63988673d72de379634b16f1e2bb182d7eceaee3f8a4947902d5b0",
+    "gitBlob": "a22a4690263fb0d23f9f66ceba4a3d03dfa2d0b4",
+    "originPackage": "ada",
+    "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+    "profile": "ada",
+    "recipeSHA256": "6a70e926ebde3997b74980c24fdfacff86e5eb6ee08bd29d86b8fd1ef65353e9",
+    "retainedAuthentication": "ada/capture/requests/01-use-any-simdjson-version.patch/authenticated-source.json",
+    "retainedDecodedText": "ada/capture/requests/01-use-any-simdjson-version.patch/decoded-source.txt",
+    "sha256": "ca1af491012bf5eb6425e9beb02cafa6619ba1369f3454ccaeca9a1b17d61459",
+    "summary": {
+      "bytes": 2012,
+      "path": "ada/capture/summary.json",
+      "sha256": "2ed78ea565569da4209353499b1501e34f3c5195a809d4a3c053407f09d1ad8b"
+    }
+  },
+  "aportsRevision": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+  "archiveFilename": "ada-4.1.1.tar.gz",
+  "archiveFormat": "UNOBSERVED; gzip is a filename hint only",
+  "distributionAllowed": false,
+  "exactRedirectCandidate": "https://codeload.github.com/ada-url/ada/tar.gz/refs/tags/v4.1.1",
+  "fixedOriginalURL": "https://github.com/ada-url/ada/archive/v4.1.1/ada-4.1.1.tar.gz",
+  "installedPackagesInOriginalLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+      "name": "ada-libs",
+      "version": "4.1.1-r0"
+    }
+  ],
+  "literalVersionDeclaration": "pkgver=4.1.1",
+  "literalVersionOccurrencesReplaced": 2,
+  "newBehaviorRequiringIndependentSourceReview": [
+    "Exact Ada package/API/recipe/whole-two-checksum specialization",
+    "Absence of an explicit builddir bound to one fixed unobserved root policy",
+    "One exact unobserved same-repository/tag redirect candidate",
+    "New GCP source/path/unit identity bindings"
+  ],
+  "newTestsForUnchangedTransport": false,
+  "noticeAndLicenseScope": {
+    "declaredLicenseExpression": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+    "licenseClearance": false,
+    "noticeEnumeration": "Unchanged original inspector and limits only; no additional expected notice filename or completeness assertion.",
+    "originalNoticeMembers": "UNOBSERVED"
+  },
+  "originPackage": "ada",
+  "productAcceptance": false,
+  "recipe": {
+    "bytes": 1809,
+    "gitBlobID": "cd9fe48cf44bb1692899fcb3f0041562f0748130",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/01-ada-main/APKBUILD",
+    "sha256": "6a70e926ebde3997b74980c24fdfacff86e5eb6ee08bd29d86b8fd1ef65353e9"
+  },
+  "recipeAuthentication": {
+    "bytes": 1330,
+    "gitBlobID": "45ae2fc956c87aba98240b5fc41b8a60440b7fbc",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/01-ada-main/authenticated-source.json",
+    "sha256": "83eaf87706440fa471da0cb14ec3eed80ead5622e24f18a576823b43ed0b77e0"
+  },
+  "recipeBuildAndToolchainDeclarationsRemainUnexecuted": true,
+  "redirectCandidateObserved": false,
+  "remoteImmutableCommitVerified": false,
+  "rootPolicy": {
+    "failClosedEnforcement": "The fixed Ada authenticator requires the exact pinned recipe to have no explicit builddir and binds ROOT_NAME to ada-4.1.1. The unchanged original archive inspector must reject any other top-level root.",
+    "meaning": "Fixed source-policy hypothesis from the ada repository name and v4.1.1 tag/version naming convention. No generic evaluator or root discovery is introduced.",
+    "observed": false,
+    "proposedCandidate": "ada-4.1.1",
+    "recipeExplicitBuilddir": null,
+    "savedFixed32Candidate": null
+  },
+  "runtimeEngineParserDownloaderAdded": false,
+  "schema": 1,
+  "selectedRowKey": {
+    "declaredSHA512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538",
+    "filename": "ada-4.1.1.tar.gz",
+    "originPackage": "ada"
+  },
+  "shellEvaluation": false,
+  "sourceCorrection": {
+    "change": "One success-receipt identity literal only; no actual collection or source-helper behavior change.",
+    "parent": "f6b6d1ef6fbee3762b780b9c0b18a399c5f66055",
+    "parentStatusLiteral": "ORIGINAL_PY3_PIP_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+    "successorStatusLiteral": "ORIGINAL_ADA_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED"
+  },
+  "sourceCorrespondence": "UNOBSERVED",
+  "sourceSizes": "UNKNOWN",
+  "status": "FIXED_METADATA_QUALIFICATION_SOURCE_ONLY",
+  "successfulReceiptStatus": "ORIGINAL_ADA_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+  "wholeChecksumUniverse": [
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 66,
+      "declaredSHA512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538",
+      "filename": "ada-4.1.1.tar.gz",
+      "filenameHintOnly": "archive_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 66,
+      "declaredSHA512": "fe62c9a1e79be553ef40c59f74aba8f226464cd138efe83fb6a23b553bea9a2a4a9d64ed2d63988673d72de379634b16f1e2bb182d7eceaee3f8a4947902d5b0",
+      "filename": "use-any-simdjson-version.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    }
+  ],
+  "wholeChecksumUniverseCount": 2,
+  "wholeRawInitialSourceDeclaration": "source=\"https://github.com/ada-url/ada/archive/v$pkgver/ada-$pkgver.tar.gz\n\tuse-any-simdjson-version.patch\n\t\""
+}

@@ -1,0 +1,130 @@
+{
+  "current237Authority": {
+    "bytes": 10890,
+    "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+    "gitCommit": "68b40977156ad26ad62edefba0be43a6277bfb72",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+  },
+  "fixedEightTipTransferChanged": false,
+  "fixedMapProvenanceCorrection": {
+    "immutableParent": "1b7db5b83b3c3855e4be288073f9df758a5290e4",
+    "metadataOnly": true,
+    "priorGitCommitFieldWasMapBlobID": true,
+    "rootInitialHandoffHadSameMisclassification": true,
+    "runtime24aaRecipeAnd4dbcLedgerUnchanged": true
+  },
+  "futureAdaTransferIsDistinctIncremental": true,
+  "noOriginalReferenceModified": true,
+  "originalControlledFixtureReuseStatement": {
+    "bytes": 1667,
+    "gitBlobID": "ffc36a73b51ef5113afa1e3704ccbc2b3ae4d41d",
+    "gitCommit": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab",
+    "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/controlled-fixture-reuse.json",
+    "sha256": "95a954f45883b0c3b0588cea26d62e89e2ecd7f61e4ff83003450f11c34610c6"
+  },
+  "originalFixed32Map": {
+    "bytes": 201015,
+    "gitBlobID": "be03532e8bf8bc648b0de6366fd29a321b80d797",
+    "gitCommit": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab",
+    "gitObjectType": "blob",
+    "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/fixed32-archive-mappings.json",
+    "runtimeGitDependency": false,
+    "selectedJSONPath": [
+      "rows",
+      0
+    ],
+    "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571",
+    "sourceBaseCommitPathQualifiedAgainstSavedBytes": true
+  },
+  "originalReferences": [
+    {
+      "bytes": 1809,
+      "gitBlobID": "cd9fe48cf44bb1692899fcb3f0041562f0748130",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/01-ada-main/APKBUILD",
+      "sha256": "6a70e926ebde3997b74980c24fdfacff86e5eb6ee08bd29d86b8fd1ef65353e9"
+    },
+    {
+      "bytes": 2839,
+      "gitBlobID": "9bbc1ca1df53ce2423f47406b1a235b62f58a762",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/01-ada-main/response.body",
+      "sha256": "f459d94229bde763f3141bbc3af20a3cba235a6c095dce32805c92014b1962c9"
+    },
+    {
+      "bytes": 1906,
+      "gitBlobID": "4b24323c576d11229abc5f5bb81655e81d167c02",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/01-ada-main/response-receipt.json",
+      "sha256": "d73c752f5a6e4c99581521e308c6250fba01329cde0de60798e83228104b7c1a"
+    },
+    {
+      "bytes": 692,
+      "gitBlobID": "c13df1efbd3148e01e2bb9104eb01e0444508bf7",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/01-ada-main/request.json",
+      "sha256": "0e440cb20b61e3d5fc6c4cd52547dfbb81633643fd5f2d1f6b77a8d3a25d49af"
+    },
+    {
+      "bytes": 1330,
+      "gitBlobID": "45ae2fc956c87aba98240b5fc41b8a60440b7fbc",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/01-ada-main/authenticated-source.json",
+      "sha256": "83eaf87706440fa471da0cb14ec3eed80ead5622e24f18a576823b43ed0b77e0"
+    },
+    {
+      "bytes": 6351,
+      "gitBlobID": "10c807369e40ebfb0ddbb82926c1a47499346a70",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/01-ada-main/lexical-declarations.json",
+      "sha256": "b75a1105c4a467909d15a96747a66efd86bd99a1703c32e9bf511785b6c5baf5"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "originalStrictCollector": {
+    "bytes": 37764,
+    "gitBlobID": "187dbb3c9df4b8dd507697bfc30213f28fbc8c77",
+    "gitCommit": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab",
+    "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/collect_py3_pip_source.py",
+    "sha256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df"
+  },
+  "originalStrictPlan": {
+    "bytes": 15426,
+    "gitBlobID": "062fc065610d57899b672698883852467ad14603",
+    "gitCommit": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab",
+    "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/plan.json",
+    "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+  },
+  "originalStrictSourceCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+  "originalStrictSourcePeer": {
+    "bytes": 14496,
+    "gitBlobID": "46260a29dd95825538ac4fd7c2d3de1e158affd3",
+    "gitCommit": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab",
+    "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/source-review/closed/py3-pip-redirect-source-review.json",
+    "sha256": "e06d59f9fd0fbf7ddfd33e7816bf901b0cddf847763547afaa2f2136b07a87db"
+  },
+  "priorAdaLocalInputLedger": {
+    "bytes": 76192,
+    "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+    "gitCommit": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab",
+    "path": "docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json",
+    "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+  },
+  "priorAdaLocalInputRootAcceptance": {
+    "bytes": 133508,
+    "gitBlobID": "42a4f34fd12fe2ec76feee4505f1d185a969e4e5",
+    "gitCommit": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab",
+    "path": "docs/runtime/linux/remaining53-local-results-20261209/root-intake.json",
+    "sha256": "dc80d85f635718549c41b0801a2ae60317a93246b08265421d1f28da87190cc3"
+  },
+  "runtimeReferenceDocumentCount": 7,
+  "schema": 1,
+  "sourceBaseCommit": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab"
+}

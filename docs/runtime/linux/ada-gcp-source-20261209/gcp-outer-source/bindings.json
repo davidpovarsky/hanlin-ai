@@ -1,0 +1,70 @@
+{
+  "GCPSourceAndPeerTransfersPerformedHere": false,
+  "actualAuthority": false,
+  "actualDestinationsProbedOrCreated": false,
+  "closedSourcePeer": {
+    "bytes": 24137,
+    "copiedHere": false,
+    "filename": "ada-gcp-source-review.json",
+    "manifestSHA256": "28ace6e2872a794c7a8b6ee8b7c4d535364217fe914f187e6c84d60ee8ce8f1a",
+    "nonRuntimeDescriptiveErratumPreserved": false,
+    "sha256": "d54a4c0739487fa316e0418ff3a947824b4982ccf24aae48a548927d960df449"
+  },
+  "embeddedPolicyNeedsNoFourthRuntimeFile": true,
+  "privateFullUnit7Delta": {
+    "bytes": 4492,
+    "gitBlobID": "a53491abc388f9801903f46859a49916c9af98c3",
+    "sha256": "4956b72aa9d516fdc17f0f3d40a5e0f76bd38438b678bf8df11581a9cca6bbe1"
+  },
+  "privateLiteralDelta": {
+    "bytes": 4148,
+    "gitBlobID": "8074ae0f9636164cafea6f4b240b1b71859631b7",
+    "sha256": "d36a1996ba1c0b720feb2f9f6e1f51098b9a4b2bd9d3611b88a9de6afc4e2330"
+  },
+  "privateOuter": {
+    "bytes": 4474,
+    "gitBlobID": "35feaa56ff6e048e0f2f21f674c974572b2b16ad",
+    "sha256": "96ef4eaa2c987f04b66acf103960fd421c55081d0115eef0c772b45ad23578cf"
+  },
+  "profile": "ada",
+  "runtimeInputCount": 3,
+  "schema": 1,
+  "sourceCommit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+  "sourceFiles": {
+    "collect_ada_source.py": {
+      "bytes": 38240,
+      "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+      "gitBlobID": "88c55a58e8d8e101f5ed6dcf6050b7ebb9cfe2d0",
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/collect_ada_source.py",
+      "sha256": "8d76e69e1a34b26af0a25ff985ef596da75d7655308b596c121a0086ce898211"
+    },
+    "collector-delta.patch": {
+      "bytes": 13500,
+      "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+      "gitBlobID": "8e271a94ced2c2fcb67b4113d177dddfbd6d7d31",
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/collector-delta.patch",
+      "sha256": "8739109bed4008e9c83bb0fa777f494293dd023fddbcd82fbefe63f654de822a"
+    },
+    "plan.json": {
+      "bytes": 9254,
+      "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+      "gitBlobID": "0bc43dfa5387b8265c89a15399e293cd13cb4e65",
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/plan.json",
+      "sha256": "1f11465cf5032612a62011c54c07c618f98d026b7e77173d16991ae6f1d1d697"
+    },
+    "reference-bindings.json": {
+      "bytes": 2697,
+      "commit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+      "gitBlobID": "eb3ae95998bb5f2a1e0f3c601fcd6180b44ca091",
+      "path": "docs/runtime/linux/ada-gcp-source-20261209/reference-bindings.json",
+      "sha256": "5c5fe0cead56a98867819c3e34fbf9a26eb1f5803022dd486e92253f3c91a9ec"
+    }
+  },
+  "sourceManifest": {
+    "bytes": 2841,
+    "gitBlobID": "1d725ed3bc6519c39eea499fd3b3d4bd1330db71",
+    "sha256": "3cc5fde358351ab79a02917844553c1bd749d739c46c3b6d0e94615fc0d97633"
+  },
+  "sourceOnly": true,
+  "sourcePrefix": "docs/runtime/linux/ada-gcp-source-20261209"
+}

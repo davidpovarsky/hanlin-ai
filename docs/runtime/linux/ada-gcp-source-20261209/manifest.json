@@ -1,0 +1,90 @@
+{
+  "files": [
+    {
+      "bytes": 5477,
+      "path": "README.md",
+      "sha256": "58b3a7b6f0548ec17d0ad7457677efdd12b83fcc9247b70a9c614b5371539fcb"
+    },
+    {
+      "bytes": 9405,
+      "path": "authenticator-delta.patch",
+      "sha256": "d7e0bf00dc7fd0df2c40bab737973c823932b3984b6388a14fcadd2ca85b3517"
+    },
+    {
+      "bytes": 38240,
+      "path": "collect_ada_source.py",
+      "sha256": "8d76e69e1a34b26af0a25ff985ef596da75d7655308b596c121a0086ce898211"
+    },
+    {
+      "bytes": 13500,
+      "path": "collector-delta.patch",
+      "sha256": "8739109bed4008e9c83bb0fa777f494293dd023fddbcd82fbefe63f654de822a"
+    },
+    {
+      "bytes": 2773,
+      "path": "controlled-fixture-reuse.json",
+      "sha256": "2ed8ebe4de198ece0d1cdd1f48350e4fba787adeff49656dbc1ff59b7941561c"
+    },
+    {
+      "bytes": 2094,
+      "path": "fixed-map-provenance-correction.json",
+      "sha256": "88b44b30911e22d2e7f1bd1f858681e128cccdd8b566cd3e9c106905c04ff79f"
+    },
+    {
+      "bytes": 2524,
+      "path": "fixed-source-policy.json",
+      "sha256": "46aed1cfe3e74b0d26653f1a849cd35cc9bf974e7c0c87949353ba24eaaafdb3"
+    },
+    {
+      "bytes": 6857,
+      "path": "historical-metadata.json",
+      "sha256": "168cc743a7df1e3a4b17d5d7e6b8f1560f4f337ee40dda3c625d13024ddd5f51"
+    },
+    {
+      "bytes": 15426,
+      "path": "inherited-strict-plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    {
+      "bytes": 9254,
+      "path": "plan.json",
+      "sha256": "1f11465cf5032612a62011c54c07c618f98d026b7e77173d16991ae6f1d1d697"
+    },
+    {
+      "bytes": 514,
+      "path": "receipt-label-delta.patch",
+      "sha256": "c07d678fed1ce61113338fdee65d471c344104117c34361bf90f51e8ed7243b2"
+    },
+    {
+      "bytes": 2697,
+      "path": "reference-bindings.json",
+      "sha256": "5c5fe0cead56a98867819c3e34fbf9a26eb1f5803022dd486e92253f3c91a9ec"
+    },
+    {
+      "bytes": 6189,
+      "path": "source-bindings.json",
+      "sha256": "b2eebf80f5223f87ec3435cf2f37e687868890f5c609405ace13ae7b856d7c21"
+    },
+    {
+      "bytes": 1880,
+      "path": "source-correction.json",
+      "sha256": "12c84a1be27a07e71c0c630a4e83c4630dc2a382215daea2e40849a593a4d005"
+    },
+    {
+      "bytes": 48052,
+      "path": "source-reuse-analysis.json",
+      "sha256": "590d8147134207abe602ec478548b1572f580cea2bb29ba78db84184857092e6"
+    },
+    {
+      "bytes": 6025,
+      "path": "source-scope.json",
+      "sha256": "52dbaf2d00f2901554b217fa3e8d292476cdc70997699606053ef2179b1d5c98"
+    }
+  ],
+  "metadataCorrectionParent": "1b7db5b83b3c3855e4be288073f9df758a5290e4",
+  "schema": 1,
+  "scope": "ADA_ORIGINAL_STRICT_GCP_SOURCE_ONLY",
+  "selfExcluded": true,
+  "sourceBaseCommit": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab",
+  "sourceCorrectionParent": "f6b6d1ef6fbee3762b780b9c0b18a399c5f66055"
+}
