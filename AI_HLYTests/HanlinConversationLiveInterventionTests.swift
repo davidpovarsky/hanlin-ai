@@ -558,6 +558,125 @@ struct HanlinConversationLiveInterventionTests {
         }
     }
 
+    @Test(.timeLimit(.minutes(1)), arguments: [false, true])
+    func publicControllerAdmitsPersistedAgentAndWorkflowCapabilities(workflow: Bool) async throws {
+        try await withHTTP { f in
+            let (owner, controller) = try f.create(agent: true)
+            let exported = try f.persistCapabilityAgent()
+            // Select the original descriptor from a fresh reader of the saved store,
+            // rather than supplying a replacement catalog to the controller.
+            let descriptor = try f.persistedCapabilityDescriptor(for: exported, workflow: workflow)
+            let selection = descriptor.makeAttachment()
+            let profileBytes = exported.agentProfileJSON
+            var admissions = 0
+            let request = HanlinConversationRequest(
+                text: "Use the selected saved capability עברית", modelRecordID: f.model.id,
+                tools: true, systemMessage: "Original SDK capability admission",
+                capabilityAttachments: [selection], userInitiated: false, capabilityRestriction: [selection])
+            let consumer = f.collect(try controller.send(request, onAdmission: { _ in admissions += 1 }))
+            try await f.waitForFirstRequest()
+
+            let firstBody = try #require(InterventionFrontdoorURLProtocol.snapshot(host: f.host).bodies.first)
+            let body = try #require(try JSONSerialization.jsonObject(with: firstBody) as? [String: Any])
+            let tools = try #require(body["tools"] as? [[String: Any]])
+            #expect(!descriptor.summary.isEmpty)
+            #expect(tools.contains {
+                let function = $0["function"] as? [String: Any]
+                return (function?["description"] as? String)?.contains(descriptor.summary) == true
+            }, "The original provider request must advertise this saved export, not only carry its selection label")
+            #expect(try f.userText(in: firstBody).contains {
+                String(decoding: $0, as: UTF8.self).contains(selection.reference.capabilityID)
+            })
+            #expect(admissions == 1 && controller.lastAdmission?.conversationID == owner.conversationID)
+            #expect(owner.sessionOwner.session != nil)
+            let user = try #require(owner.record.messages?.first { $0.role == "user" })
+            #expect(try user.decodedCapabilityAttachments() == [selection])
+            let storedSelectionBytes = try #require(user.capabilityAttachmentsData)
+
+            #expect(InterventionFrontdoorURLProtocol.releasePaused(host: f.host))
+            try await consumer.value
+            #expect(controller.state == .completed)
+            #expect(InterventionFrontdoorURLProtocol.snapshot(host: f.host).bodies.count == 2)
+            #expect(controller.messages.contains {
+                $0.role == "assistant" && $0.text == "Original intervention answer"
+            })
+            #expect(controller.messages.first { $0.role == "user" }?.capabilityAttachments == [selection])
+            #expect(user.capabilityAttachmentsData == storedSelectionBytes)
+            #expect(exported.agentProfileJSON == profileBytes)
+            #expect(controller.lastWorkflowResult == nil && controller.lastTeamResult == nil,
+                    "Attaching a capability must not execute it without an original tool call")
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
+    @Test(.timeLimit(.minutes(1)), arguments: [false, true],
+          ["stale-attachment", "disabled-attachment", "stale-restriction", "disabled-restriction"])
+    func publicControllerRejectsChangedSavedCapabilitiesBeforeRowsOrHTTP(
+        workflow: Bool, rejection: String
+    ) async throws {
+        try await withHTTP { f in
+            let (owner, controller) = try f.create(agent: true)
+            let exported = try f.persistCapabilityAgent()
+            let descriptor = try f.persistedCapabilityDescriptor(for: exported, workflow: workflow)
+            let selection = descriptor.makeAttachment()
+            var changed = try #require(try exported.agentProfileSnapshot())
+            let disabled = rejection.hasPrefix("disabled")
+            if disabled {
+                if workflow { changed.workflows[0].toolExposure = .disabled }
+                else { changed.toolExports[0].exposure = .disabled }
+            } else {
+                changed.summary = "A saved revision after the SDK selection"
+            }
+            try exported.setAgentProfile(changed, in: f.context)
+            try f.context.save()
+            let current = try HanlinComposerCapabilities.catalog(in: f.context)
+                .first { $0.id == selection.reference.id }
+            if disabled { #expect(current == nil) }
+            else {
+                #expect(try #require(current).reference.revision != selection.reference.revision)
+            }
+            let savedChangedProfile = exported.agentProfileJSON
+            try #require((owner.record.messages ?? []).isEmpty)
+            var admissions = 0
+            let restrictionOnly = rejection.hasSuffix("restriction")
+            let request = HanlinConversationRequest(
+                text: "Reject this obsolete saved selection", modelRecordID: f.model.id,
+                tools: true, systemMessage: "Original SDK stale capability rejection",
+                capabilityAttachments: restrictionOnly ? [] : [selection], userInitiated: false,
+                capabilityRestriction: restrictionOnly ? [selection] : nil)
+            let consumer = f.collect(try controller.send(request, onAdmission: { _ in admissions += 1 }))
+            let failure: HanlinComposerCapabilityError
+            switch await consumer.result {
+            case .success:
+                Issue.record("An obsolete original capability entered the SDK conversation")
+                return
+            case .failure(let error):
+                failure = try #require(error as? HanlinComposerCapabilityError)
+            }
+            switch failure {
+            case .unavailable:
+                #expect(disabled, "A disabled export must be absent from the live catalog")
+            case .invalid:
+                #expect(!disabled, "A retained export with a changed revision must reject the old snapshot")
+            case .toolsUnsupported:
+                Issue.record("The fixture supports tools; rejection must identify the changed capability")
+            }
+
+            #expect(controller.lastRequestID != nil,
+                    "The real SDK begin path must run; it may retain its own request token")
+            #expect(admissions == 0 && controller.lastAdmission == nil)
+            #expect(!controller.isRunning && owner.sessionOwner.session == nil)
+            if case .failed = controller.state { }
+            else { Issue.record("The SDK must surface the capability admission error") }
+            let transport = InterventionFrontdoorURLProtocol.snapshot(host: f.host)
+            #expect(transport.bodies.isEmpty && !transport.paused && transport.stopped == 0)
+            #expect((owner.record.messages ?? []).isEmpty && controller.messages.isEmpty,
+                    "Reject before creating either a user row or an assistant response")
+            #expect(exported.agentProfileJSON == savedChangedProfile)
+            try f.verifyNeverInserted(owner)
+        }
+    }
+
     @Test(.timeLimit(.minutes(1)))
     func publicStopRevokesTheOriginalScopeAndDrainsThePausedHTTPProducer() async throws {
         try await withHTTP { f in
@@ -608,6 +727,7 @@ private final class InterventionFrontdoorHTTPFixture {
     let provider: APIKeys
     let host = UUID().uuidString.lowercased() + ".live-intervention.invalid"
     private var owners: [HanlinTemporaryConversationOwner] = []
+    private var exportedModels: [AllModels] = []
     private var consumers: [Task<Void, Error>] = []
     private var sessions: [HanlinAgentSession] = []
     private(set) var controllers: [HanlinConversationController] = []
@@ -642,6 +762,46 @@ private final class InterventionFrontdoorHTTPFixture {
             temporaryOwner: owner, chatEngineFactory: { HanlinChatEngine(sessionConfiguration: configuration) })
         controllers.append(controller)
         return (owner, controller)
+    }
+
+    func persistCapabilityAgent() throws -> AllModels {
+        let marker = UUID().uuidString
+        let profile = HanlinAgentProfile(name: "Saved SDK capability " + marker,
+            model: .init(provider: try #require(model.company), modelID: try #require(model.name)),
+            toolExports: [.init(id: "sdk-review", title: "Saved agent review",
+                summary: "Original saved agent export " + marker, exposure: .deferred)],
+            workflows: [.init(title: "Saved workflow review",
+                summary: "Original saved workflow export " + marker, toolExposure: .deferred)])
+        let row = AllModels(id: profile.id,
+            name: "original-live-intervention-model_agent_" + profile.id.uuidString,
+            displayName: profile.name, identity: "agent", position: 99_998, company: model.company,
+            systemProvision: false)
+        try row.setAgentProfile(profile, in: context)
+        context.insert(row)
+        exportedModels.append(row)
+        try context.save()
+        return row
+    }
+
+    func persistedCapabilityDescriptor(for row: AllModels, workflow: Bool) throws
+        -> HanlinComposerCapabilityDescriptor {
+        let reader = ModelContext(application.modelContainer)
+        reader.autosaveEnabled = false
+        let id = row.id
+        let persisted = try #require(reader.fetch(
+            FetchDescriptor<AllModels>(predicate: #Predicate { $0.id == id })).first)
+        #expect(persisted.agentProfileJSON == row.agentProfileJSON)
+        let profile = try #require(try persisted.agentProfileSnapshot())
+        let name = workflow
+            ? HanlinAgentWorkflowTools.toolName(profileID: profile.id, workflowID: profile.workflows[0].id)
+            : HanlinAgentAssistantToolExports.toolName(profileID: profile.id, actionID: profile.toolExports[0].id)
+        let descriptor = try #require(try HanlinComposerCapabilities.catalog(in: reader).first {
+            $0.reference.sourceID == HanlinAgentAssistantToolExports.providerID
+                && $0.reference.capabilityID == name
+        })
+        #expect(descriptor.reference.revision == String(profile.revision))
+        #expect(!reader.hasChanges, "Discovering saved capabilities must not rewrite the source profile")
+        return descriptor
     }
 
     func collect(_ stream: AsyncThrowingStream<HanlinConversationUpdate, Error>) -> Task<Void, Error> {
@@ -706,6 +866,7 @@ private final class InterventionFrontdoorHTTPFixture {
             throw HanlinHostError.unresolvedWrite
         }
         InterventionFrontdoorURLProtocol.remove(host: host)
+        for row in exportedModels { context.delete(row) }
         context.delete(model); context.delete(provider)
         try context.save()
         if let failure { throw failure }
