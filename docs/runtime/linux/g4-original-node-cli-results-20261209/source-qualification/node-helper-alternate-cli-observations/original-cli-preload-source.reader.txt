@@ -1,0 +1,6 @@
+import subprocess,json,hashlib
+REF="7b71827eaf285d8550cf5459d013105256fe314c"
+PATH="AI_HLY/Downstream/RuntimeCore/Node/Host/cli-preload.mjs"
+p=subprocess.run(["git","show",REF+":"+PATH],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=8,check=True)
+if len(p.stdout)>64000:raise ValueError("preload source text bound")
+print(json.dumps({"revision":REF,"path":PATH,"bytes":len(p.stdout),"sha256":hashlib.sha256(p.stdout).hexdigest(),"source":p.stdout.decode(),"sourceOnly":True},sort_keys=True))

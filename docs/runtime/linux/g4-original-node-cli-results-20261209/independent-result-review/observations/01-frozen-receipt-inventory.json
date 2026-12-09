@@ -1,0 +1,205 @@
+{
+  "count": 12,
+  "inventory": [
+    {
+      "bytes": 4921,
+      "keys": [
+        "actualDesktopNodeVersion",
+        "automaticRetry",
+        "callerCancellationDeadlineSeconds",
+        "command",
+        "currentQualifiedHostRevision",
+        "declared2450Acceptance",
+        "declaredHostNodeVersion",
+        "embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance",
+        "environment",
+        "explicitAlternateDesktopVersionScope",
+        "freshOwnedWorkDirectory",
+        "hostTree",
+        "initialFreeDiskBytes",
+        "initialMemoryFreePercent",
+        "latestSourceReconciliationSHA256",
+        "materializedHostRevision",
+        "newTestHarness",
+        "nodeSHA256",
+        "npmInstallOperationSHA256",
+        "operation",
+        "performanceComparisonAcceptance",
+        "profile",
+        "reusedReadOnlyStaging",
+        "schema",
+        "sourceManifestSHA256",
+        "sourceReviewSHA256",
+        "sourceTestsModified",
+        "startedUTC",
+        "status",
+        "timeoutSeconds"
+      ],
+      "name": "g4-node-cli-alternate-24221-intent.json",
+      "rowCount": null,
+      "sha256": "c7ce397b550038735a94040ae323aa1435cf133d5dcc9165060bd665f655cc7e",
+      "text": null
+    },
+    {
+      "bytes": 7081,
+      "keys": null,
+      "name": "g4-node-cli-alternate-24221-invocation.py",
+      "rowCount": null,
+      "sha256": "ce7f2d98c1860489f8f534639cd045cd9f497b295379153bb2fc2a5ad61c44dd",
+      "text": null
+    },
+    {
+      "bytes": 0,
+      "keys": null,
+      "name": "g4-node-cli-alternate-24221-memory.stderr",
+      "rowCount": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "bytes": 110,
+      "keys": null,
+      "name": "g4-node-cli-alternate-24221-memory.stdout",
+      "rowCount": null,
+      "sha256": "7b405f87cc765c49b84e50148e8166d36ffdd419134931ad282285fa66bd49e7",
+      "text": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 69%\n"
+    },
+    {
+      "bytes": 7211,
+      "keys": [
+        "actualDesktopNodeVersion",
+        "automaticRetry",
+        "callerCancellationDeadlineSeconds",
+        "command",
+        "currentQualifiedHostRevision",
+        "declared2450Acceptance",
+        "declaredHostNodeVersion",
+        "embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance",
+        "environment",
+        "execution",
+        "explicitAlternateDesktopVersionScope",
+        "finishedUTC",
+        "freshOwnedWorkDirectory",
+        "g4-node-cli-alternate-24221-resource-summary.json",
+        "g4-node-cli-alternate-24221-resources.jsonl",
+        "g4-node-cli-alternate-24221.json",
+        "g4-node-cli-alternate-24221.stderr.log",
+        "g4-node-cli-alternate-24221.stdout.log",
+        "hostTree",
+        "initialFreeDiskBytes",
+        "initialMemoryFreePercent",
+        "latestSourceReconciliationSHA256",
+        "materializedHostRevision",
+        "newTestHarness",
+        "nodeSHA256",
+        "npmInstallOperationSHA256",
+        "operation",
+        "performanceComparisonAcceptance",
+        "profile",
+        "reusedReadOnlyStaging",
+        "schema",
+        "sourceFilesAfterUnchanged",
+        "sourceManifestSHA256",
+        "sourceReviewSHA256",
+        "sourceTestsModified",
+        "startedUTC",
+        "status",
+        "tapSummary",
+        "timeoutSeconds",
+        "totalSeconds"
+      ],
+      "name": "g4-node-cli-alternate-24221-operation.json",
+      "rowCount": null,
+      "sha256": "98576d995e8b24dac7ad4fcefab6b29292ec20f0af0ae1b6b7a403646c2555e6",
+      "text": null
+    },
+    {
+      "bytes": 1409,
+      "keys": [
+        "known_descendants",
+        "limits",
+        "owned_identity",
+        "reason",
+        "samples",
+        "samples_sha256",
+        "thread_closed"
+      ],
+      "name": "g4-node-cli-alternate-24221-resource-summary.json",
+      "rowCount": null,
+      "sha256": "a0c033b15929e0ccd6f312c6f0ff19628ebd73b484badbc5527e7951bdd1496a",
+      "text": null
+    },
+    {
+      "bytes": 1617,
+      "keys": null,
+      "name": "g4-node-cli-alternate-24221-resources.jsonl",
+      "rowCount": 1,
+      "sha256": "2e60274cad244f2c5bb6e45073a788999d288c3139f7f5aba636b24ab5aef6ce",
+      "text": null
+    },
+    {
+      "bytes": 884,
+      "keys": [
+        "command",
+        "owned_pid",
+        "owned_process_group",
+        "started_at",
+        "timeout_seconds"
+      ],
+      "name": "g4-node-cli-alternate-24221-running.json",
+      "rowCount": null,
+      "sha256": "f4a9f12124108727c922914d1976ef29779e808d856774ef2defedef95057259",
+      "text": null
+    },
+    {
+      "bytes": 6679,
+      "keys": [
+        "ok",
+        "job"
+      ],
+      "name": "g4-node-cli-alternate-24221-sentinel-job.json",
+      "rowCount": null,
+      "sha256": "c90f759be0288b456f3b928624ceb5e56958e4ace5d78cbe1d2385e8694c31cb",
+      "text": null
+    },
+    {
+      "bytes": 1181,
+      "keys": [
+        "command",
+        "duration_seconds",
+        "exit",
+        "finished_at",
+        "owned_pid",
+        "owned_process_group",
+        "started_at",
+        "stderr_sha256",
+        "stdout_sha256",
+        "timed_out",
+        "timeout_seconds"
+      ],
+      "name": "g4-node-cli-alternate-24221.json",
+      "rowCount": null,
+      "sha256": "56759bb7fbaaa6a285f42cc4519d3eee1244a93c0c7bbd17ef0cab716973be06",
+      "text": null
+    },
+    {
+      "bytes": 0,
+      "keys": null,
+      "name": "g4-node-cli-alternate-24221.stderr.log",
+      "rowCount": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    {
+      "bytes": 877,
+      "keys": null,
+      "name": "g4-node-cli-alternate-24221.stdout.log",
+      "rowCount": null,
+      "sha256": "10ea7256c0ddbcbd87b7eebad352573e276e449724300dc9f31946ddfb546d97",
+      "text": "TAP version 13\n# Subtest: actual CLI Worker resolves extensionless scripts and directory mains using Node resolution\nok 1 - actual CLI Worker resolves extensionless scripts and directory mains using Node resolution\n  ---\n  duration_ms: 51.4565\n  type: 'test'\n  ...\n# Subtest: actual CommonJS CLI main preserves argv, cwd, environment, binary stdin and late stdout\nok 2 - actual CommonJS CLI main preserves argv, cwd, environment, binary stdin and late stdout\n  ---\n  duration_ms: 116.929666\n  type: 'test'\n  ...\n# Subtest: CLI cancellation stops the actual main and retains partial output; launch environment is frozen\nok 3 - CLI cancellation stops the actual main and retains partial output; launch environment is frozen\n  ---\n  duration_ms: 26.03725\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 3\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 288.101708\n"
+    }
+  ],
+  "receiptRoot": "/Users/m1/builds/hanlin-linux-g4-node-cli-ff770f81-r1/receipts",
+  "scope": "Frozen saved receipt files only; no operation replay or live source/process/job check.",
+  "totalBytes": 31970
+}

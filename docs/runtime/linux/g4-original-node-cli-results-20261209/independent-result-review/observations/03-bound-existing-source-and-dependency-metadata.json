@@ -1,0 +1,921 @@
+{
+  "records": {
+    "consumedAlternateSourceReview": {
+      "bytes": 15205,
+      "declaredVersionScope": {
+        "automaticRetry": false,
+        "decision": "Use already authenticated desktop Node 24.22.1 for another independent compatible-version desktop observation of three original CLI names, with unchanged source/dependencies/guard.",
+        "declaredOriginalHostVersion": "24.5.0",
+        "exactDeclaredVersionStaging": "NOT_RUN",
+        "fullSuiteSelected": false,
+        "installerReuse": false,
+        "note": "The alternate version is an explicit scope choice. Neither original package engine metadata nor prior exact-version proposal is edited or relabelled.",
+        "priorTenFixturesRepeated": false,
+        "selectedObservedVersion": "24.22.1",
+        "source": "/root explicit collaboration assignment"
+      },
+      "disposition": "NO_BLOCKING_SOURCE_FINDING_FOR_ONE_EXPLICIT_ALTERNATE_NODE_24_22_1_CLI_OBSERVATION",
+      "keys": [
+        "schema",
+        "reviewer",
+        "closedAtUTC",
+        "disposition",
+        "runtimeStatus",
+        "kind",
+        "originalQualificationPreserved",
+        "parentScopeDecision",
+        "narrowHelperRetentionFinding",
+        "reusedActualEvidence",
+        "sourceAssessment",
+        "boundedInvocation",
+        "acceptanceLimits",
+        "noNewOperations",
+        "retention",
+        "observations"
+      ],
+      "path": "/Users/m1/builds/hanlin-linux-g4-cli-alternate-qualification-ff770f81/closed/g4-node-helper-gap-and-alternate-cli-qualification.json",
+      "priorActualEvidence": {
+        "channel": "collaboration message",
+        "contentBasis": "Existing closed receipts supplied by the peer; no new probe requested or performed for this qualification.",
+        "executable": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+        "executableRecordedSHA256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329",
+        "independentlyRereadByThisReviewer": false,
+        "installedPackageRowsBoundByAcceptedPeer": 166,
+        "laterFreshness": "Peer reports current 82b6 entire Host tree equals the prior maintained tree, with reconciliation f43b0c49 under hanlin-linux-g4-host-reconciliation-ff770f81-82b6. This qualification does not repeat that source-parity or reference query.",
+        "maintainedTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+        "originalGuardSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+        "originalHostLockSHA256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+        "originalInvokeSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+        "peerReport": {
+          "path": "/Users/m1/builds/hanlin-linux-g4-retained-review-ff770f81/closed/g4-node-host-result-review.json",
+          "rootIntakeCommitAbbreviation": "d92bef0c",
+          "sha256": "79be7ab89edea5e0ad84923994df225e492341a5d07b2aee209540a94c575070"
+        },
+        "privateGuardRoot": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/original-poc",
+        "publicRoot": "/Users/m1/builds/hanlin-linux-g4-node-results-ff770f81/public",
+        "receipts": [
+          {
+            "path": "receipts/g4-npm-install-r2-operation.json",
+            "sha256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095"
+          },
+          {
+            "path": "receipts/source-manifest.json",
+            "sha256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0"
+          },
+          {
+            "path": "dependency-staging/installed-lock.snapshot.json",
+            "sha256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2"
+          }
+        ],
+        "recordedAbsoluteTestPath": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs",
+        "recordedNodeVersion": "24.22.1",
+        "recordedNpmVersion": "11.19.1",
+        "recordedOriginalCommandShape": [
+          "/usr/bin/nice",
+          "-n",
+          "19",
+          "<exact Node>",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "<exact pattern if selected>",
+          "<absolute original test>"
+        ],
+        "role": "Accepted independent G4 actual-result reviewer",
+        "schema": 1,
+        "source": "/root/upstream_gate",
+        "sourceHostRoot": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host",
+        "transportByteAttestation": false
+      },
+      "sha256": "a6364edd6132adb6bdbdc39d68626c85baa0cb744962ff4d083d549249d8d0a9"
+    },
+    "installedLockSnapshot": {
+      "bytes": 74364,
+      "keys": [
+        "name",
+        "version",
+        "lockfileVersion",
+        "requires",
+        "packages"
+      ],
+      "lockfileVersion": 3,
+      "packageCount": 166,
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-results-ff770f81/public/dependency-staging/installed-lock.snapshot.json",
+      "rootMetadata": {
+        "lockfileVersion": 3,
+        "name": "hanlin-runtime-host",
+        "requires": true,
+        "version": "2.0.0"
+      },
+      "sha256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2"
+    },
+    "maintainedSourceReconciliation": {
+      "bytes": 18304,
+      "keys": [
+        "actualCLIExecution",
+        "commandCount",
+        "commands",
+        "conditionalFetchCount",
+        "declaredNode24_5Execution",
+        "entireHostTreeEqual",
+        "expectedHostTree",
+        "finishedUTC",
+        "historicalAcceptanceScope",
+        "historicalTenPassesRemainHistorical",
+        "hostIncrementalChanges",
+        "hostTrees",
+        "incrementalChanges",
+        "jobQueries",
+        "liveRefQueries",
+        "newObservedRevision",
+        "oldQualifiedRevision",
+        "ownedObservationRef",
+        "parentCapture",
+        "processDeviceProbes",
+        "reviewer",
+        "rootHEADObservations",
+        "schema",
+        "scope",
+        "selectedSources",
+        "shippingChanges",
+        "sourceQualification",
+        "sourceRestaging",
+        "startedUTC",
+        "status",
+        "testsExecuted"
+      ],
+      "path": "/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/reconciliation.json",
+      "record": {
+        "actualCLIExecution": false,
+        "commandCount": 35,
+        "commands": [
+          "commands/head-before.json",
+          "commands/old-object.json",
+          "commands/new-object-before.json",
+          "commands/owned-ref-before.json",
+          "commands/one-exact-fetch.json",
+          "commands/new-object-after.json",
+          "commands/old-host-tree.json",
+          "commands/new-host-tree.json",
+          "commands/incremental-paths.json",
+          "commands/host-incremental-paths.json",
+          "commands/executed-worker-fixture-old-tree.json",
+          "commands/executed-worker-fixture-old.json",
+          "commands/executed-worker-fixture-new-tree.json",
+          "commands/executed-worker-fixture-new.json",
+          "commands/executed-mcp-fixture-old-tree.json",
+          "commands/executed-mcp-fixture-old.json",
+          "commands/executed-mcp-fixture-new-tree.json",
+          "commands/executed-mcp-fixture-new.json",
+          "commands/executed-typescript-fixture-old-tree.json",
+          "commands/executed-typescript-fixture-old.json",
+          "commands/executed-typescript-fixture-new-tree.json",
+          "commands/executed-typescript-fixture-new.json",
+          "commands/proposed-cli-fixture-old-tree.json",
+          "commands/proposed-cli-fixture-old.json",
+          "commands/proposed-cli-fixture-new-tree.json",
+          "commands/proposed-cli-fixture-new.json",
+          "commands/ios-build-workflow-old-tree.json",
+          "commands/ios-build-workflow-old.json",
+          "commands/ios-build-workflow-new-tree.json",
+          "commands/ios-build-workflow-new.json",
+          "commands/runtime-update-workflow-old-tree.json",
+          "commands/runtime-update-workflow-old.json",
+          "commands/runtime-update-workflow-new-tree.json",
+          "commands/runtime-update-workflow-new.json",
+          "commands/head-after.json"
+        ],
+        "conditionalFetchCount": 1,
+        "declaredNode24_5Execution": false,
+        "entireHostTreeEqual": true,
+        "expectedHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+        "finishedUTC": "2026-12-09T01:42:17.983297+00:00",
+        "historicalAcceptanceScope": "Ten original desktop Host tests were executed on the already frozen prior materialization. Source equality can qualify reuse at the new revision; it does not create a new runtime test or claim proposed CLI fixture execution.",
+        "historicalTenPassesRemainHistorical": true,
+        "hostIncrementalChanges": [],
+        "hostTrees": {
+          "new": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+          "old": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc"
+        },
+        "incrementalChanges": [
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/ADDED-TESTS.mjs.txt",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/MANIFEST.json",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/OWNERSHIP-INBOX.json",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/PRODUCT.patch",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/PUBLICATION-NOTES.json",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/README.md",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/REQUIREMENTS.json",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/REVERSAL.json",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/SCOPE.json",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/TEST-LEDGER.json",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/WORKTREE-SETUP.json",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/baseline01/RESULT.json",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/baseline01/stderr.log",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/baseline01/stdout.log",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/focused01/RESULT.json",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/focused01/stderr.log",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/focused01/stdout.log",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/original/Evidence/ExpoActionCancellation-20261208/baseline01/RESULT.json",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/original/Evidence/ExpoActionCancellation-20261208/focused01/RESULT.json",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/original/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/original/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/original/docs/miniapp-sdk/ASSISTANT_TOOLS_AND_COMPOSER.md",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/peer-review/INDEPENDENT-CHECKS.json",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/peer-review/MANIFEST.json",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/peer-review/REVIEW.json",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/peer-review/VERIFY-SOURCE.py",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/source/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/source/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+          "A\tEvidence/ExpoActionJSONSnapshot-20261209/test-before-product-edit/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+          "M\tPackages/HanlinExpoUI/src/miniapp-actions.ts",
+          "M\tPackages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+          "M\tScripts/CI/affected-validation-map.json",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/COMMIT-COMMAND.json",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/COMMIT.json",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/GENERATED-SEMANTIC-REVIEW.json",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/MANIFEST.json",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/MERGE-COMMAND.json",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/PRE-MERGE.json",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/PUBLICATION-CI-GUARDS.json",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/README.md",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/ROOT-MERGE-REVIEW.json",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/affected-ci/PLAN.json",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/affected-ci/RESULT.json",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/affected-ci/stderr.log",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/affected-ci/stdout.log",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/1/stderr.log",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/1/stdout.log",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/2/stderr.log",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/2/stdout.log",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/3/stderr.log",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/3/stdout.log",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/4/stderr.log",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/4/stdout.log",
+          "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/RESULT.json",
+          "M\tdocs/miniapp-sdk/extension-reachability.json",
+          "M\tdocs/miniapp-sdk/extension-reachability.md",
+          "M\tdocs/miniapp-sdk/source-inventory.json"
+        ],
+        "jobQueries": 0,
+        "liveRefQueries": 0,
+        "newObservedRevision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+        "oldQualifiedRevision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+        "ownedObservationRef": "refs/hanlin-observations/g4-82b6-ff770f81",
+        "parentCapture": {
+          "bytes": 311,
+          "newLiveRefQuery": false,
+          "observedUTC": "2026-12-09T01:39:49Z",
+          "path": "/Users/m1/builds/hanlin-linux-freshness-g4-followup-ff770f81/source-refs.stdout",
+          "sha256": "1be9cfb085bcf5f1b130e6a343f50579a77c81b816661cf41eefadd58ebc492a"
+        },
+        "processDeviceProbes": 0,
+        "reviewer": "/root/upstream_gate",
+        "rootHEADObservations": {
+          "after": "26b552728b57c20c2612d7a0a3eb04ab76731169",
+          "before": "26b552728b57c20c2612d7a0a3eb04ab76731169",
+          "noCheckoutOrHEADWriteByReviewer": true,
+          "unchangedDuringThisObservation": true
+        },
+        "schema": 1,
+        "scope": "One source-only exact-ref reconciliation; no runtime or acceptance transfer",
+        "selectedSources": [
+          {
+            "bothPresent": true,
+            "byteEqual": true,
+            "historicalExecutedFixture": true,
+            "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs",
+            "role": "executed-worker-fixture",
+            "versions": {
+              "new": {
+                "bytes": 23830,
+                "gitID": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+                "gitMode": "100644",
+                "present": true,
+                "revision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+                "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+              },
+              "old": {
+                "bytes": 23830,
+                "gitID": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+                "gitMode": "100644",
+                "present": true,
+                "revision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+                "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+              }
+            }
+          },
+          {
+            "bothPresent": true,
+            "byteEqual": true,
+            "historicalExecutedFixture": true,
+            "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-cancellation-ordering.test.mjs",
+            "role": "executed-mcp-fixture",
+            "versions": {
+              "new": {
+                "bytes": 17905,
+                "gitID": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+                "gitMode": "100644",
+                "present": true,
+                "revision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+                "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2"
+              },
+              "old": {
+                "bytes": 17905,
+                "gitID": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+                "gitMode": "100644",
+                "present": true,
+                "revision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+                "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2"
+              }
+            }
+          },
+          {
+            "bothPresent": true,
+            "byteEqual": true,
+            "historicalExecutedFixture": true,
+            "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/typescript-jobs.test.mjs",
+            "role": "executed-typescript-fixture",
+            "versions": {
+              "new": {
+                "bytes": 7594,
+                "gitID": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+                "gitMode": "100644",
+                "present": true,
+                "revision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+                "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c"
+              },
+              "old": {
+                "bytes": 7594,
+                "gitID": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+                "gitMode": "100644",
+                "present": true,
+                "revision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+                "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c"
+              }
+            }
+          },
+          {
+            "bothPresent": true,
+            "byteEqual": true,
+            "historicalExecutedFixture": false,
+            "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs",
+            "role": "proposed-cli-fixture",
+            "versions": {
+              "new": {
+                "bytes": 1726,
+                "gitID": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+                "gitMode": "100644",
+                "present": true,
+                "revision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+                "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc"
+              },
+              "old": {
+                "bytes": 1726,
+                "gitID": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+                "gitMode": "100644",
+                "present": true,
+                "revision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+                "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc"
+              }
+            }
+          },
+          {
+            "bothPresent": true,
+            "byteEqual": true,
+            "historicalExecutedFixture": false,
+            "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+            "relevantLines": [
+              {
+                "line": 335,
+                "text": "      - uses: actions/setup-node@v7.1.0"
+              },
+              {
+                "line": 337,
+                "text": "          node-version: '24.22.1'"
+              },
+              {
+                "line": 654,
+                "text": "      - uses: actions/setup-node@v7.1.0"
+              },
+              {
+                "line": 656,
+                "text": "          node-version: '22.17.0'"
+              },
+              {
+                "line": 911,
+                "text": "        uses: actions/setup-node@v7.1.0"
+              },
+              {
+                "line": 913,
+                "text": "          node-version: 24.5.0"
+              },
+              {
+                "line": 1069,
+                "text": "          npm ci --ignore-scripts --prefix Scripts/ScriptingCompiler"
+              },
+              {
+                "line": 1077,
+                "text": "          npm ci --ignore-scripts --no-audit --no-fund \\"
+              },
+              {
+                "line": 1317,
+                "text": "        uses: actions/setup-node@v7.1.0"
+              },
+              {
+                "line": 1319,
+                "text": "          node-version: 24.5.0"
+              },
+              {
+                "line": 1563,
+                "text": "      - name: Verify MCP host on pinned Node 24.5.0"
+              },
+              {
+                "line": 1566,
+                "text": "          test \"$(node --version)\" = \"v24.5.0\""
+              },
+              {
+                "line": 1584,
+                "text": "          npm ci --ignore-scripts --no-audit --no-fund \\"
+              },
+              {
+                "line": 1586,
+                "text": "          npm ci --ignore-scripts --no-audit --no-fund \\"
+              },
+              {
+                "line": 1661,
+                "text": "          node --test Scripts/Runtime/Tests/runtime-link-dependencies.test.mjs 2>&1 | tee \"$LOG_DIR/04-runtime-link-tests.log\""
+              },
+              {
+                "line": 2236,
+                "text": "        uses: actions/setup-node@v7.1.0"
+              },
+              {
+                "line": 2238,
+                "text": "          node-version: 24.5.0"
+              },
+              {
+                "line": 2251,
+                "text": "            npm ci --prefix Scripts/Skills/OpenClaw --ignore-scripts --no-audit --no-fund --workspaces=false"
+              }
+            ],
+            "role": "ios-build-workflow",
+            "versions": {
+              "new": {
+                "bytes": 228084,
+                "gitID": "453e4c5fd3e18342ec1f1061c4f6244111fe2038",
+                "gitMode": "100644",
+                "present": true,
+                "revision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+                "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56"
+              },
+              "old": {
+                "bytes": 228084,
+                "gitID": "453e4c5fd3e18342ec1f1061c4f6244111fe2038",
+                "gitMode": "100644",
+                "present": true,
+                "revision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+                "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56"
+              }
+            }
+          },
+          {
+            "bothPresent": true,
+            "byteEqual": true,
+            "historicalExecutedFixture": false,
+            "path": ".github/workflows/check-runtime-dependency-updates.yml",
+            "relevantLines": [
+              {
+                "line": 175,
+                "text": "        uses: actions/setup-node@v7.1.0"
+              },
+              {
+                "line": 177,
+                "text": "          node-version: 24.5.0"
+              },
+              {
+                "line": 197,
+                "text": "          npm ci --ignore-scripts --no-audit --no-fund --prefix \"$HOST_ROOT\""
+              },
+              {
+                "line": 226,
+                "text": "          npm ci --ignore-scripts --no-audit --no-fund --prefix \"$HOST_ROOT\""
+              },
+              {
+                "line": 383,
+                "text": "          console.log(`- TypeScript: ${lock.typescript.version}`);"
+              },
+              {
+                "line": 423,
+                "text": "      - uses: actions/setup-node@v7.1.0"
+              },
+              {
+                "line": 425,
+                "text": "          node-version: '24.22.1'"
+              },
+              {
+                "line": 437,
+                "text": "          npm ci --ignore-scripts --workspaces=false --no-audit --no-fund"
+              },
+              {
+                "line": 444,
+                "text": "          node --test Scripts/Runtime/Tests/dependency-updates.test.mjs"
+              },
+              {
+                "line": 445,
+                "text": "          node --test Scripts/Runtime/Tests/upstream-host-accounting.test.mjs"
+              },
+              {
+                "line": 446,
+                "text": "          node --test Scripts/Runtime/Tests/upstream-run-consumer.test.mjs Scripts/Runtime/Tests/upstream-check-lineage.test.mjs Scripts/Runtime/Tests/upstream-dispatch-synchronization.test.mjs Scripts/Runtime/Tests/upstream-protection-reader.test.mjs Scripts/Runtime/Tests/upstream-protection-access.test.mjs Scripts/Runtime/Tests/upstream-proof-handoff.test.mjs"
+              },
+              {
+                "line": 456,
+                "text": "          (cd AI_HLY/Downstream/RuntimeCore/Node/Host && npm ci --ignore-scripts --workspaces=false --no-audit --no-fund)"
+              },
+              {
+                "line": 482,
+                "text": "        uses: actions/setup-node@v7.1.0"
+              },
+              {
+                "line": 484,
+                "text": "          node-version: '24.5.0'"
+              },
+              {
+                "line": 500,
+                "text": "          test \"$(node --version)\" = 'v24.5.0'"
+              }
+            ],
+            "role": "runtime-update-workflow",
+            "versions": {
+              "new": {
+                "bytes": 28769,
+                "gitID": "eddb821de8ea50c18f594f2e89738093de65db7c",
+                "gitMode": "100644",
+                "present": true,
+                "revision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+                "sha256": "eff917fbe6a4adaf6209ab35f538273322f028f3abcc5bf80b883207ff154c92"
+              },
+              "old": {
+                "bytes": 28769,
+                "gitID": "eddb821de8ea50c18f594f2e89738093de65db7c",
+                "gitMode": "100644",
+                "present": true,
+                "revision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+                "sha256": "eff917fbe6a4adaf6209ab35f538273322f028f3abcc5bf80b883207ff154c92"
+              }
+            }
+          }
+        ],
+        "shippingChanges": false,
+        "sourceQualification": "LATEST_ENTIRE_HOST_TREE_IDENTICAL_NO_RESTAGING_NEEDED",
+        "sourceRestaging": false,
+        "startedUTC": "2026-12-09T01:42:16.810865+00:00",
+        "status": "SOURCE_RECONCILIATION_CLOSED",
+        "testsExecuted": 0
+      },
+      "sha256": "f43b0c49869de5a6a2e02bf664639067bc7cef72934618ad2c441375c75f12c7"
+    },
+    "priorNpmStaging": {
+      "bytes": 5832,
+      "keys": [
+        "actualDesktopNode",
+        "callerCancellationDeadlineSeconds",
+        "command",
+        "commandTimeoutSeconds",
+        "declaredHostNodeVersion",
+        "dependencyInstallScriptsAllowed",
+        "embeddedOrProductOrDistributionAcceptance",
+        "environment",
+        "execution",
+        "explicitAttempt",
+        "finishedUTC",
+        "g4-npm-install-r2-resource-summary.json",
+        "g4-npm-install-r2-resources.jsonl",
+        "g4-npm-install-r2.json",
+        "g4-npm-install-r2.stderr.log",
+        "g4-npm-install-r2.stdout.log",
+        "hostRevision",
+        "hostTree",
+        "initialFreeDiskBytes",
+        "initialMemoryFreePercent",
+        "installedLock",
+        "installedVersions",
+        "nodeSHA256",
+        "npmPackageSHA256",
+        "npmVersion",
+        "operation",
+        "originalGuardSHA256",
+        "originalHostLockSHA256After",
+        "originalLauncherSHA256",
+        "previousFailureRetained",
+        "retryCount",
+        "schema",
+        "sourceFilesAfterUnchanged",
+        "sourceFilesBefore",
+        "sourceManifestSHA256",
+        "startedUTC",
+        "status",
+        "testsExecuted",
+        "totalSeconds"
+      ],
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-results-ff770f81/public/receipts/g4-npm-install-r2-operation.json",
+      "record": {
+        "actualDesktopNode": {
+          "arch": "arm64",
+          "platform": "darwin",
+          "version": "v24.22.1",
+          "versions": {
+            "acorn": "8.18.0",
+            "ada": "4.0.0",
+            "amaro": "1.1.11",
+            "ares": "1.34.9",
+            "brotli": "1.2.0",
+            "cldr": "48.0",
+            "icu": "78.3",
+            "llhttp": "9.4.3",
+            "merve": "1.2.2",
+            "modules": "137",
+            "napi": "10",
+            "nbytes": "0.1.4",
+            "ncrypto": "0.0.1",
+            "nghttp2": "1.70.0",
+            "nghttp3": "",
+            "ngtcp2": "",
+            "node": "24.22.1",
+            "openssl": "3.5.9",
+            "simdjson": "4.6.11",
+            "simdutf": "6.4.0",
+            "sqlite": "3.53.4",
+            "tz": "2026e",
+            "undici": "7.30.1",
+            "unicode": "17.0",
+            "uv": "1.52.1",
+            "uvwasi": "0.0.23",
+            "v8": "13.6.233.17-node.58",
+            "zlib": "1.3.2.1-motley-285e94b",
+            "zstd": "1.5.7"
+          }
+        },
+        "callerCancellationDeadlineSeconds": 200,
+        "command": [
+          "/usr/bin/nice",
+          "-n",
+          "19",
+          "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+          "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+          "--prefix",
+          "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host",
+          "--cache",
+          "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache",
+          "--userconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-user.config",
+          "--globalconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-global.config",
+          "ci",
+          "--ignore-scripts",
+          "--no-audit",
+          "--no-fund",
+          "--fetch-retries=0",
+          "--fetch-timeout=20000",
+          "--maxsockets=2"
+        ],
+        "commandTimeoutSeconds": 180,
+        "declaredHostNodeVersion": "24.5.0",
+        "dependencyInstallScriptsAllowed": false,
+        "embeddedOrProductOrDistributionAcceptance": false,
+        "environment": {
+          "GIT_CONFIG_GLOBAL": "/dev/null",
+          "GIT_CONFIG_NOSYSTEM": "1",
+          "GIT_TERMINAL_PROMPT": "0",
+          "LANG": "en_US.UTF-8",
+          "LC_ALL": "C",
+          "PATH": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PYTHONNOUSERSITE": "1",
+          "TMPDIR": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/tmp"
+        },
+        "execution": {
+          "command": [
+            "/usr/bin/nice",
+            "-n",
+            "19",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+            "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+            "--prefix",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host",
+            "--cache",
+            "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache",
+            "--userconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-user.config",
+            "--globalconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-global.config",
+            "ci",
+            "--ignore-scripts",
+            "--no-audit",
+            "--no-fund",
+            "--fetch-retries=0",
+            "--fetch-timeout=20000",
+            "--maxsockets=2"
+          ],
+          "duration_seconds": 1.999255959,
+          "exit": 0,
+          "finished_at": "2026-12-09T01:07:39.265845+00:00",
+          "owned_pid": 1732,
+          "owned_process_group": 1732,
+          "started_at": "2026-12-09T01:07:37.266647+00:00",
+          "stderr_sha256": "6434752c54edf4732157d825eb86d05044fd12594bd4632bdf0c5b4935b1866e",
+          "stdout_sha256": "cd406957e9b9d840912f3d3af16a28687f07db0503d37b0874c94386ea72d248",
+          "timed_out": false,
+          "timeout_seconds": 180
+        },
+        "explicitAttempt": 2,
+        "finishedUTC": "2026-12-09T01:07:39.394420+00:00",
+        "g4-npm-install-r2-resource-summary.json": {
+          "bytes": 790,
+          "sha256": "46417a7f7650d31a821290b9d39d1060e309956500dfc831088fbe957a38bc6f"
+        },
+        "g4-npm-install-r2-resources.jsonl": {
+          "bytes": 1329,
+          "sha256": "5a0711923227c593a02ab1fc4ce72fc7a79ae63ec0f6a8a52c63b5e30d411be7"
+        },
+        "g4-npm-install-r2.json": {
+          "bytes": 1256,
+          "sha256": "b977c4258ff8ec80c0572693ef0551c3c6db4805dce32e3d446dd038b6d56e28"
+        },
+        "g4-npm-install-r2.stderr.log": {
+          "bytes": 545,
+          "sha256": "6434752c54edf4732157d825eb86d05044fd12594bd4632bdf0c5b4935b1866e"
+        },
+        "g4-npm-install-r2.stdout.log": {
+          "bytes": 26,
+          "sha256": "cd406957e9b9d840912f3d3af16a28687f07db0503d37b0874c94386ea72d248"
+        },
+        "hostRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+        "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+        "initialFreeDiskBytes": 15588356096,
+        "initialMemoryFreePercent": 71,
+        "installedLock": {
+          "bytes": 74364,
+          "packageRows": 166,
+          "sha256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2"
+        },
+        "installedVersions": {
+          "@types/node": "24.5.2",
+          "typescript": "6.0.3"
+        },
+        "nodeSHA256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329",
+        "npmPackageSHA256": "f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6",
+        "npmVersion": "11.19.1",
+        "operation": "ORIGINAL_NPM_LOCKED_DEPENDENCY_STAGING",
+        "originalGuardSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+        "originalHostLockSHA256After": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+        "originalLauncherSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+        "previousFailureRetained": true,
+        "retryCount": 0,
+        "schema": 1,
+        "sourceFilesAfterUnchanged": 162,
+        "sourceFilesBefore": 162,
+        "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0",
+        "startedUTC": "2026-12-09T01:07:37.154747+00:00",
+        "status": "ORIGINAL_NPM_LOCKED_STAGING_PASS",
+        "testsExecuted": 0,
+        "totalSeconds": 3.535343208
+      },
+      "sha256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095"
+    },
+    "sourceManifest": {
+      "bytes": 71780,
+      "fileCount": 162,
+      "keys": [
+        "computedHostTree",
+        "directoryTopologyDerivedFromExactGitTree",
+        "fileCount",
+        "files",
+        "gitModeCounts",
+        "helperRevision",
+        "hostPrefix",
+        "hostRevision",
+        "hostTree",
+        "noGitCheckoutOrFetch",
+        "schema",
+        "sourceCommitObjects",
+        "status",
+        "symlinks",
+        "totalSourceBytes"
+      ],
+      "metadata": {
+        "computedHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+        "directoryTopologyDerivedFromExactGitTree": true,
+        "fileCount": 162,
+        "gitModeCounts": {
+          "100644": 162
+        },
+        "helperRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+        "hostPrefix": "AI_HLY/Downstream/RuntimeCore/Node/Host",
+        "hostRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+        "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+        "noGitCheckoutOrFetch": true,
+        "schema": 1,
+        "sourceCommitObjects": [
+          {
+            "bytes": 289,
+            "gitCommit": "7b71827eaf285d8550cf5459d013105256fe314c",
+            "role": "maintained-host",
+            "sha256": "e3a4f8d765fba3212bded9163e20ec68c66fbc81dbb8b8d87b20566849e8445f"
+          },
+          {
+            "bytes": 290,
+            "gitCommit": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+            "role": "original-poc-helpers",
+            "sha256": "d8ae4f0a866a4dbb0278a2a214e6e0209b82b53d23a59fd6c9bca08c43bb1a2d"
+          }
+        ],
+        "status": "SOURCE_STAGED_ONLY",
+        "symlinks": 0,
+        "totalSourceBytes": 1233858
+      },
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-results-ff770f81/public/receipts/source-manifest.json",
+      "selectedRows": [
+        {
+          "bytes": 1726,
+          "gitID": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+          "gitMode": "100644",
+          "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc",
+          "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs",
+          "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+          "stagedPath": "Host/Tests/cli-entry-resolution.test.mjs"
+        },
+        {
+          "bytes": 23830,
+          "gitID": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+          "gitMode": "100644",
+          "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa",
+          "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs",
+          "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+          "stagedPath": "Host/Tests/execution-jobs.test.mjs"
+        },
+        {
+          "bytes": 772,
+          "gitID": "c73d0dfce3b4ab48c697e4b73104a66cb268fcad",
+          "gitMode": "100644",
+          "sha256": "f1443f786a3fe2e80c735c819242c311399f666cbaf80c6d89813e2903e5a833",
+          "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/cli-preload.mjs",
+          "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+          "stagedPath": "Host/cli-preload.mjs"
+        },
+        {
+          "bytes": 74848,
+          "gitID": "ccea3044b5412094f6305cd1cb93e18116cc3224",
+          "gitMode": "100644",
+          "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+          "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-lock.json",
+          "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+          "stagedPath": "Host/package-lock.json"
+        },
+        {
+          "bytes": 816,
+          "gitID": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+          "gitMode": "100644",
+          "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968",
+          "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+          "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+          "stagedPath": "Host/package.json"
+        },
+        {
+          "bytes": 11363,
+          "gitID": "9370601ea228d348f9747b0885f2dacf42c81753",
+          "gitMode": "100644",
+          "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+          "sourcePath": "Scripts/Runtime/linux-poc/candidate_identity.py",
+          "sourceRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+          "stagedPath": "original-poc/candidate_identity.py"
+        },
+        {
+          "bytes": 18624,
+          "gitID": "51654ca6be91b49cef0c08d6fc41ddcd87bfbbb4",
+          "gitMode": "100644",
+          "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+          "sourcePath": "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+          "sourceRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+          "stagedPath": "original-poc/rehearsal_driver.py"
+        },
+        {
+          "bytes": 25105,
+          "gitID": "37d6f4e1097c59ea011360221f9071fbf0e91eca",
+          "gitMode": "100644",
+          "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+          "sourcePath": "Scripts/Runtime/linux-poc/run_poc.py",
+          "sourceRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+          "stagedPath": "original-poc/run_poc.py"
+        },
+        {
+          "bytes": 35819,
+          "gitID": "c2bbc9a105ffe46acb69db9e0265b761e08393b9",
+          "gitMode": "100644",
+          "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+          "sourcePath": "Scripts/Runtime/linux-poc/vmm_driver.py",
+          "sourceRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+          "stagedPath": "original-poc/vmm_driver.py"
+        }
+      ],
+      "sha256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0"
+    }
+  },
+  "scope": "Existing retained metadata only. No current source, binary or dependency payload is rehashed; no original audit is repeated."
+}

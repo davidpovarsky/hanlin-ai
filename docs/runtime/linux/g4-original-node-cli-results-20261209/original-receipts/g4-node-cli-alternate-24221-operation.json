@@ -1,0 +1,141 @@
+{
+  "actualDesktopNodeVersion": "24.22.1",
+  "automaticRetry": false,
+  "callerCancellationDeadlineSeconds": 200,
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "--test-name-pattern=^(actual CLI Worker resolves extensionless scripts and directory mains using Node resolution|actual CommonJS CLI main preserves argv, cwd, environment, binary stdin and late stdout|CLI cancellation stops the actual main and retains partial output; launch environment is frozen)$",
+    "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/cli-entry-resolution.test.mjs",
+    "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs"
+  ],
+  "currentQualifiedHostRevision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "declared2450Acceptance": false,
+  "declaredHostNodeVersion": "24.5.0",
+  "embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance": false,
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HOME": "/Users/m1/builds/hanlin-linux-g4-node-cli-ff770f81-r1/home",
+    "LANG": "en_US.UTF-8",
+    "LC_ALL": "C",
+    "NPM_CONFIG_CACHE": "/Users/m1/builds/hanlin-linux-g4-node-cli-ff770f81-r1/npm-cache",
+    "NPM_CONFIG_GLOBALCONFIG": "/Users/m1/builds/hanlin-linux-g4-node-cli-ff770f81-r1/home/npm-global.config",
+    "NPM_CONFIG_USERCONFIG": "/Users/m1/builds/hanlin-linux-g4-node-cli-ff770f81-r1/home/npm-user.config",
+    "PATH": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-g4-node-cli-ff770f81-r1/tmp"
+  },
+  "execution": {
+    "command": [
+      "/usr/bin/nice",
+      "-n",
+      "19",
+      "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+      "--test",
+      "--test-concurrency=1",
+      "--test-reporter=tap",
+      "--test-name-pattern=^(actual CLI Worker resolves extensionless scripts and directory mains using Node resolution|actual CommonJS CLI main preserves argv, cwd, environment, binary stdin and late stdout|CLI cancellation stops the actual main and retains partial output; launch environment is frozen)$",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/cli-entry-resolution.test.mjs",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs"
+    ],
+    "duration_seconds": 1.371187333,
+    "exit": 0,
+    "finished_at": "2026-12-09T02:02:22.992510+00:00",
+    "owned_pid": 21875,
+    "owned_process_group": 21875,
+    "started_at": "2026-12-09T02:02:21.621362+00:00",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "10ea7256c0ddbcbd87b7eebad352573e276e449724300dc9f31946ddfb546d97",
+    "timed_out": false,
+    "timeout_seconds": 180
+  },
+  "explicitAlternateDesktopVersionScope": true,
+  "finishedUTC": "2026-12-09T02:02:23.100808+00:00",
+  "freshOwnedWorkDirectory": "/Users/m1/builds/hanlin-linux-g4-node-cli-ff770f81-r1",
+  "g4-node-cli-alternate-24221-resource-summary.json": {
+    "bytes": 1409,
+    "sha256": "a0c033b15929e0ccd6f312c6f0ff19628ebd73b484badbc5527e7951bdd1496a"
+  },
+  "g4-node-cli-alternate-24221-resources.jsonl": {
+    "bytes": 1617,
+    "sha256": "2e60274cad244f2c5bb6e45073a788999d288c3139f7f5aba636b24ab5aef6ce"
+  },
+  "g4-node-cli-alternate-24221.json": {
+    "bytes": 1181,
+    "sha256": "56759bb7fbaaa6a285f42cc4519d3eee1244a93c0c7bbd17ef0cab716973be06"
+  },
+  "g4-node-cli-alternate-24221.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "g4-node-cli-alternate-24221.stdout.log": {
+    "bytes": 877,
+    "sha256": "10ea7256c0ddbcbd87b7eebad352573e276e449724300dc9f31946ddfb546d97"
+  },
+  "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "initialFreeDiskBytes": 13703237632,
+  "initialMemoryFreePercent": 69,
+  "latestSourceReconciliationSHA256": "f43b0c49869de5a6a2e02bf664639067bc7cef72934618ad2c441375c75f12c7",
+  "materializedHostRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+  "newTestHarness": false,
+  "nodeSHA256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329",
+  "npmInstallOperationSHA256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095",
+  "operation": "ORIGINAL_NODE_HOST_CLI_ALTERNATE_DESKTOP_VERSION_FIXTURE",
+  "performanceComparisonAcceptance": false,
+  "profile": {
+    "expectedPass": 3,
+    "files": [
+      {
+        "path": "Tests/cli-entry-resolution.test.mjs",
+        "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc"
+      },
+      {
+        "path": "Tests/execution-jobs.test.mjs",
+        "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+      }
+    ],
+    "mcpEvidence": false,
+    "names": [
+      "actual CLI Worker resolves extensionless scripts and directory mains using Node resolution",
+      "actual CommonJS CLI main preserves argv, cwd, environment, binary stdin and late stdout",
+      "CLI cancellation stops the actual main and retains partial output; launch environment is frozen"
+    ],
+    "otherAppleQualification": "Attributed completed one-device qualification, saved closure in progress; no overlap with CLI source or owned work.",
+    "ownerCaptureUTC": "2026-12-09T02:00:20.553565+00:00",
+    "ownerPublicSHA256": "8907553c8c56224112d967b05f5d975e8dbf8a87db4c28963a9a639cdbfc1159",
+    "pattern": "^(actual CLI Worker resolves extensionless scripts and directory mains using Node resolution|actual CommonJS CLI main preserves argv, cwd, environment, binary stdin and late stdout|CLI cancellation stops the actual main and retains partial output; launch environment is frozen)$",
+    "sourceRefsCaptureUTC": "2026-12-09T02:00:23.898034+00:00",
+    "sourceRefsSHA256": "1be9cfb085bcf5f1b130e6a343f50579a77c81b816661cf41eefadd58ebc492a",
+    "sourceReviewBytes": 15205,
+    "sourceReviewPath": "/Users/m1/builds/hanlin-linux-g4-cli-alternate-qualification-ff770f81/closed/g4-node-helper-gap-and-alternate-cli-qualification.json",
+    "sourceReviewSHA256": "a6364edd6132adb6bdbdc39d68626c85baa0cb744962ff4d083d549249d8d0a9",
+    "stem": "g4-node-cli-alternate-24221"
+  },
+  "reusedReadOnlyStaging": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1",
+  "schema": 1,
+  "sourceFilesAfterUnchanged": 162,
+  "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0",
+  "sourceReviewSHA256": "a6364edd6132adb6bdbdc39d68626c85baa0cb744962ff4d083d549249d8d0a9",
+  "sourceTestsModified": false,
+  "startedUTC": "2026-12-09T02:02:21.506499+00:00",
+  "status": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+  "tapSummary": {
+    "cancelled": 0,
+    "fail": 0,
+    "pass": 3,
+    "skipped": 0,
+    "suites": 0,
+    "tests": 3,
+    "todo": 0
+  },
+  "timeoutSeconds": 180,
+  "totalSeconds": 1.599858208
+}
