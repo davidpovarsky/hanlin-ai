@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_CHECKS_PASS",
+  "scope": "Byte-exact reversal and changed-path inventory, not Swift compilation or test execution.",
+  "brokerReverseExact": true,
+  "wholeOriginalTestSourcePreserved": true,
+  "oldMethods": 8,
+  "oldExpandedCases": 13,
+  "newMethods": 1,
+  "newExpandedCases": 6,
+  "candidateTotalMethods": 9,
+  "candidateTotalExpandedCases": 19,
+  "allSwiftStatuses": "NOT_RUN",
+  "diffCheckExit": 0,
+  "productChangedPaths": [
+    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+    "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift"
+  ],
+  "rows": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/miniapp-broker-audit-privacy-source01/PRODUCT.patch",
+      "bytes": 4151,
+      "sha256": "d84a4043d9da844b5909f4d00eda8b5bfb16bf7947fc98e01be369417f159704"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/miniapp-broker-audit-privacy-source01/source/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "bytes": 9602,
+      "sha256": "550842130dd38bb609e6fbbae212afa6bcac53dc8083626c88cbb7d24b792281"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/miniapp-broker-audit-privacy-source01/source/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "bytes": 11907,
+      "sha256": "d0710fc0b121140c484c22f78dfdebce5e731b3af221fc96d9f09d32962d053f"
+    }
+  ]
+}

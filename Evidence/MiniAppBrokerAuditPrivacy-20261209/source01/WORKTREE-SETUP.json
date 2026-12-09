@@ -1,0 +1,25 @@
+{
+  "schema": "OWNED-SPARSE-WORKTREE01",
+  "base": "3a57178d0739a852b12180ebcb6bd41bfa653d6b",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-miniapp-broker-audit-privacy-3be487f3",
+  "branch": "hanlin/miniapp-broker-audit-privacy-20261209-3be487f3",
+  "initialFailure": "--no-checkout left the new index uninitialized; exact observed empty index and no working files preserved.",
+  "resolution": "Initialized only the new owned index/working paths with original git read-tree -mu HEAD and preexisting sparse selection.",
+  "commandExit": 0,
+  "stderr": "",
+  "clean": true,
+  "sources": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "bytes": 9597,
+      "sha256": "8accb3b52b709278286efd50c1b21de363d0968ec76cefb289cbc210eae7d004"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "bytes": 9583,
+      "sha256": "9afd8e86f1754df5b4222e6f3ac2ff4b28126112f920da9a404c1f5d931cf1f4"
+    }
+  ],
+  "productEdits": false,
+  "nativeActions": false
+}

@@ -1,12 +1,9 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "7b71827eaf285d8550cf5459d013105256fe314c",
+  "sourceCommit": "9cc53b984dab9f1960d3a17885eb74a18087ad07",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
   "uncommittedSourcePaths": [
-    "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
-    "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
-    "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
-    "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift"
+    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift"
   ],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
   "sdkAuthority": "source-inventory.json",
@@ -233,7 +230,7 @@
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
-      "sha256": "8accb3b52b709278286efd50c1b21de363d0968ec76cefb289cbc210eae7d004"
+      "sha256": "550842130dd38bb609e6fbbae212afa6bcac53dc8083626c88cbb7d24b792281"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift",
@@ -974,7 +971,7 @@
       "file": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
       "line": 164,
       "anchor": "public func request(",
-      "sha256": "8accb3b52b709278286efd50c1b21de363d0968ec76cefb289cbc210eae7d004"
+      "sha256": "550842130dd38bb609e6fbbae212afa6bcac53dc8083626c88cbb7d24b792281"
     },
     "nativeBridge": {
       "file": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/HanlinNativeServicesBridge.h",
