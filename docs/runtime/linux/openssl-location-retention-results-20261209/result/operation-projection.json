@@ -1,0 +1,59 @@
+{
+  "cleanupScope": "Saved original leader exit and one later numeric PID absence; no arbitrary descendant-clearance assertion.",
+  "outer": {
+    "actions": [],
+    "collectorSHA256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d",
+    "elapsedSeconds": 0.7366887919999999,
+    "exitCode": 1,
+    "expectedCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+    "finishedUTC": "2026-12-09T12:14:21.199370+00:00",
+    "killGraceSeconds": 5,
+    "outerProcessDeadlineSeconds": 600,
+    "ownedLeaderExited": true,
+    "planSHA256": "1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1",
+    "planUnchangedAfter": true,
+    "retryCount": 0,
+    "rootReviewSHA256": "ad7468f103a2466f294a08200090ad3254dfa6ccc16ca84ab7672fc7f7d4d2e0",
+    "sourceUnchangedAfter": true,
+    "startedUTC": "2026-12-09T12:14:20.462591+00:00",
+    "stderrIdentity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdoutIdentity": {
+      "bytes": 4942,
+      "sha256": "244cba951774c346c3f39dcdc6a87ab4548bd040f969babbd30819a7a4e0bc09"
+    },
+    "terminationGraceSeconds": 10,
+    "unit": "UNIT7_OPENSSL_LOCATION_RETENTION_SOURCE"
+  },
+  "rootCloseout": {
+    "anyRetryOrFollowAuthorized": false,
+    "archiveBodiesOpenedByCloseout": false,
+    "closedUTC": "2026-12-09T12:15:57.186342+00:00",
+    "fullDescendantClearanceClaimed": false,
+    "httpStatus": 302,
+    "originalFailure": {
+      "message": "HTTP status refused without retry: 302",
+      "type": "Refusal"
+    },
+    "originalLeaderExited": true,
+    "originalSourceAndPlanUnchanged": true,
+    "originalStatus": "FAILED",
+    "requestCount": 1,
+    "rootLeaderAbsenceObservationCount": 1,
+    "rootObservedLeaderAbsent": true,
+    "rootSignals": 0,
+    "status": "ORIGINAL_FAILED_OPERATION_CLOSED_WITH_PRIVATE_LOCATION_EVIDENCE"
+  },
+  "terminal": {
+    "duration_s": 0.88,
+    "exit_code": 1,
+    "finished_at": "2026-12-09T12:14:21.216395+00:00",
+    "output_truncated": false,
+    "retrievalOK": true,
+    "started_at": "2026-12-09T12:14:20.331873+00:00",
+    "status": "failed",
+    "timeout_s": 660
+  }
+}

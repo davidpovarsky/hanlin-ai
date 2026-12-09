@@ -1,0 +1,41 @@
+{
+  "canonicalAcceptedCommit": "355e0d76cfa6c0fe8cd0b3517992d8be6f94e99f",
+  "capturedPlanAndReferenceBindingsExactlyMatchRootAcceptedGit": true,
+  "originalSourceCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+  "originalSourceOrControlsAuditRepeated": false,
+  "records": [
+    {
+      "bytes": 14776,
+      "gitBlobID": "d6b7b13d5b69b8f9f2578b3e589def0203d56a66",
+      "gitCommit": "355e0d76cfa6c0fe8cd0b3517992d8be6f94e99f",
+      "path": "docs/runtime/linux/openssl-location-retention-source-20261209/root-intake.json",
+      "sha256": "1976ce550fd4c135beb4324e24e43533d758c30e23b6fcfc83e3599e934849d8",
+      "sourceRecord": "canonical/root-source-intake.json"
+    },
+    {
+      "bytes": 11947,
+      "gitBlobID": "fc6d06f921fdd2303e31f033a925264c52924b74",
+      "gitCommit": "355e0d76cfa6c0fe8cd0b3517992d8be6f94e99f",
+      "path": "docs/runtime/linux/openssl-location-retention-source-20261209/plan.json",
+      "sha256": "1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1",
+      "sourceRecord": "canonical/source-plan.json"
+    },
+    {
+      "bytes": 2706,
+      "gitBlobID": "3a12c3c536ef8d513d5ad76a217ea8f3131841fc",
+      "gitCommit": "355e0d76cfa6c0fe8cd0b3517992d8be6f94e99f",
+      "path": "docs/runtime/linux/openssl-location-retention-source-20261209/reference-bindings.json",
+      "sha256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614",
+      "sourceRecord": "canonical/source-reference-bindings.json"
+    },
+    {
+      "bytes": 10890,
+      "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+      "gitCommit": "355e0d76cfa6c0fe8cd0b3517992d8be6f94e99f",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+      "sourceRecord": "canonical/current237-authority.json"
+    }
+  ],
+  "schema": 1
+}
