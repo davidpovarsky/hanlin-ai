@@ -1,0 +1,12 @@
+{
+  "priorDiagnosticSHA256": "2a39a93fd5e1d426d69ae7f5a555f62054c21bb65bc917650701135bbd7c63a0",
+  "exactObservedCause": "Original PBX uses an inline /* HanlinChatUI */ comment between AC1800000000000000000004 and =, and one-line semicolon-delimited scalar fields. The prior speculative description of unquoted identifiers was imprecise.",
+  "correctedReviewerExtraction": "Accept the observed optional object comment; strip comments only within the small selected object fields and match inline scalar fields.",
+  "priorCandidateOrOriginalExecution": false,
+  "sourceChanges": 0,
+  "testsReplayed": 0,
+  "completedBeforeDiagnostic": [
+    "AUTHOR-MANIFEST-CHECKS.json",
+    "CURRENT-INPUT-CHECKS.json"
+  ]
+}

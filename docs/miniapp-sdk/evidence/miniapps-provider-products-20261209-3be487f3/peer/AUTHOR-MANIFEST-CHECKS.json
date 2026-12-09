@@ -1,0 +1,979 @@
+{
+  "authorRoot": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/immutable01",
+  "manifestSHA256": "f16a205dfa73f43eb1c2f7452382731c9f5f368da85316d58d6d121003761a77",
+  "payloads": 61,
+  "payloadBytes": 3994440,
+  "membershipExact": true,
+  "rows": [
+    {
+      "path": "Diagnostics/FREEZE-CONNECTOR-ERROR.json",
+      "bytes": 1881,
+      "sha256": "690c514bf27fa31505b60e8a929c8af6f7907643f1be5d8999c2afe8956e05fb",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Diagnostics/WORKTREE-SETUP-FAILURES.json",
+      "bytes": 7442,
+      "sha256": "c3f04be87e17054c9ea0cbf80cf03ef4360d61ededdb4d436e7b77a154ca64c4",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Diagnostics/WORKTREE-SETUP-source01.py",
+      "bytes": 3332,
+      "sha256": "118b762ffa736dfb46055f3c3e595ea6e71f04ca22ea6d032334a8be7b2ffc67",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Diagnostics/WORKTREE-SETUP-source02.py",
+      "bytes": 3322,
+      "sha256": "1e60461a25d9bc1193e8ba23899b3c778cc6de2067a5b5643a5ecc1b5733cfc1",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "FINAL-CUSTODY.json",
+      "bytes": 4412,
+      "sha256": "f44089fa142472dc74aac1ba80e03f4faa8740e578a7ded0942f6613336f45b0",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "GUIDANCE-READ.json",
+      "bytes": 77403,
+      "sha256": "c592161340ad47f5d31ab448f59ba66cc3618417f7001c07f97b352297f455e4",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "OWNERSHIP-AND-RESOURCE-COMMIT.json",
+      "bytes": 1492,
+      "sha256": "097e14138706eeedf4c80f061d14fb9961c791674497b057f29c69930345fa15",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 2490,
+      "sha256": "c1b3d86407396e15d3732f4479029d4efa29d2dcc356d890d0588a4d8ba28664",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "PREPARATION-READ.json",
+      "bytes": 67112,
+      "sha256": "4a2a29e660193c0f010ba0364bc1f3457499e7c2250f12c1de441f0c85522716",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 621,
+      "sha256": "221c78ea5871e8d21a6641af9442b317e663165d3f521e2213730fa9e3a56cd5",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 2969,
+      "sha256": "2fa66f73fed7b12505813f894e1d45693ed6401160a072c81eafaafc9ed78dbd",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "SETUP-PREFLIGHT.json",
+      "bytes": 14522,
+      "sha256": "38e44fa64b5bd71065bdccd190f39d50557eb8824dbac4690cffb450bcb8c0fb",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 6059,
+      "sha256": "e0cc8c6d472027f74b4437996e6955bcdc8897ab9a84a71922c6b454cac5cb32",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "SOURCE-COPY-MAP.json",
+      "bytes": 21918,
+      "sha256": "2017fcd0844f45b53cc689b0e9ad4deb8eecfd9d29771acb6d0f9182c3248968",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "SOURCE-EDIT.json",
+      "bytes": 932,
+      "sha256": "77410314319697f790378cf8b0a2c079cc9ee9cc586030a92c38862df57dea76",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "TEST-INPUT-VECTOR-ACTUAL.json",
+      "bytes": 7729,
+      "sha256": "24fbfd5838b8567100f07a6b9e515a390fe20971ca4f08e77a0f23b26d6616c8",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "TEST-INPUT-VECTOR.json",
+      "bytes": 6194,
+      "sha256": "23691c80b3e588438ea6269c5ae8e83936acd6684b5112cb3eb9083e29cf2da3",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "TEST-LEDGER.json",
+      "bytes": 2662,
+      "sha256": "ef45282bf66931990b5d10a502a7dfbe008755b82732a02dfc02e962562e1604",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "WORKTREE-SETUP-PROGRESS.json",
+      "bytes": 3012019,
+      "sha256": "3063dc97e390f9f8c1b73849e871131bac665036ba4bbcacf66a30423c4e1aa8",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "WORKTREE-SETUP.json",
+      "bytes": 7726,
+      "sha256": "c7953799759e147701bdee3c7c4452657d7245ae71526af45e12ab794d8c803a",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "baseline01/FAILED.json",
+      "bytes": 345,
+      "sha256": "c00b70ce941128946300a84b816fee35c5a4b4b9d25eb9dcd55545f078ddbc15",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "baseline01/GCP-TERMINAL.json",
+      "bytes": 552,
+      "sha256": "1657fd222d089b40ffc2bf78bacbd2123e51e5f36a1fd9dfbbd1388272302b03",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "baseline01/POSTRUN-CUSTODY.json",
+      "bytes": 4460,
+      "sha256": "17833f08362267298866a0ceb17ffaf35458edc5c15c73901d245e65c4fbd4bc",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "baseline01/PRE.json",
+      "bytes": 6817,
+      "sha256": "94a553f56a367830f4c880d48d31322f109ebbdcbf845f422008632797e9834a",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "baseline01/RUN.py",
+      "bytes": 6752,
+      "sha256": "4002156666527dcc814e7b7a4dc093d87ed0301e8e86971fb66ecde9cdbe6f8c",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "baseline01/project-graph-selectors.json",
+      "bytes": 2927,
+      "sha256": "0cf4aa0745e8ede5d2788f3cbd85102f56173dbfd930d3295e3dfd925c7da944",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "baseline01/project-graph-selectors.stderr",
+      "bytes": 2045,
+      "sha256": "efc321889ef59a6e24ad95730d8923472ae03b0e2be508eb3cb6d37a8aa18c15",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "baseline01/project-graph-selectors.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "candidate-source01/Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+      "bytes": 21837,
+      "sha256": "eaeacb1d3c3f100da1c212a21a7e3214c81037f47f545d0d02f5465299baff57",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "candidate01/GCP-TERMINAL.json",
+      "bytes": 781,
+      "sha256": "991e05d163a358985f78dfa698bf4d457418b59baf7469eadf3f46e879d60367",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "candidate01/POSTRUN-CUSTODY.json",
+      "bytes": 4534,
+      "sha256": "15e66f06afeabb9975dc049c6be0b9d3ff74918d7483c691d8bc43d6adf92d61",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "candidate01/PRE.json",
+      "bytes": 6818,
+      "sha256": "5ebeedbcca39f949046f85ea8b598224dc16ec75d32f6358cdb674fd106acea4",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "candidate01/RUN.py",
+      "bytes": 6752,
+      "sha256": "4002156666527dcc814e7b7a4dc093d87ed0301e8e86971fb66ecde9cdbe6f8c",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "candidate01/SUMMARY.json",
+      "bytes": 663,
+      "sha256": "a33dc4c92c0a51e5f7556d39fde0ce57f464cd30812e5713b8625c96addaba38",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "candidate01/project-graph-selectors.json",
+      "bytes": 1163,
+      "sha256": "d0f403c842ff55ea4d754f76f5b31f5322937e09844ed0ad0884498001a60a7d",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "candidate01/project-graph-selectors.stderr",
+      "bytes": 318,
+      "sha256": "1897088b51c4c493e39a5125a6ccbd56cb0126d3e967cbcc8fef965ba9a100a4",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "candidate01/project-graph-selectors.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "coordination/TASKWORKSPACE-OWNER-REPLIES.json",
+      "bytes": 4143,
+      "sha256": "849d7581a455f776661476122cb5695388b7ae78f6224acbd5dee00d568fc6e8",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "dispatch/baseline01.py",
+      "bytes": 400,
+      "sha256": "f6321ca16db51f1cd839e0c78571c0e3c42447eb94c0222172bca56ac747394c",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "dispatch/candidate01.py",
+      "bytes": 401,
+      "sha256": "7757d476c6f5b7c7415f60dbbe6b39e9dac9021441de8fed754a2cd7734b591b",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "driver-source01/DRIVER.patch",
+      "bytes": 8749,
+      "sha256": "a2a48aa6a95ec1e3e952c00f8f38c9889e7013817e4fe96ae91436a3ffd83cb3",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "driver-source01/MANIFEST.json",
+      "bytes": 776,
+      "sha256": "5df56b6bb076a73d3d8346c301a5908ee5901e7659bcb5e92a809ac0264bb4fe",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "driver-source01/REVERSE-OPERATIONS.json",
+      "bytes": 10071,
+      "sha256": "1027bcb394b77532527163fd76cdbf40627b18d59b5bc1ac38c579ce7aa3cb13",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "driver-source01/RUN.py",
+      "bytes": 6752,
+      "sha256": "4002156666527dcc814e7b7a4dc093d87ed0301e8e86971fb66ecde9cdbe6f8c",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "driver-source01/SOURCE-CHECKS.json",
+      "bytes": 780,
+      "sha256": "603558022d50aa2d30703498852f23cc45001462c6d5ae5bdaea3ba4ba5d5a80",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "original/AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 341932,
+      "sha256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "original/HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "bytes": 16160,
+      "sha256": "d3a80f8e6634cbb581b3a701cedf297ffc27f6a6e83f277c790340c586c34a57",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "original/Package.swift",
+      "bytes": 105829,
+      "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "original/Scripts/CI/IntegrationValidation/extract_target.py",
+      "bytes": 5770,
+      "sha256": "5842d5b3004d266bd40607cfe4bd44a9a076908efae42534d385554b6eddecf3",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "original/Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+      "bytes": 21751,
+      "sha256": "fd4e1ce0cc84c6d575c9e44c803f0ed531a27180e9202577128698c647fdb3d4",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "original/Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "original/Scripts/CI/IntegrationValidation/run.sh",
+      "bytes": 6741,
+      "sha256": "3dce68c613e3dd0e9b89059148d40c77e903a06b338f44bd7dcc3b26cfd82481",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "original/Scripts/CI/IntegrationValidation/run_provider.sh",
+      "bytes": 10655,
+      "sha256": "0791f0359d57cabd6ac93a3c40699e953c0e7578e93a39a3125973619f9d41b4",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "original/Scripts/CI/IntegrationValidation/test_project_graph.py",
+      "bytes": 16147,
+      "sha256": "fa83591696980221556f0ae86575f756a8848127752ece28e6a050d4137d5182",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "original/Scripts/CI/IntegrationValidation/validate.py",
+      "bytes": 4902,
+      "sha256": "6201e920a34caee08eb90f1e7646857020debfb7688d93765c8f5d3f6a40f0e7",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "original/Scripts/CI/IntegrationValidation/verify_results.py",
+      "bytes": 2258,
+      "sha256": "db7b48737b06cd1b5857bf41f7705cc0a89262968e45e3d317576cc9e9f1a28e",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "original/Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4427,
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "original/Scripts/ProductSplit/verify_targets.py",
+      "bytes": 15726,
+      "sha256": "8aeb6df89e6a161718740e4df2b3c04e43c0361ae5c6bdfb870440785f599a99",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "original/Scripts/SDK/miniapps_shortcuts.json",
+      "bytes": 447,
+      "sha256": "59460017c89db899898aec4fd58bd2e155cd54c41cf6634c3c2e12ad6edab300",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "original/Scripts/SDK/update_project.py",
+      "bytes": 57398,
+      "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "original-driver/RUN.py",
+      "bytes": 5710,
+      "sha256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+      "mode": 420,
+      "verified": true
+    }
+  ],
+  "originCount": 60,
+  "originRows": [
+    {
+      "path": "Diagnostics/FREEZE-CONNECTOR-ERROR.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/Diagnostics/FREEZE-CONNECTOR-ERROR.json",
+      "bytes": 1881,
+      "sha256": "690c514bf27fa31505b60e8a929c8af6f7907643f1be5d8999c2afe8956e05fb",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "Diagnostics/WORKTREE-SETUP-FAILURES.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/Diagnostics/WORKTREE-SETUP-FAILURES.json",
+      "bytes": 7442,
+      "sha256": "c3f04be87e17054c9ea0cbf80cf03ef4360d61ededdb4d436e7b77a154ca64c4",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "Diagnostics/WORKTREE-SETUP-source01.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/Diagnostics/WORKTREE-SETUP-source01.py",
+      "bytes": 3332,
+      "sha256": "118b762ffa736dfb46055f3c3e595ea6e71f04ca22ea6d032334a8be7b2ffc67",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "Diagnostics/WORKTREE-SETUP-source02.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/Diagnostics/WORKTREE-SETUP-source02.py",
+      "bytes": 3322,
+      "sha256": "1e60461a25d9bc1193e8ba23899b3c778cc6de2067a5b5643a5ecc1b5733cfc1",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "FINAL-CUSTODY.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/FINAL-CUSTODY.json",
+      "bytes": 4412,
+      "sha256": "f44089fa142472dc74aac1ba80e03f4faa8740e578a7ded0942f6613336f45b0",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "GUIDANCE-READ.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/GUIDANCE-READ.json",
+      "bytes": 77403,
+      "sha256": "c592161340ad47f5d31ab448f59ba66cc3618417f7001c07f97b352297f455e4",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "OWNERSHIP-AND-RESOURCE-COMMIT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/OWNERSHIP-AND-RESOURCE-COMMIT.json",
+      "bytes": 1492,
+      "sha256": "097e14138706eeedf4c80f061d14fb9961c791674497b057f29c69930345fa15",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "PLAN.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/PLAN.json",
+      "bytes": 2490,
+      "sha256": "c1b3d86407396e15d3732f4479029d4efa29d2dcc356d890d0588a4d8ba28664",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "PREPARATION-READ.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/PREPARATION-READ.json",
+      "bytes": 67112,
+      "sha256": "4a2a29e660193c0f010ba0364bc1f3457499e7c2250f12c1de441f0c85522716",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "PRODUCT.patch",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/PRODUCT.patch",
+      "bytes": 621,
+      "sha256": "221c78ea5871e8d21a6641af9442b317e663165d3f521e2213730fa9e3a56cd5",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "README.md",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/README.md",
+      "bytes": 2969,
+      "sha256": "2fa66f73fed7b12505813f894e1d45693ed6401160a072c81eafaafc9ed78dbd",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "SETUP-PREFLIGHT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/SETUP-PREFLIGHT.json",
+      "bytes": 14522,
+      "sha256": "38e44fa64b5bd71065bdccd190f39d50557eb8824dbac4690cffb450bcb8c0fb",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/SOURCE-CHECKS.json",
+      "bytes": 6059,
+      "sha256": "e0cc8c6d472027f74b4437996e6955bcdc8897ab9a84a71922c6b454cac5cb32",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "SOURCE-EDIT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/SOURCE-EDIT.json",
+      "bytes": 932,
+      "sha256": "77410314319697f790378cf8b0a2c079cc9ee9cc586030a92c38862df57dea76",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "TEST-INPUT-VECTOR-ACTUAL.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/TEST-INPUT-VECTOR-ACTUAL.json",
+      "bytes": 7729,
+      "sha256": "24fbfd5838b8567100f07a6b9e515a390fe20971ca4f08e77a0f23b26d6616c8",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "TEST-INPUT-VECTOR.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/TEST-INPUT-VECTOR.json",
+      "bytes": 6194,
+      "sha256": "23691c80b3e588438ea6269c5ae8e83936acd6684b5112cb3eb9083e29cf2da3",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "TEST-LEDGER.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/TEST-LEDGER.json",
+      "bytes": 2662,
+      "sha256": "ef45282bf66931990b5d10a502a7dfbe008755b82732a02dfc02e962562e1604",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "WORKTREE-SETUP-PROGRESS.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/WORKTREE-SETUP-PROGRESS.json",
+      "bytes": 3012019,
+      "sha256": "3063dc97e390f9f8c1b73849e871131bac665036ba4bbcacf66a30423c4e1aa8",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "WORKTREE-SETUP.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/WORKTREE-SETUP.json",
+      "bytes": 7726,
+      "sha256": "c7953799759e147701bdee3c7c4452657d7245ae71526af45e12ab794d8c803a",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "baseline01/FAILED.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/baseline01/FAILED.json",
+      "bytes": 345,
+      "sha256": "c00b70ce941128946300a84b816fee35c5a4b4b9d25eb9dcd55545f078ddbc15",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "baseline01/GCP-TERMINAL.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/baseline01/GCP-TERMINAL.json",
+      "bytes": 552,
+      "sha256": "1657fd222d089b40ffc2bf78bacbd2123e51e5f36a1fd9dfbbd1388272302b03",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "baseline01/POSTRUN-CUSTODY.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/baseline01/POSTRUN-CUSTODY.json",
+      "bytes": 4460,
+      "sha256": "17833f08362267298866a0ceb17ffaf35458edc5c15c73901d245e65c4fbd4bc",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "baseline01/PRE.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/baseline01/PRE.json",
+      "bytes": 6817,
+      "sha256": "94a553f56a367830f4c880d48d31322f109ebbdcbf845f422008632797e9834a",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "baseline01/RUN.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/baseline01/RUN.py",
+      "bytes": 6752,
+      "sha256": "4002156666527dcc814e7b7a4dc093d87ed0301e8e86971fb66ecde9cdbe6f8c",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "baseline01/project-graph-selectors.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/baseline01/project-graph-selectors.json",
+      "bytes": 2927,
+      "sha256": "0cf4aa0745e8ede5d2788f3cbd85102f56173dbfd930d3295e3dfd925c7da944",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "baseline01/project-graph-selectors.stderr",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/baseline01/project-graph-selectors.stderr",
+      "bytes": 2045,
+      "sha256": "efc321889ef59a6e24ad95730d8923472ae03b0e2be508eb3cb6d37a8aa18c15",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "baseline01/project-graph-selectors.stdout",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/baseline01/project-graph-selectors.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "candidate-source01/Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/candidate-source01/Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+      "bytes": 21837,
+      "sha256": "eaeacb1d3c3f100da1c212a21a7e3214c81037f47f545d0d02f5465299baff57",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "candidate01/GCP-TERMINAL.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/candidate01/GCP-TERMINAL.json",
+      "bytes": 781,
+      "sha256": "991e05d163a358985f78dfa698bf4d457418b59baf7469eadf3f46e879d60367",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "candidate01/POSTRUN-CUSTODY.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/candidate01/POSTRUN-CUSTODY.json",
+      "bytes": 4534,
+      "sha256": "15e66f06afeabb9975dc049c6be0b9d3ff74918d7483c691d8bc43d6adf92d61",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "candidate01/PRE.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/candidate01/PRE.json",
+      "bytes": 6818,
+      "sha256": "5ebeedbcca39f949046f85ea8b598224dc16ec75d32f6358cdb674fd106acea4",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "candidate01/RUN.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/candidate01/RUN.py",
+      "bytes": 6752,
+      "sha256": "4002156666527dcc814e7b7a4dc093d87ed0301e8e86971fb66ecde9cdbe6f8c",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "candidate01/SUMMARY.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/candidate01/SUMMARY.json",
+      "bytes": 663,
+      "sha256": "a33dc4c92c0a51e5f7556d39fde0ce57f464cd30812e5713b8625c96addaba38",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "candidate01/project-graph-selectors.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/candidate01/project-graph-selectors.json",
+      "bytes": 1163,
+      "sha256": "d0f403c842ff55ea4d754f76f5b31f5322937e09844ed0ad0884498001a60a7d",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "candidate01/project-graph-selectors.stderr",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/candidate01/project-graph-selectors.stderr",
+      "bytes": 318,
+      "sha256": "1897088b51c4c493e39a5125a6ccbd56cb0126d3e967cbcc8fef965ba9a100a4",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "candidate01/project-graph-selectors.stdout",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/candidate01/project-graph-selectors.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "coordination/TASKWORKSPACE-OWNER-REPLIES.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/coordination/TASKWORKSPACE-OWNER-REPLIES.json",
+      "bytes": 4143,
+      "sha256": "849d7581a455f776661476122cb5695388b7ae78f6224acbd5dee00d568fc6e8",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "dispatch/baseline01.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/dispatch/baseline01.py",
+      "bytes": 400,
+      "sha256": "f6321ca16db51f1cd839e0c78571c0e3c42447eb94c0222172bca56ac747394c",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "dispatch/candidate01.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/dispatch/candidate01.py",
+      "bytes": 401,
+      "sha256": "7757d476c6f5b7c7415f60dbbe6b39e9dac9021441de8fed754a2cd7734b591b",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "driver-source01/DRIVER.patch",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/driver-source01/DRIVER.patch",
+      "bytes": 8749,
+      "sha256": "a2a48aa6a95ec1e3e952c00f8f38c9889e7013817e4fe96ae91436a3ffd83cb3",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "driver-source01/MANIFEST.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/driver-source01/MANIFEST.json",
+      "bytes": 776,
+      "sha256": "5df56b6bb076a73d3d8346c301a5908ee5901e7659bcb5e92a809ac0264bb4fe",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "driver-source01/REVERSE-OPERATIONS.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/driver-source01/REVERSE-OPERATIONS.json",
+      "bytes": 10071,
+      "sha256": "1027bcb394b77532527163fd76cdbf40627b18d59b5bc1ac38c579ce7aa3cb13",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "driver-source01/RUN.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/driver-source01/RUN.py",
+      "bytes": 6752,
+      "sha256": "4002156666527dcc814e7b7a4dc093d87ed0301e8e86971fb66ecde9cdbe6f8c",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "driver-source01/SOURCE-CHECKS.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/driver-source01/SOURCE-CHECKS.json",
+      "bytes": 780,
+      "sha256": "603558022d50aa2d30703498852f23cc45001462c6d5ae5bdaea3ba4ba5d5a80",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "original/AI_HLY.xcodeproj/project.pbxproj",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/original/AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 341932,
+      "sha256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "original/HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/original/HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "bytes": 16160,
+      "sha256": "d3a80f8e6634cbb581b3a701cedf297ffc27f6a6e83f277c790340c586c34a57",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "original/Package.swift",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/original/Package.swift",
+      "bytes": 105829,
+      "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "original/Scripts/CI/IntegrationValidation/extract_target.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/original/Scripts/CI/IntegrationValidation/extract_target.py",
+      "bytes": 5770,
+      "sha256": "5842d5b3004d266bd40607cfe4bd44a9a076908efae42534d385554b6eddecf3",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "original/Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/original/Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+      "bytes": 21751,
+      "sha256": "fd4e1ce0cc84c6d575c9e44c803f0ed531a27180e9202577128698c647fdb3d4",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "original/Scripts/CI/IntegrationValidation/project_graph.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/original/Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "original/Scripts/CI/IntegrationValidation/run.sh",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/original/Scripts/CI/IntegrationValidation/run.sh",
+      "bytes": 6741,
+      "sha256": "3dce68c613e3dd0e9b89059148d40c77e903a06b338f44bd7dcc3b26cfd82481",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "original/Scripts/CI/IntegrationValidation/run_provider.sh",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/original/Scripts/CI/IntegrationValidation/run_provider.sh",
+      "bytes": 10655,
+      "sha256": "0791f0359d57cabd6ac93a3c40699e953c0e7578e93a39a3125973619f9d41b4",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "original/Scripts/CI/IntegrationValidation/test_project_graph.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/original/Scripts/CI/IntegrationValidation/test_project_graph.py",
+      "bytes": 16147,
+      "sha256": "fa83591696980221556f0ae86575f756a8848127752ece28e6a050d4137d5182",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "original/Scripts/CI/IntegrationValidation/validate.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/original/Scripts/CI/IntegrationValidation/validate.py",
+      "bytes": 4902,
+      "sha256": "6201e920a34caee08eb90f1e7646857020debfb7688d93765c8f5d3f6a40f0e7",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "original/Scripts/CI/IntegrationValidation/verify_results.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/original/Scripts/CI/IntegrationValidation/verify_results.py",
+      "bytes": 2258,
+      "sha256": "db7b48737b06cd1b5857bf41f7705cc0a89262968e45e3d317576cc9e9f1a28e",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "original/Scripts/ProductSplit/extension_inventory.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/original/Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4427,
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "original/Scripts/ProductSplit/verify_targets.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/original/Scripts/ProductSplit/verify_targets.py",
+      "bytes": 15726,
+      "sha256": "8aeb6df89e6a161718740e4df2b3c04e43c0361ae5c6bdfb870440785f599a99",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "original/Scripts/SDK/miniapps_shortcuts.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/original/Scripts/SDK/miniapps_shortcuts.json",
+      "bytes": 447,
+      "sha256": "59460017c89db899898aec4fd58bd2e155cd54c41cf6634c3c2e12ad6edab300",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "original/Scripts/SDK/update_project.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/original/Scripts/SDK/update_project.py",
+      "bytes": 57398,
+      "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    },
+    {
+      "path": "original-driver/RUN.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/original-driver/RUN.py",
+      "bytes": 5710,
+      "sha256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+      "mode": 420,
+      "originMode": 420,
+      "bytesExact": true
+    }
+  ]
+}

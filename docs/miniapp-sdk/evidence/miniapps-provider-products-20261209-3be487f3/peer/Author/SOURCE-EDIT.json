@@ -1,0 +1,27 @@
+{
+  "path": "Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+  "baseCommit": "7c2454c971953e31fa08090cbcec19e534f13123",
+  "beforeSHA256": "fd4e1ce0cc84c6d575c9e44c803f0ed531a27180e9202577128698c647fdb3d4",
+  "afterSHA256": "eaeacb1d3c3f100da1c212a21a7e3214c81037f47f545d0d02f5465299baff57",
+  "beforeBytes": 21751,
+  "afterBytes": 21837,
+  "physicalMode": 436,
+  "gitMode": "100644",
+  "sameInode": true,
+  "exactProductsAppended": [
+    "iTorahShortcutsKit",
+    "iTorahShortcutsActions",
+    "HanlinSchemaValidation"
+  ],
+  "prior37OrderUnchanged": true,
+  "allOtherJSONValuesUnchanged": true,
+  "baselineCustodySHA256": "17833f08362267298866a0ceb17ffaf35458edc5c15c73901d245e65c4fbd4bc",
+  "gitDiffSHA256": "221c78ea5871e8d21a6641af9442b317e663165d3f521e2213730fa9e3a56cd5",
+  "gitDiffCheck": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "indexEmpty": true,
+  "candidateTests": "NOT_RUN"
+}

@@ -1,0 +1,538 @@
+{
+  "baseCommit": "7c2454c971953e31fa08090cbcec19e534f13123",
+  "pbxSHA256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+  "target": "F80000000000000000000001",
+  "frameworkPhase": "F8000000000000000000000B",
+  "originalProducts": [
+    "HanlinA2UI",
+    "HanlinAgentActivityCore",
+    "HanlinChatUI",
+    "HanlinExpoNativeAPI",
+    "HanlinExpoRuntime",
+    "HanlinExtensionContracts",
+    "HanlinLocalization",
+    "HanlinMiniAppCore",
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinMiniAppsUI",
+    "HanlinNativeScriptRuntime",
+    "HanlinParityMiniApp",
+    "HanlinPlatformContracts",
+    "HanlinPresentationKit",
+    "HanlinProductSplit",
+    "HanlinScriptCompiler",
+    "HanlinScriptContracts",
+    "HanlinScriptDeviceServices",
+    "HanlinScriptExtensions",
+    "HanlinScriptStore",
+    "HanlinScriptUI",
+    "HanlinScriptingApplicationRuntime",
+    "HanlinScriptingSDK",
+    "HanlinSefariaMiniApp",
+    "HanlinTextStudioMiniApp",
+    "HanlinWikipediaMiniApp",
+    "IOSSystemLite",
+    "SWCompression",
+    "TorahLibraryKit",
+    "ZIPFoundation",
+    "HanlinTranslationUI",
+    "HanlinExpoWidgetsOriginal",
+    "HanlinWidgetUI",
+    "HanlinCameraCaptureUI",
+    "HanlinHostContracts",
+    "HanlinRichUI"
+  ],
+  "candidateProducts": [
+    "HanlinA2UI",
+    "HanlinAgentActivityCore",
+    "HanlinChatUI",
+    "HanlinExpoNativeAPI",
+    "HanlinExpoRuntime",
+    "HanlinExtensionContracts",
+    "HanlinLocalization",
+    "HanlinMiniAppCore",
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinMiniAppsUI",
+    "HanlinNativeScriptRuntime",
+    "HanlinParityMiniApp",
+    "HanlinPlatformContracts",
+    "HanlinPresentationKit",
+    "HanlinProductSplit",
+    "HanlinScriptCompiler",
+    "HanlinScriptContracts",
+    "HanlinScriptDeviceServices",
+    "HanlinScriptExtensions",
+    "HanlinScriptStore",
+    "HanlinScriptUI",
+    "HanlinScriptingApplicationRuntime",
+    "HanlinScriptingSDK",
+    "HanlinSefariaMiniApp",
+    "HanlinTextStudioMiniApp",
+    "HanlinWikipediaMiniApp",
+    "IOSSystemLite",
+    "SWCompression",
+    "TorahLibraryKit",
+    "ZIPFoundation",
+    "HanlinTranslationUI",
+    "HanlinExpoWidgetsOriginal",
+    "HanlinWidgetUI",
+    "HanlinCameraCaptureUI",
+    "HanlinHostContracts",
+    "HanlinRichUI",
+    "iTorahShortcutsKit",
+    "iTorahShortcutsActions",
+    "HanlinSchemaValidation"
+  ],
+  "declaredRows": [
+    {
+      "productID": "AC1800000000000000000004",
+      "name": "HanlinChatUI",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "C0F20F8DB55A21AFC010BCE2",
+      "name": "HanlinMiniAppsBridge",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "26B9238591CBD8BD492D137C",
+      "name": "HanlinMiniAppsPicker",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "F80000000000000000000051",
+      "name": "HanlinPlatformContracts",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "F80000000000000000000052",
+      "name": "HanlinMiniAppCore",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "F80000000000000000000053",
+      "name": "HanlinProductSplit",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "C10000000000000000000027",
+      "name": "HanlinExpoNativeAPI",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "C10000000000000000000026",
+      "name": "HanlinExpoRuntime",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "C10000000000000000000025",
+      "name": "HanlinNativeScriptRuntime",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "F70000000000000000000012",
+      "name": "HanlinParityMiniApp",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "C10000000000000000000018",
+      "name": "HanlinScriptCompiler",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "C10000000000000000000017",
+      "name": "HanlinScriptContracts",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "C10000000000000000000024",
+      "name": "HanlinScriptDeviceServices",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "C10000000000000000000021",
+      "name": "HanlinScriptExtensions",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "C10000000000000000000019",
+      "name": "HanlinScriptStore",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "C10000000000000000000022",
+      "name": "HanlinScriptUI",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "C10000000000000000000023",
+      "name": "HanlinScriptingApplicationRuntime",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "C10000000000000000000020",
+      "name": "HanlinScriptingSDK",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "F70000000000000000000021",
+      "name": "HanlinSefariaMiniApp",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "F70000000000000000000041",
+      "name": "HanlinTextStudioMiniApp",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "F70000000000000000000031",
+      "name": "HanlinWikipediaMiniApp",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "A10000000000000000000014",
+      "name": "IOSSystemLite",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "A10000000000000000000012",
+      "name": "SWCompression",
+      "packageID": "A10000000000000000000041"
+    },
+    {
+      "productID": "D7D5EE472DD58D7F00B89AAD",
+      "name": "ZIPFoundation",
+      "packageID": "D7D5EE462DD58D7F00B89AAD"
+    },
+    {
+      "productID": "AC1900000000000000000003",
+      "name": "HanlinA2UI",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "AC1900000000000000000004",
+      "name": "HanlinLocalization",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "AC1900000000000000000005",
+      "name": "HanlinAgentActivityCore",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "AC1900000000000000000040",
+      "name": "HanlinExtensionContracts",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "AC1900000000000000000045",
+      "name": "HanlinMiniAppsUI",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "AC1800000000000000000002",
+      "name": "HanlinPresentationKit",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "F70000000000000000000051",
+      "name": "TorahLibraryKit",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "AC1900000000000000000043",
+      "name": "HanlinTranslationUI",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "AC1900000000000000000050",
+      "name": "HanlinExpoWidgetsOriginal",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "AC1900000000000000000044",
+      "name": "HanlinWidgetUI",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "AC1900000000000000000062",
+      "name": "HanlinCameraCaptureUI",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "AC1500000000000000000002",
+      "name": "HanlinHostContracts",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "AC1800000000000000000003",
+      "name": "HanlinRichUI",
+      "packageID": "AC1900000000000000000001"
+    },
+    {
+      "productID": "AC1E15CE77C5FBAFFC47AC67",
+      "name": "iTorahShortcutsKit",
+      "packageID": "AC1E55973218BB779E3F09F3"
+    },
+    {
+      "productID": "AC1EF364AE7DD5C87D78E58F",
+      "name": "iTorahShortcutsActions",
+      "packageID": "AC1E55973218BB779E3F09F3"
+    },
+    {
+      "productID": "AC1900000000000000000065",
+      "name": "HanlinSchemaValidation",
+      "packageID": "AC1900000000000000000001"
+    }
+  ],
+  "linkedRows": [
+    {
+      "buildID": "E4321B9DAF591928E3F6E4F1",
+      "productID": "AC1800000000000000000004",
+      "name": "HanlinChatUI"
+    },
+    {
+      "buildID": "AA2EE09EBEA951A8D246ABF6",
+      "productID": "C0F20F8DB55A21AFC010BCE2",
+      "name": "HanlinMiniAppsBridge"
+    },
+    {
+      "buildID": "5C9E09846872D07C4D50662E",
+      "productID": "26B9238591CBD8BD492D137C",
+      "name": "HanlinMiniAppsPicker"
+    },
+    {
+      "buildID": "F800000000000000000000B5",
+      "productID": "F80000000000000000000051",
+      "name": "HanlinPlatformContracts"
+    },
+    {
+      "buildID": "F800000000000000000000B6",
+      "productID": "F80000000000000000000052",
+      "name": "HanlinMiniAppCore"
+    },
+    {
+      "buildID": "F800000000000000000000B7",
+      "productID": "F80000000000000000000053",
+      "name": "HanlinProductSplit"
+    },
+    {
+      "buildID": "F974C6DF76408B8D4FA4E173",
+      "productID": "C10000000000000000000027",
+      "name": "HanlinExpoNativeAPI"
+    },
+    {
+      "buildID": "F9E0F90E8E1333FCDF98B861",
+      "productID": "C10000000000000000000026",
+      "name": "HanlinExpoRuntime"
+    },
+    {
+      "buildID": "F906995653CCC6211D86C5DD",
+      "productID": "C10000000000000000000025",
+      "name": "HanlinNativeScriptRuntime"
+    },
+    {
+      "buildID": "F937A4DFA40FA4AD3B3EBAD2",
+      "productID": "F70000000000000000000012",
+      "name": "HanlinParityMiniApp"
+    },
+    {
+      "buildID": "F9FCD3BDA06CFA30E4AA730C",
+      "productID": "C10000000000000000000018",
+      "name": "HanlinScriptCompiler"
+    },
+    {
+      "buildID": "F9ABE43F511370758F07C7E8",
+      "productID": "C10000000000000000000017",
+      "name": "HanlinScriptContracts"
+    },
+    {
+      "buildID": "F93EB89B0A963CC198D1BFC8",
+      "productID": "C10000000000000000000024",
+      "name": "HanlinScriptDeviceServices"
+    },
+    {
+      "buildID": "F9DC0A1E7E850A29CDA11B12",
+      "productID": "C10000000000000000000021",
+      "name": "HanlinScriptExtensions"
+    },
+    {
+      "buildID": "F9FCF937B1D033EEF88BC791",
+      "productID": "C10000000000000000000019",
+      "name": "HanlinScriptStore"
+    },
+    {
+      "buildID": "F9608CD25321EC39B0BCAF25",
+      "productID": "C10000000000000000000022",
+      "name": "HanlinScriptUI"
+    },
+    {
+      "buildID": "F9D0C9DC8117CA25356B50EE",
+      "productID": "C10000000000000000000023",
+      "name": "HanlinScriptingApplicationRuntime"
+    },
+    {
+      "buildID": "F924615C7CFBE9C736214744",
+      "productID": "C10000000000000000000020",
+      "name": "HanlinScriptingSDK"
+    },
+    {
+      "buildID": "F9ECED70DC2E4A54C64B7B88",
+      "productID": "F70000000000000000000021",
+      "name": "HanlinSefariaMiniApp"
+    },
+    {
+      "buildID": "F9858E7B262BF62A8990F179",
+      "productID": "F70000000000000000000041",
+      "name": "HanlinTextStudioMiniApp"
+    },
+    {
+      "buildID": "F92433DD2BCE9985EC02A861",
+      "productID": "F70000000000000000000031",
+      "name": "HanlinWikipediaMiniApp"
+    },
+    {
+      "buildID": "F9DAF64522DA27E9836174A8",
+      "productID": "A10000000000000000000014",
+      "name": "IOSSystemLite"
+    },
+    {
+      "buildID": "F9DC71D30D21C657388AE279",
+      "productID": "A10000000000000000000012",
+      "name": "SWCompression"
+    },
+    {
+      "buildID": "F9489FCED2036A226176F456",
+      "productID": "D7D5EE472DD58D7F00B89AAD",
+      "name": "ZIPFoundation"
+    },
+    {
+      "buildID": "AC1900000000000000000012",
+      "productID": "AC1900000000000000000003",
+      "name": "HanlinA2UI"
+    },
+    {
+      "buildID": "AC1900000000000000000013",
+      "productID": "AC1900000000000000000004",
+      "name": "HanlinLocalization"
+    },
+    {
+      "buildID": "AC1900000000000000000014",
+      "productID": "AC1900000000000000000005",
+      "name": "HanlinAgentActivityCore"
+    },
+    {
+      "buildID": "AC1900000000000000000015",
+      "productID": "AC1900000000000000000040",
+      "name": "HanlinExtensionContracts"
+    },
+    {
+      "buildID": "AC1900000000000000000046",
+      "productID": "AC1900000000000000000045",
+      "name": "HanlinMiniAppsUI"
+    },
+    {
+      "buildID": "AC1900000000000000000047",
+      "productID": "AC1800000000000000000002",
+      "name": "HanlinPresentationKit"
+    },
+    {
+      "buildID": "AC1900000000000000000048",
+      "productID": "F70000000000000000000051",
+      "name": "TorahLibraryKit"
+    },
+    {
+      "buildID": "AC190000000000000000004A",
+      "productID": "AC1900000000000000000043",
+      "name": "HanlinTranslationUI"
+    },
+    {
+      "buildID": "AC1900000000000000000052",
+      "productID": "AC1900000000000000000050",
+      "name": "HanlinExpoWidgetsOriginal"
+    },
+    {
+      "buildID": "AC1900000000000000000055",
+      "productID": "AC1900000000000000000044",
+      "name": "HanlinWidgetUI"
+    },
+    {
+      "buildID": "AC1900000000000000000063",
+      "productID": "AC1900000000000000000062",
+      "name": "HanlinCameraCaptureUI"
+    },
+    {
+      "buildID": "AC1500000000000000000005",
+      "productID": "AC1500000000000000000002",
+      "name": "HanlinHostContracts"
+    },
+    {
+      "buildID": "AC1900000000000000000064",
+      "productID": "AC1800000000000000000003",
+      "name": "HanlinRichUI"
+    },
+    {
+      "buildID": "AC1E409F632DB8126D7CB1E2",
+      "productID": "AC1E15CE77C5FBAFFC47AC67",
+      "name": "iTorahShortcutsKit"
+    },
+    {
+      "buildID": "AC1E8B7AA81067C4C11EC8B2",
+      "productID": "AC1EF364AE7DD5C87D78E58F",
+      "name": "iTorahShortcutsActions"
+    },
+    {
+      "buildID": "AC1900000000000000000066",
+      "productID": "AC1900000000000000000065",
+      "name": "HanlinSchemaValidation"
+    }
+  ],
+  "nonProductFrameworkRows": [
+    {
+      "buildID": "F940E259EEB6D25937BE92C4",
+      "body": "\t\tF940E259EEB6D25937BE92C4 /* W1-007 */ = {\n\t\t\t\"isa\" = \"PBXBuildFile\";\n\t\t\t\"fileRef\" = \"A10000000000000000000020\";\n\t\t};"
+    },
+    {
+      "buildID": "F9C1C5A10B68BC2E49F340AC",
+      "body": "\t\tF9C1C5A10B68BC2E49F340AC /* W1-007 */ = {\n\t\t\t\"isa\" = \"PBXBuildFile\";\n\t\t\t\"fileRef\" = \"A10000000000000000000021\";\n\t\t};"
+    }
+  ],
+  "declaredAndLinkedProductIDSetExact": true,
+  "orderedProductIDVectorsEqual": true,
+  "onlyPreviouslyMissingNames": [
+    "iTorahShortcutsKit",
+    "iTorahShortcutsActions",
+    "HanlinSchemaValidation"
+  ],
+  "bindings": [
+    {
+      "productID": "AC1E15CE77C5FBAFFC47AC67",
+      "name": "iTorahShortcutsKit",
+      "packageID": "AC1E55973218BB779E3F09F3",
+      "buildID": "AC1E409F632DB8126D7CB1E2",
+      "productBody": "\t\tAC1E15CE77C5FBAFFC47AC67 = {\n\t\t\tisa = XCSwiftPackageProductDependency;\n\t\t\tpackage = AC1E55973218BB779E3F09F3;\n\t\t\tproductName = iTorahShortcutsKit;\n\t\t};",
+      "buildBody": "\t\tAC1E409F632DB8126D7CB1E2 = {\n\t\t\tisa = PBXBuildFile;\n\t\t\tproductRef = AC1E15CE77C5FBAFFC47AC67;\n\t\t};",
+      "packageBody": "\t\tAC1E55973218BB779E3F09F3 = {\n\t\t\tisa = XCRemoteSwiftPackageReference;\n\t\t\trepositoryURL = \"https://github.com/davidpovarsky/iTorahShortcutsKit\";\n\t\t\trequirement = { kind = revision; revision = b4c9891f9f941096a31b653615ef2a66c69a4a8d; };\n\t\t};"
+    },
+    {
+      "productID": "AC1EF364AE7DD5C87D78E58F",
+      "name": "iTorahShortcutsActions",
+      "packageID": "AC1E55973218BB779E3F09F3",
+      "buildID": "AC1E8B7AA81067C4C11EC8B2",
+      "productBody": "\t\tAC1EF364AE7DD5C87D78E58F = {\n\t\t\tisa = XCSwiftPackageProductDependency;\n\t\t\tpackage = AC1E55973218BB779E3F09F3;\n\t\t\tproductName = iTorahShortcutsActions;\n\t\t};",
+      "buildBody": "\t\tAC1E8B7AA81067C4C11EC8B2 = {\n\t\t\tisa = PBXBuildFile;\n\t\t\tproductRef = AC1EF364AE7DD5C87D78E58F;\n\t\t};",
+      "packageBody": "\t\tAC1E55973218BB779E3F09F3 = {\n\t\t\tisa = XCRemoteSwiftPackageReference;\n\t\t\trepositoryURL = \"https://github.com/davidpovarsky/iTorahShortcutsKit\";\n\t\t\trequirement = { kind = revision; revision = b4c9891f9f941096a31b653615ef2a66c69a4a8d; };\n\t\t};"
+    },
+    {
+      "productID": "AC1900000000000000000065",
+      "name": "HanlinSchemaValidation",
+      "packageID": "AC1900000000000000000001",
+      "buildID": "AC1900000000000000000066",
+      "productBody": "\t\tAC1900000000000000000065 = {\n\t\t\tisa = XCSwiftPackageProductDependency;\n\t\t\tpackage = AC1900000000000000000001;\n\t\t\tproductName = HanlinSchemaValidation;\n\t\t};",
+      "buildBody": "\t\tAC1900000000000000000066 = {\n\t\t\tisa = PBXBuildFile;\n\t\t\tproductRef = AC1900000000000000000065;\n\t\t};",
+      "packageBody": "\t\tAC1900000000000000000001 = {\n\t\t\tisa = XCLocalSwiftPackageReference;\n\t\t\trelativePath = \".\";\n\t\t};"
+    }
+  ],
+  "method": "Read-only extraction from fixed PBX text; original parse_project/validator/generator not invoked."
+}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_34cd0e9cc0b040d3ba31786df6391e7b/script.py"
+  ],
+  "output": "{\"name\": \"project-graph-selectors\", \"returncode\": 0, \"elapsedSeconds\": 0.41844703897368163, \"resultSHA256\": \"d0f403c842ff55ea4d754f76f5b31f5322937e09844ed0ad0884498001a60a7d\", \"stdout\": \"\"}\n{\"summarySHA256\": \"a33dc4c92c0a51e5f7556d39fde0ce57f464cd30812e5713b8625c96addaba38\", \"phase\": \"candidate01\", \"success\": true}",
+  "duration": 0.98,
+  "returncode": 0,
+  "_notice": "You have 1 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+}

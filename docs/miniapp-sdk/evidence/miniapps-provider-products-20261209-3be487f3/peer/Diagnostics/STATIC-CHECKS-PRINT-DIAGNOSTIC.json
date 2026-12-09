@@ -1,0 +1,20 @@
+{
+  "scope": "Reviewer only final JSON summary print failed after all source/graph/driver/copy checks and writes completed. No original module/test/producer invoked.",
+  "cause": "originRows name in final print; originals list is named origins in resumed checker. No candidate or proof rewriting needed.",
+  "raw": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_61fd73b485314235923075a08e0778f7/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_61fd73b485314235923075a08e0778f7/script.py\", line 104, in <module>\n    print(json.dumps({'proofs':[graph,driverProof,copyProof],'manifestRows':len(manifestRows),'origins':len(originRows),'declared':len(declRows),'linked':len(linkRows),'otherFrameworks':len(otherRows),'copyCount':len(copies),'resourceMaxRSSBytes':{'self':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,'child':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss*1024}},ensure_ascii=False))\n                                                                                                            ^^^^^^^^^^\nNameError: name 'originRows' is not defined. Did you mean: 'origins'?",
+    "duration": 0.93,
+    "returncode": 1,
+    "hub_request_id": "hreq_467a82224c204056"
+  }
+}

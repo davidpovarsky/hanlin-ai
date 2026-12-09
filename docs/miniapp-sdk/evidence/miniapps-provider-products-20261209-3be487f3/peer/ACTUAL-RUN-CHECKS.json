@@ -1,0 +1,109 @@
+{
+  "runs": [
+    {
+      "phase": "baseline01",
+      "resultSHA256": "0cf4aa0745e8ede5d2788f3cbd85102f56173dbfd930d3295e3dfd925c7da944",
+      "stderrSHA256": "efc321889ef59a6e24ad95730d8923472ae03b0e2be508eb3cb6d37a8aa18c15",
+      "returncode": 1,
+      "methods": [
+        "test_project_graph.ProjectGraphTests.test_registered_graph",
+        "test_project_graph.ProjectGraphTests.test_reject_declared_but_unlinked_product"
+      ],
+      "outcomes": "2 FAIL",
+      "unittestSeconds": 0.087,
+      "commandWallSeconds": 0.4165581810520962,
+      "pid": 3827572,
+      "pgid": 3827572,
+      "originalSinglePostWaitObservation": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      },
+      "separateAuthorPairedObservations": [
+        {
+          "atUnixNS": 1796837186782058466,
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "atUnixNS": 1796837186982212846,
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "all15PrePostSourceRowsExact": true,
+      "indexUnchanged": true,
+      "originalDriverSameBytes": true,
+      "freeBytes": 11825754112,
+      "memAvailableBytes": 8258371584,
+      "python": {
+        "path": "/usr/bin/python3",
+        "realPath": "/usr/bin/python3.12",
+        "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+        "driverVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+      },
+      "terminalSHA256": "1657fd222d089b40ffc2bf78bacbd2123e51e5f36a1fd9dfbbd1388272302b03",
+      "postCustodySHA256": "17833f08362267298866a0ceb17ffaf35458edc5c15c73901d245e65c4fbd4bc",
+      "signals": [],
+      "timedOut": false
+    },
+    {
+      "phase": "candidate01",
+      "resultSHA256": "d0f403c842ff55ea4d754f76f5b31f5322937e09844ed0ad0884498001a60a7d",
+      "stderrSHA256": "1897088b51c4c493e39a5125a6ccbd56cb0126d3e967cbcc8fef965ba9a100a4",
+      "returncode": 0,
+      "methods": [
+        "test_project_graph.ProjectGraphTests.test_registered_graph",
+        "test_project_graph.ProjectGraphTests.test_reject_declared_but_unlinked_product"
+      ],
+      "outcomes": "2 PASS",
+      "unittestSeconds": 0.123,
+      "commandWallSeconds": 0.41844703897368163,
+      "pid": 3828557,
+      "pgid": 3828557,
+      "originalSinglePostWaitObservation": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      },
+      "separateAuthorPairedObservations": [
+        {
+          "atUnixNS": 1796837259562289618,
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "atUnixNS": 1796837259762441628,
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "all15PrePostSourceRowsExact": true,
+      "indexUnchanged": true,
+      "originalDriverSameBytes": true,
+      "freeBytes": 13080010752,
+      "memAvailableBytes": 7763820544,
+      "python": {
+        "path": "/usr/bin/python3",
+        "realPath": "/usr/bin/python3.12",
+        "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+        "driverVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+      },
+      "terminalSHA256": "991e05d163a358985f78dfa698bf4d457418b59baf7469eadf3f46e879d60367",
+      "postCustodySHA256": "15e66f06afeabb9975dc049c6be0b9d3ff74918d7483c691d8bc43d6adf92d61",
+      "signals": [],
+      "timedOut": false
+    }
+  ],
+  "baselineToCandidateOnlyInputDelta": "Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+  "testSourceSHA256": "fa83591696980221556f0ae86575f756a8848127752ece28e6a050d4137d5182",
+  "driverSHA256": "4002156666527dcc814e7b7a4dc093d87ed0301e8e86971fb66ecde9cdbe6f8c",
+  "sourceMethodCount": 24,
+  "selectedMethodsPerVector": 2,
+  "otherMethodsThisCut": "22 NOT_RUN",
+  "native": "NOT_RUN",
+  "reviewerExecutionCount": 0,
+  "scopeLimits": [
+    "Actual original driver has one post-wait ESRCH observation. The additional paired observations are separate author custody receipts.",
+    "No arbitrary descendant/global idle or independent current machine observation is claimed.",
+    "Baseline intentionally failed and exited before the driver success postamble; its separate postrun custody provides its later 15-file/index/known-scope verification."
+  ]
+}

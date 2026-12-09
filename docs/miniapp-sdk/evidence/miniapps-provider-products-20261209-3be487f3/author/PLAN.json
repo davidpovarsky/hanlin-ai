@@ -1,0 +1,66 @@
+{
+  "schema": "MINIAPPS_PROVIDER_PRODUCT_PROJECTION_EXECUTION_PLAN_1",
+  "status": "AUTHORIZED_PREPARED_NOT_EXECUTED",
+  "agent": "/root/presentation_sdk",
+  "actualAgentID": "agent-ba2fd4f17e2148db9585aa5634288be4",
+  "mode": "SUBAGENT",
+  "baseCommit": "7c2454c971953e31fa08090cbcec19e534f13123",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-miniapps-provider-products-3be487f3",
+  "branch": "hanlin/miniapps-provider-products-20261209-3be487f3",
+  "ownedProductPaths": [
+    "Scripts/CI/IntegrationValidation/miniapps_provider_sources.json"
+  ],
+  "baselineSHA256": "fd4e1ce0cc84c6d575c9e44c803f0ed531a27180e9202577128698c647fdb3d4",
+  "candidateSHA256": "eaeacb1d3c3f100da1c212a21a7e3214c81037f47f545d0d02f5465299baff57",
+  "preservation": "All original test/validator/PBX/package/pins unchanged; 11 readset hashes equal be486 proposal; only append three existing products.",
+  "driverOriginal": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/RUN.py",
+    "sha256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a"
+  },
+  "commands": {
+    "baseline": [
+      "test_project_graph.ProjectGraphTests.test_registered_graph",
+      "test_project_graph.ProjectGraphTests.test_reject_declared_but_unlinked_product"
+    ],
+    "candidate": [
+      "test_project_graph.ProjectGraphTests.test_registered_graph",
+      "test_project_graph.ProjectGraphTests.test_reject_declared_but_unlinked_product"
+    ],
+    "executable": "/usr/bin/python3",
+    "options": [
+      "-B",
+      "-m",
+      "unittest",
+      "-v"
+    ],
+    "PYTHONPATH": "Scripts/CI/IntegrationValidation"
+  },
+  "resources": {
+    "incrementalDiskBytes": 268435456,
+    "maxRAMBytes": 268435456,
+    "minimumHostFreeBytes": 5368709120,
+    "minimumHostMemAvailableBytes": 1073741824,
+    "childSeconds": 60,
+    "termDrainSeconds": 5,
+    "killWaitSeconds": 2,
+    "outerSeconds": 180,
+    "sequential": true
+  },
+  "failurePolicy": "Preserve natural failures and raw logs. Never bypass earlier guards. Hold scope until known PID/PGID closure. Candidate edit follows baseline result inspection. No additional test scope without concrete need.",
+  "prohibited": [
+    "install",
+    "stub",
+    "resolve",
+    "native",
+    "Mac",
+    "shared WCI edits",
+    "test changes",
+    "validator changes",
+    "commit",
+    "push"
+  ],
+  "actualOutcomes": {
+    "baseline": "NOT_RUN",
+    "candidate": "NOT_RUN"
+  }
+}

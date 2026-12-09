@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_186e116d91284df1a4a223d4e4f82dd2/script.py"
+  ],
+  "output": "{\"name\": \"project-graph-selectors\", \"returncode\": 1, \"elapsedSeconds\": 0.4165581810520962, \"resultSHA256\": \"0cf4aa0745e8ede5d2788f3cbd85102f56173dbfd930d3295e3dfd925c7da944\", \"stdout\": \"\"}",
+  "duration": 0.8,
+  "returncode": 1,
+  "hub_request_id": "hreq_30cc3514be8a402e"
+}

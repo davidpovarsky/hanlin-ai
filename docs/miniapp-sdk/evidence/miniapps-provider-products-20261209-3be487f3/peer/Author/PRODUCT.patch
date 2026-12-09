@@ -1,0 +1,16 @@
+diff --git a/Scripts/CI/IntegrationValidation/miniapps_provider_sources.json b/Scripts/CI/IntegrationValidation/miniapps_provider_sources.json
+index 3e69562cb17..33410c30aa6 100644
+--- a/Scripts/CI/IntegrationValidation/miniapps_provider_sources.json
++++ b/Scripts/CI/IntegrationValidation/miniapps_provider_sources.json
+@@ -275,7 +275,10 @@
+     "HanlinWidgetUI",
+     "HanlinCameraCaptureUI",
+     "HanlinHostContracts",
+-    "HanlinRichUI"
++    "HanlinRichUI",
++    "iTorahShortcutsKit",
++    "iTorahShortcutsActions",
++    "HanlinSchemaValidation"
+   ],
+   "native_framework_refs": [
+     "A10000000000000000000020",
