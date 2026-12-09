@@ -1,0 +1,18 @@
+{
+  "command": [
+    "sudo",
+    "sh",
+    "-c",
+    "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+    "sh",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_116703bb962748ee9e3182cafcce3008/sentinelx_env.sh",
+    "",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_116703bb962748ee9e3182cafcce3008/script.py"
+  ],
+  "duration": 4.27,
+  "hub_request_id": null,
+  "ok": true,
+  "output": "{\"directory\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01\", \"manifest\": {\"sha256\": \"14ab3ede2d0b8e4256c69fd8bbb9157925b0f7cdcb64d01570303586b66a4171\", \"bytes\": 17364, \"payloadCount\": 83, \"payloadBytes\": 740506}, \"report\": {\"sha256\": \"cdf6d446e7023065d9da716689d2a3952f017ba3b35d940866fe51e482254445\", \"bytes\": 4498}, \"productPatch\": {\"sha256\": \"01e0603b46a6517785c58c0634c4dd2e6974037072a471c4fa80207ec4fba7f3\", \"bytes\": 26247}, \"wholeReversals\": {\"sha256\": \"0fb9ac62a7ae7cbb84c7d383d32c3c11ab07932458d936fd62f1bdf32a94bca3\", \"bytes\": 686}, \"sourceVector\": {\"sha256\": \"b746dc57afb8248fa1350e710e7755fbe3a3e9918737938b734e0e85cc857da9\", \"bytes\": 2658}, \"liveGitStateSHA256\": \"c47587c056223692600687fa7f61662463e33dc996862db563f259c42bed1d7b\", \"source\": [{\"path\": \"Packages/HanlinAppExtensionsSDK/Package.swift\", \"bytes\": 4990, \"sha256\": \"d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd\", \"GitMode\": \"100644\", \"GitBlob\": \"5d6981e20ffb710ef2610d767dc599dd75552a07\", \"physicalMode\": \"0664\", \"physicalNlink\": 1, \"evidenceMode\": \"0644\", \"matchesApprovedProposal\": true, \"matchesIndex\": true}, {\"path\": \"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift\", \"bytes\": 20612, \"sha256\": \"49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5\", \"GitMode\": \"100644\", \"GitBlob\": \"2c122ac586a42703b5a9ef134e4d1b62a809263b\", \"physicalMode\": \"0644\", \"physicalNlink\": 1, \"evidenceMode\": \"0644\", \"matchesApprovedProposal\": true, \"matchesIndex\": true}, {\"path\": \"Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md\", \"bytes\": 3474, \"sha256\": \"8ad848d4f85e89b9a1b42283fad6b5da708b55fcded5732aa04a9ddb1b9d170f\", \"GitMode\": \"100644\", \"GitBlob\": \"7d73f8f545fd19cd80c174edfbc411b8ad2d6dac\", \"physicalMode\": \"0644\", \"physicalNlink\": 1, \"evidenceMode\": \"0644\", \"matchesApprovedProposal\": true, \"matchesIndex\": true}], \"ownAllocatedBytes\": 6422528, \"RSSSelfBytes\": 20017152, \"RSSChildBytes\": 48701440, \"existingTestTargetFilesUntouched\": 4, \"compilerTestsMac\": \"NOT_RUN\", \"commit\": null}",
+  "returncode": 0
+}

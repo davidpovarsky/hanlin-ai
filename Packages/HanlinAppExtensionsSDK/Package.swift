@@ -30,7 +30,7 @@ let package = Package(
             .product(name: "HanlinPlatformContracts", package: "HanlinPlatform"),
             .product(name: "HanlinRichUI", package: "HanlinPresentationSDK"),
             .product(name: "HanlinPresentationKit", package: "HanlinPresentationSDK")
-        ]),
+        ], exclude: ["SystemFixtures"]),
         .target(name: "HanlinCameraCaptureUI"),
         .target(name: "HanlinShareExtensionUI", dependencies: [
             .product(name: "HanlinExtensionContracts", package: "HanlinPlatform"),

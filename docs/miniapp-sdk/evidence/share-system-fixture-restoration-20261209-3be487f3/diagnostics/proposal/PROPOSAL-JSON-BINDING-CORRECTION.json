@@ -1,0 +1,13 @@
+{
+  "cause": "JavaScript replacement-value expansion interpreted a literal dollar-apostrophe in retained source JSON; Python rejected the assembled script during parsing, before any statement or output write.",
+  "correction": "ASCII JSON transported as a hex literal; same source bytes and resource bounds.",
+  "originalToolTruncation": {
+    "continuation_available": false,
+    "delivered_bytes": 112966,
+    "execution_status": "completed",
+    "original_bytes": 238546,
+    "response_truncated": true
+  },
+  "projectProducerOrTestFailure": false,
+  "receivedFailureOutputComplete": false
+}

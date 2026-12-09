@@ -1,0 +1,28 @@
+{
+  "RSSChildBytes": 61181952,
+  "RSSSelfBytes": 15835136,
+  "argv": [
+    "git",
+    "-c",
+    "core.packedGitWindowSize=1m",
+    "-c",
+    "core.packedGitLimit=8m",
+    "-c",
+    "grep.threads=1",
+    "-C",
+    "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+    "grep",
+    "-n",
+    "-E",
+    "(struct|class|enum) (HanlinNativePresentationIntentsPackage|HanlinScriptExtensionIntentsPackage|HanlinSharedMiniAppRequest|HanlinGetInvocationResultIntent|HanlinMiniAppShareViewController)",
+    "79033c4ff9715d5f3a87acd93fe598d46668a525",
+    "--",
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "79033c4ff9715d5f3a87acd93fe598d46668a525:Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift:16:open class HanlinMiniAppShareViewController: HanlinShareViewController {\n79033c4ff9715d5f3a87acd93fe598d46668a525:Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift:418:public struct HanlinNativePresentationIntentsPackage: AppIntentsPackage {}\n79033c4ff9715d5f3a87acd93fe598d46668a525:Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift:6:public struct HanlinGetInvocationResultIntent: AppIntent {\n79033c4ff9715d5f3a87acd93fe598d46668a525:Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift:85:public struct HanlinScriptExtensionIntentsPackage: AppIntentsPackage {}\n79033c4ff9715d5f3a87acd93fe598d46668a525:Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift:6:public struct HanlinSharedMiniAppRequest: Encodable, Hashable, Sendable {\n79033c4ff9715d5f3a87acd93fe598d46668a525:Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift:187:public enum HanlinSharedMiniAppRequestError: Error, Equatable, Sendable {\n79033c4ff9715d5f3a87acd93fe598d46668a525:Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift:8:public enum HanlinSharedMiniAppRequestFile {\n",
+  "stdoutSHA256": "7fb5e64e622252e6055cada004354f6e561a667d8ea86a250a8322fddececf2e"
+}
