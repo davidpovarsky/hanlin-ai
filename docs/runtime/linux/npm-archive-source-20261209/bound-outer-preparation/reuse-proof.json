@@ -1,0 +1,107 @@
+{
+  "actualOutputOrDispatchPathProbed": false,
+  "argvAssignmentByteIdentical": true,
+  "capacityOrProcessOrNetworkProbe": false,
+  "changedStringOccurrences": 13,
+  "collectorImported": false,
+  "entireOriginalRecoveredByReverseSubstitutions": true,
+  "environmentAssignmentByteIdentical": true,
+  "executionAndCleanupSuffixByteIdentical": true,
+  "executionAndCleanupSuffixSHA256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba",
+  "identityChanges": [
+    {
+      "identity": "source_worktree",
+      "newStringSHA256": "ca9d68b8047b4c8c1ad78821b1991f357e92d0d6ba9b118f1b1b3afb0d303aa9",
+      "occurrences": 1,
+      "originalStringSHA256": "6e587bf76cb746856e382c503dfbcc88fb3cb2245ca96e28b7d8fecd9fd5e520"
+    },
+    {
+      "identity": "collector_relative_path",
+      "newStringSHA256": "241d52cbe7f56e2306b354d2dc6ce9751de41d01b6dbfe6216d18b638698ad67",
+      "occurrences": 1,
+      "originalStringSHA256": "a3f2a9762e11dd452f1f351f70545c3e165dfff32de853155f710666c016e9b4"
+    },
+    {
+      "identity": "controller_commit",
+      "newStringSHA256": "b9bab09cce806d3ecaff06b4d5da1d00b6082c41355e8f4bd80e3e33874aa628",
+      "occurrences": 1,
+      "originalStringSHA256": "ef0611efb01c557791c30d2686212afeb034797407be7a2be46f02c671425ffe"
+    },
+    {
+      "identity": "collector_sha256",
+      "newStringSHA256": "4c332de0ef64cf1ac4048561913b22fe76727b5ce76a537b732731a0fba9d13e",
+      "occurrences": 1,
+      "originalStringSHA256": "8006de19d7c6acfa59d20025e114afca1e7128578469b224a7af7ffd3a34cf32"
+    },
+    {
+      "identity": "plan_sha256",
+      "newStringSHA256": "89778a1297f5bceac98037034dd4090fa5ec4f58db9ff0e0dac67bc881526cbc",
+      "occurrences": 1,
+      "originalStringSHA256": "ebc8dbd49527bea66425afb3c249e06e7c5588beb22aad6b800e3b1434ae5022"
+    },
+    {
+      "identity": "actual_output_path",
+      "newStringSHA256": "98d753239073a0eef6b9468f7e1fa7dfd841fc47b0eec9577d38e9ff3e5c4bbe",
+      "occurrences": 1,
+      "originalStringSHA256": "b5a54b52fe9f6c8deff5062a8e6a28e205c22ba88c23bea3c769c39395543097"
+    },
+    {
+      "identity": "actual_dispatch_path",
+      "newStringSHA256": "f5880b8f22825d9424ab71518f89686472c410ecca5f9d85277990b356466777",
+      "occurrences": 1,
+      "originalStringSHA256": "d56febb3686c3d347db7df32c9927e27dd1225224f53ee498c2adb6b0db0132f"
+    },
+    {
+      "identity": "private_review_copy_path",
+      "newStringSHA256": "76d6b9fde4facd0f8948c36becd151bb554f0266ef8adab2c23c612a1d22cf18",
+      "occurrences": 1,
+      "originalStringSHA256": "d0c097640732ce42cebe2c4336a9f9e1eabf13c15d2c27b2c39a49e3b8fbcbf2"
+    },
+    {
+      "identity": "independent_review_sha256",
+      "newStringSHA256": "67bfcd0e384ce3af8cef8e91a6b746defccec07f5953f85f30f7e4875858027e",
+      "occurrences": 2,
+      "originalStringSHA256": "95dfdc4e2c1c583086f19a2f8a59362485e6221bcde2de6909ac4e4da226653e"
+    },
+    {
+      "identity": "frozen_collector_delta_sha256",
+      "newStringSHA256": "a9f7da9b68d6c6c67af20cc733cc0ccf08f965f31b102dac0f0ddf7c4c4c443b",
+      "occurrences": 1,
+      "originalStringSHA256": "7fabb1a89d5f202559001966df24b4389ebd9e346efb0a10c7e8d33be6cbf505"
+    },
+    {
+      "identity": "owned_storage_pin_label",
+      "newStringSHA256": "81537628ea872bae3c88e548ef0dd898c697304285d3238a57772e99b39b8efc",
+      "occurrences": 1,
+      "originalStringSHA256": "bae8d69da16c08ecd2f66ddc85af937a639fa68f02e5d51614141ec443f70ee7"
+    },
+    {
+      "identity": "record_unit_label",
+      "newStringSHA256": "7d9b336a7ea0508d0ca9ada6d004aecce1afbfc3520eb3873f09ac0d27ab16de",
+      "occurrences": 1,
+      "originalStringSHA256": "d4815da99c3367010bc8a6cdf117cf0330d18f8a99aba1602283ab0529a5863e"
+    }
+  ],
+  "importsIdentical": true,
+  "newOuter": {
+    "bytes": 4376,
+    "path": "private/dispatch.py",
+    "sha256": "e5a58b22e63e1f1ff77d32e799c2f8e54da6b8635e5e963415c71a6295389c79"
+  },
+  "nonStringASTEqual": true,
+  "normalizedASTSHA256": "f11c054b2850dc14d5d9e9ac8d79886256670a43bca7e5c4ed4621f617b1cb55",
+  "numericAndOtherNonStringConstantsIdentical": true,
+  "numericControlLimitsChanged": false,
+  "originalOuter": {
+    "bytes": 4355,
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/dispatch/dispatch.py",
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "outerImported": false,
+  "outerInvoked": false,
+  "rawIdentityStringsAndOperationalSourceRemainPrivate": true,
+  "schema": 1,
+  "sourceOnly": true,
+  "substitutionRecords": 12
+}

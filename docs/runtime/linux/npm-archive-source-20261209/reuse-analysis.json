@@ -1,0 +1,132 @@
+{
+  "actualOutputPathsProbed": false,
+  "authenticationChanges": "Exact npm fixed declaration/API/installed identity, complete3checksums, fixed package root and LICENSE install line; no arbitrary expression evaluation.",
+  "authenticationTemplate": {
+    "bytes": 42312,
+    "gitBlobID": "8b91e1a1076657955877960318582fadff4e6aac",
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/prepare_profiles.py",
+    "sha256": "a75088272e09316748474548afe57265c3d405cd0cf67a88e05ddb4abd1b349b"
+  },
+  "authenticationTemplateReadWith": "ast.literal_eval of the AUTH_TEMPLATE string only; generator and target collector never imported or executed",
+  "changedDefinitions": [
+    "authenticate_references",
+    "collect",
+    "main"
+  ],
+  "collectNonIdentityAddition": "    require(sum(row['archivePath'] == 'package/LICENSE' for row in receipt['noticeFiles']) == 1,\n            'exact original npm root LICENSE was not retained')\n    receipt['expectedRootLicenseRetained'] = True\n",
+  "collectOtherwiseOriginal": true,
+  "collectorExecuted": false,
+  "entireOriginalRecoveredByReversingRecordedEdits": true,
+  "identitySubstitutions": [
+    {
+      "after": "/Users/m1/builds/hanlin-linux-npm-archive-source-ff770f81",
+      "before": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+      "occurrences": 1
+    },
+    {
+      "after": "docs/runtime/linux/npm-archive-source-20261209",
+      "before": "docs/runtime/linux/readline-source-unit7-20261208",
+      "occurrences": 1
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-npm-archive-ff770f81-r1",
+      "before": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1",
+      "occurrences": 1
+    },
+    {
+      "after": "requests/26-npm-community/",
+      "before": "requests/32-readline-main/",
+      "occurrences": 1
+    },
+    {
+      "after": "URL = 'https://registry.npmjs.org/npm/-/npm-12.2.3.tgz'",
+      "before": "URL = 'https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz'",
+      "occurrences": 1
+    },
+    {
+      "after": "HTTP_PATH = '/npm/-/npm-12.2.3.tgz'",
+      "before": "HTTP_PATH = '/gnu/readline/readline-8.3.tar.gz'",
+      "occurrences": 1
+    },
+    {
+      "after": "ARCHIVE_NAME = 'npm-12.2.3.tgz'",
+      "before": "ARCHIVE_NAME = 'readline-8.3.tar.gz'",
+      "occurrences": 1
+    },
+    {
+      "after": "ROOT_NAME = 'package'",
+      "before": "ROOT_NAME = 'readline-8.3'",
+      "occurrences": 1
+    },
+    {
+      "after": "ORIGINAL_VERSION = '12.2.3'",
+      "before": "ORIGINAL_VERSION = '8.3'",
+      "occurrences": 1
+    },
+    {
+      "after": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "before": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "occurrences": 1
+    },
+    {
+      "after": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5",
+      "before": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344",
+      "occurrences": 1
+    },
+    {
+      "after": "http.client.HTTPSConnection('registry.npmjs.org'",
+      "before": "http.client.HTTPSConnection('ftp.gnu.org'",
+      "occurrences": 1
+    },
+    {
+      "after": "ORIGINAL_NPM_REGISTRY_ARCHIVE_RECIPE_SHA512_VERIFIED",
+      "before": "ORIGINAL_READLINE_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+      "occurrences": 1
+    },
+    {
+      "after": "NPM_ORIGINAL_REGISTRY_SOURCE",
+      "before": "UNIT7_READLINE_ORIGINAL_SOURCE",
+      "occurrences": 1
+    },
+    {
+      "after": "collect_source.py",
+      "before": "collect_readline_source.py",
+      "occurrences": 2
+    }
+  ],
+  "importsASTIdentical": true,
+  "mainChangesIdentityOnly": true,
+  "networkRequests": 0,
+  "newCollector": {
+    "bytes": 30335,
+    "path": "docs/runtime/linux/npm-archive-source-20261209/collect_source.py",
+    "sha256": "2acf85476333203911ede437bad4e67b249c11606ee37f05f4e467ed6738245a"
+  },
+  "originalCollector": {
+    "bytes": 30028,
+    "gitBlobID": "3a51c5ba20d37f49a7fb4347628287435721eacd",
+    "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+    "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+  },
+  "schema": 1,
+  "sourceParseOnly": true,
+  "targetImported": false,
+  "unchangedDefinitionsByteAndASTIdentical": [
+    "Refusal",
+    "require",
+    "utc",
+    "sha",
+    "git_blob",
+    "git",
+    "read_blob",
+    "digest_file",
+    "write_json",
+    "storage_observation",
+    "safe_name",
+    "safe_link",
+    "physical_tar_inventory",
+    "inspect_archive"
+  ]
+}
