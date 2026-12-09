@@ -1,0 +1,239 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "acceptedAdditiveIdentities": [],
+  "actualAttemptCustody": 235,
+  "archiveBodyReadsHashesOrParsesDuringIntake": 0,
+  "currentAcceptedCustody": 235,
+  "currentAuthoritySHA256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214",
+  "currentOutcome": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "acceptedRowsAdded": 0,
+    "actualAttemptAcceptedCustody": 235,
+    "archiveParsed": false,
+    "archiveReceived": false,
+    "currentAcceptedCustody": 235,
+    "distributionAllowed": false,
+    "exactFloatTokenMappings": 8,
+    "historicalFailureAndPendingLabelsPreserved": true,
+    "historicalSourceAcceptedCustody": 234,
+    "httpStatus": 302,
+    "independentResultReviewManifestSHA256": "338735264a5a86f6dce4e8dfd861f670eae610dc36bfe842de5ecd3e5d914053",
+    "independentResultReviewSHA256": "7486bc333823f4aae44056f9f17daee8751e2f8acd3e2d00e501a2dadf0b699b",
+    "observedAtUTC": "2026-12-09T08:43:29.080641+00:00",
+    "originalDurationTokens": {
+      "collector": "0.447785",
+      "outer": "0.718853791",
+      "terminal": "0.84",
+      "work": "0.4463359579999999"
+    },
+    "originalOperationReplayed": false,
+    "priorAuxvPatchNotRecounted": true,
+    "productAcceptance": false,
+    "recipeArchiveSHA512Verified": false,
+    "redirectDestinationRetainedOrInferred": false,
+    "redirectsFollowed": 0,
+    "requestCount": 1,
+    "responseBodyBytes": 0,
+    "resultCommit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+    "retries": 0,
+    "rootIntake": "docs/runtime/linux/openssl-archive-failure-20261209/root-intake.json",
+    "safeFieldMappings": 181,
+    "sourceCustodyQualified": false,
+    "status": "FIRST_HTTP302_FAILURE_RETAINED",
+    "totalLiteralRows": 266,
+    "unresolved": 31
+  },
+  "custodyAfter": 235,
+  "custodyBefore": 235,
+  "distributionAllowed": false,
+  "exactFloatTokenMappings": 8,
+  "failedArchiveRemainsUnresolved": true,
+  "files": [
+    {
+      "bytes": 2390,
+      "origin": {
+        "commit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+        "gitBlobID": "1da9bc2d0b159dd68c028473606bc43ae4348c4a"
+      },
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/README.md",
+      "sha256": "0f961301a79912e1658e9b04fca0ab07b33bca8f22c22fd9705339c4decd7fc2"
+    },
+    {
+      "bytes": 8440,
+      "origin": {
+        "commit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+        "gitBlobID": "637abf119b2db5b13fcbff809a139dc58bcca34b"
+      },
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/canonical-source-references.json",
+      "sha256": "85a25d824bde0ed61150fdabf5bb8ca41eb59a2f444cb6dae5e79223570abfa8"
+    },
+    {
+      "bytes": 1784,
+      "origin": {
+        "commit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+        "gitBlobID": "77d96ba9ef11eced6e5171e18d77a082f2e0b121"
+      },
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/capture/capture-manifest-projection.json",
+      "sha256": "0ceb9847e62c1422cada200f60b1fc42c19baa99d24e5b949b5698f67ad1735c"
+    },
+    {
+      "bytes": 624,
+      "origin": {
+        "commit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+        "gitBlobID": "e9593d3e10fde3a962bf874473a7841fef3779fb"
+      },
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/capture/http-failure-projection.json",
+      "sha256": "e04e54cb8644216d602787282413eb414b1fd29ee0810162d31e0ebb0fdeab1d"
+    },
+    {
+      "bytes": 3830,
+      "origin": {
+        "commit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+        "gitBlobID": "afd174f723ae7a57e69a7736736dfbd6039f574e"
+      },
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/capture/receipt-projection.json",
+      "sha256": "0cd0b907076e6e5cfcc915350cd74d950302536e9cb658fdea833f0bcbf509ac"
+    },
+    {
+      "bytes": 2176,
+      "origin": {
+        "commit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+        "gitBlobID": "32275c8d73106196726bacf51e5bb02f442ea8c6"
+      },
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/closure.json",
+      "sha256": "6be0866001e3f2b1cd1a4b3806cdce35486342a2cb3194d0f9f131127c2f205f"
+    },
+    {
+      "bytes": 2273,
+      "origin": {
+        "commit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+        "gitBlobID": "04b5cd9e3c34644ba5570ace3dc224b376f361d8"
+      },
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/dispatch/authorization-projection.json",
+      "sha256": "d0364b5e17f0bc3967ce786c39cc8c9e90972b9c7cb28644e5f8c5be7428403e"
+    },
+    {
+      "bytes": 1969,
+      "origin": {
+        "commit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+        "gitBlobID": "91ca9bb606c00b9a07316b83aa1808f45adadf7c"
+      },
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/dispatch/cleanup-projection.json",
+      "sha256": "d595b9a1625edd82f33f384849d255b9371901b1ddc5c5c865fd3eb14de2ebe1"
+    },
+    {
+      "bytes": 1363,
+      "origin": {
+        "commit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+        "gitBlobID": "1ce14bc510895d3548d3c71ba47b296a903d7fa2"
+      },
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/dispatch/outer-projection.json",
+      "sha256": "a3d1a648b50ca0d11a565cba9ff12045fd86f1715018e44b4fe40dc5f7d2a4a9"
+    },
+    {
+      "bytes": 501,
+      "origin": {
+        "commit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+        "gitBlobID": "d455fb2aebc2b51e40306f9ecd51294869bf9ce5"
+      },
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/dispatch/terminal-projection.json",
+      "sha256": "5095fb2c62c10579aaa085822cb876fd2eeb96d7168b843238272ef07cc03dda"
+    },
+    {
+      "bytes": 2779,
+      "origin": {
+        "commit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+        "gitBlobID": "b42712961a453032f21a1880590bd755c558440a"
+      },
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/ledger-delta.json",
+      "sha256": "d64fff5cbcbd0e62190409bface4458920a33e458cc5b90261cd31121b0f27d0"
+    },
+    {
+      "bytes": 2547,
+      "origin": {
+        "commit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+        "gitBlobID": "18fe4553fd15157f2755d84718c8db7506de369d"
+      },
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/manifest.json",
+      "sha256": "3262db2ed7be83a1efa117512b8b66fdbffc5a6585b006d5a7ccee3cbc230af3"
+    },
+    {
+      "bytes": 2282,
+      "origin": {
+        "commit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+        "gitBlobID": "7a4477c041ddfeea2b954cae6980843bc5bd6875"
+      },
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/privacy-and-history.json",
+      "sha256": "7517e37175bad21b3f561c467c64e5f455f64026589c8d4fea343d9cd935db7a"
+    },
+    {
+      "bytes": 3608,
+      "origin": {
+        "commit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+        "gitBlobID": "7f8a89af92a8156c0da6c4d0f2e986de24d0e1f5"
+      },
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/private-record-identities.json",
+      "sha256": "259467ab247f65e468b8d1c8d515b62ce6f8de1c0e73e365060d9651b7cb10b4"
+    },
+    {
+      "bytes": 49684,
+      "origin": {
+        "commit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+        "gitBlobID": "6d95ec1fcad3624396584b86036349b5c2f12bbc"
+      },
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/projection-correspondence.json",
+      "sha256": "40a916a11ffaf15e42a73e1ea59ac9265f50cd6fcf10d9ab8a6db25e98a8aee0"
+    },
+    {
+      "bytes": 23467,
+      "origin": {
+        "independentSafePeer": "openssl-archive-failure-result-review.json"
+      },
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/result-review/openssl-archive-failure-result-review.json",
+      "sha256": "7486bc333823f4aae44056f9f17daee8751e2f8acd3e2d00e501a2dadf0b699b"
+    },
+    {
+      "bytes": 415,
+      "origin": {
+        "independentSafePeer": "manifest.json"
+      },
+      "path": "docs/runtime/linux/openssl-archive-failure-20261209/result-review/manifest.json",
+      "sha256": "338735264a5a86f6dce4e8dfd861f670eae610dc36bfe842de5ecd3e5d914053"
+    }
+  ],
+  "fullAncestorIntake": false,
+  "historicalSourceCustody": 234,
+  "independentPeerFiles": 2,
+  "independentResultPeerManifestSHA256": "338735264a5a86f6dce4e8dfd861f670eae610dc36bfe842de5ecd3e5d914053",
+  "independentResultPeerSHA256": "7486bc333823f4aae44056f9f17daee8751e2f8acd3e2d00e501a2dadf0b699b",
+  "legalClearance": false,
+  "newDistinctCustodyRows": 0,
+  "newRequestsOrCollectorRuns": 0,
+  "parentRootCommit": "487cd2b756c5edab078d9395e307ad1a0fb955d4",
+  "payloadBytes": 110132,
+  "payloadFiles": 17,
+  "priorAuxvPatchNotRecounted": true,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "rawOperationalPrivateDataExcluded": true,
+  "rawResponseBodyNotReopenedOrPublished": true,
+  "resultManifestSHA256": "3262db2ed7be83a1efa117512b8b66fdbffc5a6585b006d5a7ccee3cbc230af3",
+  "resultMappingCount": 181,
+  "retainedUTC": "2026-12-09T08:43:29.080641+00:00",
+  "safeResultCommit": "4d4e89a5dcd6a0e18e432c7409529d264e6f4881",
+  "safeResultFiles": 15,
+  "safeResultParent": "3d62e360a9ff79b9d62c3c3e052c3a57ab4b212e",
+  "schema": 1,
+  "securityClearance": false,
+  "sourceOwnerWorktreeModified": false,
+  "sourceResultClosureSHA256": "6be0866001e3f2b1cd1a4b3806cdce35486342a2cb3194d0f9f131127c2f205f",
+  "sourceResultLedgerSHA256": "d64fff5cbcbd0e62190409bface4458920a33e458cc5b90261cd31121b0f27d0",
+  "sourceTime234AndHistoricalPendingLabelsPreserved": true,
+  "status": "ORIGINAL_OPENSSL_FIRST_HTTP302_FAILURE_RETAINED_AFTER_INDEPENDENT_REVIEW_NO_NEW_CUSTODY",
+  "totalOriginalLiteralRows": 266,
+  "unresolved": 31
+}
