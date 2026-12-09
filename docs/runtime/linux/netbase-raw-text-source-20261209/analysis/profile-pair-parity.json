@@ -1,0 +1,94 @@
+{
+  "changedStringNodes": 18,
+  "collectorImportedOrExecuted": false,
+  "exactFixedStringDifferences": [
+    {
+      "protocols": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-protocols",
+      "services": "docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services"
+    },
+    {
+      "protocols": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/protocols",
+      "services": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services"
+    },
+    {
+      "protocols": "/md/netbase/-/raw/v6.4/etc/protocols",
+      "services": "/md/netbase/-/raw/v6.4/etc/services"
+    },
+    {
+      "protocols": "protocols-6.4",
+      "services": "services-6.4"
+    },
+    {
+      "protocols": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15",
+      "services": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888"
+    },
+    {
+      "protocols": "protocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols",
+      "services": "services-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services"
+    },
+    {
+      "protocols": "/Users/m1/builds/hanlin-linux-netbase-protocols-raw-text-ff770f81-r1",
+      "services": "/Users/m1/builds/hanlin-linux-netbase-services-raw-text-ff770f81-r1"
+    },
+    {
+      "protocols": "ORIGINAL_NETBASE_PROTOCOLS_RAW_TEXT_RECIPE_SHA512_VERIFIED",
+      "services": "ORIGINAL_NETBASE_SERVICES_RAW_TEXT_RECIPE_SHA512_VERIFIED"
+    },
+    {
+      "protocols": "NETBASE_PROTOCOLS_ORIGINAL_RAW_TEXT",
+      "services": "NETBASE_SERVICES_ORIGINAL_RAW_TEXT"
+    },
+    {
+      "protocols": "protocols-6.4",
+      "services": "services-6.4"
+    },
+    {
+      "protocols": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/protocols",
+      "services": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services"
+    },
+    {
+      "protocols": "/md/netbase/-/raw/v6.4/etc/protocols",
+      "services": "/md/netbase/-/raw/v6.4/etc/services"
+    },
+    {
+      "protocols": "protocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols",
+      "services": "services-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services"
+    },
+    {
+      "protocols": "protocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols",
+      "services": "services-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services"
+    },
+    {
+      "protocols": "protocols-6.4",
+      "services": "services-6.4"
+    },
+    {
+      "protocols": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/protocols",
+      "services": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services"
+    },
+    {
+      "protocols": "/md/netbase/-/raw/v6.4/etc/protocols",
+      "services": "/md/netbase/-/raw/v6.4/etc/services"
+    },
+    {
+      "protocols": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15",
+      "services": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888"
+    }
+  ],
+  "nonStringModuleASTEqual": true,
+  "profiles": [
+    {
+      "bytes": 23804,
+      "path": "netbase-protocols/collect_raw_text.py",
+      "sha256": "ad570279beecc4cea11717ef456e78fb159bc3ac8ba488eadfbd9084cbd45a7f"
+    },
+    {
+      "bytes": 23785,
+      "path": "netbase-services/collect_raw_text.py",
+      "sha256": "2f7b7b256b7c455bf046b5638bc3d6aa4723f66ac79ffcb544c8e17502e7d1ef"
+    }
+  ],
+  "schema": 1,
+  "status": "STATIC_TWO_PROFILE_SOURCE_PARITY",
+  "testsOrRequestsExecuted": false
+}
