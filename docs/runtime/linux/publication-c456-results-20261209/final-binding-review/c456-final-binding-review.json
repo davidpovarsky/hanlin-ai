@@ -1,0 +1,372 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "argumentContract": {
+    "omittingArgumentsRemainsAnUnqualifiedInvocation": true,
+    "originalFiveAndSixFailureHistoryNotReclassified": true,
+    "requiredContentArgumentCount": 3,
+    "requiredOrder": [
+      "exact corrected body text",
+      "exact corrected bound audit source text",
+      "exact corrected reuse-disposition JSON text"
+    ],
+    "reuseDispositionBindsSourceTemplateClosedPeerAuditBodyHeadCountAuthorityAndSourceQualification": true,
+    "sourceAndBodyDigestGuardsRemain": true,
+    "sourceArgumentMustEqualExecutingFileBytes": true,
+    "sysArgvLengthIncludingProgram": 4
+  },
+  "bodyReview": {
+    "GNU222To234SQLite234To235Bash235To236HDR236To237RemainDistinct": true,
+    "OpenSSLSource234Attempt235Explicit": true,
+    "allFifteenGitObjectBytesSHA256AndBlobIDsMatched": true,
+    "bytes": 17779,
+    "closedFailureIntakesAddZero": true,
+    "currentAcceptedRows": 237,
+    "currentAuthority": {
+      "bytes": 10890,
+      "gitBlob": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "currentAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "fifteenCommitPinnedLinksVerifiedAtHeldHead": true,
+    "fullBodyManuallyRead": true,
+    "historicalPublishedSourceScopesNotReexecuted": true,
+    "laterFailureIntake235Separate": true,
+    "links": {
+      "docs/runtime/linux/README.md": {
+        "bytes": 73719,
+        "gitBlob": "1578a61b96d8e66e7ec8c02c0d8d949ae68f3bb5",
+        "sha256": "ce225ea275aad297eb15b6cfec2cc40b372db6065cb582c9f99dca691b6ca4bb"
+      },
+      "docs/runtime/linux/admission-status.json": {
+        "bytes": 167882,
+        "gitBlob": "9c046fcc09e73e2e4553b795179a577870fb350e",
+        "sha256": "6c8ec3da00568d0b361b0dddfb9c51dac64be516517de8b1df26bbb66587a000"
+      },
+      "docs/runtime/linux/bash-archive-failure-20261209/root-intake.json": {
+        "bytes": 12202,
+        "gitBlob": "e0a5bf5807c15141b153475227bf4bd986649099",
+        "sha256": "df3e609dd3822516284fe029e094a81091b1f9446f3442c1ee7d3d172afffb20"
+      },
+      "docs/runtime/linux/bash-archive16-results-20261209/root-intake.json": {
+        "bytes": 11744,
+        "gitBlob": "4c24ccc8a2bc78bd9d17c383c0f0205618b4ed62",
+        "sha256": "e79e40b12f2a76bada71d40b6bad3a75128368fd94251e17b13583751dcb58f1"
+      },
+      "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json": {
+        "bytes": 15483,
+        "gitBlob": "b961a31e5b9b2ec4fc52b77962c0ea32f1bb25ab",
+        "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+      },
+      "docs/runtime/linux/hdrhistogram-c-archive-failure-20261209/root-intake.json": {
+        "bytes": 9806,
+        "gitBlob": "018227ddc2663f426d8d3c4d6ed2892ab8262029",
+        "sha256": "5f5869c6ee2e531a10de261dc927a1b5d7aa981515a5fb2bdcf9faca8ed67ed3"
+      },
+      "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json": {
+        "bytes": 10890,
+        "gitBlob": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+        "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+      },
+      "docs/runtime/linux/llhttp-archive-failure-20261209/root-intake.json": {
+        "bytes": 11918,
+        "gitBlob": "5986468d7b0d12b580fc652745da41b08d1c2709",
+        "sha256": "ce5664aa240a5de03c8dc1fe09c1fdf4e2cfdf2afb21ed40bbc678715fff34e4"
+      },
+      "docs/runtime/linux/npm-archive-failure-20261209/root-intake.json": {
+        "bytes": 21323,
+        "gitBlob": "3147af0ce0d8f728f02aff3a3a12ef3e8fd32f4c",
+        "sha256": "d17a94f6bdceb96d5eb304f82c329c1fe538fa2e704a9e379a1775ba35bead03"
+      },
+      "docs/runtime/linux/openssl-archive-failure-20261209/root-intake.json": {
+        "bytes": 9695,
+        "gitBlob": "9a777773df34f3d95349c9ec4ad64b28a2887e53",
+        "sha256": "de46d0369418244290c188d7dffc0fc4db56397d64e116795587af95f5afdd95"
+      },
+      "docs/runtime/linux/publication-c456-source-qualification-20261209/coordination/coordination-license-readiness.json": {
+        "bytes": 10255,
+        "gitBlob": "e202a74dd62bab77a341b9d65d6e669a456d0a06",
+        "sha256": "00042971e7546b5814254ebc8fec58b567d3ae76c9d779b99836c4e0779c6baf"
+      },
+      "docs/runtime/linux/publication-c456-source-qualification-20261209/root-intake.json": {
+        "bytes": 6176,
+        "gitBlob": "f0c568ebf1c7ce8b9dfcbcee571c2a0e01d656df",
+        "sha256": "dd4b3d9babfbc3690891a4f2dabbc418e163297fce98fe241960d040feab1436"
+      },
+      "docs/runtime/linux/publication-owner-1f05-qualification-20261209/root-scope-decision.json": {
+        "bytes": 49377,
+        "gitBlob": "b1888de326e36156cd3eba5692d69f072798a1f7",
+        "sha256": "8cd6abdd5fc7f6753ed98ca020fd2030293b3a7920f4bbf83f245687e80d3086"
+      },
+      "docs/runtime/linux/py3-pip-archive-failure-20261209/root-intake.json": {
+        "bytes": 9635,
+        "gitBlob": "9591e27c6736ee890920d092692c2c98d295f521",
+        "sha256": "a29605b7ae069cb3a6f5366909286a8a934aca8e676a852f95705300b05d783f"
+      },
+      "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json": {
+        "bytes": 11089,
+        "gitBlob": "2a1b467d09ddaeda0d80a76005e4e6a025f6d571",
+        "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+      }
+    },
+    "noLinkOrCandidateChangedByR2": true,
+    "noticeCorrespondingSourceSignatureLegalSecurityAndProductLimitationsRemain": true,
+    "originalPipAndHDRSourceAndAttempt234Explicit": true,
+    "pipAndLlhttpRedirectSuccessorsExcludedFromCohort": true,
+    "sha256": "f0f32760b1764e52089aa3f03cd1754fb5691c0aec0b6e8f82dd77380d0c788c",
+    "totalLiteralRows": 266,
+    "unresolved": 29
+  },
+  "closedSourcePeer": {
+    "closedSourceAuditReperformed": false,
+    "manifest": {
+      "bytes": 320,
+      "sha256": "57990df6eb8881f094b82f3426fb1de7290f45f2790f175746bb9843ab4b9aa2"
+    },
+    "report": {
+      "bytes": 13137,
+      "sha256": "bef0d080d288a1a8a216bdd6058e21c320b78b91a3fae5efce11e7f65ab8bb5d"
+    },
+    "reviewedAuditTemplateSHA256": "49f6391b74a10e4c23a4d91110400f6c2405cc253e5f9e0582a04430d17d8af0",
+    "reviewedPublisherTemplateSHA256": "aa8e035c4df75304a07d3699ce35f1a901957715a4496e94c8896caea2af6f1d"
+  },
+  "completedUTC": "2026-12-09T11:02:16.453152+00:00",
+  "distributionAllowed": false,
+  "documentationCohort": {
+    "deletions": 0,
+    "exactSerialization": "lines-lf",
+    "head": "400810b1f21e6021be2df85722b42e242cfc5237",
+    "oldPublishedHead": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "onlyDocumentationAddedOrModified": true,
+    "originalInventoryAndOwnerComparisonsReplayed": false,
+    "pathListSHA256": "c82431f8db0749bedb6b539b7fbe8342b4acdaca4873f7ec3a3c333801a2eaca",
+    "paths": 731
+  },
+  "executionAuthorizedByThisReview": false,
+  "finalBindings": {
+    "allImportsFunctionsNonStringASTAndNumericControlsUnchanged": true,
+    "allRemainingAuditBytesUnchangedFromReviewedTemplate": true,
+    "eightAuditStringLiteralBindings": [
+      {
+        "slot": "__ROOT_BIND_CANDIDATE_HEAD__",
+        "value": "400810b1f21e6021be2df85722b42e242cfc5237"
+      },
+      {
+        "slot": "__ROOT_BIND_DOCUMENTATION_PATH_COUNT__",
+        "value": "731"
+      },
+      {
+        "slot": "__ROOT_BIND_BODY_SHA256__",
+        "value": "f0f32760b1764e52089aa3f03cd1754fb5691c0aec0b6e8f82dd77380d0c788c"
+      },
+      {
+        "slot": "__ROOT_BIND_CUSTODY_AUTHORITY_PATH__",
+        "value": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json"
+      },
+      {
+        "slot": "__ROOT_BIND_CUSTODY_AUTHORITY_SHA256__",
+        "value": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+      },
+      {
+        "slot": "__ROOT_BIND_CUSTODY_ACCEPTED__",
+        "value": "237"
+      },
+      {
+        "slot": "__ROOT_BIND_CUSTODY_UNRESOLVED__",
+        "value": "29"
+      },
+      {
+        "slot": "__ROOT_BIND_R3_PREPARATION_BASE__",
+        "valuePublication": "Exact planned private r3 destination verified; never probed or created by reviewer."
+      }
+    ],
+    "exactForwardAndInverseRestoreReviewedTemplate": true,
+    "inheritedGuardIdentities": [
+      {
+        "bytes": 3600,
+        "independentlyLocatedInPriorAndExactlyRetained": true,
+        "label": "git-inventory-ci-five-product-guards",
+        "sha256": "6324e12fc91dc49ac628aa558fd73eb5e33008bc39536953b46528c815020e5a"
+      },
+      {
+        "bytes": 1300,
+        "independentlyLocatedInPriorAndExactlyRetained": true,
+        "label": "bounded-command-helper",
+        "sha256": "346b5a94c0cd45510bddede9147944f4c87d4f07ac70f3b705d9cdb35d46bd3a"
+      },
+      {
+        "bytes": 1652,
+        "independentlyLocatedInPriorAndExactlyRetained": true,
+        "label": "whole-path-overlap-and-race-guards",
+        "sha256": "6bc7a336fafa51fa773e1714f7a6a049a45e94f216173521a0cc283bc44984b8"
+      },
+      {
+        "bytes": 2791,
+        "independentlyLocatedInPriorAndExactlyRetained": true,
+        "label": "historical-custody-and-workflow-guards",
+        "sha256": "6e6c342b3b338f08918f118f44bb2b3cdaf7b4b85ad3564d0bafdba4580931ed"
+      },
+      {
+        "bytes": 1919,
+        "independentlyLocatedInPriorAndExactlyRetained": true,
+        "label": "admission-utf8-secret-pr-body-and-remote-guards",
+        "sha256": "72c62a4b399b984d15a4001e42b235f7a8e5ea1c62fc41846d32bc66cc74463f"
+      }
+    ],
+    "oneR2BodyDigestStringDeltaOnly": true,
+    "onlyFirstTwelveLinesContainBindingChanges": true,
+    "original1935Inventory39CI5ProductGuardsUnchangedByBindings": true,
+    "targetImportedOrExecuted": false,
+    "wholeR2BodySHA256Bound": "f0f32760b1764e52089aa3f03cd1754fb5691c0aec0b6e8f82dd77380d0c788c"
+  },
+  "findings": [],
+  "privacy": {
+    "originalFirstBodyFindingAndV1SnapshotsRetainedPrivately": true,
+    "privateEvidenceManifest": {
+      "bytes": 11032,
+      "sha256": "d3a196b199197cc81d01690027a016f885baf4a9ef463399b033771119a6ed45"
+    },
+    "privateEvidencePayloadBytes": 1309300,
+    "privateEvidencePayloadFiles": 57,
+    "privatePreparationAndActualDestinationPathsPublished": false,
+    "rawSourceBodyArgumentsAndReaderSnapshotsPublished": false,
+    "safePublicPeerFiles": 2
+  },
+  "productAcceptance": false,
+  "publicationAuthorizedByThisReview": false,
+  "publisherReview": {
+    "OPEN_DRAFT_PR48RemoteHeadBaseAndBodyReadbackRequired": true,
+    "PRBasePin": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+    "forceMergeOrReleaseAuthorized": false,
+    "intentPreviousHead": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "normalFastForwardOnly": true,
+    "onlyCandidateHeadAndExactPrivateR3BaseBound": true,
+    "originalControlFlowImportsAndNumericLimitsUnchanged": true,
+    "partialPushOrEditFailureRemainsFailure": true,
+    "publisherCandidateHead": "400810b1f21e6021be2df85722b42e242cfc5237",
+    "r2PublisherBytesUnchanged": true,
+    "requiresClosedActualAuditDigestAndExactCorrectedBodyDigest": true,
+    "unboundPostAuditSlots": {
+      "__ROOT_BIND_AUDIT_SHA256_AFTER_AUDIT__": 1,
+      "__ROOT_BIND_BODY_SHA256_AFTER_AUDIT__": 3
+    },
+    "uniquePostAuditDigestValuesStillUnbound": 2
+  },
+  "remainingRequirements": [
+    "Root alone may authorize and invoke the original actual audit with exactly the corrected body, corrected bound audit source and corrected disposition content arguments in their required order.",
+    "The actual audit must pass its fresh owner/ref/object/path, original inventory/CI/product/privacy, prior PR/head/base/body and other inherited gates. This static review does not claim those future checks passed.",
+    "Only after a successful actual audit may root bind its exact output digest and the corrected body digest into the original publisher.",
+    "Root must retain the actual first outcome and independently verify normal fast-forward publication and exact PR/remote readback."
+  ],
+  "resolvedFinding": {
+    "allOtherBodyBytesUnchanged": true,
+    "evidence": [
+      {
+        "actualAttemptCustody": null,
+        "bytes": 9635,
+        "gitPath": "docs/runtime/linux/py3-pip-archive-failure-20261209/root-intake.json",
+        "historicalSourceAndAttemptCustody": 234,
+        "historicalSourceCustody": null,
+        "laterRootIntakeCustody": 235,
+        "sha256": "a29605b7ae069cb3a6f5366909286a8a934aca8e676a852f95705300b05d783f"
+      },
+      {
+        "actualAttemptCustody": null,
+        "bytes": 9806,
+        "gitPath": "docs/runtime/linux/hdrhistogram-c-archive-failure-20261209/root-intake.json",
+        "historicalSourceAndAttemptCustody": 234,
+        "historicalSourceCustody": null,
+        "laterRootIntakeCustody": 235,
+        "sha256": "5f5869c6ee2e531a10de261dc927a1b5d7aa981515a5fb2bdcf9faca8ed67ed3"
+      },
+      {
+        "actualAttemptCustody": 235,
+        "bytes": 9695,
+        "gitPath": "docs/runtime/linux/openssl-archive-failure-20261209/root-intake.json",
+        "historicalSourceAndAttemptCustody": null,
+        "historicalSourceCustody": 234,
+        "laterRootIntakeCustody": 235,
+        "sha256": "de46d0369418244290c188d7dffc0fc4db56397d64e116795587af95f5afdd95"
+      }
+    ],
+    "exactAcceptedReplacement": "The original pip and HDR attempts recorded 234 accepted rows. OpenSSL source-time 234 remains separate from its actual-attempt baseline of 235. Their later failure intakes retained the independently accepted SQLite baseline of 235; llhttp and Bash source-time 235 also includes that SQLite addition.",
+    "firstBodySHA256": "2b4d595d60c145a2dbe1eecc27241d3eda19b12ea65ec5d789a039fa6f44eb38",
+    "id": "C456-FINAL-BODY-HISTORY-001",
+    "initialAmbiguity": "One sentence could attribute later235 failure-intake custody to earlier pip and HDR attempts.",
+    "noOriginalOperationOrCompletedLinkCountAuthorityCheckReplayed": true,
+    "resolution": "Exactly one sentence changed. The bound body digest and dependent audit/disposition/proof identities were updated in separate r2 files. Original v1 files and finding remain retained privately."
+  },
+  "reviewOperations": {
+    "actualDestinationPathProbesOrCreation": 0,
+    "auditOrPublisherExecutions": 0,
+    "firstPassDocumentationPathMetadataComparison": 1,
+    "firstPassFixedGitBlobLinkReads": 15,
+    "freshOwnerRefPRAPINetworkQueriesOrFetches": 0,
+    "inventoryC456ReconciliationSourceGuardFixtureOrRuntimeReplays": 0,
+    "r2GitReadsOrPathCountReplays": 0,
+    "rootOrOwnerMutations": 0,
+    "targetImports": 0,
+    "testsNativeDeviceProcessCapacityOperations": 0
+  },
+  "reviewer": "mac2_inventory",
+  "schema": 1,
+  "scope": "Focused final c456 publication binding, full PR body and narrow body-history correction review. Closed source controls and completed first-pass checks are reused; no original audit, reconciliation, inventory or runtime execution is repeated.",
+  "sourceAndRuntimeSeparation": {
+    "allSixPriorFailedPublicationAuditsRemainFailed": true,
+    "fifthMissingArgumentsBeforeGitAndLiveQueriesPreserved": true,
+    "fullPRZeroOverlapPassClaimed": false,
+    "futureWorkflowFixtureIntegrationRemainsUnresolved": true,
+    "historicalConsumedInputs": 162,
+    "historicalExecutedCases": 19,
+    "historicalExecutedHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "historicalFullPRSharedWorkflowExceptionPreserved": true,
+    "historicalMini": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+    "newAuditFreshOwnerAndOverlapGuardsStillRequired": true,
+    "qualifiedHostTree": "a044cfd504fa8f6fd44d5217129c5a7d46934d7f",
+    "qualifiedMini": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+    "runtimeAcceptanceTransferred": false,
+    "sixthChangedHostTreeBeforePRAndPublicationPreserved": true,
+    "sourceQualificationIsOnePinnedIdentityOnly": true
+  },
+  "status": "NO_BLOCKING_FINAL_BINDING_FINDINGS_ACTUAL_AUDIT_PENDING",
+  "subject": {
+    "audit": {
+      "bytes": 32680,
+      "sha256": "ce5b6ffeb9810f9913114ad7c123505ffc83fbb3b6dda0dde2637def82ff9acd"
+    },
+    "body": {
+      "bytes": 17779,
+      "sha256": "f0f32760b1764e52089aa3f03cd1754fb5691c0aec0b6e8f82dd77380d0c788c"
+    },
+    "bodyHistoryCorrection": {
+      "bytes": 1448,
+      "sha256": "11832e3064fba6e319820d6f78154b5f84265546e4e1db192557c2004dfd08b2"
+    },
+    "finalBindingProof": {
+      "bytes": 7233,
+      "sha256": "c26b0b70f40354f0780e340bd67c4eedd8ca69d43a8e7aea80c72e5ae15b1922"
+    },
+    "finalManifest": {
+      "bytes": 1795,
+      "sha256": "e18dc49127c2e9086e132c9420dc436741106eae6600c1c3aa61f9c6795b836a"
+    },
+    "finalRevision": "final-binding-r2",
+    "oldPublishedHead": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "originalFinalManifestPreserved": {
+      "bytes": 1295,
+      "sha256": "2c4f046a718519b6bc3e39d60ecf3985b24f97897aa6c55c770ac719aad23928"
+    },
+    "payloadBytes": 69946,
+    "payloadFiles": 9,
+    "publisherTemplate": {
+      "bytes": 3252,
+      "sha256": "9543df5d949d1f50105e375ae8f4ae961fafbf1fd517ff3eecfcdfaab8fd1d33"
+    },
+    "reuseDisposition": {
+      "bytes": 2849,
+      "sha256": "dd2b15ca9da8c26c4d793676b4cadc897665aa28b7b33b74bfc72eb3b1d75a42"
+    },
+    "rootHead": "400810b1f21e6021be2df85722b42e242cfc5237"
+  }
+}

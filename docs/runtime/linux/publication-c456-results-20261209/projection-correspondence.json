@@ -1,0 +1,2143 @@
+{
+  "approvedBodyException": "The exact root-approved and already published PR body is retained as requested, including its static execution-conversation attribution; no raw operational/job/API identity record is published.",
+  "derivedFieldMappings": [
+    {
+      "derivation": "UTF-8 bytes of the saved PR body exactly equal the approved text; SHA256 over those exact bytes.",
+      "publicPath": "projections/readback.json",
+      "publicPointer": "/bodySHA256",
+      "sourceRecords": [
+        "execution/pr-readback.stdout",
+        "approved-pr-body.md"
+      ]
+    },
+    {
+      "derivation": "Exact approved and readback UTF-8 body byte length.",
+      "publicPath": "projections/readback.json",
+      "publicPointer": "/bodyBytes",
+      "sourceRecords": [
+        "execution/pr-readback.stdout",
+        "approved-pr-body.md"
+      ]
+    },
+    {
+      "derivation": "The two saved remote tokens exactly match the frozen head and intended owned branch; PR head is the same. Raw remote output remains private.",
+      "publicPath": "projections/readback.json",
+      "publicPointer": "/ownedRemoteHeadMatches",
+      "sourceRecords": [
+        "execution/remote-readback.stdout",
+        "execution/pr-readback.stdout"
+      ]
+    },
+    {
+      "derivation": "One normal-space porcelain status row for the exact old-to-new head range and owned branch, successful exit, no force argument and false intent force/merge/release flags.",
+      "publicPath": "projections/readback.json",
+      "publicPointer": "/normalFastForwardReported",
+      "sourceRecords": [
+        "execution/push.stdout",
+        "execution/push.json",
+        "execution/intent.json"
+      ]
+    },
+    {
+      "derivation": "Only explicitly selected fields and derived checks are projected; raw outputs remain private.",
+      "publicPath": "projections/readback.json",
+      "publicPointer": "/rawPRAPIAndNetworkOutputsPublished",
+      "sourceRecords": [
+        "execution/pr-readback.stdout",
+        "execution/remote-readback.stdout",
+        "execution/push.stdout"
+      ]
+    }
+  ],
+  "derivedMappingCount": 5,
+  "exactJSONNumberTokenSpans": [
+    {
+      "jsonType": "number",
+      "publicFileSHA256": "a8c8596060c2486596121541e948f9a9e3e12f457372a16f065f416ae6f26ea9",
+      "publicPath": "projections/job-terminal.json",
+      "publicPointer": "/duration_s",
+      "publicSpan": {
+        "endByte": 23,
+        "jsonType": "number",
+        "startByte": 18,
+        "token": "13.12"
+      },
+      "sourcePointer": "/job/duration_s",
+      "sourceRecord": "root-publication-terminal.json",
+      "sourceRecordSHA256": "ec9dcff02835630943c61f9f13ebca78a296b209dd9c991a01d54d615e0e181e",
+      "sourceSpan": {
+        "endByte": 357,
+        "jsonType": "number",
+        "startByte": 352,
+        "token": "13.12"
+      },
+      "token": "13.12"
+    },
+    {
+      "jsonType": "number",
+      "publicFileSHA256": "49a33e33fe676bb37a4369df56cc7a42c6458916bbb864d99121f1efaf8fbb58",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/push/durationSeconds",
+      "publicSpan": {
+        "endByte": 805,
+        "jsonType": "number",
+        "startByte": 795,
+        "token": "7.00167825"
+      },
+      "sourcePointer": "/durationSeconds",
+      "sourceRecord": "execution/push.json",
+      "sourceRecordSHA256": "501d5af7814f042964bc46d67a280d5ebdb02f83fe9cdef0f8a8db2a03208d31",
+      "sourceSpan": {
+        "endByte": 252,
+        "jsonType": "number",
+        "startByte": 242,
+        "token": "7.00167825"
+      },
+      "token": "7.00167825"
+    },
+    {
+      "jsonType": "number",
+      "publicFileSHA256": "49a33e33fe676bb37a4369df56cc7a42c6458916bbb864d99121f1efaf8fbb58",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/pr-edit/durationSeconds",
+      "publicSpan": {
+        "endByte": 107,
+        "jsonType": "number",
+        "startByte": 89,
+        "token": "1.9099407500000005"
+      },
+      "sourcePointer": "/durationSeconds",
+      "sourceRecord": "execution/pr-edit.json",
+      "sourceRecordSHA256": "3ef5a5a9cfa0c9edd0890cbbd503fff9cc3c8ec1361cf36cc05adf1dada9b623",
+      "sourceSpan": {
+        "endByte": 339,
+        "jsonType": "number",
+        "startByte": 321,
+        "token": "1.9099407500000005"
+      },
+      "token": "1.9099407500000005"
+    },
+    {
+      "jsonType": "number",
+      "publicFileSHA256": "49a33e33fe676bb37a4369df56cc7a42c6458916bbb864d99121f1efaf8fbb58",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/pr-readback/durationSeconds",
+      "publicSpan": {
+        "endByte": 462,
+        "jsonType": "number",
+        "startByte": 444,
+        "token": "3.5633005420000003"
+      },
+      "sourcePointer": "/durationSeconds",
+      "sourceRecord": "execution/pr-readback.json",
+      "sourceRecordSHA256": "794f773595db090d859720a5ae2defac9bb9a7fa052ad51bb61212cb56240b4e",
+      "sourceSpan": {
+        "endByte": 189,
+        "jsonType": "number",
+        "startByte": 171,
+        "token": "3.5633005420000003"
+      },
+      "token": "3.5633005420000003"
+    },
+    {
+      "jsonType": "number",
+      "publicFileSHA256": "49a33e33fe676bb37a4369df56cc7a42c6458916bbb864d99121f1efaf8fbb58",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/remote-readback/durationSeconds",
+      "publicSpan": {
+        "endByte": 1165,
+        "jsonType": "number",
+        "startByte": 1147,
+        "token": "0.4670897089999997"
+      },
+      "sourcePointer": "/durationSeconds",
+      "sourceRecord": "execution/remote-readback.json",
+      "sourceRecordSHA256": "16fcf6ea3fb7aba2e1d8673de9fcad89310537955ae3cf075e49237915ca2cef",
+      "sourceSpan": {
+        "endByte": 205,
+        "jsonType": "number",
+        "startByte": 187,
+        "token": "0.4670897089999997"
+      },
+      "token": "0.4670897089999997"
+    }
+  ],
+  "exactNumberTokenMappingCount": 5,
+  "exactTextCopies": [
+    {
+      "bytes": 17779,
+      "method": "EXACT_APPROVED_OR_SAFE_SAVED_TEXT_BYTES",
+      "publicPath": "capture/approved-pr-body.md",
+      "sha256": "f0f32760b1764e52089aa3f03cd1754fb5691c0aec0b6e8f82dd77380d0c788c",
+      "sourceRecord": "approved-pr-body.md"
+    },
+    {
+      "bytes": 1448,
+      "method": "EXACT_APPROVED_OR_SAFE_SAVED_TEXT_BYTES",
+      "publicPath": "history/final-binding-body-correction.json",
+      "sha256": "11832e3064fba6e319820d6f78154b5f84265546e4e1db192557c2004dfd08b2",
+      "sourceRecord": "final-binding-r2/public/focused-body-history-correction.json"
+    },
+    {
+      "bytes": 17167,
+      "method": "EXACT_APPROVED_OR_SAFE_SAVED_TEXT_BYTES",
+      "publicPath": "final-binding-review/c456-final-binding-review.json",
+      "sha256": "5b225e995fe76717324a7b1ff23cfacd4bddcfd721cfb15da1aee3877560f278",
+      "sourceRecord": "final-binding-review/c456-final-binding-review.json"
+    },
+    {
+      "bytes": 347,
+      "method": "EXACT_APPROVED_OR_SAFE_SAVED_TEXT_BYTES",
+      "publicPath": "final-binding-review/manifest.json",
+      "sha256": "36565892735525c2ad9aaab6797e92a8f7d918201815a1339a9ab0fe8bd73345",
+      "sourceRecord": "final-binding-review/manifest.json"
+    }
+  ],
+  "exactTextCopyCount": 4,
+  "historicalLabelsPreserved": true,
+  "mappingCount": 276,
+  "replays": {
+    "audit": 0,
+    "originalSourceOrInventory": 0,
+    "ownerOrPRQuery": 0,
+    "publisher": 0,
+    "runtimeOrTests": 0
+  },
+  "schema": 1,
+  "scope": "Exact original saved publication records to fixed safe projections. Raw PR/network, command arguments, job identifiers, and reader code remain private.",
+  "sourceIdentityFile": "private-record-identities.json",
+  "typedMappings": [
+    {
+      "jsonType": "string",
+      "publicPath": "projections/publication.json",
+      "publicPointer": "/atStartUTC",
+      "sourcePointer": "/atStartUTC",
+      "sourceRecord": "execution/terminal.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publication.json",
+      "publicPointer": "/bodyEditCompleted",
+      "sourcePointer": "/bodyEditCompleted",
+      "sourceRecord": "execution/terminal.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/publication.json",
+      "publicPointer": "/bodySHA256",
+      "sourcePointer": "/bodySHA256",
+      "sourceRecord": "execution/terminal.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publication.json",
+      "publicPointer": "/draft",
+      "sourcePointer": "/draft",
+      "sourceRecord": "execution/terminal.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/publication.json",
+      "publicPointer": "/finishedUTC",
+      "sourcePointer": "/finishedUTC",
+      "sourceRecord": "execution/terminal.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/publication.json",
+      "publicPointer": "/head",
+      "sourcePointer": "/head",
+      "sourceRecord": "execution/terminal.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publication.json",
+      "publicPointer": "/pushCompleted",
+      "sourcePointer": "/pushCompleted",
+      "sourceRecord": "execution/terminal.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publication.json",
+      "publicPointer": "/readbackVerified",
+      "sourcePointer": "/readbackVerified",
+      "sourceRecord": "execution/terminal.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/publication.json",
+      "publicPointer": "/remoteHead",
+      "sourcePointer": "/remoteHead",
+      "sourceRecord": "execution/terminal.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/publication.json",
+      "publicPointer": "/state",
+      "sourcePointer": "/state",
+      "sourceRecord": "execution/terminal.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/publication.json",
+      "publicPointer": "/status",
+      "sourcePointer": "/status",
+      "sourceRecord": "execution/terminal.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/publication.json",
+      "publicPointer": "/url",
+      "sourcePointer": "/url",
+      "sourceRecord": "execution/terminal.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/intent.json",
+      "publicPointer": "/atUTC",
+      "sourcePointer": "/atUTC",
+      "sourceRecord": "execution/intent.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/intent.json",
+      "publicPointer": "/bodySHA256",
+      "sourcePointer": "/bodySHA256",
+      "sourceRecord": "execution/intent.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/intent.json",
+      "publicPointer": "/force",
+      "sourcePointer": "/force",
+      "sourceRecord": "execution/intent.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/intent.json",
+      "publicPointer": "/head",
+      "sourcePointer": "/head",
+      "sourceRecord": "execution/intent.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/intent.json",
+      "publicPointer": "/merge",
+      "sourcePointer": "/merge",
+      "sourceRecord": "execution/intent.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/intent.json",
+      "publicPointer": "/operation",
+      "sourcePointer": "/operation",
+      "sourceRecord": "execution/intent.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/intent.json",
+      "publicPointer": "/previousPublishedHead",
+      "sourcePointer": "/previousPublishedHead",
+      "sourceRecord": "execution/intent.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/intent.json",
+      "publicPointer": "/release",
+      "sourcePointer": "/release",
+      "sourceRecord": "execution/intent.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/job-terminal.json",
+      "publicPointer": "/status",
+      "sourcePointer": "/job/status",
+      "sourceRecord": "root-publication-terminal.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/job-terminal.json",
+      "publicPointer": "/exit_code",
+      "sourcePointer": "/job/exit_code",
+      "sourceRecord": "root-publication-terminal.json"
+    },
+    {
+      "jsonType": "null",
+      "publicPath": "projections/job-terminal.json",
+      "publicPointer": "/error",
+      "sourcePointer": "/job/error",
+      "sourceRecord": "root-publication-terminal.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/job-terminal.json",
+      "publicPointer": "/started_at",
+      "sourcePointer": "/job/started_at",
+      "sourceRecord": "root-publication-terminal.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/job-terminal.json",
+      "publicPointer": "/finished_at",
+      "sourcePointer": "/job/finished_at",
+      "sourceRecord": "root-publication-terminal.json"
+    },
+    {
+      "jsonType": "number",
+      "publicPath": "projections/job-terminal.json",
+      "publicPointer": "/duration_s",
+      "sourcePointer": "/job/duration_s",
+      "sourceRecord": "root-publication-terminal.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/job-terminal.json",
+      "publicPointer": "/timeout_s",
+      "sourcePointer": "/job/timeout_s",
+      "sourceRecord": "root-publication-terminal.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/job-terminal.json",
+      "publicPointer": "/output_truncated",
+      "sourcePointer": "/job/output_truncated",
+      "sourceRecord": "root-publication-terminal.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/push/atUTC",
+      "sourcePointer": "/atUTC",
+      "sourceRecord": "execution/push.json"
+    },
+    {
+      "jsonType": "number",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/push/durationSeconds",
+      "sourcePointer": "/durationSeconds",
+      "sourceRecord": "execution/push.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/push/exitCode",
+      "sourcePointer": "/exitCode",
+      "sourceRecord": "execution/push.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/push/stdoutBytes",
+      "sourcePointer": "/stdoutBytes",
+      "sourceRecord": "execution/push.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/push/stdoutSHA256",
+      "sourcePointer": "/stdoutSHA256",
+      "sourceRecord": "execution/push.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/push/stderrBytes",
+      "sourcePointer": "/stderrBytes",
+      "sourceRecord": "execution/push.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/push/stderrSHA256",
+      "sourcePointer": "/stderrSHA256",
+      "sourceRecord": "execution/push.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/pr-edit/atUTC",
+      "sourcePointer": "/atUTC",
+      "sourceRecord": "execution/pr-edit.json"
+    },
+    {
+      "jsonType": "number",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/pr-edit/durationSeconds",
+      "sourcePointer": "/durationSeconds",
+      "sourceRecord": "execution/pr-edit.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/pr-edit/exitCode",
+      "sourcePointer": "/exitCode",
+      "sourceRecord": "execution/pr-edit.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/pr-edit/stdoutBytes",
+      "sourcePointer": "/stdoutBytes",
+      "sourceRecord": "execution/pr-edit.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/pr-edit/stdoutSHA256",
+      "sourcePointer": "/stdoutSHA256",
+      "sourceRecord": "execution/pr-edit.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/pr-edit/stderrBytes",
+      "sourcePointer": "/stderrBytes",
+      "sourceRecord": "execution/pr-edit.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/pr-edit/stderrSHA256",
+      "sourcePointer": "/stderrSHA256",
+      "sourceRecord": "execution/pr-edit.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/pr-readback/atUTC",
+      "sourcePointer": "/atUTC",
+      "sourceRecord": "execution/pr-readback.json"
+    },
+    {
+      "jsonType": "number",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/pr-readback/durationSeconds",
+      "sourcePointer": "/durationSeconds",
+      "sourceRecord": "execution/pr-readback.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/pr-readback/exitCode",
+      "sourcePointer": "/exitCode",
+      "sourceRecord": "execution/pr-readback.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/pr-readback/stdoutBytes",
+      "sourcePointer": "/stdoutBytes",
+      "sourceRecord": "execution/pr-readback.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/pr-readback/stdoutSHA256",
+      "sourcePointer": "/stdoutSHA256",
+      "sourceRecord": "execution/pr-readback.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/pr-readback/stderrBytes",
+      "sourcePointer": "/stderrBytes",
+      "sourceRecord": "execution/pr-readback.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/pr-readback/stderrSHA256",
+      "sourcePointer": "/stderrSHA256",
+      "sourceRecord": "execution/pr-readback.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/remote-readback/atUTC",
+      "sourcePointer": "/atUTC",
+      "sourceRecord": "execution/remote-readback.json"
+    },
+    {
+      "jsonType": "number",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/remote-readback/durationSeconds",
+      "sourcePointer": "/durationSeconds",
+      "sourceRecord": "execution/remote-readback.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/remote-readback/exitCode",
+      "sourcePointer": "/exitCode",
+      "sourceRecord": "execution/remote-readback.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/remote-readback/stdoutBytes",
+      "sourcePointer": "/stdoutBytes",
+      "sourceRecord": "execution/remote-readback.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/remote-readback/stdoutSHA256",
+      "sourcePointer": "/stdoutSHA256",
+      "sourceRecord": "execution/remote-readback.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/remote-readback/stderrBytes",
+      "sourcePointer": "/stderrBytes",
+      "sourceRecord": "execution/remote-readback.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/commands.json",
+      "publicPointer": "/remote-readback/stderrSHA256",
+      "sourcePointer": "/stderrSHA256",
+      "sourceRecord": "execution/remote-readback.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/schema",
+      "sourcePointer": "/schema",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/head",
+      "sourcePointer": "/head",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/oldPublishedHead",
+      "sourcePointer": "/oldPublishedHead",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/inventorySourceHead",
+      "sourcePointer": "/inventorySourceHead",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/atUTC",
+      "sourcePointer": "/atUTC",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/bodySHA256",
+      "sourcePointer": "/bodySHA256",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/oldBodySHA256",
+      "sourcePointer": "/oldBodySHA256",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/count",
+      "sourcePointer": "/count",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/bytes",
+      "sourcePointer": "/bytes",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/allowedPrefixes/0",
+      "sourcePointer": "/allowedPrefixes/0",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/all1935InventoryPathsAndBlobsUnchanged",
+      "sourcePointer": "/all1935InventoryPathsAndBlobsUnchanged",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/fiveExplicitInventoryInputBlobsUnchanged",
+      "sourcePointer": "/fiveExplicitInventoryInputBlobsUnchanged",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/monitorPayloadSHA256Unchanged",
+      "sourcePointer": "/monitorPayloadSHA256Unchanged",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/originalInventoryExclusionsApplied",
+      "sourcePointer": "/originalInventoryExclusionsApplied",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/originalR4SelectorCorrectionRetained",
+      "sourcePointer": "/originalR4SelectorCorrectionRetained",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/allChangedFilesUTF8AndNULFree",
+      "sourcePointer": "/allChangedFilesUTF8AndNULFree",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/allProductFlagsFalse",
+      "sourcePointer": "/allProductFlagsFalse",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/protectedProductScopesEqualApp160",
+      "sourcePointer": "/protectedProductScopesEqualApp160",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/documentationOnlyClaim",
+      "sourcePointer": "/documentationOnlyClaim",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/privateAncestorAbsent",
+      "sourcePointer": "/privateAncestorAbsent",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/freshThreeOwnerRefReadPassed",
+      "sourcePointer": "/freshThreeOwnerRefReadPassed",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/allSixPriorStoppedAuditsRemainFailed",
+      "sourcePointer": "/allSixPriorStoppedAuditsRemainFailed",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/failedFifthInvocationCloseoutSHA256",
+      "sourcePointer": "/failedFifthInvocationCloseoutSHA256",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/failedSixthHostComparisonSHA256",
+      "sourcePointer": "/failedSixthHostComparisonSHA256",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/failedSixthStoppedCaptureSHA256",
+      "sourcePointer": "/failedSixthStoppedCaptureSHA256",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/fullPRZeroOverlapCondition",
+      "sourcePointer": "/fullPRZeroOverlapCondition",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/productMergeAuthorized",
+      "sourcePointer": "/productMergeAuthorized",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/published",
+      "sourcePointer": "/published",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/sourceCustody/accepted",
+      "sourcePointer": "/sourceCustody/accepted",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/sourceCustody/authorityPath",
+      "sourcePointer": "/sourceCustody/authorityPath",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/sourceCustody/authoritySHA256",
+      "sourcePointer": "/sourceCustody/authoritySHA256",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/sourceCustody/distributionOrCorrespondingSourceClosureClaimed",
+      "sourcePointer": "/sourceCustody/distributionOrCorrespondingSourceClosureClaimed",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/sourceCustody/historicalAuthority/accepted",
+      "sourcePointer": "/sourceCustody/historicalAuthority/accepted",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/sourceCustody/historicalAuthority/path",
+      "sourcePointer": "/sourceCustody/historicalAuthority/path",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/sourceCustody/historicalAuthority/sha256",
+      "sourcePointer": "/sourceCustody/historicalAuthority/sha256",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/sourceCustody/historicalAuthority/unresolved",
+      "sourcePointer": "/sourceCustody/historicalAuthority/unresolved",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/sourceCustody/unresolved",
+      "sourcePointer": "/sourceCustody/unresolved",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/miniAppsExactOverlap/0",
+      "sourcePointer": "/miniAppsExactOverlap/0",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ciReuseScope/attempt",
+      "sourcePointer": "/ciReuseScope/attempt",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ciReuseScope/unchangedConsumedFiles",
+      "sourcePointer": "/ciReuseScope/unchangedConsumedFiles",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ciReuseScope/newCICoverageClaimed",
+      "sourcePointer": "/ciReuseScope/newCICoverageClaimed",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ciReuseScope/wholeRuntimeTreeEqualityClaimed",
+      "sourcePointer": "/ciReuseScope/wholeRuntimeTreeEqualityClaimed",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/qualifiedSourceIdentity/historicalConsumedInputs",
+      "sourcePointer": "/currentOwnerComparison/qualifiedSourceIdentity/historicalConsumedInputs",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/qualifiedSourceIdentity/historicalConsumedManifestSHA256",
+      "sourcePointer": "/currentOwnerComparison/qualifiedSourceIdentity/historicalConsumedManifestSHA256",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/qualifiedSourceIdentity/historicalExecutedCases",
+      "sourcePointer": "/currentOwnerComparison/qualifiedSourceIdentity/historicalExecutedCases",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/qualifiedSourceIdentity/historicalExecutedHostTree",
+      "sourcePointer": "/currentOwnerComparison/qualifiedSourceIdentity/historicalExecutedHostTree",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/qualifiedSourceIdentity/historicalExecutionAcceptanceExtended",
+      "sourcePointer": "/currentOwnerComparison/qualifiedSourceIdentity/historicalExecutionAcceptanceExtended",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/qualifiedSourceIdentity/historicalQualifiedMiniCommit",
+      "sourcePointer": "/currentOwnerComparison/qualifiedSourceIdentity/historicalQualifiedMiniCommit",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/qualifiedSourceIdentity/qualifiedMiniCommit",
+      "sourcePointer": "/currentOwnerComparison/qualifiedSourceIdentity/qualifiedMiniCommit",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/qualifiedSourceIdentity/qualifiedSourceHostTree",
+      "sourcePointer": "/currentOwnerComparison/qualifiedSourceIdentity/qualifiedSourceHostTree",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/qualifiedSourceIdentity/rootSourceOnlyDecisionSHA256",
+      "sourcePointer": "/currentOwnerComparison/qualifiedSourceIdentity/rootSourceOnlyDecisionSHA256",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/qualifiedSourceIdentity/sourceIdentityOnly",
+      "sourcePointer": "/currentOwnerComparison/qualifiedSourceIdentity/sourceIdentityOnly",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/qualifiedSourceIdentity/sourceReportManifestSHA256",
+      "sourcePointer": "/currentOwnerComparison/qualifiedSourceIdentity/sourceReportManifestSHA256",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/qualifiedSourceIdentity/sourceReportOverlapScope",
+      "sourcePointer": "/currentOwnerComparison/qualifiedSourceIdentity/sourceReportOverlapScope",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/qualifiedSourceIdentity/sourceReportSHA256",
+      "sourcePointer": "/currentOwnerComparison/qualifiedSourceIdentity/sourceReportSHA256",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/historicalHostTree",
+      "sourcePointer": "/currentOwnerComparison/historicalHostTree",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/historicalSourcePeerScopeUnchanged",
+      "sourcePointer": "/currentOwnerComparison/historicalSourcePeerScopeUnchanged",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/hostTreeAtQualifiedAndCapturedRefs",
+      "sourcePointer": "/currentOwnerComparison/hostTreeAtQualifiedAndCapturedRefs",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/miniAppsBefore",
+      "sourcePointer": "/currentOwnerComparison/miniAppsBefore",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/miniAppsCurrent",
+      "sourcePointer": "/currentOwnerComparison/miniAppsCurrent",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/miniCumulativePathBaseline",
+      "sourcePointer": "/currentOwnerComparison/miniCumulativePathBaseline",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/allOwnedPathsCompared",
+      "sourcePointer": "/currentOwnerComparison/allOwnedPathsCompared",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/publicationIncrementalPathsCompared",
+      "sourcePointer": "/currentOwnerComparison/publicationIncrementalPathsCompared",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/ownerRefReceiptSHA256",
+      "sourcePointer": "/currentOwnerComparison/ownerRefReceiptSHA256",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/ownerRefsStdoutSHA256",
+      "sourcePointer": "/currentOwnerComparison/ownerRefsStdoutSHA256",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/sameAuditComparisonSHA256",
+      "sourcePointer": "/currentOwnerComparison/sameAuditComparisonSHA256",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/newRuntimeCoverageClaimed",
+      "sourcePointer": "/currentOwnerComparison/newRuntimeCoverageClaimed",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/otherOwnerChangesIntegrated",
+      "sourcePointer": "/currentOwnerComparison/otherOwnerChangesIntegrated",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/sixHistoricalSelectedSourcesRequalifiedForCurrentCapture",
+      "sourcePointer": "/currentOwnerComparison/sixHistoricalSelectedSourcesRequalifiedForCurrentCapture",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/schema",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/schema",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/status",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/status",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/scope",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/scope",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/startedUTC",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/startedUTC",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/finishedUTC",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/finishedUTC",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/rootCandidate",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/rootCandidate",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/capturedMiniRevision",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/capturedMiniRevision",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/qualifiedMiniAnchor",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/qualifiedMiniAnchor",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/qualifiedAnchorIsAncestorOrEqual",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/qualifiedAnchorIsAncestorOrEqual",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/originalMiniBaseline",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/originalMiniBaseline",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/hostTree",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/hostTree",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/hostTrees/captured",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/hostTrees/captured",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/hostTrees/original",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/hostTrees/original",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/hostTrees/qualified",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/hostTrees/qualified",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/freshOwnerCaptureCount",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/freshOwnerCaptureCount",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/conditionalExactFetchAttempts",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/conditionalExactFetchAttempts",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/exactFetchSucceeded",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/exactFetchSucceeded",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/recordedSourceCommands",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/recordedSourceCommands",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/cumulativePathCount",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/cumulativePathCount",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/pathCountSinceQualified",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/pathCountSinceQualified",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/fullPROverlap/0",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/fullPROverlap/0",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/historicalPeerScopeExtended",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/historicalPeerScopeExtended",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/allSixHistoricalSelectedSourcesRequalified",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/allSixHistoricalSelectedSourcesRequalified",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/otherOwnerCodeImported",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/otherOwnerCodeImported",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/checkoutOrOwnerBranchMutation",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/checkoutOrOwnerBranchMutation",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/rootHeadAndWorktreeUnchanged",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/rootHeadAndWorktreeUnchanged",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/runtimeOrTestsExecuted",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/runtimeOrTestsExecuted",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/sourceComparisonWindowSeconds",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/sourceComparisonWindowSeconds",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/fetchTimeoutSeconds",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/fetchTimeoutSeconds",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/otherCommandTimeoutSeconds",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/otherCommandTimeoutSeconds",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/timeoutDrainSeconds",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/timeoutDrainSeconds",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/ownerComparison/capturedComparison/allRemainingOriginalPublicationGuardsStillRequired",
+      "sourcePointer": "/currentOwnerComparison/sameAuditCapturedMiniComparison/allRemainingOriginalPublicationGuardsStillRequired",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/documentationScopeQualification/fullPRZeroOverlapCondition",
+      "sourcePointer": "/documentationScopeQualification/fullPRZeroOverlapCondition",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/documentationScopeQualification/futureOwnerIntegrationStillUnresolved",
+      "sourcePointer": "/documentationScopeQualification/futureOwnerIntegrationStillUnresolved",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/documentationScopeQualification/historicalSharedPaths/0",
+      "sourcePointer": "/documentationScopeQualification/historicalSharedPaths/0",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/documentationScopeQualification/newerMiniWorkflowOrFixtureImported",
+      "sourcePointer": "/documentationScopeQualification/newerMiniWorkflowOrFixtureImported",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/documentationScopeQualification/noNewCIOrRuntimeAcceptance",
+      "sourcePointer": "/documentationScopeQualification/noNewCIOrRuntimeAcceptance",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/documentationScopeQualification/peerSHA256",
+      "sourcePointer": "/documentationScopeQualification/peerSHA256",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/documentationScopeQualification/productMergeAuthorized",
+      "sourcePointer": "/documentationScopeQualification/productMergeAuthorized",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/documentationScopeQualification/rootDecisionPath",
+      "sourcePointer": "/documentationScopeQualification/rootDecisionPath",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/documentationScopeQualification/rootDecisionSHA256",
+      "sourcePointer": "/documentationScopeQualification/rootDecisionSHA256",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/audit.json",
+      "publicPointer": "/documentationScopeQualification/sharedWorkflowAndRootFixtureUnchangedSincePublishedHead",
+      "sourcePointer": "/documentationScopeQualification/sharedWorkflowAndRootFixtureUnchangedSincePublishedHead",
+      "sourceRecord": "publication-audit-g4-cohort.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/G0Approved",
+      "sourcePointer": "/G0Approved",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/G1Approved",
+      "sourcePointer": "/G1Approved",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/G6Approved",
+      "sourcePointer": "/G6Approved",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/PRReadbackExitCode",
+      "sourcePointer": "/PRReadbackExitCode",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/auditSHA256",
+      "sourcePointer": "/auditSHA256",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/baseHead",
+      "sourcePointer": "/baseHead",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/bodyBytes",
+      "sourcePointer": "/bodyBytes",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/bodyEditExitCode",
+      "sourcePointer": "/bodyEditExitCode",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/bodySHA256",
+      "sourcePointer": "/bodySHA256",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/closedUTC",
+      "sourcePointer": "/closedUTC",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/custodyAccepted",
+      "sourcePointer": "/custodyAccepted",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/custodyTotal",
+      "sourcePointer": "/custodyTotal",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/distributionAllowed",
+      "sourcePointer": "/distributionAllowed",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/documentationBytes",
+      "sourcePointer": "/documentationBytes",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/documentationPaths",
+      "sourcePointer": "/documentationPaths",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/draft",
+      "sourcePointer": "/draft",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/force",
+      "sourcePointer": "/force",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/headBaseBodyAndOwnedBranchVerifiedFromOriginalSavedReadbacks",
+      "sourcePointer": "/headBaseBodyAndOwnedBranchVerifiedFromOriginalSavedReadbacks",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/merge",
+      "sourcePointer": "/merge",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/newQueriesOrActualReplay",
+      "sourcePointer": "/newQueriesOrActualReplay",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/normalFastForward",
+      "sourcePointer": "/normalFastForward",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/originalSixFailedAuditsUnchanged",
+      "sourcePointer": "/originalSixFailedAuditsUnchanged",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/previousPublishedHead",
+      "sourcePointer": "/previousPublishedHead",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/privateCapturedBytes",
+      "sourcePointer": "/privateCapturedBytes",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/privateCapturedFileCount",
+      "sourcePointer": "/privateCapturedFileCount",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/productAcceptance",
+      "sourcePointer": "/productAcceptance",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/publishedHead",
+      "sourcePointer": "/publishedHead",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/publisherSourceSHA256",
+      "sourcePointer": "/publisherSourceSHA256",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/pushExitCode",
+      "sourcePointer": "/pushExitCode",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/release",
+      "sourcePointer": "/release",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/remoteReadbackExitCode",
+      "sourcePointer": "/remoteReadbackExitCode",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/rootHeadHoldReleased",
+      "sourcePointer": "/rootHeadHoldReleased",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/schema",
+      "sourcePointer": "/schema",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/state",
+      "sourcePointer": "/state",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/status",
+      "sourcePointer": "/status",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/unresolved",
+      "sourcePointer": "/unresolved",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-closeout.json",
+      "publicPointer": "/url",
+      "sourcePointer": "/url",
+      "sourceRecord": "root-publication-closeout.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/G0Approved",
+      "sourcePointer": "/G0Approved",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/G1Approved",
+      "sourcePointer": "/G1Approved",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/G6Approved",
+      "sourcePointer": "/G6Approved",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/actualR3DestinationProbedOrCreatedDuringAuthorization",
+      "sourcePointer": "/actualR3DestinationProbedOrCreatedDuringAuthorization",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/allOriginalInventoryCIProductPrivacyOverlapAndPRGuardsRequired",
+      "sourcePointer": "/allOriginalInventoryCIProductPrivacyOverlapAndPRGuardsRequired",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/auditSHA256",
+      "sourcePointer": "/auditSHA256",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/authorizedUTC",
+      "sourcePointer": "/authorizedUTC",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/bodySHA256",
+      "sourcePointer": "/bodySHA256",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/currentAcceptedCustody",
+      "sourcePointer": "/currentAcceptedCustody",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/currentCustody237Authority",
+      "sourcePointer": "/currentCustody237Authority",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/dispositionSHA256",
+      "sourcePointer": "/dispositionSHA256",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/distributionAllowed",
+      "sourcePointer": "/distributionAllowed",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/documentationPaths",
+      "sourcePointer": "/documentationPaths",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/finalBindingPeerSHA256",
+      "sourcePointer": "/finalBindingPeerSHA256",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/head",
+      "sourcePointer": "/head",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/headHold",
+      "sourcePointer": "/headHold",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/historicalSixFailuresPreserved",
+      "sourcePointer": "/historicalSixFailuresPreserved",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/oneConditionalExactFetchOnly",
+      "sourcePointer": "/oneConditionalExactFetchOnly",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/originalAuditOrRuntimeReplay",
+      "sourcePointer": "/originalAuditOrRuntimeReplay",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/productMergeAuthorized",
+      "sourcePointer": "/productMergeAuthorized",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/publicationIncludedInThisInvocation",
+      "sourcePointer": "/publicationIncludedInThisInvocation",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/requiredContentArgumentCount",
+      "sourcePointer": "/requiredContentArgumentCount",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/requiredContentArguments/0",
+      "sourcePointer": "/requiredContentArguments/0",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/requiredContentArguments/1",
+      "sourcePointer": "/requiredContentArguments/1",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/requiredContentArguments/2",
+      "sourcePointer": "/requiredContentArguments/2",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/rootSoleDispatcher",
+      "sourcePointer": "/rootSoleDispatcher",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/sameAuditFreshThreeOwnerRefCaptureRequired",
+      "sourcePointer": "/sameAuditFreshThreeOwnerRefCaptureRequired",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/schema",
+      "sourcePointer": "/schema",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/sentinelTimeoutSeconds",
+      "sourcePointer": "/sentinelTimeoutSeconds",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/sourcePeerSHA256",
+      "sourcePointer": "/sourcePeerSHA256",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/status",
+      "sourcePointer": "/status",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/root-authorization.json",
+      "publicPointer": "/unresolved",
+      "sourcePointer": "/unresolved",
+      "sourceRecord": "root-authorization.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/G0Approved",
+      "sourcePointer": "/G0Approved",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/G1Approved",
+      "sourcePointer": "/G1Approved",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/G6Approved",
+      "sourcePointer": "/G6Approved",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/OPEN_DRAFTAndHeadBaseBodyReadbackRequired",
+      "sourcePointer": "/OPEN_DRAFTAndHeadBaseBodyReadbackRequired",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/actualAuditBytes",
+      "sourcePointer": "/actualAuditBytes",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/actualAuditReplayed",
+      "sourcePointer": "/actualAuditReplayed",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/actualAuditSHA256",
+      "sourcePointer": "/actualAuditSHA256",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/all1935Inventory39CI5ProductGuardsPassed",
+      "sourcePointer": "/all1935Inventory39CI5ProductGuardsPassed",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/bodyBytes",
+      "sourcePointer": "/bodyBytes",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/bodySHA256",
+      "sourcePointer": "/bodySHA256",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/boundPublisherBytes",
+      "sourcePointer": "/boundPublisherBytes",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/boundPublisherSHA256",
+      "sourcePointer": "/boundPublisherSHA256",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/closedUTC",
+      "sourcePointer": "/closedUTC",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/completeInverseToClosedPublisherTemplate",
+      "sourcePointer": "/completeInverseToClosedPublisherTemplate",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/custodyAccepted",
+      "sourcePointer": "/custodyAccepted",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/digestValuesBound",
+      "sourcePointer": "/digestValuesBound",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/distributionAllowed",
+      "sourcePointer": "/distributionAllowed",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/documentationBytes",
+      "sourcePointer": "/documentationBytes",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/documentationPaths",
+      "sourcePointer": "/documentationPaths",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/head",
+      "sourcePointer": "/head",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/literalOccurrencesBound",
+      "sourcePointer": "/literalOccurrencesBound",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/newRuntimeOrCICoverageClaimed",
+      "sourcePointer": "/newRuntimeOrCICoverageClaimed",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/noForceMergeRelease",
+      "sourcePointer": "/noForceMergeRelease",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/normalFastForwardOnly",
+      "sourcePointer": "/normalFastForwardOnly",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/originalSixFailedAuditsUnchanged",
+      "sourcePointer": "/originalSixFailedAuditsUnchanged",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/originalTerminalSHA256",
+      "sourcePointer": "/originalTerminalSHA256",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/productAcceptance",
+      "sourcePointer": "/productAcceptance",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/publisherTemplateSHA256",
+      "sourcePointer": "/publisherTemplateSHA256",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/rootHeadHoldRemainsActive",
+      "sourcePointer": "/rootHeadHoldRemainsActive",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/rootSoleDispatcher",
+      "sourcePointer": "/rootSoleDispatcher",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/sameAuditOwnerCapturePassed",
+      "sourcePointer": "/sameAuditOwnerCapturePassed",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/schema",
+      "sourcePointer": "/schema",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/status",
+      "sourcePointer": "/status",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/publisher-binding.json",
+      "publicPointer": "/unresolved",
+      "sourcePointer": "/unresolved",
+      "sourceRecord": "publication-binding-proof.json"
+    },
+    {
+      "jsonType": "integer",
+      "publicPath": "projections/readback.json",
+      "publicPointer": "/number",
+      "sourcePointer": "/number",
+      "sourceRecord": "execution/pr-readback.stdout"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/readback.json",
+      "publicPointer": "/state",
+      "sourcePointer": "/state",
+      "sourceRecord": "execution/pr-readback.stdout"
+    },
+    {
+      "jsonType": "boolean",
+      "publicPath": "projections/readback.json",
+      "publicPointer": "/draft",
+      "sourcePointer": "/draft",
+      "sourceRecord": "execution/pr-readback.stdout"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/readback.json",
+      "publicPointer": "/html_url",
+      "sourcePointer": "/html_url",
+      "sourceRecord": "execution/pr-readback.stdout"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/readback.json",
+      "publicPointer": "/head",
+      "sourcePointer": "/head/sha",
+      "sourceRecord": "execution/pr-readback.stdout"
+    },
+    {
+      "jsonType": "string",
+      "publicPath": "projections/readback.json",
+      "publicPointer": "/base",
+      "sourcePointer": "/base/sha",
+      "sourceRecord": "execution/pr-readback.stdout"
+    }
+  ]
+}

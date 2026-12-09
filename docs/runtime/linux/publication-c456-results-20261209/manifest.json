@@ -1,0 +1,106 @@
+{
+  "baseCommit": "400810b1f21e6021be2df85722b42e242cfc5237",
+  "files": [
+    {
+      "bytes": 2253,
+      "path": "README.md",
+      "sha256": "a40b4203a6c57726dd9629ac6076bfb47fa6e1b3b086e7a5601a7095d3de1f1d"
+    },
+    {
+      "bytes": 5873,
+      "path": "canonical-references.json",
+      "sha256": "44faca159997339c97b6932106a75ab012c151bd17302de31e4951211d3f1f3d"
+    },
+    {
+      "bytes": 17779,
+      "path": "capture/approved-pr-body.md",
+      "sha256": "f0f32760b1764e52089aa3f03cd1754fb5691c0aec0b6e8f82dd77380d0c788c"
+    },
+    {
+      "bytes": 3107,
+      "path": "closure.json",
+      "sha256": "81bf968e54e054f09eb25b0ba9e1ea623a378069d54277ac4990f26ef36da800"
+    },
+    {
+      "bytes": 17167,
+      "path": "final-binding-review/c456-final-binding-review.json",
+      "sha256": "5b225e995fe76717324a7b1ff23cfacd4bddcfd721cfb15da1aee3877560f278"
+    },
+    {
+      "bytes": 347,
+      "path": "final-binding-review/manifest.json",
+      "sha256": "36565892735525c2ad9aaab6797e92a8f7d918201815a1339a9ab0fe8bd73345"
+    },
+    {
+      "bytes": 1448,
+      "path": "history/final-binding-body-correction.json",
+      "sha256": "11832e3064fba6e319820d6f78154b5f84265546e4e1db192557c2004dfd08b2"
+    },
+    {
+      "bytes": 789,
+      "path": "ledger-disposition.json",
+      "sha256": "936271a9b8cfc66ebb4c893ffac6dcdfe8d1b99c7920cf3aef1498d906a1ae0d"
+    },
+    {
+      "bytes": 4779,
+      "path": "private-record-identities.json",
+      "sha256": "c180baf7017de8789322ccf8b25d06cdb1a39f4e4530cf3005bc911e2fdcf113"
+    },
+    {
+      "bytes": 79381,
+      "path": "projection-correspondence.json",
+      "sha256": "c45afdc0b23377b5b24aaddb7129b0ce6daafda2a444b545f10e6f07e38ba129"
+    },
+    {
+      "bytes": 7007,
+      "path": "projections/audit.json",
+      "sha256": "93d4d9154a42aa4a92edd6b563ba78ee16094faa974a71ccbae238e90675773b"
+    },
+    {
+      "bytes": 1412,
+      "path": "projections/commands.json",
+      "sha256": "49a33e33fe676bb37a4369df56cc7a42c6458916bbb864d99121f1efaf8fbb58"
+    },
+    {
+      "bytes": 391,
+      "path": "projections/intent.json",
+      "sha256": "0a2aee84f4f57d0b28108ebf7fac191011257d45ca428d4dd0a429563119c0e2"
+    },
+    {
+      "bytes": 240,
+      "path": "projections/job-terminal.json",
+      "sha256": "a8c8596060c2486596121541e948f9a9e3e12f457372a16f065f416ae6f26ea9"
+    },
+    {
+      "bytes": 534,
+      "path": "projections/publication.json",
+      "sha256": "dce801930dc1689af2030910cbab1941031de9f4e843fcf9eca3395a9f844e95"
+    },
+    {
+      "bytes": 1495,
+      "path": "projections/publisher-binding.json",
+      "sha256": "4ab7706fb044928af4ca34325f7580b47d373e394a6b1ab57ead09e8e0b96500"
+    },
+    {
+      "bytes": 455,
+      "path": "projections/readback.json",
+      "sha256": "d32e16c5bcbef549a5858d1099dd4c35ae2980c482930671fa292ab624572c22"
+    },
+    {
+      "bytes": 1621,
+      "path": "projections/root-authorization.json",
+      "sha256": "cee0b3decd99e379067b1021cc04db060c4666113fc7a5df9747e3fc49733d17"
+    },
+    {
+      "bytes": 1408,
+      "path": "projections/root-closeout.json",
+      "sha256": "6c49250c1ec797c6ddab252216e4f966aaeb91d9eefa869858fb9ac5e055c0c9"
+    }
+  ],
+  "newCustodyRows": 0,
+  "originalOperationsReplayed": 0,
+  "payloadBytes": 147486,
+  "payloadFiles": 19,
+  "schema": 1,
+  "scope": "Safe additive c456 publication result only; raw operation records remain private."
+}
