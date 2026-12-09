@@ -6,11 +6,17 @@ import UIKit
 @MainActor
 final class HanlinPost149201NavigationUITests: XCTestCase {
     private let app = XCUIApplication()
+    private var restoreFullScreenAppsAfterResize = false
 
     override func setUpWithError() throws { continueAfterFailure = false }
     override func tearDownWithError() throws {
         app.terminate()
         XCUIDevice.shared.orientation = .portrait
+        if restoreFullScreenAppsAfterResize {
+            let restored = try restoreFullScreenAppsMode()
+            XCTAssertTrue(restored,
+                          "The real iPadOS Full Screen Apps mode must be restored before another test")
+        }
     }
 
     private var editor: XCUIElement {
@@ -308,6 +314,27 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         control.tap()
     }
 
+    private func restoreFullScreenAppsMode() throws -> Bool {
+        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        settings.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        settings.launch()
+        defer { settings.terminate() }
+        try tapOSSetting("Multitasking & Gestures", in: settings)
+        try tapOSSetting("Full Screen Apps", in: settings)
+        let fullScreen = settings.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Full Screen Apps"))
+        let windowed = settings.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@", "Windowed Apps"))
+        let restored = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            fullScreen.allElementsBoundByIndex.contains { $0.isSelected }
+                && windowed.firstMatch.exists
+                && !windowed.allElementsBoundByIndex.contains { $0.isSelected }
+        }, object: nil)
+        let result = XCTWaiter.wait(for: [restored], timeout: 10)
+        attachWindowState("ipad-settings-restored-full-screen-apps", application: settings)
+        return result == .completed
+    }
+
     private func prepareWideWindow(_ name: String) -> CGRect {
         // iPadOS preserves the previous size across languages and failed runs.
         // Use the physical display in points, never a simulated container width.
@@ -432,6 +459,8 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         settings.launch()
         defer { settings.terminate() }
         try tapOSSetting("Multitasking & Gestures", in: settings)
+        // Teardown must restore the OS mode even if a later resize assertion fails.
+        restoreFullScreenAppsAfterResize = true
         try tapOSSetting("Windowed Apps", in: settings)
         attachWindowState("ipad-settings-windowed-apps-selected", application: settings)
         settings.terminate()
@@ -491,6 +520,8 @@ final class HanlinPost149201NavigationUITests: XCTestCase {
         settings.launch()
         defer { settings.terminate() }
         try tapOSSetting("Multitasking & Gestures", in: settings)
+        // Teardown must restore the OS mode even if a later resize assertion fails.
+        restoreFullScreenAppsAfterResize = true
         try tapOSSetting("Windowed Apps", in: settings)
         attachWindowState("ipad-settings-windowed-apps-selected-en", application: settings)
         settings.terminate()
