@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "status": "ONE_ORIGINAL_PORTABLE_GATE_PASSED_AND_PHYSICALLY_CLOSED",
+  "sourceCommit": "ed143dd0d90e608058d33e5049e533640048fef4",
+  "mapSHA256": "523da8fe8d72159c7190aa970526a0ac145104f384405361e92b8645819f6ff0",
+  "jobID": "job_b072cc4b705b",
+  "actualCounts": {
+    "unique": 835,
+    "PASS": 833,
+    "SKIPPED": 2,
+    "FAIL": 0,
+    "ERROR": 0
+  },
+  "primaryFiles": [
+    {
+      "path": "RESULT.json",
+      "bytes": 3552,
+      "sha256": "01b2f3f665b6b054aec749249cd25c350cf7112af5f9a1fdfdf37889964b1944",
+      "mode": "0644"
+    },
+    {
+      "path": "ci-router-cache-inputs.log",
+      "bytes": 171568,
+      "sha256": "4e24c8f551058308f18aa1183900f8af8d21df66b5caa6b986a33b09fee7d8fa",
+      "mode": "0644"
+    },
+    {
+      "path": "UNIQUE-CASE-LEDGER02.json",
+      "bytes": 732672,
+      "sha256": "236b1de9c13bea36e3258710a9a13c7fb0a3f7219c4d84aa23a28b657ccc8dbc",
+      "mode": "0644"
+    },
+    {
+      "path": "INDEPENDENT-CLOSURE.json",
+      "bytes": 4523,
+      "sha256": "65f941e6e8fb727f7637b58735b6767ac17ac4857f2daf6e38657a343a889a78",
+      "mode": "0644"
+    },
+    {
+      "path": "FINAL-PHYSICAL-CLOSURE.json",
+      "bytes": 3908,
+      "sha256": "dd4b15ad4abc2be02415c2f64809f26ead6da2f1df07525ab29e58d3578499ec",
+      "mode": "0644"
+    },
+    {
+      "path": "ACCEPTANCE.json",
+      "bytes": 1638,
+      "sha256": "150e43290eaeb7f2079aa4415fc68c51dbd3983ed1dede3790a99964f51f588a",
+      "mode": "0644"
+    },
+    {
+      "path": "INBOX-RELEASE.json",
+      "bytes": 1261,
+      "sha256": "fd33d00f0b499520cb3831e75354512b893c6a580ac33ace68274e3bdc3bed76",
+      "mode": "0644"
+    },
+    {
+      "path": "PARSER02-CORRECTION-ACCEPTANCE.json",
+      "bytes": 624,
+      "sha256": "6c28be2e2e000fc8d16c822d20b020b01907ab9897bd60b6264caba2b3635d55",
+      "mode": "0644"
+    }
+  ],
+  "preservedReportingFailure": [
+    {
+      "path": "CURRENT-CASE-DEFINITIONS.json",
+      "bytes": 480866,
+      "sha256": "e535de43f2ed07b2889babcc003da984aa0c4dddac7ff817d631637ab4f359d3",
+      "mode": "0644"
+    },
+    {
+      "path": "UNIQUE-CASE-LEDGER.json",
+      "bytes": 732679,
+      "sha256": "6404bc2754f1535ce348083aa5730629f4230e628f49ebd1805a6e26cabc1f43",
+      "mode": "0644"
+    },
+    {
+      "path": "PARSER-RESULT.json",
+      "bytes": 661,
+      "sha256": "3c185d3c31d38fdb834a4474e03877d65604008304932be1c34c6b7c732dff25",
+      "mode": "0644"
+    },
+    {
+      "path": "PARSER01-METADATA-DIAGNOSTIC.json",
+      "bytes": 2073,
+      "sha256": "8e0086c0d40a26bd567e6b1e19349dd87bc7078fff28d3f74396be13ff54dc35",
+      "mode": "0644"
+    }
+  ],
+  "rootWCIHeldThroughClosure": true,
+  "sourceAndPriorProofsUnchanged": true,
+  "gitPublicationByThisAgent": false,
+  "nativeOrMacActions": false,
+  "newTestExecutions": 1,
+  "parserCorrectionTestReplays": 0,
+  "retainedCheckoutAllocatedBytes": 852570112,
+  "temporaryFutureForecastReleasedBytes": 1073741824,
+  "releaseMessage": "msg-9a2b928486d249a8b69c86f313f0f363",
+  "nextWork": "Root-owned integration and separate old Mac1 lease evidence reconciliation only."
+}

@@ -1,0 +1,7 @@
+{
+  "atUTC": "2026-12-09T03:50:26.364520+00:00",
+  "phase": "proof-publication01",
+  "returncode": 1,
+  "rawOutput": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_577ad98409964babaf165d5d57565b2f/script.py\", line 35, in <module>\n    with dst.open(\"xb\") as f:f.write(b)\n         ^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileExistsError: [Errno 17] File exists: '/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/docs/miniapp-sdk/evidence/expo-table-integration-20261209/PortableCI/HANDOFF.json'",
+  "disposition": "Partial owned documentation copies retained. HANDOFF.json was already included by the authoritative CONTENTS manifest and was appended a second time by root assembly. No staging, commit, push, test or product mutation occurred. Resume only after exact existing-byte verification, deduplicate identical source destinations and preserve this setup diagnostic."
+}

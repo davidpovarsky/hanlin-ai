@@ -1,0 +1,225 @@
+diff --git a/Packages/HanlinExpoUI/src/miniapp-actions.ts b/Packages/HanlinExpoUI/src/miniapp-actions.ts
+index f11541ffc6d..68a05347cae 100644
+--- a/Packages/HanlinExpoUI/src/miniapp-actions.ts
++++ b/Packages/HanlinExpoUI/src/miniapp-actions.ts
+@@ -67,7 +67,14 @@ export async function serveMiniAppActions(invoke: MiniAppInvoke, handlers: MiniA
+       if (encoded === undefined) throw new Error('Action result is not JSON serializable.');
+       response = { id: invocationID, value: JSON.parse(encoded) as MiniAppJSONValue };
+     } catch (error) {
+-      response = { id: invocationID, error: error instanceof Error ? error.message : String(error) };
++      let message = 'Action failed.';
++      try {
++        const displayed = error instanceof Error ? error.message : String(error);
++        if (typeof displayed === 'string') message = displayed;
++      } catch {
++        // A rejected value must not turn display formatting into a transport failure.
++      }
++      response = { id: invocationID, error: message };
+     }
+     if (deliveryID !== undefined) response.deliveryID = deliveryID;
+     // Deliberately outside the handler catch: unknown IDs, malformed tokens,
+diff --git a/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs b/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs
+index 026fc188f3f..5215fc21943 100644
+--- a/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs
++++ b/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs
+@@ -419,3 +419,65 @@ test('completion ACK uses the delivered id after handler return and then service
+     'actions.next', 'actions.complete', 'actions.next'
+   ]);
+ });
++
++test('an unformattable handler rejection is a failed reply and the next request is serviced', async () => {
++  const rejection = Object.create(null);
++  rejection.reason = 'synthetic unavailable';
++  const replies = [];
++  const operations = [];
++  const closed = new Error('test session closed');
++  let reads = 0;
++  const invoke = async (operation, payload) => {
++    operations.push(operation);
++    if (operation === 'actions.register') return { ok: true };
++    if (operation === 'actions.next') {
++      if (reads === 0) { reads++; return firstDelivery; }
++      if (reads === 1) { reads++; return secondDelivery; }
++      throw closed;
++    }
++    assert.equal(operation, 'actions.complete');
++    replies.push(payload);
++    return completionACK(payload.id === firstDelivery.id ? firstDelivery : secondDelivery);
++  };
++  await assert.rejects(serveMiniAppActions(invoke, { search: request => {
++    if (request.id === firstDelivery.id) throw rejection;
++    return 'second-result';
++  } }), error => error === closed);
++  assert.deepEqual(replies, [
++    { id: firstDelivery.id, deliveryID: firstDelivery.deliveryID, error: 'Action failed.' },
++    { id: secondDelivery.id, deliveryID: secondDelivery.deliveryID, value: 'second-result' }
++  ]);
++  assert.deepEqual(operations, [
++    'actions.register', 'actions.next', 'actions.complete',
++    'actions.next', 'actions.complete', 'actions.next'
++  ]);
++});
++
++test('an unreadable Error message still produces a failed completion', async () => {
++  const rejection = new Error('synthetic failure');
++  Object.defineProperty(rejection, 'message', {
++    get() { throw new Error('synthetic display unavailable'); }
++  });
++  const ops = await oneRequest(() => { throw rejection; });
++  assert.deepEqual(ops.find(x => x.operation === 'actions.complete').payload,
++    { id: 'request-1', error: 'Action failed.' });
++});
++
++test('a non-string Error message cannot become a successful reply', async () => {
++  const rejection = new Error('synthetic failure');
++  rejection.message = { reason: 'synthetic non-string display' };
++  const ops = await oneRequest(() => { throw rejection; });
++  const completion = ops.find(x => x.operation === 'actions.complete').payload;
++  assert.deepEqual(completion, { id: 'request-1', error: 'Action failed.' });
++  assert.equal(typeof completion.error, 'string');
++  assert.equal(Object.hasOwn(completion, 'value'), false);
++});
++
++test('ordinary Error and string rejections retain their exact display text', async () => {
++  for (const rejection of [new Error('synthetic failure'), new Error(''), 'synthetic string', '']) {
++    const expected = rejection instanceof Error ? rejection.message : rejection;
++    const ops = await oneRequest(() => { throw rejection; });
++    assert.deepEqual(ops.find(x => x.operation === 'actions.complete').payload,
++      { id: 'request-1', error: expected });
++  }
++});
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift
+index ba9b3ab069a..8c6308c0aa7 100644
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift
+@@ -141,7 +141,7 @@ enum OpenUIComponentMetadataSource {
+             schemaVersion: 1, catalog: reference,
+             sourcePackages: manifest.packages, resourceSHA256: hashes,
+             definitions: definitions,
+-            childOnlyComponentNames: ["CheckBoxItem", "RadioItem", "SelectItem", "SwitchItem", "TabItem"]
++            childOnlyComponentNames: ["CheckBoxItem", "Col", "RadioItem", "SelectItem", "SwitchItem", "TabItem"]
+                 .filter { name in definitions.contains { $0.mapping.typeName == name } }.sorted(),
+             unavailableComponentNames: catalog.components.filter { name in
+                 !definitions.contains { $0.mapping.typeName == name }
+@@ -227,6 +227,18 @@ enum OpenUIComponentMetadataSource {
+         }
+ 
+         return [
++            // Original react-ui 0.18.9 owns column topology and cell contents.
++            // Paging/search/sort are renderer-local; Col.type is a display hint.
++            definition("Table", semanticID: "hanlin.component.table",
++                properties: [:], children: [.init(property: "columns", cardinality: .list)],
++                interactive: true),
++            definition("Col", semanticID: "hanlin.component.table-column",
++                properties: ["label": string, "data": .any,
++                    "type": optional(values(["string", "number", "action"]))],
++                required: ["label", "data"],
++                examples: ["label": .string("Example"),
++                    "data": .array([.string("First"), .string("Second")])],
++                label: .property("label")),
+             // Original react-ui 0.18.9 owns the item/content schemas and
+             // selection lifecycle. A TabItem value is identity, not a $binding.
+             definition("Tabs", semanticID: "hanlin.component.tabs",
+diff --git a/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift b/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift
+index e3dd28e7cc6..6886e92244e 100644
+--- a/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift
++++ b/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift
+@@ -30,7 +30,7 @@ struct OpenUIComponentMetadataTests {
+         #expect(names.count == metadata.definitions.count)
+         #expect(!names.isEmpty)
+         #expect(metadata.childOnlyComponentNames == [
+-            "CheckBoxItem", "RadioItem", "SelectItem", "SwitchItem", "TabItem"
++            "CheckBoxItem", "Col", "RadioItem", "SelectItem", "SwitchItem", "TabItem"
+         ])
+         #expect(Set(metadata.childOnlyComponentNames).isSubset(of: names))
+         #expect(names.isSubset(of: Set(catalog.componentNames)))
+@@ -184,7 +184,7 @@ struct OpenUIComponentMetadataTests {
+         #expect(names == [
+             "Input", "TextArea", "Select", "SelectItem", "Slider", "Button", "Buttons",
+             "Form", "FormControl", "Label", "CheckBoxGroup", "CheckBoxItem",
+-            "SwitchGroup", "SwitchItem", "RadioGroup", "RadioItem", "Tabs", "TabItem"
++            "SwitchGroup", "SwitchItem", "RadioGroup", "RadioItem", "Tabs", "TabItem", "Table", "Col"
+         ])
+         let tabs = try #require(metadata.definition(named: "Tabs"))
+         let item = try #require(metadata.definition(named: "TabItem"))
+@@ -256,6 +256,80 @@ struct OpenUIComponentMetadataTests {
+         #expect(torahInput.mapping.catalog != input.mapping.catalog)
+         #expect(torahInput.resolvedPropertySchema == input.resolvedPropertySchema)
+     }
++
++    @Test(arguments: ["original", "torah"])
++    func tableMetadataPreservesOriginalColumnAndLocalStateBoundaries(_ key: String) async throws {
++        let catalog = try key == "torah" ? OpenUICatalogs.torah() : OpenUICatalogs.original()
++        let metadata = try await requiredMetadata(catalog.reference)
++        let table = try #require(metadata.definition(named: "Table"))
++        let column = try #require(metadata.definition(named: "Col"))
++        #expect(table.reference == .init("hanlin.component.table"))
++        #expect(column.reference == .init("hanlin.component.table-column"))
++
++        // The original schema owns column topology. Local paging, search and
++        // sorting are not additional model-writable properties or bindings.
++        #expect(table.resolvedPropertySchema == .object(
++            properties: [:], required: [], additionalProperties: false
++        ))
++        #expect(table.childSlots == [.init(property: "columns", cardinality: .list)])
++        let string: HanlinValueSchema = .string(minLength: nil, maxLength: nil, pattern: nil)
++        #expect(column.resolvedPropertySchema == .object(
++            properties: [
++                "label": string, "data": .any,
++                "type": .oneOf([
++                    .enumeration([.string("string"), .string("number"), .string("action")]), .null
++                ])
++            ], required: ["label", "data"], additionalProperties: false
++        ))
++        #expect(column.childSlots.isEmpty)
++        #expect(column.requirements.accessibility.labelSource == .property("label"))
++        for definition in [table, column] {
++            try definition.validateMetadata()
++            #expect(definition.bindings.isEmpty)
++            #expect(definition.actions.isEmpty)
++            #expect(definition.requirements.accessibility.valueProperty == nil)
++            #expect(definition.mapping.catalog == catalog.reference)
++            #expect(!metadata.unavailableComponentNames.contains(definition.mapping.typeName))
++        }
++        // An "action" display hint does not grant an action. The original
++        // evaluator/renderer still owns nested cell actions and their context.
++        #expect(metadata.childOnlyComponentNames.contains("Col"))
++        #expect(!metadata.childOnlyComponentNames.contains("Table"))
++    }
++
++    @Test(arguments: [
++        PresentationValue.null,
++        .string("scalar"),
++        .number(3),
++        .array([.string("First"), .number(2), .null]),
++        .object(["label": .string("Continue"), "nested": .array([.object(["enabled": .bool(true)])])])
++    ])
++    func columnMetadataRoundTripsUnconstrainedExampleData(_ data: PresentationValue) async throws {
++        let metadata = try await requiredMetadata(.init("openui.original"))
++        let column = try #require(metadata.definition(named: "Col"))
++        let example = HanlinComponentDefinition(
++            reference: column.reference, mapping: column.mapping, usage: column.usage,
++            resolvedPropertySchema: column.resolvedPropertySchema,
++            exampleProperties: ["label": .string("Example"), "data": data],
++            bindings: column.bindings, actions: column.actions,
++            childSlots: column.childSlots, requirements: column.requirements
++        )
++        // Metadata validates and encodes documentation data only. It neither
++        // validates a wire program nor evaluates or renders these cell values.
++        try example.validateMetadata()
++        let restored = try JSONDecoder().decode(
++            HanlinComponentDefinition.self, from: JSONEncoder().encode(example)
++        )
++        #expect(restored == example)
++        #expect(restored.exampleProperties["data"] == data)
++        guard case let .object(properties, required, _) = restored.resolvedPropertySchema else {
++            Issue.record("Expected original column property object"); return
++        }
++        #expect(properties["data"] == .any)
++        #expect(required == ["label", "data"])
++        #expect(restored.bindings.isEmpty)
++        #expect(restored.actions.isEmpty)
++    }
+ }
+ 
+ private func requiredMetadata(_ reference: PresentationReference) async throws -> OpenUIComponentMetadata {

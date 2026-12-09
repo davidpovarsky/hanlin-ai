@@ -1,0 +1,40 @@
+--- original/reconcile_broad_cases.py
++++ current/reconcile_broad_cases.py
+@@ -7,15 +7,15 @@
+ import re
+ 
+ H = Path('/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3')
+-E = H / 'ci-router-broad-current-candidate01'
+-W = Path('/mnt/development/projects/worktrees/hanlin-ci-router-source-contracts-3be487f3')
++E = H / 'ci-router-broad-integrated-candidate01'
++W = Path('/mnt/development/projects/worktrees/hanlin-ci-router-integrated-3be487f3')
+ 
+ def sha(path):
+     return hashlib.sha256(path.read_bytes()).hexdigest()
+ 
+-prior = json.loads((H / 'ci-router-contract-correction01/FINAL-CASE-LEDGER.json').read_text())
++prior = json.loads((E / 'CURRENT-CASE-DEFINITIONS.json').read_text())
+ expected = {row['id']: row for row in prior['cases']}
+-assert len(expected) == len(prior['cases']) == 834
++assert len(expected) == len(prior['cases']) == 835
+ result = json.loads((E / 'RESULT.json').read_text())
+ raw_path = E / 'ci-router-cache-inputs.log'
+ assert sha(raw_path) == result['log']['sha256']
+@@ -65,7 +65,7 @@
+         row['outcomeOrigin'] = 'THIS_BROAD_INVOCATION_ONLY'
+         row['previousDispositionForHistoryOnly'] = definition['disposition']
+ summary = collections.Counter(row['status'] for row in records)
+-complete = (not duplicates and not unknown and not missing and len(records) == 834
++complete = (not duplicates and not unknown and not missing and len(records) == 835
+             and all(row.get('sourceMatchesCurrentDefinitionLedger') is True for row in records)
+             and summary.get('UNRESOLVED_RAW_RECORD', 0) == 0)
+ ledger = {'schemaVersion': 1, 'createdUTC': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+@@ -77,7 +77,7 @@
+           'expectedButMissingIdentities': missing, 'exactCurrentSetReconciled': complete,
+           'reportedSummary': result['summary'], 'terminalSummary': result['terminalSummary'],
+           'historicalResultsUsedAsCurrentOutcomes': 0, 'testsExecutedByThisParser': 0,
+-          'definitionLedgerSHA256': sha(H / 'ci-router-contract-correction01/FINAL-CASE-LEDGER.json'),
++          'definitionLedgerSHA256': sha(E / 'CURRENT-CASE-DEFINITIONS.json'),
+           'definitionReuseScope': 'Identity/source metadata only; every outcome comes from this exact broad raw log.',
+           'cases': records}
+ with (E / 'UNIQUE-CASE-LEDGER.json').open('x') as stream:

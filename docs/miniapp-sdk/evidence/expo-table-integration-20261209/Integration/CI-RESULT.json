@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "Scripts/CI/plan_affected_validation.py",
+    "--repository",
+    "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+    "--base-sha",
+    "7b71827eaf285d8550cf5459d013105256fe314c",
+    "--head-sha",
+    "ed143dd0d90e608058d33e5049e533640048fef4",
+    "--json-output",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/CI-PLAN.json"
+  ],
+  "exit": 0,
+  "elapsedSeconds": 113.44695554999635,
+  "stdoutSHA256": "62e9640a97c8b4d64e6a04b8cf21786f0e250ea2a6f1965cdae1d30658aa524a",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "head": "ed143dd0d90e608058d33e5049e533640048fef4",
+  "atUTC": "2026-12-09T03:34:24.302958+00:00",
+  "requestedOuter": 250,
+  "originalChildLimit": 180
+}

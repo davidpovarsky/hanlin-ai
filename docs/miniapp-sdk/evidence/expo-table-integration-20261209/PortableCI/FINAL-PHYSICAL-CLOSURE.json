@@ -1,0 +1,160 @@
+{
+  "utc": "2026-12-09T03:43:31.621831+00:00",
+  "observerPID": 3453765,
+  "scope": "All9 recorded test/controller/parser/previous-observer PIDs and4 groups; exact kernel absence twice, no fleet scan/signals. Current observer is this synchronous readback only.",
+  "samples": [
+    {
+      "utc": "2026-12-09T03:43:30.893865+00:00",
+      "values": [
+        {
+          "kind": "PID",
+          "id": 3450113,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3450115,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3450195,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3452299,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3452300,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3452324,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3453357,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3453358,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3453360,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PGID",
+          "id": 3450113,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PGID",
+          "id": 3450195,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PGID",
+          "id": 3452299,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PGID",
+          "id": 3453357,
+          "state": "ABSENT_ESRCH"
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-09T03:43:31.044114+00:00",
+      "values": [
+        {
+          "kind": "PID",
+          "id": 3450113,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3450115,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3450195,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3452299,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3452300,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3452324,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3453357,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3453358,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PID",
+          "id": 3453360,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PGID",
+          "id": 3450113,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PGID",
+          "id": 3450195,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PGID",
+          "id": 3452299,
+          "state": "ABSENT_ESRCH"
+        },
+        {
+          "kind": "PGID",
+          "id": 3453357,
+          "state": "ABSENT_ESRCH"
+        }
+      ]
+    }
+  ],
+  "knownPIDCount": 9,
+  "knownPGIDCount": 4,
+  "allExactObservedAbsent": true,
+  "sourceStatus": "",
+  "sourceCommit": "ed143dd0d90e608058d33e5049e533640048fef4",
+  "mapSHA256": "523da8fe8d72159c7190aa970526a0ac145104f384405361e92b8645819f6ff0",
+  "sourceInputsUnchanged": true,
+  "historicalFailureAndBroadProofsUnchanged": true,
+  "rawResultSHA256": "01b2f3f665b6b054aec749249cd25c350cf7112af5f9a1fdfdf37889964b1944",
+  "rawLogSHA256": "4e24c8f551058308f18aa1183900f8af8d21df66b5caa6b986a33b09fee7d8fa",
+  "currentLedgerSHA256": "236b1de9c13bea36e3258710a9a13c7fb0a3f7219c4d84aa23a28b657ccc8dbc",
+  "preservedParser01SHA256": "6404bc2754f1535ce348083aa5730629f4230e628f49ebd1805a6e26cabc1f43",
+  "signals": []
+}

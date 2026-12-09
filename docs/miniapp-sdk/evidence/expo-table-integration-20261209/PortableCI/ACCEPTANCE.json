@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "utc": "2026-12-09T03:43:31.621831+00:00",
+  "status": "PASSED_ONE_CURRENT_PORTABLE_COMMAND",
+  "sourceCommit": "ed143dd0d90e608058d33e5049e533640048fef4",
+  "mapSHA256": "523da8fe8d72159c7190aa970526a0ac145104f384405361e92b8645819f6ff0",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/CI/Tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "oneInvocationOnly": true,
+  "rawResultSHA256": "01b2f3f665b6b054aec749249cd25c350cf7112af5f9a1fdfdf37889964b1944",
+  "rawLogSHA256": "4e24c8f551058308f18aa1183900f8af8d21df66b5caa6b986a33b09fee7d8fa",
+  "actualUniqueIdentities": 835,
+  "actualPASS": 833,
+  "actualSKIPPED": 2,
+  "actualFAIL": 0,
+  "actualERROR": 0,
+  "exactCurrentSetReconciled": true,
+  "currentLedgerSHA256": "236b1de9c13bea36e3258710a9a13c7fb0a3f7219c4d84aa23a28b657ccc8dbc",
+  "firstLedgerFalsePreserved": "6404bc2754f1535ce348083aa5730629f4230e628f49ebd1805a6e26cabc1f43",
+  "metadataCorrection": "Six expected SHA fields for one CRLF file; exact raw bytes used. Outcomes/source/assertions/raw log unchanged; no tests replayed.",
+  "finalPhysicalClosure": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/FINAL-PHYSICAL-CLOSURE.json",
+    "bytes": 3908,
+    "sha256": "dd4b15ad4abc2be02415c2f64809f26ead6da2f1df07525ab29e58d3578499ec"
+  },
+  "originalFailuresAndOld834Retained": true,
+  "nativeOrMac": false,
+  "rootWCIChanges": false,
+  "temporaryForecastBytesReleased": 1073741824,
+  "retainedSourceBytes": 852570112,
+  "releaseRequiresFollowingCanonicalMessage": true
+}

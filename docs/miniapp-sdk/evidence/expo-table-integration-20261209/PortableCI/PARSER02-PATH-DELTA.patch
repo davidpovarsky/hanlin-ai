@@ -1,0 +1,27 @@
+--- preserved/reconcile_broad_cases.py
++++ current/reconcile_broad_cases02.py
+@@ -13,7 +13,7 @@
+ def sha(path):
+     return hashlib.sha256(path.read_bytes()).hexdigest()
+ 
+-prior = json.loads((E / 'CURRENT-CASE-DEFINITIONS.json').read_text())
++prior = json.loads((E / 'CURRENT-CASE-DEFINITIONS02.json').read_text())
+ expected = {row['id']: row for row in prior['cases']}
+ assert len(expected) == len(prior['cases']) == 835
+ result = json.loads((E / 'RESULT.json').read_text())
+@@ -77,12 +77,12 @@
+           'expectedButMissingIdentities': missing, 'exactCurrentSetReconciled': complete,
+           'reportedSummary': result['summary'], 'terminalSummary': result['terminalSummary'],
+           'historicalResultsUsedAsCurrentOutcomes': 0, 'testsExecutedByThisParser': 0,
+-          'definitionLedgerSHA256': sha(E / 'CURRENT-CASE-DEFINITIONS.json'),
++          'definitionLedgerSHA256': sha(E / 'CURRENT-CASE-DEFINITIONS02.json'),
+           'definitionReuseScope': 'Identity/source metadata only; every outcome comes from this exact broad raw log.',
+           'cases': records}
+-with (E / 'UNIQUE-CASE-LEDGER.json').open('x') as stream:
++with (E / 'UNIQUE-CASE-LEDGER02.json').open('x') as stream:
+     json.dump(ledger, stream, indent=2)
+     stream.write('\n')
+-print(json.dumps({'ledgerSHA256': sha(E / 'UNIQUE-CASE-LEDGER.json'), 'bytes': (E / 'UNIQUE-CASE-LEDGER.json').stat().st_size,
++print(json.dumps({'ledgerSHA256': sha(E / 'UNIQUE-CASE-LEDGER02.json'), 'bytes': (E / 'UNIQUE-CASE-LEDGER02.json').stat().st_size,
+                   'counts': dict(summary), 'unique': len(counts), 'complete': complete,
+                   'duplicates': duplicates, 'unknown': unknown, 'missing': missing}))

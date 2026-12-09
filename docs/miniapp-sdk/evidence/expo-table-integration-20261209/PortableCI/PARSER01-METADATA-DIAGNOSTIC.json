@@ -1,0 +1,53 @@
+{
+  "utc": "2026-12-09T03:41:12.116613+00:00",
+  "rawResultSHA256": "01b2f3f665b6b054aec749249cd25c350cf7112af5f9a1fdfdf37889964b1944",
+  "preservedLedgerSHA256": "6404bc2754f1535ce348083aa5730629f4230e628f49ebd1805a6e26cabc1f43",
+  "mismatchedCases": 6,
+  "mismatchedPaths": [
+    {
+      "path": "Scripts/CI/Tests/test_diagnostic_stage_comparison.py",
+      "badCaseCount": 6,
+      "rawSHA256": "470b729bfce532f2b1cb4bad640012019f832e942356f910a27fc40b923f6b9e",
+      "metadataSHA256": "ee306ea9b576b431f742080dae9c958549bf3a56344d7f20184b29d7ab4326cb",
+      "readTextReencodedSHA256": "ee306ea9b576b431f742080dae9c958549bf3a56344d7f20184b29d7ab4326cb",
+      "preflightSHA256": "470b729bfce532f2b1cb4bad640012019f832e942356f910a27fc40b923f6b9e",
+      "rawBytes": 2986,
+      "normalizedBytes": 2932,
+      "CRLFCount": 54,
+      "LFCount": 54,
+      "rawEqualsPreflight": true,
+      "metadataEqualsNormalized": true,
+      "ids": [
+        "test_diagnostic_stage_comparison.StageComparisonTests.test_actual_correlation_identifies_the_first_changed_layer_without_leaking_text",
+        "test_diagnostic_stage_comparison.StageComparisonTests.test_empty_pair_matches_without_inventing_an_answer",
+        "test_diagnostic_stage_comparison.StageComparisonTests.test_manifest_path_traversal_is_rejected",
+        "test_diagnostic_stage_comparison.StageComparisonTests.test_prefix_loss_is_not_a_match",
+        "test_diagnostic_stage_comparison.StageComparisonTests.test_truncation_is_not_misreported_as_provider_corruption",
+        "test_diagnostic_stage_comparison.StageComparisonTests.test_unicode_first_divergence_uses_both_scalar_and_byte_offsets"
+      ]
+    }
+  ],
+  "priorObserverClosure": [
+    {
+      "kind": "PID",
+      "id": 3452299,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 3452300,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 3452324,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 3452299,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "noTestReplay": true
+}
