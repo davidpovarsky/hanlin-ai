@@ -1,0 +1,716 @@
+{
+  "activeOutputOrOuterDirectoriesCreated": false,
+  "authorization": "Source preparation does not authorize execution. Root must separately authorize each actual operation and enforce fixed serial stop-first-nonaccepting policy.",
+  "baseline": {
+    "bytes": 4355,
+    "commit": "2e8158935368738ae91c80e6e504ed0c61aa917c",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/root-review/approved-dispatch.py",
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "batchPolicy": {
+    "alternateURLs": 0,
+    "fixedOrder": [
+      "libidn2",
+      "mpdecimal",
+      "bzip2",
+      "ncurses"
+    ],
+    "initialConservativeDiskReservationIncludingExistingMarginBytes": 469762048,
+    "maximumRequestsIfAllPrecedingPass": 4,
+    "maximumSumOfFourOuterDeadlinesSeconds": 2400,
+    "maximumSumOfFourOwnedEnvelopesBytes": 402653184,
+    "newBatchRunner": false,
+    "noAutomaticContinuation": true,
+    "originalOuterOnly": true,
+    "perOperationBounds": {
+      "alternateURLs": 0,
+      "closeoutReserveSeconds": 30,
+      "errorResponsePrefixBytes": 65536,
+      "maximumCompressedBytes": 8388608,
+      "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+      "maximumHTTPHeaderBytes": 65536,
+      "maximumHTTPRequests": 1,
+      "maximumInventoryBytes": 8388608,
+      "maximumNoticeBytes": 4194304,
+      "maximumNoticeFileBytes": 262144,
+      "maximumNoticeFiles": 32,
+      "maximumOwnedStorageBytes": 100663296,
+      "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+      "outerTotalDeadlineSeconds": 600,
+      "redirects": 0,
+      "requestDeadlineSeconds": 120,
+      "retries": 0,
+      "workDeadlineSeconds": 570
+    },
+    "redirects": 0,
+    "retries": 0,
+    "serialOnly": true,
+    "stopAtFirstFailure": true
+  },
+  "collectorOrDispatcherImports": 0,
+  "createdUTC": "2026-12-09T00:00:53.511034+00:00",
+  "executionControllerHEAD": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+  "headRebindingRule": "These exact outer copies require clean18d1247b. A later controller-HEAD change requires root to retain and authorize an explicit identity-only successor; no implicit acceptance of a new HEAD.",
+  "hostScans": 0,
+  "networkRequests": 0,
+  "newBatchRunner": false,
+  "newController": false,
+  "newParserOrDownloader": false,
+  "profileSourceCommit": "8ed5f6372fe27d7bb2a133411232e8a371f5e5a0",
+  "profiles": [
+    {
+      "changedStringConstants": [
+        {
+          "new": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+          "old": "579a452ef1b8d75661f8226527f3373d410ff212"
+        },
+        {
+          "new": "9b478f0b79ad382f7dec1573b414835ad87757686e585e344401b70ca9987a19",
+          "old": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+        },
+        {
+          "new": "ab7d61a65cb7afd6bf022f94c8965c4e9285ca7fb674f6ea3dffb4794def4ded",
+          "old": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236"
+        },
+        {
+          "new": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/libidn2/collect_source.py",
+          "old": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py"
+        },
+        {
+          "new": "/Users/m1/builds/hanlin-linux-libidn2-source-ff770f81-r1",
+          "old": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1"
+        },
+        {
+          "new": "/Users/m1/builds/hanlin-linux-libidn2-profile-dispatch-ff770f81",
+          "old": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81"
+        },
+        {
+          "new": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/source-review.json",
+          "old": "/Users/m1/builds/hanlin-linux-readline-unit7-root-review-ff770f81/source-review.json"
+        },
+        {
+          "new": "libidn2-source-delta.patch",
+          "old": "source-delta.patch"
+        },
+        {
+          "new": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8",
+          "old": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a"
+        },
+        {
+          "new": "ca2a95108fed5880edfc05343f824180556fd27472f68fa81d46aa5cd821e40c",
+          "old": "3f1ac338da4090b2a9501768ede4adacfec3b8c2b914a61a977552f26e550634"
+        },
+        {
+          "new": "conv-ff770f81be75451e8b0afb40f1d7e7da LIBIDN2 fixed source custody; root owns archival\n",
+          "old": "conv-ff770f81be75451e8b0afb40f1d7e7da UNIT7 source custody; root owns archival\n"
+        },
+        {
+          "new": "ORDINARY_LIBIDN2_ORIGINAL_SOURCE",
+          "old": "UNIT7_READLINE_ORIGINAL_SOURCE"
+        },
+        {
+          "new": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8",
+          "old": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a"
+        }
+      ],
+      "collector": {
+        "bytes": 29775,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/libidn2/collect_source.py",
+        "sha256": "9b478f0b79ad382f7dec1573b414835ad87757686e585e344401b70ca9987a19"
+      },
+      "collectorOrDispatcherImportedOrExecuted": false,
+      "controlASTStructureEqual": true,
+      "delta": {
+        "bytes": 4264,
+        "path": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/libidn2-outer-delta.patch",
+        "sha256": "46c891a6d6d80e09066e2b8cdbf86cf3eb8e25fabbde2ee3a693f02c0ac0a337"
+      },
+      "dispatcher": {
+        "bytes": 4380,
+        "path": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/libidn2-dispatch.py",
+        "sha256": "cdda69f844e1e769aafc97ed3d16d6196de088717e76b98b747bbb47d0bd6b01"
+      },
+      "exactReplacementMap": [
+        {
+          "after": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/libidn2/collect_source.py",
+          "before": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+          "occurrences": 1
+        },
+        {
+          "after": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+          "before": "579a452ef1b8d75661f8226527f3373d410ff212",
+          "occurrences": 1
+        },
+        {
+          "after": "9b478f0b79ad382f7dec1573b414835ad87757686e585e344401b70ca9987a19",
+          "before": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70",
+          "occurrences": 1
+        },
+        {
+          "after": "ab7d61a65cb7afd6bf022f94c8965c4e9285ca7fb674f6ea3dffb4794def4ded",
+          "before": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236",
+          "occurrences": 1
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-libidn2-source-ff770f81-r1",
+          "before": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1",
+          "occurrences": 1
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-libidn2-profile-dispatch-ff770f81",
+          "before": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81",
+          "occurrences": 1
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/source-review.json",
+          "before": "/Users/m1/builds/hanlin-linux-readline-unit7-root-review-ff770f81/source-review.json",
+          "occurrences": 1
+        },
+        {
+          "after": "delta=review.parent/'libidn2-source-delta.patch'",
+          "before": "delta=review.parent/'source-delta.patch'",
+          "occurrences": 1
+        },
+        {
+          "after": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8",
+          "before": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a",
+          "occurrences": 2
+        },
+        {
+          "after": "ca2a95108fed5880edfc05343f824180556fd27472f68fa81d46aa5cd821e40c",
+          "before": "3f1ac338da4090b2a9501768ede4adacfec3b8c2b914a61a977552f26e550634",
+          "occurrences": 1
+        },
+        {
+          "after": "LIBIDN2 fixed source custody",
+          "before": "UNIT7 source custody",
+          "occurrences": 1
+        },
+        {
+          "after": "ORDINARY_LIBIDN2_ORIGINAL_SOURCE",
+          "before": "UNIT7_READLINE_ORIGINAL_SOURCE",
+          "occurrences": 1
+        }
+      ],
+      "executionControllerHEAD": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+      "freshHostScans": 0,
+      "nonStringConstantsEqual": true,
+      "outerDirectory": "/Users/m1/builds/hanlin-linux-libidn2-profile-dispatch-ff770f81",
+      "outputDirectory": "/Users/m1/builds/hanlin-linux-libidn2-source-ff770f81-r1",
+      "plan": {
+        "bytes": 8041,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/libidn2/plan.json",
+        "sha256": "ab7d61a65cb7afd6bf022f94c8965c4e9285ca7fb674f6ea3dffb4794def4ded"
+      },
+      "position": 1,
+      "profile": "libidn2",
+      "profileSourceCommit": "8ed5f6372fe27d7bb2a133411232e8a371f5e5a0",
+      "profileSourceDelta": {
+        "bytes": 11934,
+        "path": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/libidn2-source-delta.patch",
+        "sha256": "ca2a95108fed5880edfc05343f824180556fd27472f68fa81d46aa5cd821e40c"
+      },
+      "requestsExecuted": 0,
+      "review": {
+        "bytes": 20034,
+        "path": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/source-review.json",
+        "sha256": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8"
+      },
+      "sourceTextAfterExactIdentityNormalizationEqual": true,
+      "state": "SOURCE_ONLY_NOT_RUN",
+      "testsExecuted": 0
+    },
+    {
+      "changedStringConstants": [
+        {
+          "new": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+          "old": "579a452ef1b8d75661f8226527f3373d410ff212"
+        },
+        {
+          "new": "7f8fc17ca5390e2c9cfb5ed31ca1d39a34b8d461e762077cb61309f16472dd8d",
+          "old": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+        },
+        {
+          "new": "eb06b67da65b3ae113c707ac68b9fba5fd7787c74c6e8de78a32af9f7b359e65",
+          "old": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236"
+        },
+        {
+          "new": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/mpdecimal/collect_source.py",
+          "old": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py"
+        },
+        {
+          "new": "/Users/m1/builds/hanlin-linux-mpdecimal-source-ff770f81-r1",
+          "old": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1"
+        },
+        {
+          "new": "/Users/m1/builds/hanlin-linux-mpdecimal-profile-dispatch-ff770f81",
+          "old": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81"
+        },
+        {
+          "new": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/source-review.json",
+          "old": "/Users/m1/builds/hanlin-linux-readline-unit7-root-review-ff770f81/source-review.json"
+        },
+        {
+          "new": "mpdecimal-source-delta.patch",
+          "old": "source-delta.patch"
+        },
+        {
+          "new": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8",
+          "old": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a"
+        },
+        {
+          "new": "8f0c8081eff1d3e2178de3a5c7c12eb0cdd9cffa5dea64c53b1837babf0272be",
+          "old": "3f1ac338da4090b2a9501768ede4adacfec3b8c2b914a61a977552f26e550634"
+        },
+        {
+          "new": "conv-ff770f81be75451e8b0afb40f1d7e7da MPDECIMAL fixed source custody; root owns archival\n",
+          "old": "conv-ff770f81be75451e8b0afb40f1d7e7da UNIT7 source custody; root owns archival\n"
+        },
+        {
+          "new": "ORDINARY_MPDECIMAL_ORIGINAL_SOURCE",
+          "old": "UNIT7_READLINE_ORIGINAL_SOURCE"
+        },
+        {
+          "new": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8",
+          "old": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a"
+        }
+      ],
+      "collector": {
+        "bytes": 29895,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/mpdecimal/collect_source.py",
+        "sha256": "7f8fc17ca5390e2c9cfb5ed31ca1d39a34b8d461e762077cb61309f16472dd8d"
+      },
+      "collectorOrDispatcherImportedOrExecuted": false,
+      "controlASTStructureEqual": true,
+      "delta": {
+        "bytes": 4278,
+        "path": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/mpdecimal-outer-delta.patch",
+        "sha256": "44a9ea408f9a27f85190196560223256be1db662c0b30233e7f76b14931fbb61"
+      },
+      "dispatcher": {
+        "bytes": 4392,
+        "path": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/mpdecimal-dispatch.py",
+        "sha256": "4f460e0a563d926d0d38a3423b628191aeefad2ef4834995953fad5d27ae35e0"
+      },
+      "exactReplacementMap": [
+        {
+          "after": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/mpdecimal/collect_source.py",
+          "before": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+          "occurrences": 1
+        },
+        {
+          "after": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+          "before": "579a452ef1b8d75661f8226527f3373d410ff212",
+          "occurrences": 1
+        },
+        {
+          "after": "7f8fc17ca5390e2c9cfb5ed31ca1d39a34b8d461e762077cb61309f16472dd8d",
+          "before": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70",
+          "occurrences": 1
+        },
+        {
+          "after": "eb06b67da65b3ae113c707ac68b9fba5fd7787c74c6e8de78a32af9f7b359e65",
+          "before": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236",
+          "occurrences": 1
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-mpdecimal-source-ff770f81-r1",
+          "before": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1",
+          "occurrences": 1
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-mpdecimal-profile-dispatch-ff770f81",
+          "before": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81",
+          "occurrences": 1
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/source-review.json",
+          "before": "/Users/m1/builds/hanlin-linux-readline-unit7-root-review-ff770f81/source-review.json",
+          "occurrences": 1
+        },
+        {
+          "after": "delta=review.parent/'mpdecimal-source-delta.patch'",
+          "before": "delta=review.parent/'source-delta.patch'",
+          "occurrences": 1
+        },
+        {
+          "after": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8",
+          "before": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a",
+          "occurrences": 2
+        },
+        {
+          "after": "8f0c8081eff1d3e2178de3a5c7c12eb0cdd9cffa5dea64c53b1837babf0272be",
+          "before": "3f1ac338da4090b2a9501768ede4adacfec3b8c2b914a61a977552f26e550634",
+          "occurrences": 1
+        },
+        {
+          "after": "MPDECIMAL fixed source custody",
+          "before": "UNIT7 source custody",
+          "occurrences": 1
+        },
+        {
+          "after": "ORDINARY_MPDECIMAL_ORIGINAL_SOURCE",
+          "before": "UNIT7_READLINE_ORIGINAL_SOURCE",
+          "occurrences": 1
+        }
+      ],
+      "executionControllerHEAD": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+      "freshHostScans": 0,
+      "nonStringConstantsEqual": true,
+      "outerDirectory": "/Users/m1/builds/hanlin-linux-mpdecimal-profile-dispatch-ff770f81",
+      "outputDirectory": "/Users/m1/builds/hanlin-linux-mpdecimal-source-ff770f81-r1",
+      "plan": {
+        "bytes": 8124,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/mpdecimal/plan.json",
+        "sha256": "eb06b67da65b3ae113c707ac68b9fba5fd7787c74c6e8de78a32af9f7b359e65"
+      },
+      "position": 2,
+      "profile": "mpdecimal",
+      "profileSourceCommit": "8ed5f6372fe27d7bb2a133411232e8a371f5e5a0",
+      "profileSourceDelta": {
+        "bytes": 12641,
+        "path": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/mpdecimal-source-delta.patch",
+        "sha256": "8f0c8081eff1d3e2178de3a5c7c12eb0cdd9cffa5dea64c53b1837babf0272be"
+      },
+      "requestsExecuted": 0,
+      "review": {
+        "bytes": 20034,
+        "path": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/source-review.json",
+        "sha256": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8"
+      },
+      "sourceTextAfterExactIdentityNormalizationEqual": true,
+      "state": "SOURCE_ONLY_NOT_RUN",
+      "testsExecuted": 0
+    },
+    {
+      "changedStringConstants": [
+        {
+          "new": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+          "old": "579a452ef1b8d75661f8226527f3373d410ff212"
+        },
+        {
+          "new": "daff528a9abec2d286aef21b8d3c8296407e437c4d8a987af743fab8a9198852",
+          "old": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+        },
+        {
+          "new": "2df31441a2f594f0d441ed3fa31d802e20078b1e937235d0115eea2be2365171",
+          "old": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236"
+        },
+        {
+          "new": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/bzip2/collect_source.py",
+          "old": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py"
+        },
+        {
+          "new": "/Users/m1/builds/hanlin-linux-bzip2-source-ff770f81-r1",
+          "old": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1"
+        },
+        {
+          "new": "/Users/m1/builds/hanlin-linux-bzip2-profile-dispatch-ff770f81",
+          "old": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81"
+        },
+        {
+          "new": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/source-review.json",
+          "old": "/Users/m1/builds/hanlin-linux-readline-unit7-root-review-ff770f81/source-review.json"
+        },
+        {
+          "new": "bzip2-source-delta.patch",
+          "old": "source-delta.patch"
+        },
+        {
+          "new": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8",
+          "old": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a"
+        },
+        {
+          "new": "b1250d0ebac78321443c184a73b65e2af3d65319c7b315c3bb8657b133a045f5",
+          "old": "3f1ac338da4090b2a9501768ede4adacfec3b8c2b914a61a977552f26e550634"
+        },
+        {
+          "new": "conv-ff770f81be75451e8b0afb40f1d7e7da BZIP2 fixed source custody; root owns archival\n",
+          "old": "conv-ff770f81be75451e8b0afb40f1d7e7da UNIT7 source custody; root owns archival\n"
+        },
+        {
+          "new": "ORDINARY_BZIP2_ORIGINAL_SOURCE",
+          "old": "UNIT7_READLINE_ORIGINAL_SOURCE"
+        },
+        {
+          "new": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8",
+          "old": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a"
+        }
+      ],
+      "collector": {
+        "bytes": 30070,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/bzip2/collect_source.py",
+        "sha256": "daff528a9abec2d286aef21b8d3c8296407e437c4d8a987af743fab8a9198852"
+      },
+      "collectorOrDispatcherImportedOrExecuted": false,
+      "controlASTStructureEqual": true,
+      "delta": {
+        "bytes": 4250,
+        "path": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/bzip2-outer-delta.patch",
+        "sha256": "4f69d0ff07a865fda8314452bb280e60581de2b9a0a6002d47aff0b516e69363"
+      },
+      "dispatcher": {
+        "bytes": 4368,
+        "path": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/bzip2-dispatch.py",
+        "sha256": "a74eb2e377a467691e5b1deb529403d0611276701ae90431c33eeba4e0c123ce"
+      },
+      "exactReplacementMap": [
+        {
+          "after": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/bzip2/collect_source.py",
+          "before": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+          "occurrences": 1
+        },
+        {
+          "after": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+          "before": "579a452ef1b8d75661f8226527f3373d410ff212",
+          "occurrences": 1
+        },
+        {
+          "after": "daff528a9abec2d286aef21b8d3c8296407e437c4d8a987af743fab8a9198852",
+          "before": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70",
+          "occurrences": 1
+        },
+        {
+          "after": "2df31441a2f594f0d441ed3fa31d802e20078b1e937235d0115eea2be2365171",
+          "before": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236",
+          "occurrences": 1
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-bzip2-source-ff770f81-r1",
+          "before": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1",
+          "occurrences": 1
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-bzip2-profile-dispatch-ff770f81",
+          "before": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81",
+          "occurrences": 1
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/source-review.json",
+          "before": "/Users/m1/builds/hanlin-linux-readline-unit7-root-review-ff770f81/source-review.json",
+          "occurrences": 1
+        },
+        {
+          "after": "delta=review.parent/'bzip2-source-delta.patch'",
+          "before": "delta=review.parent/'source-delta.patch'",
+          "occurrences": 1
+        },
+        {
+          "after": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8",
+          "before": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a",
+          "occurrences": 2
+        },
+        {
+          "after": "b1250d0ebac78321443c184a73b65e2af3d65319c7b315c3bb8657b133a045f5",
+          "before": "3f1ac338da4090b2a9501768ede4adacfec3b8c2b914a61a977552f26e550634",
+          "occurrences": 1
+        },
+        {
+          "after": "BZIP2 fixed source custody",
+          "before": "UNIT7 source custody",
+          "occurrences": 1
+        },
+        {
+          "after": "ORDINARY_BZIP2_ORIGINAL_SOURCE",
+          "before": "UNIT7_READLINE_ORIGINAL_SOURCE",
+          "occurrences": 1
+        }
+      ],
+      "executionControllerHEAD": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+      "freshHostScans": 0,
+      "nonStringConstantsEqual": true,
+      "outerDirectory": "/Users/m1/builds/hanlin-linux-bzip2-profile-dispatch-ff770f81",
+      "outputDirectory": "/Users/m1/builds/hanlin-linux-bzip2-source-ff770f81-r1",
+      "plan": {
+        "bytes": 8166,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/bzip2/plan.json",
+        "sha256": "2df31441a2f594f0d441ed3fa31d802e20078b1e937235d0115eea2be2365171"
+      },
+      "position": 3,
+      "profile": "bzip2",
+      "profileSourceCommit": "8ed5f6372fe27d7bb2a133411232e8a371f5e5a0",
+      "profileSourceDelta": {
+        "bytes": 12812,
+        "path": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/bzip2-source-delta.patch",
+        "sha256": "b1250d0ebac78321443c184a73b65e2af3d65319c7b315c3bb8657b133a045f5"
+      },
+      "requestsExecuted": 0,
+      "review": {
+        "bytes": 20034,
+        "path": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/source-review.json",
+        "sha256": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8"
+      },
+      "sourceTextAfterExactIdentityNormalizationEqual": true,
+      "state": "SOURCE_ONLY_NOT_RUN",
+      "testsExecuted": 0
+    },
+    {
+      "changedStringConstants": [
+        {
+          "new": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+          "old": "579a452ef1b8d75661f8226527f3373d410ff212"
+        },
+        {
+          "new": "c2a01cb0906d3874dbe595ad7d6954d2f23ff7c37ddbf2aaa7fc3f72ab2ae534",
+          "old": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+        },
+        {
+          "new": "06f55c30935f74738d9131768a1e6c8fd5dfb240a7573f3859f9d59f21e3de8f",
+          "old": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236"
+        },
+        {
+          "new": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/ncurses/collect_source.py",
+          "old": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py"
+        },
+        {
+          "new": "/Users/m1/builds/hanlin-linux-ncurses-source-ff770f81-r1",
+          "old": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1"
+        },
+        {
+          "new": "/Users/m1/builds/hanlin-linux-ncurses-profile-dispatch-ff770f81",
+          "old": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81"
+        },
+        {
+          "new": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/source-review.json",
+          "old": "/Users/m1/builds/hanlin-linux-readline-unit7-root-review-ff770f81/source-review.json"
+        },
+        {
+          "new": "ncurses-source-delta.patch",
+          "old": "source-delta.patch"
+        },
+        {
+          "new": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8",
+          "old": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a"
+        },
+        {
+          "new": "2c0a40753c3f784561179fae27b5d2710ba01e6e181423aa11622647fd821813",
+          "old": "3f1ac338da4090b2a9501768ede4adacfec3b8c2b914a61a977552f26e550634"
+        },
+        {
+          "new": "conv-ff770f81be75451e8b0afb40f1d7e7da NCURSES fixed source custody; root owns archival\n",
+          "old": "conv-ff770f81be75451e8b0afb40f1d7e7da UNIT7 source custody; root owns archival\n"
+        },
+        {
+          "new": "ORDINARY_NCURSES_ORIGINAL_SOURCE",
+          "old": "UNIT7_READLINE_ORIGINAL_SOURCE"
+        },
+        {
+          "new": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8",
+          "old": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a"
+        }
+      ],
+      "collector": {
+        "bytes": 30476,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/ncurses/collect_source.py",
+        "sha256": "c2a01cb0906d3874dbe595ad7d6954d2f23ff7c37ddbf2aaa7fc3f72ab2ae534"
+      },
+      "collectorOrDispatcherImportedOrExecuted": false,
+      "controlASTStructureEqual": true,
+      "delta": {
+        "bytes": 4264,
+        "path": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/ncurses-outer-delta.patch",
+        "sha256": "f592b148d2c4f016095e78b9962d48bdec94e1e7f0f131452fe5f8994ed1fa1e"
+      },
+      "dispatcher": {
+        "bytes": 4380,
+        "path": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/ncurses-dispatch.py",
+        "sha256": "f4bee08b9182b201cde2720c684adc30220c237bf69133dfa187338990245a9c"
+      },
+      "exactReplacementMap": [
+        {
+          "after": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/ncurses/collect_source.py",
+          "before": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+          "occurrences": 1
+        },
+        {
+          "after": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+          "before": "579a452ef1b8d75661f8226527f3373d410ff212",
+          "occurrences": 1
+        },
+        {
+          "after": "c2a01cb0906d3874dbe595ad7d6954d2f23ff7c37ddbf2aaa7fc3f72ab2ae534",
+          "before": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70",
+          "occurrences": 1
+        },
+        {
+          "after": "06f55c30935f74738d9131768a1e6c8fd5dfb240a7573f3859f9d59f21e3de8f",
+          "before": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236",
+          "occurrences": 1
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-ncurses-source-ff770f81-r1",
+          "before": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1",
+          "occurrences": 1
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-ncurses-profile-dispatch-ff770f81",
+          "before": "/Users/m1/builds/hanlin-linux-readline-unit7-dispatch-ff770f81",
+          "occurrences": 1
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/source-review.json",
+          "before": "/Users/m1/builds/hanlin-linux-readline-unit7-root-review-ff770f81/source-review.json",
+          "occurrences": 1
+        },
+        {
+          "after": "delta=review.parent/'ncurses-source-delta.patch'",
+          "before": "delta=review.parent/'source-delta.patch'",
+          "occurrences": 1
+        },
+        {
+          "after": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8",
+          "before": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a",
+          "occurrences": 2
+        },
+        {
+          "after": "2c0a40753c3f784561179fae27b5d2710ba01e6e181423aa11622647fd821813",
+          "before": "3f1ac338da4090b2a9501768ede4adacfec3b8c2b914a61a977552f26e550634",
+          "occurrences": 1
+        },
+        {
+          "after": "NCURSES fixed source custody",
+          "before": "UNIT7 source custody",
+          "occurrences": 1
+        },
+        {
+          "after": "ORDINARY_NCURSES_ORIGINAL_SOURCE",
+          "before": "UNIT7_READLINE_ORIGINAL_SOURCE",
+          "occurrences": 1
+        }
+      ],
+      "executionControllerHEAD": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+      "freshHostScans": 0,
+      "nonStringConstantsEqual": true,
+      "outerDirectory": "/Users/m1/builds/hanlin-linux-ncurses-profile-dispatch-ff770f81",
+      "outputDirectory": "/Users/m1/builds/hanlin-linux-ncurses-source-ff770f81-r1",
+      "plan": {
+        "bytes": 8661,
+        "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/ncurses/plan.json",
+        "sha256": "06f55c30935f74738d9131768a1e6c8fd5dfb240a7573f3859f9d59f21e3de8f"
+      },
+      "position": 4,
+      "profile": "ncurses",
+      "profileSourceCommit": "8ed5f6372fe27d7bb2a133411232e8a371f5e5a0",
+      "profileSourceDelta": {
+        "bytes": 13290,
+        "path": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/ncurses-source-delta.patch",
+        "sha256": "2c0a40753c3f784561179fae27b5d2710ba01e6e181423aa11622647fd821813"
+      },
+      "requestsExecuted": 0,
+      "review": {
+        "bytes": 20034,
+        "path": "/Users/m1/builds/hanlin-linux-four-source-outer-preparation-ff770f81/source-review.json",
+        "sha256": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8"
+      },
+      "sourceTextAfterExactIdentityNormalizationEqual": true,
+      "state": "SOURCE_ONLY_NOT_RUN",
+      "testsExecuted": 0
+    }
+  ],
+  "reviewAttribution": "The exact independently authored closing review is retained byte-for-byte; legacy outer rootReviewSHA256 denotes the report accepted by root, not a rewritten report attribution.",
+  "rootIsSoleDispatcher": true,
+  "schema": 1,
+  "sourceWorktreeChanged": false,
+  "state": "SOURCE_ONLY_NOT_RUN",
+  "tests": 0
+}

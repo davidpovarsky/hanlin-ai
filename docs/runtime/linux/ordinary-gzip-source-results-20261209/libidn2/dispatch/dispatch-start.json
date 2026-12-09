@@ -1,0 +1,38 @@
+{
+  "actions": [],
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/ordinary-gzip-source-batch-20261208/libidn2/collect_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+    "--expected-plan-sha256",
+    "ab7d61a65cb7afd6bf022f94c8965c4e9285ca7fb674f6ea3dffb4794def4ded"
+  ],
+  "collectorSHA256": "9b478f0b79ad382f7dec1573b414835ad87757686e585e344401b70ca9987a19",
+  "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-libidn2-profile-dispatch-ff770f81/tmp"
+  },
+  "expectedCommit": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "planSHA256": "ab7d61a65cb7afd6bf022f94c8965c4e9285ca7fb674f6ea3dffb4794def4ded",
+  "retryCount": 0,
+  "rootReviewSHA256": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8",
+  "schema": 1,
+  "startedUTC": "2026-12-09T00:04:03.376513+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "ORDINARY_LIBIDN2_ORIGINAL_SOURCE"
+}

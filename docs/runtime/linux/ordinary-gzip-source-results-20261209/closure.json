@@ -1,0 +1,91 @@
+{
+  "G0Approved": false,
+  "archiveBytesDeclaredByOriginalReceipts": 7190247,
+  "archivePayloadReadsHashesParsesOrStats": 0,
+  "closedUTC": "2026-12-09T00:14:49.722183+00:00",
+  "collectorOrDispatcherReexecutions": 0,
+  "completeCorrespondingSource": false,
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "distributionAllowed": false,
+  "executedControllerCommit": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+  "fixedSerialOrder": [
+    "libidn2",
+    "mpdecimal",
+    "bzip2",
+    "ncurses"
+  ],
+  "legalClearance": false,
+  "newHTTPRequests": 0,
+  "newProcessOrJobQueries": 0,
+  "noticeBytes": 110374,
+  "noticeCandidateCount": 17,
+  "oneRequestPerProfile": true,
+  "owner": "/root/mac2_inventory",
+  "privateCustody": {
+    "bytes": 25465,
+    "path": "private-custody.json",
+    "sha256": "b52013fc6ca769e2af691f80e4638d6088b27dca30234b3a1579e41371dcdee9"
+  },
+  "productAcceptance": false,
+  "qualifiedArchiveCount": 4,
+  "rawArchivesPublished": false,
+  "readerOutput": {
+    "bytes": 13416,
+    "path": "analysis/reader.stdout",
+    "sha256": "2356b9764560af9fcc5a789b5f713e4011b31534643dcd79a0a97828603ce551"
+  },
+  "replicaTransfersPerformedByThisClosure": 0,
+  "requestCount": 4,
+  "results": [
+    {
+      "bytes": 5015,
+      "jobID": "job_33be3342c24b",
+      "path": "libidn2/closure.json",
+      "profile": "libidn2",
+      "sha256": "6dca4080129749fd9decbcabea50d6876ed1be08ed454e5c06b0fef01f83f284"
+    },
+    {
+      "bytes": 4597,
+      "jobID": "job_cd63fe079e73",
+      "path": "mpdecimal/closure.json",
+      "profile": "mpdecimal",
+      "sha256": "576cd0294f8fe1013b6d664954abedcde6f595f669a29ff9d7483ef6579031a1"
+    },
+    {
+      "bytes": 6723,
+      "jobID": "job_ea519ab9a893",
+      "path": "bzip2/closure.json",
+      "profile": "bzip2",
+      "sha256": "9162209a3e023a08c96c97d28db5c12952606eb5202cb0f8b9d805c7ac225e98"
+    },
+    {
+      "bytes": 6949,
+      "jobID": "job_2c0b984cb478",
+      "path": "ncurses/closure.json",
+      "profile": "ncurses",
+      "sha256": "6e0f2e1c9ce0aed389be55cace7d20063d5ca993d542ac5820fc38e36cb67265"
+    }
+  ],
+  "reviewedProfileCommit": "8ed5f6372fe27d7bb2a133411232e8a371f5e5a0",
+  "rootFinalState": "ALL_DONE",
+  "savedOuterIntervalsSerialAndOrdered": true,
+  "schema": 1,
+  "securityClearance": false,
+  "singleReaderExecution": {
+    "bytes": 595,
+    "path": "analysis/reader-execution.json",
+    "sha256": "05a4c3c817d94ae5cbf9d9954f21975ab1598ff8a6aeae79980a873dbbd43b7c"
+  },
+  "sourceOnlyPreparationDocumentsModified": false,
+  "sourceOrPatchExecution": false,
+  "sourceReviewCanonicalReference": {
+    "bytes": 20034,
+    "canonicalBundleReusedWithoutRecopy": true,
+    "gitCommit": "8cbc3965f77b04e43330cbd4781d49cc621987e7",
+    "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/source-review/closed/four-gzip-profile-source-review.json",
+    "sha256": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8"
+  },
+  "status": "FOUR_ORIGINAL_SOURCE_CUSTODY_OPERATIONS_CLOSED",
+  "testsExecuted": 0,
+  "totalLogicalMemberRecords": 3189
+}

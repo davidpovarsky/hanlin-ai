@@ -1,0 +1,38 @@
+{
+  "actions": [],
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/ordinary-gzip-source-batch-20261208/ncurses/collect_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+    "--expected-plan-sha256",
+    "06f55c30935f74738d9131768a1e6c8fd5dfb240a7573f3859f9d59f21e3de8f"
+  ],
+  "collectorSHA256": "c2a01cb0906d3874dbe595ad7d6954d2f23ff7c37ddbf2aaa7fc3f72ab2ae534",
+  "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-ncurses-profile-dispatch-ff770f81/tmp"
+  },
+  "expectedCommit": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "planSHA256": "06f55c30935f74738d9131768a1e6c8fd5dfb240a7573f3859f9d59f21e3de8f",
+  "retryCount": 0,
+  "rootReviewSHA256": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8",
+  "schema": 1,
+  "startedUTC": "2026-12-09T00:08:35.668991+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "ORDINARY_NCURSES_ORIGINAL_SOURCE"
+}

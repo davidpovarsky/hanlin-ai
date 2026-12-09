@@ -1,0 +1,125 @@
+{
+  "G0Approved": false,
+  "alternateURLs": 0,
+  "archive": {
+    "bytes": 316268,
+    "filename": "mpdecimal-4.0.1.tar.gz",
+    "privatePath": "/Users/m1/builds/hanlin-linux-mpdecimal-source-ff770f81-r1/mpdecimal-4.0.1.tar.gz",
+    "sha256": "96d33abb4bb0070c7be0fed4246cd38416188325f820468214471938545b1ac8",
+    "sha512": "431fa8ab90d6b8cdecc38b1618fd89d040185dec3c1150203e20f40f10a16160058f6b8abddd000f6ecb74f4dc42d9fef8111444f1496ab34c34f6b814ed32b7"
+  },
+  "archiveGitRevisionAsserted": false,
+  "archiveGlobalPAXCommentObserved": null,
+  "archiveIdentityAtClosureIsDeclaredOriginalReceiptOnly": true,
+  "archiveMembersExtracted": 0,
+  "collector": {
+    "bytes": 29895,
+    "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/mpdecimal/collect_source.py",
+    "sha256": "7f8fc17ca5390e2c9cfb5ed31ca1d39a34b8d461e762077cb61309f16472dd8d"
+  },
+  "collectorElapsedSeconds": 0.7400315420000001,
+  "completeCorrespondingSource": false,
+  "dispatcher": {
+    "bytes": 1959,
+    "path": "dispatch/dispatch-result.json",
+    "sha256": "897b1f2a636373ff016ddeb8189ca5fdb53664a1c271267f2647718cc4357fc0"
+  },
+  "distributionAllowed": false,
+  "executionControllerCommit": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+  "expandedBytesIncludingHeadersAndPadding": 1894400,
+  "httpStatus": 200,
+  "installedPackages": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "BSD-2-Clause",
+      "name": "mpdecimal",
+      "version": "4.0.1-r0"
+    }
+  ],
+  "jobID": "job_cd63fe079e73",
+  "legalClearance": false,
+  "linksRecordedWithoutFollowing": 0,
+  "logicalMembers": 158,
+  "newProcessOrJobQueryAtClosure": false,
+  "newRequestsOrCollectorExecutions": 0,
+  "noticeBytes": 4228,
+  "noticeCandidateCount": 2,
+  "noticeCandidates": [
+    {
+      "archivePath": "mpdecimal-4.0.1/COPYRIGHT.txt",
+      "bytes": 1285,
+      "retainedPath": "notice-text/0000.txt",
+      "sha256": "dba079e24a0286052f9f36a5e0b4f6cc95bc83ada657eb26bef8c0b6473f6512"
+    },
+    {
+      "archivePath": "mpdecimal-4.0.1/doc/COPYRIGHT.txt",
+      "bytes": 2943,
+      "retainedPath": "notice-text/0001.txt",
+      "sha256": "8d99282e76b6de2247323d6fe7cc45700872b9b761f9a644ba8db7c15a984c49"
+    }
+  ],
+  "noticeInventoryComplete": false,
+  "outerElapsedSeconds": 0.9947847910000001,
+  "outerFinishedUTC": "2026-12-09T00:05:33.960640+00:00",
+  "outerStartedUTC": "2026-12-09T00:05:32.965691+00:00",
+  "peakOwnedAllocatedBytes": 2273280,
+  "physicalTar": {
+    "extensionHeaderCount": 0,
+    "physicalHeaderCountIncludingExtensions": 158
+  },
+  "plan": {
+    "bytes": 8124,
+    "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/mpdecimal/plan.json",
+    "sha256": "eb06b67da65b3ae113c707ac68b9fba5fd7787c74c6e8de78a32af9f7b359e65"
+  },
+  "position": 2,
+  "productAcceptance": false,
+  "profile": "mpdecimal",
+  "profileSourceCommit": "8ed5f6372fe27d7bb2a133411232e8a371f5e5a0",
+  "receipt": {
+    "bytes": 5893,
+    "path": "capture/receipt.json",
+    "sha256": "4c8650e97bbece6798046412044971e9e7a3ccf7ef10b1a6391251d82a2969a7"
+  },
+  "redirects": 0,
+  "remainingRecipeInputCount": 0,
+  "remainingRecipeInputsNotCollected": [],
+  "requestCount": 1,
+  "requestFinishedUTC": "2026-12-09T00:05:33.877946+00:00",
+  "requestStartedUTC": "2026-12-09T00:05:33.418985+00:00",
+  "retries": 0,
+  "savedRootCloseout": {
+    "bytes": 250,
+    "path": "dispatch/root-closeout.json",
+    "record": {
+      "atUTC": "2026-12-09T00:06:57.058951+00:00",
+      "originalLeaderNormallyReaped": true,
+      "ownedPID": 59528,
+      "postTerminalPSExit": 1,
+      "postTerminalPSStderr": "",
+      "postTerminalPSStdout": "",
+      "signals": [],
+      "temporaryDirectoryEmpty": true
+    },
+    "sha256": "9c9fd62ab411800c66c8235430fe960f6dce18c88c6492b304b643f87440dfe5"
+  },
+  "schema": 1,
+  "securityClearance": false,
+  "sourceAndPlanUnchanged": true,
+  "sourceExecutedOrPatchesApplied": false,
+  "sourceReviewCanonicalReference": {
+    "bytes": 20034,
+    "canonicalBundleReusedWithoutRecopy": true,
+    "gitCommit": "8cbc3965f77b04e43330cbd4781d49cc621987e7",
+    "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/source-review/closed/four-gzip-profile-source-review.json",
+    "sha256": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8"
+  },
+  "sourceVersion": "4.0.1",
+  "status": "ORIGINAL_SOURCE_CUSTODY_CLOSED",
+  "terminal": {
+    "bytes": 2428,
+    "path": "dispatch/sentinel-job.json",
+    "sha256": "fdbd800de3e94305c03ee1ab61f097fba7e4f100aadde4fe181fe4af815f034e"
+  },
+  "timingScope": "Source custody observations only; not engine benchmark evidence."
+}
