@@ -1,0 +1,198 @@
+{
+  "bytesExcludingManifest": 334841,
+  "fileCountExcludingManifest": 24,
+  "files": [
+    {
+      "bytes": 2907,
+      "origin": {
+        "commit": "e728b6a3b2ede5b3aae723d485433a7c6c83dac0",
+        "gitBlobID": "c99b477b688f0487ea6a55ff46983dc00b1f6496"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/README.md",
+      "sha256": "6bb2ed556e5c24e836b37301071b266e9900e6862a071c73ca5c890b5df642b8"
+    },
+    {
+      "bytes": 8149,
+      "origin": {
+        "commit": "e728b6a3b2ede5b3aae723d485433a7c6c83dac0",
+        "gitBlobID": "5a649fe5723a7b7f5007138161c431429088f7e1"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/authentication-template-delta.patch",
+      "sha256": "dc8009cde1644656abc23462993a7565d928acebee264d0313afb038abfc07f1"
+    },
+    {
+      "bytes": 30789,
+      "origin": {
+        "commit": "e728b6a3b2ede5b3aae723d485433a7c6c83dac0",
+        "gitBlobID": "96eb11cfcd78a63399c12ef068f039dc4316e189"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/collect_py3_pip_source.py",
+      "sha256": "75475db751863f29a974374827e0add1df2f51ce102ddda3ffbe5b350f6254cb"
+    },
+    {
+      "bytes": 13604,
+      "origin": {
+        "commit": "e728b6a3b2ede5b3aae723d485433a7c6c83dac0",
+        "gitBlobID": "a0d233bc9c550ed1482d45cf9acc2220e7983692"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/collector-delta.patch",
+      "sha256": "b1ab5c8f5819a652f8352fec9a3be37956ca4ec848acdf7b047a40f23b819385"
+    },
+    {
+      "bytes": 1799,
+      "origin": {
+        "commit": "e728b6a3b2ede5b3aae723d485433a7c6c83dac0",
+        "gitBlobID": "5628479bb990a586751ac2ca0504cc62755f0cee"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/manifest.json",
+      "sha256": "348a6900694c594f3dde082ffeeac4c259661359fe5c7021a213d6f3899852c0"
+    },
+    {
+      "bytes": 9223,
+      "origin": {
+        "commit": "e728b6a3b2ede5b3aae723d485433a7c6c83dac0",
+        "gitBlobID": "6589a6b410d57cb362531846b1f7eead1975caca"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/plan.json",
+      "sha256": "3456600361aae1ff1083318e6ef2399d95953ce9c4fdb0a3da5c86e47aacd457"
+    },
+    {
+      "bytes": 1742,
+      "origin": {
+        "commit": "e728b6a3b2ede5b3aae723d485433a7c6c83dac0",
+        "gitBlobID": "585e70f64a2b5e38d726e715027c4d68a0d8624d"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/preparation.json",
+      "sha256": "8c4397708023b7b76455c8d1c6afcfc310c44bfb9bc1d423389b59b0626a3152"
+    },
+    {
+      "bytes": 8499,
+      "origin": {
+        "commit": "e728b6a3b2ede5b3aae723d485433a7c6c83dac0",
+        "gitBlobID": "1a201d5f3104004f535e7f4e248bbb786bd3c812"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/qualification-bindings.json",
+      "sha256": "8b8571c0fa59337ac763be4cf1fe216b60b3e3f566848e48a14dbbc3647fae6b"
+    },
+    {
+      "bytes": 2725,
+      "origin": {
+        "commit": "e728b6a3b2ede5b3aae723d485433a7c6c83dac0",
+        "gitBlobID": "d6a5537daa583a1999afd09beb48e127faa5d884"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/reference-bindings.json",
+      "sha256": "dab07e065213c14ce413bedf3d807e496c7ef12c12c8d8cb5243ea082315e806"
+    },
+    {
+      "bytes": 4734,
+      "origin": {
+        "commit": "e728b6a3b2ede5b3aae723d485433a7c6c83dac0",
+        "gitBlobID": "fbb6809ca3ead657096c9e201e85ac76e0839b0c"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/reuse-analysis.json",
+      "sha256": "b34dae60f382133c224ad3fe4bbf57535f836f62a34e63248dd5b46fcbc90829"
+    },
+    {
+      "bytes": 6153,
+      "origin": {
+        "commit": "e728b6a3b2ede5b3aae723d485433a7c6c83dac0",
+        "gitBlobID": "9fe725c0465e36a256e10abd7f011fd5452e7263"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/source-scope.json",
+      "sha256": "7de2a961ec1107d548650078b549a67cb88170e8d3685cfd272de7fa8c08d1dd"
+    },
+    {
+      "bytes": 20883,
+      "origin": {
+        "safeBundleFile": "source-review/closed/py3-pip-archive-source-review.json"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/source-review/closed/py3-pip-archive-source-review.json",
+      "sha256": "3aa68dc84af103094f6cdbf08cdd95ef345bdf77225d21322dec5378e0c44e2e"
+    },
+    {
+      "bytes": 495,
+      "origin": {
+        "safeBundleManifest": "source-review/closed/manifest.json"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/source-review/closed/manifest.json",
+      "sha256": "72f514080697e2f58785d3bfc885c1b13cbc44ee9f73498ee9da6336a1300b7b"
+    },
+    {
+      "bytes": 1988,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/README.md"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/bound-outer-preparation/README.md",
+      "sha256": "51e41989ee37de01f4dbe284ce79586a9bb5315961750615490c57c58424aca1"
+    },
+    {
+      "bytes": 5250,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/literal-delta.json"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/bound-outer-preparation/literal-delta.json",
+      "sha256": "6487a24cf37cb7a1efe059c9687cabdeddd86a94aeea22f2e63808f9f8b8a8e6"
+    },
+    {
+      "bytes": 812,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/no-run-qualification.json"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/bound-outer-preparation/no-run-qualification.json",
+      "sha256": "a9595c8d6710cd11efa2c6461a82a1e2a85cae086263a874c86d2702d4a66be3"
+    },
+    {
+      "bytes": 3530,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/outer-preparation.json"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/bound-outer-preparation/outer-preparation.json",
+      "sha256": "5bf4d7240e4f46a042277cf0c6a281c2cbbb3cfd19d742c729a8109f2ce87960"
+    },
+    {
+      "bytes": 583,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/private-source-identities.json"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/bound-outer-preparation/private-source-identities.json",
+      "sha256": "3f377be03fdf181a2923a6fa8da8d9a34dfa22f830ce26a75ad3dc674d891135"
+    },
+    {
+      "bytes": 1044,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/reuse-proof.json"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/bound-outer-preparation/reuse-proof.json",
+      "sha256": "909adc02df3ed38bcd1887a7ceba0368a1304609b2b4d81e4863dd5d5dea4453"
+    },
+    {
+      "bytes": 1081,
+      "origin": {
+        "safeBundleManifest": "bound-outer-preparation/manifest.json"
+      },
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/bound-outer-preparation/manifest.json",
+      "sha256": "d2884485f808f63c5060fe666e556ca79c8fe342276ed0a45a3bae8f7a64e733"
+    },
+    {
+      "bytes": 62516,
+      "path": "docs/runtime/linux/README.md",
+      "sha256": "67ce9a816697479afa5e06a6c6a75526e095e6e47bcb927061df7aa09ab64640"
+    },
+    {
+      "bytes": 136408,
+      "path": "docs/runtime/linux/admission-status.json",
+      "sha256": "366af41d95f992a686b964f6a21989c2b546a195e62a8d31c25fb6e1dd5aa852"
+    },
+    {
+      "bytes": 8404,
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/root-intake.json",
+      "sha256": "8e8c18afb0c1933a8ca4c7385cc599fa83d04f41f5ec6eef1f5a7c5fb9a04b2d"
+    },
+    {
+      "bytes": 1523,
+      "path": "docs/runtime/linux/py3-pip-archive-source-20261209/root-review-closure.md",
+      "sha256": "c6548bdd98167dbbf18e03ad6cf8ab6835fa3351dfca85af09e1a13ac2fe2cf4"
+    }
+  ],
+  "schema": 1
+}

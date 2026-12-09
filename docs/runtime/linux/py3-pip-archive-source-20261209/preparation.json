@@ -1,0 +1,39 @@
+{
+  "actualPathOrCapacityProbes": 0,
+  "archiveBodyReads": 0,
+  "author": "/root/mac2_inventory",
+  "authoringStops": [
+    {
+      "actualOperationReplayed": false,
+      "classification": "OUTER_SOURCE_COMPOSITION_STOP_BEFORE_REMOTE_AUTHOR_INVOCATION",
+      "correction": "Plain README text avoids prematurely closing the outer JavaScript source literal.",
+      "privateRawBytes": 562,
+      "privateRawSHA256": "89801dde39bb381e4d2bed2e3ccd384e64b85cbf660dd8e89f6eb3599de76a40",
+      "sourcePrefixWritten": false
+    }
+  ],
+  "baseCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+  "indexPlan": "Stage only exact lowercase docs paths by explicit index blob identities. Do not repeat the earlier SQLite casefold git-add assumption or change shared Git settings.",
+  "newCustodyRows": 0,
+  "newOwnedSparseWorktreeInitializedWithReadTree": true,
+  "ownedPrefix": "docs/runtime/linux/py3-pip-archive-source-20261209",
+  "preFreezeMetadataCorrection": {
+    "actualOperation": false,
+    "classification": "PRE_FREEZE_PLAN_METADATA_SPECIALIZATION_CORRECTION",
+    "collectorUnchanged": true,
+    "field": "staticLocalRecipeInputsNotCollected",
+    "globalUnresolvedLocalRows": 0,
+    "newValue": 1,
+    "oldValue": 2,
+    "privateBytes": 680,
+    "privateSHA256": "c5400de50d2d0ca2e06d9d65b7eb9a60e3f49634398012cb04ba6652b65fc371"
+  },
+  "previousSQLiteStopsNotReplayed": "The already saved UNIT7/template lineage is reused with separately verified whole-file and inert-literal digests, and original read_blob expected-key contract.",
+  "requestsIncludingHTTPHEAD": 0,
+  "rootAndOtherOwnerBranchesUnchanged": true,
+  "schema": 1,
+  "sourceOnly": true,
+  "sourceOwnerWorktreesPreserved": true,
+  "targetImportsOrCalls": 0,
+  "tests": 0
+}

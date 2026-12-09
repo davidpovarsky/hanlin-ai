@@ -1,0 +1,60 @@
+{
+  "baseCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+  "files": [
+    {
+      "bytes": 2907,
+      "path": "README.md",
+      "sha256": "6bb2ed556e5c24e836b37301071b266e9900e6862a071c73ca5c890b5df642b8"
+    },
+    {
+      "bytes": 8149,
+      "path": "authentication-template-delta.patch",
+      "sha256": "dc8009cde1644656abc23462993a7565d928acebee264d0313afb038abfc07f1"
+    },
+    {
+      "bytes": 30789,
+      "path": "collect_py3_pip_source.py",
+      "sha256": "75475db751863f29a974374827e0add1df2f51ce102ddda3ffbe5b350f6254cb"
+    },
+    {
+      "bytes": 13604,
+      "path": "collector-delta.patch",
+      "sha256": "b1ab5c8f5819a652f8352fec9a3be37956ca4ec848acdf7b047a40f23b819385"
+    },
+    {
+      "bytes": 9223,
+      "path": "plan.json",
+      "sha256": "3456600361aae1ff1083318e6ef2399d95953ce9c4fdb0a3da5c86e47aacd457"
+    },
+    {
+      "bytes": 1742,
+      "path": "preparation.json",
+      "sha256": "8c4397708023b7b76455c8d1c6afcfc310c44bfb9bc1d423389b59b0626a3152"
+    },
+    {
+      "bytes": 8499,
+      "path": "qualification-bindings.json",
+      "sha256": "8b8571c0fa59337ac763be4cf1fe216b60b3e3f566848e48a14dbbc3647fae6b"
+    },
+    {
+      "bytes": 2725,
+      "path": "reference-bindings.json",
+      "sha256": "dab07e065213c14ce413bedf3d807e496c7ef12c12c8d8cb5243ea082315e806"
+    },
+    {
+      "bytes": 4734,
+      "path": "reuse-analysis.json",
+      "sha256": "b34dae60f382133c224ad3fe4bbf57535f836f62a34e63248dd5b46fcbc90829"
+    },
+    {
+      "bytes": 6153,
+      "path": "source-scope.json",
+      "sha256": "7de2a961ec1107d548650078b549a67cb88170e8d3685cfd272de7fa8c08d1dd"
+    }
+  ],
+  "newCustodyRows": 0,
+  "payloadBytes": 88525,
+  "payloadFiles": 10,
+  "schema": 1,
+  "scope": "Exact py3-pip archive source/profile only; zero collection/custody"
+}
