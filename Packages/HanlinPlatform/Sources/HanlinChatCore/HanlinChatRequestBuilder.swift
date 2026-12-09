@@ -251,16 +251,19 @@ public struct HanlinChatRequestBuilder: Sendable {
         cacheScope: HanlinPromptCacheScope? = nil
     ) throws -> URLRequest {
         var endpointURL = configuration.endpoint
-        let urlStr = endpointURL.absoluteString
-        if urlStr.hasSuffix("/chat/completions") {
-            if let newURL = URL(string: urlStr.replacingOccurrences(of: "/chat/completions", with: "/messages")) {
-                endpointURL = newURL
+        if var components = URLComponents(url: endpointURL, resolvingAgainstBaseURL: true) {
+            let path = components.percentEncodedPath
+            var normalizedPath = path
+            if path.hasSuffix("/chat/completions") {
+                normalizedPath = path.replacingOccurrences(of: "/chat/completions", with: "/messages")
+            } else if !path.contains("/messages") {
+                let base = path.hasSuffix("/") ? String(path.dropLast()) : path
+                let pathSuffix = base.hasSuffix("/v1") ? "/messages" : "/v1/messages"
+                normalizedPath = "\(base)\(pathSuffix)"
             }
-        } else if !urlStr.contains("/messages") {
-            let base = urlStr.hasSuffix("/") ? String(urlStr.dropLast()) : urlStr
-            let pathSuffix = base.hasSuffix("/v1") ? "/messages" : "/v1/messages"
-            if let newURL = URL(string: "\(base)\(pathSuffix)") {
-                endpointURL = newURL
+            if normalizedPath != path {
+                components.percentEncodedPath = normalizedPath
+                if let newURL = components.url { endpointURL = newURL }
             }
         }
 
