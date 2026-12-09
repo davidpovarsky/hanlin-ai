@@ -1,0 +1,1234 @@
+{
+  "correspondence": {
+    "derivedRows": [
+      {
+        "inputs": [
+          "privateTrace:/hops/0/privateLocationValue",
+          "privateTrace:/hops/0/locationFieldCount",
+          "privateTrace:/hops/0/locationBytes",
+          "privateTrace:/hops/0/locationSHA256",
+          "privateTrace:/hops/1/requestURLSHA256",
+          "frozenPlan:/redirectPolicy/allowedNextLocations"
+        ],
+        "outputPointer": "/projections/transport/exactSoleLocationMatchesFrozenPolicy",
+        "rule": "The sole original first-hop private Location equals the one fixed candidate in the unchanged frozen plan; its original length/hash and the second request URL hash agree."
+      },
+      {
+        "inputs": [
+          "outer:absence(/outerTimedOut)"
+        ],
+        "outputPointer": "/projections/outerResult/timeoutRecorded",
+        "rule": "The closed original dispatch result has no outerTimedOut field."
+      },
+      {
+        "inputs": [
+          "outer:/actions"
+        ],
+        "outputPointer": "/projections/outerResult/signalActionCount",
+        "rule": "The original actions array is empty."
+      },
+      {
+        "inputs": [
+          "outer:/exitCode",
+          "outer:/ownedLeaderExited",
+          "outer:/actions",
+          "outer:absence(/outerTimedOut)"
+        ],
+        "outputPointer": "/projections/outerResult/naturalExitRecorded",
+        "rule": "Original exitCode is 1, ownedLeaderExited is true, actions is empty and outerTimedOut is absent."
+      },
+      {
+        "inputs": [
+          "outer:/pid",
+          "outer:/pgid",
+          "outer:/finishedUTC",
+          "physicalClosure:/observations"
+        ],
+        "outputPointer": "/projections/physicalClosure/bothSamplesMatchOriginalOwnedIdentities",
+        "rule": "Each saved sample names exactly the original outer leader PID and group ID; both samples are later than the recorded outer completion. Raw identities remain private."
+      },
+      {
+        "inputs": [
+          "authorization:/issuedUTC",
+          "authorization:/dispatchExpiresUTC",
+          "outer:/startedUTC"
+        ],
+        "outputPointer": "/projections/authorization/originalStartInsideRecordedWindow",
+        "rule": "The saved outer start falls after authorization issuance and before its recorded dispatch expiry. This does not independently re-observe resource capacity or owner demand."
+      },
+      {
+        "inputs": [
+          "receipt:/status",
+          "receipt:/sourceCustodyQualified",
+          "receipt:/failure"
+        ],
+        "outputPointer": "/projections/accounting/custodyRowsAdded",
+        "rule": "The original receipt remains FAILED and sourceCustodyQualified=false because its original notice gate refused acceptance. Verified archive digest alone is not promoted to custody."
+      },
+      {
+        "inputs": [
+          "authorization:/sourceCustodyAcceptedBefore",
+          "receipt:/sourceCustodyQualified"
+        ],
+        "outputPointer": "/projections/accounting/acceptedRowsAfterThisReview",
+        "rule": "The prior accepted 237 rows remain unchanged by this failed operation."
+      },
+      {
+        "inputs": [
+          "authorization:/unresolvedBefore",
+          "receipt:/sourceCustodyQualified"
+        ],
+        "outputPointer": "/projections/accounting/unresolvedRowsAfterThisReview",
+        "rule": "The prior unresolved count remains unchanged; the Ada archive row is not accepted."
+      },
+      {
+        "inputs": [
+          "frozenPlan:/alreadyAcceptedLocalInputsNotRecounted",
+          "receipt:/sourceCustodyQualified"
+        ],
+        "outputPointer": "/projections/accounting/priorAdaSupportPatchRecounted",
+        "rule": "The frozen plan explicitly retains the already accepted local support input separately; this failed archive operation adds no row."
+      }
+    ],
+    "floatOutputSerialization": "Original raw JSON number lexemes are emitted directly without binary-float reserialization. Numeric spans are UTF-8 byte offsets in the exact private original records.",
+    "originalNumericTokens": [
+      {
+        "endByte": 380,
+        "lexeme": "0.9437165000000001",
+        "outputPointer": "/projections/elapsedSeconds/elapsedSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRole": "receipt",
+        "startByte": 362,
+        "tokenSHA256": "5db5bc6a597d0734421843051192c978874c74280b50e90bc432cd0703101aa7"
+      },
+      {
+        "endByte": 7502,
+        "lexeme": "0.9434832500000001",
+        "outputPointer": "/projections/elapsedSeconds/workElapsedSeconds",
+        "sourcePointer": "/workElapsedSeconds",
+        "sourceRole": "receipt",
+        "startByte": 7484,
+        "tokenSHA256": "3e2ee0cb201a2ed80a0fde2c84de66001faa11cef9b7e3d95e1f6f463e292385"
+      },
+      {
+        "endByte": 916,
+        "lexeme": "1.29484325",
+        "outputPointer": "/projections/elapsedSeconds/outer",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRole": "outer",
+        "startByte": 906,
+        "tokenSHA256": "8bde54eca513269f1e18052ed3846cb23c9710fa595f1da116451ec07b51c635"
+      },
+      {
+        "endByte": 1842,
+        "lexeme": "0.40367699999999995",
+        "outputPointer": "/projections/elapsedSeconds/hop0",
+        "sourcePointer": "/httpHopSummaries/0/elapsedSeconds",
+        "sourceRole": "receipt",
+        "startByte": 1823,
+        "tokenSHA256": "fc0f1f2ac0f456acb1d47dc5567e92598e534655b5d5eed82d7f589eedeedb57"
+      },
+      {
+        "endByte": 2531,
+        "lexeme": "0.315606458",
+        "outputPointer": "/projections/elapsedSeconds/hop1",
+        "sourcePointer": "/httpHopSummaries/1/elapsedSeconds",
+        "sourceRole": "receipt",
+        "startByte": 2520,
+        "tokenSHA256": "122d8c363f7bd9505fbaaf34420376b251a0ebbb545386e92d9ef0e1d14d1dbd"
+      },
+      {
+        "endByte": 365,
+        "lexeme": "0.9437165000000001",
+        "outputPointer": "/projections/elapsedSeconds/elapsedSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRole": "stdout",
+        "startByte": 347,
+        "tokenSHA256": "5db5bc6a597d0734421843051192c978874c74280b50e90bc432cd0703101aa7"
+      },
+      {
+        "endByte": 6763,
+        "lexeme": "0.9434832500000001",
+        "outputPointer": "/projections/elapsedSeconds/workElapsedSeconds",
+        "sourcePointer": "/workElapsedSeconds",
+        "sourceRole": "stdout",
+        "startByte": 6745,
+        "tokenSHA256": "3e2ee0cb201a2ed80a0fde2c84de66001faa11cef9b7e3d95e1f6f463e292385"
+      },
+      {
+        "endByte": 1513,
+        "lexeme": "0.40367699999999995",
+        "outputPointer": "/projections/elapsedSeconds/hop0",
+        "sourcePointer": "/httpHopSummaries/0/elapsedSeconds",
+        "sourceRole": "stdout",
+        "startByte": 1494,
+        "tokenSHA256": "fc0f1f2ac0f456acb1d47dc5567e92598e534655b5d5eed82d7f589eedeedb57"
+      },
+      {
+        "endByte": 2114,
+        "lexeme": "0.315606458",
+        "outputPointer": "/projections/elapsedSeconds/hop1",
+        "sourcePointer": "/httpHopSummaries/1/elapsedSeconds",
+        "sourceRole": "stdout",
+        "startByte": 2103,
+        "tokenSHA256": "122d8c363f7bd9505fbaaf34420376b251a0ebbb545386e92d9ef0e1d14d1dbd"
+      },
+      {
+        "endByte": 122,
+        "lexeme": "0.40367699999999995",
+        "outputPointer": "/projections/elapsedSeconds/hop0",
+        "sourcePointer": "/hops/0/elapsedSeconds",
+        "sourceRole": "privateTrace",
+        "startByte": 103,
+        "tokenSHA256": "fc0f1f2ac0f456acb1d47dc5567e92598e534655b5d5eed82d7f589eedeedb57"
+      },
+      {
+        "endByte": 1127,
+        "lexeme": "0.315606458",
+        "outputPointer": "/projections/elapsedSeconds/hop1",
+        "sourcePointer": "/hops/1/elapsedSeconds",
+        "sourceRole": "privateTrace",
+        "startByte": 1116,
+        "tokenSHA256": "122d8c363f7bd9505fbaaf34420376b251a0ebbb545386e92d9ef0e1d14d1dbd"
+      }
+    ],
+    "sourceIdentityMap": "privateOriginalIdentities",
+    "typedColumns": [
+      "outputPointer",
+      "sourceRole",
+      "sourcePointer",
+      "JSONType"
+    ],
+    "typedRows": [
+      [
+        "/projections/operation/unit",
+        "receipt",
+        "/unit",
+        "string"
+      ],
+      [
+        "/projections/operation/controllerCommit",
+        "receipt",
+        "/controllerCommit",
+        "string"
+      ],
+      [
+        "/projections/operation/controllerSHA256",
+        "receipt",
+        "/controllerSHA256",
+        "string"
+      ],
+      [
+        "/projections/operation/planSHA256",
+        "receipt",
+        "/planSHA256",
+        "string"
+      ],
+      [
+        "/projections/operation/sourceVersion",
+        "receipt",
+        "/sourceVersion",
+        "string"
+      ],
+      [
+        "/projections/operation/status",
+        "receipt",
+        "/status",
+        "string"
+      ],
+      [
+        "/projections/operation/sourceCustodyQualified",
+        "receipt",
+        "/sourceCustodyQualified",
+        "boolean"
+      ],
+      [
+        "/projections/operation/responseBodyComplete",
+        "receipt",
+        "/responseBodyComplete",
+        "boolean"
+      ],
+      [
+        "/projections/operation/recipeArchiveSHA512Verified",
+        "receipt",
+        "/recipeArchiveSHA512Verified",
+        "boolean"
+      ],
+      [
+        "/projections/operation/gzipStreamCRCAndLengthChecked",
+        "receipt",
+        "/gzipStreamCRCAndLengthChecked",
+        "boolean"
+      ],
+      [
+        "/projections/operation/expandedBytesIncludingHeadersAndPadding",
+        "receipt",
+        "/expandedBytesIncludingHeadersAndPadding",
+        "integer"
+      ],
+      [
+        "/projections/operation/archiveMembersExtracted",
+        "receipt",
+        "/archiveMembersExtracted",
+        "integer"
+      ],
+      [
+        "/projections/operation/signatureVerified",
+        "receipt",
+        "/signatureVerified",
+        "boolean"
+      ],
+      [
+        "/projections/operation/archiveGitRevisionAsserted",
+        "receipt",
+        "/archiveGitRevisionAsserted",
+        "boolean"
+      ],
+      [
+        "/projections/operation/sourceGitRevision",
+        "receipt",
+        "/sourceGitRevision",
+        "null"
+      ],
+      [
+        "/projections/operation/retries",
+        "receipt",
+        "/retries",
+        "integer"
+      ],
+      [
+        "/projections/operation/substitutions",
+        "receipt",
+        "/substitutions",
+        "integer"
+      ],
+      [
+        "/projections/operation/nativeExecutions",
+        "receipt",
+        "/nativeExecutions",
+        "integer"
+      ],
+      [
+        "/projections/operation/packageInstallations",
+        "receipt",
+        "/packageInstallations",
+        "integer"
+      ],
+      [
+        "/projections/operation/distributionAllowed",
+        "receipt",
+        "/distributionAllowed",
+        "boolean"
+      ],
+      [
+        "/projections/operation/productAcceptance",
+        "receipt",
+        "/productAcceptance",
+        "boolean"
+      ],
+      [
+        "/projections/operation/failure/type",
+        "receipt",
+        "/failure/type",
+        "string"
+      ],
+      [
+        "/projections/operation/failure/message",
+        "receipt",
+        "/failure/message",
+        "string"
+      ],
+      [
+        "/projections/archiveIdentityInherited/bytes",
+        "receipt",
+        "/qualifiedArchive/bytes",
+        "integer"
+      ],
+      [
+        "/projections/archiveIdentityInherited/filename",
+        "receipt",
+        "/qualifiedArchive/filename",
+        "string"
+      ],
+      [
+        "/projections/archiveIdentityInherited/sha256",
+        "receipt",
+        "/qualifiedArchive/sha256",
+        "string"
+      ],
+      [
+        "/projections/archiveIdentityInherited/sha512",
+        "receipt",
+        "/qualifiedArchive/sha512",
+        "string"
+      ],
+      [
+        "/projections/archiveInspectionRecorded/physicalHeaderCountIncludingExtensions",
+        "receipt",
+        "/physicalTar/physicalHeaderCountIncludingExtensions",
+        "integer"
+      ],
+      [
+        "/projections/archiveInspectionRecorded/extensionHeaderCount",
+        "receipt",
+        "/physicalTar/extensionHeaderCount",
+        "integer"
+      ],
+      [
+        "/projections/times/collector/startedUTC",
+        "receipt",
+        "/startedUTC",
+        "string"
+      ],
+      [
+        "/projections/times/collector/requestStartedUTC",
+        "receipt",
+        "/requestStartedUTC",
+        "string"
+      ],
+      [
+        "/projections/times/collector/requestFinishedUTC",
+        "receipt",
+        "/requestFinishedUTC",
+        "string"
+      ],
+      [
+        "/projections/times/collector/workFinishedUTC",
+        "receipt",
+        "/workFinishedUTC",
+        "string"
+      ],
+      [
+        "/projections/times/collector/finishedUTC",
+        "receipt",
+        "/finishedUTC",
+        "string"
+      ],
+      [
+        "/projections/times/outer/startedUTC",
+        "outer",
+        "/startedUTC",
+        "string"
+      ],
+      [
+        "/projections/times/outer/finishedUTC",
+        "outer",
+        "/finishedUTC",
+        "string"
+      ],
+      [
+        "/projections/transport/requestCount",
+        "receipt",
+        "/requestCount",
+        "integer"
+      ],
+      [
+        "/projections/transport/redirectsFollowed",
+        "receipt",
+        "/redirectsFollowed",
+        "integer"
+      ],
+      [
+        "/projections/transport/maximumRequests",
+        "receipt",
+        "/maximumRequests",
+        "integer"
+      ],
+      [
+        "/projections/transport/maximumRedirects",
+        "receipt",
+        "/maximumRedirects",
+        "integer"
+      ],
+      [
+        "/projections/transport/finalHTTP/status",
+        "receipt",
+        "/http/status",
+        "integer"
+      ],
+      [
+        "/projections/transport/finalHTTP/entityBytesOnlyNotHTTPFraming",
+        "receipt",
+        "/http/entityBytesOnlyNotHTTPFraming",
+        "boolean"
+      ],
+      [
+        "/projections/transport/initialRecipeURLUnchanged",
+        "privateTrace",
+        "/initialRecipeURLUnchanged",
+        "boolean"
+      ],
+      [
+        "/projections/transport/priorLocationValueInferred",
+        "privateTrace",
+        "/priorLocationValueInferred",
+        "boolean"
+      ],
+      [
+        "/projections/transport/locationValuesAreObservedOnlyInThisNewOperation",
+        "privateTrace",
+        "/locationValuesAreObservedOnlyInThisNewOperation",
+        "boolean"
+      ],
+      [
+        "/projections/transport/maximumLocationBytes",
+        "privateTrace",
+        "/maximumLocationBytes",
+        "integer"
+      ],
+      [
+        "/projections/transport/sharedTransportSeconds",
+        "privateTrace",
+        "/sharedTransportSeconds",
+        "integer"
+      ],
+      [
+        "/projections/transport/hops/0/index",
+        "privateTrace",
+        "/hops/0/index",
+        "integer"
+      ],
+      [
+        "/projections/transport/hops/0/status",
+        "privateTrace",
+        "/hops/0/status",
+        "integer"
+      ],
+      [
+        "/projections/transport/hops/0/responseReceived",
+        "privateTrace",
+        "/hops/0/responseReceived",
+        "boolean"
+      ],
+      [
+        "/projections/transport/hops/0/locationFieldCount",
+        "privateTrace",
+        "/hops/0/locationFieldCount",
+        "integer"
+      ],
+      [
+        "/projections/transport/hops/0/requestStartedUTC",
+        "privateTrace",
+        "/hops/0/requestStartedUTC",
+        "string"
+      ],
+      [
+        "/projections/transport/hops/0/responseReceivedUTC",
+        "privateTrace",
+        "/hops/0/responseReceivedUTC",
+        "string"
+      ],
+      [
+        "/projections/transport/hops/0/finishedUTC",
+        "privateTrace",
+        "/hops/0/finishedUTC",
+        "string"
+      ],
+      [
+        "/projections/transport/hops/1/index",
+        "privateTrace",
+        "/hops/1/index",
+        "integer"
+      ],
+      [
+        "/projections/transport/hops/1/status",
+        "privateTrace",
+        "/hops/1/status",
+        "integer"
+      ],
+      [
+        "/projections/transport/hops/1/responseReceived",
+        "privateTrace",
+        "/hops/1/responseReceived",
+        "boolean"
+      ],
+      [
+        "/projections/transport/hops/1/locationFieldCount",
+        "privateTrace",
+        "/hops/1/locationFieldCount",
+        "integer"
+      ],
+      [
+        "/projections/transport/hops/1/requestStartedUTC",
+        "privateTrace",
+        "/hops/1/requestStartedUTC",
+        "string"
+      ],
+      [
+        "/projections/transport/hops/1/responseReceivedUTC",
+        "privateTrace",
+        "/hops/1/responseReceivedUTC",
+        "string"
+      ],
+      [
+        "/projections/transport/hops/1/finishedUTC",
+        "privateTrace",
+        "/hops/1/finishedUTC",
+        "string"
+      ],
+      [
+        "/projections/transport/hops/0/locationUTF8Bytes",
+        "privateTrace",
+        "/hops/0/locationBytes",
+        "integer"
+      ],
+      [
+        "/projections/transport/hops/1/retainedBodyBytes",
+        "privateTrace",
+        "/hops/1/retainedBodyBytes",
+        "integer"
+      ],
+      [
+        "/projections/elapsedSeconds/elapsedSeconds",
+        "receipt",
+        "/elapsedSeconds",
+        "number"
+      ],
+      [
+        "/projections/elapsedSeconds/workElapsedSeconds",
+        "receipt",
+        "/workElapsedSeconds",
+        "number"
+      ],
+      [
+        "/projections/elapsedSeconds/outer",
+        "outer",
+        "/elapsedSeconds",
+        "number"
+      ],
+      [
+        "/projections/elapsedSeconds/hop0",
+        "receipt",
+        "/httpHopSummaries/0/elapsedSeconds",
+        "number"
+      ],
+      [
+        "/projections/elapsedSeconds/hop1",
+        "receipt",
+        "/httpHopSummaries/1/elapsedSeconds",
+        "number"
+      ],
+      [
+        "/projections/outerResult/exitCode",
+        "outer",
+        "/exitCode",
+        "integer"
+      ],
+      [
+        "/projections/outerResult/ownedLeaderExited",
+        "outer",
+        "/ownedLeaderExited",
+        "boolean"
+      ],
+      [
+        "/projections/outerResult/sourceUnchangedAfter",
+        "outer",
+        "/sourceUnchangedAfter",
+        "boolean"
+      ],
+      [
+        "/projections/outerResult/planUnchangedAfter",
+        "outer",
+        "/planUnchangedAfter",
+        "boolean"
+      ],
+      [
+        "/projections/outerResult/retryCount",
+        "outer",
+        "/retryCount",
+        "integer"
+      ],
+      [
+        "/projections/outerResult/outerProcessDeadlineSeconds",
+        "outer",
+        "/outerProcessDeadlineSeconds",
+        "integer"
+      ],
+      [
+        "/projections/outerResult/terminationGraceSeconds",
+        "outer",
+        "/terminationGraceSeconds",
+        "integer"
+      ],
+      [
+        "/projections/outerResult/killGraceSeconds",
+        "outer",
+        "/killGraceSeconds",
+        "integer"
+      ],
+      [
+        "/projections/physicalClosure/status",
+        "physicalClosure",
+        "/status",
+        "string"
+      ],
+      [
+        "/projections/physicalClosure/signalsSent",
+        "physicalClosure",
+        "/signalsSent",
+        "integer"
+      ],
+      [
+        "/projections/physicalClosure/sourceAndPlanUnchangedAfter",
+        "physicalClosure",
+        "/sourceAndPlanUnchangedAfter",
+        "boolean"
+      ],
+      [
+        "/projections/physicalClosure/actualOperationReplayed",
+        "physicalClosure",
+        "/actualOperationReplayed",
+        "boolean"
+      ],
+      [
+        "/projections/physicalClosure/arbitraryDescendantOrWholeHostClearanceClaim",
+        "physicalClosure",
+        "/arbitraryDescendantOrWholeHostClearanceClaim",
+        "boolean"
+      ],
+      [
+        "/projections/physicalClosure/observations/0/atUTC",
+        "physicalClosure",
+        "/observations/0/atUTC",
+        "string"
+      ],
+      [
+        "/projections/physicalClosure/observations/0/leaderAbsent",
+        "physicalClosure",
+        "/observations/0/leaderAbsent",
+        "boolean"
+      ],
+      [
+        "/projections/physicalClosure/observations/0/groupAbsent",
+        "physicalClosure",
+        "/observations/0/groupAbsent",
+        "boolean"
+      ],
+      [
+        "/projections/physicalClosure/observations/1/atUTC",
+        "physicalClosure",
+        "/observations/1/atUTC",
+        "string"
+      ],
+      [
+        "/projections/physicalClosure/observations/1/leaderAbsent",
+        "physicalClosure",
+        "/observations/1/leaderAbsent",
+        "boolean"
+      ],
+      [
+        "/projections/physicalClosure/observations/1/groupAbsent",
+        "physicalClosure",
+        "/observations/1/groupAbsent",
+        "boolean"
+      ],
+      [
+        "/projections/authorization/status",
+        "authorization",
+        "/status",
+        "string"
+      ],
+      [
+        "/projections/authorization/issuedUTC",
+        "authorization",
+        "/issuedUTC",
+        "string"
+      ],
+      [
+        "/projections/authorization/dispatchExpiresUTC",
+        "authorization",
+        "/dispatchExpiresUTC",
+        "string"
+      ],
+      [
+        "/projections/authorization/externalSeconds",
+        "authorization",
+        "/externalSeconds",
+        "integer"
+      ],
+      [
+        "/projections/authorization/initialAttemptOnly",
+        "authorization",
+        "/initialAttemptOnly",
+        "boolean"
+      ],
+      [
+        "/projections/authorization/automaticRetryOrFallback",
+        "authorization",
+        "/automaticRetryOrFallback",
+        "boolean"
+      ],
+      [
+        "/projections/authorization/sourceCommit",
+        "authorization",
+        "/sourceCommit",
+        "string"
+      ],
+      [
+        "/projections/authorization/sourceCustodyAcceptedBefore",
+        "authorization",
+        "/sourceCustodyAcceptedBefore",
+        "integer"
+      ],
+      [
+        "/projections/authorization/unresolvedBefore",
+        "authorization",
+        "/unresolvedBefore",
+        "integer"
+      ],
+      [
+        "/projections/authorization/G0Approved",
+        "authorization",
+        "/G0Approved",
+        "boolean"
+      ],
+      [
+        "/projections/authorization/G1Approved",
+        "authorization",
+        "/G1Approved",
+        "boolean"
+      ],
+      [
+        "/projections/authorization/G6Approved",
+        "authorization",
+        "/G6Approved",
+        "boolean"
+      ],
+      [
+        "/projections/authorization/productIntegrationAuthorized",
+        "authorization",
+        "/productIntegrationAuthorized",
+        "boolean"
+      ],
+      [
+        "/projections/authorization/reviewedFileIdentities/outer/bytes",
+        "authorization",
+        "/reviewedFiles/0/identity/bytes",
+        "integer"
+      ],
+      [
+        "/projections/authorization/reviewedFileIdentities/outer/sha256",
+        "authorization",
+        "/reviewedFiles/0/identity/sha256",
+        "string"
+      ],
+      [
+        "/projections/authorization/reviewedFileIdentities/collector/bytes",
+        "authorization",
+        "/reviewedFiles/1/identity/bytes",
+        "integer"
+      ],
+      [
+        "/projections/authorization/reviewedFileIdentities/collector/sha256",
+        "authorization",
+        "/reviewedFiles/1/identity/sha256",
+        "string"
+      ],
+      [
+        "/projections/authorization/reviewedFileIdentities/plan/bytes",
+        "authorization",
+        "/reviewedFiles/2/identity/bytes",
+        "integer"
+      ],
+      [
+        "/projections/authorization/reviewedFileIdentities/plan/sha256",
+        "authorization",
+        "/reviewedFiles/2/identity/sha256",
+        "string"
+      ],
+      [
+        "/projections/authorization/reviewedFileIdentities/profilePeer/bytes",
+        "authorization",
+        "/reviewedFiles/3/identity/bytes",
+        "integer"
+      ],
+      [
+        "/projections/authorization/reviewedFileIdentities/profilePeer/sha256",
+        "authorization",
+        "/reviewedFiles/3/identity/sha256",
+        "string"
+      ],
+      [
+        "/projections/authorization/reviewedFileIdentities/outerPeer/bytes",
+        "authorization",
+        "/reviewedFiles/4/identity/bytes",
+        "integer"
+      ],
+      [
+        "/projections/authorization/reviewedFileIdentities/outerPeer/sha256",
+        "authorization",
+        "/reviewedFiles/4/identity/sha256",
+        "string"
+      ],
+      [
+        "/projections/recordedReferenceAuthentication/sourceVersion",
+        "receipt",
+        "/referenceAuthentication/sourceVersion",
+        "string"
+      ],
+      [
+        "/projections/recordedReferenceAuthentication/expectedArchiveRoot",
+        "receipt",
+        "/referenceAuthentication/expectedArchiveRoot",
+        "string"
+      ],
+      [
+        "/projections/recordedReferenceAuthentication/exactRecipeSHA256",
+        "receipt",
+        "/referenceAuthentication/exactRecipeSHA256",
+        "string"
+      ],
+      [
+        "/projections/recordedReferenceAuthentication/recipeGitBlobID",
+        "receipt",
+        "/referenceAuthentication/recipeGitBlobID",
+        "string"
+      ],
+      [
+        "/projections/recordedReferenceAuthentication/referenceDocuments",
+        "receipt",
+        "/referenceAuthentication/referenceDocuments",
+        "integer"
+      ],
+      [
+        "/projections/recordedReferenceAuthentication/otherDeclaredInputCount",
+        "receipt",
+        "/referenceAuthentication/otherDeclaredInputCount",
+        "integer"
+      ],
+      [
+        "/projections/recordedReferenceAuthentication/staticLocalInputCount",
+        "receipt",
+        "/referenceAuthentication/staticLocalInputCount",
+        "integer"
+      ],
+      [
+        "/projections/recordedReferenceAuthentication/shellEvaluated",
+        "receipt",
+        "/referenceAuthentication/shellEvaluated",
+        "boolean"
+      ],
+      [
+        "/projections/recordedReferenceAuthentication/signatureVerificationPerformed",
+        "receipt",
+        "/referenceAuthentication/signatureVerificationPerformed",
+        "boolean"
+      ],
+      [
+        "/projections/recordedReferenceAuthentication/conditionalRecipeScopeEvaluated",
+        "receipt",
+        "/referenceAuthentication/conditionalRecipeScopeEvaluated",
+        "boolean"
+      ],
+      [
+        "/projections/recordedReferenceAuthentication/vendorPatchesApplied",
+        "receipt",
+        "/referenceAuthentication/vendorPatchesApplied",
+        "boolean"
+      ],
+      [
+        "/projections/recordedReferenceAuthentication/buildInputCompletenessEstablished",
+        "receipt",
+        "/referenceAuthentication/buildInputCompletenessEstablished",
+        "boolean"
+      ],
+      [
+        "/projections/recordedReferenceAuthentication/sourceGitRevisionAsserted",
+        "receipt",
+        "/referenceAuthentication/sourceGitRevisionAsserted",
+        "boolean"
+      ],
+      [
+        "/projections/accounting/sourceTimeAcceptedRows",
+        "frozenPlan",
+        "/sourceTimeAcceptedRows",
+        "integer"
+      ],
+      [
+        "/projections/accounting/sourceTimeTotalRows",
+        "frozenPlan",
+        "/sourceTimeTotalRows",
+        "integer"
+      ],
+      [
+        "/projections/accounting/sourceTimeUnresolvedRows",
+        "frozenPlan",
+        "/sourceTimeUnresolvedRows",
+        "integer"
+      ]
+    ]
+  },
+  "disposition": "FAILED_ORIGINAL_NOTICE_GATE_ZERO_CUSTODY",
+  "kind": "SAFE_RETAINED_ADA_FIRST_MAC_RESULT",
+  "privateOriginalIdentities": {
+    "authorization": {
+      "bytes": 2451,
+      "sha256": "b7fec04dc71dd770923f254044fa860f0045ab1c422a7a4a06da6796d1166956"
+    },
+    "frozenPlan": {
+      "bytes": 10078,
+      "sha256": "9b8937a778bafe973fba8ecc74a11eb4e693d542e971f4509dd418c35c22bef8"
+    },
+    "marker": {
+      "bytes": 220,
+      "sha256": "95d3c6ff641937133f942fadddb881b368403c284a7357e2515a3fc877d78905"
+    },
+    "outer": {
+      "bytes": 1939,
+      "sha256": "3a911a3861441abad7ab3930f16931202fce78a22165beeedfbede9f0b83894a"
+    },
+    "physicalClosure": {
+      "bytes": 790,
+      "sha256": "dd9ec3a9bc7de03aca15f8326f437f605d73695aa83351a25f9ff9bc81c3f218"
+    },
+    "privateTrace": {
+      "bytes": 2021,
+      "sha256": "4caf44a6a750a6196994d8f42171b82949cf5af0fe3cab8992f89585b4c1ec49"
+    },
+    "receipt": {
+      "bytes": 7562,
+      "sha256": "434e6a8111ae483aecf29f72123eff9fe7ddca61b36a0a7472bcce4ae865d2c7"
+    },
+    "referenceBindings": {
+      "bytes": 2697,
+      "sha256": "5c5fe0cead56a98867819c3e34fbf9a26eb1f5803022dd486e92253f3c91a9ec"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 6820,
+      "sha256": "5be7c326580902ed8a7ff7a13ad6eefde22110b84ece04336722c4eb8e9e2cb1"
+    }
+  },
+  "projections": {
+    "accounting": {
+      "acceptedRowsAfterThisReview": 237,
+      "custodyRowsAdded": 0,
+      "priorAdaSupportPatchRecounted": false,
+      "sourceTimeAcceptedRows": 237,
+      "sourceTimeTotalRows": 266,
+      "sourceTimeUnresolvedRows": 29,
+      "unresolvedRowsAfterThisReview": 29
+    },
+    "archiveIdentityInherited": {
+      "bytes": 624569,
+      "filename": "ada-4.1.1.tar.gz",
+      "sha256": "ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c",
+      "sha512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538"
+    },
+    "archiveInspectionRecorded": {
+      "extensionHeaderCount": 1,
+      "physicalHeaderCountIncludingExtensions": 245
+    },
+    "authorization": {
+      "G0Approved": false,
+      "G1Approved": false,
+      "G6Approved": false,
+      "automaticRetryOrFallback": false,
+      "dispatchExpiresUTC": "2026-12-09T17:30:24.880078+00:00",
+      "externalSeconds": 660,
+      "initialAttemptOnly": true,
+      "issuedUTC": "2026-12-09T17:25:24.880078+00:00",
+      "originalStartInsideRecordedWindow": true,
+      "productIntegrationAuthorized": false,
+      "reviewedFileIdentities": {
+        "collector": {
+          "bytes": 38224,
+          "sha256": "9fdca0135c436419100a07270a10bef84e0b809a0d5cdfac1512fce4296709fc"
+        },
+        "outer": {
+          "bytes": 4463,
+          "sha256": "2a04376c9bf969d52a66c90dbffcc097bcc1597d1e3d5bb2bb91b7d2262402ba"
+        },
+        "outerPeer": {
+          "bytes": 11416,
+          "sha256": "1d43b0022c9e649d102272538bfbce97843bdb55d3e536d54f5080e124ed9a4c"
+        },
+        "plan": {
+          "bytes": 10078,
+          "sha256": "9b8937a778bafe973fba8ecc74a11eb4e693d542e971f4509dd418c35c22bef8"
+        },
+        "profilePeer": {
+          "bytes": 20327,
+          "sha256": "c253bf06a704209774eb70f9365f7f0934ced2aa31d12daf53e8fd1b7014f75c"
+        }
+      },
+      "sourceCommit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+      "sourceCustodyAcceptedBefore": 237,
+      "status": "AUTHORIZED_FOR_ONE_INITIAL_ORIGINAL_ADA_MAC_ARCHIVE",
+      "unresolvedBefore": 29
+    },
+    "elapsedSeconds": {
+      "elapsedSeconds": 0.9437165000000001,
+      "hop0": 0.40367699999999995,
+      "hop1": 0.315606458,
+      "outer": 1.29484325,
+      "workElapsedSeconds": 0.9434832500000001
+    },
+    "operation": {
+      "archiveGitRevisionAsserted": false,
+      "archiveMembersExtracted": 0,
+      "controllerCommit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+      "controllerSHA256": "9fdca0135c436419100a07270a10bef84e0b809a0d5cdfac1512fce4296709fc",
+      "distributionAllowed": false,
+      "expandedBytesIncludingHeadersAndPadding": 3379200,
+      "failure": {
+        "message": "no original notice/header candidates found in qualified release archive",
+        "type": "Refusal"
+      },
+      "gzipStreamCRCAndLengthChecked": true,
+      "nativeExecutions": 0,
+      "packageInstallations": 0,
+      "planSHA256": "9b8937a778bafe973fba8ecc74a11eb4e693d542e971f4509dd418c35c22bef8",
+      "productAcceptance": false,
+      "recipeArchiveSHA512Verified": true,
+      "responseBodyComplete": true,
+      "retries": 0,
+      "signatureVerified": false,
+      "sourceCustodyQualified": false,
+      "sourceGitRevision": null,
+      "sourceVersion": "4.1.1",
+      "status": "FAILED",
+      "substitutions": 0,
+      "unit": "UNIT7_ADA_ORIGINAL_RELEASE_ARCHIVE_MAC_R1"
+    },
+    "outerResult": {
+      "exitCode": 1,
+      "killGraceSeconds": 5,
+      "naturalExitRecorded": true,
+      "outerProcessDeadlineSeconds": 600,
+      "ownedLeaderExited": true,
+      "planUnchangedAfter": true,
+      "retryCount": 0,
+      "signalActionCount": 0,
+      "sourceUnchangedAfter": true,
+      "terminationGraceSeconds": 10,
+      "timeoutRecorded": false
+    },
+    "physicalClosure": {
+      "actualOperationReplayed": false,
+      "arbitraryDescendantOrWholeHostClearanceClaim": false,
+      "bothSamplesMatchOriginalOwnedIdentities": true,
+      "observations": {
+        "0": {
+          "atUTC": "2026-12-09T17:27:56.605905+00:00",
+          "groupAbsent": true,
+          "leaderAbsent": true
+        },
+        "1": {
+          "atUTC": "2026-12-09T17:27:57.756181+00:00",
+          "groupAbsent": true,
+          "leaderAbsent": true
+        }
+      },
+      "signalsSent": 0,
+      "sourceAndPlanUnchangedAfter": true,
+      "status": "OWNED_LEADER_AND_GROUP_ABSENT_TWICE"
+    },
+    "recordedReferenceAuthentication": {
+      "buildInputCompletenessEstablished": false,
+      "conditionalRecipeScopeEvaluated": false,
+      "exactRecipeSHA256": "6a70e926ebde3997b74980c24fdfacff86e5eb6ee08bd29d86b8fd1ef65353e9",
+      "expectedArchiveRoot": "ada-4.1.1",
+      "otherDeclaredInputCount": 1,
+      "recipeGitBlobID": "cd9fe48cf44bb1692899fcb3f0041562f0748130",
+      "referenceDocuments": 7,
+      "shellEvaluated": false,
+      "signatureVerificationPerformed": false,
+      "sourceGitRevisionAsserted": false,
+      "sourceVersion": "4.1.1",
+      "staticLocalInputCount": 1,
+      "vendorPatchesApplied": false
+    },
+    "times": {
+      "collector": {
+        "finishedUTC": "2026-12-09T17:25:56.119389+00:00",
+        "requestFinishedUTC": "2026-12-09T17:25:56.091240+00:00",
+        "requestStartedUTC": "2026-12-09T17:25:55.372290+00:00",
+        "startedUTC": "2026-12-09T17:25:55.175681+00:00",
+        "workFinishedUTC": "2026-12-09T17:25:56.119150+00:00"
+      },
+      "outer": {
+        "finishedUTC": "2026-12-09T17:25:56.286295+00:00",
+        "startedUTC": "2026-12-09T17:25:54.991276+00:00"
+      }
+    },
+    "transport": {
+      "exactSoleLocationMatchesFrozenPolicy": true,
+      "finalHTTP": {
+        "entityBytesOnlyNotHTTPFraming": true,
+        "status": 200
+      },
+      "hops": {
+        "0": {
+          "finishedUTC": "2026-12-09T17:25:55.775957+00:00",
+          "index": 0,
+          "locationFieldCount": 1,
+          "locationUTF8Bytes": 63,
+          "requestStartedUTC": "2026-12-09T17:25:55.372290+00:00",
+          "responseReceived": true,
+          "responseReceivedUTC": "2026-12-09T17:25:55.775853+00:00",
+          "status": 302
+        },
+        "1": {
+          "finishedUTC": "2026-12-09T17:25:56.091564+00:00",
+          "index": 1,
+          "locationFieldCount": 0,
+          "requestStartedUTC": "2026-12-09T17:25:55.775961+00:00",
+          "responseReceived": true,
+          "responseReceivedUTC": "2026-12-09T17:25:56.021241+00:00",
+          "retainedBodyBytes": 624569,
+          "status": 200
+        }
+      },
+      "initialRecipeURLUnchanged": true,
+      "locationValuesAreObservedOnlyInThisNewOperation": true,
+      "maximumLocationBytes": 8192,
+      "maximumRedirects": 1,
+      "maximumRequests": 2,
+      "priorLocationValueInferred": false,
+      "redirectsFollowed": 1,
+      "requestCount": 2,
+      "sharedTransportSeconds": 120
+    }
+  },
+  "recordConsistencyChecks": {
+    "all11FloatTokensPreservedWithOriginalByteSpans": true,
+    "allTenSavedTextIdentitiesVerified": true,
+    "archiveBodyOpenedHashedStattedOrReparsedByReviewer": false,
+    "completeBodyIdentityMatchesQualifiedArchiveAndRecipeSHA512": true,
+    "failedNoticeGatePreserved": true,
+    "frozenPlanAndReferenceBindingsMatchOriginalPins": true,
+    "gzipAndPhysicalCountsInheritedFromOriginalReceiptOnly": true,
+    "markerSourceURLCountAndStartMatchReceipt": true,
+    "noRetryOrAlternative": true,
+    "oneExactFrozenCandidateFollowed": true,
+    "originalSourceAuthenticationOrControlsReplayed": false,
+    "outerStreamIdentitiesMatchExactSavedStreams": true,
+    "physicalClosureMatchesOriginalOuterAndTwoOwnedIdentities": true,
+    "receiptIdentityMatchesExactSavedReceipt": true,
+    "receiptMatchesStdoutExceptItsAddedReceiptIdentity": true,
+    "sourceCollectorPlanAndClosedPeersMatchAuthorization": true,
+    "targetOperationReplayed": false,
+    "traceIdentityMatchesReceipt": true,
+    "traceSummariesMatchReceipt": true,
+    "twoRecordedStatusesAre302Then200": true
+  },
+  "schema": 1,
+  "scope": {
+    "archiveBodyReadHashStatOrParse": false,
+    "archiveIdentityInheritedFromOriginalReceiptOnly": true,
+    "distributionAllowed": false,
+    "failureScope": "The unchanged original collector reported no candidates under its own notice/header selection rule. This is not a complete licensing or notice inventory finding.",
+    "noClaimThatTheArchiveContainsNoLicenseOrNoticeText": true,
+    "productAcceptance": false,
+    "rawCaptureFilesCopiedPublicly": 0,
+    "rawLocationsHeadersQueryEnvironmentArgvProcessIDsProviderIdentifiersMarkersAndInventoryReaderStringsRemainPrivate": true,
+    "rootOwnsCanonicalIntakeAndAnyFutureSeparatelyReviewedWork": true,
+    "savedTextOnly": true,
+    "sourceAndHistoricalLabelsUnmodified": true,
+    "sourceCustodyAccepted": false
+  }
+}
