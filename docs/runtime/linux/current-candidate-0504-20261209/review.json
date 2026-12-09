@@ -1,0 +1,206 @@
+{
+  "acceptance": {
+    "distribution": false,
+    "gatePromotion": false,
+    "legalClearance": false,
+    "physicalDevice": false,
+    "product": false,
+    "runtime": false,
+    "securityClearance": false,
+    "simulator": false
+  },
+  "actualExecution": {
+    "activationIdentity": {
+      "bytes": 722,
+      "logicalRecord": "actual/activation-readiness.json",
+      "sha256": "83c50360ffe8f6c2e3893302a3eb6cbb6eb34b922a85d3f1d5a520e946f7fe8b"
+    },
+    "allCapturedStderrBytes": 0,
+    "allOriginalGhRecordedExits": 0,
+    "archiveBodyRequests": 0,
+    "currentGatesIdentity": {
+      "bytes": 1941,
+      "logicalRecord": "actual/current-gates.json",
+      "sha256": "4b569ee2145ca1823e710c3cd2d25e41d51eebe081e7da16094f0fbf62bd7b1d"
+    },
+    "durationSecondsRoundedAsRecorded": 3.14,
+    "finishedUTC": "2026-12-09T05:04:42.558527+00:00",
+    "metadataGETs": 6,
+    "outerTimeoutSeconds": 90,
+    "outputTruncated": false,
+    "requestRecordsIdentity": {
+      "bytes": 2763,
+      "logicalRecord": "actual/request-records.json",
+      "sha256": "4348ae29b67d0125d29f0a89141b92495eef8831c54775ead24f7e6a09a822bc"
+    },
+    "separateNamesOnlyGETs": 1,
+    "startedUTC": "2026-12-09T05:04:39.418527+00:00",
+    "terminalExit": 0,
+    "terminalIdentity": {
+      "bytes": 2656,
+      "logicalRecord": "actual/sentinel-job.json",
+      "sha256": "0dfbc87c66f25854525ef083fd8e70b66d650a4e0ff704a8168480ef87c43170"
+    },
+    "terminalStatus": "succeeded"
+  },
+  "blockingFindings": [],
+  "currentReadScope": {
+    "actualFiles": 19,
+    "aggregateBoundBytes": 1048576,
+    "currentSnapshotInputBytes": 61813,
+    "perInputBoundBytes": 131072,
+    "preparationFiles": 7
+  },
+  "disposition": "RETAINED_ORIGINAL_METADATA_REFRESH_CONSISTENT_WITH_SCOPED_OBSERVATION",
+  "history": {
+    "pathLabel050500ZIsNotActualObservationTime": true,
+    "priorObservedAtUTC": "2026-12-09T02:11:31.563024+00:00",
+    "priorPRBodySHA256": "f0eb537022742ea2a3d4ea9f8979dd679b812a8e1df6b35d4e46076b47df4a1c",
+    "priorPublishedHead": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+    "priorRecordUnchanged": true,
+    "upstreamFixedFieldsEqual": [
+      "latestTag",
+      "latestReleaseID",
+      "latestPublishedAt",
+      "packageRevision",
+      "kitMainRevision",
+      "binaryReleaseID",
+      "assets",
+      "app160Ref"
+    ]
+  },
+  "identities": {
+    "binaryRelease": {
+      "artifactBodiesDownloadedOrRehashed": false,
+      "assets": [
+        {
+          "digest": "sha256:696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+          "id": 850511066,
+          "name": "LibSwipterm.xcframework.zip",
+          "size": 24422555
+        },
+        {
+          "digest": "sha256:b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+          "id": 850511068,
+          "name": "LibSwiptermKernel.xcframework.zip",
+          "size": 30842714
+        }
+      ],
+      "combinedAdvertisedAssetBytes": 55265269,
+      "id": 473751631,
+      "tag": "binary.b5c4478e10b3",
+      "targetCommitish": "3e36254af48c34214e739f5b5a0c09ae220a49ca"
+    },
+    "latestRelease": {
+      "id": 473751750,
+      "publishedAt": "2026-12-08T13:08:39Z",
+      "tag": "0.2.2026120804",
+      "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/releases/473751750"
+    },
+    "ownPR": {
+      "baseSHA": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+      "bodyBytes": 7911,
+      "bodySHA256": "300a2e55bc9fa2d9a807be497c3f1754d5bd18897cc37e54507fc3f7613250f7",
+      "draft": true,
+      "fullRawBodyPublic": false,
+      "headSHA": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+      "merged": false,
+      "number": 48,
+      "state": "open"
+    },
+    "packageTag": {
+      "objectSHA": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "objectType": "commit",
+      "peeledLookupPerformed": false,
+      "ref": "refs/tags/0.2.2026120804"
+    },
+    "producerMain": {
+      "objectSHA": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "objectType": "commit",
+      "ref": "refs/heads/main"
+    },
+    "repositorySecretNames": {
+      "credentialMutation": false,
+      "distinctReturned": 14,
+      "organizationEnvironmentInheritanceOrEffectivePermissions": "NOT_ESTABLISHED",
+      "protectionReadNamePresent": false,
+      "rawNamesPublic": false,
+      "renovateNamePresent": false,
+      "reportedTotal": 14,
+      "secretValuesRead": false
+    }
+  },
+  "limits": [
+    "This is a review of the saved 05:04 observation, not another freshness query.",
+    "Original gh exits and parsed response identities are retained; no HTTP status/header trace or independent TLS record was collected.",
+    "Archive IDs, sizes and digests are advertised API metadata. No archive body was downloaded or rehashed by this capture or review.",
+    "The complete returned repository-name list does not establish organization/environment inheritance or effective-job permissions.",
+    "Fixed 0804 tag and binary metadata remain alongside latest-release observation; no candidate was silently substituted.",
+    "PR48 readback is a point-in-time metadata observation, not a new publication, merge, release or runtime result.",
+    "The output directory timestamp is a label; actual operation times above are authoritative.",
+    "All raw API bodies, names, job/host identifiers and private readers remain outside the public bundle."
+  ],
+  "mechanicalRecordChecks": 200,
+  "newOperationsByReviewer": {
+    "APIRequests": 0,
+    "archiveBodyReads": 0,
+    "credentialMutations": 0,
+    "jobQueries": 0,
+    "processQueries": 0,
+    "publication": 0,
+    "refQueries": 0,
+    "runtime": 0,
+    "signatures": 0,
+    "tests": 0
+  },
+  "readerOnlyHistory": {
+    "actualRefreshFailed": false,
+    "actualReplay": false,
+    "correction": "Only the three capture-generated JSON files require a newline; raw saved terminal bytes are unchanged",
+    "failure": "Inherited terminal-newline assertion"
+  },
+  "reviewFinishedUTC": "2026-12-09T05:12:25.342303+00:00",
+  "reviewMethod": {
+    "currentSchemaAdaptations": [
+      "Actual preparation has six payloads plus manifest, not the old seven payloads plus manifest.",
+      "Read from an exact private saved snapshot; no original capture, API, job or old reviewer execution.",
+      "New fixed source/output identity, actual publication head/body and saved terminal identity.",
+      "Public evidence omits raw terminal, capture/review code, private paths, HTTP/API bodies and raw name list."
+    ],
+    "derivedFromOriginalRetainedReviewer": {
+      "bytes": 49820,
+      "gitBlobID": "6b222fc0a192c1740c159111274fa029e1fbb77d",
+      "gitCommit": "d11136678a56c45ec71e14081eda566601cd4a82",
+      "path": "docs/runtime/linux/current-candidate-g4-publication-20261209/readers/verify_retained_metadata.py",
+      "sha256": "41a6f0e297ad1bb001892937f852e457a4bcb9ffc1c5c4a3d721d0e0f51f5bf4"
+    },
+    "oldRawJSONNewlineReaderCorrectionPreservedByReference": true,
+    "oldReviewExecuted": false
+  },
+  "reviewStartedUTC": "2026-12-09T05:12:25.335594+00:00",
+  "reviewer": "/root/quality_upstream",
+  "rootOnlyCanonicalIntake": true,
+  "schema": "hanlin.current-candidate-0504-retained-review.v1",
+  "sourcePreparation": {
+    "endpointInputSHA256": "f5e99e7bd402b85c1bbb8a4bff0740ff7c8ae7999e562d73e1e92cb8a640f141",
+    "fullNonStringASTEqual": true,
+    "historicalNotExecutedPreparationPreserved": true,
+    "manifestIdentity": {
+      "bytes": 966,
+      "logicalRecord": "preparation/manifest.json",
+      "sha256": "373cbf9358043e0124a58721da50fd463352ba1d2279bcb57e0842fdd753cde3"
+    },
+    "onlyOutputPathChanged": true,
+    "originalOuterSeconds": 90,
+    "originalSourceSHA256": "8364fcac2037815c04db6afccdfd0275a1a00968ba148764dac4649385873749",
+    "originalSubprocessSeconds": 8,
+    "reuseIdentity": {
+      "bytes": 1154,
+      "logicalRecord": "preparation/source-reuse.json",
+      "sha256": "2c7b06258fe6f98e6345d1ddf4ff57bd3594b140e0f2cc9311ccdfedf72361ef"
+    },
+    "sourceBytes": 3704,
+    "sourcePreparationFiles": 7,
+    "sourceSHA256": "1e1365e041c9723bb6b9cfc96e2433099d04306587888b451de7e475291d5ee5"
+  }
+}

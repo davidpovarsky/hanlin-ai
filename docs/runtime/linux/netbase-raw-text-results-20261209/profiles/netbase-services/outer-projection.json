@@ -1,0 +1,83 @@
+{
+  "cleanup": {
+    "acceptedForSerialNextDecision": true,
+    "arbitraryDescendantClearanceClaimed": false,
+    "closedUTC": "2026-12-09T04:57:31.232046+00:00",
+    "laterNumericPIDObservation": "SAVED_EXIT_1_WITH_EMPTY_STDOUT_AND_STDERR",
+    "normalLeaderReaped": true,
+    "reviewerLiveChecks": 0,
+    "scope": "Saved normal leader reap and later numeric-PID absence only; no start-time identity recheck or arbitrary descendant clearance.",
+    "sourceAndPlanUnchanged": true,
+    "tmpEmpty": true
+  },
+  "collectorSHA256": "2f7b7b256b7c455bf046b5638bc3d6aa4723f66ac79ffcb544c8e17502e7d1ef",
+  "elapsedSeconds": 1.070365709,
+  "exitCode": 0,
+  "expectedCommit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+  "finishedUTC": "2026-12-09T04:56:51.514682+00:00",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "ownedLeaderExited": true,
+  "planSHA256": "e558ce17ab07dace3679fbf64fa10b1c1e01244f3c4241d04123dcf7161f591a",
+  "planUnchangedAfter": true,
+  "rawRecordIdentities": [
+    {
+      "bytes": 1498,
+      "logicalRecord": "servicesOuter/dispatch-start.json",
+      "sha256": "f4ecc441c1a30b617a8f599a84c181819e03450db91f54688d318eb62eeff84f"
+    },
+    {
+      "bytes": 1980,
+      "logicalRecord": "servicesOuter/dispatch-result.json",
+      "sha256": "c43049244cb54b026e366feaba8985f5e2a89dc275dc12fc9cfda46d8f0186fb"
+    },
+    {
+      "bytes": 7356,
+      "logicalRecord": "servicesOuter/collector.stdout",
+      "sha256": "093d00f9e14dcf0cd611ffd388158a98c35525665175125b997a7faff58223e4"
+    },
+    {
+      "bytes": 0,
+      "logicalRecord": "servicesOuter/collector.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2448,
+      "logicalRecord": "servicesOuter/sentinel-job.json",
+      "sha256": "2867c3aee2ccf9293f376c417a0e7c0b683819077d59c84d1950102d197ae49f"
+    },
+    {
+      "bytes": 2277,
+      "logicalRecord": "servicesOuter/root-closeout.json",
+      "sha256": "bd5b2ea4f12c08cd389ae16b85f33fa643ae39b9146462f46ba90ffdca46955a"
+    }
+  ],
+  "retryCount": 0,
+  "rootReviewSHA256": "65bb7ae555245694bc8af4031b46d332926fd932e60c4fa1ea0ce49a56ec4be4",
+  "schema": "hanlin.netbase.safe-outer-projection.v1",
+  "sensitiveFieldsExcluded": [
+    "pid",
+    "pgid",
+    "savedPID",
+    "argv",
+    "environment",
+    "host",
+    "job IDs",
+    "raw terminal output",
+    "raw request marker"
+  ],
+  "sourceUnchangedAfter": true,
+  "startedUTC": "2026-12-09T04:56:50.444168+00:00",
+  "terminal": {
+    "duration_s": 1.2,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-09T04:56:51.524118+00:00",
+    "output_truncated": false,
+    "started_at": "2026-12-09T04:56:50.323813+00:00",
+    "status": "succeeded",
+    "timeout_s": 660
+  },
+  "terminationGraceSeconds": 10,
+  "unit": "NETBASE_SERVICES_ORIGINAL_RAW_TEXT"
+}

@@ -444,6 +444,28 @@
       "vmmKernel": "7.3.8-0-virt",
       "warmupsPerRoute": 5
     },
+    "currentCandidateMetadata0504": {
+      "G0Approved": false,
+      "G1Approved": false,
+      "artifactBodiesDownloaded": false,
+      "currentPRHeadAtObservation": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+      "distributionAllowed": false,
+      "effectiveOrInheritedPermissionEstablished": false,
+      "finishedUTC": "2026-12-09T05:04:42.558527+00:00",
+      "latestUnchanged": "0.2.2026120804",
+      "metadataGETs": 6,
+      "packageCommit": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "producerCommit": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "protectionReadAndRenovateNamesObserved": false,
+      "rawAPIAndNameRecordsPrivate": true,
+      "repositoryNames": 14,
+      "repositoryNamesOnlyQueries": 1,
+      "safeManifestSHA256": "f01af44cca1002c2dc2ea2671b6cd6e2da410a7e5db6f4a7822005e1a614d504",
+      "safeReview": "docs/runtime/linux/current-candidate-0504-20261209/review.json",
+      "safeReviewSHA256": "c779f27409994aa62da1d7c113b9cc7bd5869a8e9c162ca9a802c2e36c0fbc9f",
+      "signaturesVerified": false,
+      "startedUTC": "2026-12-09T05:04:39.418527+00:00"
+    },
     "currentCandidateMetadata2127": {
       "evidence": "docs/runtime/linux/current-candidate-2127-20261208/README.md",
       "latestRelease": "0.2.2026120804",
@@ -1218,6 +1240,35 @@
       "summarySHA256": "8049eabc789035590ceecf5be06a2064e4304537318e82a00de1a96878743554",
       "unavailableHostSamples": 0,
       "workers": 1375
+    },
+    "netbaseTwoRawTextActualCustody": {
+      "actualHTTP200Responses": 2,
+      "actualProfiles": 2,
+      "archiveHintsWithoutCustody": 32,
+      "completeCorrespondingSource": false,
+      "distributionAllowed": false,
+      "immutableNetbaseCommitVerified": false,
+      "independentReview": "docs/runtime/linux/netbase-raw-text-results-20261209/result-review/netbase-result-review.json",
+      "independentReviewSHA256": "d4980bdcc40c40aa11a32da5b5ff102e6f4c3ed21283653b8cf036fc6b91a7d1",
+      "legalClearance": false,
+      "namedRef": "v6.4",
+      "newDistinctRows": 2,
+      "observedAtUTC": "2026-12-09T05:26:53.301846+00:00",
+      "priorBaselayoutRowsNotRecounted": 12,
+      "receivedPayloadBytes": 15957,
+      "redirects": 0,
+      "referencedCustodyAfter": 204,
+      "referencedCustodyBefore": 202,
+      "resultCommit": "f4cc859f5ff33c6b2769e5830f05765c5b7feed3",
+      "resultManifestSHA256": "5d819303ff5b57c698720addeca0ea4c4ef1119c13b8f4acb37629e71c0bed9d",
+      "retries": 0,
+      "rootIntake": "docs/runtime/linux/netbase-raw-text-results-20261209/root-intake.json",
+      "runtimeAcceptance": false,
+      "securityClearance": false,
+      "separateNodeRowNotRecounted": true,
+      "totalBaselayoutLiteralRows": 14,
+      "totalLiteralRows": 266,
+      "unresolvedAfter": 62
     },
     "netbaseTwoRawTextSourcesQualified": {
       "G0Approved": false,
@@ -2373,7 +2424,7 @@
   "gates": [
     {
       "id": "G0",
-      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Exact recipes for40 origin groups/all56 installed APK identities are retained. Original frozen266-row/76-custody ledger remains unchanged; closed independently reviewed additive custody is202 referenced/64 unresolved. The32 archive filename hints without custody and complete corresponding-source, notices/toolchains, build correspondence, combined-work and Apple distribution acceptance remain open. The31 baselayout/ICU/guest-Node local inputs are actually authenticated and independently reviewed. The next53 local inputs are actually authenticated and independently reviewed with private outer records excluded. The single Node.js template is actually authenticated and independently accepted; prior15 Node local inputs are not recounted and its archive remains missing.",
+      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Exact recipes for40 origin groups/all56 installed APK identities are retained. Original frozen266-row/76-custody ledger remains unchanged; closed independently reviewed additive custody is204 referenced/62 unresolved. The32 archive filename hints without custody and complete corresponding-source, notices/toolchains, build correspondence, combined-work and Apple distribution acceptance remain open. The31 baselayout/ICU/guest-Node local inputs are actually authenticated and independently reviewed. The next53 local inputs are actually authenticated and independently reviewed with private outer records excluded. The single Node.js template is actually authenticated and independently accepted; prior15 Node local inputs are not recounted and its archive remains missing. Two Netbase raw-text aliases are actually authenticated and independently accepted; the prior12 baselayout rows and separate Node template are not recounted. Named v6.4 is not immutable upstream provenance.",
       "status": "BLOCKED",
       "tasks": [
         "1221274730156742"
@@ -2433,7 +2484,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T05:10:07.345904+00:00",
+  "observedAtUTC": "2026-12-09T05:26:53.301846+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,

@@ -1,0 +1,139 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "licenseClearance": false,
+    "productAcceptance": false,
+    "rootIntake": "PENDING",
+    "securityClearance": false,
+    "sourceCustodyRecordReviewPassed": true
+  },
+  "accounting": {
+    "additionalDistinctNetbaseRows": 2,
+    "conditionalHistoricalTotal": 203,
+    "conditionalRootNetbaseAcceptedTotal": 204,
+    "conditionalUnresolved": 62,
+    "historicalSourceTime201Preserved": true,
+    "priorBaselayoutRows": 12,
+    "reviewerPromotedRootCounts": false,
+    "separatelyAcceptedCurrentBaseline": 202,
+    "separatelyAcceptedNodeRoot": "20ae47d8fdddb1935ce3de84bf7d7a0c2d294293",
+    "total": 266
+  },
+  "blockingFindings": [],
+  "bounds": {
+    "actualBodiesBytes": [
+      3144,
+      12813
+    ],
+    "actualCollectorSeconds": [
+      2.0443025,
+      0.8480976250000001
+    ],
+    "closeoutReserveSeconds": 30,
+    "maximumOwnedStorageBytesPerProfile": 67108864,
+    "maximumRawBodyBytesPerProfile": 1048576,
+    "outerSeconds": 600,
+    "recordedSentinelSeconds": 660,
+    "requestSeconds": 20,
+    "retainedStorageObservationsAreNotPeakOrWholeHostMeasurements": true,
+    "workSeconds": 570
+  },
+  "closedAtUTC": "2026-12-09T05:21:17.847768+00:00",
+  "disposition": "BOTH_ORIGINAL_NETBASE_RAW_TEXT_RECORDS_CONSISTENT",
+  "evidence": [
+    {
+      "bytes": 3323,
+      "path": "safe-observations/01-public-git-bindings.json",
+      "sha256": "9495a52b2ed2e495c791b351b745608ba2acbb1599e1c5d381fa26dba074d44f"
+    },
+    {
+      "bytes": 4236,
+      "path": "safe-observations/02-operation-and-projection-bindings.json",
+      "sha256": "13182c56906c174663ad05d56ff8060f0a548a7b24896033b9d49789826db9e4"
+    },
+    {
+      "bytes": 2473,
+      "path": "safe-observations/03-ledger-distinctness.json",
+      "sha256": "609a8ff1ba744466ed9b01eab832a8ce38f4ffb67cc937a49b05c4197e2983fc"
+    },
+    {
+      "bytes": 1473,
+      "path": "safe-observations/04-reader-history.json",
+      "sha256": "d5820a8f0526e4934361fa1ad1c11d1da871222af20fc4b8f251d57023b8faa9"
+    },
+    {
+      "bytes": 1102,
+      "path": "safe-observations/05-private-custody-and-privacy.json",
+      "sha256": "5fbba9afe4e583f55003bcd29ab7638b67ef82d9d23ca721ea75bc92ff59a999"
+    }
+  ],
+  "limitations": [
+    "The original URLs use named ref v6.4; no immutable upstream Netbase commit or signature was established.",
+    "SHA512 ties the received bytes to the authenticated retained Alpine recipe; it does not establish all build inputs, corresponding-source completeness, legal or security clearance.",
+    "The twelve prior local rows and two new aliases cover literal checksum rows only.",
+    "Cleanup is saved normal leader reap, one later numeric-PID absence and empty task temporary directory; no arbitrary descendant or start-time recheck claim.",
+    "The historical source/result pending labels remain unchanged. Root alone accepts and publishes these two new custody rows.",
+    "Two reviewer-only schema assumptions were corrected from saved source/records; both failed observations and all original artifacts remain private and unchanged."
+  ],
+  "originalSource": {
+    "canonicalRoot": "d11136678a56c45ec71e14081eda566601cd4a82",
+    "exactExecutedAndCanonicalCollectorPlanReferenceScopeBytesAgree": true,
+    "executedCommit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+    "peerSHA256": "65bb7ae555245694bc8af4031b46d332926fd932e60c4fa1ea0ce49a56ec4be4",
+    "sourceAuditRepeated": false
+  },
+  "privateCustody": {
+    "bytes": 5207,
+    "logicalRecord": "private/manifest.json",
+    "payloadBytes": 2356841,
+    "payloadFiles": 27,
+    "sha256": "3d2352b093492f890c506a58d0c625f5e6c27cb0b44bebb2f8b3c5ca16faa882"
+  },
+  "resultAuthor": "/root/quality_upstream",
+  "reviewer": "/root/mac2_inventory",
+  "reviewerActions": {
+    "HTTPRequests": 0,
+    "archiveOpenParseOrHash": 0,
+    "capacityOrDeviceQueries": 0,
+    "collectorsImportedOrRun": 0,
+    "jobOrProcessQueries": 0,
+    "keyImportOrSignature": 0,
+    "originalSourceOrResultMutations": 0,
+    "sourceExecution": 0,
+    "testsOrNativeExecutions": 0
+  },
+  "schema": 1,
+  "scope": "Independent read-only review of already closed source-custody records and exact safe public projections; no new collection or source approval.",
+  "target": {
+    "bytes": 104432,
+    "closureSHA256": "db294c1c2a4b2aee9d47e26d06e797d2f0700dbb4a0f32a02e9f7aeee0bae83a",
+    "commit": "f4cc859f5ff33c6b2769e5830f05765c5b7feed3",
+    "files": 13,
+    "ledgerSHA256": "e950aeef11ac77c2032180f8289f67f22dfb959e5be2c5c0588badc07ab0330f",
+    "manifestSHA256": "5d819303ff5b57c698720addeca0ea4c4ef1119c13b8f4acb37629e71c0bed9d",
+    "parent": "d11136678a56c45ec71e14081eda566601cd4a82",
+    "prefix": "docs/runtime/linux/netbase-raw-text-results-20261209"
+  },
+  "type": "INDEPENDENT_SAFE_NETBASE_TWO_RESULT_REVIEW",
+  "verified": {
+    "HTTP200SingleRequestPerProfile": true,
+    "UTF8NoNULAndNoNormalization": true,
+    "authorPrivateManifestFiles": 26,
+    "canonicalSavedGitReferenceBindings": 30,
+    "exactOriginalRecipeSHA512": true,
+    "explicitPublicFieldCorrespondences": 146,
+    "originalFiveCaptureFileBindingsPerProfile": true,
+    "originalReceivedBytes": 15957,
+    "originalReceivedTextPayloads": 2,
+    "originalSourcePlanAndReviewIdentities": true,
+    "protocolsClosedBeforeServicesStarted": true,
+    "publicGitWorktreeAndManifestParity": true,
+    "receiptStdoutAttachmentAndSavedTerminalCloseoutBindings": true,
+    "safePublicPrivacyBoundary": true,
+    "savedPrivateLogicalRecords": 39,
+    "wholeFourteenChecksumUniversePriorTwelvePlusTwo": true
+  }
+}
