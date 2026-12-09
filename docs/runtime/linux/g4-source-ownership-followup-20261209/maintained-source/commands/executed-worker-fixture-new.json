@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "git",
+    "cat-file",
+    "blob",
+    "81cc8b3bfc98c4df177dfabc23cf469f732bad67"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+  "durationSeconds": 0.010865416999999988,
+  "exit": 0,
+  "finishedUTC": "2026-12-09T01:42:17.759427+00:00",
+  "startedUTC": "2026-12-09T01:42:17.748582+00:00",
+  "stderr": {
+    "bytes": 0,
+    "path": "commands/executed-worker-fixture-new.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 23830,
+    "path": "commands/executed-worker-fixture-new.stdout",
+    "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+  },
+  "timedOut": false,
+  "timeoutSeconds": 15
+}

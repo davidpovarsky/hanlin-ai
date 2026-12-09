@@ -1,0 +1,269 @@
+{
+  "accessRoute": "Original supported sudo read of latest.json and original agent_inbox.py list only.",
+  "actualSourceSchemaVersion": 3,
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "createdUTC": "2026-12-09T01:43:44.139437+00:00",
+  "freshRelevantReporterRowsAtCapture": [
+    {
+      "ageSecondsAtCapture": 103.941,
+      "agent_id": "agent-9c19f2bbacf14d8287c58455fe2947e9",
+      "agent_kind": "chatgpt",
+      "at": 1796780282,
+      "conversation_id": "conv-8c41bf36fbf9486abf72060e38d617e3",
+      "evidence": "Mini job5f280 STATE3fea/Caae695:5groups10streams+readerclosed,0admissions/status/native. Qualification1200/1260/S1320; no archive/delete authority. Workflow29peer603f;deeb13pending. Census417/329. Mail01:24:58SENT,next01:54:58Z.",
+      "freshSelfReportAtCapture": true,
+      "run": "chat-71d135e05fee454fb3231ab62dc2eef3",
+      "stage": "Mac1 current3device qualification RUNNING jobbdfc2551, sourcef5c6/peer7bdb/Cfb3c. Mini restore03 CLOSED0writes: parent metadata drift after Gitpassed;74-parent-only diagnosis. App scalar validator staged602d/17NOT_RUN.",
+      "state": "working"
+    },
+    {
+      "ageSecondsAtCapture": 300.941,
+      "agent_id": "agent-a4b425662a294f3ca79451d7597b6ff7",
+      "agent_kind": "chatgpt",
+      "at": 1796780085,
+      "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+      "evidence": "root69226da2e; nine peer97bf4bc7; G4 freeze b084893a/56f4bc15; next8 root source reviewf7dca57a; G0/G1/G6 OPEN.",
+      "freshSelfReportAtCapture": true,
+      "run": "chat-2554058e46e5470c9b09d7cc67d7d734",
+      "stage": "G4 original Host10PASS under peer review; source custody106/266 closed; next8 original local inputs source-qualified, outer preparation.",
+      "state": "working"
+    },
+    {
+      "ageSecondsAtCapture": 329.941,
+      "agent_id": "agent-ba2fd4f17e2148db9585aa5634288be4",
+      "agent_kind": "chatgpt",
+      "at": 1796780056,
+      "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+      "evidence": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-profile-selection-source01",
+      "freshSelfReportAtCapture": true,
+      "run": "chat-1682cab8f30c4c4c8a903aa30b05086b",
+      "stage": "Profile three-file source/readset frozen and handed to Share; independently reviewing original Inbox nonblocking read delta; Swift NOT_RUN",
+      "state": "working"
+    },
+    {
+      "ageSecondsAtCapture": 330.941,
+      "agent_id": "agent-14daa35ad629433db81cee0c1ee427f6",
+      "agent_kind": "chatgpt",
+      "at": 1796780055,
+      "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+      "evidence": "Readonly: cold28=20PASS/8FAIL historical; Bridge5361 retained; example Sendable gap and original launch timeout scope; no Mac/test/source edits",
+      "freshSelfReportAtCapture": true,
+      "run": "chat-c93670e47e7c45239f4e302f4c335d38",
+      "stage": "Completing current abd9 cold-notification source audit and original1796757 handoff",
+      "state": "working"
+    },
+    {
+      "ageSecondsAtCapture": 436.941,
+      "agent_id": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+      "agent_kind": "chatgpt",
+      "at": 1796779949,
+      "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+      "evidence": "PR47 82b6 head/body verified; four original audits PASS d274; Gmail69 SENT verified01:29:57. A2UI03 and Mac2 fixture source-reviewed; no Mac allocation.",
+      "freshSelfReportAtCapture": true,
+      "run": "chat-8ea7f5dc9db845ce8db88a9a3260f32d",
+      "stage": "Published Expo snapshot integration and continuing source/native gates",
+      "state": "working"
+    }
+  ],
+  "freshThresholdSeconds": 600,
+  "heartbeatCapture": {
+    "bytes": 1117906,
+    "finishedUTC": "2026-12-09T01:39:45.940677+00:00",
+    "priorUnprivilegedFailurePreservedInHistoricalCheckpoint": true,
+    "schema": 1,
+    "sha256": "1eaccf509a5dd7e09b755ffca258334375168084f2cb8038e72eb29428283da1",
+    "sourceCollectedAt": 1796780353,
+    "sourcePath": "/var/lib/project-heartbeat/latest.json",
+    "sourceSchema": null,
+    "startedUTC": "2026-12-09T01:39:45.933745+00:00",
+    "sudoSupportedReadRoute": true,
+    "topKeys": [
+      "schema_version",
+      "collected_at",
+      "hosts",
+      "projects",
+      "conversations",
+      "unlinked_runs_count",
+      "github",
+      "asana",
+      "notes"
+    ]
+  },
+  "inbox": {
+    "command": {
+      "argv": [
+        "/usr/bin/python3",
+        "/opt/project-heartbeat/agent_inbox.py",
+        "list",
+        "--agent",
+        "/root",
+        "--conversation",
+        "conv-ff770f81be75451e8b0afb40f1d7e7da",
+        "--limit",
+        "50"
+      ],
+      "cliSHA256": "e439842669b4ce500be5725ca2306cea9fc981911cdf0011416ca1ef6adc4a16",
+      "exitCode": 0,
+      "failure": null,
+      "finishedUTC": "2026-12-09T01:39:46.063529+00:00",
+      "scope": "Read-only list; no send, acknowledgement, claim or clear.",
+      "startedUTC": "2026-12-09T01:39:45.969513+00:00",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 68504,
+        "sha256": "9abc13bd20d81a1a79631176c83438b1fee58f6fd33717719c84e538a4b5a984"
+      }
+    },
+    "incrementalAfterEpoch": 1796773797,
+    "listedCount": 50,
+    "privateRawPath": "/mnt/development/projects/evidence/hanlin-linux-freshness-g4-followup-ff770f81/inbox.stdout",
+    "selectedIncrementalCount": 9,
+    "selectedMessageMetadata": [
+      {
+        "created_at": 1796779801,
+        "id": "msg-4c6cbb5449224d4c99907ff758137e4a",
+        "project": "iTorahShortcutsKit",
+        "reference": "1220374076182161",
+        "status": null,
+        "subject": "Scoped original Share Inbox input-kind source ownership; no Mac allocation",
+        "type": null
+      },
+      {
+        "created_at": 1796779602,
+        "id": "msg-08b0968a45164aef926e2f3465f99fd3",
+        "project": "GSD",
+        "reference": "conv-c301f03200624144b2dfbfffdd80bc58",
+        "status": null,
+        "subject": "GSD requests exact Hanlin f19b Mac2 owner future disposition; no foreign action",
+        "type": null
+      },
+      {
+        "created_at": 1796779558,
+        "id": "msg-1cdb5641b94e4c7f892dbf59f6248374",
+        "project": "iTorahShortcutsKit",
+        "reference": "1220636669052920",
+        "status": null,
+        "subject": "Scoped Presentation profile-selection source ownership; no native allocation",
+        "type": null
+      },
+      {
+        "created_at": 1796778733,
+        "id": "msg-3eccc7eb7a024197b09ecda89f2cb718",
+        "project": "iTorahShortcutsKit",
+        "reference": "https://github.com/davidpovarsky/hanlin-ai/commit/4b59f29b9731d3aad148cd3a89faad3342556cb1",
+        "status": null,
+        "subject": "Original Expo JSON snapshot source published; Node 30 outcomes passed",
+        "type": null
+      },
+      {
+        "created_at": 1796777436,
+        "id": "msg-f2323d10023f4977885a12570774beb6",
+        "project": "iTorahShortcutsKit",
+        "reference": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-json-snapshot-source01/SCOPE.json",
+        "status": null,
+        "subject": "Owned source: original Expo action JSON snapshot, two TS/test paths",
+        "type": null
+      },
+      {
+        "created_at": 1796777281,
+        "id": "msg-dd236a94afa54f08b4c6dcf311b91bac",
+        "project": "iTorahShortcutsKit",
+        "reference": "msg-386795ce92744aeda6fa8119bf3f5fa5",
+        "status": null,
+        "subject": "Mac1 provisional3 was OTZ-only; replace with authentic owner forecast",
+        "type": null
+      },
+      {
+        "created_at": 1796776867,
+        "id": "msg-5190f9ff2a34433da950b443dd05802c",
+        "project": "iTorahShortcutsKit",
+        "reference": "https://github.com/davidpovarsky/hanlin-ai/commit/78e3b6f7ccc9e4616176543cd1a394e7ebb9c982",
+        "status": null,
+        "subject": "Original broker audit privacy source published; source-only acceptance",
+        "type": null
+      },
+      {
+        "created_at": 1796776167,
+        "id": "msg-c9ceb65be4c84fe48251d8f3566c8cef",
+        "project": "iTorahShortcutsKit",
+        "reference": "conv-3be487f363704f81bcec61339386b15f",
+        "status": null,
+        "subject": "SDK Hebrew PR3 published; Share source integration active; Mac future0",
+        "type": null
+      },
+      {
+        "created_at": 1796776148,
+        "id": "msg-8480e62e10da4b6d889296534bcce72a",
+        "project": "iTorahShortcutsKit",
+        "reference": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/miniapp-broker-audit-privacy-source01/SCOPE-BASELINE.json",
+        "status": null,
+        "subject": "Owned source: original MiniApp broker audit privacy (two files)",
+        "type": null
+      }
+    ]
+  },
+  "limitations": [
+    "Freshness reflects explicit self-reports at the saved capture time only.",
+    "Stale/absent reports do not establish that a chat stopped.",
+    "Worker reports or CPU/CI activity do not establish an active ChatGPT conversation.",
+    "Other-owner statements are attributed reports, not transferred Linux gate evidence."
+  ],
+  "privateCustody": {
+    "directory": "/mnt/development/projects/evidence/hanlin-linux-freshness-g4-followup-ff770f81",
+    "selectedBytes": 33992,
+    "selectedSHA256": "30d5534c1fc5cad89b067a54ef29b6747d525070b22e169fdac472b56b58c864"
+  },
+  "rawHeartbeatOrInboxPublished": false,
+  "relevantConversationsAtCapture": [
+    {
+      "conversation_id": "conv-8c41bf36fbf9486abf72060e38d617e3",
+      "conversation_title": "HANLIN-INTEGRATION-RELEASE continuation 20261206",
+      "freshChatGPTReporterAtCapture": true,
+      "last_report_at": 1796780282,
+      "projects": [
+        "Hanlin AI",
+        "HanlinAI",
+        "ab08f0b45c8143ea95e4494f746bcbcf"
+      ],
+      "selectedSessionCount": 4,
+      "snapshotActiveAgentCount": 1,
+      "snapshotFreshChatReport": true,
+      "uniqueFreshReportersAtCapture": 1
+    },
+    {
+      "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+      "conversation_title": "HANLIN-LINUX-UPSTREAM-INTEGRATION-PRO",
+      "freshChatGPTReporterAtCapture": true,
+      "last_report_at": 1796780085,
+      "projects": [
+        "Hanlin AI",
+        "HanlinAI",
+        "ab08f0b45c8143ea95e4494f746bcbcf"
+      ],
+      "selectedSessionCount": 1,
+      "snapshotActiveAgentCount": 1,
+      "snapshotFreshChatReport": true,
+      "uniqueFreshReportersAtCapture": 1
+    },
+    {
+      "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+      "conversation_title": "SHORTCUTS SDK \u2014 Presentation lower19",
+      "freshChatGPTReporterAtCapture": true,
+      "last_report_at": 1796780056,
+      "projects": [
+        "iTorahShortcutsKit"
+      ],
+      "selectedSessionCount": 10,
+      "snapshotActiveAgentCount": 3,
+      "snapshotFreshChatReport": true,
+      "uniqueFreshReportersAtCapture": 3
+    }
+  ],
+  "reviewer": "/root",
+  "schema": 1,
+  "sourceAgeSecondsAtCapture": 32.941,
+  "sourceOrOwnerMutation": false
+}

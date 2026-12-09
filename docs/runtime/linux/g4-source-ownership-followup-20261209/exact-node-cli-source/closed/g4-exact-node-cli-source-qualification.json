@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "reviewType": "ATTRIBUTED_SOURCE_QUALIFICATION_LATER_RETENTION",
+  "reviewer": "/root/quality_upstream",
+  "disposition": "ORIGINAL_EXACT_VERSION_RECIPE_FOUND_AND_THREE_CLI_FIXTURES_SOURCE_QUALIFIED_NOT_EXECUTED",
+  "retention": {
+    "timing": "This report is written after the completed qualification and chat handoff, solely from previously saved observations. It is not a contemporaneous execution or installation receipt.",
+    "sourceReadsRepeated": false,
+    "testsOrFixturesRepeated": false,
+    "originalObservationTimeLimitation": "Saved tool metadata retains commands, durations, and return codes but no explicit wall-clock start/end timestamps. This report does not invent original observation times.",
+    "sourceObservationCount": 5,
+    "rootOwnsCanonicalRetention": true
+  },
+  "subject": {
+    "maintainedRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "hostPath": "AI_HLY/Downstream/RuntimeCore/Node/Host",
+    "maintainedHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "priorRootSource": "21846dae41dfb38916139ce8aeeed220af8f8cfa",
+    "latest82b6Parity": "Parent reports a separate independent unchanged-source qualification by upstream_gate. This report neither repeats nor derives that later qualification."
+  },
+  "desktopToolchain": {
+    "exact2450ExecutableAuthenticatedInInspectedEvidence": false,
+    "absenceScope": "Only the retained evidence inspected; not a machine-wide absence assertion.",
+    "retainedInstallation": {
+      "sourcePath": "docs/runtime/linux/maintenance-20261208/tooling-install.json",
+      "receiptBytes": 415,
+      "receiptSHA256": "6738142ef67eddaf9a66dcefe57e81207e790af1a470b66d3e3088543dd699bf",
+      "version": "24.22.1",
+      "archiveSHA256": "89c682593d76cd44233fa53b1563264e7de9cbb189cad169135c5b4fadfbc0a7",
+      "archiveBytes": 53062778,
+      "interpretation": "Previously retained desktop installation evidence, not newly run or reauthenticated binary bytes."
+    },
+    "originalExactVersionRecipe": {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "bytes": 228084,
+      "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56",
+      "job": "build-ios26-unsigned-ipa",
+      "runsOn": "xcode-27",
+      "action": "actions/setup-node@v7.1.0",
+      "nodeVersion": "24.5.0",
+      "cache": "npm",
+      "cacheDependencyPath": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-lock.json",
+      "laterAssertion": "test \"$(node --version)\" = \"v24.5.0\"",
+      "status": "SOURCE_QUALIFIED_NOT_EXECUTED",
+      "limitation": "A GitHub Actions staging recipe is present. No portable standalone installer, actual local executable path, archive authentication, or successful version observation is inferred."
+    },
+    "corroboratingOriginalRecipe": {
+      "path": ".github/workflows/check-runtime-dependency-updates.yml",
+      "bytes": 28769,
+      "sha256": "eff917fbe6a4adaf6209ab35f538273322f028f3abcc5bf80b883207ff154c92",
+      "job": "upstream",
+      "runsOn": "xcode-27",
+      "action": "actions/setup-node@v7.1.0",
+      "nodeVersion": "24.5.0",
+      "exactVersionAssertion": true
+    },
+    "nativeSourceIsDistinct": {
+      "lockPath": "RuntimeDependencies.lock.json",
+      "lockSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "version": "24.5.0",
+      "commit": "4768489cd0cfa3bb0c27786e958c6446c004f1bd",
+      "sourceArchive": "https://github.com/heylogin/nodejs-mobile/archive/refs/tags/v24.5.0-mobile.tar.gz",
+      "sourceArchiveSHA256": "614b5f1cb6409d7471b80535d3306a5c4a32ac8128c4a2bd9d8147d663e2555c",
+      "interpretation": "Original NodeMobile source and iOS framework build, not a qualified desktop executable."
+    },
+    "broadHostPreparer": {
+      "path": "Scripts/Runtime/prepare-runtime-host.sh",
+      "bytes": 5553,
+      "sha256": "1c15b48eaee72c35395e12fbd9eca4cc8e9e7999ead726a40750c7ff5788973a",
+      "exactDesktopInstaller": false,
+      "finding": "Consumes available node/npm, prepares wider tooling and original dependency patches, runs the complete Host suite, and builds an archive. Not proposed for merely staging the exact desktop version."
+    }
+  },
+  "proposedOriginalFixtureGroup": {
+    "status": "SOURCE_QUALIFIED_NOT_EXECUTED",
+    "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "files": [
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs",
+        "bytes": 1726,
+        "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc"
+      },
+      {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs",
+        "bytes": 23830,
+        "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+      }
+    ],
+    "tests": [
+      {
+        "name": "actual CLI Worker resolves extensionless scripts and directory mains using Node resolution",
+        "coverage": "Original entry resolution for extensionless script and directory main, actual CommonJS main, Hebrew argv, and original missing-entry error."
+      },
+      {
+        "name": "actual CommonJS CLI main preserves argv, cwd, environment, binary stdin and late stdout",
+        "coverage": "Actual CLI main, arguments and workspace/environment, >10 MiB Unicode/binary stdin, retained output byte and SHA equality, delayed stderr, and bounded result representation."
+      },
+      {
+        "name": "CLI cancellation stops the actual main and retains partial output; launch environment is frozen",
+        "coverage": "Original CLI cancellation and partial output, with a newly introduced environment sentinel excluded from the frozen launch environment."
+      }
+    ],
+    "priorCampaignCoverage": "These names were not selected in the recorded 3 Worker + 5 MCP + 2 TypeScript cohort. Broader existing owner coverage is not established; parent refreshes ownership before execution.",
+    "network": "No external network, service account, credentials, or simulator is needed by these selected bodies after staging. This is source analysis, not measured or OS-enforced network confinement.",
+    "storage": "Original tests use mkdtemp under os.tmpdir and remove their own fixture roots. Private TMPDIR contains fixture files. Absolute test paths preserve original module resolution from the guard's owned working directory.",
+    "expectedArtifacts": "Original TAP/stdout/stderr and guard receipts. Original test cleanup removes fixture roots; no promise of retained per-fixture files.",
+    "candidateArgv": [
+      "<authenticated desktop Node 24.5.0 executable>",
+      "--test",
+      "--test-concurrency=1",
+      "--test-name-pattern=^(actual CLI Worker resolves extensionless scripts and directory mains using Node resolution|actual CommonJS CLI main preserves argv, cwd, environment, binary stdin and late stdout|CLI cancellation stops the actual main and retains partial output; launch environment is frozen)$",
+      "<owned maintained Host>/Tests/cli-entry-resolution.test.mjs",
+      "<owned maintained Host>/Tests/execution-jobs.test.mjs"
+    ],
+    "originalGuard": {
+      "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+      "call": "guarded_invoke(command, work, env, 180, stem)",
+      "proposedOneCommandLimitSeconds": 180,
+      "resourcePolicy": "Existing guard limits and owned-process cleanup; no new runner, measurement framework, automatic retry, or promised observer-join wall-time."
+    },
+    "prerequisites": [
+      "Parent qualifies actual desktop 24.5.0 executable identity and version via an authorized original staging recipe.",
+      "Parent refreshes owner coverage and capacity and binds the unchanged maintained Host and private dependency staging.",
+      "Private work/receipts and TMPDIR with explicit credential-free launch environment.",
+      "One finite original invocation and retention of its first actual outcome; no automatic replay."
+    ],
+    "acceptanceLimits": [
+      "desktop original Host CLI/Worker semantics only",
+      "not embedded NodeMobile acceptance",
+      "not native engine coexistence",
+      "not Simulator/device/product/security acceptance"
+    ]
+  },
+  "priorQualificationReference": {
+    "reportPath": "closed/g4-host-source-qualification.json",
+    "reportSHA256": "f97a3c09ff3b1a3f0a20f51dc00bb343327b2913fa4e27aec262648ebfdd2447",
+    "manifestPath": "closed/g4-host-source-qualification-manifest.json",
+    "manifestSHA256": "e2ff0bc84f75c54d4041222917aada749a95ca0ebde9700a4f434fb1f4bef0b6",
+    "custody": "Already handed to parent for canonical retention; not copied again in this bundle."
+  },
+  "readerHistory": [
+    {
+      "phase": "saved-observation display",
+      "error": "TypeError: p.files.map is not a function",
+      "disposition": "The saved files field is a map. Corrected display used the same saved map; no external operation or artifact write."
+    },
+    {
+      "phase": "later-retention metadata display",
+      "error": "ReferenceError: TextEncoder is not defined",
+      "disposition": "Unavailable local V8 display helper. Corrected display used stored string length; final artifact byte lengths are computed from written UTF-8 bytes. No source reread or runtime action."
+    }
+  ],
+  "operationCounters": {
+    "newSourceReadsDuringRetention": 0,
+    "nodeInvocations": 0,
+    "npmInvocations": 0,
+    "testOrFixtureRuns": 0,
+    "installs": 0,
+    "downloads": 0,
+    "processQueries": 0,
+    "jobQueries": 0,
+    "deviceQueries": 0,
+    "nativeOperations": 0
+  },
+  "observations": [
+    {
+      "key": "g4ExactNodePaths",
+      "outputPath": "../g4-exact-node-cli-observations/g4ExactNodePaths.stdout.json",
+      "metadataPath": "../g4-exact-node-cli-observations/g4ExactNodePaths.invocation.json",
+      "readerPath": "../g4-exact-node-cli-observations/g4ExactNodePaths.reader.py"
+    },
+    {
+      "key": "exact-node-retained-recipes",
+      "outputPath": "../g4-exact-node-cli-observations/exact-node-retained-recipes.stdout.json",
+      "metadataPath": "../g4-exact-node-cli-observations/exact-node-retained-recipes.invocation.json",
+      "readerPath": "../g4-exact-node-cli-observations/exact-node-retained-recipes.reader.py"
+    },
+    {
+      "key": "candidate-cli-fixtures",
+      "outputPath": "../g4-exact-node-cli-observations/candidate-cli-fixtures.stdout.json",
+      "metadataPath": "../g4-exact-node-cli-observations/candidate-cli-fixtures.invocation.json",
+      "readerPath": "../g4-exact-node-cli-observations/candidate-cli-fixtures.reader.py"
+    },
+    {
+      "key": "g4ExactNodeWorkflow",
+      "outputPath": "../g4-exact-node-cli-observations/g4ExactNodeWorkflow.stdout.json",
+      "metadataPath": "../g4-exact-node-cli-observations/g4ExactNodeWorkflow.invocation.json",
+      "readerPath": "../g4-exact-node-cli-observations/g4ExactNodeWorkflow.reader.py"
+    },
+    {
+      "key": "g4ExactNodeWorkflowDetail",
+      "outputPath": "../g4-exact-node-cli-observations/g4ExactNodeWorkflowDetail.stdout.json",
+      "metadataPath": "../g4-exact-node-cli-observations/g4ExactNodeWorkflowDetail.invocation.json",
+      "readerPath": "../g4-exact-node-cli-observations/g4ExactNodeWorkflowDetail.reader.py"
+    }
+  ],
+  "retainedAtUTC": "2026-12-09T01:46:48.718894+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "git",
+    "ls-tree",
+    "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+    "--",
+    ".github/workflows/check-runtime-dependency-updates.yml"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+  "durationSeconds": 0.00938883300000004,
+  "exit": 0,
+  "finishedUTC": "2026-12-09T01:42:17.942847+00:00",
+  "startedUTC": "2026-12-09T01:42:17.933468+00:00",
+  "stderr": {
+    "bytes": 0,
+    "path": "commands/runtime-update-workflow-old-tree.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 108,
+    "path": "commands/runtime-update-workflow-old-tree.stdout",
+    "sha256": "4db74f5485535554afc3bea39400595e9b3bd8f33d6822c96d230311fadb70b0"
+  },
+  "timedOut": false,
+  "timeoutSeconds": 15
+}

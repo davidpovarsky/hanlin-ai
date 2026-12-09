@@ -1,0 +1,428 @@
+{
+  "actualCLIExecution": false,
+  "commandCount": 35,
+  "commands": [
+    "commands/head-before.json",
+    "commands/old-object.json",
+    "commands/new-object-before.json",
+    "commands/owned-ref-before.json",
+    "commands/one-exact-fetch.json",
+    "commands/new-object-after.json",
+    "commands/old-host-tree.json",
+    "commands/new-host-tree.json",
+    "commands/incremental-paths.json",
+    "commands/host-incremental-paths.json",
+    "commands/executed-worker-fixture-old-tree.json",
+    "commands/executed-worker-fixture-old.json",
+    "commands/executed-worker-fixture-new-tree.json",
+    "commands/executed-worker-fixture-new.json",
+    "commands/executed-mcp-fixture-old-tree.json",
+    "commands/executed-mcp-fixture-old.json",
+    "commands/executed-mcp-fixture-new-tree.json",
+    "commands/executed-mcp-fixture-new.json",
+    "commands/executed-typescript-fixture-old-tree.json",
+    "commands/executed-typescript-fixture-old.json",
+    "commands/executed-typescript-fixture-new-tree.json",
+    "commands/executed-typescript-fixture-new.json",
+    "commands/proposed-cli-fixture-old-tree.json",
+    "commands/proposed-cli-fixture-old.json",
+    "commands/proposed-cli-fixture-new-tree.json",
+    "commands/proposed-cli-fixture-new.json",
+    "commands/ios-build-workflow-old-tree.json",
+    "commands/ios-build-workflow-old.json",
+    "commands/ios-build-workflow-new-tree.json",
+    "commands/ios-build-workflow-new.json",
+    "commands/runtime-update-workflow-old-tree.json",
+    "commands/runtime-update-workflow-old.json",
+    "commands/runtime-update-workflow-new-tree.json",
+    "commands/runtime-update-workflow-new.json",
+    "commands/head-after.json"
+  ],
+  "conditionalFetchCount": 1,
+  "declaredNode24_5Execution": false,
+  "entireHostTreeEqual": true,
+  "expectedHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "finishedUTC": "2026-12-09T01:42:17.983297+00:00",
+  "historicalAcceptanceScope": "Ten original desktop Host tests were executed on the already frozen prior materialization. Source equality can qualify reuse at the new revision; it does not create a new runtime test or claim proposed CLI fixture execution.",
+  "historicalTenPassesRemainHistorical": true,
+  "hostIncrementalChanges": [],
+  "hostTrees": {
+    "new": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "old": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc"
+  },
+  "incrementalChanges": [
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/ADDED-TESTS.mjs.txt",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/MANIFEST.json",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/OWNERSHIP-INBOX.json",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/PRODUCT.patch",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/PUBLICATION-NOTES.json",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/README.md",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/REQUIREMENTS.json",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/REVERSAL.json",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/SCOPE.json",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/TEST-LEDGER.json",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/WORKTREE-SETUP.json",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/baseline01/RESULT.json",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/baseline01/stderr.log",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/baseline01/stdout.log",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/focused01/RESULT.json",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/focused01/stderr.log",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/focused01/stdout.log",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/original/Evidence/ExpoActionCancellation-20261208/baseline01/RESULT.json",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/original/Evidence/ExpoActionCancellation-20261208/focused01/RESULT.json",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/original/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/original/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/original/docs/miniapp-sdk/ASSISTANT_TOOLS_AND_COMPOSER.md",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/peer-review/INDEPENDENT-CHECKS.json",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/peer-review/MANIFEST.json",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/peer-review/REVIEW.json",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/peer-review/VERIFY-SOURCE.py",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/source/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/source/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+    "A\tEvidence/ExpoActionJSONSnapshot-20261209/test-before-product-edit/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+    "M\tPackages/HanlinExpoUI/src/miniapp-actions.ts",
+    "M\tPackages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+    "M\tScripts/CI/affected-validation-map.json",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/COMMIT-COMMAND.json",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/COMMIT.json",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/GENERATED-SEMANTIC-REVIEW.json",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/MANIFEST.json",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/MERGE-COMMAND.json",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/PRE-MERGE.json",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/PUBLICATION-CI-GUARDS.json",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/README.md",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/ROOT-MERGE-REVIEW.json",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/affected-ci/PLAN.json",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/affected-ci/RESULT.json",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/affected-ci/stderr.log",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/affected-ci/stdout.log",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/1/stderr.log",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/1/stdout.log",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/2/stderr.log",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/2/stdout.log",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/3/stderr.log",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/3/stdout.log",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/4/stderr.log",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/4/stdout.log",
+    "A\tdocs/miniapp-sdk/evidence/expo-json-snapshot-integration-20261209/audits/RESULT.json",
+    "M\tdocs/miniapp-sdk/extension-reachability.json",
+    "M\tdocs/miniapp-sdk/extension-reachability.md",
+    "M\tdocs/miniapp-sdk/source-inventory.json"
+  ],
+  "jobQueries": 0,
+  "liveRefQueries": 0,
+  "newObservedRevision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "oldQualifiedRevision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+  "ownedObservationRef": "refs/hanlin-observations/g4-82b6-ff770f81",
+  "parentCapture": {
+    "bytes": 311,
+    "newLiveRefQuery": false,
+    "observedUTC": "2026-12-09T01:39:49Z",
+    "path": "/Users/m1/builds/hanlin-linux-freshness-g4-followup-ff770f81/source-refs.stdout",
+    "sha256": "1be9cfb085bcf5f1b130e6a343f50579a77c81b816661cf41eefadd58ebc492a"
+  },
+  "processDeviceProbes": 0,
+  "reviewer": "/root/upstream_gate",
+  "rootHEADObservations": {
+    "after": "26b552728b57c20c2612d7a0a3eb04ab76731169",
+    "before": "26b552728b57c20c2612d7a0a3eb04ab76731169",
+    "noCheckoutOrHEADWriteByReviewer": true,
+    "unchangedDuringThisObservation": true
+  },
+  "schema": 1,
+  "scope": "One source-only exact-ref reconciliation; no runtime or acceptance transfer",
+  "selectedSources": [
+    {
+      "bothPresent": true,
+      "byteEqual": true,
+      "historicalExecutedFixture": true,
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs",
+      "role": "executed-worker-fixture",
+      "versions": {
+        "new": {
+          "bytes": 23830,
+          "gitID": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+          "gitMode": "100644",
+          "present": true,
+          "revision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+          "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+        },
+        "old": {
+          "bytes": 23830,
+          "gitID": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+          "gitMode": "100644",
+          "present": true,
+          "revision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+          "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+        }
+      }
+    },
+    {
+      "bothPresent": true,
+      "byteEqual": true,
+      "historicalExecutedFixture": true,
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-cancellation-ordering.test.mjs",
+      "role": "executed-mcp-fixture",
+      "versions": {
+        "new": {
+          "bytes": 17905,
+          "gitID": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+          "gitMode": "100644",
+          "present": true,
+          "revision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+          "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2"
+        },
+        "old": {
+          "bytes": 17905,
+          "gitID": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+          "gitMode": "100644",
+          "present": true,
+          "revision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+          "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2"
+        }
+      }
+    },
+    {
+      "bothPresent": true,
+      "byteEqual": true,
+      "historicalExecutedFixture": true,
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/typescript-jobs.test.mjs",
+      "role": "executed-typescript-fixture",
+      "versions": {
+        "new": {
+          "bytes": 7594,
+          "gitID": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+          "gitMode": "100644",
+          "present": true,
+          "revision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+          "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c"
+        },
+        "old": {
+          "bytes": 7594,
+          "gitID": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+          "gitMode": "100644",
+          "present": true,
+          "revision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+          "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c"
+        }
+      }
+    },
+    {
+      "bothPresent": true,
+      "byteEqual": true,
+      "historicalExecutedFixture": false,
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs",
+      "role": "proposed-cli-fixture",
+      "versions": {
+        "new": {
+          "bytes": 1726,
+          "gitID": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+          "gitMode": "100644",
+          "present": true,
+          "revision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+          "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc"
+        },
+        "old": {
+          "bytes": 1726,
+          "gitID": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+          "gitMode": "100644",
+          "present": true,
+          "revision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+          "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc"
+        }
+      }
+    },
+    {
+      "bothPresent": true,
+      "byteEqual": true,
+      "historicalExecutedFixture": false,
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "relevantLines": [
+        {
+          "line": 335,
+          "text": "      - uses: actions/setup-node@v7.1.0"
+        },
+        {
+          "line": 337,
+          "text": "          node-version: '24.22.1'"
+        },
+        {
+          "line": 654,
+          "text": "      - uses: actions/setup-node@v7.1.0"
+        },
+        {
+          "line": 656,
+          "text": "          node-version: '22.17.0'"
+        },
+        {
+          "line": 911,
+          "text": "        uses: actions/setup-node@v7.1.0"
+        },
+        {
+          "line": 913,
+          "text": "          node-version: 24.5.0"
+        },
+        {
+          "line": 1069,
+          "text": "          npm ci --ignore-scripts --prefix Scripts/ScriptingCompiler"
+        },
+        {
+          "line": 1077,
+          "text": "          npm ci --ignore-scripts --no-audit --no-fund \\"
+        },
+        {
+          "line": 1317,
+          "text": "        uses: actions/setup-node@v7.1.0"
+        },
+        {
+          "line": 1319,
+          "text": "          node-version: 24.5.0"
+        },
+        {
+          "line": 1563,
+          "text": "      - name: Verify MCP host on pinned Node 24.5.0"
+        },
+        {
+          "line": 1566,
+          "text": "          test \"$(node --version)\" = \"v24.5.0\""
+        },
+        {
+          "line": 1584,
+          "text": "          npm ci --ignore-scripts --no-audit --no-fund \\"
+        },
+        {
+          "line": 1586,
+          "text": "          npm ci --ignore-scripts --no-audit --no-fund \\"
+        },
+        {
+          "line": 1661,
+          "text": "          node --test Scripts/Runtime/Tests/runtime-link-dependencies.test.mjs 2>&1 | tee \"$LOG_DIR/04-runtime-link-tests.log\""
+        },
+        {
+          "line": 2236,
+          "text": "        uses: actions/setup-node@v7.1.0"
+        },
+        {
+          "line": 2238,
+          "text": "          node-version: 24.5.0"
+        },
+        {
+          "line": 2251,
+          "text": "            npm ci --prefix Scripts/Skills/OpenClaw --ignore-scripts --no-audit --no-fund --workspaces=false"
+        }
+      ],
+      "role": "ios-build-workflow",
+      "versions": {
+        "new": {
+          "bytes": 228084,
+          "gitID": "453e4c5fd3e18342ec1f1061c4f6244111fe2038",
+          "gitMode": "100644",
+          "present": true,
+          "revision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+          "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56"
+        },
+        "old": {
+          "bytes": 228084,
+          "gitID": "453e4c5fd3e18342ec1f1061c4f6244111fe2038",
+          "gitMode": "100644",
+          "present": true,
+          "revision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+          "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56"
+        }
+      }
+    },
+    {
+      "bothPresent": true,
+      "byteEqual": true,
+      "historicalExecutedFixture": false,
+      "path": ".github/workflows/check-runtime-dependency-updates.yml",
+      "relevantLines": [
+        {
+          "line": 175,
+          "text": "        uses: actions/setup-node@v7.1.0"
+        },
+        {
+          "line": 177,
+          "text": "          node-version: 24.5.0"
+        },
+        {
+          "line": 197,
+          "text": "          npm ci --ignore-scripts --no-audit --no-fund --prefix \"$HOST_ROOT\""
+        },
+        {
+          "line": 226,
+          "text": "          npm ci --ignore-scripts --no-audit --no-fund --prefix \"$HOST_ROOT\""
+        },
+        {
+          "line": 383,
+          "text": "          console.log(`- TypeScript: ${lock.typescript.version}`);"
+        },
+        {
+          "line": 423,
+          "text": "      - uses: actions/setup-node@v7.1.0"
+        },
+        {
+          "line": 425,
+          "text": "          node-version: '24.22.1'"
+        },
+        {
+          "line": 437,
+          "text": "          npm ci --ignore-scripts --workspaces=false --no-audit --no-fund"
+        },
+        {
+          "line": 444,
+          "text": "          node --test Scripts/Runtime/Tests/dependency-updates.test.mjs"
+        },
+        {
+          "line": 445,
+          "text": "          node --test Scripts/Runtime/Tests/upstream-host-accounting.test.mjs"
+        },
+        {
+          "line": 446,
+          "text": "          node --test Scripts/Runtime/Tests/upstream-run-consumer.test.mjs Scripts/Runtime/Tests/upstream-check-lineage.test.mjs Scripts/Runtime/Tests/upstream-dispatch-synchronization.test.mjs Scripts/Runtime/Tests/upstream-protection-reader.test.mjs Scripts/Runtime/Tests/upstream-protection-access.test.mjs Scripts/Runtime/Tests/upstream-proof-handoff.test.mjs"
+        },
+        {
+          "line": 456,
+          "text": "          (cd AI_HLY/Downstream/RuntimeCore/Node/Host && npm ci --ignore-scripts --workspaces=false --no-audit --no-fund)"
+        },
+        {
+          "line": 482,
+          "text": "        uses: actions/setup-node@v7.1.0"
+        },
+        {
+          "line": 484,
+          "text": "          node-version: '24.5.0'"
+        },
+        {
+          "line": 500,
+          "text": "          test \"$(node --version)\" = 'v24.5.0'"
+        }
+      ],
+      "role": "runtime-update-workflow",
+      "versions": {
+        "new": {
+          "bytes": 28769,
+          "gitID": "eddb821de8ea50c18f594f2e89738093de65db7c",
+          "gitMode": "100644",
+          "present": true,
+          "revision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+          "sha256": "eff917fbe6a4adaf6209ab35f538273322f028f3abcc5bf80b883207ff154c92"
+        },
+        "old": {
+          "bytes": 28769,
+          "gitID": "eddb821de8ea50c18f594f2e89738093de65db7c",
+          "gitMode": "100644",
+          "present": true,
+          "revision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+          "sha256": "eff917fbe6a4adaf6209ab35f538273322f028f3abcc5bf80b883207ff154c92"
+        }
+      }
+    }
+  ],
+  "shippingChanges": false,
+  "sourceQualification": "LATEST_ENTIRE_HOST_TREE_IDENTICAL_NO_RESTAGING_NEEDED",
+  "sourceRestaging": false,
+  "startedUTC": "2026-12-09T01:42:16.810865+00:00",
+  "status": "SOURCE_RECONCILIATION_CLOSED",
+  "testsExecuted": 0
+}

@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "git",
+    "ls-tree",
+    "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+    "--",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-cancellation-ordering.test.mjs"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+  "durationSeconds": 0.01097725000000005,
+  "exit": 0,
+  "finishedUTC": "2026-12-09T01:42:17.770966+00:00",
+  "startedUTC": "2026-12-09T01:42:17.760010+00:00",
+  "stderr": {
+    "bytes": 0,
+    "path": "commands/executed-mcp-fixture-old-tree.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 134,
+    "path": "commands/executed-mcp-fixture-old-tree.stdout",
+    "sha256": "c68de80242592c6e44ce81075f6b48e9efa7fedfa8e374c63f403b9101d41904"
+  },
+  "timedOut": false,
+  "timeoutSeconds": 15
+}
