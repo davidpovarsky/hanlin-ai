@@ -1,0 +1,274 @@
+{
+  "actualOutcome": {
+    "archiveInspectionStarted": false,
+    "bodyBytesRead": 0,
+    "bodyFileCreated": false,
+    "completeBodyOrRecipeChecksumQualified": false,
+    "declaredArchiveBytes": 141114614,
+    "declaredContentLengthLiteral": "141114614",
+    "declaredLengthMeaning": "Server-declared metadata, not a measured body size or body identity. The failure precedes body reading and file creation according to the saved root closeout, private trace, receipt and bounded capture inventory.",
+    "exactRedirectsFollowed": 1,
+    "failure": {
+      "message": "HTTP archive length outside cap",
+      "type": "Refusal"
+    },
+    "finalHTTP200StreamLabel": "Classifies the final HTTP response status; it does not establish that any body was read.",
+    "firstObservedLocationMatchedFrozenExactPolicyPrivately": true,
+    "fixedPolicySHA256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2",
+    "httpStatuses": [
+      302,
+      200
+    ],
+    "memberInventoryOrNoticesProduced": false,
+    "noAutomaticCapacityExpansionRetryOrAlternateArtifact": true,
+    "requestCount": 2,
+    "retries": 0,
+    "selectedArtifactMeaning": "The original declared whole Node archive remains required. The expected root and deps/llhttp build subtree are source-plan metadata; their contents were not observed.",
+    "sharedTransportDeadlineSeconds": 120,
+    "sourceCustodyQualified": false,
+    "unchangedCompressedBytesCap": 8388608
+  },
+  "bindingFindings": {
+    "canonicalReferenceChecks": [
+      {
+        "bytes": 12250,
+        "gitBlobID": "7af37a5b6845f4fc583e53649cdd25152fb38e5d",
+        "label": "source-intake",
+        "sha256": "50fa6c5335362fd3089bbcac107d3248ec5414a0ca699269a0fbdd5f771a0385",
+        "sourceBehaviorReaudited": false,
+        "textIdentityMatched": true
+      },
+      {
+        "bytes": 10890,
+        "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+        "label": "accepted-237-authority",
+        "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+        "sourceBehaviorReaudited": false,
+        "textIdentityMatched": true
+      },
+      {
+        "bytes": 2234,
+        "gitBlobID": "73623a820be4beee8ce60b914fe63abca61723cb",
+        "label": "source-manifest",
+        "sha256": "66d8b5e8060b2a2c6f18a5a3d1dc1edb45def448896246f7b0d72d70878c54f9",
+        "sourceBehaviorReaudited": false,
+        "textIdentityMatched": true
+      },
+      {
+        "bytes": 8200,
+        "gitBlobID": "a64e6b9a0b31097db6081c0ca197fd49c49422f3",
+        "label": "original-reviewed-llhttp-plan",
+        "sha256": "c16b5e4662a6c7ea28e4b882a83e7a41c68df689e66461d53b6ba5659428316f",
+        "sourceBehaviorReaudited": false,
+        "textIdentityMatched": true
+      },
+      {
+        "bytes": 6226,
+        "gitBlobID": "19075cd7a7e8df3566db71273f7ed879aaabc19f",
+        "label": "original-reviewed-llhttp-scope",
+        "sha256": "4c73c3cc3e99f4fbd5c4fab10ec677fd3d1d8e63dd753190dcef3070e96db614",
+        "sourceBehaviorReaudited": false,
+        "textIdentityMatched": true
+      },
+      {
+        "bytes": 11089,
+        "gitBlobID": "2a1b467d09ddaeda0d80a76005e4e6a025f6d571",
+        "label": "historical-source-235-SQLite-authority",
+        "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214",
+        "sourceBehaviorReaudited": false,
+        "textIdentityMatched": true
+      },
+      {
+        "bytes": 38663,
+        "gitBlobID": "d17bc134708d0852a930617e3120491958fb0d1a",
+        "label": "reviewed-successor-collector",
+        "sha256": "ecaa47808c58e23fd3cb10c6b30a92ae3819ddaa52252f437d88e6d9b86d89dd",
+        "sourceBehaviorReaudited": false,
+        "textIdentityMatched": true
+      },
+      {
+        "bytes": 13410,
+        "gitBlobID": "a86e916b8b4ef89d9386f682b8a6912d3bb5111d",
+        "label": "reviewed-successor-plan",
+        "sha256": "6e061c1e45d252c464a1401f3eb3e8c2bad5d14e35cfc82080f0c358fc1c64e7",
+        "sourceBehaviorReaudited": false,
+        "textIdentityMatched": true
+      },
+      {
+        "bytes": 2234,
+        "gitBlobID": "73623a820be4beee8ce60b914fe63abca61723cb",
+        "label": "reviewed-successor-manifest",
+        "sha256": "66d8b5e8060b2a2c6f18a5a3d1dc1edb45def448896246f7b0d72d70878c54f9",
+        "sourceBehaviorReaudited": false,
+        "textIdentityMatched": true
+      },
+      {
+        "bytes": 16812,
+        "gitBlobID": "415d3839722fefbcc8b0a1e48d0fbbbafecc87a5",
+        "label": "reviewed-successor-completeDelta",
+        "sha256": "42f1688db2c25605d3896cec7f3a6896a66d52be3d2c4663aed4a4c46f0108fa",
+        "sourceBehaviorReaudited": false,
+        "textIdentityMatched": true
+      },
+      {
+        "bytes": 3642,
+        "gitBlobID": "aefeaf9e79a7afb00e418828746527880b510b10",
+        "label": "reviewed-successor-rootPolicy",
+        "sha256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2",
+        "sourceBehaviorReaudited": false,
+        "textIdentityMatched": true
+      }
+    ],
+    "canonicalTextIdentitiesVerified": 11,
+    "derivedFieldMappingsVerified": 4,
+    "duplicateSavedReceiptAndTerminalCopiesMatch": true,
+    "exactPublicRawOperationalCopies": 0,
+    "independentNumberPointerAndByteSpanChecks": true,
+    "originalCaptureBytesVerified": 81585,
+    "originalCaptureFilesVerified": 16,
+    "originalNumericTokenMappingsVerified": 6,
+    "publicBytes": 122831,
+    "publicFilesVerified": 15,
+    "receiptPlanHopTraceAndRootCaptureCloseoutBindingsMatch": true,
+    "savedPrivateTextRecordsVerified": 24,
+    "supplementalEmptyContainerCheck": {
+      "finding": "The correspondence enumerates no entry for this empty array. It independently equals the empty array in the saved frozen plan; no result rewrite or mapping-count inflation is needed.",
+      "pointer": "/alreadyAcceptedLocalInputsNotRecounted",
+      "publicPath": "projections/source-scope.json"
+    },
+    "typedFieldMappingsVerified": 225
+  },
+  "custodyAndAcceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "acceptedAfterThisFailure": 237,
+    "canonicalAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+    "completeCorrespondingSource": false,
+    "currentOperationalAuthorityAcceptedBefore": 237,
+    "distributionAllowed": false,
+    "fullIdentityLedgerReconstructed": false,
+    "historicalFirstFailureBaseline": 235,
+    "historicalPendingReviewFieldsRewritten": false,
+    "historicalSourceAccepted": 235,
+    "historicalSourceUnresolved": 31,
+    "legalClearance": false,
+    "originalSourceAndFirstAttemptLabelsPreserved": true,
+    "otherRowsRecounted": false,
+    "productAcceptance": false,
+    "rootOwnsAnyCanonicalIntake": true,
+    "rowsAdded": 0,
+    "securityClearance": false,
+    "signatureVerified": false,
+    "sourceToInstalledBuildCorrespondence": false,
+    "totalRows": 266,
+    "unresolved": 29
+  },
+  "disposition": "NO_BLOCKING_INCONSISTENCY_IN_RETAINED_LLHTTP_REDIRECT_FAILURE",
+  "frozenResult": {
+    "allGitBlobsDiskBytesAndModesMatch": true,
+    "bytes": 122831,
+    "closure": {
+      "bytes": 2748,
+      "gitBlobID": "6f62cd5c3160ee40b93a97fd7f54fe8f98c87076",
+      "path": "closure.json",
+      "sha256": "693afed62f7eacbe636fa568f4b7fff0f7a9202c03c661b70109c09e28a83374"
+    },
+    "commit": "30c1c8a0c38d46d51914c85a0febc4da0c20913e",
+    "correspondence": {
+      "bytes": 91969,
+      "gitBlobID": "c516c1af91ff64ba523ece7768b5b380e0a762fd",
+      "path": "projection-bindings.json",
+      "sha256": "00d321e062b8524b96e0dc9cad36d12d4a785263f6f8d74c2e08794fe604e4a0"
+    },
+    "files": 15,
+    "ledger": {
+      "bytes": 1312,
+      "gitBlobID": "87ac5ec86d48489aa8c203b9c94e57ab570c21b9",
+      "path": "ledger-delta.json",
+      "sha256": "191f6b4f1317d3bd378232e49aa05d9180a393caab5b13b85660c0b5b62f9fbf"
+    },
+    "manifest": {
+      "bytes": 2525,
+      "gitBlobID": "d9f57b25ec854bc348f5c87b8ab15db5329d398e",
+      "path": "manifest.json",
+      "sha256": "7f6ce4e7a65b800ecdffa89304f3f0f9d2f8b711000d0b1bf4681f834c6bc26d"
+    },
+    "onlyThatPrefixChanged": true,
+    "parent": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+    "prefix": "docs/runtime/linux/llhttp-redirect-results-20261209"
+  },
+  "numericTokenPreservation": {
+    "count": 6,
+    "rawTokensAsStrings": [
+      "0.68484175",
+      "0.6836400420000001",
+      "0.265162625",
+      "0.19641625000000007",
+      "0.9257619589999999",
+      "1.06"
+    ],
+    "scope": "Every declared source/public span was checked against exact saved bytes and independently located by JSON pointer. The six original root-recorded spans agree. No float value was rounded or regenerated as evidence."
+  },
+  "privacy": {
+    "actualEnvironmentScalarValuesAbsentFromPublicJSONLeaves": true,
+    "allPrivateReadersSnapshotsAndStopDetailsRemainPrivate": true,
+    "observedLocationStringAbsentFromFrozenPublicResult": true,
+    "rawJobIdentifierAndPrivateRuntimePathsAbsent": true,
+    "rawLocationHeaderRuntimeArgvEnvironmentProcessAndJobValuesPublished": false,
+    "safePeerContains": "Logical findings, source/result identities and exact non-sensitive number tokens only."
+  },
+  "privateValidationIdentity": {
+    "bytes": 60598,
+    "purpose": "Binds full independent metadata checks and private reader history; not a public raw-record export.",
+    "sha256": "86b203e2c253db80f62b933118ed70606ee477f23196430c2e873f79a5efadbc"
+  },
+  "reviewKind": "INDEPENDENT_SAVED_TEXT_ONLY",
+  "reviewState": "CLOSED",
+  "reviewerHistory": [
+    {
+      "classification": "Assumed author private-manifest filename was absent after public parity had completed.",
+      "originalOperationAffected": false,
+      "resolution": "Used the author-confirmed exact private-manifest locator and recovered the lost public snapshot from the immutable files."
+    },
+    {
+      "classification": "Conservative projection coverage check encountered one unmapped empty array.",
+      "originalOperationAffected": false,
+      "resolution": "Independently matched the empty container to the saved plan. All225 typed mappings and4 derived mappings remain exact; the supplemental check is separately identified."
+    }
+  ],
+  "schema": 1,
+  "scope": {
+    "futureOperationAuthorization": false,
+    "notPerformed": [
+      "Original collector or request replay",
+      "Body/archive opening, hashing, decoding, parsing or path observation",
+      "Live job, process, device, capacity, resource or ref queries",
+      "Target imports, tests, native or package execution",
+      "Root/source/result mutation"
+    ],
+    "read": "Frozen public Git/text records, exact already saved private text inputs and their custody/capture maps. Canonical existing text blobs were checked for identity, without source behavior re-audit.",
+    "sourceReviewReused": {
+      "bytes": 23591,
+      "sha256": "e66313bdea44b620c99b8100f3e5e7dca1391dd12e70886c58fe315ddd86a19d",
+      "sourceBehaviorReaudited": false
+    }
+  },
+  "sourceAndProcessScope": {
+    "arbitraryDescendantClearance": false,
+    "cleanupLimit": "Only the normal leader exit and one later saved numeric-PID absence are supported. No start-time-wide descendant clearance or current process state is asserted.",
+    "collectorSHA256": "ecaa47808c58e23fd3cb10c6b30a92ae3819ddaa52252f437d88e6d9b86d89dd",
+    "collectorStdoutAgreement": "Parsed typed receipt equality after excluding receiptIdentity; that returned identity separately binds the saved receipt bytes.",
+    "originalOuterExitCode": 1,
+    "originalOuterNormalLeaderExit": true,
+    "outerSourceSHA256": "be72753a38746abcd7d6cc01465b0793161355d9db70877faa88ebcc25a7e6cf",
+    "planSHA256": "6e061c1e45d252c464a1401f3eb3e8c2bad5d14e35cfc82080f0c358fc1c64e7",
+    "rootSignals": 0,
+    "savedOuterSourceAndPlanUnchanged": true,
+    "savedSingleLaterNumericPIDAbsence": true,
+    "savedTerminalExitCode": 1,
+    "sourceCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+    "terminalOutputAgreement": "Parsed typed JSON object equality with the saved dispatch result, not original serialization-byte equality."
+  },
+  "title": "Independent llhttp strict-redirect first result: retained declared-size failure"
+}
