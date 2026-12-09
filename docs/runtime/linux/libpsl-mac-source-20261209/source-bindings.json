@@ -1,0 +1,68 @@
+{
+  "baseCaptureUTC": "2026-12-09T17:45:56.012248+00:00",
+  "closedCorrectedHDRSourcePeer": {
+    "manifestSHA256": "8e15e05374140bdf4179f7059024ed2e7fcc12e0d37452d827dee76ae4c5c23e",
+    "priorTargetResultReplayed": false,
+    "reportBytes": 21826,
+    "reportSHA256": "4432773fca3b05dfdd83743ae043d1fd58802b68d5beb4b021d1d6dbf58528e2",
+    "sourceOnlyScopeReused": true
+  },
+  "current237Authority": {
+    "bytes": 10890,
+    "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+    "gitCommit": "16739ef819090ff0ed0c34b00b12c34b9cb76c7c",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+  },
+  "futureOriginalOuter": {
+    "bytes": 4355,
+    "prepared": false,
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "noPrivateAncestorImported": true,
+  "originalFixed32Map": {
+    "bytes": 201015,
+    "gitBlobID": "be03532e8bf8bc648b0de6366fd29a321b80d797",
+    "gitCommit": "16739ef819090ff0ed0c34b00b12c34b9cb76c7c",
+    "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/fixed32-archive-mappings.json",
+    "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571"
+  },
+  "originalLedger": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "originalMapBuilddirAndRootPreserved": {
+    "builddir": [],
+    "rootCandidate": null
+  },
+  "originalUNIT7Source": {
+    "bytes": 30028,
+    "gitBlobID": "3a51c5ba20d37f49a7fb4347628287435721eacd",
+    "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+    "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+  },
+  "rootOwnsIndependentPeerAdmissionAndDispatch": true,
+  "runtimeReferenceBindings": {
+    "bytes": 2672,
+    "gitBlobID": "79c5a7af5443afc6a26381ede1c75eaac1f23997",
+    "sha256": "8c6465f7b2b11bd47ee2d3aa44f3912bf511e26b776ff2f973bbbaa003c5027d"
+  },
+  "schema": 1,
+  "selectedMapRow": {
+    "declaredSHA512": "c14d575cecc0f1693894dd79565b6b9220084ddfa43b908a1cefe16d147cdd5ec47796eb0c2135e2f829a951abaf39d8a371ab5c1352f57b36e610e25adf91f5",
+    "filename": "libpsl-0.21.5.tar.gz",
+    "originPackage": "libpsl"
+  },
+  "sourceBaseCommit": "16739ef819090ff0ed0c34b00b12c34b9cb76c7c",
+  "templateSource": {
+    "bytes": 31077,
+    "gitBlobID": "850b9926b78bb9860a6103cc5ac5a919d6dee4d3",
+    "gitCommit": "16739ef819090ff0ed0c34b00b12c34b9cb76c7c",
+    "path": "docs/runtime/linux/hdrhistogram-c-archive-source-20261209/collect_hdrhistogram_c_source.py",
+    "sha256": "4f8d9c2816de1b05fa18e27dd423b604c3c1af752971f6f17625f079c14d9f18"
+  }
+}
