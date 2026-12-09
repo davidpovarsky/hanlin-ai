@@ -1,0 +1,112 @@
+{
+  "accepted53Node1Netbase2BoundSeparately": true,
+  "actualOutcome": {
+    "collectorExit": 0,
+    "collectorSecondsExactJSONToken": "8.393995583",
+    "decodedBytes": 11259,
+    "http200": 18,
+    "responseBytes": 24408,
+    "wrapperExit": 0
+  },
+  "after222IdentitySHA256": "a2f9ff7572109c696431ff2af96030a17763541edcc9add69766bc9d3dbc3794",
+  "allProductDistributionLegalSecurityAndDeviceGatesUnchanged": true,
+  "before204IdentitySHA256": "a4e7ea7ee184becb3b403215c14c573d6c110f28d7fead613d7e2bf1bb8ff065",
+  "bounds": {
+    "closeoutSeconds": 30,
+    "maximumAggregateDecodedBytes": 8388608,
+    "maximumAggregateResponseBytes": 16777216,
+    "maximumOwnedBytes": 67108864,
+    "maximumSingleDecodedBytes": 1048576,
+    "outerSeconds": 600,
+    "requestSeconds": 20,
+    "sentinelMarginSeconds": 660,
+    "workSeconds": 570
+  },
+  "cleanupScope": {
+    "arbitraryDescendantClearanceClaimed": false,
+    "currentHostProcessClearanceClaimed": false,
+    "laterNumericPIDProbeRecordedAbsent": true,
+    "newProcessOrDeviceProbe": false,
+    "normalLeaderReaped": true,
+    "originalCapturePayloadsVerified": 94,
+    "ownedTemporaryDirectoryRecordedEmpty": true,
+    "scope": "Normal leader reap plus a later numeric-PID observation and empty owned tmp. No start-time-bound or arbitrary-descendant clearance is inferred.",
+    "sourceAndSpecUnchanged": true
+  },
+  "conditionalRowsAfterRootAcceptance": 222,
+  "conditionalUnresolvedAfterRootAcceptance": 44,
+  "currentAcceptedBaselineAtReview": 204,
+  "distinctOriginal266KeysVerified": true,
+  "identityEncoding": "Sorted arrays [origin, filename, SHA512], compact ASCII JSON plus LF",
+  "newDistinctKeys": 18,
+  "prior76To148Chain": [
+    {
+      "added": 1,
+      "after": 77,
+      "before": 76,
+      "deltaSHA256": "4227a5f964fa0069e3798450bf9be3e663210210c42f50e23f84a87dde36d039"
+    },
+    {
+      "added": 1,
+      "after": 78,
+      "before": 77,
+      "deltaSHA256": "0e5eec608a0860d43cbcf68f081070ed5408082999350c67683f75f1d3040b1f"
+    },
+    {
+      "added": 14,
+      "after": 92,
+      "before": 78,
+      "deltaSHA256": "90f7434b7e15b75411fda39577e8b12ed4e91223957966c605cd67ccc6ec647b"
+    },
+    {
+      "added": 1,
+      "after": 93,
+      "before": 92,
+      "deltaSHA256": "da57744376c892e9cd98a45eaccd503a8209b020f4c7507a6b607bf62853b37d"
+    },
+    {
+      "added": 4,
+      "after": 97,
+      "before": 93,
+      "deltaSHA256": "89a179220a1cd4ef41dedf421c89d57d557ac3e0727634df48e9c940530f1dca"
+    },
+    {
+      "added": 9,
+      "after": 106,
+      "before": 97,
+      "deltaSHA256": "f03bded1aac06391af2bad4307bf8cb9f6dd67b84f059601e76cd793e6c3950c"
+    },
+    {
+      "added": 8,
+      "after": 114,
+      "before": 106,
+      "deltaSHA256": "fc738e1bc54a16c51f1e5ca199e21c80a6e93b0346793e822120978beaf1137b"
+    },
+    {
+      "added": 3,
+      "after": 117,
+      "before": 114,
+      "deltaSHA256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+    },
+    {
+      "added": 31,
+      "after": 148,
+      "before": 117,
+      "deltaSHA256": "4ee7e2d3422be298d5dd266e5d05714fa2237fb7b68db836e2473173893789ec"
+    }
+  ],
+  "readerObservation": {
+    "bytes": 138606,
+    "logicalRecord": "05-independent-outer-ledger-privacy.json",
+    "publicPayload": false,
+    "sha256": "f131440773473077d82882d6565b31fef6e74a89cddbe0f8cc0adfee91757332"
+  },
+  "rootOwnsAcceptance": true,
+  "safeBase": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+  "schema": 1,
+  "sourceControllerCommit": "6153e1a741a0dc55bfa33bed65071bbb2b92360c",
+  "sourcePeerSHA256": "8e3b964e7e1845c7cbc4f50fb6ee05928aec913ff4ddaf0aab09eec1546b6144",
+  "sourceTime201AndOriginalPendingLabelsUnchanged": true,
+  "sourceTimeBaseline": 201,
+  "status": "SAVED_OUTER_PROJECTION_AND_204_TO_222_BINDINGS_CONSISTENT"
+}

@@ -1,0 +1,36 @@
+{
+  "adaptation": "18 ordered source texts and current accepted204 baseline. Validation reads two closed checkpoints; it does not import or execute the collector.",
+  "authoredReaderIdentities": {
+    "safeFinalizer": {
+      "bytes": 28296,
+      "sha256": "10b4acadadba50ccc3df720de69189fdd90df3c746a021ca6fe9e3bec67c6372"
+    },
+    "validation": {
+      "bytes": 20821,
+      "sha256": "ba2eb61cb21aa4d20f1d1ba8d21eb3882f348dcb8f41cdb4639f95dafea6e955"
+    }
+  },
+  "canonicalSourceAndSpecReferences": 2,
+  "lineage": {
+    "originalReaderBytes": 40798,
+    "originalReaderSHA256": "f290b68d1b5f3a21e264e42491e7439877ae230c03e0bb7dd00d4fcbb4c72a2b",
+    "reusedApproach": "Saved UTF-8 source/API custody, canonical source/spec references, whitelisted private-record projections, exact scoped Git materialization and direct safe parent.",
+    "safeResultCommit": "97bd3c7a9e233c0073e2068cf8eb306232b823ad"
+  },
+  "newPrivateRawGitCommitCreated": false,
+  "noPrivateRawAncestor": true,
+  "privateCustody": {
+    "bytes": 89252,
+    "sha256": "c2d12f822fff98fa847822b9a001b0c137c5171f0ff783ab3d2d46d975dc9e34"
+  },
+  "privateMarkerCount": 1,
+  "privateOuterRawCount": 6,
+  "privateValidation": {
+    "bytes": 172520,
+    "sha256": "fd65d70749b141df05d63380fd7da8b102168b2ae4d4b9947f7f696e08f5d5da"
+  },
+  "projectedFloatsUseRawTokenStrings": true,
+  "publicExactCopyCount": 92,
+  "rawFloatsCopiedExactly": true,
+  "schema": 1
+}

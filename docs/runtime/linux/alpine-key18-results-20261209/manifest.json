@@ -1,0 +1,526 @@
+{
+  "canonicalSourcePayloadReferences": 2,
+  "distributionAllowed": false,
+  "exactPublicCopyCount": 92,
+  "fileCount": 102,
+  "files": [
+    {
+      "bytes": 3910,
+      "path": "README.md",
+      "sha256": "6b75958d9102cad64a37fc1b4d0e958c21e06fc04ba9c8e5af19e23fcacb2f4d"
+    },
+    {
+      "bytes": 2457,
+      "path": "analysis/excluded-private-records.json",
+      "sha256": "69b0f769859577fda36ece2c28e45d2fd22b1ba219fe516002a3958de0946797"
+    },
+    {
+      "bytes": 2158,
+      "path": "analysis/history-projection.json",
+      "sha256": "a87381b044a3e52c74810974637509df58de6d0cac419b9e5b8e756d79cba88f"
+    },
+    {
+      "bytes": 8576,
+      "path": "analysis/public-projection-bindings.json",
+      "sha256": "121f5148e38a3210ab1b531f90f77d04c8471e82a7996f20c17edfc2d63370cf"
+    },
+    {
+      "bytes": 1429,
+      "path": "analysis/retention-method.json",
+      "sha256": "1c3e664c449fd3381153f92d5f6666a649f6b381c71d648187202a3445a1c039"
+    },
+    {
+      "bytes": 6714,
+      "path": "canonical-input-references.json",
+      "sha256": "f0e1f633b22329198c2a8e630a7557acccaf85d6aadd58bf92e9f00a7acb2e21"
+    },
+    {
+      "bytes": 20249,
+      "path": "capture/manifest.json",
+      "sha256": "9abc8c286f0522c62d00976da67d4ac4f8832c33a594beaab0f3fed61d9aa9fe"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/01-alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub/authenticated-source.json",
+      "sha256": "439eb7c95317958259d22c53c005cad483945b466f75dc0790aa9fb0f4b7a188"
+    },
+    {
+      "bytes": 451,
+      "path": "capture/requests/01-alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub/decoded-source.txt",
+      "sha256": "73867d92083f2f8ab899a26ccda7ef63dfaa0032a938620eda605558958a8041"
+    },
+    {
+      "bytes": 939,
+      "path": "capture/requests/01-alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub/request.json",
+      "sha256": "f2acc475d4e6458864641cea2dfbd21960a9833ddb9ed1a91644981ad6799336"
+    },
+    {
+      "bytes": 2215,
+      "path": "capture/requests/01-alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub/response-receipt.json",
+      "sha256": "91d4943d1b238691228e42cea03e039b3005d9a0d4a6ae79b5ab5264074bb44d"
+    },
+    {
+      "bytes": 1124,
+      "path": "capture/requests/01-alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub/response.body",
+      "sha256": "91e9821eafac06784022e8a8e450e6cb511cabc7af115382c2e0bf5154f47daa"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/02-alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub/authenticated-source.json",
+      "sha256": "9a94587b123cd894c1c1a99577c3cc7f37447282d90cd7ae3d66fdb5a9b575db"
+    },
+    {
+      "bytes": 800,
+      "path": "capture/requests/02-alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub/decoded-source.txt",
+      "sha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d"
+    },
+    {
+      "bytes": 939,
+      "path": "capture/requests/02-alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub/request.json",
+      "sha256": "684b8d612376ee9df8ddbb09bf3b6eeca0b0e1637c76b6df34f200a330b65b7f"
+    },
+    {
+      "bytes": 2219,
+      "path": "capture/requests/02-alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub/response-receipt.json",
+      "sha256": "f91a7d9589f56fa6845b1d8465089728d94920976e46ed36320c9da1226636db"
+    },
+    {
+      "bytes": 1588,
+      "path": "capture/requests/02-alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub/response.body",
+      "sha256": "f64a7065d9926e542db67cde4abed6e567291622514b3c4450efc11fcfbace5e"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/03-alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub/authenticated-source.json",
+      "sha256": "f4c6ded52a1d6b0a4fca7b6aaa3dfce1764bac7ea0352f9fbe5d04cc3d2ecb36"
+    },
+    {
+      "bytes": 451,
+      "path": "capture/requests/03-alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub/decoded-source.txt",
+      "sha256": "1bb2a846c0ea4ca9d0e7862f970863857fc33c32f5506098c636a62a726a847b"
+    },
+    {
+      "bytes": 936,
+      "path": "capture/requests/03-alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub/request.json",
+      "sha256": "3d87ac97b1187c1a5c680bb1711dd5ba1c136a766d228b80f8fd3f4f16378d8e"
+    },
+    {
+      "bytes": 2218,
+      "path": "capture/requests/03-alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub/response-receipt.json",
+      "sha256": "bb60085ee417b12534306cc24fb51114db2b931e23febbbedb602911b9eca9ab"
+    },
+    {
+      "bytes": 1124,
+      "path": "capture/requests/03-alpine-devel@lists.alpinelinux.org-524d27bb.rsa.pub/response.body",
+      "sha256": "b606d0e21ef01b506e11b4ce395153245704292caf5d0504538417b4a2bf033d"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/04-alpine-devel@lists.alpinelinux.org-616adfeb.rsa.pub/authenticated-source.json",
+      "sha256": "f33ccce5b9823ad9f494e701a08be59ff54a8bcba6dd471fc758470746e56ffe"
+    },
+    {
+      "bytes": 800,
+      "path": "capture/requests/04-alpine-devel@lists.alpinelinux.org-616adfeb.rsa.pub/decoded-source.txt",
+      "sha256": "ebe717d228555aa58133c202314a451f81e71f174781fd7ff8d8970d6cfa60da"
+    },
+    {
+      "bytes": 939,
+      "path": "capture/requests/04-alpine-devel@lists.alpinelinux.org-616adfeb.rsa.pub/request.json",
+      "sha256": "1376ae1e3ae5d699e7293c5262a727c494b578155c8c59116b73feb19a6c7650"
+    },
+    {
+      "bytes": 2219,
+      "path": "capture/requests/04-alpine-devel@lists.alpinelinux.org-616adfeb.rsa.pub/response-receipt.json",
+      "sha256": "7c6f2651ddf6ebee4b8af0e074225ff8d8f02a0c1c997e10f91e73bb0aa5f879"
+    },
+    {
+      "bytes": 1588,
+      "path": "capture/requests/04-alpine-devel@lists.alpinelinux.org-616adfeb.rsa.pub/response.body",
+      "sha256": "aaec54de63bd54df0c24bfa6b03ca2550b8165954582fcd1dc597826427489e8"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/05-alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub/authenticated-source.json",
+      "sha256": "eb5038c19d937673747d6a0db0886c05bca5b0c6ce680a3c5daffa1e3e503cab"
+    },
+    {
+      "bytes": 800,
+      "path": "capture/requests/05-alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub/decoded-source.txt",
+      "sha256": "10877cce0a935e46ad88cb79e174a2491680508eccda08e92bf04fb9bf37fbc1"
+    },
+    {
+      "bytes": 939,
+      "path": "capture/requests/05-alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub/request.json",
+      "sha256": "19652cc6df0491323825c7902ca63b9cb8ec6cde8601bfcdfe2d7b8e4acf1a6b"
+    },
+    {
+      "bytes": 2219,
+      "path": "capture/requests/05-alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub/response-receipt.json",
+      "sha256": "4d303fa78b1993e4d5e07d2801b9c42760d093c029f8cba3f97caf9f367c53db"
+    },
+    {
+      "bytes": 1588,
+      "path": "capture/requests/05-alpine-devel@lists.alpinelinux.org-616a9724.rsa.pub/response.body",
+      "sha256": "101411e6f2928595292fd4be13bf2b5b3fcf1f8d80263ae746c295f840c93c11"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/06-alpine-devel@lists.alpinelinux.org-5243ef4b.rsa.pub/authenticated-source.json",
+      "sha256": "d7b888e6bc87444b983fe9a5424735e8bcd72a52be8dfc8cb0fc18929a8fb8cc"
+    },
+    {
+      "bytes": 451,
+      "path": "capture/requests/06-alpine-devel@lists.alpinelinux.org-5243ef4b.rsa.pub/decoded-source.txt",
+      "sha256": "ebf31683b56410ecc4c00acd9f6e2839e237a3b62b5ae7ef686705c7ba0396a9"
+    },
+    {
+      "bytes": 937,
+      "path": "capture/requests/06-alpine-devel@lists.alpinelinux.org-5243ef4b.rsa.pub/request.json",
+      "sha256": "da69759b5df0fc4d3992ebcfd4822416a9ee28b197337ff0c570b4fd47e37a0c"
+    },
+    {
+      "bytes": 2218,
+      "path": "capture/requests/06-alpine-devel@lists.alpinelinux.org-5243ef4b.rsa.pub/response-receipt.json",
+      "sha256": "3f8bfe76873d9f577635fa3dcdf880cf2a6d25b197ec5cf02d7b0b8bc9668c57"
+    },
+    {
+      "bytes": 1124,
+      "path": "capture/requests/06-alpine-devel@lists.alpinelinux.org-5243ef4b.rsa.pub/response.body",
+      "sha256": "b8736066b4a1de69dfbbd747903ae0de0b8eb3aa0874d1ce8243d064f6839203"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/07-alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub/authenticated-source.json",
+      "sha256": "bd21b922c0599aadfec544cbc0830697bb6261ee4f926da7c72f894524c1e79c"
+    },
+    {
+      "bytes": 800,
+      "path": "capture/requests/07-alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub/decoded-source.txt",
+      "sha256": "128d34d4aec39b0daedea8163cd8dc24dff36fd3d848630ab97eeb1d3084bbb3"
+    },
+    {
+      "bytes": 939,
+      "path": "capture/requests/07-alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub/request.json",
+      "sha256": "d90b3c60b2a24455d234dc3fc1189f0c39761deeab507d38121e19bc71df8694"
+    },
+    {
+      "bytes": 2219,
+      "path": "capture/requests/07-alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub/response-receipt.json",
+      "sha256": "5ec147c24e3c89ebadfc504012d00534847eee28906cb384f496173dc5eba291"
+    },
+    {
+      "bytes": 1588,
+      "path": "capture/requests/07-alpine-devel@lists.alpinelinux.org-61666e3f.rsa.pub/response.body",
+      "sha256": "d1cfa98ab89e0799b73cc54ee1835ca640bbbcd26e8e3f3ff3c3e59de8dd34cb"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/08-alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub/authenticated-source.json",
+      "sha256": "cde27c9d68f4e1bcc0906de396e56166a7b1d0b49a09027d97a6c65435d3d444"
+    },
+    {
+      "bytes": 451,
+      "path": "capture/requests/08-alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub/decoded-source.txt",
+      "sha256": "9c102bcc376af1498d549b77bdbfa815ae86faa1d2d82f040e616b18ef2df2d4"
+    },
+    {
+      "bytes": 937,
+      "path": "capture/requests/08-alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub/request.json",
+      "sha256": "437496693a59be9553b5ea0912af63dd751fc3e19e6322ebc38b317f23124f0f"
+    },
+    {
+      "bytes": 2219,
+      "path": "capture/requests/08-alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub/response-receipt.json",
+      "sha256": "1564b3a8e0bcff400a0cb7f9b8cc8df599fd47ab2dbc28e6ec67228fcf4f0244"
+    },
+    {
+      "bytes": 1124,
+      "path": "capture/requests/08-alpine-devel@lists.alpinelinux.org-4a6a0840.rsa.pub/response.body",
+      "sha256": "175c9db5b7bc11da87683d333515205c600286373b171061f2d29e702e2aee2f"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/09-alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub/authenticated-source.json",
+      "sha256": "83d10edf4c805b3e6ff90b76fca2c0f2cb21aea438640a62f616d828b84cb0d1"
+    },
+    {
+      "bytes": 451,
+      "path": "capture/requests/09-alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub/decoded-source.txt",
+      "sha256": "12f899e55a7691225603d6fb3324940fc51cd7f133e7ead788663c2b7eecb00c"
+    },
+    {
+      "bytes": 939,
+      "path": "capture/requests/09-alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub/request.json",
+      "sha256": "eda84c0794054a5c9cdc9f2dc9a89567a1c7419097586fefa9228555c3b0aabb"
+    },
+    {
+      "bytes": 2220,
+      "path": "capture/requests/09-alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub/response-receipt.json",
+      "sha256": "c5311849e72f613235c94f1fa22fe9b450344569e51e59af0b1ce2d1f442f364"
+    },
+    {
+      "bytes": 1124,
+      "path": "capture/requests/09-alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub/response.body",
+      "sha256": "cafbc256736abd3972f345bc1105eb4e1e774c61c53714164b722f5d56011c49"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/10-alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub/authenticated-source.json",
+      "sha256": "5abb75ab43139fcb0ea52948d311388fce50dc3421b13f90ebc4f47817feb9a8"
+    },
+    {
+      "bytes": 800,
+      "path": "capture/requests/10-alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub/decoded-source.txt",
+      "sha256": "207e4696d3c05f7cb05966aee557307151f1f00217af4143c1bcaf33b8df733f"
+    },
+    {
+      "bytes": 940,
+      "path": "capture/requests/10-alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub/request.json",
+      "sha256": "c7268d2e20496e2fe7a4fb2e7fd0b8900032d30eaeddc2fb6a41c4d89e9d7c16"
+    },
+    {
+      "bytes": 2222,
+      "path": "capture/requests/10-alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub/response-receipt.json",
+      "sha256": "7fef5555c2deee3d20ff2fe2a53a311bc3b9b33058ffdc155f4ca1e6dd17ac8e"
+    },
+    {
+      "bytes": 1588,
+      "path": "capture/requests/10-alpine-devel@lists.alpinelinux.org-6165ee59.rsa.pub/response.body",
+      "sha256": "2a97774aea1804414f9b85b49325e9011449f0e570f38c25bfafd3eb2a3ae4fb"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/11-alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub/authenticated-source.json",
+      "sha256": "fe3be4234c2d0f004fa55ab4c8beb67b68b776b810aa458c03f248769d08f4b9"
+    },
+    {
+      "bytes": 451,
+      "path": "capture/requests/11-alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub/decoded-source.txt",
+      "sha256": "9a4cd858d9710963848e6d5f555325dc199d1c952b01cf6e64da2c15deedbd97"
+    },
+    {
+      "bytes": 940,
+      "path": "capture/requests/11-alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub/request.json",
+      "sha256": "8d4da45477f957c4632f156d78a2ed9a04998f87533c9290724d8982d9b020e3"
+    },
+    {
+      "bytes": 2221,
+      "path": "capture/requests/11-alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub/response-receipt.json",
+      "sha256": "4a20ee086ec5d58c80cf47f44a5d8b87a7e9f053d17c17d7e9ac0e0b2510bfd0"
+    },
+    {
+      "bytes": 1124,
+      "path": "capture/requests/11-alpine-devel@lists.alpinelinux.org-58cbb476.rsa.pub/response.body",
+      "sha256": "68764404985fc66678d0ba27b55f4892aacfc5137a44be775570930f6979fccb"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/12-alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub/authenticated-source.json",
+      "sha256": "cc6279898e6c2f3188d132ea797cf586a8bde0c1c8b5c7aa4ff51b104abf5d04"
+    },
+    {
+      "bytes": 800,
+      "path": "capture/requests/12-alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub/decoded-source.txt",
+      "sha256": "4a095a9daca86da496a3cd9adcd95ee2197fdbeb84638656d469f05a4d740751"
+    },
+    {
+      "bytes": 940,
+      "path": "capture/requests/12-alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub/request.json",
+      "sha256": "8c511fe46ac95bdb3cad0790ab84eb2b959670ad794d31f4694346ecad85d7a0"
+    },
+    {
+      "bytes": 2222,
+      "path": "capture/requests/12-alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub/response-receipt.json",
+      "sha256": "f6a5203d2ef091dc5fcaa80d8daca6315fca016349032ea847f151354eff3531"
+    },
+    {
+      "bytes": 1588,
+      "path": "capture/requests/12-alpine-devel@lists.alpinelinux.org-616abc23.rsa.pub/response.body",
+      "sha256": "4475262159bed12ef8436befbf79c92bef0a2a8e0053687e8dfb68f443eb958a"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/13-alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub/authenticated-source.json",
+      "sha256": "70155a77b7c5856cb738757927038e2a628e7bdcd4c921f5c686c27f142b1b0f"
+    },
+    {
+      "bytes": 451,
+      "path": "capture/requests/13-alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub/decoded-source.txt",
+      "sha256": "780b3ed41786772cbc7b68136546fa3f897f28a23b30c72dde6225319c44cfff"
+    },
+    {
+      "bytes": 940,
+      "path": "capture/requests/13-alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub/request.json",
+      "sha256": "5b80cb97cb2e93057391d529cecdf8414684c8757e079d32f5772e0a6499e6c2"
+    },
+    {
+      "bytes": 2221,
+      "path": "capture/requests/13-alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub/response-receipt.json",
+      "sha256": "158f2b4d9418c0dedfdbec879640f9cdcebec3153050c247b4432cd5c88d9933"
+    },
+    {
+      "bytes": 1124,
+      "path": "capture/requests/13-alpine-devel@lists.alpinelinux.org-58e4f17d.rsa.pub/response.body",
+      "sha256": "35a762e10b2b70a701486e8e39500009201aae82bc6b496663a7c7a9497f8586"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/14-alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub/authenticated-source.json",
+      "sha256": "98d5949583dfe29a731dd77edc4ebebef5eeb79d8fa8037cb26488d0ca17bd40"
+    },
+    {
+      "bytes": 800,
+      "path": "capture/requests/14-alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub/decoded-source.txt",
+      "sha256": "0caf5662fde45616d88cfd7021b7bda269a2fcaf311e51c48945a967a609ec0b"
+    },
+    {
+      "bytes": 940,
+      "path": "capture/requests/14-alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub/request.json",
+      "sha256": "ad1771f2a6242d98e206dea8e98761d3e28106c8178c0d4f9166edd8af66da5f"
+    },
+    {
+      "bytes": 2222,
+      "path": "capture/requests/14-alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub/response-receipt.json",
+      "sha256": "8e9d3dc7a77ee83cab4995b844a0776e47653e605452c69803a5e881568ac560"
+    },
+    {
+      "bytes": 1588,
+      "path": "capture/requests/14-alpine-devel@lists.alpinelinux.org-616ac3bc.rsa.pub/response.body",
+      "sha256": "3ae79d0a2887c7e4595ca5e5737ad67c921d2fa0fc64edce84b8e90b26433380"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/15-alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub/authenticated-source.json",
+      "sha256": "c351f141ff96e9279d1b972b2aadb81732c11022070ded0820a9a195f4fffef2"
+    },
+    {
+      "bytes": 451,
+      "path": "capture/requests/15-alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub/decoded-source.txt",
+      "sha256": "59c01c57b446633249f67c04b115dd6787f4378f183dff2bbf65406df93f176d"
+    },
+    {
+      "bytes": 940,
+      "path": "capture/requests/15-alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub/request.json",
+      "sha256": "b1c6b6f5e419e6baba5e4672818dc89c6f5b9284ce9e21b6da85694c74497cad"
+    },
+    {
+      "bytes": 2221,
+      "path": "capture/requests/15-alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub/response-receipt.json",
+      "sha256": "0b53323800dd4a0f36f700e1e338c3731ea258e30946d7679e97aedc227f08d0"
+    },
+    {
+      "bytes": 1124,
+      "path": "capture/requests/15-alpine-devel@lists.alpinelinux.org-5e69ca50.rsa.pub/response.body",
+      "sha256": "0fb5b21c4124f32903b557f056f91277aa319f8d54bc9d2dc741cba21038ed9b"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/16-alpine-devel@lists.alpinelinux.org-60ac2099.rsa.pub/authenticated-source.json",
+      "sha256": "643d1675b6420a1fcf3a9959592d618390631389dd15930f92890a8e27b4b5b0"
+    },
+    {
+      "bytes": 451,
+      "path": "capture/requests/16-alpine-devel@lists.alpinelinux.org-60ac2099.rsa.pub/decoded-source.txt",
+      "sha256": "db0b49163f07ffba64a5ca198bcf1688610b0bd1f0d8d5afeaf78559d73f2278"
+    },
+    {
+      "bytes": 940,
+      "path": "capture/requests/16-alpine-devel@lists.alpinelinux.org-60ac2099.rsa.pub/request.json",
+      "sha256": "eb50f32807759df6fe17a07b92f7dac221330b0ae0367179a0032b4fe31c85da"
+    },
+    {
+      "bytes": 2221,
+      "path": "capture/requests/16-alpine-devel@lists.alpinelinux.org-60ac2099.rsa.pub/response-receipt.json",
+      "sha256": "be0ab3775dec8232858c9dba795cae1eae714122b2b971109f7b28394d7be335"
+    },
+    {
+      "bytes": 1124,
+      "path": "capture/requests/16-alpine-devel@lists.alpinelinux.org-60ac2099.rsa.pub/response.body",
+      "sha256": "98b8d633ce3d6429214d9217e2ff0b9994df347fa205476b3f69f72ad547edf2"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/17-alpine-devel@lists.alpinelinux.org-616db30d.rsa.pub/authenticated-source.json",
+      "sha256": "db0b116b979afc34ff565549a23e075032fd83fa982650c5af606989ae55653a"
+    },
+    {
+      "bytes": 800,
+      "path": "capture/requests/17-alpine-devel@lists.alpinelinux.org-616db30d.rsa.pub/decoded-source.txt",
+      "sha256": "40a216cbd163f22e5f16a9e0929de7cde221b9cbae8e36aa368b1e128afe0a31"
+    },
+    {
+      "bytes": 940,
+      "path": "capture/requests/17-alpine-devel@lists.alpinelinux.org-616db30d.rsa.pub/request.json",
+      "sha256": "2ad20ee9f8be43c275246251245de42358a79fc8ae0ccc5039030f722268c2f4"
+    },
+    {
+      "bytes": 2221,
+      "path": "capture/requests/17-alpine-devel@lists.alpinelinux.org-616db30d.rsa.pub/response-receipt.json",
+      "sha256": "f1cdd2dcf7b4627e3220c665873407723d3ffbc06c63bc09394fa90f2dc2ad99"
+    },
+    {
+      "bytes": 1588,
+      "path": "capture/requests/17-alpine-devel@lists.alpinelinux.org-616db30d.rsa.pub/response.body",
+      "sha256": "45fc1541891232d259bf4ddd5597cf53d44230c7d860f94f41f37672f890ef9f"
+    },
+    {
+      "bytes": 1706,
+      "path": "capture/requests/18-alpine-devel@lists.alpinelinux.org-66ba20fe.rsa.pub/authenticated-source.json",
+      "sha256": "5c680340cf2f4e85a0dd7a6d9106831504674321eac57bb6f33608db18869b41"
+    },
+    {
+      "bytes": 800,
+      "path": "capture/requests/18-alpine-devel@lists.alpinelinux.org-66ba20fe.rsa.pub/decoded-source.txt",
+      "sha256": "7cf4cb8314e6ccc985b0d7f1aa0c6e0a81e3588f69a41f383af7a63d1ba61793"
+    },
+    {
+      "bytes": 940,
+      "path": "capture/requests/18-alpine-devel@lists.alpinelinux.org-66ba20fe.rsa.pub/request.json",
+      "sha256": "6ddbef4a0d874023defd74b25562a762c0501e126579cf294004bdc3735bb109"
+    },
+    {
+      "bytes": 2222,
+      "path": "capture/requests/18-alpine-devel@lists.alpinelinux.org-66ba20fe.rsa.pub/response-receipt.json",
+      "sha256": "e30f06ca4dee6bd51e6b75bd748a7dc65098fad39c67aed9e3fb2ee4b3ddd0f5"
+    },
+    {
+      "bytes": 1588,
+      "path": "capture/requests/18-alpine-devel@lists.alpinelinux.org-66ba20fe.rsa.pub/response.body",
+      "sha256": "9ca3979c204635c96bc1e3159bd726ebaa3db2a0a75f1c4b1d706b733aae6446"
+    },
+    {
+      "bytes": 20810,
+      "path": "capture/summary.json",
+      "sha256": "c5022c77da1c4987e4ac24222c11c97c1828e1a9f856ba777fa78133f3a8211a"
+    },
+    {
+      "bytes": 4481,
+      "path": "closure.json",
+      "sha256": "312f84a6af8359795fba5e6b0dc732bbe242b1d5bdc8a937ac03f55c4a3888b2"
+    },
+    {
+      "bytes": 34933,
+      "path": "copy-map.json",
+      "sha256": "401cb0347f424ba2fb69b2b18acd6bfe68646ae369b92fd675fd8bdea3dd4020"
+    },
+    {
+      "bytes": 26662,
+      "path": "ledger-delta.json",
+      "sha256": "c5938e185bed58efc0654225df67f2e91d651ec43c25de0e4c53fb3f41e656f5"
+    },
+    {
+      "bytes": 4735,
+      "path": "outer-projection.json",
+      "sha256": "aa9bc95c4aa4c1c7e5f6caabf7ef7df6b9b555ab128783775874512a8f4cea41"
+    }
+  ],
+  "privateMarkerCount": 1,
+  "privateOuterRawCount": 6,
+  "privateRawAncestor": false,
+  "privateRawGitCommitCreated": false,
+  "productAcceptance": false,
+  "schema": 1,
+  "scope": "Every safe public text except this manifest; exact source/API bytes and explicitly authored safe projections.",
+  "totalBytes": 260352
+}

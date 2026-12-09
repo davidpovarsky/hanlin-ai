@@ -1,0 +1,76 @@
+{
+  "blockingFindings": [],
+  "closure": {
+    "bytes": 4481,
+    "gitBlobID": "80ef92d741969bcc1b7be40f415aa78a768de041",
+    "path": "closure.json",
+    "sha256": "312f84a6af8359795fba5e6b0dc732bbe242b1d5bdc8a937ac03f55c4a3888b2"
+  },
+  "conditionalAfterRootAcceptance": 222,
+  "conditionalRemaining": 44,
+  "currentAcceptedBaselineAtReview": 204,
+  "disposition": "ALL_18_SAVED_ORIGINAL_PUBLIC_KEY_SOURCE_RECORDS_CONSISTENT",
+  "evidenceSummary": {
+    "HTTP200": 18,
+    "canonicalGitObjectsIndependentlyBound": 15,
+    "declaredProjectionCorrespondences": 20,
+    "decodedBytes": 11259,
+    "exactPublicCopiesIncludingManifest": 92,
+    "originalCapturePayloads": 94,
+    "originalSavedRecordIdentities": 105,
+    "publicBytes": 282918,
+    "publicFilesVerified": 103,
+    "responseBytes": 24408
+  },
+  "findings": [
+    "All18 fixed ordered recipe declarations match the actual saved API ref/path/base64 bytes, SHA256, Git blob and original recipe SHA512 records.",
+    "The frozen public Git/worktree payloads and complete capture manifest agree. The92 exact public copies comprise91 manifest payloads plus the capture manifest; two canonical source payloads and one private marker complete the94 original payload accounting.",
+    "The saved original outer source, once-only command, minimal environment, authorization, terminal and root closeout bind the same controller, source/spec/peer and successful one-campaign outcome.",
+    "The full original266-key universe and prior76\u2192148\u2192201 plus accepted Node1 and Netbase2 reconstruct204 distinct baseline rows. The18 new keys are disjoint and yield conditional222/44 with matching independent set digests.",
+    "Historical source-time201, NOT_REQUESTED preparation and PENDING result labels remain unchanged; the source-peer ordered-ledger erratum is preserved.",
+    "Public retention excludes raw campaign/outer process and job records. No private raw commit is an ancestor of the safe result."
+  ],
+  "ledger": {
+    "bytes": 26662,
+    "gitBlobID": "54878dbe7b8829d6ac9439873960036d4322e618",
+    "path": "ledger-delta.json",
+    "sha256": "c5938e185bed58efc0654225df67f2e91d651ec43c25de0e4c53fb3f41e656f5"
+  },
+  "manifest": {
+    "bytes": 22566,
+    "gitBlobID": "0db6e595a6ac0ca949a564b7bc755d8e579504e8",
+    "path": "manifest.json",
+    "sha256": "ffeb929a9d46dbfbe7ed6abb9b9332fdd09d774076a05b5c6cd0ba6599a01149"
+  },
+  "newDistinctRows": 18,
+  "originalOperationRepeated": false,
+  "privateEvidenceManifest": {
+    "bytes": 3724,
+    "publicPayload": false,
+    "sha256": "5de0101e329d57e0132083b18d42355c12b069758e9508ccca8d0fed4ec2cc46"
+  },
+  "resultWorktreeChanged": false,
+  "reviewArtifacts": [
+    "observations/frozen-target.json",
+    "observations/capture-bindings.json",
+    "observations/outer-ledger-scope.json",
+    "observations/projection-privacy.json",
+    "observations/history.json"
+  ],
+  "reviewedAtUTC": "2026-12-09T05:54:30.605545+00:00",
+  "reviewedCommit": "8af3717e68d607877692763533cc4364ed1c1ac5",
+  "reviewedPrefix": "docs/runtime/linux/alpine-key18-results-20261209",
+  "reviewer": "/root/mac2_inventory",
+  "reviewerOnlyHistoricalDigestEncodingStopPreserved": true,
+  "rootOwnsSoleAcceptanceAndCanonicalRetention": true,
+  "safeParent": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+  "schema": 1,
+  "scopeLimits": [
+    "This is literal source-byte custody, not key import, signature validation or a trust-store decision.",
+    "The saved cleanup establishes normal leader reap, a later numeric-PID absence observation and empty owned tmp only; no arbitrary-descendant or current-host clearance.",
+    "Corresponding-source completeness, complete notice inventory, source-to-binary correspondence and all product/distribution/legal/security/device gates remain open.",
+    "No collector, HTTP/API request, original job or process query, archive operation, key operation, test or runtime was replayed."
+  ],
+  "sourcePeerSHA256": "8e3b964e7e1845c7cbc4f50fb6ee05928aec913ff4ddaf0aab09eec1546b6144",
+  "type": "INDEPENDENT_SAVED_RECORD_KEY18_RESULT_REVIEW"
+}

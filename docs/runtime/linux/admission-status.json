@@ -11,6 +11,39 @@
       "report": "go-additional-license-review-20261208/README.md",
       "status": "BOUNDED_TEXT_INVENTORY_COMPLETE"
     },
+    "alpineKey18ActualCustody": {
+      "actualHTTP200Responses": 18,
+      "actualProfiles": 1,
+      "all18ArchitectureDeclarationsRetained": true,
+      "alternateRequests": 0,
+      "apiResponseBytes": 24408,
+      "archiveHintsWithoutCustody": 32,
+      "capturePayloads": 94,
+      "collectorSecondsExactJSONToken": "8.393995583",
+      "decodedSourceBytes": 11259,
+      "distributionAllowed": false,
+      "independentReview": "docs/runtime/linux/alpine-key18-results-20261209/result-review/alpine-key18-result-review.json",
+      "independentReviewSHA256": "dae3bac7d3c6e12c99a738054f0d8cc98c93d2d05dabf7eb7df887bc06a628e0",
+      "keyImportOrTrustOrSignatureAcceptance": false,
+      "legalClearance": false,
+      "observedAtUTC": "2026-12-09T05:56:16.902164+00:00",
+      "orderedRecipeAndLedgerEquality": true,
+      "privateMarkerExcluded": 1,
+      "privateOuterRawRecordsExcluded": 6,
+      "publicExactSourceAndAPICapturesIncludingManifest": 92,
+      "referencedCustodyAfter": 222,
+      "referencedCustodyBefore": 204,
+      "resultCommit": "8af3717e68d607877692763533cc4364ed1c1ac5",
+      "resultManifestSHA256": "ffeb929a9d46dbfbe7ed6abb9b9332fdd09d774076a05b5c6cd0ba6599a01149",
+      "retries": 0,
+      "rootIntake": "docs/runtime/linux/alpine-key18-results-20261209/root-intake.json",
+      "runtimeAcceptance": false,
+      "securityClearance": false,
+      "sourceAndSpecCanonicalReferences": 2,
+      "sourceToBinaryCorrespondence": false,
+      "totalLiteralRows": 266,
+      "unresolvedAfter": 44
+    },
     "alpineKey18SourceQualified": {
       "G0Approved": false,
       "actualExecuted": false,
@@ -2198,6 +2231,21 @@
       "normalFastForward": true,
       "readbackVerified": true
     },
+    "publishedAdmissionC72": {
+      "closure": "docs/runtime/linux/publication-c72-20261209/publication-closure.json",
+      "closureSHA256": "0f1f303ad05a61bd0a75a0d94d27ee4b89559cc5db5c7ad34252fcaef6439a99",
+      "desktopCasesAtPublication": 19,
+      "draft": true,
+      "finishedUTC": "2026-12-09T05:36:37.961811+00:00",
+      "freshOwnerRefsRequiredBeforeNextPublication": true,
+      "head": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+      "key18AtPublication": "SOURCE_ONLY",
+      "laterResultsRetroactivelyIncluded": false,
+      "newCIOrRuntimeAcceptance": false,
+      "normalFastForward": true,
+      "readbackVerified": true,
+      "sourceRowsAtPublication": 204
+    },
     "publishedAdmissionDb97": {
       "closure": "docs/runtime/linux/publication-db97-20261209/publication-closure.json",
       "closureSHA256": "a693abfbd025c064ae00f61e44c24bb0fd65824109bcdc93fa142e01f1d55d0f",
@@ -2446,7 +2494,7 @@
   "gates": [
     {
       "id": "G0",
-      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Exact recipes for40 origin groups/all56 installed APK identities are retained. Original frozen266-row/76-custody ledger remains unchanged; closed independently reviewed additive custody is204 referenced/62 unresolved. The32 archive filename hints without custody and complete corresponding-source, notices/toolchains, build correspondence, combined-work and Apple distribution acceptance remain open. The31 baselayout/ICU/guest-Node local inputs are actually authenticated and independently reviewed. The next53 local inputs are actually authenticated and independently reviewed with private outer records excluded. The single Node.js template is actually authenticated and independently accepted; prior15 Node local inputs are not recounted and its archive remains missing. Two Netbase raw-text aliases are actually authenticated and independently accepted; the prior12 baselayout rows and separate Node template are not recounted. Named v6.4 is not immutable upstream provenance.",
+      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Exact recipes for40 origin groups/all56 installed APK identities are retained. Original frozen266-row/76-custody ledger remains unchanged; closed independently reviewed additive custody is222 referenced/44 unresolved. The32 archive filename hints without custody and complete corresponding-source, notices/toolchains, build correspondence, combined-work and Apple distribution acceptance remain open. The31 baselayout/ICU/guest-Node local inputs are actually authenticated and independently reviewed. The next53 local inputs are actually authenticated and independently reviewed with private outer records excluded. The single Node.js template is actually authenticated and independently accepted; prior15 Node local inputs are not recounted and its archive remains missing. Two Netbase raw-text aliases are actually authenticated and independently accepted; the prior12 baselayout rows and separate Node template are not recounted. Named v6.4 is not immutable upstream provenance. All18 Alpine key-source declarations are actually authenticated and independently accepted for source-byte custody only; no key import, trust-store change or signature acceptance.",
       "status": "BLOCKED",
       "tasks": [
         "1221274730156742"
@@ -2506,7 +2554,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T05:27:53.988456+00:00",
+  "observedAtUTC": "2026-12-09T05:56:16.902164+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,
