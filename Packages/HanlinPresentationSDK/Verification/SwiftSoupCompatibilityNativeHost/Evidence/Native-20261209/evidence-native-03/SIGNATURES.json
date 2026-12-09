@@ -1,0 +1,57 @@
+{
+  "records": [
+    {
+      "path": "/Users/m1/caches/managed/derived/decb6fc9724e272f3afde850/Build/Products/Debug-iphonesimulator/HanlinSwiftSoupCompatibilityNativeHost.app",
+      "mode": "display",
+      "command": [
+        "/usr/bin/codesign",
+        "-dvvv",
+        "/Users/m1/caches/managed/derived/decb6fc9724e272f3afde850/Build/Products/Debug-iphonesimulator/HanlinSwiftSoupCompatibilityNativeHost.app"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "Executable=/Users/m1/caches/managed/derived/decb6fc9724e272f3afde850/Build/Products/Debug-iphonesimulator/HanlinSwiftSoupCompatibilityNativeHost.app/HanlinSwiftSoupCompatibilityNativeHost\nIdentifier=com.itorah.hanlin.swiftsoup-compatibility-native\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=329 flags=0x2(adhoc) hashes=3+3 location=embedded\nHash type=sha256 size=32\nCandidateCDHash sha256=aa8813accaff61aeea2cc329443eb41ba86c9aab\nCandidateCDHashFull sha256=aa8813accaff61aeea2cc329443eb41ba86c9aab2150e7ca7f920b8f9f403939\nHash choices=sha256\nCMSDigest=aa8813accaff61aeea2cc329443eb41ba86c9aab2150e7ca7f920b8f9f403939\nCMSDigestType=2\nCDHash=aa8813accaff61aeea2cc329443eb41ba86c9aab\nSignature=adhoc\nInfo.plist entries=23\nTeamIdentifier=not set\nSealed Resources version=2 rules=10 files=285\nInternal requirements count=0 size=12\nTotal signatures=1\nChosen signature=1\n"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/decb6fc9724e272f3afde850/Build/Products/Debug-iphonesimulator/HanlinSwiftSoupCompatibilityNativeHost.app",
+      "mode": "verify",
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=3",
+        "/Users/m1/caches/managed/derived/decb6fc9724e272f3afde850/Build/Products/Debug-iphonesimulator/HanlinSwiftSoupCompatibilityNativeHost.app"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "/Users/m1/caches/managed/derived/decb6fc9724e272f3afde850/Build/Products/Debug-iphonesimulator/HanlinSwiftSoupCompatibilityNativeHost.app: valid on disk\n/Users/m1/caches/managed/derived/decb6fc9724e272f3afde850/Build/Products/Debug-iphonesimulator/HanlinSwiftSoupCompatibilityNativeHost.app: satisfies its Designated Requirement\n"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/decb6fc9724e272f3afde850/Build/Products/Debug-iphonesimulator/HanlinSwiftSoupCompatibilityNativeHost.app/PlugIns/HanlinSwiftSoupCompatibilityNativeTests.xctest",
+      "mode": "display",
+      "command": [
+        "/usr/bin/codesign",
+        "-dvvv",
+        "/Users/m1/caches/managed/derived/decb6fc9724e272f3afde850/Build/Products/Debug-iphonesimulator/HanlinSwiftSoupCompatibilityNativeHost.app/PlugIns/HanlinSwiftSoupCompatibilityNativeTests.xctest"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "Executable=/Users/m1/caches/managed/derived/decb6fc9724e272f3afde850/Build/Products/Debug-iphonesimulator/HanlinSwiftSoupCompatibilityNativeHost.app/PlugIns/HanlinSwiftSoupCompatibilityNativeTests.xctest/HanlinSwiftSoupCompatibilityNativeTests\nIdentifier=com.itorah.hanlin.swiftsoup-compatibility-native.tests\nFormat=bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=110991 flags=0x2(adhoc) hashes=3461+3 location=embedded\nHash type=sha256 size=32\nCandidateCDHash sha256=08e7a94e6e46bc22e447ae7e07b91e8eb5964c50\nCandidateCDHashFull sha256=08e7a94e6e46bc22e447ae7e07b91e8eb5964c50d9c6006ef61e03121118d46a\nHash choices=sha256\nCMSDigest=08e7a94e6e46bc22e447ae7e07b91e8eb5964c50d9c6006ef61e03121118d46a\nCMSDigestType=2\nCDHash=08e7a94e6e46bc22e447ae7e07b91e8eb5964c50\nSignature=adhoc\nInfo.plist entries=18\nTeamIdentifier=not set\nSealed Resources version=2 rules=10 files=277\nInternal requirements count=0 size=12\nTotal signatures=1\nChosen signature=1\n"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/decb6fc9724e272f3afde850/Build/Products/Debug-iphonesimulator/HanlinSwiftSoupCompatibilityNativeHost.app/PlugIns/HanlinSwiftSoupCompatibilityNativeTests.xctest",
+      "mode": "verify",
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=3",
+        "/Users/m1/caches/managed/derived/decb6fc9724e272f3afde850/Build/Products/Debug-iphonesimulator/HanlinSwiftSoupCompatibilityNativeHost.app/PlugIns/HanlinSwiftSoupCompatibilityNativeTests.xctest"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "/Users/m1/caches/managed/derived/decb6fc9724e272f3afde850/Build/Products/Debug-iphonesimulator/HanlinSwiftSoupCompatibilityNativeHost.app/PlugIns/HanlinSwiftSoupCompatibilityNativeTests.xctest: valid on disk\n/Users/m1/caches/managed/derived/decb6fc9724e272f3afde850/Build/Products/Debug-iphonesimulator/HanlinSwiftSoupCompatibilityNativeHost.app/PlugIns/HanlinSwiftSoupCompatibilityNativeTests.xctest: satisfies its Designated Requirement\n"
+    }
+  ],
+  "productionSigningUnchanged": true
+}

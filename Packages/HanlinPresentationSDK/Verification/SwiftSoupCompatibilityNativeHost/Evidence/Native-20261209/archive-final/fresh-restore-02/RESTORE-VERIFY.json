@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "scope": "Fresh decrypted remote object, independent payload/source and native-signature verification",
+  "utc": "2026-12-09T01:36:49.417269+00:00",
+  "remote": "dev_archive_crypt:evidence/Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/hanlin-swiftsoup-4c82825-native20/hanlin-swiftsoup-4c82825-native20-evidence.tar.gz",
+  "archiveSHA256": "7a086f8cf6ab577b187f3715be4a7628723985bfed836aac411cc870f736ac07",
+  "verifiedPayloadFiles": 483,
+  "verifiedSources": [
+    {
+      "sourceSHA": "4c82825f28eb539fa2ce22885dc9ac5c72aa935d",
+      "verifiedFiles": 1641,
+      "scope": "native-4c82825f"
+    },
+    {
+      "sourceSHA": "2e865ad2c8478d6de76a19234adda238cb0e3f2d",
+      "verifiedFiles": 1629,
+      "scope": "resolver-2e865ad2"
+    }
+  ],
+  "restoredSignatures": [
+    {
+      "path": "/Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/archive/fresh-restore-02/unpacked/products/HanlinSwiftSoupCompatibilityNativeHost.app",
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=3",
+        "/Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/archive/fresh-restore-02/unpacked/products/HanlinSwiftSoupCompatibilityNativeHost.app"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/archive/fresh-restore-02/unpacked/products/HanlinSwiftSoupCompatibilityNativeHost.app: valid on disk\n/Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/archive/fresh-restore-02/unpacked/products/HanlinSwiftSoupCompatibilityNativeHost.app: satisfies its Designated Requirement\n"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/archive/fresh-restore-02/unpacked/products/HanlinSwiftSoupCompatibilityNativeHost.app/PlugIns/HanlinSwiftSoupCompatibilityNativeTests.xctest",
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=3",
+        "/Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/archive/fresh-restore-02/unpacked/products/HanlinSwiftSoupCompatibilityNativeHost.app/PlugIns/HanlinSwiftSoupCompatibilityNativeTests.xctest"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "/Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/archive/fresh-restore-02/unpacked/products/HanlinSwiftSoupCompatibilityNativeHost.app/PlugIns/HanlinSwiftSoupCompatibilityNativeTests.xctest: valid on disk\n/Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/archive/fresh-restore-02/unpacked/products/HanlinSwiftSoupCompatibilityNativeHost.app/PlugIns/HanlinSwiftSoupCompatibilityNativeTests.xctest: satisfies its Designated Requirement\n"
+    }
+  ],
+  "localOriginalsPreserved": true
+}

@@ -1,0 +1,156 @@
+{
+  "status": "PASS",
+  "scope": "Original Hanlin rich-media metadata parser/transaction component only; no full app, media-picker, release or provider activation acceptance",
+  "sourceSHA": "4c82825f28eb539fa2ce22885dc9ac5c72aa935d",
+  "observedAtUTC": "2026-12-09T01:22:22.352779+00:00",
+  "testProcessExitCode": 0,
+  "declaredMethods": 13,
+  "expandedInvocations": 20,
+  "failed": 0,
+  "skipped": 0,
+  "observed": [
+    {
+      "method": "HanlinRichMediaMetadataTests/fetchedSiteNamePreservesUnicodeAndEntities()",
+      "argument": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaMetadataTests/fetchedSiteNamePreservesUnicodeAndEntities()"
+    },
+    {
+      "method": "HanlinRichMediaMetadataTests/absentSiteNameDoesNotInventAttribution()",
+      "argument": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaMetadataTests/absentSiteNameDoesNotInventAttribution()"
+    },
+    {
+      "method": "HanlinRichMediaMetadataTests/siteNameHasCharacterBound()",
+      "argument": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaMetadataTests/siteNameHasCharacterBound()"
+    },
+    {
+      "method": "HanlinRichMediaMetadataTests/siteNameCannotSupplantApprovedSource()",
+      "argument": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaMetadataTests/siteNameCannotSupplantApprovedSource()"
+    },
+    {
+      "method": "HanlinRichMediaMetadataTransactionTests/concurrentConsumersShareOneParsedDocument()",
+      "argument": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaMetadataTransactionTests/concurrentConsumersShareOneParsedDocument()"
+    },
+    {
+      "method": "HanlinRichMediaMetadataTransactionTests/cancellingOneConsumerPreservesSharedParsing()",
+      "argument": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaMetadataTransactionTests/cancellingOneConsumerPreservesSharedParsing()"
+    },
+    {
+      "method": "HanlinRichMediaMetadataTransactionTests/cancelledParserCannotPublishOrReleaseNewRequest()",
+      "argument": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaMetadataTransactionTests/cancelledParserCannotPublishOrReleaseNewRequest()"
+    },
+    {
+      "method": "HanlinRichMediaMetadataTransactionTests/parsingRemainsInsideOriginalAdmissionLimit()",
+      "argument": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaMetadataTransactionTests/parsingRemainsInsideOriginalAdmissionLimit()"
+    },
+    {
+      "method": "HanlinRichMediaMetadataTransactionTests/parserFailureReleasesTransactionForRetry()",
+      "argument": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaMetadataTransactionTests/parserFailureReleasesTransactionForRetry()"
+    },
+    {
+      "method": "HanlinRichMediaRetiredTransactionTests/cancelledTransactionsKeepTheirSlotsUntilDrain(stage:)",
+      "argument": "documentFetch",
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaRetiredTransactionTests/cancelledTransactionsKeepTheirSlotsUntilDrain(stage:)?args=42bffc01b199c98b050db239869480bef9b9a2bcfd9ac81a7a1f10ca051b8153"
+    },
+    {
+      "method": "HanlinRichMediaRetiredTransactionTests/cancelledTransactionsKeepTheirSlotsUntilDrain(stage:)",
+      "argument": "documentParse",
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaRetiredTransactionTests/cancelledTransactionsKeepTheirSlotsUntilDrain(stage:)?args=36209bdc6e5fcad84b62a5e1ac131d5d26b05e13bdfb1ab63dd00e03428f4db2"
+    },
+    {
+      "method": "HanlinRichMediaRetiredTransactionTests/cancelledTransactionsKeepTheirSlotsUntilDrain(stage:)",
+      "argument": "imageDecode",
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaRetiredTransactionTests/cancelledTransactionsKeepTheirSlotsUntilDrain(stage:)?args=8d45fcd18767a23de9e374c586bf5f726cea1e94e7940be6c97cc1b164afdf9e"
+    },
+    {
+      "method": "HanlinRichMediaRetiredTransactionTests/cancelledTransactionsKeepTheirSlotsUntilDrain(stage:)",
+      "argument": "imageFetch",
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaRetiredTransactionTests/cancelledTransactionsKeepTheirSlotsUntilDrain(stage:)?args=f233f88fb8b325fa8ff0d348155eb075b2116a167676254f7ff3a77985b4e52e"
+    },
+    {
+      "method": "HanlinRichMediaRetiredTransactionTests/sameURLReplacementCannotDoubleReleaseAnOldTask(stage:)",
+      "argument": "documentFetch",
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaRetiredTransactionTests/sameURLReplacementCannotDoubleReleaseAnOldTask(stage:)?args=42bffc01b199c98b050db239869480bef9b9a2bcfd9ac81a7a1f10ca051b8153"
+    },
+    {
+      "method": "HanlinRichMediaRetiredTransactionTests/sameURLReplacementCannotDoubleReleaseAnOldTask(stage:)",
+      "argument": "documentParse",
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaRetiredTransactionTests/sameURLReplacementCannotDoubleReleaseAnOldTask(stage:)?args=36209bdc6e5fcad84b62a5e1ac131d5d26b05e13bdfb1ab63dd00e03428f4db2"
+    },
+    {
+      "method": "HanlinRichMediaRetiredTransactionTests/sameURLReplacementCannotDoubleReleaseAnOldTask(stage:)",
+      "argument": "imageDecode",
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaRetiredTransactionTests/sameURLReplacementCannotDoubleReleaseAnOldTask(stage:)?args=8d45fcd18767a23de9e374c586bf5f726cea1e94e7940be6c97cc1b164afdf9e"
+    },
+    {
+      "method": "HanlinRichMediaRetiredTransactionTests/sameURLReplacementCannotDoubleReleaseAnOldTask(stage:)",
+      "argument": "imageFetch",
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaRetiredTransactionTests/sameURLReplacementCannotDoubleReleaseAnOldTask(stage:)?args=f233f88fb8b325fa8ff0d348155eb075b2116a167676254f7ff3a77985b4e52e"
+    },
+    {
+      "method": "HanlinRichMediaRetiredTransactionTests/preCancelledCallersDoNotStartOrLeakAdmission(kind:)",
+      "argument": "document",
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaRetiredTransactionTests/preCancelledCallersDoNotStartOrLeakAdmission(kind:)?args=64ac8e615520cd1ae43ab0d47cfc9e750a82d13f9c47d468dab7cd8c982b7859"
+    },
+    {
+      "method": "HanlinRichMediaRetiredTransactionTests/preCancelledCallersDoNotStartOrLeakAdmission(kind:)",
+      "argument": "image",
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaRetiredTransactionTests/preCancelledCallersDoNotStartOrLeakAdmission(kind:)?args=affa657b3c3e9337bdf3c879c0561b74d54a9197fdc6acd834dcdc02837454fc"
+    },
+    {
+      "method": "HanlinRichMediaRetiredTransactionTests/mixedKindsAndFailedDrainKeepOneOriginalCapacity()",
+      "argument": null,
+      "status": "Passed",
+      "nodeIdentifierURL": "test://com.apple.xcode/HanlinSwiftSoupCompatibilityNativeHost/HanlinSwiftSoupCompatibilityNativeTests/HanlinRichMediaRetiredTransactionTests/mixedKindsAndFailedDrainKeepOneOriginalCapacity()"
+    }
+  ],
+  "expectedSourceSHA256": "52086a003fb732feef302a4b919c1407d0575413e0d42f523adc7a53aa9a6130",
+  "rawResultsSHA256": "2f94d76593144f49396426ab29ade77fe3650a734fde76dc3cf8a245f6ea5ac2",
+  "rawSummarySHA256": "84dc8accef0793303b4f47b0883b44582b40379f97280dab351f861b9a3c5437",
+  "rawExecutionReceiptSHA256": "6f8881ba858fccc7e2840cf32b2824bbb8375d577d740528df7371451999560b",
+  "rawExecutionFieldQualification": "RESULT.json nativeStatus retains its initial NOT_RUN placeholder; its EXECUTED_REQUIRES_EXACT_RECONCILIATION state and actual process/xcresult are preserved. This report performs the explicit exact-identity reconciliation.",
+  "nativeLogSHA256": "53f33a8f7aec2e2cc965b0e109f8c80ab9b10c5346b2b03831cd8e890c91f4d3",
+  "buildLogSHA256": "730e0e5da51c8d354ddc2c5df7432700a67958e972778816787188a0de79d68a",
+  "sourceInputFiles": 1641,
+  "changedSourcePaths": [],
+  "sourceContentGitBlobsAndModesVerified": true,
+  "lockSHA256": "9dbbeaa414de035b1810ab27f206f936c9ed267d6a111861eaa9193e19b41e87",
+  "descriptorSHA256": "4f3e2591c910076c3ccb4dccb2a4948fc07c107b264c48b68d0307cc9d3252b3",
+  "productsUnchangedAfterNativeRun": true,
+  "appAndTestStrictSignatures": "PASS before launch; same product bytes retained",
+  "ownedSimulator": {
+    "uuid": "52814193-84C3-42BE-96C2-A3F808A0A0A3",
+    "state": "Shutdown"
+  },
+  "nativeRunnerAndWrapperAbsent": true,
+  "rawPrelaunchFailuresPreserved": [
+    "evidence-native-01",
+    "evidence-native-02"
+  ]
+}

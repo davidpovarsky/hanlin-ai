@@ -1,0 +1,34 @@
+{
+  "sourceSHA": "4c82825f28eb539fa2ce22885dc9ac5c72aa935d",
+  "expectedMethods": {
+    "HanlinRichMediaMetadataTests/fetchedSiteNamePreservesUnicodeAndEntities()": null,
+    "HanlinRichMediaMetadataTests/absentSiteNameDoesNotInventAttribution()": null,
+    "HanlinRichMediaMetadataTests/siteNameHasCharacterBound()": null,
+    "HanlinRichMediaMetadataTests/siteNameCannotSupplantApprovedSource()": null,
+    "HanlinRichMediaMetadataTransactionTests/concurrentConsumersShareOneParsedDocument()": null,
+    "HanlinRichMediaMetadataTransactionTests/cancellingOneConsumerPreservesSharedParsing()": null,
+    "HanlinRichMediaMetadataTransactionTests/cancelledParserCannotPublishOrReleaseNewRequest()": null,
+    "HanlinRichMediaMetadataTransactionTests/parsingRemainsInsideOriginalAdmissionLimit()": null,
+    "HanlinRichMediaMetadataTransactionTests/parserFailureReleasesTransactionForRetry()": null,
+    "HanlinRichMediaRetiredTransactionTests/cancelledTransactionsKeepTheirSlotsUntilDrain(stage:)": [
+      "imageFetch",
+      "imageDecode",
+      "documentFetch",
+      "documentParse"
+    ],
+    "HanlinRichMediaRetiredTransactionTests/sameURLReplacementCannotDoubleReleaseAnOldTask(stage:)": [
+      "imageFetch",
+      "imageDecode",
+      "documentFetch",
+      "documentParse"
+    ],
+    "HanlinRichMediaRetiredTransactionTests/preCancelledCallersDoNotStartOrLeakAdmission(kind:)": [
+      "image",
+      "document"
+    ],
+    "HanlinRichMediaRetiredTransactionTests/mixedKindsAndFailedDrainKeepOneOriginalCapacity()": null
+  },
+  "methodCount": 13,
+  "invocationCount": 20,
+  "basis": "Whole original unchanged AI_HLYTests sources; actual results still NOT_RUN"
+}

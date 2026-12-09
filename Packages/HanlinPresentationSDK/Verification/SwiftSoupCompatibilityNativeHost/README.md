@@ -38,7 +38,7 @@ Run prepare.py only to regenerate this isolated project and INPUTS.json. The man
 
 Before native execution compare the original accepted xctestrun and launch route. A host that compiles or installs but never starts cases remains NOT_RUN. Use the existing signed-in user's supported native runner when required; do not alter debugger/security permissions or skip validations. Preserve raw failure evidence.
 
-## Current state
+## Initial publication state (historical)
 
 **CANDIDATE / NOT_RUN** at initial publication. Generate a coherent native lock and prove actual SwiftSoup 2.14.4 at 8397a860 before starting a compiler. No public host factory, production provider, shared storage route, release branch or TestFlight build is enabled by this contribution.
 
@@ -63,3 +63,7 @@ Evidence/Resolver-20261209 preserves both raw process results, both complete log
 The inherited Composer review fixture disabled CODE_SIGNING_ALLOWED and CODE_SIGNING_REQUIRED in both Debug targets. The actual accepted original application uses standard Automatic signing, and its accepted build-for-testing command has no such override. The preserved B07 app, executable and test bundle each failed strict codesign verification: only linker signatures existed, Info.plist was not bound and resources were unsealed. The two exact diagnostic receipts are retained in the sibling SwiftSoupCompatibilityNativeHost/Evidence/Signing-20261209 directory. The historical c806 accepted binaries are absent at their recorded paths, so this is a source/command comparison, not a binary-signature equivalence claim.
 
 Preparation now removes only the review fixture signing-disable overrides and uses the original standard Automatic route. Do not add a command-line signing-disable override for this native test host. Build-for-testing must produce app and test bundles that pass codesign --verify --strict before launch. Keep the generated xctestrun unchanged and retain all original tests, debugger and security checks. This source alignment has not yet proved startup or a native test result; prior zero-case failures remain preserved separately. No production SDK source, entitlement, provider or release-signing configuration changes.
+
+## Native result recorded after the immutable source freeze
+
+The exact 4c82825f source has now passed all 13 original methods / 20 expanded native invocations. The separate [native qualification report](Evidence/Native-20261209/REPORT.md) preserves the original NOT_RUN placeholders, both prelaunch failures, actual signed app/test execution and full source/lock reconciliation. The encrypted archive was freshly downloaded and independently verified. Historical preparation statements above describe their recorded stage; no raw receipt or generated INPUTS was rewritten. Scope remains the original metadata/parser/transaction component, with production owner approval and application/provider/release qualification separate.

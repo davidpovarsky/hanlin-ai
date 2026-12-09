@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "/Users/m1/.local/bin/archive-object.py",
+    "get",
+    "--remote",
+    "evidence/Notebook/conv-f19b6fc77c8943949985c2d70c6f8cf0/hanlin-swiftsoup-4c82825-native20/hanlin-swiftsoup-4c82825-native20-evidence.tar.gz",
+    "--sha256",
+    "7a086f8cf6ab577b187f3715be4a7628723985bfed836aac411cc870f736ac07",
+    "--dest",
+    "/Users/m1/builds/hanlin-swiftsoup-compat-f19b6fc7/archive/fresh-restore-02/hanlin-swiftsoup-4c82825-native20-evidence.tar.gz"
+  ],
+  "startedUTC": "2026-12-09T01:36:03.462273+00:00",
+  "finishedUTC": "2026-12-09T01:36:45.552668+00:00",
+  "exitCode": 0,
+  "seconds": 42.090248107910156,
+  "archiveSHA256": "7a086f8cf6ab577b187f3715be4a7628723985bfed836aac411cc870f736ac07",
+  "stdoutSHA256": "584840523940d17b86550db5c1a5f3eb9756dbbfd4d71e495a56d05d6fa26776",
+  "stderrSHA256": "b24e1c2b36f46d824da0dc3d03bd5732e5fbe865d10d9c9709a25c2b11faa465"
+}
