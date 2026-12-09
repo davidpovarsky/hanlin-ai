@@ -2342,6 +2342,33 @@
       "sourceVersion": "8.3",
       "status": "ORIGINAL_RECIPE_SHA512_SOURCE_CUSTODY_PASS"
     },
+    "remaining32ArchiveMetadataQualified": {
+      "G0Approved": false,
+      "G1Approved": false,
+      "actualCollectionAuthorized": false,
+      "declaredFormatHints": {
+        "bzip2": 2,
+        "gzip": 18,
+        "xz": 8,
+        "zip": 4
+      },
+      "distributionAllowed": false,
+      "independentReviewFiles": 2,
+      "independentReviewSHA256": "9636486a7a0dc95472385c27afb2bce070329d971effe5ccb01f6bf3719add5f",
+      "laterSeparateOperationsIncluded": false,
+      "newCustodyRows": 0,
+      "observedAtUTC": "2026-12-09T06:23:04.728979+00:00",
+      "originalUniverse": 266,
+      "origins": 28,
+      "outsideOriginalGzipParser": 14,
+      "publicFiles": 10,
+      "publicManifestSHA256": "fe87864fa9d405e02fc3032a68459a4cf94a6a200c3e3bf2c97cc6098aa48185",
+      "qualifiedFixedRows": 32,
+      "referencedCustodyUnchanged": 222,
+      "rootIntake": "docs/runtime/linux/remaining32-archive-qualification-20261209/root-intake.json",
+      "sourceMetadataOnly": true,
+      "unresolvedUnchanged": 44
+    },
     "remaining53ActualCustody": {
       "actualHTTP200Responses": 53,
       "actualProfiles": 7,
@@ -2617,7 +2644,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T06:13:55.435836+00:00",
+  "observedAtUTC": "2026-12-09T06:23:04.728979+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,

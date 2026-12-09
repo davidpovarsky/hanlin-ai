@@ -1,0 +1,109 @@
+{
+  "files": [
+    {
+      "method": "BYTE_EXACT",
+      "path": "analysis/fixed32-archive-mappings.json",
+      "publicBytes": 201015,
+      "publicSHA256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571",
+      "sourceBytes": 201015,
+      "sourceSHA256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571"
+    },
+    {
+      "method": "EXACT_JSON_CONTENT_EXCEPT_LOCAL_PATH_FIELDS",
+      "path": "analysis/forty-origin-installed-recipe-checksum-map.json",
+      "publicBytes": 243816,
+      "publicSHA256": "becfb40f40e809638922163768c84124dedefac1367f2ba8cef95ffd5f53a7f2",
+      "removedFieldCount": 119,
+      "removedPointers": [
+        {
+          "count": 118,
+          "pattern": "/originGroups/*/references/*/localPath"
+        },
+        {
+          "count": 1,
+          "pointer": "/originGroups/4/wholeLiteralChecksumUniverse/0/evidence/archive/privatePath"
+        }
+      ],
+      "sourceBytes": 252239,
+      "sourceSHA256": "12d83a5180693aa449189bc316116d1b0667dcfe378dba1021bd7360c195b6ad"
+    },
+    {
+      "method": "EXACT_JSON_CONTENT_EXCEPT_LOCAL_PATH_FIELDS",
+      "path": "analysis/original-lineage-limits-and-gaps.json",
+      "publicBytes": 5185,
+      "publicSHA256": "c04706d128788d9a95742f08c6dafa65dc88d2a6e2e6a4f72e6c34e502daf40c",
+      "removedFieldCount": 7,
+      "removedPointerPattern": "/references/*/localPath",
+      "sourceBytes": 5577,
+      "sourceSHA256": "2945b4d1f7247bf1ad2393570078aceccc4e97494b465f3f2d8aa4036ea504b7"
+    },
+    {
+      "method": "SOURCE_TIME_RECORDS_PLUS_SEPARATE_ACCEPTED_ROOT_CHECKPOINT",
+      "path": "analysis/historical-checkpoints.json",
+      "publicBytes": 6853,
+      "publicSHA256": "f89051cbe491947235ba21f1e1add1ed9fa48db0de037817ce9f66f6711ed785",
+      "rootIntake": {
+        "bytes": 49097,
+        "gitBlobID": "06a4af623da2eea132c9e596e8268c4fcd00322c",
+        "gitCommit": "dc0f39119ea3d089b4876a32008c7959a59c6bab",
+        "path": "docs/runtime/linux/alpine-key18-results-20261209/root-intake.json",
+        "sha256": "d9eb9dc3bb62c3cd965a8af1b3d84b0f22b44d480abc60f94cca6e3d1e573f4f"
+      },
+      "sourceIdentities": [
+        {
+          "bytes": 7358,
+          "sha256": "2b2cfc1338bb48d1d2ee8d714cfa366ab8504b84f17d00b90246b321fe179c1b"
+        },
+        {
+          "bytes": 3232,
+          "sha256": "7582571d48d46b74235a05e45fa01e0680b6d9b7b5d2bba3ac93d375c5c559c2"
+        },
+        {
+          "bytes": 1372,
+          "sha256": "c390dea478b78f856027d00773cd5264e98aea266d382ff0ebbee7f9ea0d5820"
+        }
+      ]
+    },
+    {
+      "method": "SAVED_EXACT_KEY_SET_DIFFERENCE",
+      "path": "analysis/current222-disjointness.json",
+      "publicBytes": 9395,
+      "publicSHA256": "627f4c4ba2a5834c8a929a0423024bab9d2877c76d6bceb8f7203b57cc2b76b4",
+      "selectedMetadataSHA256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571",
+      "sourceAcceptedSetObservation": {
+        "bytes": 138606,
+        "sha256": "f131440773473077d82882d6565b31fef6e74a89cddbe0f8cc0adfee91757332"
+      },
+      "wholeUniverseMetadataSHA256": "12d83a5180693aa449189bc316116d1b0667dcfe378dba1021bd7360c195b6ad"
+    },
+    {
+      "method": "WHITELISTED_IDENTITIES_AND_SAFE_ERROR_DESCRIPTIONS",
+      "path": "analysis/private-custody-and-history.json",
+      "publicBytes": 5353,
+      "publicSHA256": "2f227167147d062222ed4c5ccee7066a44519cdaf045b7517005f34c15d8e629",
+      "sourceHistorySHA256": "45a79f73dd986c0d91f92fed35c289bfd50fe43a4d96374597c37abcad44ddd3",
+      "sourceManifestSHA256": "254f56f5b82084d4838b754b2f37e1bbd06016b27102a962b2d5a6c6ca9f519d"
+    },
+    {
+      "method": "WHITELISTED_REPORT_PLUS_EXPLICIT_CURRENT_CHECKPOINT",
+      "path": "qualification.json",
+      "publicBytes": 7955,
+      "publicSHA256": "b0f4c08410187e28df635137e61e4322fdcd77f4ffa6c1e1ca9e6d41e32dbd36",
+      "sourceQualificationSHA256": "2b2cfc1338bb48d1d2ee8d714cfa366ab8504b84f17d00b90246b321fe179c1b"
+    }
+  ],
+  "privateRawRecordsPublished": false,
+  "rawSourceTextDistinguishedFromObservedArguments": true,
+  "schema": 1,
+  "sourceQualificationManifest": {
+    "bytes": 29245,
+    "sha256": "254f56f5b82084d4838b754b2f37e1bbd06016b27102a962b2d5a6c6ca9f519d"
+  },
+  "sourceSnapshotChecks": {
+    "closedAcceptedSetObservationSHA256Verified": true,
+    "originalArchivePayloadsOrRequestsRead": false,
+    "originalRecipeOrCollectorRerun": false,
+    "rootIntakeBlobAndSHA256Verified": true,
+    "savedMetadataRecordIdentitiesVerified": true
+  }
+}
