@@ -1,0 +1,118 @@
+{
+  "G0Approved": false,
+  "archivePayloadOperations": 0,
+  "collectorBaseline": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "collectorImportsOrExecutions": 0,
+  "completeCorrespondingSource": false,
+  "currentCoverage": {
+    "reference": {
+      "bytes": 13194,
+      "gitBlobID": "f615c9cde2290b02e49305c8e0b33254613fc275",
+      "gitCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+      "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/ledger-delta.json",
+      "sha256": "fc738e1bc54a16c51f1e5ca199e21c80a6e93b0346793e822120978beaf1137b"
+    },
+    "total": 266,
+    "withReferencedCustody": 114,
+    "withoutReferencedCustody": 152
+  },
+  "distributionAllowed": false,
+  "eachOuterOriginalTimeoutSeconds": 600,
+  "envelopeMeaning": "128 MiB maximum own outputs plus original 64 MiB margin; no current capacity observation or guarantee.",
+  "excludedUncollectedArchiveCount": 2,
+  "excludedUncollectedArchives": [
+    {
+      "archivePayloadOpened": false,
+      "archiveRequestPrepared": false,
+      "declaredSHA512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5",
+      "filename": "npm-12.2.3.tgz",
+      "originalSourceFirstLine": "source=\"https://registry.npmjs.org/npm/-/npm-$pkgver.tgz",
+      "referencedCustodyEstablished": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "archiveRequestPrepared": false,
+      "declaredSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+      "filename": "pip-26.2.1.tar.gz",
+      "originalSourceFirstLine": "source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz",
+      "referencedCustodyEstablished": false
+    }
+  ],
+  "excludedUpstreamPatchCount": 0,
+  "excludedUpstreamPatches": [],
+  "fixedInitialLocalInputsQualified": true,
+  "hypotheticalCoverageIfAllSelectedRowsLaterQualify": 117,
+  "hypotheticalMissingRowsAfter": 149,
+  "legalClearance": false,
+  "limitsPerProfile": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "maximumOwnRetainedStorageBytesAcrossProfiles": 134217728,
+  "maximumPotentialAdditionalRowsOnlyAfterActualVerifiedCustody": 3,
+  "maximumProfiles": 2,
+  "maximumTotalCollectorTimeSecondsIfAllProfilesPass": 1200,
+  "maximumTotalRequestsIfAllPredecessorsPass": 3,
+  "newBatchRunnerOrScheduler": false,
+  "newRowsAfterPreparation": 0,
+  "originalOuterBaseline": {
+    "bytes": 4117,
+    "gitBlobID": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+    "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+  },
+  "outerKillGraceSeconds": 5,
+  "outerTerminationGraceSeconds": 10,
+  "priorFrozenSourceOrResultFilesChanged": false,
+  "productAcceptance": false,
+  "profilesInRootDecisionOrder": [
+    {
+      "aportsRevision": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "collectorSHA256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79",
+      "inputCount": 2,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-npm-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1",
+      "planSHA256": "3dacbc286df83fc8bcedca9df598bae9d8be9a6f7aa92257c4737be20937af1d",
+      "profile": "npm",
+      "recipeSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+      "specificationSHA256": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7"
+    },
+    {
+      "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "collectorSHA256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb",
+      "inputCount": 1,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-ff770f81-r1",
+      "planSHA256": "7d19858d2b561fc16a6216978e6c1cb9f0e4c83799f9c664ae914e34e2923602",
+      "profile": "py3-pip",
+      "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+      "specificationSHA256": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9"
+    }
+  ],
+  "proposedBatchFreeSpaceEnvelopeBytes": 201326592,
+  "rootAloneDispatchesEachOriginalOuter": true,
+  "schema": 1,
+  "securityClearance": false,
+  "serialOnly": true,
+  "sizesAreProposedCapsNotObservedDownloads": true,
+  "sourceAppendLoopEvaluated": false,
+  "sourcePreparationRequests": 0,
+  "status": "SOURCE_PREPARED_ACTUAL_NOT_RUN",
+  "stopAfterFirstNonAcceptingOrUnknownOutcome": true,
+  "testsExecuted": 0
+}
