@@ -1,0 +1,43 @@
+{
+  "atUTC": "2026-12-09T02:54:03.472436+00:00",
+  "status": "MEMBERSHIP_ONLY_NO_PACKET_REFRESH_REQUIRED_BY_THESE_FIVE_PATHS",
+  "sourceManifestSHA256": "db1a7ef04e5ef264f3fe3b19f8ff54c127c87cd4e497115ceacbfdded56b4338",
+  "authoredManifestSHA256": "4aa3bd0db1d9879dd7691641149734e7e3e3b8538367a032eafbff2b1de6b7d2",
+  "authoredFilesSHA256": "818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4",
+  "frozenCount": 837,
+  "authoredCount": 14,
+  "rows": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "inFrozen837": false,
+      "inAuthored14": false,
+      "candidateSHA256": "274faf160f86410a5c321eb5e26e32f849d84653671ea66698a52916b9aa280d"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift",
+      "inFrozen837": false,
+      "inAuthored14": false,
+      "candidateSHA256": "2aed590d62aec586c88f8e5e26f0b014c5d6369a183b9d1d2ea35b466fb08297"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "inFrozen837": false,
+      "inAuthored14": false,
+      "candidateSHA256": "a0fb2767562a41791a7583730b40abcaf99b3a39644fcabe5a7db7c153e5ce07"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "inFrozen837": false,
+      "inAuthored14": false,
+      "candidateSHA256": "e472b42c673565dea2b42e6ae97604100e1cd92624f8880eeb1b8b6fa8fb01ab"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift",
+      "inFrozen837": false,
+      "inAuthored14": false,
+      "candidateSHA256": "1f55096bcbf048a5741be3464c1887931ebbcc72c92f699f0059fa656fcea337"
+    }
+  ],
+  "readMethodNote": "First bounded metadata read stopped on a mistyped short expected authored-manifest literal before any write; this read takes the complete declared digest from the unchanged original PLAN4dc3 and independently checks actual bytes. No product, packet, test or native operation occurred.",
+  "limitations": "These five existing body/test paths introduce no package, target, resource or file membership change. Original A2UI004c+039c packet remains its own frozen source vector. No generation, native qualification or whole-current-tree equality is inferred."
+}

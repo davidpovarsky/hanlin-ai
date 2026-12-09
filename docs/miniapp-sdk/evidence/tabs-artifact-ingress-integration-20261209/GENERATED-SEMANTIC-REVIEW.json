@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "inventorySourceCount": 104,
+  "reachabilityCellCount": 100,
+  "onlyInventoryChanges": [
+    "sourceCommit",
+    "uncommittedSourcePaths"
+  ],
+  "onlyReachabilityChanges": [
+    "sourceCommit",
+    "uncommittedSourcePaths",
+    "sourceRefs.nativeShareIngress.sha256"
+  ],
+  "allOtherFieldsAndOrderingPreserved": true,
+  "markdownChange": "base commit text only",
+  "scopeLimit": "The104-source inventory and100-cell matrix do not qualify Tabs metadata or artifact-reader Swift execution. Their reviewed source and original Apple gates remain separate; no native test performed."
+}

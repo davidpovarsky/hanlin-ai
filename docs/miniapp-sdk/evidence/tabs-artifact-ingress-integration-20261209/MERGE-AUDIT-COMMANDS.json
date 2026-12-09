@@ -1,0 +1,509 @@
+[
+  {
+    "args": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "seconds": 0.003993482096120715,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "d447b91fb6ef4668996a29a6a5cc9e5b8934538c946097d8ec007a54c91b0830",
+    "stdoutPreview": "2b9beac4be47617b669bf09dc64eeb73db0f9a75\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "rev-parse",
+      "--abbrev-ref",
+      "HEAD"
+    ],
+    "exit": 0,
+    "seconds": 0.0034608941059559584,
+    "stdoutBytes": 47,
+    "stdoutSHA256": "215c1492a92c9d72f90e03335f4c630869170a9bb9cac5ccc66704c4e96c6d26",
+    "stdoutPreview": "hanlin/shortcuts-sdk-ingress-20261209-3be487f3\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "diff",
+      "--cached",
+      "--name-only"
+    ],
+    "exit": 0,
+    "seconds": 0.03865782497450709,
+    "stdoutBytes": 0,
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdoutPreview": "",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "status",
+      "--porcelain=v1"
+    ],
+    "exit": 0,
+    "seconds": 0.8555967940483242,
+    "stdoutBytes": 294,
+    "stdoutSHA256": "6b7f5968a350f4816dbcfad08ff6e31af9a9faa87b79848d599fe39d3ac28f65",
+    "stdoutPreview": " M docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source-run03/Scripts/SDK/native_artifacts.py\n M docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source/Scripts/SDK/native_artifacts.py\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "rev-parse",
+      "-q",
+      "--verify",
+      "MERGE_HEAD"
+    ],
+    "exit": 1,
+    "seconds": 0.003934091073460877,
+    "stdoutBytes": 0,
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdoutPreview": "",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "ls-files",
+      "-s",
+      "--",
+      "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source-run03/Scripts/SDK/native_artifacts.py"
+    ],
+    "exit": 0,
+    "seconds": 0.012337799998931587,
+    "stdoutBytes": 197,
+    "stdoutSHA256": "e1f78556191e8526783ee0451145e78fdbb9173db823fd85576e871fcd8bcf81",
+    "stdoutPreview": "100644 d1099f0799eecdc31f9d05053babab2db951c614 0\tdocs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source-run03/Scripts/SDK/native_artifacts.py\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "ls-files",
+      "-s",
+      "--",
+      "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source/Scripts/SDK/native_artifacts.py"
+    ],
+    "exit": 0,
+    "seconds": 0.012273027910850942,
+    "stdoutBytes": 191,
+    "stdoutSHA256": "99bdbdd2ffc839e5ae020f99b31d1d5fa272bce9517d3dbc54219bfa0519f93f",
+    "stdoutPreview": "100644 d1099f0799eecdc31f9d05053babab2db951c614 0\tdocs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source/Scripts/SDK/native_artifacts.py\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "show",
+      "--no-patch",
+      "--format=%P",
+      "1491e63ff1857c2e2fcb7db59208f72a35234390"
+    ],
+    "exit": 0,
+    "seconds": 0.04064966400619596,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "2b7cc3f3aa70b31eee78f97ebe3eef8df4f10e510a58748a1449a97b98203428",
+    "stdoutPreview": "ca1db73d3f93da56edf1f110700d39958755c902\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "rev-parse",
+      "1491e63ff1857c2e2fcb7db59208f72a35234390^{tree}"
+    ],
+    "exit": 0,
+    "seconds": 0.03013416798785329,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "4c354735f83837031192ae3eb0ff250b07c383f5c0598132fc228e3c06516ac3",
+    "stdoutPreview": "42d3f3b176aa4fce0836ff90fe40679456ba76b6\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "diff-tree",
+      "--no-commit-id",
+      "--name-status",
+      "-r",
+      "1491e63ff1857c2e2fcb7db59208f72a35234390"
+    ],
+    "exit": 0,
+    "seconds": 0.05735516198910773,
+    "stdoutBytes": 1690,
+    "stdoutSHA256": "4c53c1224b5996f4c3f92db42df7ab8da3b73638000fee60cbdd999386d0b16a",
+    "stdoutPreview": "A\tEvidence/PreparedArtifactInputKind-20261209/ADDED-TESTS.swift\nA\tEvidence/PreparedArtifactInputKind-20261209/CURRENT-READSET.json\nA\tEvidence/PreparedArtifactInputKind-20261209/MANIFEST.json\nA\tEvidence/PreparedArtifactInputKind-20261209/OWNERSHIP.json\nA\tEvidence/PreparedArtifactInputKind-20261209/PRODUCT.patch\nA\tEvidence/PreparedArtifactInputKind-20261209/PUBLICATION-NOTES.json\nA\tEvidence/PreparedArtifactInputKind-20261209/README.md\nA\tEvidence/PreparedArtifactInputKind-20261209/REVERSAL.json\nA\tEvidence/PreparedArtifactInputKind-20261209/SOURCE-CHECKS.json\nA\tEvidence/PreparedArtifactInputKind-20261209/TEST-STATUS.json\nA\tEvidence/PreparedArtifactInputKind-20261209/WORKTREE-SETUP.json\nA\tEvidence/PreparedArtifactInputKind-20261209/original/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift\nA\tEvidence/PreparedArtifactInputKind-20261209/original/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift\nA\tEvidence/PreparedArtifactInputKind-20261209/peer/INDEPENDENT-CHECKS.json\nA\tEvidence/PreparedArtifactInputKind-20261209/peer/MANIFEST.json\nA\tEvidence/PreparedArtifactInputKind-20261209/peer/REVIEW.json\nA\tEvidence/PreparedArtifactInputKind-20261209/source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift\nA\tEvidence/PreparedArtifactInputKind-20261209/source/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift\nM\tPack",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "show",
+      "1491e63ff1857c2e2fcb7db59208f72a35234390:Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift"
+    ],
+    "exit": 0,
+    "seconds": 0.03692605101969093,
+    "stdoutBytes": 71534,
+    "stdoutSHA256": "274faf160f86410a5c321eb5e26e32f849d84653671ea66698a52916b9aa280d",
+    "stdoutPreview": "import HanlinExtensionContracts\nimport CryptoKit\nimport Foundation\nimport HanlinPlatformContracts\nimport OSLog\n#if canImport(Darwin)\nimport Darwin\n#endif\n\npublic enum HanlinScriptExtensionStoreError: Error, Equatable, Sendable {\n    case appGroupUnavailable\n    case snapshotTooLarge\n    case invalidEnvelope\n    case integrityMismatch\n    case unsupportedSchema(UInt32)\n    case invalidArtifactReference\n    case artifactMissing\n    case artifactTooLarge\n    case storageBusy\n    case invalidCommit\n    case invalidPreparedRequestBudget\n    case invalidPreparedRequestAccounting\n    case preparedRequestBudgetExceeded\n}\n\nprivate final class HanlinWidgetDiagnosticBuffer: @unchecked Sendable {\n    static let shared = HanlinWidgetDiagnosticBuffer()\n    private let lock = NSLock()\n    private var latest: HanlinWidgetStorageDiagnostic?\n    private var history: [HanlinWidgetStorageDiagnostic] = []\n\n    func record(_ diagnostic: HanlinWidgetStorageDiagnostic) {\n        lock.lock()\n        defer { lock.unlock() }\n        latest = diagnostic\n        history.append(diagnostic)\n        if history.count > 64 {\n            history.removeFirst(history.count - 64)\n        }\n    }\n\n    func lastDiagnostic() -> HanlinWidgetStorageDiagnostic? {\n        lock.lock()\n        defer { lock.unlock() }\n        return latest\n    }\n\n    func recentDiagnostics() -> [HanlinWidgetStorageDiagnostic] {\n        lock.lock()\n        defer { lock.unlock() }\n        return history\n    }\n}\n\npublic struct HanlinScriptExt",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "show",
+      "1491e63ff1857c2e2fcb7db59208f72a35234390:Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift"
+    ],
+    "exit": 0,
+    "seconds": 0.03431956691201776,
+    "stdoutBytes": 28317,
+    "stdoutSHA256": "2aed590d62aec586c88f8e5e26f0b014c5d6369a183b9d1d2ea35b466fb08297",
+    "stdoutPreview": "import AppIntents\nimport CryptoKit\nimport Darwin\nimport Foundation\nimport HanlinPlatformContracts\nimport HanlinScriptContracts\n@testable import HanlinScriptExtensions\nimport Testing\n\n@Suite(\"Original prepared-request artifact admission budget\")\nstruct HanlinPreparedRequestStorageBudgetTests {\n    private typealias Fixture = HanlinSharedMiniAppRequestTests.Fixture\n\n    @Test func defaultsComeFromTheOriginalAppIntentAndCanonicalMapPolicies() throws {\n        let budget = try HanlinPreparedRequestStorageBudget.appIntent()\n        let policy = try HanlinScriptExecutionPolicy.standard(for: .appIntent)\n        #expect(budget.maximumStorageBytes == policy.maximumStorageBytes)\n        #expect(budget.maximumStorageBytes == 1_048_576)\n        #expect(budget.maximumArtifacts == HanlinValueLimits.canonical.maximumObjectMembers)\n        #expect(budget.maximumArtifacts == 4_096)\n    }\n\n    @Test(arguments: [\"negativeBytes\", \"negativeCount\", \"tooManyMembers\"])\n    func invalidHostBudgetsAreRejected(reason: String) {\n        let bytes: Int64 = reason == \"negativeBytes\" ? -1 : 1\n        let count = reason == \"negativeCount\" ? -1 :\n            (reason == \"tooManyMembers\" ? HanlinValueLimits.canonical.maximumObjectMembers + 1 : 1)\n        #expect(throws: HanlinScriptExtensionStoreError.invalidPreparedRequestBudget) {\n            try HanlinPreparedRequestStorageBudget(maximumStorageBytes: bytes, maximumArtifacts: count)\n        }\n    }\n\n    @Test func independentStoreInstancesKeepOneChargeAndRej",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "show",
+      "--no-patch",
+      "--format=%P",
+      "d78ad756534baa07a46c6b84e6f4c8f0922b96a2"
+    ],
+    "exit": 0,
+    "seconds": 0.045492377947084606,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "2b7cc3f3aa70b31eee78f97ebe3eef8df4f10e510a58748a1449a97b98203428",
+    "stdoutPreview": "ca1db73d3f93da56edf1f110700d39958755c902\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "rev-parse",
+      "d78ad756534baa07a46c6b84e6f4c8f0922b96a2^{tree}"
+    ],
+    "exit": 0,
+    "seconds": 0.030406014062464237,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "f6d424e637c3d0af5e2a170ab19ecc7766b95bbe9ac8ed5b8b19ca0d586958f5",
+    "stdoutPreview": "2b487f576c93d8a3634b648d91a27094f2756eb6\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "diff-tree",
+      "--no-commit-id",
+      "--name-status",
+      "-r",
+      "d78ad756534baa07a46c6b84e6f4c8f0922b96a2"
+    ],
+    "exit": 0,
+    "seconds": 0.047601431026123464,
+    "stdoutBytes": 3239,
+    "stdoutSHA256": "02f5395df25d207abc7cada101fce9655250c8f8322fef917795184e80103954",
+    "stdoutPreview": "A\tEvidence/PresentationTabsMetadata-20261209/FREEZE-READBACK.json\nA\tEvidence/PresentationTabsMetadata-20261209/INDEX.json\nA\tEvidence/PresentationTabsMetadata-20261209/Peer/GIT-BINDING.json\nA\tEvidence/PresentationTabsMetadata-20261209/Peer/INDEPENDENT-CHECKS.json\nA\tEvidence/PresentationTabsMetadata-20261209/Peer/MANIFEST.json\nA\tEvidence/PresentationTabsMetadata-20261209/Peer/READ-METHOD-NOTE.json\nA\tEvidence/PresentationTabsMetadata-20261209/Peer/READSET.json\nA\tEvidence/PresentationTabsMetadata-20261209/Peer/REVIEW.json\nA\tEvidence/PresentationTabsMetadata-20261209/Peer/TRANSFER.json\nA\tEvidence/PresentationTabsMetadata-20261209/Peer/VERIFY-SOURCE-READ.py\nA\tEvidence/PresentationTabsMetadata-20261209/README.md\nA\tEvidence/PresentationTabsMetadata-20261209/Readset/AUTHORITY.json\nA\tEvidence/PresentationTabsMetadata-20261209/Readset/FINDING.json\nA\tEvidence/PresentationTabsMetadata-20261209/Readset/MANIFEST.json\nA\tEvidence/PresentationTabsMetadata-20261209/Readset/README.md\nA\tEvidence/PresentationTabsMetadata-20261209/Readset/READSET.json\nA\tEvidence/PresentationTabsMetadata-20261209/Readset/REVIEW-METHOD-NOTE.json\nA\tEvidence/PresentationTabsMetadata-20261209/Readset/SOURCE-WITNESS.json\nA\tEvidence/PresentationTabsMetadata-20261209/Readset/TRANSFER.json\nA\tEvidence/PresentationTabsMetadata-20261209/Source/CHECK_SOURCE.py\nA\tEvidence/PresentationTabsMetadata-20261209/Source/DIFF-CHECK.json\nA\tEvidence/PresentationTabsMetadata-20261209/Source/EDIT-RECEIPT.json\nA\tEvidence/PresentationTabsMetad",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "show",
+      "d78ad756534baa07a46c6b84e6f4c8f0922b96a2:Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift"
+    ],
+    "exit": 0,
+    "seconds": 0.032582254032604396,
+    "stdoutBytes": 18912,
+    "stdoutSHA256": "a0fb2767562a41791a7583730b40abcaf99b3a39644fcabe5a7db7c153e5ce07",
+    "stdoutPreview": "import CryptoKit\nimport Foundation\nimport HanlinPlatformContracts\nimport HanlinPresentationKit\n\n/// An on-demand description of the original bundled renderer. This value does\n/// not register a catalog, change persisted profiles, validate wire programs,\n/// install an implementation or grant permission to execute an action.\npublic struct OpenUIComponentMetadata: Encodable, Hashable, Sendable {\n    public let schemaVersion: Int\n    public let catalog: PresentationReference\n    public let sourcePackages: [String: String]\n    public let resourceSHA256: [String: String]\n    public let definitions: [HanlinComponentDefinition]\n    /// These option nodes are rendered through their original parent controls,\n    /// not as standalone cards. Context only; the original protocol admits topology.\n    public let childOnlyComponentNames: [String]\n    /// A missing definition is explicit; a catalog name alone is not a claim\n    /// that its metadata or every renderer variant has been reviewed.\n    public let unavailableComponentNames: [String]\n\n    public func definition(named typeName: String) -> HanlinComponentDefinition? {\n        definitions.first { $0.mapping.typeName == typeName }\n    }\n}\n\n/// Only immutable bundled descriptions are cached. This is not a form or\n/// conversation store. Unknown catalog references cannot grow the cache.\nactor OpenUIComponentMetadataBundleCache {\n    static let shared = OpenUIComponentMetadataBundleCache()\n    private var requests: [PresentationReference:",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "show",
+      "d78ad756534baa07a46c6b84e6f4c8f0922b96a2:Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift"
+    ],
+    "exit": 0,
+    "seconds": 0.03510161000303924,
+    "stdoutBytes": 15237,
+    "stdoutSHA256": "e472b42c673565dea2b42e6ae97604100e1cd92624f8880eeb1b8b6fa8fb01ab",
+    "stdoutPreview": "import CryptoKit\nimport Foundation\nimport Testing\nimport HanlinPlatformContracts\nimport HanlinPresentationKit\n@testable import HanlinRichUI\n\nstruct OpenUIComponentMetadataTests {\n    @Test(arguments: [\"original\", \"torah\"])\n    func exactBundledProvenanceAndExistingMappings(_ key: String) async throws {\n        let catalog = try key == \"torah\" ? OpenUICatalogs.torah() : OpenUICatalogs.original()\n        let metadata = try await requiredMetadata(catalog.reference)\n        #expect(metadata.schemaVersion == 1)\n        #expect(metadata.catalog == catalog.reference)\n        let directory = try #require(OpenUICatalogs.resourceDirectory)\n        let manifestData = try Data(contentsOf: directory.appending(path: \"catalog-manifest.json\"))\n        let manifest = try #require(JSONSerialization.jsonObject(with: manifestData) as? [String: Any])\n        let nativeNames = Set(try #require(manifest[\"native\"] as? [String]))\n        #expect(metadata.sourcePackages == (manifest[\"packages\"] as? [String: String]))\n        #expect(metadata.sourcePackages[\"@openuidev/lang-core\"] == \"1.1.1\")\n        #expect(metadata.sourcePackages[\"@openuidev/react-ui\"] == \"0.18.9\")\n        #expect(Set(metadata.resourceSHA256.keys) == [\n            \"catalog-manifest.json\", key + \"-prompt.txt\", \"bridge.js\"\n        ])\n        for (resource, digest) in metadata.resourceSHA256 {\n            let bytes = try Data(contentsOf: directory.appending(path: resource))\n            #expect(digest == SHA256.hash(data: bytes).map { St",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "show",
+      "--no-patch",
+      "--format=%P",
+      "3b9e907ff60463ca4878d1db71e04170cb17735d"
+    ],
+    "exit": 0,
+    "seconds": 0.0383624549722299,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "d447b91fb6ef4668996a29a6a5cc9e5b8934538c946097d8ec007a54c91b0830",
+    "stdoutPreview": "2b9beac4be47617b669bf09dc64eeb73db0f9a75\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "rev-parse",
+      "3b9e907ff60463ca4878d1db71e04170cb17735d^{tree}"
+    ],
+    "exit": 0,
+    "seconds": 0.03068397892639041,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "7705fde8ab24b85adb87ea1c77a0c7862f7f319a908501d82ca55c83b60d0e84",
+    "stdoutPreview": "b7854847054f35d0355a43f588d523748155757e\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "diff-tree",
+      "--no-commit-id",
+      "--name-status",
+      "-r",
+      "3b9e907ff60463ca4878d1db71e04170cb17735d"
+    ],
+    "exit": 0,
+    "seconds": 0.04850021901074797,
+    "stdoutBytes": 1607,
+    "stdoutSHA256": "1bd8ab94ea0a28bbecf14819708924e378d4d277492e313a5252e2ca918cb1bf",
+    "stdoutPreview": "A\tEvidence/ShareIngressReaderInputKind-20261209/A2UI-INPUT-INTERSECTION.json\nA\tEvidence/ShareIngressReaderInputKind-20261209/MANIFEST.json\nA\tEvidence/ShareIngressReaderInputKind-20261209/OWNERSHIP.json\nA\tEvidence/ShareIngressReaderInputKind-20261209/PRODUCT.patch\nA\tEvidence/ShareIngressReaderInputKind-20261209/PUBLICATION-NOTES.json\nA\tEvidence/ShareIngressReaderInputKind-20261209/README.md\nA\tEvidence/ShareIngressReaderInputKind-20261209/REVERSAL.json\nA\tEvidence/ShareIngressReaderInputKind-20261209/SOURCE-SCOPE.json\nA\tEvidence/ShareIngressReaderInputKind-20261209/TEST-STATUS.json\nA\tEvidence/ShareIngressReaderInputKind-20261209/WORKTREE-SETUP.json\nA\tEvidence/ShareIngressReaderInputKind-20261209/original/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift\nA\tEvidence/ShareIngressReaderInputKind-20261209/peer/A2UI-COMPARISON.json\nA\tEvidence/ShareIngressReaderInputKind-20261209/peer/MANIFEST.json\nA\tEvidence/ShareIngressReaderInputKind-20261209/peer/REVIEW-METHOD.json\nA\tEvidence/ShareIngressReaderInputKind-20261209/peer/REVIEW.json\nA\tEvidence/ShareIngressReaderInputKind-20261209/peer/SOURCE-VERIFICATION.json\nA\tEvidence/ShareIngressReaderInputKind-20261209/peer/TRANSFER.json\nA\tEvidence/ShareIngressReaderInputKind-20261209/readset/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift\nA\tEvidence/ShareIngressReaderInputKind-20261209/source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMini",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "show",
+      "3b9e907ff60463ca4878d1db71e04170cb17735d:Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift"
+    ],
+    "exit": 0,
+    "seconds": 0.03309157502371818,
+    "stdoutBytes": 6490,
+    "stdoutSHA256": "1f55096bcbf048a5741be3464c1887931ebbcc72c92f699f0059fa656fcea337",
+    "stdoutPreview": "import CryptoKit\nimport Darwin\nimport Foundation\nimport HanlinPlatformContracts\nimport HanlinScriptStore\n\nextension HanlinSharedMiniAppRequest {\n    /// Classifies only the supplied immutable inbox batch. Ordinary sharing does\n    /// not initialize the execution store, and admission never queues an action.\n    public static func fromCommittedBatch(\n        _ batch: HanlinShareBatch,\n        inbox: HanlinShareInboxStore,\n        store: @autoclosure () throws -> HanlinScriptExtensionStore,\n        now: Date = .now,\n        limits: HanlinValueLimits = .canonical\n    ) throws -> Self? {\n        try Task.checkCancellation()\n        let retained = try inbox.batch(batch.id)\n        guard retained == batch else { throw HanlinShareInboxError.invalidBatch }\n\n        var selected: Data?\n        for item in retained.items {\n            try Task.checkCancellation()\n            let declaredRequest = item.name?.lowercased().hasSuffix(\".hanlin-share.json\") == true\n            let bytes: Data\n            switch item.content {\n            case .text:\n                guard let text = item.text else { throw HanlinShareInboxError.invalidBatch }\n                guard text.utf8.count <= limits.maximumPayloadBytes else {\n                    if hasLiteralMarker(in: text) {\n                        throw oversizedRequest(measured: text.utf8.count, limits: limits)\n                    }\n                    continue\n                }\n                bytes = Data(text.utf8)\n            case .file:\n       ",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "merge",
+      "--no-ff",
+      "--no-commit",
+      "1491e63ff1857c2e2fcb7db59208f72a35234390",
+      "d78ad756534baa07a46c6b84e6f4c8f0922b96a2",
+      "3b9e907ff60463ca4878d1db71e04170cb17735d"
+    ],
+    "exit": 0,
+    "seconds": 7.025698045035824,
+    "stdoutBytes": 198,
+    "stdoutSHA256": "4e9f6023225fdc36aa079af6798e0aab3e70e3638fe8041e29ee01f6ecaae28a",
+    "stdoutPreview": "Trying simple merge with 1491e63ff1857c2e2fcb7db59208f72a35234390\nTrying simple merge with d78ad756534baa07a46c6b84e6f4c8f0922b96a2\nTrying simple merge with 3b9e907ff60463ca4878d1db71e04170cb17735d\n",
+    "stderr": "Automatic merge went well; stopped before committing as requested\n"
+  },
+  {
+    "args": [
+      "git",
+      "diff",
+      "--cached",
+      "--name-only"
+    ],
+    "exit": 0,
+    "seconds": 0.04600131697952747,
+    "stdoutBytes": 6372,
+    "stdoutSHA256": "bb0464fc2f62646b70f6271e0230cc477ded518fb94f5f1f06688bcb50743cce",
+    "stdoutPreview": "Evidence/PreparedArtifactInputKind-20261209/ADDED-TESTS.swift\nEvidence/PreparedArtifactInputKind-20261209/CURRENT-READSET.json\nEvidence/PreparedArtifactInputKind-20261209/MANIFEST.json\nEvidence/PreparedArtifactInputKind-20261209/OWNERSHIP.json\nEvidence/PreparedArtifactInputKind-20261209/PRODUCT.patch\nEvidence/PreparedArtifactInputKind-20261209/PUBLICATION-NOTES.json\nEvidence/PreparedArtifactInputKind-20261209/README.md\nEvidence/PreparedArtifactInputKind-20261209/REVERSAL.json\nEvidence/PreparedArtifactInputKind-20261209/SOURCE-CHECKS.json\nEvidence/PreparedArtifactInputKind-20261209/TEST-STATUS.json\nEvidence/PreparedArtifactInputKind-20261209/WORKTREE-SETUP.json\nEvidence/PreparedArtifactInputKind-20261209/original/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift\nEvidence/PreparedArtifactInputKind-20261209/original/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift\nEvidence/PreparedArtifactInputKind-20261209/peer/INDEPENDENT-CHECKS.json\nEvidence/PreparedArtifactInputKind-20261209/peer/MANIFEST.json\nEvidence/PreparedArtifactInputKind-20261209/peer/REVIEW.json\nEvidence/PreparedArtifactInputKind-20261209/source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift\nEvidence/PreparedArtifactInputKind-20261209/source/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift\nEvidence/PresentationTabsMetadata-20261209",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "ls-files",
+      "-s",
+      "--",
+      "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source-run03/Scripts/SDK/native_artifacts.py"
+    ],
+    "exit": 0,
+    "seconds": 0.012671170989051461,
+    "stdoutBytes": 197,
+    "stdoutSHA256": "e1f78556191e8526783ee0451145e78fdbb9173db823fd85576e871fcd8bcf81",
+    "stdoutPreview": "100644 d1099f0799eecdc31f9d05053babab2db951c614 0\tdocs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source-run03/Scripts/SDK/native_artifacts.py\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "ls-files",
+      "-s",
+      "--",
+      "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source/Scripts/SDK/native_artifacts.py"
+    ],
+    "exit": 0,
+    "seconds": 0.012033450999297202,
+    "stdoutBytes": 191,
+    "stdoutSHA256": "99bdbdd2ffc839e5ae020f99b31d1d5fa272bce9517d3dbc54219bfa0519f93f",
+    "stdoutPreview": "100644 d1099f0799eecdc31f9d05053babab2db951c614 0\tdocs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source/Scripts/SDK/native_artifacts.py\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "/usr/local/bin/node",
+      "Scripts/Audit/audit-miniapp-sdk.mjs",
+      "--typescript-module",
+      "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+      "--write"
+    ],
+    "exit": 0,
+    "seconds": 1.6367955110035837,
+    "stdoutBytes": 81,
+    "stdoutSHA256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221",
+    "stdoutPreview": "Wrote source inventory: 104 sources, 223 local public exports; E2E not inferred.\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "/usr/local/bin/node",
+      "Scripts/Audit/audit-miniapp-sdk.mjs",
+      "--typescript-module",
+      "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.7024106110911816,
+    "stdoutBytes": 77,
+    "stdoutSHA256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b",
+    "stdoutPreview": "PASS: SDK source inventory matches 104 sources and 223 local public exports.\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "/usr/bin/python3",
+      "-B",
+      "Scripts/Audit/audit_miniapp_reachability.py"
+    ],
+    "exit": 0,
+    "seconds": 12.345242773997597,
+    "stdoutBytes": 146,
+    "stdoutSHA256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+    "stdoutPreview": "Wrote 100 canonical Host-runtime reachability cells plus separate original-library and local-presentation records; no physical/E2E pass inferred.\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "/usr/bin/python3",
+      "-B",
+      "Scripts/Audit/audit_miniapp_reachability.py",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 10.448744441033341,
+    "stdoutBytes": 73,
+    "stdoutSHA256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+    "stdoutPreview": "PASS: 100 unique source-backed reachability cells; no E2E pass inferred.\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "diff",
+      "--name-only"
+    ],
+    "exit": 0,
+    "seconds": 0.09395642497111112,
+    "stdoutBytes": 415,
+    "stdoutSHA256": "3b4b019d863aa9dfaafb0f26d3dbc758ff2fda662a37ce857ea95dd71147264c",
+    "stdoutPreview": "docs/miniapp-sdk/extension-reachability.json\ndocs/miniapp-sdk/extension-reachability.md\ndocs/miniapp-sdk/source-inventory.json\ndocs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source-run03/Scripts/SDK/native_artifacts.py\ndocs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source/Scripts/SDK/native_artifacts.py\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "ls-files",
+      "-s",
+      "--",
+      "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source-run03/Scripts/SDK/native_artifacts.py"
+    ],
+    "exit": 0,
+    "seconds": 0.01210270100273192,
+    "stdoutBytes": 197,
+    "stdoutSHA256": "e1f78556191e8526783ee0451145e78fdbb9173db823fd85576e871fcd8bcf81",
+    "stdoutPreview": "100644 d1099f0799eecdc31f9d05053babab2db951c614 0\tdocs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source-run03/Scripts/SDK/native_artifacts.py\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "ls-files",
+      "-s",
+      "--",
+      "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source/Scripts/SDK/native_artifacts.py"
+    ],
+    "exit": 0,
+    "seconds": 0.01221627602353692,
+    "stdoutBytes": 191,
+    "stdoutSHA256": "99bdbdd2ffc839e5ae020f99b31d1d5fa272bce9517d3dbc54219bfa0519f93f",
+    "stdoutPreview": "100644 d1099f0799eecdc31f9d05053babab2db951c614 0\tdocs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source/Scripts/SDK/native_artifacts.py\n",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "diff",
+      "--",
+      "docs/miniapp-sdk/source-inventory.json",
+      "docs/miniapp-sdk/extension-reachability.json",
+      "docs/miniapp-sdk/extension-reachability.md"
+    ],
+    "exit": 0,
+    "seconds": 0.07547589507885277,
+    "stdoutBytes": 3163,
+    "stdoutSHA256": "411babd461f12e59dcc5f21d505921fe7df65ddf4cd7322819e80e5ef0cf2d94",
+    "stdoutPreview": "diff --git a/docs/miniapp-sdk/extension-reachability.json b/docs/miniapp-sdk/extension-reachability.json\nindex bee400da5ed..0c4bae1a691 100644\n--- a/docs/miniapp-sdk/extension-reachability.json\n+++ b/docs/miniapp-sdk/extension-reachability.json\n@@ -1,8 +1,10 @@\n {\n   \"schemaVersion\": 1,\n-  \"sourceCommit\": \"ca1db73d3f93da56edf1f110700d39958755c902\",\n+  \"sourceCommit\": \"2b9beac4be47617b669bf09dc64eeb73db0f9a75\",\n   \"snapshotIdentity\": \"Base commit plus exact current hashes; uncommitted audit sources are listed separately\",\n-  \"uncommittedSourcePaths\": [],\n+  \"uncommittedSourcePaths\": [\n+    \"Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift\"\n+  ],\n   \"status\": \"IN_PROGRESS_SOURCE_AUDIT\",\n   \"sdkAuthority\": \"source-inventory.json\",\n   \"sdkSources\": [\n@@ -1155,7 +1157,7 @@\n       \"file\": \"Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift\",\n       \"line\": 10,\n       \"anchor\": \"public static func fromCommittedBatch(\",\n-      \"sha256\": \"1209d81002f10e4b4f0c143b6b9372de94a475f7f4b87d156a995115f2c7666b\"\n+      \"sha256\": \"1f55096bcbf048a5741be3464c1887931ebbcc72c92f699f0059fa656fcea337\"\n     },\n     \"nativeShareAdapter\": {\n       \"file\": \"Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift\",\ndiff --git a/docs/miniapp-sdk/extension-reachability.md b/docs/miniapp-sdk/extension-reachability.md\nindex 855eba88faf..1d6aa0c0466 100644\n--- a/docs/miniapp-sdk/extension-rea",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift"
+    ],
+    "exit": 0,
+    "seconds": 0.0587092210771516,
+    "stdoutBytes": 0,
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdoutPreview": "",
+    "stderr": ""
+  },
+  {
+    "args": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit": 2,
+    "seconds": 0.059056719997897744,
+    "stdoutBytes": 927,
+    "stdoutSHA256": "1e626d5dba7ddde7d2d51c19f4247077ecbd1ea93885824dcf80e03ba9cd820f",
+    "stdoutPreview": "Evidence/PreparedArtifactInputKind-20261209/ADDED-TESTS.swift:54: new blank line at EOF.\nEvidence/PreparedArtifactInputKind-20261209/PRODUCT.patch:21: trailing whitespace.\n+ \nEvidence/PresentationTabsMetadata-20261209/Readset/AUTHORITY.json:134: new blank line at EOF.\nEvidence/PresentationTabsMetadata-20261209/Readset/FINDING.json:146: new blank line at EOF.\nEvidence/PresentationTabsMetadata-20261209/Readset/README.md:20: new blank line at EOF.\nEvidence/PresentationTabsMetadata-20261209/Readset/READSET.json:261: new blank line at EOF.\nEvidence/PresentationTabsMetadata-20261209/Readset/REVIEW-METHOD-NOTE.json:120: new blank line at EOF.\nEvidence/PresentationTabsMetadata-20261209/Readset/SOURCE-WITNESS.json:842: new blank line at EOF.\nEvidence/PresentationTabsMetadata-20261209/Source/PRODUCT.patch:16: trailing whitespace.\n+ \nEvidence/PresentationTabsMetadata-20261209/Source/PRODUCT.patch:47: trailing whitespace.\n+ \n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,131 @@
+{
+  "sourceCommit": "aedc53d8d4039b77a19c000824d41c51b3c5785a",
+  "proofScope": "Copied original combined integration receipts; no further product execution",
+  "files": [
+    {
+      "path": "ROOT-SOURCE-REVIEW.json",
+      "bytes": 1788,
+      "sha256": "9c2cafa56b000b09b9d676ddfb3dcef2231131256a1f77467fe0bede0a703eb2"
+    },
+    {
+      "path": "PRE-MERGE.json",
+      "bytes": 12213,
+      "sha256": "c0d787fd571037483c55a96403e2d456fe00ae54e75d54188903db753fabf5fb"
+    },
+    {
+      "path": "AUDITS.json",
+      "bytes": 2776,
+      "sha256": "a4d5989e8dd466f6f7d16b24e0f1cee5035f47b504417a5a5ae7f2d19ea6cfce"
+    },
+    {
+      "path": "GENERATED-DELTA.patch",
+      "bytes": 3163,
+      "sha256": "411babd461f12e59dcc5f21d505921fe7df65ddf4cd7322819e80e5ef0cf2d94"
+    },
+    {
+      "path": "GENERATED-SEMANTIC-REVIEW.json",
+      "bytes": 605,
+      "sha256": "1d0793834b95569bf76ac5a301ec71d0539487cbc820a3f34fdff5a2fc25f7a5"
+    },
+    {
+      "path": "CI-MAPPING-DELTA.json",
+      "bytes": 6851,
+      "sha256": "431dbc3825c1a77fb6d7f4baabfeac64c49109a97699ae35db4df74b40a2821d"
+    },
+    {
+      "path": "CI-MAPPING-GUARDS.json",
+      "bytes": 37008,
+      "sha256": "f41738d40fc5548784a18524f1d5475a6fe56f2b6b83c649508019aa8ed62430"
+    },
+    {
+      "path": "COMMIT.json",
+      "bytes": 7678,
+      "sha256": "5f7eed5ad328475d496272fc56f747b1f69b8804725daafdffe686e9cea5aadb"
+    },
+    {
+      "path": "CI-RESULT.json",
+      "bytes": 3629,
+      "sha256": "cbcffb709c406edc83daf7f00f224f70c43353f8f237a062ae58aba50ccb54c8"
+    },
+    {
+      "path": "CI-PLAN.json",
+      "bytes": 97565,
+      "sha256": "e605c72af73b54c1b042f422f3f32b041f18e86168d2664ba3355dea58523ce7"
+    },
+    {
+      "path": "ci.stdout",
+      "bytes": 12129,
+      "sha256": "ab5de05f86d4589ac0cee7f20c7af7d3fa88f7effa72ca01d38a01a76238e15d"
+    },
+    {
+      "path": "ci.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "FULL-RAW-DIFF-CHECK.txt",
+      "bytes": 927,
+      "sha256": "1e626d5dba7ddde7d2d51c19f4247077ecbd1ea93885824dcf80e03ba9cd820f"
+    },
+    {
+      "path": "A2UI-INPUT-MEMBERSHIP.json",
+      "bytes": 2397,
+      "sha256": "5bc10d0c1e59df98af69cb729291bdfc506c68e39577e0ede5486000d21bb523"
+    },
+    {
+      "path": "MERGE-AUDIT-COMMANDS.json",
+      "bytes": 32775,
+      "sha256": "ff60a25b064533cd945e820ce83a4be8d0c11d0e08876673221c4d879febaae2"
+    },
+    {
+      "path": "COMMIT-CI-COMMANDS.json",
+      "bytes": 36168,
+      "sha256": "f5a8eebbec19c978d3f431c78bfd0d526ab47d29fecd11ff18972b738c643dfe"
+    },
+    {
+      "path": "audit1.stdout",
+      "bytes": 81,
+      "sha256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221"
+    },
+    {
+      "path": "audit1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit2.stdout",
+      "bytes": 77,
+      "sha256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b"
+    },
+    {
+      "path": "audit2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit3.stdout",
+      "bytes": 146,
+      "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79"
+    },
+    {
+      "path": "audit3.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit4.stdout",
+      "bytes": 73,
+      "sha256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b"
+    },
+    {
+      "path": "audit4.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4986,
+      "sha256": "758bfb67e33db3f7284c02891ebebf0fd209e1fdd6b624afdcc8775f60cc8653"
+    }
+  ]
+}
