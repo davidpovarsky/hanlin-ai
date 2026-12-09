@@ -1,0 +1,83 @@
+{
+  "files": [
+    {
+      "path": "readset/Original/Scripts/CI/affected-validation-map.json",
+      "bytes": 191690,
+      "sha256": "617f3019afc98ddf32c8c65f4cfb3d0bdc6d8b8e8fd5e7148e5c14789abb5133",
+      "mode": 420,
+      "originPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/Original/Scripts/CI/affected-validation-map.json"
+    },
+    {
+      "path": "readset/Candidate/Scripts/CI/affected-validation-map.json",
+      "bytes": 192084,
+      "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+      "mode": 420,
+      "originPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/candidate-source01/Scripts/CI/affected-validation-map.json"
+    },
+    {
+      "path": "readset/Original/Scripts/CI/plan_affected_validation.py",
+      "bytes": 84434,
+      "sha256": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+      "mode": 420,
+      "originPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/Original/Scripts/CI/plan_affected_validation.py"
+    },
+    {
+      "path": "readset/Candidate/Scripts/CI/plan_affected_validation.py",
+      "bytes": 86963,
+      "sha256": "7df3dceeed65bb0fef4b70d4072dc9fcc0cdd33e275a0f740fe03d065181ca37",
+      "mode": 420,
+      "originPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/candidate-source01/Scripts/CI/plan_affected_validation.py"
+    },
+    {
+      "path": "readset/Original/Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 98158,
+      "sha256": "4a726034b9735d7017e4e3af00c2b36c06e29144aae06df52a461b8a5335f55d",
+      "mode": 420,
+      "originPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/Original/Scripts/CI/Tests/test_affected_validation.py"
+    },
+    {
+      "path": "readset/Candidate/Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 106256,
+      "sha256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+      "mode": 420,
+      "originPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/candidate-source01/Scripts/CI/Tests/test_affected_validation.py"
+    },
+    {
+      "path": "readset/CANDIDATE-PRODUCT.patch",
+      "bytes": 15605,
+      "sha256": "c4f1ea28e956de237efe852a74eddc1a247758baf12a4f65ab27790cd5c9b1d0",
+      "mode": 420,
+      "originPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/CANDIDATE-PRODUCT.patch"
+    },
+    {
+      "path": "readset/TEST-PLAN.json",
+      "bytes": 5551,
+      "sha256": "6a297c1916d5f482c9dc4c115957ec1766531d6869cb32ef920d2d0feada3baf",
+      "mode": 420,
+      "originPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/TEST-PLAN.json"
+    },
+    {
+      "path": "readset/REVERSE-OPERATIONS.json",
+      "bytes": 14996,
+      "sha256": "a1d7e9799eb8b05a9733952289d55054b1e318005d542d57a5fadc0b3b5ab8fa",
+      "mode": 420,
+      "originPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/REVERSE-OPERATIONS.json"
+    },
+    {
+      "path": "readset/SOURCE-CHECKS01.json",
+      "bytes": 2585,
+      "sha256": "8890fc1b3a45b902c081ae4eeb7a121c5cb6d0fcfaf4984667a6701a155fe357",
+      "mode": 420,
+      "originPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/SOURCE-CHECKS01.json"
+    },
+    {
+      "path": "readset/f43/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "bytes": 228739,
+      "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+      "mode": 420,
+      "originGit": "f43a5753216da626774ee2b2d0b0b00b4d0852c0:.github/workflows/build-ios26-unsigned-ipa.yml"
+    }
+  ],
+  "allBytesAndModesExact": true,
+  "fixedSourceCommit": "f43a5753216da626774ee2b2d0b0b00b4d0852c0"
+}

@@ -1,0 +1,162 @@
+{
+  "schema": "INDEPENDENT_SOURCE_PEER_REVIEW_1",
+  "reviewer": "/root/presentation_sdk",
+  "owner": "/root/shortcuts_source",
+  "status": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "baseCommit": "f43a5753216da626774ee2b2d0b0b00b4d0852c0",
+  "authorRoot": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01",
+  "authorManifest": {
+    "file": "SOURCE-MANIFEST01.json",
+    "sha256": "fcda6d2472c0b893500264a0d62e1d82b422ffcd60c627b1c76ea14e21df738d",
+    "payloadCount": 32,
+    "payloadBytes": 1355745
+  },
+  "productPatch": {
+    "file": "CANDIDATE-PRODUCT.patch",
+    "bytes": 15605,
+    "sha256": "c4f1ea28e956de237efe852a74eddc1a247758baf12a4f65ab27790cd5c9b1d0"
+  },
+  "scope": [
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "candidateSHA256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+      "bytes": 192084
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "candidateSHA256": "7df3dceeed65bb0fef4b70d4072dc9fcc0cdd33e275a0f740fe03d065181ca37",
+      "bytes": 86963
+    },
+    {
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "candidateSHA256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+      "bytes": 106256
+    }
+  ],
+  "independentChecks": {
+    "receipt": "INDEPENDENT-SOURCE-CHECKS.json",
+    "sha256": "71e03ff96399a878568737b33df2f6bb941313fb7cac2b92e0be7063f621c641",
+    "authorCohortReceipt": "AUTHOR-COHORT-VERIFICATION.json",
+    "authorCohortSHA256": "63e4ba66ab1b51f4c7f9df7afb62c8cd1f178d835f090869680fe09d75beab87",
+    "literalReverseGroups": 14,
+    "fixedGitOriginalBlobs": 3,
+    "completePatchReconstructed": true,
+    "originalTestMethods": 116,
+    "originalHelpers": 5,
+    "originalTestFunctionTextAndASTPreserved": true,
+    "newTestMethods": 9,
+    "newAuthoredScenarios": 14,
+    "originalMapExactAfterRemovingOnlyNewField": true,
+    "originalComponents": 118,
+    "originalValidationGroups": 25,
+    "originalNoImpactPatterns": 1246,
+    "changedPlannerFunctions": [
+      "ValidationPlan.__init__",
+      "ValidationPlan.get_required_build_type",
+      "ValidationPlan.to_dict",
+      "ValidationPlan.render_markdown_summary",
+      "plan_affected_validation"
+    ],
+    "otherPlannerFunctionTextAndASTPreserved": true,
+    "candidateOrOriginalCodeImported": false,
+    "candidateOrOriginalCodeInvoked": false
+  },
+  "semanticReview": {
+    "exactDedicatedInputs": [
+      "docs/a2ui/MediaReplayUI/App.swift",
+      "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "docs/a2ui/prepare_media_replay_ui.py",
+      "docs/a2ui/run_media_replay_ui.sh"
+    ],
+    "requirement": {
+      "job": "a2ui-media-replay-ui",
+      "target_validation_group": "a2ui_media_replay_ui",
+      "executionStatus": "NOT_RUN"
+    },
+    "classification": "The exact sorted and deduplicated dedicated-path intersection is computed before original unmapped-path failure. Only those matched paths leave no_impact_files and unmapped_files. Unknown paths still reach the original failure before overrides or selectors; full validation does not waive it.",
+    "returnPaths": "The new requirement list is carried through both the exact-selector early return and the normal/full-validation return. Existing automatic groups, tests, cost calculation and execution booleans remain separate.",
+    "outputs": "The field is additive in JSON and Markdown. write_github_output and main remain byte/AST unchanged and emit only the existing step_outputs. No manual requirement is converted into an automatic step output, execution, success, or reused-pass claim.",
+    "manualOnlySummary": "The manual-only build type and Markdown no longer state docs-only/no validation required. The manual section explicitly reports NOT_RUN, names the existing job and selector, lists only changed dedicated inputs, and distinguishes automatic cost estimates from the manual obligation.",
+    "preservedRouting": "Prose, evidence, unlisted dedicated siblings, shared dependencies and package changes retain existing routing. The rule makes no transitive fixture coverage claim.",
+    "workflow": {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+      "fixedGitJoined": true,
+      "unchanged": true,
+      "manualJobGate": "workflow_dispatch AND target_validation_group == a2ui_media_replay_ui AND NOT testflight_upload",
+      "existingInvocation": "bash docs/a2ui/run_media_replay_ui.sh",
+      "unchangedLimits": "Existing xcode-27 runner, timeout-minutes 35, exact_test_selector environment and original evidence upload are unchanged.",
+      "planningBoundary": "The existing planning job excludes the dedicated selector. The candidate reports a manual obligation; it does not change that gate or provide native execution.",
+      "existingPlanArtifact": "ci-validation-plan.json remains an existing uploaded plan artifact; the existing planner summary includes the new manual section."
+    },
+    "performanceConsumer": {
+      "path": "Scripts/CI/generate_performance_report.py",
+      "sha256": "26d4fadecb5afee8e86c8fbaf1c7581639001433f6b48e9d29fab24b16bde598",
+      "bytes": 22940,
+      "fixedGitJoined": true,
+      "fullSourceRead": true,
+      "compatibility": "generate_report loads plan JSON and reads named fields with .get. It neither rejects extra keys nor dispatches manual requirements. It carries required_build_type into its report; the new detailed manual list remains in the validation plan and its Markdown summary.",
+      "limitation": "No claim that the performance report forwards the new detailed manual list, or that unobserved external consumers have been validated."
+    }
+  },
+  "authoredTestReview": {
+    "original116MethodsAnd5HelpersUnchanged": true,
+    "methods": [
+      "AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job",
+      "AffectedValidationPlannerTests.test_media_replay_manual_report_combines_only_changed_dedicated_files",
+      "AffectedValidationPlannerTests.test_media_replay_manual_report_preserves_automatic_execution_outputs",
+      "AffectedValidationPlannerTests.test_media_replay_manual_requirement_preserves_mixed_app_routing",
+      "AffectedValidationPlannerTests.test_media_replay_manual_requirement_remains_not_run_under_full_validation",
+      "AffectedValidationPlannerTests.test_media_replay_manual_requirement_survives_exact_app_selection",
+      "AffectedValidationPlannerTests.test_media_replay_manual_rule_does_not_claim_shared_dependency_coverage",
+      "AffectedValidationPlannerTests.test_media_replay_manual_rule_keeps_prose_evidence_and_unlisted_siblings_no_impact",
+      "AffectedValidationPlannerTests.test_media_replay_manual_rule_preserves_unmapped_path_failure"
+    ],
+    "meaningfulCoverage": [
+      "Each of the four exact paths is reported as the existing manual job/selector with NOT_RUN.",
+      "Changed dedicated paths are combined, sorted and deduplicated.",
+      "Manual-only reporting preserves automatic step outputs and selects no automatic test.",
+      "A mixed app change preserves real automatic app routing and outputs.",
+      "Full validation preserves automatic groups while retaining the separate NOT_RUN manual obligation.",
+      "The exact app selector early return retains the manual obligation.",
+      "Shared helper/package paths retain original routing without inferred native fixture coverage.",
+      "Prose, evidence and unlisted siblings retain original no-impact classification.",
+      "Unknown paths still fail both ordinary and full validation."
+    ],
+    "harness": "The original test module imports the actual planner and loads the actual mapping in setUpClass. New tests call the same plan_affected_validation path; they do not replace changed classification logic.",
+    "executionBoundary": "This reviewer performed no test or planner execution. Source and Root have separately reported the one baseline9 natural assertion failure result; that later actual cohort is not part of this source peer and has not been reviewed here.",
+    "sourceSnapshot": "Author SOURCE-MANIFEST01 and SOURCE-CONTRACT actualTestsRun=0 describe their frozen pre-execution snapshot, not the later global run count.",
+    "currentRunPlan": "FULL-MODULE-CLOSURE-PLAN.json c36f61a95310fbe1135ecc2cabb92d9a435b05616b6dfda455dcfec885973e71 supersedes historical candidate-nine selection with one candidate full125, conditional on Root's authorization. This peer supplies only the requested nonblocking source verdict.",
+    "portablePassClaim": false,
+    "githubWorkflowRun": "NOT_RUN_BY_REVIEWER",
+    "nativeFixtureMethods": "NOT_RUN_BY_THIS_REVIEW"
+  },
+  "limits": {
+    "sourceOnly": true,
+    "macCalls": 0,
+    "tests": 0,
+    "plannerRuns": 0,
+    "workflows": 0,
+    "authorWorktreeWrites": 0,
+    "authorIndexWrites": 0,
+    "noRuntimeNativeAcceptance": true,
+    "noNewAutomaticCoverage": true,
+    "currentLiveWorktree": "Not asserted equal to the frozen full candidate: the author intentionally retained baseline map/planner while executing the baseline. Fixed Git originals and immutable candidate blobs are the peer identities.",
+    "consumerBoundary": "Bounded fixed-f43 Scripts/CI and original workflow readset; no external-consumer or future combined-head claim.",
+    "testDriver": "Driver/plan are hash-bound author payloads; Root separately owns driver/lifecycle execution acceptance. This review did not execute or qualify the driver."
+  },
+  "findings": [],
+  "resolvedReviewQuestions": [
+    "Dedicated manual selector is a workflow-level route already excluded from the ordinary planner job. This cut does not add it as a generic automatic group.",
+    "Additional plan JSON field is accepted by the existing performance report's named-field reads; detailed reporting remains available in the plan artifact and planner summary."
+  ],
+  "reviewerDiagnostics": "REVIEWER-DIAGNOSTICS.json",
+  "resourceScope": {
+    "incrementalDiskCap": 16777216,
+    "addressSpaceCap": 134217728,
+    "hostDiskFloor": 5368709120,
+    "hostMemoryFloor": 1073741824,
+    "notice": "msg-ee7a38a9432d44818fd6f00d3d4de9d9"
+  },
+  "atUTC": "2026-12-09T19:43:11.588381+00:00"
+}

@@ -1,0 +1,132 @@
+test_media_replay_dedicated_paths_require_the_existing_manual_job (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job) ... 
+  test_media_replay_dedicated_paths_require_the_existing_manual_job (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job) (path='docs/a2ui/MediaReplayUI/App.swift') ... FAIL
+  test_media_replay_dedicated_paths_require_the_existing_manual_job (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job) (path='docs/a2ui/MediaReplayUI/MediaReplayUITests.swift') ... FAIL
+  test_media_replay_dedicated_paths_require_the_existing_manual_job (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job) (path='docs/a2ui/prepare_media_replay_ui.py') ... FAIL
+  test_media_replay_dedicated_paths_require_the_existing_manual_job (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job) (path='docs/a2ui/run_media_replay_ui.sh') ... FAIL
+test_media_replay_manual_report_combines_only_changed_dedicated_files (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_report_combines_only_changed_dedicated_files) ... FAIL
+test_media_replay_manual_report_preserves_automatic_execution_outputs (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_report_preserves_automatic_execution_outputs) ... FAIL
+test_media_replay_manual_requirement_preserves_mixed_app_routing (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_preserves_mixed_app_routing) ... FAIL
+test_media_replay_manual_rule_keeps_prose_evidence_and_unlisted_siblings_no_impact (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_rule_keeps_prose_evidence_and_unlisted_siblings_no_impact) ... ok
+test_media_replay_manual_rule_preserves_unmapped_path_failure (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_rule_preserves_unmapped_path_failure) ... ok
+test_media_replay_manual_rule_does_not_claim_shared_dependency_coverage (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_rule_does_not_claim_shared_dependency_coverage) ... ok
+test_media_replay_manual_requirement_remains_not_run_under_full_validation (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_remains_not_run_under_full_validation) ... FAIL
+test_media_replay_manual_requirement_survives_exact_app_selection (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_survives_exact_app_selection) ... FAIL
+
+======================================================================
+FAIL: test_media_replay_dedicated_paths_require_the_existing_manual_job (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job) (path='docs/a2ui/MediaReplayUI/App.swift')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-media-replay-manual-validation-3be487f3/Scripts/CI/Tests/test_affected_validation.py", line 1375, in test_media_replay_dedicated_paths_require_the_existing_manual_job
+    self.assertNotIn(path, plan.no_impact_files)
+AssertionError: 'docs/a2ui/MediaReplayUI/App.swift' unexpectedly found in ['docs/a2ui/MediaReplayUI/App.swift']
+
+======================================================================
+FAIL: test_media_replay_dedicated_paths_require_the_existing_manual_job (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job) (path='docs/a2ui/MediaReplayUI/MediaReplayUITests.swift')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-media-replay-manual-validation-3be487f3/Scripts/CI/Tests/test_affected_validation.py", line 1375, in test_media_replay_dedicated_paths_require_the_existing_manual_job
+    self.assertNotIn(path, plan.no_impact_files)
+AssertionError: 'docs/a2ui/MediaReplayUI/MediaReplayUITests.swift' unexpectedly found in ['docs/a2ui/MediaReplayUI/MediaReplayUITests.swift']
+
+======================================================================
+FAIL: test_media_replay_dedicated_paths_require_the_existing_manual_job (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job) (path='docs/a2ui/prepare_media_replay_ui.py')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-media-replay-manual-validation-3be487f3/Scripts/CI/Tests/test_affected_validation.py", line 1375, in test_media_replay_dedicated_paths_require_the_existing_manual_job
+    self.assertNotIn(path, plan.no_impact_files)
+AssertionError: 'docs/a2ui/prepare_media_replay_ui.py' unexpectedly found in ['docs/a2ui/prepare_media_replay_ui.py']
+
+======================================================================
+FAIL: test_media_replay_dedicated_paths_require_the_existing_manual_job (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job) (path='docs/a2ui/run_media_replay_ui.sh')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-media-replay-manual-validation-3be487f3/Scripts/CI/Tests/test_affected_validation.py", line 1375, in test_media_replay_dedicated_paths_require_the_existing_manual_job
+    self.assertNotIn(path, plan.no_impact_files)
+AssertionError: 'docs/a2ui/run_media_replay_ui.sh' unexpectedly found in ['docs/a2ui/run_media_replay_ui.sh']
+
+======================================================================
+FAIL: test_media_replay_manual_report_combines_only_changed_dedicated_files (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_report_combines_only_changed_dedicated_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-media-replay-manual-validation-3be487f3/Scripts/CI/Tests/test_affected_validation.py", line 1394, in test_media_replay_manual_report_combines_only_changed_dedicated_files
+    self.assertEqual(
+AssertionError: Lists differ: [] != [{'job': 'a2ui-media-replay-ui', 'target_v[212 chars]UN'}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'job': 'a2ui-media-replay-ui', 'target_validation_group': 'a2ui_media_replay_ui', 'affected_files': ['docs/a2ui/MediaReplayUI/App.swift', 'docs/a2ui/MediaReplayUI/MediaReplayUITests.swift', 'docs/a2ui/run_media_replay_ui.sh'], 'executionStatus': 'NOT_RUN'}
+
+- []
++ [{'affected_files': ['docs/a2ui/MediaReplayUI/App.swift',
++                      'docs/a2ui/MediaReplayUI/MediaReplayUITests.swift',
++                      'docs/a2ui/run_media_replay_ui.sh'],
++   'executionStatus': 'NOT_RUN',
++   'job': 'a2ui-media-replay-ui',
++   'target_validation_group': 'a2ui_media_replay_ui'}]
+
+======================================================================
+FAIL: test_media_replay_manual_report_preserves_automatic_execution_outputs (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_report_preserves_automatic_execution_outputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-media-replay-manual-validation-3be487f3/Scripts/CI/Tests/test_affected_validation.py", line 1415, in test_media_replay_manual_report_preserves_automatic_execution_outputs
+    self.assertIn("Manual native validation", plan.get_required_build_type())
+AssertionError: 'Manual native validation' not found in 'None (Documentation / Non-Runtime Change)'
+
+======================================================================
+FAIL: test_media_replay_manual_requirement_preserves_mixed_app_routing (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_preserves_mixed_app_routing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-media-replay-manual-validation-3be487f3/Scripts/CI/Tests/test_affected_validation.py", line 1437, in test_media_replay_manual_requirement_preserves_mixed_app_routing
+    self.assertEqual(
+AssertionError: Lists differ: [] != [{'job': 'a2ui-media-replay-ui', 'target_v[127 chars]UN'}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'job': 'a2ui-media-replay-ui', 'target_validation_group': 'a2ui_media_replay_ui', 'affected_files': ['docs/a2ui/prepare_media_replay_ui.py'], 'executionStatus': 'NOT_RUN'}
+
+- []
++ [{'affected_files': ['docs/a2ui/prepare_media_replay_ui.py'],
++   'executionStatus': 'NOT_RUN',
++   'job': 'a2ui-media-replay-ui',
++   'target_validation_group': 'a2ui_media_replay_ui'}]
+
+======================================================================
+FAIL: test_media_replay_manual_requirement_remains_not_run_under_full_validation (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_remains_not_run_under_full_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-media-replay-manual-validation-3be487f3/Scripts/CI/Tests/test_affected_validation.py", line 1499, in test_media_replay_manual_requirement_remains_not_run_under_full_validation
+    self.assertEqual(
+AssertionError: Lists differ: [] != [{'job': 'a2ui-media-replay-ui', 'target_v[139 chars]UN'}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'job': 'a2ui-media-replay-ui', 'target_validation_group': 'a2ui_media_replay_ui', 'affected_files': ['docs/a2ui/MediaReplayUI/MediaReplayUITests.swift'], 'executionStatus': 'NOT_RUN'}
+
+- []
++ [{'affected_files': ['docs/a2ui/MediaReplayUI/MediaReplayUITests.swift'],
++   'executionStatus': 'NOT_RUN',
++   'job': 'a2ui-media-replay-ui',
++   'target_validation_group': 'a2ui_media_replay_ui'}]
+
+======================================================================
+FAIL: test_media_replay_manual_requirement_survives_exact_app_selection (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_survives_exact_app_selection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-media-replay-manual-validation-3be487f3/Scripts/CI/Tests/test_affected_validation.py", line 1517, in test_media_replay_manual_requirement_survives_exact_app_selection
+    self.assertEqual(
+AssertionError: Lists differ: [] != [{'job': 'a2ui-media-replay-ui', 'target_v[124 chars]UN'}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'job': 'a2ui-media-replay-ui', 'target_validation_group': 'a2ui_media_replay_ui', 'affected_files': ['docs/a2ui/MediaReplayUI/App.swift'], 'executionStatus': 'NOT_RUN'}
+
+- []
++ [{'affected_files': ['docs/a2ui/MediaReplayUI/App.swift'],
++   'executionStatus': 'NOT_RUN',
++   'job': 'a2ui-media-replay-ui',
++   'target_validation_group': 'a2ui_media_replay_ui'}]
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.046s
+
+FAILED (failures=9)

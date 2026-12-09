@@ -1,0 +1,5 @@
+{
+  "ok": false,
+  "returncode": 1,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_de8ef761a13e4d24a91b9ee97902b4b2/script.py\", line 48, in <module>\n    assert git(['-C',str(W),'status','--porcelain=v1','-z'])==b''\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+}

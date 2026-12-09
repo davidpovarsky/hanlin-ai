@@ -1,0 +1,13 @@
+{
+  "format": "Original script_run transfer to background; same run, not a restart.",
+  "response": {
+    "ok": true,
+    "job_id": "job_40077b815962",
+    "status": "running",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "message": "This script_run was still running after 45 seconds so it continues in the background as job_40077b815962. It was not restarted: the same run is still going on the host, so do not run it again. When you next need its result, or when the user asks, call notifications_check, then notifications_get(job_id=\"job_40077b815962\"). Checking is event-driven: never poll in a loop.",
+    "poll_hint": "notifications_check",
+    "moved_to_background": true
+  }
+}

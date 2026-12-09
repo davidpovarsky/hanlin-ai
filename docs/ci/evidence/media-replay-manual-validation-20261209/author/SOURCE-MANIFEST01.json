@@ -1,0 +1,204 @@
+{
+  "atUTC": "2026-12-09T19:38:21.948876+00:00",
+  "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01",
+  "scope": "FROZEN_PRE_EXECUTION_SOURCE_COHORT",
+  "base": "f43a5753216da626774ee2b2d0b0b00b4d0852c0",
+  "files": [
+    {
+      "path": "CANDIDATE-PRODUCT.patch",
+      "bytes": 15605,
+      "sha256": "c4f1ea28e956de237efe852a74eddc1a247758baf12a4f65ab27790cd5c9b1d0",
+      "mode": 420
+    },
+    {
+      "path": "FULL-MODULE-CLOSURE-PLAN.json",
+      "bytes": 5119,
+      "sha256": "c36f61a95310fbe1135ecc2cabb92d9a435b05616b6dfda455dcfec885973e71",
+      "mode": 420
+    },
+    {
+      "path": "Original/Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 98158,
+      "sha256": "4a726034b9735d7017e4e3af00c2b36c06e29144aae06df52a461b8a5335f55d",
+      "mode": 420
+    },
+    {
+      "path": "Original/Scripts/CI/affected-validation-map.json",
+      "bytes": 191690,
+      "sha256": "617f3019afc98ddf32c8c65f4cfb3d0bdc6d8b8e8fd5e7148e5c14789abb5133",
+      "mode": 420
+    },
+    {
+      "path": "Original/Scripts/CI/plan_affected_validation.py",
+      "bytes": 84434,
+      "sha256": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+      "mode": 420
+    },
+    {
+      "path": "PREPARATION-DIAGNOSTICS.json",
+      "bytes": 1210,
+      "sha256": "d7d300fac595132a3872d5876fa791eb17a990a3f01eee21a975a158c4b7f946",
+      "mode": 420
+    },
+    {
+      "path": "REVERSE-OPERATIONS.json",
+      "bytes": 14996,
+      "sha256": "a1d7e9799eb8b05a9733952289d55054b1e318005d542d57a5fadc0b3b5ab8fa",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-CHECKS01.json",
+      "bytes": 2585,
+      "sha256": "8890fc1b3a45b902c081ae4eeb7a121c5cb6d0fcfaf4984667a6701a155fe357",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-CONTRACT.json",
+      "bytes": 2940,
+      "sha256": "c16d8a881e7f4c3d68c283fe6b04f7c3f11cfcfefb53906f78962c018063ebcc",
+      "mode": 420
+    },
+    {
+      "path": "TEST-PLAN.json",
+      "bytes": 5551,
+      "sha256": "6a297c1916d5f482c9dc4c115957ec1766531d6869cb32ef920d2d0feada3baf",
+      "mode": 420
+    },
+    {
+      "path": "candidate-source01/Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 106256,
+      "sha256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+      "mode": 420
+    },
+    {
+      "path": "candidate-source01/Scripts/CI/affected-validation-map.json",
+      "bytes": 192084,
+      "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+      "mode": 420
+    },
+    {
+      "path": "candidate-source01/Scripts/CI/plan_affected_validation.py",
+      "bytes": 86963,
+      "sha256": "7df3dceeed65bb0fef4b70d4072dc9fcc0cdd33e275a0f740fe03d065181ca37",
+      "mode": 420
+    },
+    {
+      "path": "driver-source01/DRIVER.patch",
+      "bytes": 9078,
+      "sha256": "f9fb394db527e1e38d6aeb90b17ac90665f1a08da9b74f0c722f48e5b0cc779e",
+      "mode": 420
+    },
+    {
+      "path": "driver-source01/INPUTS.json",
+      "bytes": 30759,
+      "sha256": "b1e8eec93f6e232b0dd70d77e7372abb3442b84f1a63361c4fd5154a06a88925",
+      "mode": 420
+    },
+    {
+      "path": "driver-source01/ORIGINAL-CONTROL-LOOP.py",
+      "bytes": 1639,
+      "sha256": "e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603",
+      "mode": 420
+    },
+    {
+      "path": "driver-source01/ORIGINAL-RUN.py",
+      "bytes": 6752,
+      "sha256": "4002156666527dcc814e7b7a4dc093d87ed0301e8e86971fb66ecde9cdbe6f8c",
+      "mode": 420
+    },
+    {
+      "path": "driver-source01/RUN.py",
+      "bytes": 8051,
+      "sha256": "dcf5e9c8996599a647886a3d4716c45bb89a3ab60ae42380d4c5bd2c8bb551a2",
+      "mode": 420
+    },
+    {
+      "path": "driver-source01/SOURCE-CHECKS.json",
+      "bytes": 649,
+      "sha256": "802b77acf9156f20536a0a54a30bdf177cba67d75f0125e76cc751f7abb3d0a8",
+      "mode": 420
+    },
+    {
+      "path": "preparation01/GATE.json",
+      "bytes": 410,
+      "sha256": "72bd0381774005f85f12c57d6e116118e7474e5be82b69eae89b9e4f9d84bc20",
+      "mode": 420
+    },
+    {
+      "path": "preparation01/INBOX-BEFORE.json",
+      "bytes": 40265,
+      "sha256": "ae5ec89a8d218559833792bc40c7df42dff70129dbe4bebe58a13b34bc25fc36",
+      "mode": 420
+    },
+    {
+      "path": "preparation01/INITIAL-PROVIDER-FAILURE.json",
+      "bytes": 371,
+      "sha256": "afdf83c2d3d46327e1c63fe7ab6c130064224727323ff2048a5fc555789e803a",
+      "mode": 420
+    },
+    {
+      "path": "preparation01/INITIAL-SCRIPT.py",
+      "bytes": 6685,
+      "sha256": "1d537e4bb881a2d1f1270ebfeba0e045c7d795e0d1dfe0f739c1ff050af68d15",
+      "mode": 420
+    },
+    {
+      "path": "preparation01/INITIAL-SPARSE-STATUS-DIAGNOSTIC.json",
+      "bytes": 2165,
+      "sha256": "9e2140d4fed98ef7fab95585e43b314314ec0a20c94964dfe588ddbf3835a0f6",
+      "mode": 420
+    },
+    {
+      "path": "preparation01/OWNERSHIP-SEND.json",
+      "bytes": 1115,
+      "sha256": "f3de54ac790cc6e140415563b65de7664e3b9b6ca086b282aa869a0c60625346",
+      "mode": 420
+    },
+    {
+      "path": "preparation01/READ-INTAKE.json",
+      "bytes": 65057,
+      "sha256": "78f0880e4b40a50fc8328d6ec16fc17f2f9007c21bfcd54b4882d39001ff2a12",
+      "mode": 420
+    },
+    {
+      "path": "preparation01/RESULT.json",
+      "bytes": 2789,
+      "sha256": "b77cd34eec2d2e58023db8693ce913d03c4fae6f0c277e835f0a4ffd3d8112a3",
+      "mode": 420
+    },
+    {
+      "path": "readset/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "bytes": 228739,
+      "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+      "mode": 420
+    },
+    {
+      "path": "readset/P-AUDIT-MANIFEST.json",
+      "bytes": 4432,
+      "sha256": "7506b0e5adecd8fc523ef118f17043b7ff6681938ce4d1876d51a645b313a0ff",
+      "mode": 420
+    },
+    {
+      "path": "readset/P-AUDIT.json",
+      "bytes": 10002,
+      "sha256": "dbe00f574fedfc237ee9ef2f23ebd49915933ddfaa3261dde79a18cbe99edf48",
+      "mode": 420
+    },
+    {
+      "path": "readset/Scripts/CI/generate_performance_report.py",
+      "bytes": 22940,
+      "sha256": "26d4fadecb5afee8e86c8fbaf1c7581639001433f6b48e9d29fab24b16bde598",
+      "mode": 420
+    },
+    {
+      "path": "test-source01/Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 106256,
+      "sha256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+      "mode": 420
+    }
+  ],
+  "payloadCount": 32,
+  "payloadBytes": 1355745,
+  "futureExecutionReceipts": "Not members; will be separately frozen after real terminal results.",
+  "actualTestsRun": 0
+}

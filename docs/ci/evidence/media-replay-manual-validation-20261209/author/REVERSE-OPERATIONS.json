@@ -1,0 +1,90 @@
+{
+  "sourceCommit": "f43a5753216da626774ee2b2d0b0b00b4d0852c0",
+  "operations": [
+    {
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "before": "\n\nclass TestDependencyLedgerTests(unittest.TestCase):",
+      "after": "\n\n    def test_media_replay_dedicated_paths_require_the_existing_manual_job(self) -> None:\n        paths = [\n            \"docs/a2ui/MediaReplayUI/App.swift\",\n            \"docs/a2ui/MediaReplayUI/MediaReplayUITests.swift\",\n            \"docs/a2ui/prepare_media_replay_ui.py\",\n            \"docs/a2ui/run_media_replay_ui.sh\",\n        ]\n        for path in paths:\n            with self.subTest(path=path):\n                plan = self.plan_files([path])\n                self.assertNotIn(path, plan.no_impact_files)\n                self.assertEqual(\n                    plan.to_dict().get(\"manual_validation_requirements\", []),\n                    [{\n                        \"job\": \"a2ui-media-replay-ui\",\n                        \"target_validation_group\": \"a2ui_media_replay_ui\",\n                        \"affected_files\": [path],\n                        \"executionStatus\": \"NOT_RUN\",\n                    }],\n                )\n                self.assertFalse(plan.is_full_validation)\n\n    def test_media_replay_manual_report_combines_only_changed_dedicated_files(self) -> None:\n        paths = [\n            \"docs/a2ui/run_media_replay_ui.sh\",\n            \"docs/a2ui/MediaReplayUI/App.swift\",\n            \"docs/a2ui/MediaReplayUI/MediaReplayUITests.swift\",\n        ]\n        plan = self.plan_files(paths + [paths[0]])\n        self.assertEqual(\n            plan.to_dict().get(\"manual_validation_requirements\", []),\n            [{\n                \"job\": \"a2ui-media-replay-ui\",\n                \"target_validation_group\": \"a2ui_media_replay_ui\",\n                \"affected_files\": [\n                    \"docs/a2ui/MediaReplayUI/App.swift\",\n                    \"docs/a2ui/MediaReplayUI/MediaReplayUITests.swift\",\n                    \"docs/a2ui/run_media_replay_ui.sh\",\n                ],\n                \"executionStatus\": \"NOT_RUN\",\n            }],\n        )\n        self.assertEqual(plan.no_impact_files, [])\n\n    def test_media_replay_manual_report_preserves_automatic_execution_outputs(self) -> None:\n        plan = self.plan_files([\"docs/a2ui/MediaReplayUI/App.swift\"])\n        prose = self.plan_files([\"docs/architecture.md\"])\n        self.assertEqual(plan.selected_groups, {})\n        self.assertEqual(plan.step_outputs, prose.step_outputs)\n        self.assertEqual(plan.get_selected_tests(), [])\n        self.assertIn(\"Manual native validation\", plan.get_required_build_type())\n        summary = plan.render_markdown_summary()\n        self.assertIn(\"### Required Manual Validation\", summary)\n        self.assertIn(\"a2ui-media-replay-ui\", summary)\n        self.assertIn(\"a2ui_media_replay_ui\", summary)\n        self.assertIn(\"NOT_RUN\", summary)\n        self.assertIn(\"docs/a2ui/MediaReplayUI/App.swift\", summary)\n        self.assertNotIn(\"all expensive validations safely skipped\", summary)\n        self.assertNotIn(\"None (Documentation / Non-Runtime Change)\", summary)\n\n    def test_media_replay_manual_requirement_preserves_mixed_app_routing(self) -> None:\n        app_files = [\"AI_HLY/Views/ChatView.swift\", \"AI_HLY/MainTabView.swift\"]\n        fixture = \"docs/a2ui/prepare_media_replay_ui.py\"\n        original_app = self.plan_files(app_files)\n        mixed = self.plan_files(app_files + [fixture])\n        self.assertIn(\"app_unit_tests\", original_app.selected_groups)\n        self.assertEqual(mixed.selected_groups, original_app.selected_groups)\n        self.assertEqual(mixed.affected_components, original_app.affected_components)\n        expected_outputs = dict(original_app.step_outputs)\n        expected_outputs[\"changed_files_count\"] = 3\n        self.assertEqual(mixed.step_outputs, expected_outputs)\n        self.assertEqual(mixed.get_selected_tests(), original_app.get_selected_tests())\n        self.assertEqual(\n            mixed.to_dict().get(\"manual_validation_requirements\", []),\n            [{\n                \"job\": \"a2ui-media-replay-ui\",\n                \"target_validation_group\": \"a2ui_media_replay_ui\",\n                \"affected_files\": [fixture],\n                \"executionStatus\": \"NOT_RUN\",\n            }],\n        )\n        self.assertFalse(mixed.is_full_validation)\n\n    def test_media_replay_manual_rule_keeps_prose_evidence_and_unlisted_siblings_no_impact(self) -> None:\n        paths = [\n            \"docs/a2ui/README.md\",\n            \"docs/a2ui/evidence/receipt.json\",\n            \"docs/a2ui/MediaReplayUI/Notes.md\",\n            \"docs/a2ui/MediaReplayUI/App.swift.backup\",\n        ]\n        plan = self.plan_files(paths)\n        self.assertEqual(plan.no_impact_files, paths)\n        self.assertEqual(plan.selected_groups, {})\n        self.assertEqual(plan.to_dict().get(\"manual_validation_requirements\", []), [])\n        self.assertEqual(plan.get_required_build_type(), \"None (Documentation / Non-Runtime Change)\")\n\n    def test_media_replay_manual_rule_preserves_unmapped_path_failure(self) -> None:\n        unknown = \"UnexpectedModule/NewFeature.swift\"\n        for full_validation in (False, True):\n            with self.subTest(full_validation=full_validation):\n                with self.assertRaises(planner.UnmappedPathsError) as ctx:\n                    self.plan_files(\n                        [\"docs/a2ui/MediaReplayUI/App.swift\", unknown],\n                        full_validation=full_validation,\n                    )\n                self.assertEqual(ctx.exception.unmapped_paths, [unknown])\n\n    def test_media_replay_manual_rule_does_not_claim_shared_dependency_coverage(self) -> None:\n        shared_paths = [\n            \"docs/a2ui/prepare_exact_pin_proof.py\",\n            \"Packages/HanlinPresentationSDK/Package.swift\",\n        ]\n        original_mapping = json.loads(json.dumps(self.mapping_config))\n        original_mapping.pop(\"manual_validation_requirements\", None)\n        for path in shared_paths:\n            with self.subTest(path=path):\n                plan = self.plan_files([path])\n                original_route = planner.plan_affected_validation(\n                    mapping_config=original_mapping,\n                    changed_files=[path],\n                    base_sha=\"abc1234567890\",\n                    head_sha=\"def9876543210\",\n                    event_name=\"workflow_dispatch\",\n                )\n                self.assertEqual(plan.to_dict(), original_route.to_dict())\n                self.assertEqual(plan.to_dict().get(\"manual_validation_requirements\", []), [])\n\n    def test_media_replay_manual_requirement_remains_not_run_under_full_validation(self) -> None:\n        path = \"docs/a2ui/MediaReplayUI/MediaReplayUITests.swift\"\n        plan = self.plan_files([path], full_validation=True)\n        automatic = self.plan_files([\"docs/architecture.md\"], full_validation=True)\n        self.assertEqual(plan.selected_groups, automatic.selected_groups)\n        self.assertEqual(plan.step_outputs, automatic.step_outputs)\n        self.assertNotIn(\"a2ui_media_replay_ui\", plan.selected_groups)\n        self.assertEqual(\n            plan.to_dict().get(\"manual_validation_requirements\", []),\n            [{\n                \"job\": \"a2ui-media-replay-ui\",\n                \"target_validation_group\": \"a2ui_media_replay_ui\",\n                \"affected_files\": [path],\n                \"executionStatus\": \"NOT_RUN\",\n            }],\n        )\n\n    def test_media_replay_manual_requirement_survives_exact_app_selection(self) -> None:\n        path = \"docs/a2ui/MediaReplayUI/App.swift\"\n        selector = \"AI_HLYTests/AgentRoundPresentationTests\"\n        plan = self.plan_files([path], exact_test_selector=selector)\n        automatic = self.plan_files([\"docs/architecture.md\"], exact_test_selector=selector)\n        self.assertEqual(plan.selected_groups, automatic.selected_groups)\n        self.assertEqual(plan.step_outputs, automatic.step_outputs)\n        self.assertEqual(plan.get_selected_tests(), [selector])\n        self.assertEqual(\n            plan.to_dict().get(\"manual_validation_requirements\", []),\n            [{\n                \"job\": \"a2ui-media-replay-ui\",\n                \"target_validation_group\": \"a2ui_media_replay_ui\",\n                \"affected_files\": [path],\n                \"executionStatus\": \"NOT_RUN\",\n            }],\n        )\n\n\n\nclass TestDependencyLedgerTests(unittest.TestCase):",
+      "count": 1
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "before": "  \"no_impact_patterns\": [\n",
+      "after": "  \"manual_validation_requirements\": {\n    \"a2ui_media_replay_ui\": {\n      \"job\": \"a2ui-media-replay-ui\",\n      \"target_validation_group\": \"a2ui_media_replay_ui\",\n      \"paths\": [\n        \"docs/a2ui/MediaReplayUI/App.swift\",\n        \"docs/a2ui/MediaReplayUI/MediaReplayUITests.swift\",\n        \"docs/a2ui/prepare_media_replay_ui.py\",\n        \"docs/a2ui/run_media_replay_ui.sh\"\n      ]\n    }\n  },\n  \"no_impact_patterns\": [\n",
+      "count": 1
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "before": "        cost_estimates: Optional[Dict[str, Any]] = None,\n",
+      "after": "        cost_estimates: Optional[Dict[str, Any]] = None,\n        manual_validation_requirements: Optional[List[Dict[str, Any]]] = None,\n",
+      "count": 1
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "before": "        self.cost_estimates = cost_estimates or {}\n",
+      "after": "        self.cost_estimates = cost_estimates or {}\n        self.manual_validation_requirements = manual_validation_requirements or []\n",
+      "count": 1
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "before": "        return \"None (Documentation / Non-Runtime Change)\"\n",
+      "after": "        if self.manual_validation_requirements:\n            return \"Manual native validation required (NOT_RUN)\"\n        return \"None (Documentation / Non-Runtime Change)\"\n",
+      "count": 1
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "before": "            \"selected_groups\": self.selected_groups,\n",
+      "after": "            \"selected_groups\": self.selected_groups,\n            \"manual_validation_requirements\": self.manual_validation_requirements,\n",
+      "count": 1
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "before": "        if not self.affected_components:\n            lines.append(\"*No logical runtime components affected.*\")\n",
+      "after": "        if not self.affected_components:\n            if self.manual_validation_requirements:\n                lines.append(\"*Dedicated manual-validation inputs changed.*\")\n            else:\n                lines.append(\"*No logical runtime components affected.*\")\n",
+      "count": 1
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "before": "        if not self.selected_groups:\n            lines.append(\"*None -- all expensive validations safely skipped.*\")\n",
+      "after": "        if not self.selected_groups:\n            if self.manual_validation_requirements:\n                lines.append(\"*No automatic validation groups selected; manual validation remains required.*\")\n            else:\n                lines.append(\"*None -- all expensive validations safely skipped.*\")\n",
+      "count": 1
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "before": "        # Reused Tests from Evidence\n",
+      "after": "        if self.manual_validation_requirements:\n            lines.extend([\n                \"### Required Manual Validation\",\n                \"\",\n                \"The existing workflow_dispatch gate applies. Automatic-job estimates exclude these pending manual obligations.\",\n                \"\",\n            ])\n            for requirement in self.manual_validation_requirements:\n                lines.append(\n                    f\"- **`{requirement['job']}`**: `{requirement['executionStatus']}`\"\n                )\n                lines.append(\n                    f\"  - `target_validation_group={requirement['target_validation_group']}`\"\n                )\n                for path in requirement[\"affected_files\"]:\n                    lines.append(f\"  - Changed dedicated input: `{path}`\")\n            lines.append(\"\")\n            lines.append(\"*Dedicated-file scope only; shared dependencies retain their existing routing.*\")\n            lines.append(\"\")\n\n        # Reused Tests from Evidence\n",
+      "count": 1
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "before": "    # Map every changed file\n",
+      "after": "    manual_validation_requirements: List[Dict[str, Any]] = []\n    manual_input_files: Set[str] = set()\n    for requirement in mapping_config.get(\"manual_validation_requirements\", {}).values():\n        affected_files = sorted(set(changed_files).intersection(requirement[\"paths\"]))\n        if affected_files:\n            manual_validation_requirements.append({\n                \"job\": requirement[\"job\"],\n                \"target_validation_group\": requirement[\"target_validation_group\"],\n                \"affected_files\": affected_files,\n                \"executionStatus\": \"NOT_RUN\",\n            })\n            manual_input_files.update(affected_files)\n\n    # Map every changed file\n",
+      "count": 1
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "before": "        if is_no_impact and not matched_components:\n",
+      "after": "        if is_no_impact and not matched_components and file_path not in manual_input_files:\n",
+      "count": 1
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "before": "        if not is_no_impact and not matched_components:\n",
+      "after": "        if not is_no_impact and not matched_components and file_path not in manual_input_files:\n",
+      "count": 1
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "before": "            cost_estimates=cost_estimates,\n",
+      "after": "            cost_estimates=cost_estimates,\n            manual_validation_requirements=manual_validation_requirements,\n",
+      "count": 1
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "before": "        cost_estimates=cost_estimates,\n    )\n",
+      "after": "        cost_estimates=cost_estimates,\n        manual_validation_requirements=manual_validation_requirements,\n    )\n",
+      "count": 1
+    }
+  ],
+  "wholeFileInverseExact": true
+}
