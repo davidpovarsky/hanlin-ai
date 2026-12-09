@@ -10,7 +10,28 @@ The original Linux POC remains
 [ISH-ARM64-07](https://app.asana.com/0/0/1220546608369952); these results extend
 that POC rather than creating another production engine.
 
-## Current execution checkpoint — R5 cohort
+## Current execution checkpoint — G4 desktop and source custody
+
+**Thirteen original desktop Host fixtures passed in four separate commands.** The [first ten](g4-original-node-host-results-20261209/root-review-closure.json) cover Worker lifecycle, real-Host MCP cancellation ordering and actual TypeScript compilation. The [three additive CLI fixtures](g4-original-node-cli-results-20261209/README.md) cover entry resolution, actual CommonJS argv/cwd/environment with large binary/Unicode input/output, and cancellation with partial output and frozen launch environment. Both independent retained-result reviews are closed. All162 staged source inputs and the installed lock remained unchanged; prior commands were not replayed.
+
+| Original group | Actual passes | Command seconds | Guard samples |
+| --- | ---: | ---: | ---: |
+| Worker lifecycle | 3 | 1.665870834 | 2 |
+| MCP ordering | 5 | 1.206906833 | 1 |
+| TypeScript | 2 | 0.796384708 | 1 |
+| CLI | 3 | 1.371187333 | 1 |
+
+These are individual functional observations on authenticated **desktop Node24.22.1** while the Host declares **24.5.0**. They do not establish exact-version desktop, embedded NodeMobile, SwiftBroker, both-app, device or fullG4 acceptance. Sparse samples are not peak memory, CPU/energy, fair performance comparison or exhaustive descendant clearance. Original first-attempt failure and pending records remain unchanged; additive closures state the final scoped outcomes. Token-bearing MCP records remain private.
+
+**Referenced source custody is117 of266 literal checksum rows, leaving149 unresolved.** The [nine ordinary inputs](ordinary-local-source-results-20261209/root-intake.json), [eight libffi/Python/Brotli inputs](libffi-python-brotli-results-20261209/root-intake.json) and [three npm/pip inputs](npm-pip-local-results-20261209/root-intake.json) have actual original-controller receipts and closed independent result reviews. Their additive chain is97→106→114→117; the original76-row snapshot remains unchanged. The newest3 inputs contain15,262 decoded source bytes/21,735 response bytes, with3 HTTP200 responses and no retry or alternate request. The32 archive filename hints without custody remain open; npm/pip source archives were excluded. These lexical rows do not establish complete corresponding source, notices, build equivalence or legal/security approval.
+
+[Official metadata at02:11:31 UTC](current-candidate-g4-publication-20261209/README.md) confirms unchanged latest Kit0804, package12384d7, producer3e36254 and advertised asset identities/digests. Six metadata GETs and the separate names-only inventory ran once. All14 repository names were returned; the original protection-read and Renovate names remain absent. No secret value, inherited/effective permission or new artifact-body verification is claimed.
+
+[Original refs at02:00 UTC](g4-original-node-cli-results-20261209/source-refs/source-refs.command.json) remain MiniApps82b6, Apple4ddb6e7d and releasea1fd228f. The maintained Hosttree68c3114d and inspected workflows are unchanged; whole-root Host equality is not claimed. The [saved owner-report assessment](simulator-owner-saved-assessment-20261209/README.md) contains no device class, readiness evidence or followable correction and does not change R5's block.
+
+**G0/G1/G6 and downstream production gates remain open.** R5 still failed its readiness deadline before target build/XCTest; no R6 ran. The existing1934-manifest-plus-lock inventory and historical183 CI controls retain their original scopes; publication checks selected input identities and the39 consumed CI files. The23 distinct source/evidence objects retain verified copies on both Macs,2,306,591,021 payload bytes per set; cloud403 remains unresolved. Existing engines, release branches, provider registrations and shipping pins are preserved. Next31-input preparation stays isolated and adds no accepted custody.
+
+## Historical execution checkpoint — R5 cohort (00:43 UTC)
 
 The current0804 Simulator campaign remains **unaccepted**. [R5 and its independent result review](simulator-0804-attempt-r5-20261209/REVIEW-CLOSED.md) admitted the three original Git caches, resolved the exact package with the original SwiftPM sandbox enabled, generated the lock and admitted both original Simulator slices. It then reached its readiness deadline after **240.131416583 seconds**, before target build or XCTest. Wrapper exit0 carried controller exit1. The30 unchanged input records,18 command-stream pairs,3+185 resource rows,39 device-allocation observations and owned shutdown are retained. Its observer closed with no reason/error row; this does not establish Simulator acceptance.
 

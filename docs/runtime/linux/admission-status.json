@@ -198,13 +198,13 @@
       "latestAdditiveCustody": {
         "literalChecksumRows": 266,
         "originalLedgerRecomputedOrReplaced": false,
-        "referencedCustodyRows": 97,
-        "sha256": "89a179220a1cd4ef41dedf421c89d57d557ac3e0727634df48e9c940530f1dca",
-        "source": "ordinary-gzip-source-results-20261209/ledger-delta.json",
-        "withoutReferencedCustodyRows": 169
+        "referencedCustodyRows": 117,
+        "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c",
+        "source": "npm-pip-local-results-20261209/ledger-delta.json",
+        "withoutReferencedCustodyRows": 149
       },
       "literalChecksumRows": 266,
-      "nextProposedUnit": "Nine initial literal local recipe inputs: bzip2 six, ncurses one, readline two; source-only frozen1b41c57d under independent review; three appended readline patches excluded",
+      "nextProposedUnit": "31 ordinary local inputs in isolated source preparation: alpine-baselayout12, ICU4, guestNode15. Independent review/root dispatch remain separate; no new custody.",
       "nextUnitFetched": false,
       "referencedCustodyRows": 76,
       "reportSHA256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b",
@@ -449,6 +449,62 @@
       "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
       "receiptSHA256": "6d1120853aec6275fc1b294ef9cebf1d34e5286847cd6e39228271268535b3fe",
       "report": "current-candidate-publication-r4-20261208/README.md"
+    },
+    "currentCandidateMetadataG4": {
+      "activation": {
+        "credentialMutation": false,
+        "observedAtUTC": "2026-12-09T02:11:31.562191+00:00",
+        "protectionReadTokenPresent": false,
+        "rawNamesBytes": 444,
+        "rawNamesRemainPrivate": true,
+        "rawNamesSHA256": "54367940662f51c9416a29e7e38b9be452efb345e230dfb1cbc21076c443b890",
+        "renovateTokenPresent": false,
+        "reportedTotal": 14,
+        "repositorySecretNamesReturned": 14,
+        "request": {
+          "endpoint": "repos/davidpovarsky/hanlin-ai/actions/secrets?per_page=100",
+          "exit": 0,
+          "selection": "total_count and secret names only",
+          "startedUTC": "2026-12-09T02:11:31.137473+00:00"
+        },
+        "scope": "Repository secret-name inventory only; no organization/environment/effective-job inference",
+        "secretValuesRead": false
+      },
+      "app160Ref": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+      "archiveBodyRequests": 0,
+      "assets": [
+        {
+          "digest": "sha256:696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+          "id": 850511066,
+          "name": "LibSwipterm.xcframework.zip",
+          "size": 24422555
+        },
+        {
+          "digest": "sha256:b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+          "id": 850511068,
+          "name": "LibSwiptermKernel.xcframework.zip",
+          "size": 30842714
+        }
+      ],
+      "atUTC": "2026-12-09T02:11:31.563024+00:00",
+      "binaryReleaseID": 473751631,
+      "gatesSHA256": "ccfac3eb44939188b5cea18387b467ebab559425c37758a7afd86349aa023019",
+      "kitMainRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "latestPublishedAt": "2026-12-08T13:08:39Z",
+      "latestReleaseID": 473751750,
+      "latestTag": "0.2.2026120804",
+      "metadataGETs": 6,
+      "ownPRBase": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+      "ownPRBodySHA256": "f0eb537022742ea2a3d4ea9f8979dd679b812a8e1df6b35d4e46076b47df4a1c",
+      "ownPRDraft": true,
+      "ownPRHead": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+      "ownPRState": "open",
+      "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "peerSHA256": "8f8d3181f393479ca9535145b51f862fd399160951248eb26df9a664cfd61903",
+      "report": "current-candidate-g4-publication-20261209/README.md",
+      "runtimeOrDistributionAcceptance": false,
+      "secretNameGETs": 1,
+      "status": "ACTUAL_ORIGINAL_REFRESH_INDEPENDENT_REVIEW_CLOSED"
     },
     "currentCandidateMetadataR5": {
       "archiveBodyRequests": 0,
@@ -724,6 +780,18 @@
       "report": "freshness-before-r6-20261208/README.md",
       "status": "CURRENT_REFS_AND_EIGHT_CONTRACTS_VERIFIED"
     },
+    "currentSourceOwnershipG4": {
+      "appleLeaf": "4ddb6e7da458f265681043c8bdaeb6c837de94fd",
+      "latestRefReport": "g4-original-node-cli-results-20261209/source-refs/source-refs.command.json",
+      "maintainedHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+      "maintainedHostUnchanged": true,
+      "miniApps": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+      "otherOwnerDeviceAcceptanceTransferred": false,
+      "refsObservedUTC": "2026-12-09T02:00:23.898034+00:00",
+      "releaseIntegration": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a",
+      "sourceReport": "g4-source-ownership-followup-20261209/README.md",
+      "wholeRootHostEqualityClaimed": false
+    },
     "currentSourceOwnershipPublication": {
       "assessedRoot": "02812eef824d07d8def3fe8bf6d38008638d6e59",
       "historicalOnly": true,
@@ -802,26 +870,47 @@
     },
     "currentUpstreamActivationReadiness": {
       "credentialMutation": false,
-      "observedAtUTC": "2026-12-09T00:19:42.712420+00:00",
+      "observedAtUTC": "2026-12-09T02:11:31.562191+00:00",
       "priorHistoricalObservation": {
         "credentialMutation": false,
-        "observedAtUTC": "2026-12-08T19:44:55.371809+00:00",
+        "observedAtUTC": "2026-12-09T00:19:42.712420+00:00",
+        "priorHistoricalObservation": {
+          "credentialMutation": false,
+          "observedAtUTC": "2026-12-08T19:44:55.371809+00:00",
+          "protectionReadTokenPresent": false,
+          "readinessSHA256": "88c8e4c2dc6a2f2cb5b17ebf4e0c457ad3fab67b44edd2dfb92e2cc9e01b8e54",
+          "renovateTokenPresent": false,
+          "report": "upstream-activation-readiness-current-20261208/README.md",
+          "reportedTotal": 14,
+          "repositorySecretNamesReturned": 14,
+          "scope": "Repository secret-name inventory only",
+          "secretValuesRead": false
+        },
         "protectionReadTokenPresent": false,
-        "readinessSHA256": "88c8e4c2dc6a2f2cb5b17ebf4e0c457ad3fab67b44edd2dfb92e2cc9e01b8e54",
+        "readinessSHA256": "90439f208b9334e6da9d33e717d31f2c9f2daca3a8fd47d21d90a667d99e1f48",
         "renovateTokenPresent": false,
-        "report": "upstream-activation-readiness-current-20261208/README.md",
+        "report": "current-candidate-gates-r5-20261209/README.md",
         "reportedTotal": 14,
         "repositorySecretNamesReturned": 14,
-        "scope": "Repository secret-name inventory only",
+        "scope": "Repository secret-name inventory only; no organization/environment inheritance or effective-job claim",
         "secretValuesRead": false
       },
       "protectionReadTokenPresent": false,
-      "readinessSHA256": "90439f208b9334e6da9d33e717d31f2c9f2daca3a8fd47d21d90a667d99e1f48",
+      "rawNamesBytes": 444,
+      "rawNamesRemainPrivate": true,
+      "rawNamesSHA256": "54367940662f51c9416a29e7e38b9be452efb345e230dfb1cbc21076c443b890",
+      "readinessSHA256": "cf6294230465e2d5dd7079fa8e45ddb948caf6d8221a95d6d559d3aed415d199",
       "renovateTokenPresent": false,
-      "report": "current-candidate-gates-r5-20261209/README.md",
+      "report": "current-candidate-g4-publication-20261209/README.md",
       "reportedTotal": 14,
       "repositorySecretNamesReturned": 14,
-      "scope": "Repository secret-name inventory only; no organization/environment inheritance or effective-job claim",
+      "request": {
+        "endpoint": "repos/davidpovarsky/hanlin-ai/actions/secrets?per_page=100",
+        "exit": 0,
+        "selection": "total_count and secret names only",
+        "startedUTC": "2026-12-09T02:11:31.137473+00:00"
+      },
+      "scope": "Repository secret-name inventory only; no organization/environment/effective-job inference",
       "secretValuesRead": false
     },
     "firstSourceCI": {
@@ -904,27 +993,40 @@
     "latestOfficialMetadataRefresh": {
       "archiveBodyRequests": 0,
       "assetsUnchanged": true,
-      "binaryTag": "binary.b5c4478e10b3",
       "ciAcceptance": false,
-      "gatesSHA256": "77ff029bcec944c9ba2dc142c37ba78acdf3d5c7195c0d6534824a9fe4fbeb84",
+      "gatesSHA256": "ccfac3eb44939188b5cea18387b467ebab559425c37758a7afd86349aa023019",
       "kitTag": "0.2.2026120804",
-      "observedAtUTC": "2026-12-09T00:19:42.712420+00:00",
+      "observedAtUTC": "2026-12-09T02:11:31.563024+00:00",
       "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
       "prDraft": true,
       "priorHistoricalObservation": {
+        "archiveBodyRequests": 0,
+        "assetsUnchanged": true,
+        "binaryTag": "binary.b5c4478e10b3",
         "ciAcceptance": false,
-        "kitImmutable": false,
-        "kitLatestTag": "0.2.2026120804",
-        "observedAtUTC": "2026-12-08T18:51:17.244429+00:00",
-        "officialReleaseImmutable": false,
+        "gatesSHA256": "77ff029bcec944c9ba2dc142c37ba78acdf3d5c7195c0d6534824a9fe4fbeb84",
+        "kitTag": "0.2.2026120804",
+        "observedAtUTC": "2026-12-09T00:19:42.712420+00:00",
+        "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
         "prDraft": true,
-        "publishedPR48Head": "acf2bfb8577b0da4037b71f0abfa55d11babd58d",
-        "report": "freshness-1851-20261208/README.md",
-        "swiptermKitLatest": "0.2.2026120804"
+        "priorHistoricalObservation": {
+          "ciAcceptance": false,
+          "kitImmutable": false,
+          "kitLatestTag": "0.2.2026120804",
+          "observedAtUTC": "2026-12-08T18:51:17.244429+00:00",
+          "officialReleaseImmutable": false,
+          "prDraft": true,
+          "publishedPR48Head": "acf2bfb8577b0da4037b71f0abfa55d11babd58d",
+          "report": "freshness-1851-20261208/README.md",
+          "swiptermKitLatest": "0.2.2026120804"
+        },
+        "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+        "publishedPR48Head": "69a8ee5af611303677d73bea6945038cdabc44db",
+        "report": "current-candidate-gates-r5-20261209/README.md"
       },
       "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
-      "publishedPR48Head": "69a8ee5af611303677d73bea6945038cdabc44db",
-      "report": "current-candidate-gates-r5-20261209/README.md"
+      "publishedPR48Head": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+      "report": "current-candidate-g4-publication-20261209/README.md"
     },
     "latestPublishedCandidate": {
       "binaryTag": "binary.b5c4478e10b3",
@@ -1398,6 +1500,50 @@
       "status": "ORDINARY_PACKAGE_AND_SEVEN_TOOL_FIXTURE_EXECUTED_PASS",
       "successorMetadataStatus": "INDEPENDENT_REVIEW_COMPLETE_EXACT_SNAPSHOT_SELECTED_FOR_SEPARATE_R3"
     },
+    "ordinaryLocalSourceCohortG4": {
+      "archiveHintGap": 32,
+      "batches": [
+        {
+          "authenticatedInputs": 9,
+          "decodedSourceBytes": 11335,
+          "ledgerDeltaSHA256": "f03bded1aac06391af2bad4307bf8cb9f6dd67b84f059601e76cd793e6c3950c",
+          "peerSHA256": "97bf4bc7031dfdc26df627d2e58f0e8e36e4391413b48d45a3013dbf0c6328f2",
+          "rawResponseBytes": 19243,
+          "referencedCustodyAfter": 106,
+          "report": "ordinary-local-source-results-20261209/root-intake.json",
+          "rootIntakeSHA256": "09a96f44005eedf6365a2d574b375442b53926f9dbfabf63d3f07dfab5b8fd47",
+          "sourceCommit": "f398587cb0a065e1fd2ad9c0f2e50216b7dfcf92"
+        },
+        {
+          "authenticatedInputs": 8,
+          "decodedSourceBytes": 11609,
+          "ledgerDeltaSHA256": "fc738e1bc54a16c51f1e5ca199e21c80a6e93b0346793e822120978beaf1137b",
+          "peerSHA256": "e4b9c86b22bd0ea204ff60f25960c0fc3b46f2d7f2712b10fbb42ccfe5ee2580",
+          "rawResponseBytes": 19204,
+          "referencedCustodyAfter": 114,
+          "report": "libffi-python-brotli-results-20261209/root-intake.json",
+          "rootIntakeSHA256": "684c66accf7f13293139066d5f3deb64a84d2e1c9ca55dd448cd38cc9e559007",
+          "sourceCommit": "964d79ac701676fb11605236c7fb8b24806e3b09"
+        },
+        {
+          "authenticatedInputs": 3,
+          "decodedSourceBytes": 15262,
+          "ledgerDeltaSHA256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c",
+          "peerSHA256": "39b1624bf65e302fc42c3b044f1dc91f26e41cc639905c418e61d3eae8cef431",
+          "rawResponseBytes": 21735,
+          "referencedCustodyAfter": 117,
+          "report": "npm-pip-local-results-20261209/root-intake.json",
+          "rootIntakeSHA256": "b28768be702e3711b9b5830e80600b86823a3261260384b0ee96a6c9a3f16e43",
+          "sourceCommit": "872973f39cd81e480f87a6a770c5476479fd3a4f"
+        }
+      ],
+      "completeCorrespondingSource": false,
+      "legalSecurityOrDistributionAcceptance": false,
+      "literalChecksumRows": 266,
+      "referencedCustodyRows": 117,
+      "status": "THREE_ACTUAL_COLLECTION_BATCHES_AND_INDEPENDENT_RESULT_REVIEWS_CLOSED",
+      "withoutReferencedCustodyRows": 149
+    },
     "originalInventory": {
       "aggregateAllSelectedBytes": 7684593,
       "aggregateManifestBytes": 7642330,
@@ -1475,6 +1621,50 @@
       "sparseGitBlobReads": 1884,
       "status": "EXECUTED_PASS_AND_INDEPENDENT_GIT_PARITY_PASS",
       "workingTreeOverrides": []
+    },
+    "originalNodeHostDesktopG4": {
+      "actualNode": "24.22.1",
+      "automaticRoutingAllowed": false,
+      "cliPeerSHA256": "6bd96e2d136286790078ae597aa08002c261486dcd2133bde8097534668ec470",
+      "cliReport": "g4-original-node-cli-results-20261209/root-closure.json",
+      "declaredNode": "24.5.0",
+      "declaredVersionAcceptance": false,
+      "embeddedNodeBrokerOrProductAcceptance": false,
+      "fullG4Accepted": false,
+      "groups": [
+        {
+          "guardSamples": 2,
+          "name": "Worker lifecycle",
+          "passes": 3,
+          "seconds": 1.665870834
+        },
+        {
+          "guardSamples": 1,
+          "name": "MCP ordering",
+          "passes": 5,
+          "seconds": 1.206906833
+        },
+        {
+          "guardSamples": 1,
+          "name": "TypeScript",
+          "passes": 2,
+          "seconds": 0.796384708
+        },
+        {
+          "guardSamples": 1,
+          "name": "CLI",
+          "passes": 3,
+          "seconds": 1.371187333
+        }
+      ],
+      "installedPackageRows": 166,
+      "originalTenPeerSHA256": "79be7ab89edea5e0ad84923994df225e492341a5d07b2aee209540a94c575070",
+      "originalTenReport": "g4-original-node-host-results-20261209/root-review-closure.json",
+      "peakOrExhaustiveDescendantClearanceClaimed": false,
+      "priorFixturesReplayed": false,
+      "rawMCPSecretsPublished": false,
+      "stagedSourceFilesUnchanged": 162,
+      "status": "THIRTEEN_ACTUAL_SELECTED_DESKTOP_TESTS_PASS_BOTH_RESULT_REVIEWS_CLOSED"
     },
     "originalPairingInspector0804": {
       "allStagedZIPsRehashed": 24,
@@ -1773,6 +1963,13 @@
       "tests": 1,
       "transfersAcceptanceTo0804": false
     },
+    "simulatorOwnerSavedReport": {
+      "R5BlockMateriallyChanged": false,
+      "assessmentSHA256": "b575c34f8098fad755c84fa013de0f8b9cdb1e961504aea92563d573279b6010",
+      "newNativeOrR6Operation": false,
+      "report": "simulator-owner-saved-assessment-20261209/README.md",
+      "status": "ATTRIBUTED_REPORT_WITH_UNSPECIFIED_DEVICE_AND_RUNTIME_SCOPE"
+    },
     "sourceFreshness1613": {
       "immutableRelease": false,
       "latestOfficialVersion": "0.2.2026120804",
@@ -1858,7 +2055,7 @@
   "gates": [
     {
       "id": "G0",
-      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Exact recipes for40 origin groups/all56 installed APK identities are retained. Original frozen source ledger266 lexical rows/76 referenced/190 missing remains unchanged; independently reviewed additive custody is97 referenced/169 without referenced custody. Four original archives libidn2/mpdecimal/bzip2/ncurses are closed within their bounded collection scopes; seven other recipe inputs in that batch remain excluded. Nine local inputs for bzip2/ncurses/readline are only source-prepared and under review. Complete corresponding source, notices/toolchains, combined-work and Apple distribution acceptance remain open.",
+      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Exact recipes for40 origin groups/all56 installed APK identities are retained. Original frozen266-row/76-custody ledger remains unchanged; closed independently reviewed additive custody is117 referenced/149 unresolved. The32 archive filename hints without custody and complete corresponding-source, notices/toolchains, build correspondence, combined-work and Apple distribution acceptance remain open. Next31 local inputs are source preparation only.",
       "status": "BLOCKED",
       "tasks": [
         "1221274730156742"
@@ -1866,7 +2063,7 @@
     },
     {
       "id": "G1",
-      "reason": "Published0804 canonical12 checks and original datafixture19 rows PASS. Actual local0804 producer/rebuilt consumer12/12 PASS; hosted Apple0steps/runner0 capacity failure remains. Supplemental comparison covers all340members/6slices with actual non-DWARF differences, no equivalence/reproducibility claim. Original VMM12/12 and native pairing8/8 PASS. Ordinary package R6 now actually passed all6 gates,40 authenticated downloads,56 installed and all7 sh/git/bash/Python/Node/npm/pip fixtures; independent closure retained. Earlier R1\u2013R5 failures remain immutable and there was no automatic retry. Full source/build closure, advisory/security assessment, complete Apple CPython/application coexistence, physical-device and product acceptance remain open. Current0804 Simulator R3 and R4 each passed original Git-cache admission, SwiftPM resolution, generated-lock and slice admission, then failed before target build/XCTest. R3 reached its120s readiness deadline; R4 stopped early when its runtime device-allocation du probe exceeded3s, not the240s readiness deadline. Both outcomes and independent reviews are retained; neither accepts Simulator/product/device behavior. R5 also passed original cache/SwiftPM/lock/slice admission, then reached240.131416583s readiness timeout before target build/XCTest. Its independent record review is closed; underlying migration delay cause remains unestablished. No R6 or current0804 Simulator/product/device acceptance.",
+      "reason": "Published0804 canonical12 checks and original datafixture19 rows PASS. Actual local0804 producer/rebuilt consumer12/12 PASS; hosted Apple0steps/runner0 capacity failure remains. Supplemental comparison covers all340members/6slices with actual non-DWARF differences, no equivalence/reproducibility claim. Original VMM12/12 and native pairing8/8 PASS. Ordinary package R6 now actually passed all6 gates,40 authenticated downloads,56 installed and all7 sh/git/bash/Python/Node/npm/pip fixtures; independent closure retained. Earlier R1\u2013R5 failures remain immutable and there was no automatic retry. Full source/build closure, advisory/security assessment, complete Apple CPython/application coexistence, physical-device and product acceptance remain open. Current0804 Simulator R3 and R4 each passed original Git-cache admission, SwiftPM resolution, generated-lock and slice admission, then failed before target build/XCTest. R3 reached its120s readiness deadline; R4 stopped early when its runtime device-allocation du probe exceeded3s, not the240s readiness deadline. Both outcomes and independent reviews are retained; neither accepts Simulator/product/device behavior. R5 also passed original cache/SwiftPM/lock/slice admission, then reached240.131416583s readiness timeout before target build/XCTest. Its independent record review is closed; underlying migration delay cause remains unestablished. No R6 or current0804 Simulator/product/device acceptance. Separately,13 original desktop Host tests on alternate Node24.22.1 passed with closed independent reviews; declared24.5, embedded Node/Broker/both-app/device acceptance is not transferred.",
       "status": "IN_PROGRESS",
       "tasks": [
         "1221274730156742",
@@ -1893,7 +2090,7 @@
     },
     {
       "id": "G4",
-      "reason": "Historical70 iSH/0801 Mac2 invocations and actual0801 1800s soak retain original limits. New exact0804 native/VMM Mac1 campaign ran once with70 independent invocations,5warmups+30timed per route, alternating order and exact output/exit PASS. Original intake accepted descriptive host measurements only; different kernel/harness stacks, energy/thermal unavailable, comparisons[] and routingfalse. Raw closure and independent806-payload result consistency review are complete within scope. Full physical/product/energy/all-engine matrix remains unaccepted.",
+      "reason": "Historical70 iSH/0801 Mac2 invocations and actual0801 1800s soak retain original limits. New exact0804 native/VMM Mac1 campaign ran once with70 independent invocations,5warmups+30timed per route, alternating order and exact output/exit PASS. Original intake accepted descriptive host measurements only; different kernel/harness stacks, energy/thermal unavailable, comparisons[] and routingfalse. Raw closure and independent806-payload result consistency review are complete within scope. Full physical/product/energy/all-engine matrix remains unaccepted. Thirteen original desktop Host functional cases pass; sparse monitoring and single-command durations do not close energy, physical/product, exact-version or all-engine comparison requirements.",
       "status": "IN_PROGRESS",
       "tasks": [
         "1221274717703468"
@@ -1901,7 +2098,7 @@
     },
     {
       "id": "G5",
-      "reason": "Original updater has reviewed immutable0804 source profile and frozen-evidence Renovate protection. Actual0801\u21920804\u21920801 fixture19 rows PASS with4 boots and independently restored prior snapshot. Existing linux-poc-controls workflow actually passed183 pure controls on d5a4d784 in run48150539677 attempt1 with zero skipped tests; authenticated artifact and independent review retained. Full product update PR/migration/crash recovery, protected credentials remain open; fresh original inventory1934 manifests plus native lock and independent Git parity passed on82b485c3; the183 historical controls are reused only for39 unchanged consumed files, not R3/R4/R5 native coverage; no shipping runtime pin or duplicate updater. Repository-level protection-read and Renovate token names are absent in the00:19 capture; no credential values or inheritance claim.",
+      "reason": "Original updater has reviewed immutable0804 source profile and frozen-evidence Renovate protection. Actual0801\u21920804\u21920801 fixture19 rows PASS with4 boots and independently restored prior snapshot. Existing linux-poc-controls workflow actually passed183 pure controls on d5a4d784 in run48150539677 attempt1 with zero skipped tests; authenticated artifact and independent review retained. Full product update PR/migration/crash recovery, protected credentials remain open; fresh original inventory1934 manifests plus native lock and independent Git parity passed on82b485c3; the183 historical controls are reused only for39 unchanged consumed files, not R3/R4/R5 native coverage; no shipping runtime pin or duplicate updater. Repository-level protection-read and Renovate token names are absent in the02:11 capture; no credential values or inheritance claim.",
       "status": "IN_PROGRESS",
       "tasks": [
         "1221274717712143",
@@ -1918,7 +2115,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T00:43:39.164572+00:00",
+  "observedAtUTC": "2026-12-09T02:33:40.943152+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,
