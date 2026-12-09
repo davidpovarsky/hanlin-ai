@@ -1,0 +1,20 @@
+[
+  {
+    "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+    "kind": "literal_replace",
+    "before": "        return [\n            // Original 0.18.9 chart data uses a child-only Series list.\n",
+    "after": "        return [\n            // Original 0.18.9 radial data uses two arrays, without child nodes.\n            // Legend and data visibility remain local to the renderer.\n            definition(\"RadialChart\", semanticID: \"hanlin.component.radial-chart\",\n                properties: [\"labels\": array(string), \"values\": array(number)],\n                required: [\"labels\", \"values\"],\n                examples: [\"labels\": .array([.string(\"First\"), .string(\"Second\"), .string(\"Third\")]),\n                    \"values\": .array([.number(25), .number(50), .number(0)])],\n                interactive: true),\n            // Original 0.18.9 chart data uses a child-only Series list.\n"
+  },
+  {
+    "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+    "kind": "literal_replace",
+    "before": "            \"RadarChart\", \"Series\"\n",
+    "after": "            \"RadarChart\", \"Series\", \"RadialChart\"\n"
+  },
+  {
+    "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+    "kind": "literal_replace",
+    "before": "\n}\n\nprivate func requiredMetadata",
+    "after": "\n    @Test(arguments: [\"original\", \"torah\"])\n    func radialMetadataPreservesOriginalArraysAndLocalStateBoundaries(_ key: String) async throws {\n        let catalog = try key == \"torah\" ? OpenUICatalogs.torah() : OpenUICatalogs.original()\n        let metadata = try await requiredMetadata(catalog.reference)\n        let radial = try #require(metadata.definition(named: \"RadialChart\"))\n        #expect(radial.reference == .init(\"hanlin.component.radial-chart\"))\n\n        let string: HanlinValueSchema = .string(minLength: nil, maxLength: nil, pattern: nil)\n        let number: HanlinValueSchema = .number(minimum: nil, maximum: nil)\n        #expect(radial.resolvedPropertySchema == .object(\n            properties: [\n                \"labels\": .array(items: string, minItems: nil, maxItems: nil),\n                \"values\": .array(items: number, minItems: nil, maxItems: nil)\n            ], required: [\"labels\", \"values\"], additionalProperties: false\n        ))\n        #expect(radial.childSlots.isEmpty)\n        #expect(radial.bindings.isEmpty)\n        #expect(radial.actions.isEmpty)\n        #expect(radial.requirements.accessibility.labelSource == .hostProvided)\n        #expect(radial.requirements.accessibility.valueProperty == nil)\n        #expect(radial.requirements.minimumHitTargetPoints == 44)\n        #expect(radial.mapping.catalog == catalog.reference)\n        #expect(!metadata.childOnlyComponentNames.contains(\"RadialChart\"))\n        #expect(!metadata.unavailableComponentNames.contains(\"RadialChart\"))\n\n        // Metadata preserves supplied numbers and array lengths. Plot eligibility\n        // and complete-data fallback remain with the original renderer.\n        let data: [String: PresentationValue] = [\n            \"labels\": .array([.string(\"First\"), .string(\"Second\")]),\n            \"values\": .array([.number(-5), .number(0), .number(1e20)])\n        ]\n        let example = HanlinComponentDefinition(\n            reference: radial.reference, mapping: radial.mapping, usage: radial.usage,\n            resolvedPropertySchema: radial.resolvedPropertySchema,\n            exampleProperties: data, bindings: radial.bindings, actions: radial.actions,\n            childSlots: radial.childSlots, requirements: radial.requirements\n        )\n        try radial.validateMetadata()\n        try example.validateMetadata()\n        let restored = try JSONDecoder().decode(\n            HanlinComponentDefinition.self, from: JSONEncoder().encode(example)\n        )\n        #expect(restored == example)\n        #expect(restored.exampleProperties == data)\n    }\n\n}\n\nprivate func requiredMetadata"
+  }
+]

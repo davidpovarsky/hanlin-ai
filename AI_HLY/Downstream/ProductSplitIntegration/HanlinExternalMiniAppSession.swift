@@ -54,13 +54,54 @@ final class HanlinExternalMiniAppSession {
         }
     }
 
-    func load() async {
-        guard request == nil, !loading else { return }
+    private typealias LoadOrigin = (generation: UUID, requestID: UUID)
+
+    func beginLoad() -> UUID? {
+        guard request == nil, !loading else { return nil }
         loading = true
         let generation = UUID()
         loadGeneration = generation
+        return generation
+    }
+
+    func endLoad(_ generation: UUID) {
+        if loadGeneration == generation { loading = false }
+    }
+
+    func discardCancelledLoad(_ generation: UUID) {
+        guard loadGeneration == generation else { return }
+        if result == nil { request = nil }
+        provider = nil
+        platform = nil
+    }
+
+    func makeLoadCallbacks(for generation: UUID) -> (
+        operation: HanlinMiniAppExternalOperation,
+        complete: @MainActor @Sendable (HanlinValue) async throws -> Void
+    ) {
+        let origin: LoadOrigin = (generation, requestID)
+        return (
+            operation: { [weak self] operation, payload in
+                guard let self else { throw CancellationError() }
+                return try await self.perform(operation, payload: payload, origin: origin)
+            },
+            complete: { [weak self] value in
+                guard let self else { throw CancellationError() }
+                try await self.complete(value, origin: origin)
+            }
+        )
+    }
+
+    private func requireCurrentLoad(_ origin: LoadOrigin?) throws {
+        guard let origin else { return }
+        guard loadGeneration == origin.generation, requestID == origin.requestID,
+              request?.id == origin.requestID else { throw CancellationError() }
+    }
+
+    func load() async {
+        guard let generation = beginLoad() else { return }
         var ownedPlatform: HanlinScriptingPlatform?
-        defer { if loadGeneration == generation { loading = false } }
+        defer { endLoad(generation) }
         do {
             let request = try restoreRequest()
             if result != nil { return }
@@ -73,10 +114,8 @@ final class HanlinExternalMiniAppSession {
                 return self.loadGeneration == generation && self.result == nil
                     && self.request?.id == self.requestID
             }
-            platform.externalMiniAppOperation = { [weak self] operation, payload in
-                guard let self else { throw CancellationError() }
-                return try await self.perform(operation, payload: payload)
-            }
+            let callbacks = makeLoadCallbacks(for: generation)
+            platform.externalMiniAppOperation = callbacks.operation
             self.platform = platform
             let provider = HanlinMiniAppsProvider(platform: platform)
             self.provider = provider
@@ -88,10 +127,7 @@ final class HanlinExternalMiniAppSession {
             }
             let input = Self.inputValue(request)
             let launchedView = try await provider.launch(item, includesDismissControl: false,
-                sharedInput: input, completeSharedRequest: { [weak self] value in
-                    guard let self else { throw CancellationError() }
-                    try await self.complete(value)
-                })
+                sharedInput: input, completeSharedRequest: callbacks.complete)
             try Task.checkCancellation()
             guard loadGeneration == generation, result == nil else { throw CancellationError() }
             view = launchedView
@@ -99,9 +135,7 @@ final class HanlinExternalMiniAppSession {
             ownedPlatform?.dismissActiveApplication()
             guard loadGeneration == generation else { return }
             if error is CancellationError {
-                if result == nil { request = nil }
-                provider = nil
-                platform = nil
+                discardCancelledLoad(generation)
                 return
             }
             self.error = error.localizedDescription
@@ -119,6 +153,11 @@ final class HanlinExternalMiniAppSession {
     }
 
     func perform(_ operation: String, payload: String) async throws -> String {
+        try await perform(operation, payload: payload, origin: nil)
+    }
+
+    private func perform(_ operation: String, payload: String, origin: LoadOrigin?) async throws -> String {
+        try requireCurrentLoad(origin)
         guard let request else { throw failure("The shared request is not ready.") }
         switch operation {
         case "miniapps.context":
@@ -138,13 +177,14 @@ final class HanlinExternalMiniAppSession {
             let item = try mailbox().writeAttachment(data, name: input["name"], typeIdentifier: input["typeIdentifier"])
             return String(decoding: try JSONEncoder().encode(item), as: UTF8.self)
         case "miniapps.complete":
-            try await completeJSON(Data(payload.utf8), returnsToSource: false)
+            try await completeJSON(Data(payload.utf8), returnsToSource: false, origin: origin)
             return #"{"ok":true}"#
         case "miniapps.cancel":
-            try await finish(MiniAppResult(requestID: request.id, status: .cancelled), returnsToSource: false)
+            try await finish(MiniAppResult(requestID: request.id, status: .cancelled),
+                             returnsToSource: false, origin: origin)
             return #"{"ok":true}"#
         case "miniapps.return":
-            let outcome = await returnToSource()
+            let outcome = try await returnToSource(validating: { try self.requireCurrentLoad(origin) })
             releaseEngine()
             return String(decoding: try JSONSerialization.data(withJSONObject: [
                 "ok": outcome == .opened,
@@ -210,6 +250,11 @@ final class HanlinExternalMiniAppSession {
 
     @discardableResult
     func returnToSource() async -> SourceReturnOutcome {
+        await returnToSource(validating: {})
+    }
+
+    private func returnToSource(validating validate: () throws -> Void) async rethrows -> SourceReturnOutcome {
+        try validate()
         guard !returning else { return .inProgress }
         guard let request, let result,
               let url = request.callbackURL(for: result) else { return .notAvailable }
@@ -227,7 +272,14 @@ final class HanlinExternalMiniAppSession {
         try await completeJSON(value.jsonValue().canonicalJSONData())
     }
 
-    private func completeJSON(_ data: Data, returnsToSource: Bool = true) async throws {
+    private func complete(_ value: HanlinValue, origin: LoadOrigin) async throws {
+        try requireCurrentLoad(origin)
+        try await completeJSON(value.jsonValue().canonicalJSONData(), origin: origin)
+    }
+
+    private func completeJSON(_ data: Data, returnsToSource: Bool = true,
+                              origin: LoadOrigin? = nil) async throws {
+        try requireCurrentLoad(origin)
         guard let request else { throw failure("The shared request is not ready.") }
         let value = try JSONSerialization.jsonObject(with: data, options: [.fragmentsAllowed])
         let receipt: MiniAppResult
@@ -248,10 +300,12 @@ final class HanlinExternalMiniAppSession {
                 items: [.init(kind: .json, text: String(decoding: data, as: UTF8.self),
                               typeIdentifier: "public.json")])
         }
-        try await finish(receipt, returnsToSource: returnsToSource)
+        try await finish(receipt, returnsToSource: returnsToSource, origin: origin)
     }
 
-    private func finish(_ receipt: MiniAppResult, returnsToSource: Bool = true) async throws {
+    private func finish(_ receipt: MiniAppResult, returnsToSource: Bool = true,
+                        origin: LoadOrigin? = nil) async throws {
+        try requireCurrentLoad(origin)
         let mailbox = try mailbox()
         if let saved = try mailbox.result(id: requestID) {
             result = saved

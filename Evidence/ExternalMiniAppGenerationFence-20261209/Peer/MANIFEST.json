@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "role": "Independent source peer; no test or Mac execution",
+  "candidateManifestSHA256": "227186fb1c0240c749cc6ea8861d6a6c85c683d923c55a2d278fa7437e349064",
+  "files": [
+    {
+      "path": "REVIEW.json",
+      "bytes": 15216,
+      "sha256": "cf78879becce7ea10b1312f4a8be7727e1c80f23907a9fd6cfef607ecc47842c",
+      "mode": 420
+    },
+    {
+      "path": "READSET.json",
+      "bytes": 18763,
+      "sha256": "125e3e9366dc99c922f0255acb79020e997d13ee39d44dcf4713324b46c10583",
+      "mode": 420
+    },
+    {
+      "path": "INDEPENDENT-CHECKS.json",
+      "bytes": 32145,
+      "sha256": "d9a322acf33b2a68f9dc1118dfdd8afb35aa8b573c899e1849d359bbb3fcc053",
+      "mode": 420
+    },
+    {
+      "path": "VERIFY-SOURCE.py",
+      "bytes": 7639,
+      "sha256": "9fbe0fdfaee57de1ed6acfcfef1a6b86973e973ea016284226e3d8cabe376f6a",
+      "mode": 420
+    },
+    {
+      "path": "FINAL-MEMBERSHIP-POSTREAD.json",
+      "bytes": 3958,
+      "sha256": "f62e3bb76359fb6b7e492f1646929752541ed389b277a95e4cf7b6011b923eb5",
+      "mode": 420
+    },
+    {
+      "path": "VERIFY-MEMBERSHIP.py",
+      "bytes": 1990,
+      "sha256": "abb19371f513825b5429e2043ab4254127b377e231d8a155ba5261a992adc2e4",
+      "mode": 420
+    },
+    {
+      "path": "REVIEWER-DIAGNOSTIC.json",
+      "bytes": 1129,
+      "sha256": "1d59c951ba7d23d2e420cdfc1d9ad63347b8039c18de5d3c44861890cdf9cbbd",
+      "mode": 420
+    },
+    {
+      "path": "README.md",
+      "bytes": 2374,
+      "sha256": "4f90d0812e6381b905d441796da042589d9866a4c240356c507e5d9488083e8e",
+      "mode": 420
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_68383e6814ba468087db6de670430bb4/script.py\"],\"output\":\"{\\\"kind\\\": \\\"REVIEWER_CHILD_LIST_SELECTOR_CORRECTION\\\", \\\"originalCheck\\\": \\\"Full source reversal already proved preservation, but the supplemental displayed selector chose the public property declaration rather than the assignment. This addendum selects only the quoted literal assignment.\\\", \\\"originalRawRetained\\\": true, \\\"sourceBytesChanged\\\": false, \\\"candidateExecuted\\\": false, \\\"originalAssignment\\\": \\\"childOnlyComponentNames: [\\\\\\\"CheckBoxItem\\\\\\\", \\\\\\\"Col\\\\\\\", \\\\\\\"RadioItem\\\\\\\", \\\\\\\"SelectItem\\\\\\\", \\\\\\\"Series\\\\\\\", \\\\\\\"SwitchItem\\\\\\\", \\\\\\\"TabItem\\\\\\\"]\\\", \\\"candidateAssignment\\\": \\\"childOnlyComponentNames: [\\\\\\\"CheckBoxItem\\\\\\\", \\\\\\\"Col\\\\\\\", \\\\\\\"RadioItem\\\\\\\", \\\\\\\"SelectItem\\\\\\\", \\\\\\\"Series\\\\\\\", \\\\\\\"SwitchItem\\\\\\\", \\\\\\\"TabItem\\\\\\\"]\\\", \\\"assignmentSHA256\\\": \\\"8c10f642fc2afafbbe538a630e2c2a38410a94eaa46bbc5906ca13c174b0f53f\\\", \\\"equal\\\": true}\",\"duration\":0.08,\"returncode\":0}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_68383e6814ba468087db6de670430bb4/script.py"
+    ],
+    "output": "{\"kind\": \"REVIEWER_CHILD_LIST_SELECTOR_CORRECTION\", \"originalCheck\": \"Full source reversal already proved preservation, but the supplemental displayed selector chose the public property declaration rather than the assignment. This addendum selects only the quoted literal assignment.\", \"originalRawRetained\": true, \"sourceBytesChanged\": false, \"candidateExecuted\": false, \"originalAssignment\": \"childOnlyComponentNames: [\\\"CheckBoxItem\\\", \\\"Col\\\", \\\"RadioItem\\\", \\\"SelectItem\\\", \\\"Series\\\", \\\"SwitchItem\\\", \\\"TabItem\\\"]\", \"candidateAssignment\": \"childOnlyComponentNames: [\\\"CheckBoxItem\\\", \\\"Col\\\", \\\"RadioItem\\\", \\\"SelectItem\\\", \\\"Series\\\", \\\"SwitchItem\\\", \\\"TabItem\\\"]\", \"assignmentSHA256\": \"8c10f642fc2afafbbe538a630e2c2a38410a94eaa46bbc5906ca13c174b0f53f\", \"equal\": true}",
+    "duration": 0.08,
+    "returncode": 0
+  },
+  "isError": false
+}

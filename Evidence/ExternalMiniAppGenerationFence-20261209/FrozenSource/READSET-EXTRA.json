@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "base": "bf19614c6929aab47ded99d29e50d984379b45d6",
+  "reads": [
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+      "bytes": 9297,
+      "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42",
+      "ranges": [
+        [
+          159,
+          190
+        ]
+      ],
+      "purpose": "Original status enum and immutable request/result fields"
+    },
+    {
+      "path": "AI_HLYTests/HanlinMiniAppDiscoveryAndCaptureTests.swift",
+      "bytes": 38617,
+      "sha256": "92eeb439bd1682a607cb45ebfbffd89e43d3b8bc70ef6dbb4d7e3d8feec35f89",
+      "ranges": [
+        [
+          1,
+          20
+        ],
+        [
+          255,
+          288
+        ]
+      ],
+      "purpose": "Existing MainActor XCTest actual-callback-entry/continuation/3s-fulfillment source pattern; not an inherited native PASS"
+    }
+  ],
+  "primary24SourceReadset": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-interface-result-audit03/SOURCE-READSET.json",
+  "primary24SHA256": "a14e6dbab4d9a2956471a4165c635d1a6b623bfc2ad4b5ad523100b1ac58c369"
+}

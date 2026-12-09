@@ -1,0 +1,91 @@
+{
+  "kind": "AUTHORED_SWIFT_CASE_LEDGER_NOT_RUNTIME_RESULT",
+  "base": "1ce285f3b9e18c9387588aba888b5ca21c0882d2",
+  "existingMethods": [
+    {
+      "name": "exactBundledProvenanceAndExistingMappings",
+      "cases": 2
+    },
+    {
+      "name": "descriptionsDoNotMutateHistoricalProfilesOrInstallCatalogs",
+      "cases": 1
+    },
+    {
+      "name": "unsupportedReferencesAndUnmappedComponentsRemainUnavailable",
+      "cases": 1
+    },
+    {
+      "name": "changedBundledInterpreterCannotReuseReviewedDescriptions",
+      "cases": 1
+    },
+    {
+      "name": "mixedReviewedResourceTuplesRemainUnavailable",
+      "cases": 1
+    },
+    {
+      "name": "tabsMetadataPreservesOriginalChildAndSelectionBoundaries",
+      "cases": 2
+    },
+    {
+      "name": "fieldAndActionMetadataPreservesOriginalProtocolBoundaries",
+      "cases": 1
+    },
+    {
+      "name": "tableMetadataPreservesOriginalColumnAndLocalStateBoundaries",
+      "cases": 2
+    },
+    {
+      "name": "columnMetadataRoundTripsUnconstrainedExampleData",
+      "cases": 5
+    },
+    {
+      "name": "radarMetadataPreservesOriginalSeriesAndLocalLegendBoundaries",
+      "cases": 2
+    },
+    {
+      "name": "seriesMetadataRoundTripsOriginalNumericData",
+      "cases": 4
+    }
+  ],
+  "addedMethod": {
+    "name": "radialMetadataPreservesOriginalArraysAndLocalStateBoundaries",
+    "arguments": [
+      "original",
+      "torah"
+    ],
+    "cases": 2
+  },
+  "totals": {
+    "before": {
+      "methods": 11,
+      "authoredCases": 22
+    },
+    "after": {
+      "methods": 12,
+      "authoredCases": 24
+    }
+  },
+  "preservedAssertions": "All prior source reverses byte-exact after removal of the appended method and the one required aggregate-membership addition.",
+  "newContract": [
+    "Canonical required labels:string[] and values:number[]; no extra fields or number/cardinality restrictions.",
+    "Empty childSlots, bindings/actions, no model value property; standalone context and exact original catalog mapping.",
+    "Existing interactive renderer requirement of44 points, with host-provided label.",
+    "Original metadata validation and Codable preserve negative/zero/large values and mismatched array lengths without claiming plotting eligibility or renderer parity."
+  ],
+  "execution": {
+    "swift": "NOT_RUN",
+    "native": "NOT_RUN",
+    "mountedUI": "NOT_RUN",
+    "macCalls": 0
+  },
+  "staticChecksOnly": {
+    "sourceChecksSHA256": "42db1fcee56e5eb31f3e0aa906a224303304f07c3c458160a198e85d6b757649",
+    "literalReversals": 3,
+    "productDiffCheck": 0
+  },
+  "retainedDiagnostic": {
+    "path": "SOURCE-CHECKS-ATTEMPT01.json",
+    "sha256": "a819af682b8e4ed09f1547e5190903af16e68c30978dd7806470806a74481673",
+    "scope": "Author-side regex omitted inline @Test func declarations. Candidate bytes were not changed or replayed to correct the checker."
+  }
+}

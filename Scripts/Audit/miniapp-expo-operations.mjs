@@ -12,7 +12,22 @@ export function auditExpoOperationRoutes({adapter, externalSession, shortcutSess
   const direct = caseOperations(adapter.text.slice(0, marker));
   const delegated = caseOperations(externalSession.text.slice(start, end)).filter(name => name.startsWith('miniapps.'));
   const delegates = /if\s+operation\.hasPrefix\("miniapps\."\),\s*let\s+externalMiniAppOperation\s*\{\s*return\s+try\s+await\s+externalMiniAppOperation\(operation,\s*payloadJSON\)/.test(adapter.text);
-  const callbackInstalled = /platform\.externalMiniAppOperation\s*=\s*\{\s*\[weak self\]\s+operation,\s*payload\s+in\s*guard\s+let\s+self\s+else\s*\{\s*throw\s+CancellationError\(\)\s*\}\s*return\s+try\s+await\s+self\.perform\(operation,\s*payload:\s*payload\)/.test(externalSession.text);
+  // Follow the factory used by the actual load. A matching unused helper must
+  // not establish the callback connection or authorize an unrelated generation.
+  const load = externalSession.text.match(
+    /^    func\s+load\(\)\s+async\s*\{([\s\S]*?)^    \}/m)?.[1] ?? '';
+  const callbackFactory = externalSession.text.match(
+    /^    func\s+makeLoadCallbacks\(for\s+generation:\s*UUID\)\s*->\s*\(\s*operation:\s*HanlinMiniAppExternalOperation,\s*complete:\s*@MainActor\s+@Sendable\s+\(HanlinValue\)\s+async\s+throws\s*->\s*Void\s*\)\s*\{([\s\S]*?)^    \}/m)?.[1] ?? '';
+  const boundPerform = externalSession.text.match(
+    /^    private\s+func\s+perform\(_\s+operation:\s*String,\s*payload:\s*String,\s*origin:\s*LoadOrigin\?\)\s+async\s+throws\s*->\s*String\s*\{([\s\S]*?)^    \}/m)?.[1] ?? '';
+  const originValidation = externalSession.text.match(
+    /^    private\s+func\s+requireCurrentLoad\(_\s+origin:\s*LoadOrigin\?\)\s+throws\s*\{([\s\S]*?)^    \}/m)?.[1] ?? '';
+  const callbackInstalled = /private\s+typealias\s+LoadOrigin\s*=\s*\(generation:\s*UUID,\s*requestID:\s*UUID\)/.test(externalSession.text)
+    && /guard\s+let\s+generation\s*=\s*beginLoad\(\)\s+else\s*\{\s*return\s*\}/.test(load)
+    && /let\s+callbacks\s*=\s*makeLoadCallbacks\(for:\s*generation\)\s*platform\.externalMiniAppOperation\s*=\s*callbacks\.operation/.test(load)
+    && /let\s+origin:\s*LoadOrigin\s*=\s*\(generation,\s*requestID\)\s*return\s*\(\s*operation:\s*\{\s*\[weak self\]\s+operation,\s*payload\s+in\s*guard\s+let\s+self\s+else\s*\{\s*throw\s+CancellationError\(\)\s*\}\s*return\s+try\s+await\s+self\.perform\(operation,\s*payload:\s*payload,\s*origin:\s*origin\)\s*\},/.test(callbackFactory)
+    && /^\s*try\s+requireCurrentLoad\(origin\)\s*guard\s+let\s+request\s+else/.test(boundPerform)
+    && /^\s*guard\s+let\s+origin\s+else\s*\{\s*return\s*\}\s*guard\s+loadGeneration\s*==\s*origin\.generation,\s*requestID\s*==\s*origin\.requestID,\s*request\?\.id\s*==\s*origin\.requestID\s+else\s*\{\s*throw\s+CancellationError\(\)\s*\}/.test(originValidation);
   // Keep every appended constructor capability explicit: the assistant factory
   // belongs to this platform, and the prepared publisher retains its owning
   // platform/session/installed generation. Arbitrary initializer tails do not

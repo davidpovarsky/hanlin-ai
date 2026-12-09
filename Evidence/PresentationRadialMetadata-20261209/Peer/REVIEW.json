@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "reviewer": {
+    "collaboration": "/root/shortcuts_source",
+    "agentId": "agent-14daa35ad629433db81cee0c1ee427f6",
+    "run": "chat-c93670e47e7c45239f4e302f4c335d38"
+  },
+  "author": "/root/presentation_sdk",
+  "subject": {
+    "directory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radial-metadata-source01/immutable01",
+    "manifestSHA256": "b1155ee7c634e63bec8f4b0f9e67e4656920791a9df0ac84ed79dad03751530d",
+    "payloads": 21,
+    "payloadBytes": 461268,
+    "base": "1ce285f3b9e18c9387588aba888b5ca21c0882d2",
+    "patchSHA256": "b7675edf321d036f895d7e9029b959165c0ee892f584460d03b7acb324959c4a",
+    "metadataSHA256": "b13ee23abe995f2b797742a8a90039913bebe2599da337ebb224d882f327f530",
+    "testSHA256": "4198a1725b03cf75e9a3691323d9452e410b6159e472c530bb41d22dd771c311"
+  },
+  "decision": "NO_BLOCKING_FINDING_IN_REQUESTED_SOURCE_DELTA",
+  "scope": "Independent new RadialChart descriptor/schema/consumer/test-assertion review. This does not execute Swift, the metadata helper, a renderer, a generator or a Mac phase.",
+  "observations": [
+    {
+      "topic": "Exact canonical property boundary",
+      "finding": "The retained @openuidev/react-ui0.18.9 RadialChart.ts d1e833 requires labels:z.array(z.string()) and values:z.array(z.number()), with no optional properties or child nodes. The new descriptor uses exactly required labels:string[] and values:number[] through the original unbounded array/string/number helpers. It adds no height, variant, children, binding, action or selection field."
+    },
+    {
+      "topic": "Existing consumer route",
+      "finding": "NativeOpenUINode already maps RadialChart to NativeOpenUIPolarChart(.radial). The gallery already selects the radial root and uses labels plus25/50/0 values. The existing gallery metadata disclosure and Studio onUseComponent carry this descriptor through the original design-reference contract. These source files and eight exact consumer Git rows remain unchanged."
+    },
+    {
+      "topic": "Local interaction and limits",
+      "finding": "interactive:true reuses the existing44-point/host-provided-label requirements for local legend/disclosure controls. It does not authorize a model action or introduce form state. The original child-only list remains exactly the seven prior names; RadialChart is a standalone root."
+    },
+    {
+      "topic": "No renderer parity inflation",
+      "finding": "The React wrapper can pad a missing values element with zero and has a legacy Slice fallback. Native data projection instead requires equal lengths, finite nonnegative values to plot and preserves complete data for fallback. The descriptor/test deliberately avoid importing those plot restrictions into the canonical metadata arrays and do not claim malformed-input or rendering parity."
+    },
+    {
+      "topic": "Preservation",
+      "finding": "Three independent literal reversals recover both full baseline files. The22 existing definitions and relative order, four complete resource tuples, original cache/load/resource gates, child list and old11 test methods are retained. Only the expected aggregate member and one appended original/torah method change the test."
+    },
+    {
+      "topic": "New assertion validity",
+      "finding": "The new method checks exact semanticID/catalog, full two-array schema, no children/bindings/actions/model value, standalone/unavailable membership, and original accessibility requirements. It calls the original metadata validator and Codable model on negative/zero/large values and mismatched lengths and compares the full restored definition and exact data. That is documentation-data preservation, not plot eligibility or UI acceptance."
+    }
+  ],
+  "independentEvidence": {
+    "all21BytesAndPhysicalModesExact": true,
+    "totalBytes": 461268,
+    "baseGitAndLiveSourceExact": true,
+    "liveFullGitDiffMatchesFrozenPatch": true,
+    "sourcePhysicalModes": "0664 retained; original Gitmode100644",
+    "stagedIndexEmptyAtReview": true,
+    "literalReversals": 3,
+    "priorDefinitions": 22,
+    "resourceTuples": 4,
+    "protectedConsumers": 8,
+    "semanticIDAbsentAtBasePackages": true,
+    "checker": "INDEPENDENT-CHECKS.py",
+    "result": "INDEPENDENT-CHECKS01.json",
+    "childListCorrection": "CHILD-LIST-ADDENDUM.json"
+  },
+  "authoredTests": {
+    "oldMethods": 11,
+    "oldCases": 22,
+    "addedMethods": 1,
+    "addedCases": 2,
+    "totalMethods": 12,
+    "totalCases": 24,
+    "status": "ALL_NOT_RUN",
+    "priorBasis": "Accepted Radar peer1c52 and byte-identical baseline; no old test or metadata execution repeated."
+  },
+  "readScope": {
+    "full": [
+      "PRODUCT.patch",
+      "EDIT-OPERATIONS.json",
+      "PLAN.json",
+      "README.md",
+      "SOURCE-CHECKS-ATTEMPT01.json",
+      "SOURCE-CHECKS.json",
+      "TEST-LEDGER.json",
+      "readset/ROOT-SCOPE.json",
+      "readset/PROVENANCE.json",
+      "readset/AGENTS.md",
+      "pinned RadialChart.ts"
+    ],
+    "candidate": "Full new descriptor and appended test; original loader/helper/resource prefix read. Entire remaining baseline bodies preserved by full-file reverse and matched accepted Radar bytes; not an additional semantic reread of every older definition.",
+    "consumers": "Exact retained NativeOpenUIPolarChart lines1–115,160–265,300–323 and recorded NativeOpenUINode/gallery/Studio source sections. Full-file source hashes and Git equality are recorded separately; a range read is not a full-file semantic audit.",
+    "authority": "Root's exact two-path source authorization read. The82KB inventory authority history was hash-verified, not claimed fully semantically reread."
+  },
+  "diagnostics": [
+    "Author checker initially omitted inline @Test func declarations; retained a819 diagnostic was read. Correction only changed its counting regex, with no product or test replay.",
+    "Reviewer independent result initially displayed the public childOnly property declaration because its supplemental selector was too broad. Full-file reversal already preserved the actual list. A focused quoted-assignment comparison verifies the exact seven-name list and is retained as CHILD-LIST-ADDENDUM; original reviewer result remains unmodified."
+  ],
+  "limits": [
+    "No compiler or Swift Testing result is inferred. All12 methods/24 authored cases remain NOT_RUN.",
+    "No Apple/UI/RTL/accessibility/cold/performance/physical/native parity acceptance is added.",
+    "No source edit, commit, push, packet refresh or Mac allocation by reviewer. P retains product ownership; root owns integration and native gates.",
+    "No full Asana history read or exhaustive reread of unrelated chart families is claimed."
+  ]
+}

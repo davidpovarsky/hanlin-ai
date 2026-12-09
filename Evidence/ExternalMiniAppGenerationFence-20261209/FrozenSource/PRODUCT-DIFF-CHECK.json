@@ -1,0 +1,16 @@
+{
+  "command": [
+    "git",
+    "-C",
+    "/mnt/development/projects/worktrees/hanlin-external-miniapp-generation-3be487f3",
+    "diff",
+    "--check",
+    "--",
+    "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+    "HanlinMiniAppsTests/CrossAppInvocationTests.swift"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "testExecution": false
+}

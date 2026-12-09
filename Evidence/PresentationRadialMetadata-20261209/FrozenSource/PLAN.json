@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "title": "RadialChart original metadata extension",
+  "owner": "/root/presentation_sdk",
+  "agentID": "agent-ba2fd4f17e2148db9585aa5634288be4",
+  "base": "1ce285f3b9e18c9387588aba888b5ca21c0882d2",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-radial-metadata-3be487f3",
+  "branch": "hanlin/radial-metadata-20261209-3be487f3",
+  "phase": "FROZEN_SOURCE_FOR_PEER_BEFORE_COMMIT",
+  "rootScope": "readset/ROOT-SCOPE.json",
+  "sourceRows": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "bytes": 21216,
+      "sha256": "b13ee23abe995f2b797742a8a90039913bebe2599da337ebb224d882f327f530",
+      "mode": "0o664"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "bytes": 26041,
+      "sha256": "4198a1725b03cf75e9a3691323d9452e410b6159e472c530bb41d22dd771c311",
+      "mode": "0o664"
+    }
+  ],
+  "sourceEditCount": 2,
+  "canonicalSchema": {
+    "package": "@openuidev/react-ui",
+    "version": "0.18.9",
+    "path": "readset/upstream/src/genui-lib/Charts/RadialChart.ts",
+    "sha256": "d1e8330957f09123a4cf90db6a2e2f5d09b3a7e71381242e7bc903c84e750de6",
+    "required": {
+      "labels": "string[]",
+      "values": "number[]"
+    },
+    "optional": {},
+    "children": []
+  },
+  "semanticID": "hanlin.component.radial-chart",
+  "semanticIDSourceCheck": "Exact git grep within Packages at base1ce285 returned1 with no matches before edit; no preexisting package definition found.",
+  "change": "One descriptor using the existing definition helper, one exact aggregate membership addition, one original/torah contract test method.",
+  "preserved": {
+    "priorDefinitions": 22,
+    "definitionOrder": true,
+    "resourceTuples": 4,
+    "childOnlyList": true,
+    "existingMethods": 11,
+    "existingAuthoredCases": 22,
+    "renderer": true,
+    "gallery": true,
+    "studio": true,
+    "profiles": true,
+    "bindingsAndActions": true,
+    "TaskWorkspace": true,
+    "A2UI837Packet03": true
+  },
+  "noNewFields": [
+    "variant",
+    "height",
+    "children",
+    "binding",
+    "action",
+    "selection",
+    "legend state"
+  ],
+  "evidence": {
+    "productPatchSHA256": "b7675edf321d036f895d7e9029b959165c0ee892f584460d03b7acb324959c4a",
+    "operationsSHA256": "c3e1ef9454af19f0b377fe0d382ee9a7dd9ed903ebdf36a15cbe9336c78c0bb1",
+    "sourceChecksSHA256": "42db1fcee56e5eb31f3e0aa906a224303304f07c3c458160a198e85d6b757649",
+    "preEditReadsetManifestSHA256": "69a0a33121827b338db5eefdce71bc93aa386d82acc051c9bd36d0dfb4f3fe83",
+    "inventoryFindingSHA256": "086bde0fe45c4c25879238c49e55f5e3146fd76baf7d871760e0f8bfe1772e28"
+  },
+  "tests": {
+    "newMethods": 1,
+    "newAuthoredCases": 2,
+    "totalMethods": 12,
+    "totalAuthoredCases": 24,
+    "swiftExecution": "NOT_RUN"
+  },
+  "peer": {
+    "assigned": "/root/shortcuts_source",
+    "status": "PENDING",
+    "reviewSHA256": null
+  },
+  "gates": {
+    "localCommitAuthorized": false,
+    "pushAuthorized": false,
+    "rootIntegrationAuthorized": false,
+    "swiftExecutionAuthorized": false,
+    "macExecutionAuthorized": false,
+    "nativeAllocationBytes": 0
+  },
+  "caveats": [
+    "Metadata describes the original canonical schema; it neither validates a wire program nor changes plot eligibility.",
+    "The original React wrapper's legacy Slice fallback/zero-fill differs from native full-data fallback. No native/React malformed-input parity is claimed.",
+    "Own source files remain unstaged; accepted Radar worktree remains clean. No new snapshot/engine/catalog/runtime was built."
+  ]
+}
