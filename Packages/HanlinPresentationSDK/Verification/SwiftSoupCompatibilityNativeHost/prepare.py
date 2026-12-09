@@ -43,6 +43,11 @@ def generate():
             # The fixture default otherwise adds an x86_64 test slice on Apple Silicon.
             if objects[key]["name"] == "Debug":
                 settings["ONLY_ACTIVE_ARCH"] = "YES"
+            # The actual accepted application uses normal Xcode simulator signing.
+            # The old review fixture disabled sealing and produced invalid bundles.
+            settings.pop("CODE_SIGNING_ALLOWED", None)
+            settings.pop("CODE_SIGNING_REQUIRED", None)
+            settings["CODE_SIGN_STYLE"] = "Automatic"
             settings["PRODUCT_BUNDLE_IDENTIFIER"] = "com.itorah.hanlin.swiftsoup-compatibility-native" + ("" if target is app else ".tests")
             if target is tests:
                 settings["TEST_HOST"] = "$(BUILT_PRODUCTS_DIR)/" + SCHEME + ".app/" + SCHEME
@@ -112,6 +117,7 @@ def generate():
         "host_loading":"Original app target dependency, TEST_HOST and BUNDLE_LOADER retained with isolated names",
         "platform":"iOS Simulator 27, arm64, Debug, Swift 6, original SDK with the explicit SwiftSoup 2.14.4 candidate",
         "debug_architecture":"ONLY_ACTIVE_ARCH=YES; inspect Test-action settings for the actual selected destination",
+        "signing_route":"Original Xcode Automatic simulator signing; no review-only NO overrides; verify actual app and test bundle before native launch",
         "production_source_route":"Local original HanlinPresentationSDK with only its explicit SwiftSoup 2.14.4 dependency change; original production sources/resources",
         "test_sources":inputs,
         "selected_suites":[Path(name).stem for name in FILES],

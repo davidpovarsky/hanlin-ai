@@ -1,0 +1,85 @@
+{
+  "at": 1796777785.726594,
+  "scope": "Read-only signature inspection, no re-sign or security changes",
+  "products_unchanged": true,
+  "observations": [
+    {
+      "path": "/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app",
+      "kind": "display",
+      "argv": [
+        "/usr/bin/codesign",
+        "-dvvv",
+        "/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Executable=/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/HanlinMediaPolicyNativeHost\nIdentifier=HanlinMediaPolicyNativeHost\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=436 flags=0x20002(adhoc,linker-signed) hashes=10+0 location=embedded\nHash type=sha256 size=32\nCandidateCDHash sha256=f933b547e3a6ed18349418c540a85b6a3cd231de\nCandidateCDHashFull sha256=f933b547e3a6ed18349418c540a85b6a3cd231decb046cd25a567af67a14f47d\nHash choices=sha256\nCMSDigest=f933b547e3a6ed18349418c540a85b6a3cd231decb046cd25a567af67a14f47d\nCMSDigestType=2\nCDHash=f933b547e3a6ed18349418c540a85b6a3cd231de\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app",
+      "kind": "verify",
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=3",
+        "/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app: code has no resources but signature indicates they must be present\n"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/HanlinMediaPolicyNativeHost",
+      "kind": "display",
+      "argv": [
+        "/usr/bin/codesign",
+        "-dvvv",
+        "/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/HanlinMediaPolicyNativeHost"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Executable=/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/HanlinMediaPolicyNativeHost\nIdentifier=HanlinMediaPolicyNativeHost\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=436 flags=0x20002(adhoc,linker-signed) hashes=10+0 location=embedded\nHash type=sha256 size=32\nCandidateCDHash sha256=f933b547e3a6ed18349418c540a85b6a3cd231de\nCandidateCDHashFull sha256=f933b547e3a6ed18349418c540a85b6a3cd231decb046cd25a567af67a14f47d\nHash choices=sha256\nCMSDigest=f933b547e3a6ed18349418c540a85b6a3cd231decb046cd25a567af67a14f47d\nCMSDigestType=2\nCDHash=f933b547e3a6ed18349418c540a85b6a3cd231de\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/HanlinMediaPolicyNativeHost",
+      "kind": "verify",
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=3",
+        "/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/HanlinMediaPolicyNativeHost"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/HanlinMediaPolicyNativeHost: code has no resources but signature indicates they must be present\n"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/PlugIns/HanlinMediaPolicyNativeTests.xctest",
+      "kind": "display",
+      "argv": [
+        "/usr/bin/codesign",
+        "-dvvv",
+        "/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/PlugIns/HanlinMediaPolicyNativeTests.xctest"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Executable=/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/PlugIns/HanlinMediaPolicyNativeTests.xctest/HanlinMediaPolicyNativeTests\nIdentifier=HanlinMediaPolicyNativeTests\nFormat=bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=340149 flags=0x20002(adhoc,linker-signed) hashes=10626+0 location=embedded\nHash type=sha256 size=32\nCandidateCDHash sha256=0d02b91800881a3f6fb4dc7c101f8987d42fb671\nCandidateCDHashFull sha256=0d02b91800881a3f6fb4dc7c101f8987d42fb671c1ec25b9bd2ffacfa8fc4b64\nHash choices=sha256\nCMSDigest=0d02b91800881a3f6fb4dc7c101f8987d42fb671c1ec25b9bd2ffacfa8fc4b64\nCMSDigestType=2\nCDHash=0d02b91800881a3f6fb4dc7c101f8987d42fb671\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/PlugIns/HanlinMediaPolicyNativeTests.xctest",
+      "kind": "verify",
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=3",
+        "/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/PlugIns/HanlinMediaPolicyNativeTests.xctest"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/Users/m1/caches/managed/derived/9e7f1deefc32df65fd1c739f/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/PlugIns/HanlinMediaPolicyNativeTests.xctest: code has no resources but signature indicates they must be present\n"
+    }
+  ]
+}

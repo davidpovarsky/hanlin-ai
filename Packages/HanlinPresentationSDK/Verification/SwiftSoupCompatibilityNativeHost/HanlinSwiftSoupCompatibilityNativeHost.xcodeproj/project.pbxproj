@@ -41,8 +41,6 @@
 				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG Xcode $(inherited)";
 				"ENABLE_TESTABILITY" = "YES";
 				"CLANG_ENABLE_MODULES" = "YES";
-				"CODE_SIGNING_ALLOWED" = "NO";
-				"CODE_SIGNING_REQUIRED" = "NO";
 				"GENERATE_INFOPLIST_FILE" = "YES";
 				"GCC_PREPROCESSOR_DEFINITIONS" = ("DEBUG=1", "$(inherited)", );
 				"PRODUCT_NAME" = "HanlinSwiftSoupCompatibilityNativeHost";
@@ -54,6 +52,7 @@
 				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
 				"ONLY_ACTIVE_ARCH" = "YES";
+				"CODE_SIGN_STYLE" = "Automatic";
 			};
 		};
 		"05D363D511BE89CCDE4181D9" = {
@@ -117,8 +116,6 @@
 				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG Xcode $(inherited)";
 				"ENABLE_TESTABILITY" = "YES";
 				"CLANG_ENABLE_MODULES" = "YES";
-				"CODE_SIGNING_ALLOWED" = "NO";
-				"CODE_SIGNING_REQUIRED" = "NO";
 				"GENERATE_INFOPLIST_FILE" = "YES";
 				"GCC_PREPROCESSOR_DEFINITIONS" = ("DEBUG=1", "$(inherited)", );
 				"PRODUCT_NAME" = "HanlinSwiftSoupCompatibilityNativeTests";
@@ -128,6 +125,7 @@
 				"BUNDLE_LOADER" = "$(TEST_HOST)";
 				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks", );
 				"ONLY_ACTIVE_ARCH" = "YES";
+				"CODE_SIGN_STYLE" = "Automatic";
 			};
 		};
 		"A6A07A58203B002F35019378" = {

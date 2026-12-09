@@ -5,6 +5,7 @@
   "host_loading": "Original app target dependency, TEST_HOST and BUNDLE_LOADER retained with isolated names",
   "platform": "iOS Simulator 27, arm64, Debug, Swift 6, original SDK with the explicit SwiftSoup 2.14.4 candidate",
   "debug_architecture": "ONLY_ACTIVE_ARCH=YES; inspect Test-action settings for the actual selected destination",
+  "signing_route": "Original Xcode Automatic simulator signing; no review-only NO overrides; verify actual app and test bundle before native launch",
   "production_source_route": "Local original HanlinPresentationSDK with only its explicit SwiftSoup 2.14.4 dependency change; original production sources/resources",
   "test_sources": [
     {
@@ -34,7 +35,7 @@
     "HanlinRichMediaRetiredTransactionTests"
   ],
   "package_manifest_sha256": "5f0f12fa159842b94c624ebe6d3b2ae4f6661fcb371ae250cfeb245d5fc98576",
-  "generated_graph_sha256": "5ee6b30e388cafcb7d9471764c3e4affecc37188cc138021e1967377b4b5d205",
+  "generated_graph_sha256": "1244047c19831d71e09fa709b4099e0cf8823ab3ef481ba7ac24f5bef40a273f",
   "generated_scheme_sha256": "c03c729f175b8a7e2ccafef4366a259933b5476ec94d9fdeefd98437578cea22",
   "original_test_action": {
     "observed_revision": "f4403e72da6804de37cc30c2d4b7089d5821d54e",

@@ -5,6 +5,7 @@
   "host_loading": "Original app target dependency, TEST_HOST and BUNDLE_LOADER retained with isolated names",
   "platform": "iOS Simulator 27, arm64, Debug, Swift 6; actual original SDK manifest bound below",
   "debug_architecture": "ONLY_ACTIVE_ARCH=YES; inspect Test-action settings for the actual selected destination",
+  "signing_route": "Original Xcode Automatic simulator signing; no review-only NO overrides; verify actual app and test bundle before native launch",
   "production_source_route": "Local original HanlinPresentationSDK products and resources; resolved dependency identity recorded separately",
   "test_sources": [
     {
@@ -46,7 +47,7 @@
     "OpenUIToolInvocationWebKitTests"
   ],
   "package_manifest_sha256": "5f0f12fa159842b94c624ebe6d3b2ae4f6661fcb371ae250cfeb245d5fc98576",
-  "generated_graph_sha256": "3e4eaa25f03354169af4e9ae904555cc288bdc6df6493c9d6e02a3803adf5d9b",
+  "generated_graph_sha256": "4eb9386acb144e1d809aa6634908ad7fc365a3858caea795790eda8b3d4d5eaf",
   "generated_scheme_sha256": "70d962ed82a2d3bdbf163e9697c8d3e8f749dfbf915e932b2efdbe840244c0e8",
   "qualified_original_test_action": {
     "revision": "c806e88d37dee6667a5a23d173e22004f5a257c9",
