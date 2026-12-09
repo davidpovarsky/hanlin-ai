@@ -1,0 +1,125 @@
+{
+  "actualAuthorization": {
+    "bytes": 2168,
+    "logicalLabel": "authorization.json",
+    "sha256": "13ebde45e4da21d00a7cd2b6c9571a173e8e5d26e81bc6793a5e08a9fab73226"
+  },
+  "actualAuthorizationCustody": {
+    "GNU12ResultNotYetAcceptedAtThisAuthorization": true,
+    "count": 222,
+    "rootCommit": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+    "total": 266,
+    "unresolved": 44
+  },
+  "canonicalSourceIntake": {
+    "bytes": 7575,
+    "gitBlobID": "9fd7cdc53a6fc61ec13dac157f455ad1ed31b519",
+    "gitCommit": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+    "path": "docs/runtime/linux/npm-archive-source-20261209/root-intake.json",
+    "sha256": "030853df656d9a14d5fb65a2bb9b938fb99b0c6691bd4f6307ccbcbe782136bd"
+  },
+  "collector": {
+    "bytes": 30335,
+    "gitBlobID": "db90fcd11ce03a23ba59389bfea7b3afdcf83fad",
+    "gitCommit": "b54f5613428022e24e0e7e80e4c987b63d719162",
+    "path": "docs/runtime/linux/npm-archive-source-20261209/collect_source.py",
+    "sha256": "2acf85476333203911ede437bad4e67b249c11606ee37f05f4e467ed6738245a"
+  },
+  "historicalSourceTimeAcceptedCustody": {
+    "authority": {
+      "bytes": 11724,
+      "gitBlobID": "e9f0ed9d9297033de4f0ff526682487da4f76bf3",
+      "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+      "path": "docs/runtime/linux/netbase-raw-text-results-20261209/root-intake.json",
+      "sha256": "0836fd661e5831d57036638f114eade6d552a3643c935f1ec220f65a52c6dc5d"
+    },
+    "count": 204,
+    "newRowsFromPreparation": 0,
+    "root": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "total": 266,
+    "unresolved": 62
+  },
+  "independentSourceReview": {
+    "bytes": 15430,
+    "gitCommit": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+    "path": "docs/runtime/linux/npm-archive-source-20261209/source-review/closed/npm-archive-source-review.json",
+    "sha256": "a2776d8dd03e5326bb53f9b136385e192f88d43787e59a06093a1c54e4758ed7"
+  },
+  "noOriginalSourceAuditOrRequestRepeated": true,
+  "originalBoundOuter": {
+    "bytes": 4376,
+    "sha256": "e5a58b22e63e1f1ff77d32e799c2f8e54da6b8635e5e963415c71a6295389c79"
+  },
+  "plan": {
+    "bytes": 8744,
+    "gitCommit": "b54f5613428022e24e0e7e80e4c987b63d719162",
+    "path": "docs/runtime/linux/npm-archive-source-20261209/plan.json",
+    "sha256": "fd74487bfa3a19274927cc1f514a79374ad6deeaae3e711aea4e440788349a25"
+  },
+  "previousAcceptedTwoLocalInputs": {
+    "bytes": 6661,
+    "gitBlobID": "115b950facb81ffb587ca1d5a2af41b3972ec93c",
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "path": "docs/runtime/linux/npm-pip-local-results-20261209/ledger-delta.json",
+    "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+  },
+  "schema": 1,
+  "sevenOriginalRecipeAPIAndLedgerReferences": [
+    {
+      "bytes": 2979,
+      "gitBlobID": "b5d2a4fb98dce46ba1999419f9fb23e0e3317528",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/APKBUILD",
+      "sha256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8"
+    },
+    {
+      "bytes": 4404,
+      "gitBlobID": "a3b89c3883477338081f8d4f575776527c3011e3",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/response.body",
+      "sha256": "91372b1caa10d1ce14fcf9eb4a1224e92ae1d65ecfc575dbfa74f681d8b42f48"
+    },
+    {
+      "bytes": 1923,
+      "gitBlobID": "02ffe9638b29dd2f7e9c884f0557da1cf74b1716",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/response-receipt.json",
+      "sha256": "4f8f2981f52ca64c25798a2cc42d70a2c9949c186691fea17acf9d6ef82103b7"
+    },
+    {
+      "bytes": 703,
+      "gitBlobID": "9223684d8bd9780ecb47f7a8ed527137f7f6e766",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/request.json",
+      "sha256": "d01dcf07d4d62b55dfb9f1d64f5641ed156232f797611d75686603e610e0f698"
+    },
+    {
+      "bytes": 1340,
+      "gitBlobID": "81c88d10b62d1cc79bc64405567fb3366e261986",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/authenticated-source.json",
+      "sha256": "1d2ab260e15ecde671903792a2bdc11071985828cb1919d364dbbc344950b3e9"
+    },
+    {
+      "bytes": 6768,
+      "gitBlobID": "798b03b3b1d30c8dc3e1d2a97c48398693fc934f",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/lexical-declarations.json",
+      "sha256": "5aafa78487b25f2fda4b635babb48c7523e084cc293132fe6c01d4344d98bea2"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "sourceCommit": "b54f5613428022e24e0e7e80e4c987b63d719162",
+  "sourceManifest": {
+    "bytes": 1737,
+    "gitCommit": "b54f5613428022e24e0e7e80e4c987b63d719162",
+    "path": "docs/runtime/linux/npm-archive-source-20261209/manifest.json",
+    "sha256": "37172de1d197d8accb409daa56c80be4ad8c039d3d53fa9876a7d55f608bf875"
+  }
+}

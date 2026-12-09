@@ -1,0 +1,63 @@
+{
+  "archiveGitRevisionAsserted": false,
+  "bodyIdentityScope": "Inherited from the original failed-operation receipt and root capture manifest. This retention did not reopen or rehash the archive.",
+  "controllerCommit": "b54f5613428022e24e0e7e80e4c987b63d719162",
+  "controllerSHA256": "2acf85476333203911ede437bad4e67b249c11606ee37f05f4e467ed6738245a",
+  "distributionAllowed": false,
+  "elapsedSeconds": 0.329095625,
+  "expandedBytesIncludingHeadersAndPadding": 13999104,
+  "failure": {
+    "message": "aggregate notice retention cap exceeded",
+    "type": "Refusal"
+  },
+  "finishedUTC": "2026-12-09T06:16:09.613846+00:00",
+  "gzipStreamCRCAndLengthChecked": true,
+  "http": {
+    "entityBytesOnlyNotHTTPFraming": true,
+    "redirectsFollowed": 0,
+    "status": 200
+  },
+  "logicalInventoryComplete": false,
+  "maximumRequests": 1,
+  "nativeExecutions": 0,
+  "noticeInventoryComplete": false,
+  "packageInstallations": 0,
+  "physicalTar": {
+    "extensionHeaderCount": 0,
+    "physicalHeaderCountIncludingExtensions": 1943
+  },
+  "planSHA256": "fd74487bfa3a19274927cc1f514a79374ad6deeaae3e711aea4e440788349a25",
+  "productAcceptance": false,
+  "qualifiedArchiveFieldNotTransferred": "The raw receipt has a field named qualifiedArchive after checksum verification. That name is not source-custody acceptance; sourceCustodyQualified remains false.",
+  "receivedBodyIdentity": {
+    "bytes": 3072353,
+    "sha256": "fa0711dd513fa1386bbad3962a292cb813461cb57dedf07d6eb7efe76dffe897",
+    "sha512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5"
+  },
+  "recipeArchiveSHA512Verified": true,
+  "requestCount": 1,
+  "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+  "requestFinishedUTC": "2026-12-09T06:16:09.539487+00:00",
+  "requestStartedUTC": "2026-12-09T06:16:09.483643+00:00",
+  "responseBodyComplete": true,
+  "retries": 0,
+  "rootLicensePostInspectionGuardReached": false,
+  "schema": 1,
+  "scope": "Explicit safe field projection of the immutable original record; raw record remains private.",
+  "signatureVerified": false,
+  "sourceCustodyQualified": false,
+  "sourceGitRevision": null,
+  "sourceRecord": {
+    "bytes": 5230,
+    "logicalLabel": "receipt.json",
+    "sha256": "eae19fd1146d5c8f7407d3c5b8356a65eb15a3d663ef8f8889ba38fcc2c2eace"
+  },
+  "sourceVersion": "12.2.3",
+  "startedUTC": "2026-12-09T06:16:09.284759+00:00",
+  "status": "FAILED",
+  "substitutions": 0,
+  "unit": "NPM_ORIGINAL_REGISTRY_SOURCE",
+  "url": "https://registry.npmjs.org/npm/-/npm-12.2.3.tgz",
+  "workElapsedSeconds": 0.328710542,
+  "workFinishedUTC": "2026-12-09T06:16:09.613458+00:00"
+}

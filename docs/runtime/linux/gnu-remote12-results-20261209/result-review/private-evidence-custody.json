@@ -1,0 +1,30 @@
+{
+  "originalAuthorPrivateSnapshotsReused": true,
+  "privateFileCount": 27,
+  "privateManifest": {
+    "bytes": 5334,
+    "logicalName": "private-manifest.json",
+    "sha256": "71fd6cdc319004f78c0b87a330ec21ca3bc0c4ad4da45f4ec037f22d6d2f636f"
+  },
+  "privatePayloadBytes": 3456734,
+  "rawObservedOperationalDataPublished": false,
+  "reviewerFiles": [
+    {
+      "bytes": 15211,
+      "logicalName": "private/readers/05-independent-record-bindings.py",
+      "sha256": "56aa9bb631320cecda4a3607d5ede4f57ea32d8227ccd680013b16f903d8bfbe"
+    },
+    {
+      "bytes": 17641,
+      "logicalName": "private/readers/07-independent-outer-ledger-privacy.py",
+      "sha256": "e333f96b6dfe590b6877dc6477d2beaa4309e65b783b92747775193ca3a41e5e"
+    },
+    {
+      "bytes": 17848,
+      "logicalName": "private/readers/07b-independent-outer-ledger-privacy.py",
+      "sha256": "2eaab32f1922d00d217823e29848dbd965731dbd80ef895b5c7688ee365ccf77"
+    }
+  ],
+  "schema": 1,
+  "scope": "Private retained review custody only; payloads are not part of the safe public bundle"
+}

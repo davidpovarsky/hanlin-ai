@@ -1,0 +1,63 @@
+{
+  "noKeyImportOrSignatureOrSourceBehaviorAnalysis": true,
+  "noPrivateReadersOrRawSnapshotsPublished": true,
+  "ownerPostCommitMetadataHistory": [
+    {
+      "bytes": 2971,
+      "classification": "OWNER_POST_COMMIT_METADATA_ONLY; original successful commit unchanged and no operation replay",
+      "logicalName": "09-freeze-failure.json",
+      "sha256": "cb3e0e0584ff436cbac2a9c98d6cce66ef493e5f525f6a9cf26356b94fb118da"
+    },
+    {
+      "bytes": 914,
+      "classification": "OWNER_POST_COMMIT_METADATA_ONLY; original successful commit unchanged and no operation replay",
+      "logicalName": "10-post-commit-metadata-recovery.json",
+      "sha256": "dd81f58bebe8a0a892c47d09a4942392da9cc097edc39f4b5d67055d0fe1e36f"
+    }
+  ],
+  "privateRawAncestorAbsent": true,
+  "privateRawCommitNotAnAncestorOfReviewedSafeCommit": true,
+  "publicReferencesContainLogicalLabelsSizesAndDigestsOnly": true,
+  "rawOperationalRecordsRemainPrivate": [
+    "HTTP and request headers",
+    "campaign markers",
+    "argv and environment",
+    "PID, PGID, host and job identities",
+    "raw stdout, stderr, terminal and root authorization records",
+    "private reader snapshots and failures"
+  ],
+  "reviewerHistory": {
+    "correctedSavedRecordReaderPassed": true,
+    "correction": "The saved-record reader was corrected against the exact pinned outer. Original source and result records, and the first reader failure, remain unchanged and private.",
+    "firstFailure": {
+      "bytes": 729,
+      "logicalRecord": "reviewer-locale-assumption-stop",
+      "sha256": "124f9e788f3fee6c2a8eb7276726dae60b13240a325409410623ca8b9680fc17"
+    },
+    "initialReaderAssumption": "The initial locale assumption differed from the exact pinned outer.",
+    "originalOperationReplay": false
+  },
+  "rootReadlinePreflightOnlyStop": {
+    "actualFrozenOrder": [
+      "bash9",
+      "readline3"
+    ],
+    "classification": "Duplicate expected profile-order assertion",
+    "expectedOrder": [
+      "readline3",
+      "readline3"
+    ],
+    "originalCollectorOrOuterInvocations": 0,
+    "originalFailedRecordPreserved": true,
+    "requests": 0
+  },
+  "safePartition": {
+    "canonicalCollectorAndSpecReferences": 4,
+    "originalManifestFilesPrivate": 2,
+    "otherOriginalCapturePayloadsPrivate": 42,
+    "publicOriginalBodies": 12
+  },
+  "schema": 1,
+  "sourceD01BlockedHistoryPreservedByCanonicalSourceReference": true,
+  "status": "PASS"
+}

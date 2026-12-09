@@ -1,0 +1,130 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "acceptedCustody": {
+    "added": 0,
+    "after": 222,
+    "before": 222,
+    "sourceCustodyQualified": false,
+    "total": 266,
+    "unresolved": 44
+  },
+  "actualOperation": {
+    "collectorDurationSeconds": 0.329095625,
+    "failure": {
+      "message": "aggregate notice retention cap exceeded",
+      "type": "Refusal"
+    },
+    "finishedUTC": "2026-12-09T06:16:09.828834+00:00",
+    "httpStatus": 200,
+    "outerDurationSeconds": 0.6910205420000001,
+    "outerExitCode": 1,
+    "recipeSHA512Verified": true,
+    "redirects": 0,
+    "requestCount": 1,
+    "responseBodyComplete": true,
+    "retries": 0,
+    "startedUTC": "2026-12-09T06:16:09.009164+00:00",
+    "status": "FAILED",
+    "terminalDurationSeconds": 0.82,
+    "terminalExitCode": 1
+  },
+  "author": "/root/quality_upstream",
+  "bodyIdentityInheritedFromOriginalRecordsOnly": true,
+  "cleanupScope": "Saved normal leader reap, one later numeric-PID absence and empty owned temporary directory. No arbitrary-descendant or current process clearance.",
+  "completeCorrespondingSource": false,
+  "completeNoticeInventory": false,
+  "distributionAllowed": false,
+  "historicalSourceTime204AndAuthorizationPendingLabelsPreserved": true,
+  "independentRetainedResultReview": "PENDING",
+  "licenseClearance": false,
+  "originalFailedCaptureManifest": {
+    "bytes": 6168,
+    "logicalLabel": "failed-capture-manifest.json",
+    "sha256": "47eebaa7a5bc4ada16f12ca79c43289027a231d2888b4fa1fe5403403c7bfda3"
+  },
+  "originalLimitsUnchanged": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "originalReceipt": {
+    "bytes": 5230,
+    "logicalLabel": "receipt.json",
+    "sha256": "eae19fd1146d5c8f7407d3c5b8356a65eb15a3d663ef8f8889ba38fcc2c2eace"
+  },
+  "originalTerminal": {
+    "bytes": 2412,
+    "logicalLabel": "sentinel-job.json",
+    "sha256": "0d4ce35738ff01ede0e214f2af6f71262fa5d3c503e5561aa8168eea53f714de"
+  },
+  "parentCanonicalRoot": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+  "partialRetention": {
+    "complete": false,
+    "logicalInventoryRows": 35,
+    "noticeBytes": 90266,
+    "noticeFiles": 32,
+    "rootLicenseBytesRetained": true,
+    "rootLicensePostInspectionGuardReached": false
+  },
+  "planSHA256": "fd74487bfa3a19274927cc1f514a79374ad6deeaae3e711aea4e440788349a25",
+  "productAcceptance": false,
+  "receivedBodyIdentity": {
+    "bytes": 3072353,
+    "sha256": "fa0711dd513fa1386bbad3962a292cb813461cb57dedf07d6eb7efe76dffe897",
+    "sha512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5"
+  },
+  "reportedPhysicalPass": {
+    "expandedBytesIncludingHeadersAndPadding": 13999104,
+    "extensionHeaders": 0,
+    "gzipCRCAndLengthChecked": true,
+    "notACompleteLogicalInventoryAssertion": true,
+    "physicalHeadersIncludingExtensions": 1943
+  },
+  "retainedAtUTC": "2026-12-09T06:29:29.375586+00:00",
+  "retentionActions": {
+    "archiveBodyReads": 0,
+    "archiveBodyRehashes": 0,
+    "archiveExtractions": 0,
+    "archiveParses": 0,
+    "capChanges": 0,
+    "collectorRuns": 0,
+    "networkRequests": 0,
+    "processDeviceOrJobQueries": 0,
+    "retry": 0,
+    "testOrNativeRuns": 0
+  },
+  "rootCloseout": {
+    "bytes": 1835,
+    "logicalLabel": "root-closeout.json",
+    "sha256": "530fd0a57b6727b14166cef3428b9e6eec0b29564038f18dab9961fcfd93315e"
+  },
+  "schema": 1,
+  "scopeLimitations": [
+    "The complete download and SHA512 match do not override the failed notice-retention gate.",
+    "The raw receipt field named qualifiedArchive is not accepted source custody.",
+    "Only 35 logical member rows and 32 notice texts are retained; remaining members and notices were not admitted by the logical pass.",
+    "The retained package/LICENSE bytes do not mean the final required-LICENSE guard completed.",
+    "No notice completeness, corresponding-source completeness, legal/security/product/distribution or G0/G1 clearance follows."
+  ],
+  "securityClearance": false,
+  "sourceAndPlanUnchangedReportedByOriginalOuter": true,
+  "sourceCommit": "b54f5613428022e24e0e7e80e4c987b63d719162",
+  "sourceSHA256": "2acf85476333203911ede437bad4e67b249c11606ee37f05f4e467ed6738245a",
+  "status": "FAILED_NOTICE_RETENTION_CAP_NO_NEW_CUSTODY"
+}

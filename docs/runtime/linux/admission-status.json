@@ -1114,6 +1114,51 @@
       "report": "source-retention-fix-20261208/README.md",
       "status": "IMPLEMENTED_AND_SCOPED_CONTROLS_PASS"
     },
+    "gnuRemote12ActualCustody": {
+      "HTTP200Responses": 12,
+      "acceptedAfter": 234,
+      "acceptedBefore": 222,
+      "canonicalSourceSpecReferences": 4,
+      "capturePayloads": 58,
+      "distributionAllowed": false,
+      "exactSourceBytes": 25898,
+      "independentReview": {
+        "additiveDisclosureCorrection": {
+          "correctionRecordBytes": 2716,
+          "correctionRecordSHA256": "0fc01b36c28a3c1c685fa7c1417170ed8bed1e88c2ec52a75fd5a3f079ff2357",
+          "originalManifestSHA256": "4965b8d447899d85b850278fdf97a4f7d8e96627ba1e10bdfbe2f587117c7239",
+          "originalReportSHA256": "28c80b788c2adf928f640a42111aee8cbc13e96d0dfc5f64991f31ff0a3bb412",
+          "proofOrOriginalOperationReplayed": false,
+          "scope": "Three public disclosure/identity files corrected; four other safe files byte-identical. Original freeze and private proofs preserved; observed environment values omitted.",
+          "underlyingDispositionUnchanged": true
+        },
+        "bytes": 24616,
+        "disposition": "ALL_12_ORIGINAL_GNU_RAW_TEXT_RECORDS_CONSISTENT",
+        "files": 7,
+        "manifestSHA256": "ac3a42858cde98d311e8100a280c67f545bb4726ce7d9be462b8cdfda2d6d3bd",
+        "report": "docs/runtime/linux/gnu-remote12-results-20261209/result-review/gnu-remote12-result-review.json",
+        "sha256": "bda7e1f07b59a2de03e919b1b42ae93182fcea0ed4ef14a21bc06cfa5fe14fca"
+      },
+      "legalClearance": false,
+      "newDistinctRows": 12,
+      "observedAtUTC": "2026-12-09T06:49:59.012350+00:00",
+      "originalActualOperations": 2,
+      "originalCollectorDurationTokens": {
+        "bash9": "3.4746724999999996",
+        "readline3": "1.2929871659999999"
+      },
+      "otherCaptureRecordsPrivate": 42,
+      "preflightFailurePreserved": true,
+      "publicSourceBodies": 12,
+      "resultCommit": "75131a2d0adce02de67610c1f34ff75848a2ef29",
+      "rootIntake": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+      "runtimeAcceptance": false,
+      "securityClearance": false,
+      "source204AndQualification202Unchanged": true,
+      "sourceToBinaryCorrespondence": false,
+      "totalLiteralRows": 266,
+      "unresolvedAfter": 32
+    },
     "gnuRemote12SourceQualified": {
       "G0Approved": false,
       "G1Approved": false,
@@ -1462,6 +1507,41 @@
       "sourceManifestSHA256": "9283dd9137dc3f3ffbcaac7a02c321332bf8f679589650e41165dc8dca0b0064",
       "sourceOnly": true,
       "sourceReviewSHA256": "d9a901d1c79d8339d729ab2966594182ad8b1240e7601a6380b18cb4321f0add"
+    },
+    "npmArchiveActualFailure": {
+      "HTTPStatus": 200,
+      "acceptedRowsAdded": 0,
+      "archiveReparseOrReplay": false,
+      "capRelaxation": false,
+      "completeNoticeInventory": false,
+      "currentAcceptedCustody": 234,
+      "distributionAllowed": false,
+      "historicalDispatchAcceptedCustody": 222,
+      "independentReview": {
+        "bytes": 73768,
+        "disposition": "RETAINED_FIRST_FAILURE_EVIDENCE_CONSISTENT_NO_CUSTODY_ACCEPTANCE",
+        "files": 9,
+        "manifestSHA256": "837a80745c623acdc46d2f12f737a30efea2711352760cddaf5a515e4046143e",
+        "report": "docs/runtime/linux/npm-archive-failure-20261209/result-review/npm-archive-failure-result-review.json",
+        "sha256": "0a528fd6c94de07cc16a90bbe15f745bbcc722188bfd9f46c981ef0d2782d129"
+      },
+      "observedAtUTC": "2026-12-09T06:49:59.012350+00:00",
+      "operationExitCode": 1,
+      "originalCollectorDurationToken": "0.329095625",
+      "originalOuterDurationToken": "0.6910205420000001",
+      "partialLogicalRows": 35,
+      "partialNoticeBytes": 90266,
+      "partialNoticeFiles": 32,
+      "receivedBodyBytes": 3072353,
+      "receivedBodySHA256": "fa0711dd513fa1386bbad3962a292cb813461cb57dedf07d6eb7efe76dffe897",
+      "recipeSHA512Matched": true,
+      "requestCount": 1,
+      "resultCommit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+      "rootIntake": "docs/runtime/linux/npm-archive-failure-20261209/root-intake.json",
+      "rootLicenseBytesPresent": 9742,
+      "rootLicenseGuardReached": false,
+      "sourceCustodyQualified": false,
+      "status": "FAILED_NOTICE_RETENTION_CAP"
     },
     "npmArchiveSourceQualified": {
       "G0Approved": false,
@@ -2584,7 +2664,7 @@
   "gates": [
     {
       "id": "G0",
-      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Exact recipes for40 origin groups/all56 installed APK identities are retained. Original frozen266-row/76-custody ledger remains unchanged; closed independently reviewed additive custody is222 referenced/44 unresolved. The32 archive filename hints without custody and complete corresponding-source, notices/toolchains, build correspondence, combined-work and Apple distribution acceptance remain open. The31 baselayout/ICU/guest-Node local inputs are actually authenticated and independently reviewed. The next53 local inputs are actually authenticated and independently reviewed with private outer records excluded. The single Node.js template is actually authenticated and independently accepted; prior15 Node local inputs are not recounted and its archive remains missing. Two Netbase raw-text aliases are actually authenticated and independently accepted; the prior12 baselayout rows and separate Node template are not recounted. Named v6.4 is not immutable upstream provenance. All18 Alpine key-source declarations are actually authenticated and independently accepted for source-byte custody only; no key import, trust-store change or signature acceptance.",
+      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Exact recipes for40 origin groups/all56 installed APK identities are retained. Original frozen266-row/76-custody ledger remains unchanged; closed independently reviewed additive custody is234 referenced/32 unresolved. The32 archive filename hints without custody and complete corresponding-source, notices/toolchains, build correspondence, combined-work and Apple distribution acceptance remain open. The31 baselayout/ICU/guest-Node local inputs are actually authenticated and independently reviewed. The next53 local inputs are actually authenticated and independently reviewed with private outer records excluded. The single Node.js template is actually authenticated and independently accepted; prior15 Node local inputs are not recounted and its archive remains missing. Two Netbase raw-text aliases are actually authenticated and independently accepted; the prior12 baselayout rows and separate Node template are not recounted. Named v6.4 is not immutable upstream provenance. All18 Alpine key-source declarations are actually authenticated and independently accepted for source-byte custody only; no key import, trust-store change or signature acceptance. Twelve exact GNU patch texts add12 disjoint accepted custody rows; no patch application, immutable remote Git identity or signature decision. The original npm archive operation failed its notice-retention cap and adds zero custody rows despite the matching body checksum and partial retained root LICENSE.",
       "status": "BLOCKED",
       "tasks": [
         "1221274730156742"
@@ -2644,7 +2724,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T06:23:04.728979+00:00",
+  "observedAtUTC": "2026-12-09T06:49:59.012350+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,
