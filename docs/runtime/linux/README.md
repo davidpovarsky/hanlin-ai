@@ -1,5 +1,14 @@
 # SwiptermKit admission and execution record
 
+<!-- CURRENT_SOURCE_CUSTODY_BEGIN -->
+## Current source custody
+
+**236 of266 literal recipe-source rows are accepted;30 remain unresolved.** The [Bash16 result and independent review](bash-archive16-results-20261209/root-intake.json) add one distinct base-archive row after the previously accepted SQLite addition. Its original recipe checksum, archive inspection,1603-member inventory and five exact notice copies are retained. Twelve previously accepted Bash inputs are not recounted. The installed patched build, extra installation scripts, notice completeness, legal approval and product gates remain open.
+
+The newer HdrHistogram collector success remains pending its independent result review and root acceptance and is not included in236. Earlier source-time counts, failures and pending labels below are preserved as history.
+<!-- CURRENT_SOURCE_CUSTODY_END -->
+
+
 ## SQLite archive result accepted:235 of266 source rows
 
 The [root SQLite result intake](sqlite-archive-results-20261209/root-intake.json) accepts one distinct original tar after independent retained-record review. The single HTTP200 operation received3,332,984 bytes matching the original recipe SHA-512; its saved inventory has54 members and two notice files totaling1,994 bytes. The accepted literal-checksum-row count is now235 of266, with31 unresolved. The separate SQLite ZIP and the installed LICENSE.md source remain unresolved. This is source custody only; G0/G1/G6, corresponding-source completeness, legal/security/product and distribution acceptance remain open. Earlier source-time and pending observations below are immutable history.

@@ -1,0 +1,162 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "acceptedRowsAddedByAuthor": 0,
+  "additionalInstallScriptContentsQualified": false,
+  "additionalInstallScriptDeclarationOutsideChecksumUniverse": "install=\"$pkgname.post-install $pkgname.post-upgrade $pkgname.pre-deinstall\"",
+  "alreadyAcceptedOtherRowsNotRecounted": [
+    [
+      "bash",
+      "bashrc",
+      "a9ff38b7a11c7a4935726dddcdde320a0d9616f50bae390f149e23d47bdf07a4c6e09ade2eea2dd9fa8dc449f3d1992a327e19cd57af1b8aad77b39d681c7dff"
+    ],
+    [
+      "bash",
+      "bash-noinfo.patch",
+      "9d8845491d0fe335bdd8e9a2bd98bda54bfed2ae3c35b2196c6d5a38bdf96c4d97572ba7d6b19ab605ef4e8f001f64cf3312f87dedebb9e37a95ad2c44e33cdb"
+    ],
+    [
+      "bash",
+      "profile-bashrc.sh",
+      "9b44e2fc4a37fb97bdd75f1563a7b472c3f1260f2da5542f8f063b7647cf751006e70c683c573d0eea4c4bd64863b90997472f5fbc3f9c1ee775cd662b6eab31"
+    ],
+    [
+      "bash",
+      "bash53-001",
+      "66d0987f1a8951974c3a707a1980ef391a1f2a2938f0fa46adb77fcdcef6a3ca49e67182b9640ece3e59bb289e5b4a17eb870aa2a525a03e829a7be158d020a6"
+    ],
+    [
+      "bash",
+      "bash53-002",
+      "05caea1c1f5a3d27f2aa351c24f324f9d544ded89db4183ae2872e0283dde62dd6166ca4e780304398935b4aa3fb4db77ecf57acd0f0e295d279ffe40b772158"
+    ],
+    [
+      "bash",
+      "bash53-003",
+      "3d4004653cb3f2cba984e67b8e7ae54c19351e176b62bb415f88fdd482ae04be063dacf6303c8343ab6c8bf4f2388026c1742ac603a5cd5c330db22a4b76f4cb"
+    ],
+    [
+      "bash",
+      "bash53-004",
+      "d3c7c83ae0742f2a4e1bc96e8fdb3f05c8c0a7e631d3473922ac245f83194925ae443e761269fa6a519298b1123ee4008bcbcdaf9180dff0a0df7fbe5e029bbb"
+    ],
+    [
+      "bash",
+      "bash53-005",
+      "e81b43b084c1e9d59acd174d0792a93053780bdef61e7f4072d90b425d99a3fb7d35ef4c0ab79c4fb24bb6b38a8d9e99aad2fceac6efddf723a2cd123b32f0ea"
+    ],
+    [
+      "bash",
+      "bash53-006",
+      "f7e303405571635e20c26507c46f9ae0a61ea1328fa0492f2eba2095d398f799e62c1dbf0c07b440c290244f2c54186691ef4aaa2d65f2de101f9888386e2391"
+    ],
+    [
+      "bash",
+      "bash53-007",
+      "5f9419b34c759b92a29f25d97e5da3f02603b3138afc11523c7bd304139db0cd02ff82a093cf78a338a7f9d88cb50a880fa6a105be83f8ca85ea8ff7d5c5d80b"
+    ],
+    [
+      "bash",
+      "bash53-008",
+      "094b7dc2abe6fc41c62494c6b69640fbd8c6bd93e7cde0618504bb8589fc51fec2fb1686b2729c37e430d336d93ec174233d78f23c82026aca49a240a00477c1"
+    ],
+    [
+      "bash",
+      "bash53-009",
+      "07f37cee118e510ae58ea408f9d97b942017e1378532d4e3cd5a4d7405994ddadaba5d3ddb4bbda6b375760967faa51add7f46914ba919a27c14e7036f64f3be"
+    ]
+  ],
+  "baseArchiveDoesNotEstablishPatchedInstalledBuild": true,
+  "baselineProof": {
+    "accepted235RootIntake": {
+      "bytes": 11089,
+      "gitBlobID": "2a1b467d09ddaeda0d80a76005e4e6a025f6d571",
+      "gitCommit": "92485b640febebe27817afc65f80af9f311cddae",
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+      "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+    },
+    "acceptedSQLiteLedger": {
+      "bytes": 4404,
+      "gitBlobID": "d4213563d321cee2bba346ff9a3b17dd730bca22",
+      "gitCommit": "92485b640febebe27817afc65f80af9f311cddae",
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/ledger-delta.json",
+      "sha256": "83b989ba3a6feeed8c9e9ed57dcfa51b57836dc92cdbf89b4931c69502602dae"
+    },
+    "closed234SetObservation": {
+      "bytes": 654854,
+      "sha256": "35a407b0dc47b3def8037be4f1f3d4d62c5ac793d01f3b0bef5995fafa3709dc"
+    },
+    "disjointnessBasis": "Reuse the closed exact source-scope/peer proof that this tuple was absent from accepted234 and that the other12 Bash tuples were already accepted. The sole subsequent SQLite tuple differs. Bind its actual root acceptance to establish current235 without reconstructing earlier sets.",
+    "full235OrConditional236IdentitySetOrDigestRecomputed": false,
+    "selectedAbsentFromClosed234": true,
+    "selectedDistinctFromSingleAcceptedSQLiteAddition": true,
+    "sourcePeer": {
+      "bytes": 20227,
+      "gitBlobID": "c2cc680983b5ae19c4f0c6dbb136716dc73fc7b7",
+      "gitCommit": "92485b640febebe27817afc65f80af9f311cddae",
+      "path": "docs/runtime/linux/bash-archive16-source-20261209/source-review/closed/bash-archive16-source-review.json",
+      "sha256": "f78751bed765bb5aff3907f653c2d0c7c9c7a688c649d4eb142eae8c49a5aab0"
+    },
+    "sourceScope": {
+      "bytes": 19153,
+      "gitBlobID": "ff31cab1822a104b00d2328c34419e703a02cf6e",
+      "gitCommit": "92485b640febebe27817afc65f80af9f311cddae",
+      "path": "docs/runtime/linux/bash-archive16-source-20261209/source-scope.json",
+      "sha256": "eb5b37ce81e39483c728720e1a9830f24aeb134901aa66ce3d51ded083ed3570"
+    },
+    "twelveOtherBashRowsAlreadyAccepted": true
+  },
+  "completeCorrespondingSource": false,
+  "currentAcceptedBaseline": 235,
+  "distributionAllowed": false,
+  "executedSourceCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+  "globallyUnresolvedOtherChecksumInputsForBashAfterCandidate": 0,
+  "historicalMapAcceptedBeforeSQLite": 234,
+  "legalClearance": false,
+  "literalChecksumRowAccountingOnly": {
+    "conditionalUnresolvedAfterAcceptance": 30,
+    "conditionalWithReferencedCustodyAfterAcceptance": 236,
+    "newDistinctRowsPendingAcceptance": 1,
+    "totalRows": 266,
+    "unresolvedBefore": 31,
+    "withReferencedCustodyBefore": 235
+  },
+  "noticeInventoryComplete": false,
+  "originalLedgerAndPriorResultsUnchanged": true,
+  "productAcceptance": false,
+  "rootAcceptance": "PENDING",
+  "rows": [
+    {
+      "actualCustody": "QUALIFIED_BY_ORIGINAL_COLLECTOR_PENDING_INDEPENDENT_RESULT_REVIEW_AND_ROOT_INTAKE",
+      "archiveBytes": 11355854,
+      "archiveGitCommitVerified": false,
+      "archiveIdentityInheritedFromClosedOriginalRecords": true,
+      "archiveSHA256": "0d5cd86965f869a26cf64f4b71be7b96f90a3ba8b3d74e27e8e9d9d5550f31ba",
+      "archiveSHA512": "426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8",
+      "declaredFilename": "bash-5.3-1.tar.gz",
+      "declaredSHA512": "426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8",
+      "historicalOriginalCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "identity": [
+        "bash",
+        "bash-5.3-1.tar.gz",
+        "426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8"
+      ],
+      "installedPackageVersion": "5.3.9-r2",
+      "originPackage": "bash",
+      "recipeAportsCommit": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+      "signatureVerified": false,
+      "sourceOrPackageExecuted": false,
+      "sourceVersion": "5.3",
+      "url": "https://ftp.gnu.org/gnu/bash/bash-5.3.tar.gz"
+    }
+  ],
+  "safeBaseCommit": "92485b640febebe27817afc65f80af9f311cddae",
+  "schema": 1,
+  "securityClearance": false,
+  "sourceExecutionAccepted": false,
+  "sourceTimeAcceptedCount": 235,
+  "status": "PENDING_INDEPENDENT_RESULT_REVIEW_AND_ROOT_ACCEPTANCE",
+  "type": "single_additive_original_Bash_base_archive_custody_row",
+  "wholeThirteenChecksumUniverseCount": 13
+}
