@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "operations": [
+    {
+      "old": "    const deliveryID = request.deliveryID;",
+      "new": "    // Pin transport identity before the mutable invocation reaches user code.\n    const invocationID = request.id;\n    const deliveryID = request.deliveryID;"
+    },
+    {
+      "old": "response = { id: request.id, value: JSON.parse(encoded) as MiniAppJSONValue };",
+      "new": "response = { id: invocationID, value: JSON.parse(encoded) as MiniAppJSONValue };"
+    },
+    {
+      "old": "response = { id: request.id, error: error instanceof Error ? error.message : String(error) };",
+      "new": "response = { id: invocationID, error: error instanceof Error ? error.message : String(error) };"
+    },
+    {
+      "old": "ack?.ok !== true || ack.id !== request.id || ack.deliveryID !== deliveryID ||",
+      "new": "ack?.ok !== true || ack.id !== invocationID || ack.deliveryID !== deliveryID ||"
+    }
+  ],
+  "sourceReverseByteExact": true,
+  "originalAll13954TestBytesExact": true,
+  "testsSingleAppendedSpanBytes": 3412,
+  "testSHA256UnchangedFromBaseline": true,
+  "exportsAndJSONSnapshotExact": true,
+  "originalServiceRecoveredByFourLocalOperations": true,
+  "productDiffcheck": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

@@ -337,3 +337,85 @@ test('snapshot walk preserves original rejection rules for nested and non-plain 
     assert.equal(Object.hasOwn(completion, 'value'), false, label);
   }
 });
+
+test('handler-side identity mutation preserves the delivered id in a successful reply', async () => {
+  let delivered;
+  const ops = await oneRequest(async request => {
+    delivered = request;
+    request.id = 'handler-local-note';
+    request.deliveryID = 'handler-local-token';
+    await Promise.resolve();
+    return { received: request.parameters.query, total: 7 };
+  });
+  assert.equal(delivered.id, 'handler-local-note', 'the public invocation object is not frozen or rewritten');
+  assert.equal(delivered.deliveryID, 'handler-local-token');
+  assert.deepEqual(ops.find(x => x.operation === 'actions.complete').payload,
+    { id: 'request-1', value: { received: 'שלום', total: 7 } });
+});
+
+test('handler-side identity mutation preserves the delivered id in a failed reply', async () => {
+  const failure = new Error('synthetic handler failure');
+  let delivered;
+  const ops = await oneRequest(async request => {
+    delivered = request;
+    request.id = 'handler-local-note';
+    await Promise.resolve();
+    throw failure;
+  });
+  assert.equal(delivered.id, 'handler-local-note');
+  assert.deepEqual(ops.find(x => x.operation === 'actions.complete').payload,
+    { id: 'request-1', error: failure.message });
+});
+
+test('completion ACK uses the delivered id after handler return and then services the next request', async () => {
+  const first = { ...firstDelivery, parameters: { ...firstDelivery.parameters } };
+  const second = { ...secondDelivery, parameters: { ...secondDelivery.parameters } };
+  const completionStarted = Promise.withResolvers();
+  const finishCompletion = Promise.withResolvers();
+  const closed = new Error('test session closed');
+  const operations = [];
+  let reads = 0;
+  let delivered;
+  const invoke = async (operation, payload) => {
+    operations.push({ operation, payload });
+    if (operation === 'actions.register') return { ok: true };
+    if (operation === 'actions.next') {
+      if (reads === 0) { reads++; return first; }
+      if (reads === 1) { reads++; return second; }
+      throw closed;
+    }
+    assert.equal(operation, 'actions.complete');
+    if (payload.id === firstDelivery.id) {
+      assert.deepEqual(payload, {
+        id: firstDelivery.id, deliveryID: firstDelivery.deliveryID, value: 'first-result'
+      });
+      completionStarted.resolve();
+      return await finishCompletion.promise;
+    }
+    assert.deepEqual(payload, {
+      id: secondDelivery.id, deliveryID: secondDelivery.deliveryID, value: 'second-result'
+    });
+    return completionACK(secondDelivery);
+  };
+  const served = serveMiniAppActions(invoke, { search: request => {
+    if (request === first) {
+      delivered = request;
+      return 'first-result';
+    }
+    assert.equal(request, second);
+    return 'second-result';
+  } });
+  const ended = assert.rejects(served, error => error === closed);
+  await completionStarted.promise;
+  assert.equal(reads, 1, 'the service still waits for the first completion ACK');
+  delivered.id = 'handler-local-note-after-return';
+  delivered.deliveryID = 'handler-local-token-after-return';
+  finishCompletion.resolve(completionACK(firstDelivery));
+  await ended;
+  assert.equal(reads, 2);
+  assert.equal(delivered.id, 'handler-local-note-after-return');
+  assert.deepEqual(operations.map(x => x.operation), [
+    'actions.register', 'actions.next', 'actions.complete',
+    'actions.next', 'actions.complete', 'actions.next'
+  ]);
+});

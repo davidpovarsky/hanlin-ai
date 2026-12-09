@@ -1,0 +1,44 @@
+✔ registers handlers and returns the actual awaited result with the same invocation id (3.768546ms)
+✔ handler rejection is a failed reply and does not claim a successful value (0.484453ms)
+✔ non-JSON and cyclic results are explicit failures rather than lossy successes (2.740391ms)
+✔ a cancelled delivered invocation is acknowledged and the same service handles the next request (1.370306ms)
+✔ the original loop awaits both its one handler and its completion ACK before reading again (0.826892ms)
+▶ a token-aware completion rejects malformed, unrelated or mismatched acknowledgements
+  ✔ wrong invocation (0.403522ms)
+  ✔ wrong delivery (0.352273ms)
+  ✔ missing delivery (0.312384ms)
+  ✔ unknown disposition (0.328749ms)
+  ✔ negative ACK (0.370693ms)
+  ✔ legacy ACK for a token-aware delivery (0.163419ms)
+  ✔ null ACK (0.119935ms)
+  ✔ string ACK (0.155237ms)
+✔ a token-aware completion rejects malformed, unrelated or mismatched acknowledgements (3.976332ms)
+▶ transport, authorization and native identity errors are never treated as cancellation
+  ✔ unknownInvocation (0.306605ms)
+  ✔ invalid invocation id (0.129616ms)
+  ✔ unauthorized (0.104372ms)
+  ✔ transport disconnected (0.138961ms)
+✔ transport, authorization and native identity errors are never treated as cancellation (1.230638ms)
+✔ a token-aware handler failure remains a failed reply and the next request is serviced (0.453243ms)
+▶ an invalid delivery token fails before invoking the handler or sending completion
+  ✔ null (0.404958ms)
+  ✔ "" (0.145472ms)
+  ✔ 4 (0.101984ms)
+  ✔ false (0.134485ms)
+✔ an invalid delivery token fails before invoking the handler or sending completion (1.398301ms)
+✔ an unversioned request cannot accept an unsolicited cancellation acknowledgement (0.312046ms)
+✔ action result snapshot captures each getter once (0.464311ms)
+✔ action result snapshot ignores hidden serialization hooks (0.533235ms)
+✔ snapshot walk preserves null-prototype objects, shared values and own special keys (0.591418ms)
+✔ snapshot walk preserves original rejection rules for nested and non-plain values (1.068747ms)
+✔ handler-side identity mutation preserves the delivered id in a successful reply (0.452747ms)
+✔ handler-side identity mutation preserves the delivered id in a failed reply (0.368508ms)
+✔ completion ACK uses the delivered id after handler return and then services the next request (0.497596ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 209.695018

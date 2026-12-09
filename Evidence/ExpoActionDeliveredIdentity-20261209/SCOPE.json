@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "createdAtUTC": "2026-12-09T01:49:55.430341+00:00",
+  "owner": "/root/miniapps_share",
+  "base": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "status": "SOURCE_SCOPE_APPROVED_BASELINE_NOT_RUN",
+  "rootApproval": "Capture original delivered invocation ID beside deliveryID; same two TS/test originals; bounded synthetic functional tests; no foreign invocation/native actions.",
+  "sourceEvidence": {
+    "handlerReceivesSameMutableObject": true,
+    "deliveryIDCapturedBeforeHandler": true,
+    "idRereadSites": [
+      "success reply",
+      "handler-error reply",
+      "completion ACK comparison"
+    ],
+    "existingTestContract": "registers handlers and returns the actual awaited result with the same invocation id"
+  },
+  "plannedProductFiles": [
+    "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+    "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+  ],
+  "proposedChange": "One local delivered invocation id capture and use at the three existing completion/ACK identity sites.",
+  "preserved": [
+    "public types and exports",
+    "original JSON snapshot walk",
+    "handler error text handling",
+    "deliveryID validation/capture",
+    "native UUID/unknown/duplicate rejection",
+    "one handler then ACK loop",
+    "cancellation disposition",
+    "all original14 top-level tests /16 nested outcomes"
+  ],
+  "testsPlan": [
+    "ordinary synthetic mutable-handler success reply keeps original id",
+    "ordinary synthetic mutable-handler error reply keeps original id",
+    "post-handler request mutation while waiting for ACK does not reject the exact original ACK or affect next request",
+    "wrong-token/foreign-identity/transport guards remain original tests"
+  ],
+  "baseline": "NOT_RUN at freeze; no Darwin behavior claim",
+  "candidate": "NOT_RUN at freeze",
+  "ownership": {
+    "rootNoConcurrentChange": true,
+    "SourceNoOverlap": true,
+    "presentationReviewOnlyPriorScope": true,
+    "rootOwnsIntegrationAndNative": true
+  },
+  "nonGoals": [
+    "no new schema/validator/engine",
+    "no transport error suppression",
+    "no freeze or mutation of caller objects",
+    "no Swift/Mac/device",
+    "no rewrite of prior Inbox0e0c/Expo4b59 evidence"
+  ]
+}

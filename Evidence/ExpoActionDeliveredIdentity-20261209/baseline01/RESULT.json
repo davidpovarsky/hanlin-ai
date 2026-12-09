@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_TS_SERVICE_DELIVERED_ID_BASELINE",
+  "scope": "Three selected ordinary synthetic contract regressions using original oneRequest and serveMiniAppActions; no Swift/native/foreign invocation.",
+  "startUTC": "2026-12-09T01:51:45.466957+00:00",
+  "elapsedSeconds": 0.2861816450022161,
+  "argv": [
+    "/usr/local/bin/node",
+    "--test",
+    "--test-name-pattern",
+    "^(handler-side identity mutation preserves the delivered id in a successful reply|handler-side identity mutation preserves the delivered id in a failed reply|completion ACK uses the delivered id after handler return and then services the next request)$",
+    "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-expo-delivered-id-3be487f3",
+  "nodeVersion": "v24.22.0",
+  "exitCode": 1,
+  "timeoutOccurred": false,
+  "outerTestSeconds": 15,
+  "selectedIDs": [
+    "handler-side identity mutation preserves the delivered id in a successful reply",
+    "handler-side identity mutation preserves the delivered id in a failed reply",
+    "completion ACK uses the delivered id after handler return and then services the next request"
+  ],
+  "files": [
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "sha256": "0c0c5d4c481a2e87aa04795d41916475bf24341f1028148522e28463e109bc6a"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "sha256": "88f79e97a9f6b3dbf00be43edbde6926a7506cd007427513f8bf3f4be62e1d3a"
+    }
+  ],
+  "sourcesUnchangedDuringRun": true,
+  "stdoutSHA256": "c79edf9d6ded4d6c6d66a9660bec9b0bf8d913e699e50a341f4b6cb8d285f8a5",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "nativeSwift": "NOT_RUN",
+  "externalService": false
+}

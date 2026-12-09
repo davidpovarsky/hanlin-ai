@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "python3",
+    "/opt/project-heartbeat/agent_inbox.py",
+    "send",
+    "--agent",
+    "agent-9c293c1cf55e4140a146da3aff2a16c1",
+    "--to",
+    "all",
+    "--project",
+    "iTorahShortcutsKit",
+    "--kind",
+    "update",
+    "--subject",
+    "Scoped Expo delivered-id source ownership; no native allocation",
+    "--body",
+    "New root-approved isolated Expo source scope from82b6: only miniapp-actions.ts and its original Node test file. Capture the original delivered request.id beside deliveryID and use at success/error reply and completion ACK comparison. Keep public API, JSON snapshot, Swift channel, cancellation and strict transport failures unchanged. Ordinary synthetic handler/ACK contract regressions only; original baseline and one candidate file run to be recorded. No foreign invocation, Mac/device/probe or native reservation. Source reports no overlap; root owns integration.",
+    "--ref",
+    "1220373923201005"
+  ],
+  "stdout": "{\"ok\": true, \"id\": \"msg-157c8532ac624dc8b2ca7dbf4144e7aa\", \"created_at\": 1796780995, \"target\": \"all\"}\n",
+  "stderr": "",
+  "exit": 0
+}

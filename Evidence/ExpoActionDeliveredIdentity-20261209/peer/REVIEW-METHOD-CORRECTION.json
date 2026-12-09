@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "scope": "Reviewer-only static read/check script; candidate immutable",
+  "initial": {
+    "returncode": 1,
+    "output": "File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c79ca2893c4b4bb0a3a0a033d14ee8c8/script.py\", line 49\n    print(json.dumps({\"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"base\":B,\"manifest\":{\"sha256\":sha((R/\"MANIFEST.json\").read_bytes()),\"files\":checks},\"reversal\":{\"fourCounts\":counts,\"fullSourceByteExact\":True,\"original13954BytesAndAdded3412Exact\":True,\"baselineTestsExact\":True,\"fullGitPatchExact\":True,\"typeExportsAndSnapshotPrefixExact\":True,\"oldTopLevelCount\":len(re.findall(rb\"(?m)^test\\(\",old)),\"newTopLevelCount\":len(re.findall(rb\"(?m)^test\\(\",t)))},\"actualRaw\":records,\"contracts\":contexts},ensure_ascii=False))\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ^\nSyntaxError: closing parenthesis ')' does not match opening parenthesis '{'"
+  },
+  "correction": "Removed one excess closing parenthesis in final output construction only.",
+  "correctedReturncode": 0,
+  "candidateReadOrExecutedDuringInitialAttempt": false,
+  "noTestsReplayed": true
+}
+

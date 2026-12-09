@@ -47,6 +47,8 @@ export async function serveMiniAppActions(invoke: MiniAppInvoke, handlers: MiniA
   await invoke('actions.register', { names: Object.keys(handlers) });
   for (;;) {
     const request = await invoke<MiniAppActionInvocation>('actions.next', {});
+    // Pin transport identity before the mutable invocation reaches user code.
+    const invocationID = request.id;
     const deliveryID = request.deliveryID;
     if (deliveryID !== undefined && (typeof deliveryID !== 'string' || deliveryID.length === 0)) {
       throw new Error('Invalid action delivery identity.');
@@ -63,9 +65,9 @@ export async function serveMiniAppActions(invoke: MiniAppInvoke, handlers: MiniA
       const snapshot = snapshotJSONValue(value);
       const encoded = JSON.stringify(snapshot);
       if (encoded === undefined) throw new Error('Action result is not JSON serializable.');
-      response = { id: request.id, value: JSON.parse(encoded) as MiniAppJSONValue };
+      response = { id: invocationID, value: JSON.parse(encoded) as MiniAppJSONValue };
     } catch (error) {
-      response = { id: request.id, error: error instanceof Error ? error.message : String(error) };
+      response = { id: invocationID, error: error instanceof Error ? error.message : String(error) };
     }
     if (deliveryID !== undefined) response.deliveryID = deliveryID;
     // Deliberately outside the handler catch: unknown IDs, malformed tokens,
@@ -74,7 +76,7 @@ export async function serveMiniAppActions(invoke: MiniAppInvoke, handlers: MiniA
     const ack = acknowledgement !== null && typeof acknowledgement === 'object'
       ? acknowledgement as Record<string, unknown> : undefined;
     if (deliveryID !== undefined) {
-      if (ack?.ok !== true || ack.id !== request.id || ack.deliveryID !== deliveryID ||
+      if (ack?.ok !== true || ack.id !== invocationID || ack.deliveryID !== deliveryID ||
           (ack.disposition !== 'completed' && ack.disposition !== 'cancelled')) {
         throw new Error('Invalid action completion acknowledgement.');
       }

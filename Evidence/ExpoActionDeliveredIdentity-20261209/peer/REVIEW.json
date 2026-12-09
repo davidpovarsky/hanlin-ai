@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_PEER_COMPLETE_NO_BLOCKING_SCOPED_FINDING",
+  "reviewer": "/root/presentation_sdk",
+  "owner": "/root/miniapps_share",
+  "reviewedAtUTC": "2026-12-09T01:56:53.252117+00:00",
+  "scope": "Independent read-only source review of the two-file Expo delivered-invocation-ID correction and already-recorded original Node outcomes; no source or test execution by reviewer.",
+  "sourceRoot": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-delivered-id-source01",
+  "baseCommit": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "manifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-delivered-id-source01/MANIFEST.json",
+    "sha256": "9804a8ac442ae9e80d2dfcfe091e1bb772936dd7c8564bd1c5160a9903ba850d",
+    "bytes": 4648,
+    "payloadFiles": 23,
+    "payloadBytes": 98704
+  },
+  "inputs": [
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 6257,
+      "sha256": "daaf5b18daa737c7682258024ce06efc41bd19985381f6df4dd81094e62d8337",
+      "mode": "0o644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4655,
+      "sha256": "3adedf5548b79c2f0f8669b33a1879b31b6fcf8d32ed8f7d514182083fb5a30a",
+      "mode": "0o644"
+    },
+    {
+      "path": "REVERSAL.json",
+      "bytes": 1269,
+      "sha256": "cc482a98053db1d7a316c3ae280bdef3f07e15b52e9b79bf97eb4898917ee617",
+      "mode": "0o644"
+    },
+    {
+      "path": "TEST-LEDGER.json",
+      "bytes": 3454,
+      "sha256": "8d834ab94b3083e978f21f5bbf63cf71124a82ecaa6dbb30ef6396e2c47fb2bb",
+      "mode": "0o644"
+    },
+    {
+      "path": "source/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "bytes": 4893,
+      "sha256": "0a3dadfffffece0c851400e0d2a8cdd5fb59b0ad3211e9985fdfacbf27d6fa58",
+      "mode": "0o644"
+    },
+    {
+      "path": "source/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "bytes": 17366,
+      "sha256": "88f79e97a9f6b3dbf00be43edbde6926a7506cd007427513f8bf3f4be62e1d3a",
+      "mode": "0o644"
+    }
+  ],
+  "requirement": {
+    "taskID": "1220373923201005",
+    "source": "REQUIREMENTS.json",
+    "requirementSHA256": "39c687f021ff910aa55412806d1d72572f2231f0f0fa814822ae3114321ab987",
+    "contract": "INT-02 invocation-specific result identity, explicit failure and cancellation; the unchanged first original Node method explicitly requires the same delivered invocation id in the completion reply.",
+    "boundedFinding": "The original public handler receives the same mutable request object; the old service re-read its id after the handler or after waiting for completion ACK. The fix retains the transport id received before user code."
+  },
+  "sourceFindings": [
+    {
+      "id": "ID_CAPTURE",
+      "status": "VERIFIED",
+      "detail": "One local string capture occurs immediately after actions.next and before handler lookup/call, beside the pre-existing deliveryID capture. The success reply, error reply and ACK comparison use that captured invocationID."
+    },
+    {
+      "id": "ORIGINAL_REVERSE",
+      "status": "VERIFIED",
+      "detail": "Four independent single-occurrence reversals reconstruct all 4,771 original source bytes exactly (0c0c5d4c481a2e87aa04795d41916475bf24341f1028148522e28463e109bc6a). Current two-file Git diff against immutable 82b6 is byte-exact to PRODUCT.patch."
+    },
+    {
+      "id": "API_AND_STATE",
+      "status": "VERIFIED",
+      "detail": "All exports, public mutable invocation types, JSON snapshot walker, handler-error conversion, delivery-token validation, awaited one-handler/one-ACK ordering and legacy ACK branch are unchanged. The request object remains mutable; the fix does not freeze, copy or rewrite it."
+    },
+    {
+      "id": "ACK_AND_ERRORS",
+      "status": "VERIFIED",
+      "detail": "The existing token-aware ACK still requires ok=true, the exact delivered invocation/delivery IDs and completed|cancelled disposition. actions.complete remains outside the handler catch, so transport, authorization and native identity errors propagate unchanged."
+    },
+    {
+      "id": "ORIGINAL_NATIVE_CONTRACT",
+      "status": "VERIFIED_SOURCE_ONLY",
+      "detail": "Read the full original Swift channel 91997bcf and adapter d6d82d4a from immutable 82b6. Native requests serialize UUID and per-delivery UUID. The adapter parses both UUIDs; the channel matches its own runtime slot and pending delivery. Legacy complete retains its throwing behavior. Neither file is changed."
+    },
+    {
+      "id": "TEST_PRESERVATION",
+      "status": "VERIFIED",
+      "detail": "All 13,954 original test bytes (14 top-level methods) are an exact prefix, followed only by the exact 3,412-byte appended span (3 methods). Baseline test-before-product-edit and candidate test bytes are identical."
+    },
+    {
+      "id": "NEW_TEST_CONTRACTS",
+      "status": "VERIFIED_SOURCE_AND_RECORDED_OUTCOMES",
+      "detail": "Success and handler-error cases use the unchanged oneRequest helper and mutate the same public request. The delayed-ACK case uses explicit promises to mutate the retained object after handler return while actions.complete is pending, then accepts the authentic original ACK and services the next request. No sleeps or native-channel substitute were added."
+    }
+  ],
+  "actualEvidence": {
+    "baseline": {
+      "resultSHA256": "3a20a110409ebf852ebceaf7bf70ba9bd661f861b657ca5a41a1dcbc34410cd8",
+      "reportedCountsFromRaw": {
+        "tests": 3,
+        "suites": 0,
+        "pass": 0,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "exitCode": 1,
+      "timeoutOccurred": false,
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "--test-name-pattern",
+        "^(handler-side identity mutation preserves the delivered id in a successful reply|handler-side identity mutation preserves the delivered id in a failed reply|completion ACK uses the delivered id after handler return and then services the next request)$",
+        "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+      ],
+      "stdoutSHA256": "c79edf9d6ded4d6c6d66a9660bec9b0bf8d913e699e50a341f4b6cb8d285f8a5",
+      "interpretation": "Three selected new methods actually failed against unchanged source: two mutated reply IDs and rejection of the genuine ACK after later request mutation. No timeout. This is synthetic Node transport evidence."
+    },
+    "candidate": {
+      "resultSHA256": "4859b864b77cb5b73b3a232acbc1e2b983e50df19dc840269a7914e9b9f7721b",
+      "reportedCountsFromRaw": {
+        "tests": 33,
+        "suites": 0,
+        "pass": 33,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "exitCode": 0,
+      "timeoutOccurred": false,
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+      ],
+      "stdoutSHA256": "c693be8919bcaf827e178692127d2327322a99a29b8aa73f15892e6c20791627",
+      "interpretation": "One complete original directly affected test file reports 33 PASS: 17 top-level methods plus 16 original nested outcomes, not 33 independent top-level methods. No failures/cancel/skip/todo/timeout."
+    },
+    "reviewerReplayedTests": false,
+    "rawBothStderrEmpty": true,
+    "baselineCandidateSameTestSHA256": "88f79e97a9f6b3dbf00be43edbde6926a7506cd007427513f8bf3f4be62e1d3a"
+  },
+  "limits": [
+    "No Swift channel/adapter, Expo native, simulator/device or end-to-end execution was performed or qualified by this peer.",
+    "The portable tests use the original synthetic transport boundary; they do not establish a production or foreign-invocation incident.",
+    "The preserved SCOPE.json baseline/candidate NOT_RUN fields describe the earlier scope freeze; final TEST-LEDGER.json and actual result/raw files record later Node runs explicitly.",
+    "No new runtime grant, Mac allocation, API/schema, engine, host fallback or native acceptance is inferred."
+  ],
+  "blockingFindings": [],
+  "reviewerMethodCorrection": "The initial reviewer-only static-check script had one unmatched parenthesis and failed at Python parsing before reading candidate files. The corrected read-only script completed. The exact failure is retained separately; no candidate code/tests changed or ran.",
+  "recommendation": "Ready for the owner's exact source publication and root integration review within this scope; preserve all original native acceptance gates."
+}
+

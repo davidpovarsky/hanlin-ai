@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "originalTopLevelMethods": [
+    "registers handlers and returns the actual awaited result with the same invocation id",
+    "handler rejection is a failed reply and does not claim a successful value",
+    "non-JSON and cyclic results are explicit failures rather than lossy successes",
+    "a cancelled delivered invocation is acknowledged and the same service handles the next request",
+    "the original loop awaits both its one handler and its completion ACK before reading again",
+    "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements",
+    "transport, authorization and native identity errors are never treated as cancellation",
+    "a token-aware handler failure remains a failed reply and the next request is serviced",
+    "an invalid delivery token fails before invoking the handler or sending completion",
+    "an unversioned request cannot accept an unsolicited cancellation acknowledgement",
+    "action result snapshot captures each getter once",
+    "action result snapshot ignores hidden serialization hooks",
+    "snapshot walk preserves null-prototype objects, shared values and own special keys",
+    "snapshot walk preserves original rejection rules for nested and non-plain values"
+  ],
+  "newTopLevelMethods": [
+    "handler-side identity mutation preserves the delivered id in a successful reply",
+    "handler-side identity mutation preserves the delivered id in a failed reply",
+    "completion ACK uses the delivered id after handler return and then services the next request"
+  ],
+  "originalTestBytes": 13954,
+  "originalTestsPreservedExactly": true,
+  "addedBytes": 3412,
+  "baseline": {
+    "resultSHA256": "3a20a110409ebf852ebceaf7bf70ba9bd661f861b657ca5a41a1dcbc34410cd8",
+    "selectedMethods": [
+      "handler-side identity mutation preserves the delivered id in a successful reply",
+      "handler-side identity mutation preserves the delivered id in a failed reply",
+      "completion ACK uses the delivered id after handler return and then services the next request"
+    ],
+    "reportedOutcomes": 3,
+    "pass": 0,
+    "fail": 3,
+    "sourceSHA256": "0c0c5d4c481a2e87aa04795d41916475bf24341f1028148522e28463e109bc6a",
+    "testsSHA256": "88f79e97a9f6b3dbf00be43edbde6926a7506cd007427513f8bf3f4be62e1d3a",
+    "intendedObservedFailures": [
+      "success reply contains mutated handler-local id",
+      "error reply contains mutated handler-local id",
+      "genuine original ACK rejected after request object changes while awaited"
+    ],
+    "timeout": false
+  },
+  "candidate": {
+    "resultSHA256": "4859b864b77cb5b73b3a232acbc1e2b983e50df19dc840269a7914e9b9f7721b",
+    "reportedOutcomes": 33,
+    "topLevelMethods": 17,
+    "originalNestedOutcomes": 16,
+    "pass": 33,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "elapsedSeconds": 0.27798846107907593,
+    "nodeVersion": "v24.22.0",
+    "sourceSHA256": "0a3dadfffffece0c851400e0d2a8cdd5fb59b0ad3211e9985fdfacbf27d6fa58",
+    "testsSHA256": "88f79e97a9f6b3dbf00be43edbde6926a7506cd007427513f8bf3f4be62e1d3a",
+    "sameBaselineTests": true,
+    "completeOriginalDirectlyAffectedFileExecutedOnce": true
+  },
+  "boundaries": {
+    "originalOneRequestAndServiceLoop": true,
+    "syntheticTransportOnly": true,
+    "SwiftChannel": "NOT_RUN",
+    "ExpoNative": "NOT_RUN",
+    "externalService": false,
+    "noForeignInvocation": true,
+    "noAdditionalTestReplay": true
+  }
+}
