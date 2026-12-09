@@ -1,0 +1,246 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G4Complete": false,
+  "G6Approved": false,
+  "SwiftBrokerAcceptance": false,
+  "SwiptermProductIntegrationAcceptance": false,
+  "actualDesktopNode": "24.22.1",
+  "automaticOperationRetry": false,
+  "bothAppsEndToEndAcceptance": false,
+  "cancelled": 0,
+  "cleanupLimitations": [
+    "Successful original harness exit and guard observer thread closure are retained.",
+    "Original fixture code performs scoped temporary-root/child cleanup; this closure performs no live process or job query.",
+    "No arbitrary descendant-tree or host-wide clearance claimed."
+  ],
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "correctedAttemptExplicitlyAuthorizedAndSeparate": true,
+  "declaredHostNode": "24.5.0",
+  "distributionAllowed": false,
+  "embeddedNodeMobileAcceptance": false,
+  "failed": 0,
+  "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "initialNpmConfigurationFailurePreserved": true,
+  "installedLockSHA256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2",
+  "latestQualifiedMiniAppsRevision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+  "latestSourceReconciliationSHA256": "18423edf4f713f1e57703205646542881c0a0cea447f005d052b2704e512620e",
+  "lockedDependencyRowsInstalled": 166,
+  "lockedNodeTypes": "24.5.2",
+  "lockedTypeScript": "6.0.3",
+  "materializedHostRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+  "networkLimitations": [
+    "Selected Worker/TS groups require no external network after locked staging by inspected source.",
+    "Original MCP fixture uses owned loopback server; no OS egress-denial enforcement claimed.",
+    "npm dependency staging is a separate explicit network operation with install scripts disabled."
+  ],
+  "newTestFramework": false,
+  "nodeVersionDeviation": true,
+  "npm": "11.19.1",
+  "operations": [
+    {
+      "commandSeconds": 0.24680058299999996,
+      "exit": 1,
+      "finishedUTC": "2026-12-09T01:03:42.379638+00:00",
+      "guardReason": null,
+      "guardSamples": 1,
+      "guardThreadClosed": true,
+      "jobID": "job_21279ff82794",
+      "maximumObservedOwnedWorkspaceAllocatedBytes": 2306048,
+      "maximumObservedSampledGroupRSSBytes": 0,
+      "memoryPressureSamples": 1,
+      "minimumObservedHostFreeDiskBytes": 15878144000,
+      "minimumObservedHostMemoryFreePercent": 69,
+      "operation": {
+        "bytes": 4075,
+        "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/receipts/g4-npm-install-operation.json",
+        "sha256": "23e39c3779fb873b2876ca5c17f141e2b5aaae1fd27a552e34eec33d159c7c73"
+      },
+      "startedUTC": "2026-12-09T01:03:41.918881+00:00",
+      "status": "ORIGINAL_NPM_LOCKED_STAGING_FAILED",
+      "stem": "g4-npm-install",
+      "tapSummary": null,
+      "terminal": {
+        "bytes": 4194,
+        "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/receipts/g4-npm-install-sentinel-job.json",
+        "sha256": "66e7eef7ad008590a04188aceb037422f53fc69ad895be56d03a009ec4cda74b"
+      }
+    },
+    {
+      "commandSeconds": 1.999255959,
+      "exit": 0,
+      "finishedUTC": "2026-12-09T01:07:39.394420+00:00",
+      "guardReason": null,
+      "guardSamples": 2,
+      "guardThreadClosed": true,
+      "jobID": "job_ab1879339f37",
+      "maximumObservedOwnedWorkspaceAllocatedBytes": 76550144,
+      "maximumObservedSampledGroupRSSBytes": 220184576,
+      "memoryPressureSamples": 1,
+      "minimumObservedHostFreeDiskBytes": 15509524480,
+      "minimumObservedHostMemoryFreePercent": 71,
+      "operation": {
+        "bytes": 5832,
+        "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/receipts/g4-npm-install-r2-operation.json",
+        "sha256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095"
+      },
+      "startedUTC": "2026-12-09T01:07:37.154747+00:00",
+      "status": "ORIGINAL_NPM_LOCKED_STAGING_PASS",
+      "stem": "g4-npm-install-r2",
+      "tapSummary": null,
+      "terminal": {
+        "bytes": 5012,
+        "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/receipts/g4-npm-install-r2-sentinel-job.json",
+        "sha256": "5122ea1d9ff89d5a487f05bb22b7322f0f4aa4858886d12d56d282e4ae7e06fb"
+      }
+    },
+    {
+      "commandSeconds": 1.6658708340000001,
+      "exit": 0,
+      "finishedUTC": "2026-12-09T01:13:22.394949+00:00",
+      "guardReason": null,
+      "guardSamples": 2,
+      "guardThreadClosed": true,
+      "jobID": "job_6063e702db23",
+      "maximumObservedOwnedWorkspaceAllocatedBytes": 82284544,
+      "maximumObservedSampledGroupRSSBytes": 128696320,
+      "memoryPressureSamples": 1,
+      "minimumObservedHostFreeDiskBytes": 15513882624,
+      "minimumObservedHostMemoryFreePercent": 72,
+      "operation": {
+        "bytes": 5399,
+        "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/receipts/g4-node-lifecycle-operation.json",
+        "sha256": "874d90ec428cdc10705a63fec7c2df1b4e156f8f4a0914985cd7a9b2967dbfd1"
+      },
+      "startedUTC": "2026-12-09T01:13:20.535445+00:00",
+      "status": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+      "stem": "g4-node-lifecycle",
+      "tapSummary": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 3,
+        "skipped": 0,
+        "suites": 0,
+        "tests": 3,
+        "todo": 0
+      },
+      "terminal": {
+        "bytes": 5136,
+        "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/receipts/g4-node-lifecycle-sentinel-job.json",
+        "sha256": "71bd0d3ec2b4ebcf813e407d6c7ba82a33c6dd6430b67dd9086c999609bb59b5"
+      }
+    },
+    {
+      "commandSeconds": 1.2069068330000001,
+      "exit": 0,
+      "finishedUTC": "2026-12-09T01:19:06.168531+00:00",
+      "guardReason": null,
+      "guardSamples": 1,
+      "guardThreadClosed": true,
+      "jobID": "job_e9696a653f4d",
+      "maximumObservedOwnedWorkspaceAllocatedBytes": 82354176,
+      "maximumObservedSampledGroupRSSBytes": 197459968,
+      "memoryPressureSamples": 1,
+      "minimumObservedHostFreeDiskBytes": 13941399552,
+      "minimumObservedHostMemoryFreePercent": 72,
+      "operation": {
+        "bytes": 4528,
+        "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/receipts/g4-node-mcp-ordering-operation.json",
+        "sha256": "1986d4e117560823b13a8b829855b63c73f7a30f8a4f282b88daf29dc5eaf0c7"
+      },
+      "startedUTC": "2026-12-09T01:19:04.718852+00:00",
+      "status": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+      "stem": "g4-node-mcp-ordering",
+      "tapSummary": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 5,
+        "skipped": 0,
+        "suites": 0,
+        "tests": 5,
+        "todo": 0
+      },
+      "terminal": {
+        "bytes": 4180,
+        "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/receipts/g4-node-mcp-ordering-sentinel-job.json",
+        "sha256": "a6556c430b9a4f11f45d32e503dce7a2c14c60259168d2cf59d47703ddcee815"
+      }
+    },
+    {
+      "commandSeconds": 0.7963847079999999,
+      "exit": 0,
+      "finishedUTC": "2026-12-09T01:20:13.344307+00:00",
+      "guardReason": null,
+      "guardSamples": 1,
+      "guardThreadClosed": true,
+      "jobID": "job_5c2f306aa7ea",
+      "maximumObservedOwnedWorkspaceAllocatedBytes": 82690048,
+      "maximumObservedSampledGroupRSSBytes": 161136640,
+      "memoryPressureSamples": 1,
+      "minimumObservedHostFreeDiskBytes": 13701173248,
+      "minimumObservedHostMemoryFreePercent": 72,
+      "operation": {
+        "bytes": 5214,
+        "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/receipts/g4-node-typescript-operation.json",
+        "sha256": "c1eb1d7860031835f592040760984bce89455024459beebb78235528b9ee5e4c"
+      },
+      "startedUTC": "2026-12-09T01:20:12.332365+00:00",
+      "status": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+      "stem": "g4-node-typescript",
+      "tapSummary": {
+        "cancelled": 0,
+        "fail": 0,
+        "pass": 2,
+        "skipped": 0,
+        "suites": 0,
+        "tests": 2,
+        "todo": 0
+      },
+      "terminal": {
+        "bytes": 4956,
+        "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/receipts/g4-node-typescript-sentinel-job.json",
+        "sha256": "b1b12f0e62abf224a202c6d72d14f1f38bd8f938e7ea5bf34d7a36796e628b3d"
+      }
+    }
+  ],
+  "originalTestSourcesModified": false,
+  "passed": 10,
+  "performanceRoutingAcceptance": false,
+  "physicalDeviceAcceptance": false,
+  "privateCustody": {
+    "bytes": 80681,
+    "path": "/Users/m1/builds/hanlin-linux-g4-node-results-ff770f81/private-custody.json",
+    "sha256": "030ab3888c06acb0c933b897ab60e8d65094ca5e862e0b28c989afdd9914921f"
+  },
+  "privateMcpEvidence": {
+    "bytes": 147954,
+    "files": 90,
+    "publicRawCopies": 0,
+    "rawPreserved": true
+  },
+  "privateWorkspace": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1",
+  "publicCopyPolicy": "Text receipts only; raw MCP HTTP/IPC/journals/ownership and process-command resources, raw binary Git tree remain privately hash-bound. No installed package bodies or Node binary copied to public Git.",
+  "resourceLimitations": [
+    "One or two ordinary guard samples per command; sampled maxima are not measured peaks.",
+    "Owned allocated bytes include the existing fixture tree and dependency installation, not an isolated product storage delta.",
+    "No CPU utilization/energy/thermal/physical footprint or benchmark percentile was measured by this functional campaign.",
+    "Original guard join does not prove a hard bound on filesystem accounting completion."
+  ],
+  "retainedUTC": "2026-12-09T01:25:52.133675+00:00",
+  "retentionReaderCorrection": {
+    "correctedAggregation": "Use only present numeric memory-pressure observations and report their count; later original rows can omit periodically sampled memory_pressure.",
+    "error": "KeyError: memory_pressure",
+    "firstAttemptFailedBeforeOutputWrite": true,
+    "originalFailureRetained": "analysis/first-reader-failure.json",
+    "testsReplayed": 0
+  },
+  "rootAgentID": "agent-a4b425662a294f3ca79451d7597b6ff7",
+  "schema": 1,
+  "skipped": 0,
+  "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0",
+  "sourceQualificationSHA256": "f97a3c09ff3b1a3f0a20f51dc00bb343327b2913fa4e27aec262648ebfdd2447",
+  "stagedSourceFilesAfterUnchanged": 162,
+  "status": "TEN_ORIGINAL_DESKTOP_HOST_TESTS_PASS_PENDING_INDEPENDENT_RESULT_REVIEW",
+  "testCount": 10,
+  "testOrNetworkReplaysDuringRetention": 0
+}

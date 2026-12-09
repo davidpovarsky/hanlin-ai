@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: a real Host POST header alone does not order an unentered stdin job before a later cancellation
+ok 1 - a real Host POST header alone does not order an unentered stdin job before a later cancellation
+  ---
+  duration_ms: 212.231125
+  type: 'test'
+  ...
+# Subtest: joined original cancel ACK prevents a post-header/pre-stdin request from arriving after its cancellation
+ok 2 - joined original cancel ACK prevents a post-header/pre-stdin request from arriving after its cancellation
+  ---
+  duration_ms: 188.2685
+  type: 'test'
+  ...
+# Subtest: joined original interrupt ACK prevents a post-header/pre-stdin request from arriving after its cancellation
+ok 3 - joined original interrupt ACK prevents a post-header/pre-stdin request from arriving after its cancellation
+  ---
+  duration_ms: 190.522875
+  type: 'test'
+  ...
+# Subtest: false original cancellation ACK is resolved by the exact already-completed terminal journal
+ok 4 - false original cancellation ACK is resolved by the exact already-completed terminal journal
+  ---
+  duration_ms: 180.097334
+  type: 'test'
+  ...
+# Subtest: an unknown status and failed original cancellation persistence do not create a usable terminal receipt
+ok 5 - an unknown status and failed original cancellation persistence do not create a usable terminal receipt
+  ---
+  duration_ms: 178.281625
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 999.761625

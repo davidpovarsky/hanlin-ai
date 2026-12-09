@@ -1,0 +1,37 @@
+{
+  "known_descendants": {
+    "5206": {
+      "command": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node --test-concurrency=1 --heap-prof-interval=524288 --stack-trace-limit=10 --report-signal=SIGUSR2 --heapsnapshot-near-heap-limit=0 --tls-cipher-list=TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256:TLS_AES_128_GCM_SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA256:ECDHE-RSA-AES256-SHA384:DHE-RSA-AES256-SHA384:ECDHE-RSA-AES256-SHA256:DHE-RSA-AES256-SHA256:HIGH:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!SRP:!CAMELLIA --watch-kill-signal=SIGTERM --inspect-publish-uid=stderr,http --test-name-pattern=^(actual project compiler preserves >128 argv values, emits files and reports locked compiler identity|compiler diagnostics are preserved with actual failing exit and no emitted JavaScript)$ --test-isolation=process --test-coverage-lines=0 --cpu-prof-interval=1000 --test-coverage-functions=0 --max-http-header-size=16384 --test-timeout=0 --inspect-port=127.0.0.1:9229 --use-largepages=off --experimental-addon-modules --test-coverage-branches=0 --network-family-autoselection-attempt-timeout=250 --secure-heap-min=2 --v8-pool-size=4 --secure-heap=0 --node-snapshot --trace-event-file-pattern=node_trace.${rotation}.log /Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/typescript-jobs.test.mjs",
+      "pgid": 5205,
+      "pid": 5206,
+      "ppid": 5205,
+      "rss_bytes": 107855872,
+      "started": "Wed Dec 9 02:20:12 2026"
+    }
+  },
+  "limits": {
+    "build_deadline_seconds": 180,
+    "build_jobs": 2,
+    "maximum_owned_allocated_bytes": 2147483648,
+    "maximum_owned_group_rss_bytes": 4294967296,
+    "maximum_raw_log_bytes": 33554432,
+    "minimum_host_free_disk_bytes": 6442450944,
+    "minimum_memory_pressure_free_percent": 20,
+    "nice": 19,
+    "root_archive_reservation_bytes": 0,
+    "runtime_deadline_seconds": 180,
+    "sample_seconds": 1
+  },
+  "owned_identity": {
+    "command": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node --test --test-concurrency=1 --test-reporter=tap --test-name-pattern=^(actual project compiler preserves >128 argv values, emits files and reports locked compiler identity|compiler diagnostics are preserved with actual failing exit and no emitted JavaScript)$ /Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/typescript-jobs.test.mjs",
+    "pgid": 5205,
+    "pid": 5205,
+    "ppid": 5203,
+    "rss_bytes": 53280768,
+    "started": "Wed Dec 9 02:20:12 2026"
+  },
+  "reason": null,
+  "samples": 1,
+  "samples_sha256": "b7520d6019026210572598c087a029e614718e712e1f5f2ae8f3b7d16c4d83ad",
+  "thread_closed": true
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "--test-name-pattern=^(actual project compiler preserves >128 argv values, emits files and reports locked compiler identity|compiler diagnostics are preserved with actual failing exit and no emitted JavaScript)$",
+    "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/typescript-jobs.test.mjs"
+  ],
+  "owned_pid": 5205,
+  "owned_process_group": 5205,
+  "started_at": "2026-12-09T01:20:12.424357+00:00",
+  "timeout_seconds": 180
+}

@@ -1,0 +1,28 @@
+{
+  "known_descendants": {},
+  "limits": {
+    "build_deadline_seconds": 180,
+    "build_jobs": 2,
+    "maximum_owned_allocated_bytes": 2147483648,
+    "maximum_owned_group_rss_bytes": 4294967296,
+    "maximum_raw_log_bytes": 33554432,
+    "minimum_host_free_disk_bytes": 6442450944,
+    "minimum_memory_pressure_free_percent": 20,
+    "nice": 19,
+    "root_archive_reservation_bytes": 0,
+    "runtime_deadline_seconds": 180,
+    "sample_seconds": 1
+  },
+  "owned_identity": {
+    "command": "<defunct>",
+    "pgid": 99987,
+    "pid": 99987,
+    "ppid": 99942,
+    "rss_bytes": 0,
+    "started": "Wed Dec 9 02:03:42 2026"
+  },
+  "reason": null,
+  "samples": 1,
+  "samples_sha256": "3392e63793467ce0d8663cfad75ef8d48a31d7a02b1827f4ca4b67feb3625aea",
+  "thread_closed": true
+}

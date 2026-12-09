@@ -1,0 +1,99 @@
+{
+  "acceptanceInheritedFromRuntimeBeyondScopedDesktopTests": false,
+  "fileCount": 18,
+  "files": [
+    {
+      "bytes": 12628,
+      "path": "../observations/00-intake.json",
+      "sha256": "3aaad1f41512d8e90641f90c2e62d5ec971f17d0eb38fed68dae66b1296deb73"
+    },
+    {
+      "bytes": 1288,
+      "path": "../observations/01-public-binding-and-claims.json",
+      "sha256": "ad55c9d6d9686c131ba79b9758a141241be78ed5c67f0c849df672a6ec1d2206"
+    },
+    {
+      "bytes": 53376,
+      "path": "../observations/02-commands-tap-custody-shape.json",
+      "sha256": "56a14c0964fbf628b417514ac0969b2435ef9dfc18ad4be27b4a335a8b8105b3"
+    },
+    {
+      "bytes": 16407,
+      "path": "../observations/03-private-shapes-and-installed-lock.json",
+      "sha256": "b7d1bcf92f95c3fa3eef4921a8f34536561e998852237806fb73d625b2254a79"
+    },
+    {
+      "bytes": 63663,
+      "path": "../observations/04-private-functional-projection.json",
+      "sha256": "462b5228ddbe3a609325a84630f8acc16d950b15bcd8fc992c065dba4057d7bc"
+    },
+    {
+      "bytes": 30716,
+      "path": "../observations/05-selected-source-and-receipt-shapes.json",
+      "sha256": "676a8965f40f5b7d6d99809a8552b8e1efa7eeac9890e2dd8b91235552a5a6b9"
+    },
+    {
+      "bytes": 840,
+      "path": "../observations/06-reader-error.json",
+      "sha256": "22be02348047c1bf69fc01ce80712006a81e7607cbd4d78b68653031e443536d"
+    },
+    {
+      "bytes": 863,
+      "path": "../observations/07-reader-error.json",
+      "sha256": "56c2016366f47ba8081ac750b920e0956976596a7ce0472337087f586efd3822"
+    },
+    {
+      "bytes": 4578,
+      "path": "../observations/08-reader-schema-recovery.json",
+      "sha256": "44855136009898d40a59b6787a86588ae08ece8b6dce6dbc1f214840bb0db1c8"
+    },
+    {
+      "bytes": 42905,
+      "path": "../observations/09-mechanical-and-functional-binding.json",
+      "sha256": "9346bf2ef5a867309d2afc099e9d3f0b582cd0dad618a61a2ed2ef74450b0d0e"
+    },
+    {
+      "bytes": 10092,
+      "path": "../observations/10-terminal-output-schema.json",
+      "sha256": "e6fc09fa86d9f4e541cd14875234f653abbeea7d3f722b0561c6c7d1cd093ebc"
+    },
+    {
+      "bytes": 8918,
+      "path": "../observations/11-terminal-projection-and-source-binding.json",
+      "sha256": "0e32e3f07b453062f56006c1a109d1723fb01a3dbd2003212a23f8e6ef85e8bb"
+    },
+    {
+      "bytes": 17982,
+      "path": "../readers/06-mechanical-and-functional-binding.py",
+      "sha256": "87cb84ae0e34fc2fbe2bde4bbec30bbfad07dec153b74c55f1ef704f28760beb"
+    },
+    {
+      "bytes": 17997,
+      "path": "../readers/07-mechanical-and-functional-binding.py",
+      "sha256": "004a30f33197544b076ca454c0f1a8090f491728b3b287595d88db3fcc16badf"
+    },
+    {
+      "bytes": 18036,
+      "path": "../readers/09-mechanical-and-functional-binding.py",
+      "sha256": "9adf68a3071336a6210ddad744b8ee5d4054d0ead1fb469ecff9d44c4a53b2dc"
+    },
+    {
+      "bytes": 4710,
+      "path": "../readers/11-terminal-projection-and-source-binding.py",
+      "sha256": "f4cacdf752c4c0a169b5c13a8ec5f9a9f9819ff1e19a8aec4a23bbdb54be60ea"
+    },
+    {
+      "bytes": 15896,
+      "path": "../readers/12-close-review.py",
+      "sha256": "4e3b1cb3c412d672719a8c21870f3ec58777915dc1bed88df9e235a85a87f4af"
+    },
+    {
+      "bytes": 20355,
+      "path": "g4-node-host-result-review.json",
+      "sha256": "79be7ab89edea5e0ad84923994df225e492341a5d07b2aee209540a94c575070"
+    }
+  ],
+  "schema": 1,
+  "scope": "One independent retained-text result review; no raw private authorization-bearing evidence or duplicate public bundle",
+  "totalBytes": 341250
+}

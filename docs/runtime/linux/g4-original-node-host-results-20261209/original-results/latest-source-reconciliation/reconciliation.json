@@ -1,0 +1,1334 @@
+{
+  "actualG4Tests": "NOT_RUN_BY_THIS_OPERATION",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "--git-dir"
+      ],
+      "durationSeconds": 0.011736125000000003,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T01:11:14.477390+00:00",
+      "label": "repository-identity",
+      "startedUTC": "2026-12-09T01:11:14.465496+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/repository-identity.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 0,
+      "stdout": {
+        "bytes": 110,
+        "path": "commands/repository-identity.stdout",
+        "sha256": "abac6f6fe8d4f9d305d2e0d96a1184e76d73861150ad7fd4e26cf37dab330c8d"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "durationSeconds": 0.010004916999999995,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T01:11:14.487700+00:00",
+      "label": "head-before",
+      "startedUTC": "2026-12-09T01:11:14.477707+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/head-before.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 0,
+      "stdout": {
+        "bytes": 41,
+        "path": "commands/head-before.stdout",
+        "sha256": "bc718726c7ead324683c72b119acf74c24a2419f79341a340475f9327e1e4860"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "cat-file",
+        "--batch-check"
+      ],
+      "durationSeconds": 0.010371166000000001,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T01:11:14.498306+00:00",
+      "label": "new-object-presence",
+      "startedUTC": "2026-12-09T01:11:14.487947+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/new-object-presence.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 41,
+      "stdout": {
+        "bytes": 49,
+        "path": "commands/new-object-presence.stdout",
+        "sha256": "a93f08ee1b31e6911eae83d03cf618ef7b09096612efdf26d7e3863579cc7d39"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "show-ref",
+        "--verify",
+        "--quiet",
+        "refs/hanlin-observations/g4-d691-ff770f81"
+      ],
+      "durationSeconds": 0.009183832999999995,
+      "exitCode": 1,
+      "finishedUTC": "2026-12-09T01:11:14.507702+00:00",
+      "label": "owned-ref-absence",
+      "startedUTC": "2026-12-09T01:11:14.498530+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/owned-ref-absence.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 0,
+      "stdout": {
+        "bytes": 0,
+        "path": "commands/owned-ref-absence.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "fetch",
+        "--no-tags",
+        "--no-write-fetch-head",
+        "origin",
+        "d691168fc02e2f658efde5b447ff6c8230d42bc0:refs/hanlin-observations/g4-d691-ff770f81"
+      ],
+      "durationSeconds": 0.897447417,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T01:11:15.405290+00:00",
+      "label": "one-exact-object-fetch",
+      "startedUTC": "2026-12-09T01:11:14.507869+00:00",
+      "stderr": {
+        "bytes": 159,
+        "path": "commands/one-exact-object-fetch.stderr",
+        "sha256": "764288062e00b50935eac705085850ee1d2429934c4a36c1a0c41a42413510a6"
+      },
+      "stdinBytes": 0,
+      "stdout": {
+        "bytes": 0,
+        "path": "commands/one-exact-object-fetch.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "cat-file",
+        "--batch-check"
+      ],
+      "durationSeconds": 0.011924208000000047,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T01:11:15.417492+00:00",
+      "label": "new-object-after-fetch",
+      "startedUTC": "2026-12-09T01:11:15.405586+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/new-object-after-fetch.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 41,
+      "stdout": {
+        "bytes": 52,
+        "path": "commands/new-object-after-fetch.stdout",
+        "sha256": "a6c4d5468c44787ccdba4678b885fb2241e3cb15149301fe6aa5392d583682cb"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7b71827eaf285d8550cf5459d013105256fe314c:AI_HLY/Downstream/RuntimeCore/Node/Host"
+      ],
+      "durationSeconds": 0.011519833000000035,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T01:11:15.429296+00:00",
+      "label": "old-host-tree",
+      "startedUTC": "2026-12-09T01:11:15.417787+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/old-host-tree.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 0,
+      "stdout": {
+        "bytes": 41,
+        "path": "commands/old-host-tree.stdout",
+        "sha256": "8d5ce059e9c0684c00284d4303d3cf6dc5ea119617fe37efa94d24c8379ea590"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "d691168fc02e2f658efde5b447ff6c8230d42bc0:AI_HLY/Downstream/RuntimeCore/Node/Host"
+      ],
+      "durationSeconds": 0.012548666999999902,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T01:11:15.442072+00:00",
+      "label": "new-host-tree",
+      "startedUTC": "2026-12-09T01:11:15.429551+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/new-host-tree.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 0,
+      "stdout": {
+        "bytes": 41,
+        "path": "commands/new-host-tree.stdout",
+        "sha256": "8d5ce059e9c0684c00284d4303d3cf6dc5ea119617fe37efa94d24c8379ea590"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "cat-file",
+        "tree",
+        "68c3114d851d281ce67c57e16cb84a2c8d9f69fc"
+      ],
+      "durationSeconds": 0.011789582999999881,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T01:11:15.454160+00:00",
+      "label": "old-host-tree-bytes",
+      "startedUTC": "2026-12-09T01:11:15.442388+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/old-host-tree-bytes.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 0,
+      "stdout": {
+        "bytes": 2481,
+        "path": "commands/old-host-tree-bytes.stdout",
+        "sha256": "588a12672bd94541b0f8d38e179afa308c91c9f69803f9037b8e6eac77f43379"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "ls-tree",
+        "-r",
+        "-z",
+        "68c3114d851d281ce67c57e16cb84a2c8d9f69fc"
+      ],
+      "durationSeconds": 0.011539291999999923,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T01:11:15.465973+00:00",
+      "label": "old-host-listing",
+      "startedUTC": "2026-12-09T01:11:15.454452+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/old-host-listing.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 0,
+      "stdout": {
+        "bytes": 14404,
+        "path": "commands/old-host-listing.stdout",
+        "sha256": "dbae446424456802035e778c7162cc78a771856d06de18f34d569eadd42f543d"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "cat-file",
+        "blob",
+        "37a539d83cc91716ea585fd1eb443a987c2b92b4"
+      ],
+      "durationSeconds": 0.011112875000000022,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T01:11:15.477542+00:00",
+      "label": "selected-0-before",
+      "startedUTC": "2026-12-09T01:11:15.466446+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/selected-0-before.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 0,
+      "stdout": {
+        "bytes": 816,
+        "path": "commands/selected-0-before.stdout",
+        "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "cat-file",
+        "blob",
+        "ccea3044b5412094f6305cd1cb93e18116cc3224"
+      ],
+      "durationSeconds": 0.012123542000000098,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T01:11:15.489932+00:00",
+      "label": "selected-1-before",
+      "startedUTC": "2026-12-09T01:11:15.477825+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/selected-1-before.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 0,
+      "stdout": {
+        "bytes": 74848,
+        "path": "commands/selected-1-before.stdout",
+        "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "cat-file",
+        "blob",
+        "81cc8b3bfc98c4df177dfabc23cf469f732bad67"
+      ],
+      "durationSeconds": 0.011333833999999987,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T01:11:15.501868+00:00",
+      "label": "selected-2-before",
+      "startedUTC": "2026-12-09T01:11:15.490551+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/selected-2-before.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 0,
+      "stdout": {
+        "bytes": 23830,
+        "path": "commands/selected-2-before.stdout",
+        "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "cat-file",
+        "blob",
+        "2c8e2c7d462839a04dc62346db9149c30e2609b3"
+      ],
+      "durationSeconds": 0.01107404199999995,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T01:11:15.513362+00:00",
+      "label": "selected-3-before",
+      "startedUTC": "2026-12-09T01:11:15.502310+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/selected-3-before.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 0,
+      "stdout": {
+        "bytes": 17905,
+        "path": "commands/selected-3-before.stdout",
+        "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "cat-file",
+        "blob",
+        "0858df1e4af693f0801dbc53cae8c146aec20f30"
+      ],
+      "durationSeconds": 0.011916000000000038,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T01:11:15.525661+00:00",
+      "label": "selected-4-before",
+      "startedUTC": "2026-12-09T01:11:15.513759+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/selected-4-before.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 0,
+      "stdout": {
+        "bytes": 7594,
+        "path": "commands/selected-4-before.stdout",
+        "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "diff",
+        "--name-status",
+        "--no-renames",
+        "7b71827eaf285d8550cf5459d013105256fe314c",
+        "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+        "--"
+      ],
+      "durationSeconds": 0.013066083000000006,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T01:11:15.539051+00:00",
+      "label": "incremental-paths",
+      "startedUTC": "2026-12-09T01:11:15.526002+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/incremental-paths.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 0,
+      "stdout": {
+        "bytes": 12954,
+        "path": "commands/incremental-paths.stdout",
+        "sha256": "f1a1838be1926a4b33c19e387975a6dc4215e1078a9fdfa7d26372ecee63eba9"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "durationSeconds": 0.01103508299999989,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T01:11:15.550507+00:00",
+      "label": "head-after",
+      "startedUTC": "2026-12-09T01:11:15.539487+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/head-after.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 0,
+      "stdout": {
+        "bytes": 41,
+        "path": "commands/head-after.stdout",
+        "sha256": "bc718726c7ead324683c72b119acf74c24a2419f79341a340475f9327e1e4860"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "refs/hanlin-observations/g4-d691-ff770f81"
+      ],
+      "durationSeconds": 0.010490458000000036,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T01:11:15.561233+00:00",
+      "label": "owned-ref-after",
+      "startedUTC": "2026-12-09T01:11:15.550761+00:00",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/owned-ref-after.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdinBytes": 0,
+      "stdout": {
+        "bytes": 41,
+        "path": "commands/owned-ref-after.stdout",
+        "sha256": "00ab1b3b6c2216b503fc39d6980d1820e64aa6192be147561db21d6f7984338a"
+      }
+    }
+  ],
+  "conditionalFetch": {
+    "actualAttempts": 1,
+    "maxAttempts": 1,
+    "noTags": true,
+    "noWriteFetchHead": true,
+    "ownedRef": "refs/hanlin-observations/g4-d691-ff770f81",
+    "ownedRefValue": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+    "performed": true,
+    "required": true
+  },
+  "currentHostFileCount": 158,
+  "currentHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "durationSeconds": 1.096059208,
+  "existingOwnerTreesMutated": false,
+  "finishedUTC": "2026-12-09T01:11:15.561542+00:00",
+  "headAfter": "52b491caccf461218c0aefc5b3bb68dd4367ff22",
+  "headBefore": "52b491caccf461218c0aefc5b3bb68dd4367ff22",
+  "headEqualInObservedWindow": true,
+  "headOrCheckoutChangedByThisOperation": false,
+  "hostPathChanges": 0,
+  "hostPrefix": "AI_HLY/Downstream/RuntimeCore/Node/Host",
+  "incrementalPathCount": 153,
+  "incrementalPaths": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+      "status": "M",
+      "withinHost": false
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+      "status": "M",
+      "withinHost": false
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+      "status": "M",
+      "withinHost": false
+    },
+    {
+      "path": "AI_HLYTests/ShareInboxHostIntegrationTests.swift",
+      "status": "M",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/PUBLICATION-NOTES.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/peer01/INDEPENDENT-CHECKS.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/peer01/INDEPENDENT-READ.py",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/peer01/MANIFEST.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/peer01/README.md",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/peer01/REVIEW.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/peer01/REVIEWER-MODE-SHAPE-DIAGNOSTIC.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/source01/ADDED-ERROR-FIXTURE.swift.txt",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/source01/ADDED-TEST-METHOD.swift.txt",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/source01/CONSUMER-SEARCH.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/source01/HEARTBEAT.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/source01/MANIFEST.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/source01/OWNERSHIP-INBOX.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/source01/PRODUCT.patch",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/source01/README.md",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/source01/SCOPE-BASELINE.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/source01/SETUP-HISTORY-INDEX.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/source01/SOURCE-CHECKS.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/source01/TEST-STATUS.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/source01/WORKTREE-SETUP.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/source01/original/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/source01/original/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/source01/source/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/MiniAppBrokerAuditPrivacy-20261209/source01/source/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/CURRENT-SOURCE-BINDING.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/FutureMacFixture/PRIOR-ROOT-ACCEPTANCE.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/FutureMacFixture/RECIPE.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/FutureMacFixture/SOURCE-MANIFEST.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/FutureMacFixture/SOURCE-PACKET.tar.gz",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/History/IMMUTABLE01-MANIFEST.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/PUBLICATION-MANIFEST.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Peer/API-AND-LOCALIZATION-READ.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Peer/IMPORT-CORRECTION-CHECKS.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Peer/INDEPENDENT-SOURCE-CHECKS.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Peer/MANIFEST.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Peer/ORIGINAL-PBX-MEMBERSHIP.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Peer/REVIEW.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/README.md",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/SUCCESSOR03-CUSTODY.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/ARCH-01-HANDOFF.md",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/CURRENT-SOURCE-READ01.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/FULL.patch",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/GENERATED-INVENTORY-IMPACT01.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/MANIFEST.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/ORIGINAL-REUSE.patch",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/ORIGINAL-REUSE01.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/ORIGINAL-UX-TASK-READ.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/OWNERSHIP-SEND01.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/PLAN.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/SCOPE-PROPOSAL.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/SHARE-WAKE-ADAPTATION.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/SOURCE-PROOF.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/TEST-SELECTION.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/WORKTREE-CREATION01.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/localization02/CATALOG-ADDITIONS.patch",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/localization02/HanlinApplicationScene.swift.patch",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/localization02/HanlinMiniAppsApp.swift.patch",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/localization02/RESULT.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/localization02/SOURCE-PROOF.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/localization02/SPARSE-PREREQUISITE-CORRECTION.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/localization02/command1.stderr.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/localization02/command1.stdout.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/localization02/command2.stderr.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/localization02/command2.stdout.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/localization02/command3.stderr.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/localization02/command3.stdout.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/original-source/33771/AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/original-source/33771/AI_HLYTests/ShareInboxHostIntegrationTests.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/original-source/ORIGINAL-OPENIN-COMMIT-GITHUB.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/original-source/original-import.patch",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/original-source/original-wakeup.patch",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/original-source/original-zip.patch",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/original/AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/original/AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/original/AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/original/AI_HLYTests/ShareInboxHostIntegrationTests.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/original/HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/original/Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/original/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/source/AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/source/AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/source/AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/source/AI_HLYTests/ShareInboxHostIntegrationTests.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/source/HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/source/Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Source02/source/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Successor03/ARCH-01-HANDOFF.md",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Successor03/FULL.patch",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Successor03/IMPORT-DELTA.patch",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Successor03/IMPORT-FIX.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Successor03/MANIFEST.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Successor03/PLAN.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "Evidence/SharePackageIngress-20261208/Successor03/source/HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "status": "M",
+      "withinHost": false
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+      "status": "M",
+      "withinHost": false
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "status": "M",
+      "withinHost": false
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "status": "M",
+      "withinHost": false
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "status": "M",
+      "withinHost": false
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "status": "M",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/CI-GUARDS.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/COMMIT.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/GENERATED-SEMANTIC-REVIEW.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/MANIFEST.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/MERGE-COMMAND.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/README.md",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/ROOT-MERGE-REVIEW.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/audits01/RESULT.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/audits01/command1.stderr.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/audits01/command1.stdout.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/audits01/command2.stderr.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/audits01/command2.stdout.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/audits01/command3.stderr.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/audits01/command3.stdout.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/audits01/command4.stderr.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/audits01/command4.stdout.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/impact01/PLAN.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/impact01/RESULT.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/impact01/stderr.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/broker-audit-integration-20261209/impact01/stdout.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/CI-GUARDS.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/COMMIT.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/GENERATED-SEMANTIC-REVIEW.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/ISOLATED-WORKTREE01.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/MANIFEST.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/MERGE-COMMAND.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/MERGE-REVIEW.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/PREMERGE-READONLY-STATUS02.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/PREMERGE-READONLY-STATUS03.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/PREMERGE-STATUS01-FAILURE.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/PREMERGE-STATUS02-FAILURE.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/PUBLICATION-GUARD01-FAILURE.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/README.md",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/UNRELATED-WORKTREE-CHANGES01/OBSERVATION.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/audits01/RESULT.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/audits01/command1.stderr.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/audits01/command1.stdout.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/audits01/command2.stderr.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/audits01/command2.stdout.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/audits01/command3.stderr.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/audits01/command3.stdout.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/audits01/command4.stderr.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/audits01/command4.stdout.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/impact01/PLAN.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/impact01/RESULT.json",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/impact01/stderr.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-ingress-integration-20261209/impact01/stdout.log",
+      "status": "A",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "status": "M",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "status": "M",
+      "withinHost": false
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "status": "M",
+      "withinHost": false
+    }
+  ],
+  "observedCurrentRevision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+  "parentObservedRefTimeUTC": "2026-12-09T01:08:19Z",
+  "priorHostFileCount": 158,
+  "priorHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "priorRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+  "repository": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+  "schema": 1,
+  "scope": "Source-only existing Git object reconciliation; original conditional exact fetch only when commit absent. No live ref query, active workspace read, source restaging, import, tests or runtime.",
+  "selectedInputs": [
+    {
+      "after": {
+        "bytes": 816,
+        "gitID": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+        "mode": "100644",
+        "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968",
+        "type": "blob"
+      },
+      "before": {
+        "bytes": 816,
+        "gitID": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+        "mode": "100644",
+        "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968",
+        "type": "blob"
+      },
+      "exactBytesAndModeEqual": true,
+      "expectedOriginalSHA256": null,
+      "path": "package.json"
+    },
+    {
+      "after": {
+        "bytes": 74848,
+        "gitID": "ccea3044b5412094f6305cd1cb93e18116cc3224",
+        "mode": "100644",
+        "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+        "type": "blob"
+      },
+      "before": {
+        "bytes": 74848,
+        "gitID": "ccea3044b5412094f6305cd1cb93e18116cc3224",
+        "mode": "100644",
+        "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+        "type": "blob"
+      },
+      "exactBytesAndModeEqual": true,
+      "expectedOriginalSHA256": null,
+      "path": "package-lock.json"
+    },
+    {
+      "after": {
+        "bytes": 23830,
+        "gitID": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+        "mode": "100644",
+        "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa",
+        "type": "blob"
+      },
+      "before": {
+        "bytes": 23830,
+        "gitID": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+        "mode": "100644",
+        "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa",
+        "type": "blob"
+      },
+      "exactBytesAndModeEqual": true,
+      "expectedOriginalSHA256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa",
+      "path": "Tests/execution-jobs.test.mjs"
+    },
+    {
+      "after": {
+        "bytes": 17905,
+        "gitID": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+        "mode": "100644",
+        "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2",
+        "type": "blob"
+      },
+      "before": {
+        "bytes": 17905,
+        "gitID": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+        "mode": "100644",
+        "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2",
+        "type": "blob"
+      },
+      "exactBytesAndModeEqual": true,
+      "expectedOriginalSHA256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2",
+      "path": "Tests/mcp-cancellation-ordering.test.mjs"
+    },
+    {
+      "after": {
+        "bytes": 7594,
+        "gitID": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+        "mode": "100644",
+        "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c",
+        "type": "blob"
+      },
+      "before": {
+        "bytes": 7594,
+        "gitID": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+        "mode": "100644",
+        "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c",
+        "type": "blob"
+      },
+      "exactBytesAndModeEqual": true,
+      "expectedOriginalSHA256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c",
+      "path": "Tests/typescript-jobs.test.mjs"
+    }
+  ],
+  "sourceReuseDoesNotRelabelOriginalStagingRevision": true,
+  "stagedWorkspaceReadOrChanged": false,
+  "status": "EXACT_CURRENT_HOST_BYTE_REUSE_QUALIFIED",
+  "wholeHostTreeEqual": true
+}

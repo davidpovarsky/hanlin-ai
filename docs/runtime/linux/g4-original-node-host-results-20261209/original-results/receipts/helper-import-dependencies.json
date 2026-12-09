@@ -1,0 +1,533 @@
+{
+  "allExecutionStatus": "NOT_RUN",
+  "deferredModesNotStaged": [
+    "run_poc.main compatibility_driver",
+    "run_poc.main pairing_driver"
+  ],
+  "helperRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+  "method": "AST import declarations only; eager local import closure staged, no module imported.",
+  "modules": {
+    "candidate_identity": {
+      "bytes": 11363,
+      "filename": "candidate_identity.py",
+      "gitID": "9370601ea228d348f9747b0885f2dacf42c81753",
+      "imports": [
+        {
+          "eager": true,
+          "level": 0,
+          "line": 6,
+          "localSource": false,
+          "name": "datetime",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 7,
+          "localSource": false,
+          "name": "hashlib",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 8,
+          "localSource": false,
+          "name": "json",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 9,
+          "localSource": false,
+          "name": "os",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 10,
+          "localSource": false,
+          "name": "pathlib",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 11,
+          "localSource": false,
+          "name": "re",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 12,
+          "localSource": false,
+          "name": "stat",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 13,
+          "localSource": false,
+          "name": "subprocess",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 14,
+          "localSource": false,
+          "name": "urllib.request",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 15,
+          "localSource": false,
+          "name": "zipfile",
+          "scope": []
+        }
+      ],
+      "mode": "100644",
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+    },
+    "rehearsal_driver": {
+      "bytes": 18624,
+      "filename": "rehearsal_driver.py",
+      "gitID": "51654ca6be91b49cef0c08d6fc41ddcd87bfbbb4",
+      "imports": [
+        {
+          "eager": true,
+          "level": 0,
+          "line": 2,
+          "localSource": false,
+          "name": "base64",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 3,
+          "localSource": false,
+          "name": "hashlib",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 4,
+          "localSource": false,
+          "name": "json",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 5,
+          "localSource": false,
+          "name": "os",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 6,
+          "localSource": false,
+          "name": "pathlib",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 7,
+          "localSource": false,
+          "name": "platform",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 8,
+          "localSource": false,
+          "name": "re",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 9,
+          "localSource": false,
+          "name": "shutil",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 10,
+          "localSource": false,
+          "name": "signal",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 11,
+          "localSource": false,
+          "name": "stat",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 12,
+          "localSource": false,
+          "name": "subprocess",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 14,
+          "localSource": true,
+          "name": "candidate_identity",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 15,
+          "localSource": true,
+          "name": "run_poc",
+          "scope": []
+        }
+      ],
+      "mode": "100644",
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+    },
+    "run_poc": {
+      "bytes": 25105,
+      "filename": "run_poc.py",
+      "gitID": "37d6f4e1097c59ea011360221f9071fbf0e91eca",
+      "imports": [
+        {
+          "eager": true,
+          "level": 0,
+          "line": 4,
+          "localSource": false,
+          "name": "argparse",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 5,
+          "localSource": false,
+          "name": "datetime",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 6,
+          "localSource": false,
+          "name": "hashlib",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 7,
+          "localSource": false,
+          "name": "json",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 8,
+          "localSource": false,
+          "name": "os",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 9,
+          "localSource": false,
+          "name": "pathlib",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 10,
+          "localSource": false,
+          "name": "platform",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 11,
+          "localSource": false,
+          "name": "shutil",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 12,
+          "localSource": false,
+          "name": "signal",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 13,
+          "localSource": false,
+          "name": "subprocess",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 14,
+          "localSource": false,
+          "name": "sys",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 15,
+          "localSource": false,
+          "name": "time",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 16,
+          "localSource": false,
+          "name": "urllib.request",
+          "scope": []
+        },
+        {
+          "eager": false,
+          "level": 0,
+          "line": 253,
+          "localSource": true,
+          "name": "compatibility_driver",
+          "scope": [
+            "main"
+          ]
+        },
+        {
+          "eager": false,
+          "level": 0,
+          "line": 258,
+          "localSource": true,
+          "name": "pairing_driver",
+          "scope": [
+            "main"
+          ]
+        },
+        {
+          "eager": false,
+          "level": 0,
+          "line": 263,
+          "localSource": true,
+          "name": "vmm_driver",
+          "scope": [
+            "main"
+          ]
+        },
+        {
+          "eager": false,
+          "level": 0,
+          "line": 268,
+          "localSource": true,
+          "name": "rehearsal_driver",
+          "scope": [
+            "main"
+          ]
+        },
+        {
+          "eager": false,
+          "level": 0,
+          "line": 285,
+          "localSource": true,
+          "name": "candidate_identity",
+          "scope": [
+            "main"
+          ]
+        }
+      ],
+      "mode": "100644",
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+    },
+    "vmm_driver": {
+      "bytes": 35819,
+      "filename": "vmm_driver.py",
+      "gitID": "c2bbc9a105ffe46acb69db9e0265b761e08393b9",
+      "imports": [
+        {
+          "eager": true,
+          "level": 0,
+          "line": 6,
+          "localSource": false,
+          "name": "base64",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 7,
+          "localSource": false,
+          "name": "hashlib",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 8,
+          "localSource": false,
+          "name": "json",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 9,
+          "localSource": false,
+          "name": "math",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 10,
+          "localSource": false,
+          "name": "os",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 11,
+          "localSource": false,
+          "name": "pathlib",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 12,
+          "localSource": false,
+          "name": "platform",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 13,
+          "localSource": false,
+          "name": "re",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 14,
+          "localSource": false,
+          "name": "shutil",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 15,
+          "localSource": false,
+          "name": "signal",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 16,
+          "localSource": false,
+          "name": "stat",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 17,
+          "localSource": false,
+          "name": "subprocess",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 18,
+          "localSource": false,
+          "name": "threading",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 19,
+          "localSource": false,
+          "name": "time",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 21,
+          "localSource": true,
+          "name": "candidate_identity",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 22,
+          "localSource": true,
+          "name": "rehearsal_driver",
+          "scope": []
+        },
+        {
+          "eager": true,
+          "level": 0,
+          "line": 23,
+          "localSource": true,
+          "name": "run_poc",
+          "scope": []
+        }
+      ],
+      "mode": "100644",
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+    }
+  },
+  "roots": [
+    "vmm_driver",
+    "run_poc"
+  ],
+  "schema": 1,
+  "scope": "Original vmm_driver.guarded_invoke plus its original import-time local dependencies. Not the entire POC command-line fixture collection.",
+  "stagedEagerLocalModules": [
+    "candidate_identity",
+    "rehearsal_driver",
+    "run_poc",
+    "vmm_driver"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "actualDesktopNodeVersion": "24.22.1",
+  "automaticRetry": false,
+  "callerCancellationDeadlineSeconds": 200,
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "--test-name-pattern=^(actual project compiler preserves >128 argv values, emits files and reports locked compiler identity|compiler diagnostics are preserved with actual failing exit and no emitted JavaScript)$",
+    "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/typescript-jobs.test.mjs"
+  ],
+  "currentQualifiedHostRevision": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+  "declaredHostNodeVersion": "24.5.0",
+  "embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance": false,
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "en_US.UTF-8",
+    "LC_ALL": "C",
+    "NPM_CONFIG_CACHE": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache",
+    "NPM_CONFIG_GLOBALCONFIG": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-global.config",
+    "NPM_CONFIG_USERCONFIG": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-user.config",
+    "PATH": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/tmp"
+  },
+  "execution": {
+    "command": [
+      "/usr/bin/nice",
+      "-n",
+      "19",
+      "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+      "--test",
+      "--test-concurrency=1",
+      "--test-reporter=tap",
+      "--test-name-pattern=^(actual project compiler preserves >128 argv values, emits files and reports locked compiler identity|compiler diagnostics are preserved with actual failing exit and no emitted JavaScript)$",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/typescript-jobs.test.mjs"
+    ],
+    "duration_seconds": 0.7963847079999999,
+    "exit": 0,
+    "finished_at": "2026-12-09T01:20:13.220722+00:00",
+    "owned_pid": 5205,
+    "owned_process_group": 5205,
+    "started_at": "2026-12-09T01:20:12.424357+00:00",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "29cb3ff05fa93327078682b7c96cf8fd594f02610503c4f0d2d43c3a43494b4b",
+    "timed_out": false,
+    "timeout_seconds": 180
+  },
+  "finishedUTC": "2026-12-09T01:20:13.344307+00:00",
+  "g4-node-typescript-resource-summary.json": {
+    "bytes": 2865,
+    "sha256": "2b7016ef47540c95f361127626a651ad91253d3768f2420161d97c64c9b629e9"
+  },
+  "g4-node-typescript-resources.jsonl": {
+    "bytes": 3027,
+    "sha256": "b7520d6019026210572598c087a029e614718e712e1f5f2ae8f3b7d16c4d83ad"
+  },
+  "g4-node-typescript.json": {
+    "bytes": 996,
+    "sha256": "bcfb83126a684da6f73ee0fa8eb1ba78d3c0c6762f844a2a97e4f8e184dc0666"
+  },
+  "g4-node-typescript.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "g4-node-typescript.stdout.log": {
+    "bytes": 635,
+    "sha256": "29cb3ff05fa93327078682b7c96cf8fd594f02610503c4f0d2d43c3a43494b4b"
+  },
+  "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "initialFreeDiskBytes": 13706973184,
+  "initialMemoryFreePercent": 72,
+  "latestSourceReconciliationSHA256": "18423edf4f713f1e57703205646542881c0a0cea447f005d052b2704e512620e",
+  "materializedHostRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+  "newTestHarness": false,
+  "nodeSHA256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329",
+  "npmInstallOperationSHA256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095",
+  "operation": "ORIGINAL_NODE_HOST_FUNCTIONAL_FIXTURE",
+  "performanceComparisonAcceptance": false,
+  "profile": {
+    "expectedPass": 2,
+    "file": "Tests/typescript-jobs.test.mjs",
+    "mcpEvidence": false,
+    "names": [
+      "actual project compiler preserves >128 argv values, emits files and reports locked compiler identity",
+      "compiler diagnostics are preserved with actual failing exit and no emitted JavaScript"
+    ],
+    "pattern": "^(actual project compiler preserves >128 argv values, emits files and reports locked compiler identity|compiler diagnostics are preserved with actual failing exit and no emitted JavaScript)$",
+    "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c",
+    "stem": "g4-node-typescript"
+  },
+  "schema": 1,
+  "sourceFilesAfterUnchanged": 162,
+  "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0",
+  "sourceTestsModified": false,
+  "startedUTC": "2026-12-09T01:20:12.332365+00:00",
+  "status": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+  "tapSummary": {
+    "cancelled": 0,
+    "fail": 0,
+    "pass": 2,
+    "skipped": 0,
+    "suites": 0,
+    "tests": 2,
+    "todo": 0
+  },
+  "timeoutSeconds": 180,
+  "totalSeconds": 1.015672833
+}

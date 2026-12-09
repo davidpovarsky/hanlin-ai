@@ -1,0 +1,32 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+    "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js",
+    "--prefix",
+    "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host",
+    "--cache",
+    "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache",
+    "--userconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-user.config",
+    "--globalconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-global.config",
+    "ci",
+    "--ignore-scripts",
+    "--no-audit",
+    "--no-fund",
+    "--fetch-retries=0",
+    "--fetch-timeout=20000",
+    "--maxsockets=2"
+  ],
+  "duration_seconds": 1.999255959,
+  "exit": 0,
+  "finished_at": "2026-12-09T01:07:39.265845+00:00",
+  "owned_pid": 1732,
+  "owned_process_group": 1732,
+  "started_at": "2026-12-09T01:07:37.266647+00:00",
+  "stderr_sha256": "6434752c54edf4732157d825eb86d05044fd12594bd4632bdf0c5b4935b1866e",
+  "stdout_sha256": "cd406957e9b9d840912f3d3af16a28687f07db0503d37b0874c94386ea72d248",
+  "timed_out": false,
+  "timeout_seconds": 180
+}

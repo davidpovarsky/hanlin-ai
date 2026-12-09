@@ -1,0 +1,38 @@
+{
+  "dependencyInstallation": "NOT_RUN",
+  "lockedVersions": {
+    "@types/node": "24.5.2",
+    "typescript": "6.0.3"
+  },
+  "lockfileVersion": 3,
+  "observedRuntimeVersions": null,
+  "packageJSON": {
+    "bytes": 816,
+    "gitID": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+    "gitMode": "100644",
+    "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968",
+    "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+    "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "stagedPath": "Host/package.json"
+  },
+  "packageLockJSON": {
+    "bytes": 74848,
+    "gitID": "ccea3044b5412094f6305cd1cb93e18116cc3224",
+    "gitMode": "100644",
+    "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+    "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-lock.json",
+    "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "stagedPath": "Host/package-lock.json"
+  },
+  "parentReportedDesktopNode": "24.22.1",
+  "parentReportedDesktopNodeIndependentProbe": false,
+  "schema": 1,
+  "trackedFixtureNodeModules": [
+    "Host/Tests/Fixtures/false-positive-sdk/node_modules/cross-spawn/index.js",
+    "Host/Tests/Fixtures/false-positive-sdk/node_modules/cross-spawn/package.json",
+    "Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/client/stdio.js",
+    "Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/package.json",
+    "Host/Tests/Fixtures/false-positive-sdk/node_modules/fake-sdk/server/stdio.js"
+  ],
+  "typescriptOrNodeTypesAreNotRuntimeVersionProof": true
+}

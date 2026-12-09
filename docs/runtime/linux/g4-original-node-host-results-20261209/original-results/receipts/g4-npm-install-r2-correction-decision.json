@@ -1,0 +1,12 @@
+{
+  "actualPreviousFailure": "npm double-loading the same /dev/null config as global and user before config resolution",
+  "atUTC": "2026-12-09T01:07:37.154393+00:00",
+  "automaticRetry": false,
+  "correction": "Two distinct empty owned config files; same original npm/lock/source/guard/limits; no credential values or package substitutions.",
+  "explicitAttempt": 2,
+  "nodeModulesAbsentAndCacheEmpty": true,
+  "original162SourcesUnchanged": true,
+  "previousExit": 1,
+  "previousOperation": "g4-npm-install",
+  "schema": 1
+}

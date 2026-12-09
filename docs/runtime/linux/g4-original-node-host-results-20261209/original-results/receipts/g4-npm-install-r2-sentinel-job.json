@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796778455.7652557,
+    "duration_s": 3.59,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-09T01:07:39.400744+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_ab1879339f37",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"schema\": 1, \"operation\": \"ORIGINAL_NPM_LOCKED_DEPENDENCY_STAGING\", \"startedUTC\": \"2026-12-09T01:07:37.154747+00:00\", \"hostRevision\": \"7b71827eaf285d8550cf5459d013105256fe314c\", \"hostTree\": \"68c3114d851d281ce67c57e16cb84a2c8d9f69fc\", \"sourceManifestSHA256\": \"237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0\", \"sourceFilesBefore\": 162, \"declaredHostNodeVersion\": \"24.5.0\", \"nodeSHA256\": \"6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329\", \"npmVersion\": \"11.19.1\", \"npmPackageSHA256\": \"f6478d5600180a23f73e4217610c7709a71cedb4ae13f6c3e15ecb457f5d4fd6\", \"command\": [\"/usr/bin/nice\", \"-n\", \"19\", \"/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node\", \"/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js\", \"--prefix\", \"/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host\", \"--cache\", \"/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache\", \"--userconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-user.config\", \"--globalconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-global.config\", \"ci\", \"--ignore-scripts\", \"--no-audit\", \"--no-fund\", \"--fetch-retries=0\", \"--fetch-timeout=20000\", \"--maxsockets=2\"], \"initialFreeDiskBytes\": 15588356096, \"initialMemoryFreePercent\": 71, \"originalGuardSHA256\": \"69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4\", \"originalLauncherSHA256\": \"aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578\", \"commandTimeoutSeconds\": 180, \"callerCancellationDeadlineSeconds\": 200, \"retryCount\": 0, \"explicitAttempt\": 2, \"previousFailureRetained\": true, \"dependencyInstallScriptsAllowed\": false, \"testsExecuted\": 0, \"embeddedOrProductOrDistributionAcceptance\": false, \"status\": \"ORIGINAL_NPM_LOCKED_STAGING_PASS\", \"execution\": {\"command\": [\"/usr/bin/nice\", \"-n\", \"19\", \"/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node\", \"/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/lib/node_modules/npm/bin/npm-cli.js\", \"--prefix\", \"/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host\", \"--cache\", \"/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/npm-cache\", \"--userconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-user.config\", \"--globalconfig=/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/home/npm-global.config\", \"ci\", \"--ignore-scripts\", \"--no-audit\", \"--no-fund\", \"--fetch-retries=0\", \"--fetch-timeout=20000\", \"--maxsockets=2\"], \"owned_pid\": 1732, \"owned_process_group\": 1732, \"started_at\": \"2026-12-09T01:07:37.266647+00:00\", \"finished_at\": \"2026-12-09T01:07:39.265845+00:00\", \"duration_seconds\": 1.999255959, \"exit\": 0, \"timed_out\": false, \"timeout_seconds\": 180, \"stdout_sha256\": \"cd406957e9b9d840912f3d3af16a28687f07db0503d37b0874c94386ea72d248\", \"stderr_sha256\": \"6434752c54edf4732157d825eb86d05044fd12594bd4632bdf0c5b4935b1866e\"}, \"installedLock\": {\"bytes\": 74364, \"sha256\": \"b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2\", \"packageRows\": 166}, \"installedVersions\": {\"typescript\": \"6.0.3\", \"@types/node\": \"24.5.2\"}, \"sourceFilesAfterUnchanged\": 162, \"originalHostLockSHA256After\": \"4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4\", \"finishedUTC\": \"2026-12-09T01:07:39.394420+00:00\", \"totalSeconds\": 3.535343208, \"g4-npm-install-r2.json\": {\"bytes\": 1256, \"sha256\": \"b977c4258ff8ec80c0572693ef0551c3c6db4805dce32e3d446dd038b6d56e28\"}, \"g4-npm-install-r2-resource-summary.json\": {\"bytes\": 790, \"sha256\": \"46417a7f7650d31a821290b9d39d1060e309956500dfc831088fbe957a38bc6f\"}, \"g4-npm-install-r2-resources.jsonl\": {\"bytes\": 1329, \"sha256\": \"5a0711923227c593a02ab1fc4ce72fc7a79ae63ec0f6a8a52c63b5e30d411be7\"}, \"g4-npm-install-r2.stdout.log\": {\"bytes\": 26, \"sha256\": \"cd406957e9b9d840912f3d3af16a28687f07db0503d37b0874c94386ea72d248\"}, \"g4-npm-install-r2.stderr.log\": {\"bytes\": 545, \"sha256\": \"6434752c54edf4732157d825eb86d05044fd12594bd4632bdf0c5b4935b1866e\"}}",
+    "output_truncated": false,
+    "read": true,
+    "severity": "info",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-09T01:07:35.809178+00:00",
+    "status": "succeeded",
+    "timeout_s": 240,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}
