@@ -1,0 +1,26 @@
+{
+  "completeValueRetained": true,
+  "destinationParsedNormalizedOrContacted": false,
+  "fieldIdentities": [
+    {
+      "bytes": 918,
+      "index": 0,
+      "sha256": "f71f88ca3d431ec5a077306d02e496b32d216f191d2567f19b8e56eb2d15acab"
+    }
+  ],
+  "locationEvidenceGrantsFollowAuthorization": false,
+  "locationFieldCount": 1,
+  "maximumLocationValueBytes": 8192,
+  "outcome": "SINGLE_COMPLETE_LOCATION_VALUE_RETAINED",
+  "priorLocationValueInferred": false,
+  "privateEvidenceFileIdentity": {
+    "bytes": 1543,
+    "sha256": "5a2b9fe8d9a764423c5421c0e309cbaacbebea4b1cabee5cbe3717f01991f9d8"
+  },
+  "privateOnly": true,
+  "rawValuePublished": false,
+  "redirectsFollowed": 0,
+  "responseStatus": 302,
+  "schema": 1,
+  "valueEncoding": "UTF-8 of each unchanged HTTPResponse.getheaders() value; not HTTP wire bytes"
+}

@@ -1,0 +1,101 @@
+{
+  "archiveGitRevisionAsserted": false,
+  "archiveMembersExtracted": 0,
+  "controllerCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+  "controllerSHA256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d",
+  "distributionAllowed": false,
+  "elapsedSeconds": 0.47699404100000004,
+  "errorBodyIsBoundedPrefix": false,
+  "failedResponseIdentityIsArchiveAcceptance": false,
+  "failure": {
+    "message": "HTTP status refused without retry: 302",
+    "type": "Refusal"
+  },
+  "finishedUTC": "2026-12-09T12:14:21.141540+00:00",
+  "httpStatus": 302,
+  "locationEvidenceIdentity": {
+    "bytes": 1543,
+    "logicalName": "location-evidence.private.json",
+    "privateOnly": true,
+    "sha256": "5a2b9fe8d9a764423c5421c0e309cbaacbebea4b1cabee5cbe3717f01991f9d8"
+  },
+  "locationEvidenceSummary": {
+    "completeValueRetained": true,
+    "locationFieldCount": 1,
+    "maximumLocationValueBytes": 8192,
+    "outcome": "SINGLE_COMPLETE_LOCATION_VALUE_RETAINED",
+    "responseStatus": 302,
+    "singleFieldIdentity": {
+      "bytes": 918,
+      "index": 0,
+      "sha256": "f71f88ca3d431ec5a077306d02e496b32d216f191d2567f19b8e56eb2d15acab"
+    }
+  },
+  "maximumRequests": 1,
+  "nativeExecutions": 0,
+  "packageInstallations": 0,
+  "planSHA256": "1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1",
+  "productAcceptance": false,
+  "redirectsFollowed": 0,
+  "referenceAuthentication": {
+    "alreadyAcceptedLocalInputRecounted": false,
+    "aportsRevision": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+    "archiveRootObserved": false,
+    "auxiliaryABIVariableEvaluated": false,
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "5f4d05b707bfbf6769d8973b6ba9b80a912898ae8897d941baddc3a94e28208c",
+    "expectedArchiveRoot": "openssl-3.5.10",
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "Apache-2.0",
+        "name": "libcrypto3",
+        "version": "3.5.10-r0"
+      },
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "Apache-2.0",
+        "name": "libssl3",
+        "version": "3.5.10-r0"
+      }
+    ],
+    "officialRecipeResponseSHA256": "000cdc3e4ab886c41b9fa3fe1b8d90a7122c345dc0735c3dad9743c8a3f59869",
+    "otherDeclaredInputCount": 1,
+    "otherDeclaredInputsNotCollected": [
+      {
+        "declaredSHA512": "b2541075148fd5af4552d34158deb1a325f5adced90626dc03fd126f47323cde949b15b2657523c34b26530b322312a43bd42ada7295b4f2dd1d3b5d11892c62",
+        "filename": "auxv.patch"
+      }
+    ],
+    "otherInputsNotCollectedMeansThisProfileOnly": true,
+    "recipeGitBlobID": "4c399bbf9d8400b6cd0c74f5d658be46dfd1a347",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "3.5.10",
+    "staticLocalInputCount": 1,
+    "vendorPatchesApplied": false
+  },
+  "requestCount": 1,
+  "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+  "requestStartedUTC": "2026-12-09T12:14:20.869496+00:00",
+  "retries": 0,
+  "savedFailedResponseIdentity": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha512": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"
+  },
+  "schema": 1,
+  "signatureVerified": false,
+  "sourceCustodyQualified": false,
+  "sourceGitRevision": null,
+  "sourceVersion": "3.5.10",
+  "startedUTC": "2026-12-09T12:14:20.664567+00:00",
+  "status": "FAILED",
+  "substitutions": 0,
+  "unit": "UNIT7_OPENSSL_LOCATION_RETENTION_SOURCE",
+  "workElapsedSeconds": 0.475848541,
+  "workFinishedUTC": "2026-12-09T12:14:21.140389+00:00"
+}

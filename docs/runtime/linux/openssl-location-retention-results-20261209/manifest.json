@@ -1,0 +1,75 @@
+{
+  "files": [
+    {
+      "bytes": 2628,
+      "path": "README.md",
+      "sha256": "ad0f34fd53ec75fa44eb4c27271aecafbb94afebd4c33dba2a23283cd95bfe25"
+    },
+    {
+      "bytes": 1896,
+      "path": "canonical-references.json",
+      "sha256": "eb5da78d47fe4b49410e7792ce6b2b4111567660792e987286058d3ef1d42299"
+    },
+    {
+      "bytes": 1737,
+      "path": "closure.json",
+      "sha256": "fb1221fd33476fe9861b9cc2205a5e795899e7aa40e638d6fe7e5270145975f0"
+    },
+    {
+      "bytes": 1082,
+      "path": "history-and-scope.json",
+      "sha256": "8c5ac9a9fa63e821d11696180d4e9ec2e919871f26116931ab69fcb7e2a0b8d3"
+    },
+    {
+      "bytes": 1037,
+      "path": "ledger-delta.json",
+      "sha256": "a4615bd917eb8c868f3b8ff45b1a92fbbf60f8a14cf0d0f37992d3c46b2c81c2"
+    },
+    {
+      "bytes": 645,
+      "path": "privacy-boundary.json",
+      "sha256": "79a7a6092545569a0a236de647e2fd7375fcf62fefd50d0d54b9c08bdf59b4e4"
+    },
+    {
+      "bytes": 4948,
+      "path": "private-record-identities.json",
+      "sha256": "98880f8146f3a299ceb3184a834f436acc07f4be7e92d26a12d21fb86b2803fe"
+    },
+    {
+      "bytes": 82268,
+      "path": "projection-bindings.json",
+      "sha256": "891fc306842cf82a41003bd7ecff6d9522cd1c5820ee95df6ed7e7e9ad561cef"
+    },
+    {
+      "bytes": 1718,
+      "path": "result/authorization-projection.json",
+      "sha256": "ca668f6db09355bf2cc5d67a36f8c1e5b13177f39c0d9c064403de3e8436e738"
+    },
+    {
+      "bytes": 819,
+      "path": "result/location-evidence-projection.json",
+      "sha256": "dd907ed2b602db2220a96ec8fa02fb25896e463f05bd7671cf74bcad2ab25ce6"
+    },
+    {
+      "bytes": 2152,
+      "path": "result/operation-projection.json",
+      "sha256": "ae54a1bcfb0d29a635a5709657b449817f6a95e54b8f5f024ceb19b526f7305a"
+    },
+    {
+      "bytes": 3843,
+      "path": "result/receipt-projection.json",
+      "sha256": "2d34e2a061613c12195973ad78705ed497ff93c84ffc4b952476aaffc10aebd8"
+    },
+    {
+      "bytes": 3131,
+      "path": "source-bindings.json",
+      "sha256": "e7cb68f103c8ea39e9fd0758eefc49c51768ec1c01a4210fdbaeea2ae81dfbf8"
+    }
+  ],
+  "payloadBytes": 107904,
+  "payloadFileCount": 13,
+  "rawOperationalOrLocationOrBodyFilesIncluded": false,
+  "safePublicProjectionOnly": true,
+  "schema": 1,
+  "sourceParent": "355e0d76cfa6c0fe8cd0b3517992d8be6f94e99f"
+}
