@@ -1,0 +1,33 @@
+{
+  "actualOperationAuthorized": false,
+  "assignedFinalLiteralReview": "PENDING",
+  "historicalPendingPreparationUnchanged": true,
+  "outer": {
+    "bytes": 4484,
+    "gitBlobID": "cf4cfc5fbe443efda4ec92a0213c523f33870e21",
+    "sha256": "72af30d446b07d2ad4c7961a3241be296b917a1991bb8558f7ebd34d68ca95d1"
+  },
+  "profile": "zstd",
+  "profileSourcePeer": {
+    "bytes": 26952,
+    "copiedHere": false,
+    "filename": "zstd-gcp-source-review.json",
+    "futureGCPTargetUnchangedAndNotStaged": true,
+    "manifestSHA256": "d770e669ce6970e44b3c98125823b85bbac9e485e387d03e895a236392b516d8",
+    "reviewIsSourceOnlyNotExecutionAuthorization": true,
+    "sha256": "33ed4f7ae5e9fe9806a7bd46f0432b6167f35ad7c4835d46d5adaa0d3d3e40c4",
+    "state": "CLOSED_INDEPENDENT_SOURCE_PEER"
+  },
+  "rootSoleDispatcher": true,
+  "sameAuthorAsProfileNoSelfReviewClaim": true,
+  "schema": 1,
+  "sourceCommit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+  "state": "FROZEN_SOURCE_ONLY_PROFILE_PEER_BOUND_FINAL_LITERAL_PEER_PENDING",
+  "structuralPeer": {
+    "bytes": 16550,
+    "copiedHere": false,
+    "manifestSHA256": "e488ca58f623d89a6d779183147a9a27d4274c769d83c2ad9fb49f46e9de268f",
+    "scope": "Independent structural review of exact preserved pending outers. This new successor still needs the assigned final two-site binding review.",
+    "sha256": "4dbdb5e995512c6416b6593feafe98611eeaaa8423a8f1b8ddc6fb60fd5c5e24"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "bytesExcludingManifest": 195445,
+  "fileCountExcludingManifest": 26,
+  "files": [
+    {
+      "bytes": 2135,
+      "origin": {
+        "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+        "gitBlobID": "4e5ac6da098b93972a2df4e5fbe0fb264c8cf239"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/README.md",
+      "sha256": "6ae45b8ee0d3d42a6572b363ca4470c299eca2f29ace833f7aff3d06942ae497"
+    },
+    {
+      "bytes": 10390,
+      "origin": {
+        "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+        "gitBlobID": "05199ce2a0b3e7cf60e2b3cf1cc80bc8e5d0d94b"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/authenticator-delta.patch",
+      "sha256": "54839c841c7c27c034834b338ba0a3fed3d6fcec54f0bcebd50d574a3a63ce5e"
+    },
+    {
+      "bytes": 38557,
+      "origin": {
+        "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+        "gitBlobID": "c6b51d7ec888b16cf4fea960dd7197d21dd7c129"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/collect_zstd_source.py",
+      "sha256": "63462f70a702bceec1e395e58be02582926665c300323e70b19184f3aee0a152"
+    },
+    {
+      "bytes": 14452,
+      "origin": {
+        "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+        "gitBlobID": "de22eb80e785cd68117e9cdf375bc771630e4f81"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/collector-delta.patch",
+      "sha256": "e17062525c60b7f676b43c4c122ff332878ce032275d271d348e46394bbc299e"
+    },
+    {
+      "bytes": 1021,
+      "origin": {
+        "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+        "gitBlobID": "07350c539c3318b25c43ef8a0f51bdcb64e2b8ca"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/controlled-fixture-reuse.json",
+      "sha256": "a1c5a5a59183800379fe822bcfc9b0685135bd0a026c7e79ea046872aee63dd2"
+    },
+    {
+      "bytes": 2701,
+      "origin": {
+        "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+        "gitBlobID": "70af0eb7ef6174f6fe1698a31b19f3febeb1f328"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/fixed-source-policy.json",
+      "sha256": "80856ce00aafe2164ebbc504619ed752735820243eb0ef451bf50736b15b7c1d"
+    },
+    {
+      "bytes": 5622,
+      "origin": {
+        "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+        "gitBlobID": "6ac511f9287cdcbc1a42933b573dab2dd1987460"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/historical-metadata.json",
+      "sha256": "f7c73dd6b1def7bdc842fe244c6cf6917b509e5f3e64f7bffad7c9d702ea801c"
+    },
+    {
+      "bytes": 15426,
+      "origin": {
+        "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+        "gitBlobID": "062fc065610d57899b672698883852467ad14603"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/inherited-strict-plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    {
+      "bytes": 2932,
+      "origin": {
+        "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+        "gitBlobID": "7e8f80f1b03b8ac3d56f0f8835e9a3d3a3597cd1"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/manifest.json",
+      "sha256": "7d064aa01d01fad73343e78a38b341c50ff7e3fbb31d4ac7f514dcf8c60f95cb"
+    },
+    {
+      "bytes": 9085,
+      "origin": {
+        "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+        "gitBlobID": "f1471a4112c27e10993c649353fa2f730adcc090"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/plan.json",
+      "sha256": "63511a3cf4de9f8f5423f3ae36d790763bdcf11b6b2bff3701c75c7e3f6913bf"
+    },
+    {
+      "bytes": 2703,
+      "origin": {
+        "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+        "gitBlobID": "1fb1aacee4e75669f7ae438f42db9f18ef878c20"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/reference-bindings.json",
+      "sha256": "532b78a64035155c7a8c1a45e445512dae645b665398cf1775d4a16a93e08091"
+    },
+    {
+      "bytes": 5577,
+      "origin": {
+        "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+        "gitBlobID": "c0a2d2b03403ebaf77291a823a81c5d57c6a3236"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/source-bindings.json",
+      "sha256": "cc6bac4129e22f26dacb58dab46ed6c10e430d91762463509f603cbe573649f5"
+    },
+    {
+      "bytes": 26055,
+      "origin": {
+        "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+        "gitBlobID": "4cc23d38b4fb4eb3a47aad2651b3962c0c72769e"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/source-reuse-analysis.json",
+      "sha256": "36b851d47f972d5d27203bdb35840cf045799b46bc5f33ac92bb198dcefcd431"
+    },
+    {
+      "bytes": 3218,
+      "origin": {
+        "commit": "2e1970a2d5e97b1327ca14a4041ed26f81074c94",
+        "gitBlobID": "056cecb4e6b4808085ae51a6ea6c507d590600f7"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/source-scope.json",
+      "sha256": "100ac1995e56e90e88db78cc457452b06de54f0183e0f1d3c1ffc83d2f6e970e"
+    },
+    {
+      "bytes": 262,
+      "origin": {
+        "safeIndependentResultReview": "manifest.json"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/independent-review/manifest.json",
+      "sha256": "d770e669ce6970e44b3c98125823b85bbac9e485e387d03e895a236392b516d8"
+    },
+    {
+      "bytes": 26952,
+      "origin": {
+        "safeIndependentResultReview": "zstd-gcp-source-review.json"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/independent-review/zstd-gcp-source-review.json",
+      "sha256": "33ed4f7ae5e9fe9806a7bd46f0432b6167f35ad7c4835d46d5adaa0d3d3e40c4"
+    },
+    {
+      "bytes": 1176,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP peer-bound outer source preparation; frozen historical final-peer-pending fields retained"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/gcp-outer-source/README.md",
+      "sha256": "12d8848c9e2d06209a7d188e046048a9a3e0bacc0f5dcd6cce00f83434348039"
+    },
+    {
+      "bytes": 4127,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP peer-bound outer source preparation; frozen historical final-peer-pending fields retained"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/gcp-outer-source/bindings.json",
+      "sha256": "4c1389506a8df653d2940c37e32f195718abf99e0f0d25c3a48a70544a1c83f4"
+    },
+    {
+      "bytes": 2672,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP peer-bound outer source preparation; frozen historical final-peer-pending fields retained"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/gcp-outer-source/lineage.json",
+      "sha256": "0d8e16d3d25cfba3484540e6e79c15a7a1659fa572243ed2991f3cedba7b247d"
+    },
+    {
+      "bytes": 1580,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP peer-bound outer source preparation; frozen historical final-peer-pending fields retained"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/gcp-outer-source/manifest.json",
+      "sha256": "f3b679e0129af4b0bc3cfd8a6742497fe083d63b0eb5b7d3b43353eef74e83e4"
+    },
+    {
+      "bytes": 728,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP peer-bound outer source preparation; frozen historical final-peer-pending fields retained"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/gcp-outer-source/no-run-qualification.json",
+      "sha256": "2a8ad10e5a355a26eda3880e045419c373caf93be2e9a6bae06c8455f6e5e389"
+    },
+    {
+      "bytes": 2588,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP peer-bound outer source preparation; frozen historical final-peer-pending fields retained"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/gcp-outer-source/plan.json",
+      "sha256": "249fed408d9909e9be8ff62067d468c85ba44698b342a39bd6a20a7e43caf6b1"
+    },
+    {
+      "bytes": 1413,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP peer-bound outer source preparation; frozen historical final-peer-pending fields retained"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/gcp-outer-source/preparation.json",
+      "sha256": "c911a2ba73520a0281532c1db698e1a2b64001647108a7541ea7a5ec23b0939b"
+    },
+    {
+      "bytes": 1360,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP peer-bound outer source preparation; frozen historical final-peer-pending fields retained"
+      },
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/gcp-outer-source/reuse-analysis.json",
+      "sha256": "5707b47c682484dc150387a95ee9930cdfb10198d8fe3312aa15b99568cba433"
+    },
+    {
+      "bytes": 11682,
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/root-intake.json",
+      "sha256": "590857b98bdf06a30e9fc1a0feaa1029fa443b481edb2d0266102ee9edf70c14"
+    },
+    {
+      "bytes": 1031,
+      "path": "docs/runtime/linux/zstd-gcp-source-20261209/root-review-closure.md",
+      "sha256": "73991b0a66bb68dfdb2a6e9ec30d41e92a83c3dc72309c066d1cf775a155d09e"
+    }
+  ],
+  "schema": 1
+}
