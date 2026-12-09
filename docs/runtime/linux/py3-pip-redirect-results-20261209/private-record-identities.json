@@ -1,0 +1,207 @@
+{
+  "absolutePrivatePathsPublished": false,
+  "partialBodyIdentityFromOriginalCollectorOnly": {
+    "authorReadHashDecodeParse": false,
+    "bodyComplete": false,
+    "bytes": 8388608,
+    "logicalName": "response-body.bin",
+    "recipeChecksumQualified": false,
+    "sha256": "4286333c8de2d72a8e97a34dd6cb6354bde916e4d7218e7398257707b746a93f"
+  },
+  "records": [
+    {
+      "identity": {
+        "bytes": 79,
+        "name": ".storage-pin",
+        "sha256": "75586e9a27f4c3f7d83b476c271f9f1bbfb432dd4950bc8b72bffe87c8d5eaba"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 1872,
+        "name": "authorization.json",
+        "sha256": "d4044a40167d6c7fb64f75dca759e898ca8254a28dfb9c358b6622820c4fd737"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 0,
+        "name": "collector.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 5817,
+        "name": "collector.stdout",
+        "sha256": "827d19b32ba8f3cc58918b09aee4b992042b0ffbc6c7bac05ac0dae4e26f9a50"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 10890,
+        "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+        "gitCommit": "03ef54ebe9456d43b7773c7e0d51ff2276423133",
+        "name": "current237-authority.json",
+        "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+        "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+      },
+      "retentionRole": "CANONICAL_METADATA_REFERENCE"
+    },
+    {
+      "identity": {
+        "bytes": 1977,
+        "name": "dispatch-result.json",
+        "sha256": "68bc517c4959949ce5d73549080b416f72c52ca4a94178053f4a1e81a9adc0e1"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 1495,
+        "name": "dispatch-start.json",
+        "sha256": "9d3423806346d151cb00adaba97c9209dccd6656f1944366858e44de7457e1f1"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 4527,
+        "name": "dispatch.py",
+        "sha256": "8e07bad1539df81635c25c805e292f44e9df42280304e5cb271b1b5435c25367"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 15426,
+        "name": "frozen-plan.json",
+        "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 2182,
+        "gitBlobID": "757ebe54a4eb67660f3410c961e7f82297e98228",
+        "gitCommit": "03ef54ebe9456d43b7773c7e0d51ff2276423133",
+        "name": "historical-pip302-closure.json",
+        "path": "docs/runtime/linux/py3-pip-archive-failure-20261209/closure.json",
+        "sha256": "e9a472cbba91db5a3bb4cf378e1ba5704ec3081a9aae496b04bbab43167bff5f"
+      },
+      "retentionRole": "CANONICAL_METADATA_REFERENCE"
+    },
+    {
+      "identity": {
+        "bytes": 2007,
+        "name": "http-hop-trace.private.json",
+        "sha256": "b95272618ae27edac0aeeecb3abd829fa450b65fbd11e328db4bc746689ccdd3"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 218,
+        "name": "one-request-marker.json",
+        "sha256": "cf30e02e8228ef813fcf77c378df564913cff943a4dac2b983291eb04782b4ff"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 6541,
+        "name": "receipt.json",
+        "sha256": "83f1c8b6c070a1bc9323455f6745ecfb5cea51c6c28043ee46663d310c46cc74"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 2725,
+        "name": "reference-bindings.json",
+        "sha256": "dab07e065213c14ce413bedf3d807e496c7ef12c12c8d8cb5243ea082315e806"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 3526,
+        "name": "root-capture.json",
+        "sha256": "134e617ab5ae3d47039428e2124c0dd1d2feb0c97117d6dc2d20f56b1ce54620"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 3272,
+        "name": "root-closeout.json",
+        "sha256": "26fa46b56b0567a506f746cfafaa0b28df382e0b9adefa6899e0b94fc6216cf6"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 2447,
+        "name": "root-original-terminal.json",
+        "sha256": "7cac2c06ecf34a1e1d32741adcb480fa9ae145c4ffb71af9dca2d52b65f48ef0"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 0,
+        "name": "root-owned-leader-closure.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 0,
+        "name": "root-owned-leader-closure.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 14496,
+        "name": "root-review.json",
+        "sha256": "e06d59f9fd0fbf7ddfd33e7816bf901b0cddf847763547afaa2f2136b07a87db"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 16773,
+        "name": "source-delta.patch",
+        "sha256": "f0e8e2c1143a900a41a0e1acdc4c8d081b846f3a0db43c5ab1d57ee15ffc3c5e"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    },
+    {
+      "identity": {
+        "bytes": 11703,
+        "gitBlobID": "c2ae533d5c8b8480235a5ae198f9feb11b67dd79",
+        "gitCommit": "03ef54ebe9456d43b7773c7e0d51ff2276423133",
+        "name": "source-root-intake.json",
+        "path": "docs/runtime/linux/py3-pip-redirect-source-20261209/root-intake.json",
+        "sha256": "c3f0ab208816c84cf2ebd2f48df1bf0227e5f928703ec9aa22969ee6f537d4ba"
+      },
+      "retentionRole": "CANONICAL_METADATA_REFERENCE"
+    },
+    {
+      "identity": {
+        "bytes": 1816,
+        "name": "terminal-output-json",
+        "sha256": "dbd8866c75b1d2af79be179254a996f73d9891c853c84782d491c242f4423cd3"
+      },
+      "retentionRole": "PRIVATE_ORIGINAL_RECORD_OR_EMBEDDED_JSON"
+    }
+  ],
+  "schema": 1
+}

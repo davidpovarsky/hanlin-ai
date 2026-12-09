@@ -1,0 +1,52 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "acceptedAfter": 237,
+  "acceptedBefore": 237,
+  "acceptedRowsAddedByAuthoring": 0,
+  "accounting": "Literal recipe checksum-row custody only. A retained prefix is not an accepted archive row.",
+  "archiveInspectionReached": false,
+  "candidateRows": 0,
+  "canonicalLedgerMutated": false,
+  "completeBodyEstablished": false,
+  "completeCorrespondingSource": false,
+  "current237Authority": {
+    "bytes": 10890,
+    "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+    "gitCommit": "03ef54ebe9456d43b7773c7e0d51ff2276423133",
+    "name": "current237-authority.json",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+  },
+  "distributionAllowed": false,
+  "full237IdentitySetRecomputed": false,
+  "historicalFirst302AttemptAccepted": 234,
+  "historicalFirst302FailurePreserved": true,
+  "historicalSourceTimeAccepted": 235,
+  "legalClearance": false,
+  "memberInventoryOrNoticesProduced": false,
+  "newAcceptedRows": 0,
+  "noticeInventoryComplete": false,
+  "partialBodyIdentityFromOriginalCollector": {
+    "bytes": 8388608,
+    "sha256": "4286333c8de2d72a8e97a34dd6cb6354bde916e4d7218e7398257707b746a93f"
+  },
+  "priorCertifiPatchRecounted": false,
+  "priorLocalPatchCountAlreadyAccepted": 1,
+  "productAcceptance": false,
+  "recipeArchiveSHA512Verified": false,
+  "rootOwnsAnyLaterDecisionNoAutomaticExpansionRetryOrFallback": true,
+  "schema": 1,
+  "securityClearance": false,
+  "selectedUnresolvedIdentity": [
+    "py3-pip",
+    "pip-26.2.1.tar.gz",
+    "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0"
+  ],
+  "sourceAndFirstFailurePendingLabelsUnchanged": true,
+  "status": "FAILED_PARTIAL_BODY_NO_CUSTODY_ADDITION",
+  "totalOriginalLiteralRows": 266,
+  "unresolvedAfter": 29,
+  "unresolvedBefore": 29
+}
