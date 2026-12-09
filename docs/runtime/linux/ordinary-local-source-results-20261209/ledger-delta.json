@@ -1,0 +1,253 @@
+{
+  "buildInputCompletenessEstablished": false,
+  "completeCorrespondingSource": false,
+  "declaredRecipeRowCoverageWithPreviouslyClosedArchives": {
+    "bzip2": {
+      "total": 7,
+      "withReferencedCustody": 7
+    },
+    "ncurses": {
+      "total": 2,
+      "withReferencedCustody": 2
+    },
+    "readline": {
+      "missingAppendedUpstreamPatches": 3,
+      "total": 6,
+      "withReferencedCustody": 3
+    }
+  },
+  "distributionAllowed": false,
+  "excludedAppendedReadlinePatchCount": 3,
+  "excludedAppendedReadlinePatchRows": [
+    {
+      "declaredSHA512": "ced50af353ed527f6ec0eac5f65261f2ed208825ec72fe2acf5f0217f34f84f33dcbf01b895325f6b33664b5a426bac99506193e2ddb6eea8c79ccad37364b89",
+      "filename": "readline83-001.patch",
+      "reason": "Outside initial literal local-source block; no append-loop evaluation or upstream-patch request."
+    },
+    {
+      "declaredSHA512": "e45ad6443bd4e271ec8e8ab883de561b6420aec362b0b7f0256086cb5a023d946df55994ed99c76ceb191e8a25e8059ae9b553ef1d546626d671b80af292f04d",
+      "filename": "readline83-002.patch",
+      "reason": "Outside initial literal local-source block; no append-loop evaluation or upstream-patch request."
+    },
+    {
+      "declaredSHA512": "6b3ebffe994d0cd4d3466b15e3aee9a73613109283a4442f3bf10e28edcd1204df824c71356d66d01ac21014a806023a101fedf94526a19f6f590d9ffdc864cd",
+      "filename": "readline83-003.patch",
+      "reason": "Outside initial literal local-source block; no append-loop evaluation or upstream-patch request."
+    }
+  ],
+  "literalChecksumRowAccountingOnly": {
+    "archiveFilenameHintsWithoutCustodyAfter": 32,
+    "archiveFilenameHintsWithoutCustodyBefore": 32,
+    "originalFrozenWithReferencedCustody": 76,
+    "total": 266,
+    "withReferencedCustodyAfter": 106,
+    "withReferencedCustodyBefore": 97,
+    "withoutReferencedCustodyAfter": 160,
+    "withoutReferencedCustodyBefore": 169
+  },
+  "newDistinctRows": 9,
+  "noticeInventoryComplete": false,
+  "originalSourceLedger": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "originalUnresolvedRowsMatchedExactly": true,
+  "precedingAdditiveDelta": {
+    "bytes": 8991,
+    "gitBlobID": "2b71c40e18c919ca5aa57af96e6aa43b357e3dbf",
+    "gitCommit": "edcd0866ce8e72822978a5ce52d34b57c796be1f",
+    "path": "docs/runtime/linux/ordinary-gzip-source-results-20261209/ledger-delta.json",
+    "sha256": "89a179220a1cd4ef41dedf421c89d57d557ac3e0727634df48e9c940530f1dca"
+  },
+  "priorSnapshotModified": false,
+  "productAcceptance": false,
+  "rows": [
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "33283848034c9885d984c8e8697c645c57324938",
+      "bytes": 585,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "bzip2-1.0.4-makefile-CFLAGS.patch",
+      "declaredSHA512": "d0430ae96d7a2d4e658a101c84262ba11048e3e3110ae9d7855b36792abc7827c0daba3cdcdec629130a9d3beb128052de458242e494a35962e903e50eddfe45",
+      "gitBlob": "6acdc28a10d4f1377d564f2c380ab8be03726a62",
+      "originPackage": "bzip2",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2",
+      "retainedAuthentication": "bzip2/capture/requests/01-bzip2-1.0.4-makefile-CFLAGS.patch/authenticated-source.json",
+      "retainedDecodedText": "bzip2/capture/requests/01-bzip2-1.0.4-makefile-CFLAGS.patch/decoded-source.txt",
+      "sha256": "f8cc63dcebef734154cc36c3ef963158ff2be6fc2d183cff49b627d570336628",
+      "summary": {
+        "bytes": 6850,
+        "path": "bzip2/capture/summary.json",
+        "sha256": "cec84ff78cb52f2394c892c1e82916a3df25dc23f4ea1a5c789fbb417c03911d"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "33283848034c9885d984c8e8697c645c57324938",
+      "bytes": 413,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "bzip2-1.0.4-man-links.patch",
+      "declaredSHA512": "2d9a306bc0f552a58916ebc702d32350a225103c487e070d2082121a54e07f1813d3228f43293cc80a4bee62053fd597294c99a1751b1685cd678f4e5c6a2fe7",
+      "gitBlob": "2427d6a7fb131bb4705529482baaf2af6a5ee6b3",
+      "originPackage": "bzip2",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2",
+      "retainedAuthentication": "bzip2/capture/requests/02-bzip2-1.0.4-man-links.patch/authenticated-source.json",
+      "retainedDecodedText": "bzip2/capture/requests/02-bzip2-1.0.4-man-links.patch/decoded-source.txt",
+      "sha256": "1fc9d91f3f7bd3eecd86149b9c95b3162d9d7956f7de543aa8bc41cbcd04f88b",
+      "summary": {
+        "bytes": 6850,
+        "path": "bzip2/capture/summary.json",
+        "sha256": "cec84ff78cb52f2394c892c1e82916a3df25dc23f4ea1a5c789fbb417c03911d"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "33283848034c9885d984c8e8697c645c57324938",
+      "bytes": 6141,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "bzip2-1.0.2-progress.patch",
+      "declaredSHA512": "b6810c73428f17245e0d7c2decd00c88986cd8ad1cfe4982defe34bdab808d53870ed92cb513b2d00c15301747ceb6ca958fb0e0458d0663b7d8f7c524f7ba4e",
+      "gitBlob": "2f389cfac982a8a37636e461520d6bce14551817",
+      "originPackage": "bzip2",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2",
+      "retainedAuthentication": "bzip2/capture/requests/03-bzip2-1.0.2-progress.patch/authenticated-source.json",
+      "retainedDecodedText": "bzip2/capture/requests/03-bzip2-1.0.2-progress.patch/decoded-source.txt",
+      "sha256": "a76f6d082a1a1fef2eff111177d7c7568e1d457fb2b98cde71bbbe6ea1c7c787",
+      "summary": {
+        "bytes": 6850,
+        "path": "bzip2/capture/summary.json",
+        "sha256": "cec84ff78cb52f2394c892c1e82916a3df25dc23f4ea1a5c789fbb417c03911d"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "33283848034c9885d984c8e8697c645c57324938",
+      "bytes": 165,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "bzip2-1.0.3-no-test.patch",
+      "declaredSHA512": "aefcafaaadc7f19b20fe023e0bd161127b9f32e0cd364621f6e5c03e95fb976e7e69e354ec46673a554392519532a3bfe56d982a5cde608c10e0b18c3847a030",
+      "gitBlob": "fc876d5044ad53174c8ef213cd3e305a0cbd8773",
+      "originPackage": "bzip2",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2",
+      "retainedAuthentication": "bzip2/capture/requests/04-bzip2-1.0.3-no-test.patch/authenticated-source.json",
+      "retainedDecodedText": "bzip2/capture/requests/04-bzip2-1.0.3-no-test.patch/decoded-source.txt",
+      "sha256": "3478e797662d85996c03d3b7612d548d2d377fe7efc3dc190332741a11082ef6",
+      "summary": {
+        "bytes": 6850,
+        "path": "bzip2/capture/summary.json",
+        "sha256": "cec84ff78cb52f2394c892c1e82916a3df25dc23f4ea1a5c789fbb417c03911d"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "33283848034c9885d984c8e8697c645c57324938",
+      "bytes": 728,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "saneso.patch",
+      "declaredSHA512": "dd624110ce06426d2990ad1de96f5b6a2790c599030fb8848e26b64aa847cf956806f7a539fe61c6005d99bfc135920fc704f274862d2557ab1861adb7391d45",
+      "gitBlob": "529a0c20fc4f089839192503467c73aaf0884c70",
+      "originPackage": "bzip2",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2",
+      "retainedAuthentication": "bzip2/capture/requests/05-saneso.patch/authenticated-source.json",
+      "retainedDecodedText": "bzip2/capture/requests/05-saneso.patch/decoded-source.txt",
+      "sha256": "0d6e3221c3db90ccbaec2c3c44afdfdd055093f4650a4e2f1a9b97cf48b69671",
+      "summary": {
+        "bytes": 6850,
+        "path": "bzip2/capture/summary.json",
+        "sha256": "cec84ff78cb52f2394c892c1e82916a3df25dc23f4ea1a5c789fbb417c03911d"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "33283848034c9885d984c8e8697c645c57324938",
+      "bytes": 230,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "bzip2.pc.in",
+      "declaredSHA512": "e17c6f8f88a89d38667a68cd1397c863663c7996a9f18481f3f6ed35902044220c01e5fe19f114159fceac068a4dd32c2ddc903f0d0901cdf722c841dd9f2b93",
+      "gitBlob": "a4dd68259cecce77cdd7fa1eab3b3f95bddf1bdd",
+      "originPackage": "bzip2",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2",
+      "retainedAuthentication": "bzip2/capture/requests/06-bzip2.pc.in/authenticated-source.json",
+      "retainedDecodedText": "bzip2/capture/requests/06-bzip2.pc.in/decoded-source.txt",
+      "sha256": "eca9d8cd6376df1fb5442667c603032023fb21d8d183684550da0b96ade39654",
+      "summary": {
+        "bytes": 6850,
+        "path": "bzip2/capture/summary.json",
+        "sha256": "cec84ff78cb52f2394c892c1e82916a3df25dc23f4ea1a5c789fbb417c03911d"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "ab3642382454a22a21319ef99ee271d18233b069",
+      "bytes": 1025,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "cleanup-pkgconfig-ldflags.patch",
+      "declaredSHA512": "201ef1876655101cedabc83a0ce46f75079b08f565ca8de4cf96fd69e41332a2d0597b77fe360dc58b10772586fa39bd52ac9ee670a912fef84840278356065a",
+      "gitBlob": "64f4ccfaa7580a961096fed96a30245c51b7f29b",
+      "originPackage": "ncurses",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "e1b6ab22668312d3c41b55155a581e52590a6dece0cef5d823cdabfaf114e022",
+      "retainedAuthentication": "ncurses/capture/requests/01-cleanup-pkgconfig-ldflags.patch/authenticated-source.json",
+      "retainedDecodedText": "ncurses/capture/requests/01-cleanup-pkgconfig-ldflags.patch/decoded-source.txt",
+      "sha256": "c19b803b176a950935893aaa78e6330044ad4e953c2061ecc884857a0cd8b8a8",
+      "summary": {
+        "bytes": 2026,
+        "path": "ncurses/capture/summary.json",
+        "sha256": "014bccb2342b884a4c8f981cfcfaecdeea7e8132027a508b17228bcdaea0e8fa"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "bytes": 300,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "fix-ncurses-underlinking.patch",
+      "declaredSHA512": "3fa096385feee5f6c01866ef220a92ba646dcebf59c6bba701bc5a3d234df899c37c8f7954b900aa2738c70697b7444da2c9b76dc64ba33c68dec02ac2244371",
+      "gitBlob": "582e08f858de7b7125f3c4f119d80474c5afab33",
+      "originPackage": "readline",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9",
+      "retainedAuthentication": "readline/capture/requests/01-fix-ncurses-underlinking.patch/authenticated-source.json",
+      "retainedDecodedText": "readline/capture/requests/01-fix-ncurses-underlinking.patch/decoded-source.txt",
+      "sha256": "4f004abcc9193aea80b4415918120e9dd830c2de99c91bc6a8fd829213df1af0",
+      "summary": {
+        "bytes": 2948,
+        "path": "readline/capture/summary.json",
+        "sha256": "6a7379c0bf6578b8d443d72e9c7c73adebaa42624936a598b773d76df65ffd79"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "bytes": 1748,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "inputrc",
+      "declaredSHA512": "5dbe872e94166aaed7ca2edec5a34ef9b13b254381e252cc6d851877b461579903cbb5b5dc588eabececcf1ebe636f6cb4da406cd01b64757f8c7e7f62e9a276",
+      "gitBlob": "d3da98595c90bfe8ef9fc3e4f3c3556f6b181f23",
+      "originPackage": "readline",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9",
+      "retainedAuthentication": "readline/capture/requests/02-inputrc/authenticated-source.json",
+      "retainedDecodedText": "readline/capture/requests/02-inputrc/decoded-source.txt",
+      "sha256": "1372f6d69c3638d63724c6daecf339c82bb9520a77ead2d497cb66e7114e62bb",
+      "summary": {
+        "bytes": 2948,
+        "path": "readline/capture/summary.json",
+        "sha256": "6a7379c0bf6578b8d443d72e9c7c73adebaa42624936a598b773d76df65ffd79"
+      }
+    }
+  ],
+  "schema": 1,
+  "sourceCodeBehaviorAnalyzed": false,
+  "sourceDeclarationsReparsedOrEvaluated": false,
+  "type": "nine_additive_original_local_source_custody_rows"
+}
