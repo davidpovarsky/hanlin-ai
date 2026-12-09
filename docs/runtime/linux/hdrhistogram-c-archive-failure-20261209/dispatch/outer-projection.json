@@ -1,0 +1,35 @@
+{
+  "actions": [],
+  "collector.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "collector.stdout": {
+    "bytes": 4026,
+    "sha256": "1b703b07147f4f3dc4bc24c9de76c677bba3038702499890b5efebcbcb94e76b"
+  },
+  "collectorSHA256": "4f8d9c2816de1b05fa18e27dd423b604c3c1af752971f6f17625f079c14d9f18",
+  "elapsedSeconds": 0.8896231250000001,
+  "exitCode": 1,
+  "expectedCommit": "ac689e1af9ad7c8b7a37a44b6ce1b81797a3d17a",
+  "finishedUTC": "2026-12-09T07:53:45.881022+00:00",
+  "killGraceSeconds": 5,
+  "observedCommandEnvironmentAndProcessIdentitiesExcluded": true,
+  "outerProcessDeadlineSeconds": 600,
+  "ownedLeaderExited": true,
+  "planSHA256": "e0e2f5d97b2e2fb080f973de7d500033bad6593722d7ae489c3c71c9426c9ceb",
+  "planUnchangedAfter": true,
+  "retryCount": 0,
+  "rootReviewSHA256": "4432773fca3b05dfdd83743ae043d1fd58802b68d5beb4b021d1d6dbf58528e2",
+  "schema": 1,
+  "scope": "Explicit safe field projection of the immutable original record; raw record remains private.",
+  "sourceRecord": {
+    "bytes": 2010,
+    "logicalLabel": "dispatch-result.json",
+    "sha256": "a3d216aa4cba667e9fb6b062b0da96c7db5148aab0c1e0466316cc0f61741a57"
+  },
+  "sourceUnchangedAfter": true,
+  "startedUTC": "2026-12-09T07:53:44.991325+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "UNIT7_HDRHISTOGRAM_C_ORIGINAL_SOURCE"
+}

@@ -1,0 +1,54 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "acceptedRowsAdded": 0,
+  "addedIdentities": [],
+  "afterAccepted": 234,
+  "afterUnresolved": 32,
+  "archiveChecksumAcceptance": false,
+  "beforeAccepted": 234,
+  "beforeUnresolved": 32,
+  "closedBaselineReferences": {
+    "accepted": 234,
+    "acceptedSetSHA256": "a0aa9465c16650c1a1b483af66cff20ce19724f27834022b1544ef5f42082d35",
+    "closedIndependentObservation": {
+      "bytes": 654854,
+      "sha256": "35a407b0dc47b3def8037be4f1f3d4d62c5ac793d01f3b0bef5995fafa3709dc"
+    },
+    "method": "Read the already closed sets for one selected identity; no original ledger/result reconstruction or collection replay.",
+    "newCustodyRows": 0,
+    "rootIntake": {
+      "bytes": 15483,
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+      "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+    },
+    "selectedKey": [
+      "hdrhistogram-c",
+      "HdrHistogram_c-0.12.1.tar.gz",
+      "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8"
+    ],
+    "selectedKeyPresentOnceInRemainingAndAbsentFromAccepted": true,
+    "sourceTimeLabelsPreserved": true,
+    "sourceTimeRoot": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+    "total": 266,
+    "unresolved": 32
+  },
+  "currentRootAcceptanceRecomputed": false,
+  "distributionAllowed": false,
+  "fullAcceptedSetReconstructed": false,
+  "historicalCountScope": "The source and actual-attempt baseline was 234. Later root intake is a separate event. This failed attempt always adds zero.",
+  "otherDeclaredRecipeInputRows": 0,
+  "otherPendingRowsPromoted": false,
+  "priorLocalRowsToRecount": 0,
+  "productAcceptance": false,
+  "schema": 1,
+  "selectedUnresolvedArchive": {
+    "declaredSHA512": "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8",
+    "filename": "HdrHistogram_c-0.12.1.tar.gz",
+    "originPackage": "hdrhistogram-c"
+  },
+  "sourceTime234Preserved": true,
+  "status": "FAILED_FIRST_ATTEMPT_ZERO_CUSTODY_DELTA",
+  "totalRows": 266
+}

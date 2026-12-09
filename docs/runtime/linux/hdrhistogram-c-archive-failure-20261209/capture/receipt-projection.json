@@ -1,0 +1,79 @@
+{
+  "archiveGitRevisionAsserted": false,
+  "archiveMembersExtracted": 0,
+  "archiveOrNoticeBodyPublished": false,
+  "controllerCommit": "ac689e1af9ad7c8b7a37a44b6ce1b81797a3d17a",
+  "controllerSHA256": "4f8d9c2816de1b05fa18e27dd423b604c3c1af752971f6f17625f079c14d9f18",
+  "distributionAllowed": false,
+  "elapsedSeconds": 0.477989875,
+  "errorBodyIsBoundedPrefix": false,
+  "failure": {
+    "message": "HTTP status refused without retry: 302",
+    "type": "Refusal"
+  },
+  "finishedUTC": "2026-12-09T07:53:45.669516+00:00",
+  "maximumRequests": 1,
+  "nativeExecutions": 0,
+  "observedHeadersAndVersionsExcluded": true,
+  "packageInstallations": 0,
+  "planSHA256": "e0e2f5d97b2e2fb080f973de7d500033bad6593722d7ae489c3c71c9426c9ceb",
+  "productAcceptance": false,
+  "referenceAuthentication": {
+    "aportsRevision": "c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f",
+    "archiveRootObserved": false,
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "0f15c2614cf50d75505f0f82fcc65365d8ada251778f631b290b39985364f4f0",
+    "expectedArchiveRoot": "HdrHistogram_c-0.12.1",
+    "fixedBuilddirDeclaration": "builddir=\"$srcdir/$_projname-$pkgver\"",
+    "fixedProjectName": "HdrHistogram_c",
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "BSD-2-Clause",
+        "name": "hdrhistogram-c",
+        "version": "0.12.1-r0"
+      }
+    ],
+    "literalSubstitution": {
+      "archiveVersion": "0.12.1",
+      "operation": "Exactly two fixed pkgver substitutions and one fixed _projname substitution in the complete original URL token; no generic resolver or shell evaluation.",
+      "pkgver": "0.12.1",
+      "resultURL": "https://github.com/HdrHistogram/HdrHistogram_c/archive/0.12.1/HdrHistogram_c-0.12.1.tar.gz",
+      "shellEvaluated": false,
+      "sourceURLTemplate": "https://github.com/HdrHistogram/HdrHistogram_c/archive/$pkgver/$_projname-$pkgver.tar.gz"
+    },
+    "officialRecipeResponseSHA256": "116393c707bc984fc50201a03e678d14306cd9309e6341fd1d6a1dd9e7952248",
+    "otherDeclaredInputCount": 0,
+    "otherDeclaredInputsNotCollected": [],
+    "recipeGitBlobID": "35f34e70f78d20d49b1f3ff72d3d830c69c9cf99",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "0.12.1",
+    "staticLocalInputCount": 0,
+    "vendorPatchesApplied": false
+  },
+  "requestCount": 1,
+  "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+  "requestStartedUTC": "2026-12-09T07:53:45.402156+00:00",
+  "retries": 0,
+  "schema": 1,
+  "scope": "Explicit safe field projection of the immutable original record; raw record remains private.",
+  "signatureVerified": false,
+  "sourceCustodyQualified": false,
+  "sourceGitRevision": null,
+  "sourceRecord": {
+    "bytes": 4444,
+    "logicalLabel": "receipt.json",
+    "sha256": "2ddc3cf046dbd992a8b307cd4009cbe282441bb3a4e632a77b56564e4812525d"
+  },
+  "sourceVersion": "0.12.1",
+  "startedUTC": "2026-12-09T07:53:45.191547+00:00",
+  "status": "FAILED",
+  "substitutions": 0,
+  "unit": "UNIT7_HDRHISTOGRAM_C_ORIGINAL_SOURCE",
+  "workElapsedSeconds": 0.4767165,
+  "workFinishedUTC": "2026-12-09T07:53:45.668228+00:00"
+}
