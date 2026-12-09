@@ -1,0 +1,244 @@
+--- a/original-5cac/collect_openssl_source.py
++++ b/exact-saved-target/collect_openssl_source.py
+@@ -20,9 +20,9 @@
+ import time
+ 
+ 
+-REPO = Path('/Users/m1/builds/hanlin-linux-openssl-location-retention-source-ff770f81')
+-PREFIX = 'docs/runtime/linux/openssl-location-retention-source-20261209'
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-openssl-location-retention-ff770f81-r1')
++REPO = Path('/Users/m1/builds/hanlin-linux-openssl-saved-target-source-ff770f81')
++PREFIX = 'docs/runtime/linux/openssl-saved-target-source-20261209'
++OUTPUT = Path('/Users/m1/builds/hanlin-linux-openssl-saved-target-ff770f81-r1')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+ REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/'
+@@ -35,9 +35,9 @@
+ APORTS_REVISION = '50ad5d792191f346db948d0ca6614c561e3d3b4b'
+ EXPECTED_SHA512 = '49493c3a39e46275140dba404d6f0130a5c9a55523284ac2982954fb4797eeb04ae5bccd01efc86f97444cff2416b3a1f684a664be8d7ca098455d9a741987dd'
+ MIB = 1024 * 1024
+-COMPRESSED_CAP = 8 * MIB
+-EXPANDED_CAP = 64 * MIB
+-STORAGE_CAP = 96 * MIB
++COMPRESSED_CAP = 64 * MIB
++EXPANDED_CAP = 512 * MIB
++STORAGE_CAP = 768 * MIB
+ METADATA_CAP = 8 * MIB
+ NOTICE_CAP = 4 * MIB
+ NOTICE_FILE_CAP = 256 * 1024
+@@ -52,6 +52,35 @@
+                          'last-modified', 'cache-control', 'retry-after',
+                          'ratelimit-limit', 'ratelimit-remaining',
+                          'ratelimit-reset', 'ratelimit-observed', 'x-request-id'])
++
++# These are closed private text identities, not authorization or a live URL lookup.
++SAVED_SOURCE_COMMIT = '5cac28f1b25ff42db2c3cb0a4fab93401720def5'
++SAVED_SOURCE_SHA256 = '6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d'
++SAVED_PLAN_SHA256 = '1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1'
++SAVED_TARGET_HOST = 'release-assets.githubusercontent.com'
++SAVED_TARGET_PREFIX = 'https://release-assets.githubusercontent.com'
++SAVED_TARGET_BYTES = 918
++SAVED_TARGET_SHA256 = 'f71f88ca3d431ec5a077306d02e496b32d216f191d2567f19b8e56eb2d15acab'
++SAVED_REQUEST_PATH_BYTES = 874
++SAVED_REQUEST_PATH_SHA256 = '361a54331e4d4ae70fcae85dec2b20bac1a3f8214d63d6eb57849e5cdfc2b26e'
++SAVED_BINDING_RECORDS = {
++    'proposal': {
++        'path': '/Users/m1/builds/hanlin-linux-openssl-observed-location-assessment-ff770f81/private/03-exact-target-continuation-proposal.private.json',
++        'bytes': 2787,
++        'sha256': 'dcffed401260c70f7f0656fa6b821d37d4cfc95db52339304c58943538e93188'},
++    'trace': {
++        'path': '/Users/m1/builds/hanlin-linux-openssl-location-retention-ff770f81-r1/location-evidence.private.json',
++        'bytes': 1543,
++        'sha256': '5a2b9fe8d9a764423c5421c0e309cbaacbebea4b1cabee5cbe3717f01991f9d8'},
++    'receipt': {
++        'path': '/Users/m1/builds/hanlin-linux-openssl-location-retention-ff770f81-r1/receipt.json',
++        'bytes': 5526,
++        'sha256': '9430c16f8cf6cbc6e39d5c307fbc989ea2cfab7582c13cd21026c7e3142baf52'},
++    'closeout': {
++        'path': '/Users/m1/builds/hanlin-linux-openssl-location-retention-dispatch-ff770f81/root-closeout.json',
++        'bytes': 2754,
++        'sha256': '371b87ec03eed39814639c7232771b2bca62c0ac0c2516c978e1291249bae9d0'}}
++
+ 
+ 
+ class Refusal(Exception):
+@@ -391,8 +420,143 @@
+             'sourceGitRevisionAsserted': False, 'signatureVerificationPerformed': False}
+ 
+ 
++def read_saved_binding_record(role):
++    identity = SAVED_BINDING_RECORDS[role]
++    path = Path(identity['path'])
++    require(stat.S_ISREG(path.lstat().st_mode), 'saved binding is not a regular nonsymlink file: ' + role)
++    with path.open('rb') as stream:
++        require(stat.S_ISREG(os.fstat(stream.fileno()).st_mode), 'saved binding opened a nonregular file: ' + role)
++        raw = stream.read(identity['bytes'] + 1)
++    require(len(raw) == identity['bytes'] and sha(raw) == identity['sha256'],
++            'saved binding exact byte identity mismatch: ' + role)
++    value = json.loads(raw)
++    require(type(value) is dict, 'saved binding JSON object required: ' + role)
++    return value
++
++
++def require_saved_target_window(target):
++    now = time.time()
++    require(type(now) in (int, float) and 0 <= now < target['declaredExpiryEpoch'] - REQUEST_SECONDS,
++            'saved target declared expiry cannot cover the full request window')
++    # The hash-bound time is an unverified saved claim, not a signature validation
++    # or evidence that the remote service will presently accept this target.
++
++
++def qualify_saved_target():
++    proposal = read_saved_binding_record('proposal')
++    trace = read_saved_binding_record('trace')
++    previous = read_saved_binding_record('receipt')
++    closed = read_saved_binding_record('closeout')
++    require(proposal['schema'] == 1 and proposal['sourceCommit'] == SAVED_SOURCE_COMMIT
++            and proposal['actualAuthorization'] is False
++            and proposal['status'] == 'PROPOSAL_ONLY_ROOT_DECISION_REQUIRED',
++            'saved proposal identity/stage mismatch')
++    require(proposal['provenanceOriginalDeclaredURL'] == URL
++            and proposal['originalRecipeSHA512'] == EXPECTED_SHA512
++            and proposal['newDistinctOperationMaximumGETs'] == 1
++            and proposal['newFiniteRequestBudgetSeconds'] == REQUEST_SECONDS
++            and proposal['redirects'] == 0 and proposal['retries'] == 0
++            and proposal['targetFallbackAllowed'] is False
++            and proposal['targetReserializationOrNormalizationAllowed'] is False
++            and proposal['expirySignatureVerified'] is False
++            and proposal['oldClosedOperationDeadlineNotExtended'] is True
++            and proposal['initialRequestWouldNotBeReplayed'] is True
++            and proposal['savedTrace'] == SAVED_BINDING_RECORDS['trace'],
++            'saved proposal fixed target policy mismatch')
++    require(trace['schema'] == 1 and trace['privateOnly'] is True
++            and trace['responseStatus'] == 302 and trace['locationFieldCount'] == 1
++            and trace['completeValueRetained'] is True
++            and trace['maximumLocationValueBytes'] == LOCATION_CAP
++            and trace['outcome'] == 'SINGLE_COMPLETE_LOCATION_VALUE_RETAINED'
++            and trace['redirectsFollowed'] == 0
++            and trace['destinationParsedNormalizedOrContacted'] is False
++            and trace['priorLocationValueInferred'] is False,
++            'saved single complete Location trace mismatch')
++    expected_field = {'index': 0, 'bytes': SAVED_TARGET_BYTES, 'sha256': SAVED_TARGET_SHA256}
++    require(trace['fieldIdentities'] == [expected_field]
++            and proposal['exactLocationBytes'] == SAVED_TARGET_BYTES
++            and proposal['exactLocationSHA256'] == SAVED_TARGET_SHA256
++            and proposal['exactTargetField'] == '/privateLocationValue',
++            'saved target field identity mismatch')
++    expected_trace = {key: SAVED_BINDING_RECORDS['trace'][key] for key in ('bytes', 'sha256')}
++    expected_receipt = {key: SAVED_BINDING_RECORDS['receipt'][key] for key in ('bytes', 'sha256')}
++    expected_summary = {
++        'responseStatus': 302, 'locationFieldCount': 1,
++        'maximumLocationValueBytes': LOCATION_CAP,
++        'outcome': 'SINGLE_COMPLETE_LOCATION_VALUE_RETAINED',
++        'completeValueRetained': True, 'singleFieldIdentity': expected_field}
++    require(previous['controllerCommit'] == SAVED_SOURCE_COMMIT
++            and previous['controllerSHA256'] == SAVED_SOURCE_SHA256
++            and previous['planSHA256'] == SAVED_PLAN_SHA256
++            and previous['status'] == 'FAILED' and previous['url'] == URL
++            and previous['requestCount'] == 1 and previous['maximumRequests'] == 1
++            and previous['retries'] == 0 and previous['sourceCustodyQualified'] is False
++            and previous['http']['status'] == 302 and previous['http']['redirectsFollowed'] == 0
++            and previous['locationEvidenceIdentity'] == dict(expected_trace,
++                logicalName='location-evidence.private.json', privateOnly=True)
++            and previous['locationEvidenceSummary'] == expected_summary,
++            'saved receipt to trace/source chain mismatch')
++    require(closed['status'] == 'ORIGINAL_FAILED_OPERATION_CLOSED_WITH_PRIVATE_LOCATION_EVIDENCE'
++            and closed['sourceCommit'] == SAVED_SOURCE_COMMIT
++            and closed['originalStatus'] == 'FAILED'
++            and closed['httpStatus'] == 302 and closed['requestCount'] == 1
++            and closed['newCustodyRows'] == 0
++            and closed['originalSourceAndPlanUnchanged'] is True
++            and closed['originalLeaderExited'] is True
++            and closed['rootObservedLeaderAbsent'] is True
++            and closed['fullDescendantClearanceClaimed'] is False
++            and closed['receiptIdentity'] == expected_receipt
++            and closed['privateLocationIdentity'] == expected_trace
++            and closed['locationEvidenceSummary'] == expected_summary,
++            'saved closed-operation chain mismatch')
++    target_url = trace['privateLocationValue']
++    require(type(target_url) is str and target_url == proposal['exactPrivateLocation'],
++            'saved target value correspondence mismatch')
++    target_bytes = target_url.encode('utf-8')
++    require(len(target_bytes) == SAVED_TARGET_BYTES and sha(target_bytes) == SAVED_TARGET_SHA256,
++            'saved complete target identity mismatch')
++    require(target_url.startswith(SAVED_TARGET_PREFIX + '/')
++            and all(33 <= ord(character) <= 126 for character in target_url)
++            and '#' not in target_url and target_url.count('?') == 1,
++            'saved fixed HTTPS target form mismatch')
++    request_path = target_url[len(SAVED_TARGET_PREFIX):]
++    require(len(request_path.encode('ascii')) == SAVED_REQUEST_PATH_BYTES
++            and sha(request_path.encode('ascii')) == SAVED_REQUEST_PATH_SHA256,
++            'saved exact request path/query mismatch')
++    try:
++        declared_expiry = datetime.datetime.fromisoformat(proposal['savedEarliestDeclaredExpiryUTC'])
++    except (TypeError, ValueError, OverflowError):
++        raise Refusal('saved declared expiry is not a valid fixed timestamp')
++    require(declared_expiry.tzinfo is not None
++            and declared_expiry.utcoffset() == datetime.timedelta(0),
++            'saved declared expiry must be UTC')
++    target = {
++        'url': target_url, 'requestPath': request_path,
++        'declaredExpiryEpoch': declared_expiry.timestamp(),
++        'safeIdentity': {
++            'mode': 'ONE_NEW_GET_TO_COMPLETE_PREVIOUSLY_SAVED_TARGET',
++            'host': SAVED_TARGET_HOST,
++            'completeTargetUTF8Bytes': SAVED_TARGET_BYTES,
++            'completeTargetSHA256': SAVED_TARGET_SHA256,
++            'exactRequestPathAndQueryBytes': SAVED_REQUEST_PATH_BYTES,
++            'exactRequestPathAndQuerySHA256': SAVED_REQUEST_PATH_SHA256,
++            'privateInputIdentities': {
++                role: {key: identity[key] for key in ('bytes', 'sha256')}
++                for role, identity in SAVED_BINDING_RECORDS.items()},
++            'originalRecipeURLIsProvenanceOnly': True,
++            'originalRequestReplayed': False,
++            'redirects': 0, 'retries': 0, 'fallbacks': 0,
++            'timeClaimsCryptographicallyVerified': False,
++            'remotePresentValidityEstablished': False,
++            'full120SecondWindowRequiredAtQualificationAndBeforeRequest': True}}
++    require_saved_target_window(target)
++    return target
++
++
+ def collect(plan, bindings, receipt, deadline):
+     receipt['referenceAuthentication'] = authenticate_references(bindings)
++    target = qualify_saved_target()
++    receipt['savedTargetBinding'] = target['safeIdentity']
+     require(not OUTPUT.exists() and not OUTPUT.is_symlink(), 'one-run output path already exists')
+     require(OUTPUT.parent.resolve() == OUTPUT.parent, 'owned output parent is a symlink')
+     free = os.statvfs(OUTPUT.parent).f_bavail * os.statvfs(OUTPUT.parent).f_frsize
+@@ -400,19 +564,23 @@
+     OUTPUT.mkdir(mode=0o700)
+     receipt['outputCreatedByThisInvocation'] = True
+     write_json(OUTPUT / 'one-request-marker.json', {'startedUTC': receipt['startedUTC'],
+-               'url': URL, 'maximumRequests': 1, 'controllerCommit': receipt['controllerCommit']})
++               'url': URL, 'originalRecipeURL': URL,
++               'actualRequestURL': target['url'], 'privateOnly': True,
++               'actualTargetSHA256': SAVED_TARGET_SHA256,
++               'maximumRequests': 1, 'controllerCommit': receipt['controllerCommit']})
+     write_json(OUTPUT / 'frozen-plan.json', plan)
+     write_json(OUTPUT / 'reference-bindings.json', bindings)
+     receipt['freeDiskBytesBefore'] = free
+     raw = OUTPUT / 'response-body.bin'
+-    connection = http.client.HTTPSConnection('github.com', timeout=REQUEST_SECONDS,
++    connection = http.client.HTTPSConnection(SAVED_TARGET_HOST, timeout=REQUEST_SECONDS,
+                                             context=ssl.create_default_context())
+     request_deadline = min(deadline, time.monotonic() + REQUEST_SECONDS)
+     signal.setitimer(signal.ITIMER_REAL, max(0.001, request_deadline - time.monotonic()))
+     try:
++        require_saved_target_window(target)
+         receipt['requestCount'] = 1
+         receipt['requestStartedUTC'] = utc()
+-        connection.request('GET', HTTP_PATH, headers={'Accept': 'application/gzip, application/octet-stream',
++        connection.request('GET', target['requestPath'], headers={'Accept': 'application/gzip, application/octet-stream',
+                            'Accept-Encoding': 'identity', 'User-Agent': 'Hanlin-Source-Custody/1', 'Connection': 'close'})
+         response = connection.getresponse()
+         headers = response.getheaders()
+@@ -506,7 +674,7 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_OPENSSL_LOCATION_RETENTION_SOURCE', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_OPENSSL_EXACT_SAVED_TARGET_SOURCE', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,

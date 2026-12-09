@@ -1,0 +1,57 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualTargetAndExpiryPrivate": true,
+  "allOtherOriginalCapsAndTimersPreserved": true,
+  "alreadyAcceptedAuxvPatchRefetchedAppliedOrRecounted": false,
+  "currentAuthority": {
+    "bytes": 10890,
+    "gitCommit": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+    "logicalRecord": "canonical-current-237-authority",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+  },
+  "currentRootSuppliedAccepted": 237,
+  "exactTargetHelperChangesRuntimeSelection": true,
+  "fallbacks": 0,
+  "fullOriginalInverseAvailable": true,
+  "historicalFirstFailureAccepted": 235,
+  "historicalOriginalSourceAccepted": 234,
+  "legalDistributionSecurityProductOrSourceToBinaryClearance": false,
+  "newCustodyRows": 0,
+  "newGETMaximum": 1,
+  "originalAuthenticatorAndReferenceBindingsByteExact": true,
+  "originalRecipeURLRetainedAsProvenance": true,
+  "parentCanonicalCommit": "b13283c817227a6b679132f668e5b32528afc761",
+  "previousSourceScopeIdentity": {
+    "bytes": 6326,
+    "gitBlobID": "5ddcb188037a6cc0fbcd6870ae00540c7c6261aa",
+    "gitCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+    "gitPath": "docs/runtime/linux/openssl-location-retention-source-20261209/source-scope.json",
+    "sha256": "40bdf0830443c1f5f33da2c5958ad4dc1964ef585855a6ae0fbaf4a6363f8f92"
+  },
+  "prohibitedSubstitutions": [
+    "New original-URL request",
+    "New Location value",
+    "Query-field relaxation",
+    "Alternate path/host/format",
+    "Subtree or source substitution",
+    "Deadline extension or automatic retry"
+  ],
+  "redirects": 0,
+  "resourceAndOtherOwnerAdmission": "Root alone; this source preparation makes no disk, process, device, actual-output or ownership observation.",
+  "retries": 0,
+  "rootSelectedExactSavedTarget": "f71f88ca3d431ec5a077306d02e496b32d216f191d2567f19b8e56eb2d15acab",
+  "rootSelectedFiniteCapsMiB": {
+    "additionalFreeMargin": 64,
+    "compressed": 64,
+    "expanded": 512,
+    "owned": 768
+  },
+  "schema": 1,
+  "sourcePolicyOnly": true,
+  "total": 266,
+  "unresolved": 29,
+  "wholeOriginalRecipeArtifactRequired": true
+}

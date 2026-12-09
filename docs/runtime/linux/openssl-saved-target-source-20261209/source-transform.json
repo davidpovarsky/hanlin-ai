@@ -1,0 +1,79 @@
+{
+  "allTransformationsReversedInReverseOrderToExactBaseline": true,
+  "baselineSHA256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d",
+  "literalAndStructuralTransformCount": 14,
+  "newSHA256": "dbff16973b5de7db07ce99bc2cc7a7d4a65dc0d3429c60e709ff25a61467d8fb",
+  "schema": 1,
+  "transformations": [
+    {
+      "after": "REPO = Path('/Users/m1/builds/hanlin-linux-openssl-saved-target-source-ff770f81')",
+      "before": "REPO = Path('/Users/m1/builds/hanlin-linux-openssl-location-retention-source-ff770f81')",
+      "label": "owned-source-worktree"
+    },
+    {
+      "after": "PREFIX = 'docs/runtime/linux/openssl-saved-target-source-20261209'",
+      "before": "PREFIX = 'docs/runtime/linux/openssl-location-retention-source-20261209'",
+      "label": "owned-source-prefix"
+    },
+    {
+      "after": "OUTPUT = Path('/Users/m1/builds/hanlin-linux-openssl-saved-target-ff770f81-r1')",
+      "before": "OUTPUT = Path('/Users/m1/builds/hanlin-linux-openssl-location-retention-ff770f81-r1')",
+      "label": "distinct-future-output"
+    },
+    {
+      "after": "'unit': 'UNIT7_OPENSSL_EXACT_SAVED_TARGET_SOURCE'",
+      "before": "'unit': 'UNIT7_OPENSSL_LOCATION_RETENTION_SOURCE'",
+      "label": "unit-identity"
+    },
+    {
+      "after": "COMPRESSED_CAP = 64 * MIB",
+      "before": "COMPRESSED_CAP = 8 * MIB",
+      "label": "compressed-cap"
+    },
+    {
+      "after": "EXPANDED_CAP = 512 * MIB",
+      "before": "EXPANDED_CAP = 64 * MIB",
+      "label": "expanded-cap"
+    },
+    {
+      "after": "STORAGE_CAP = 768 * MIB",
+      "before": "STORAGE_CAP = 96 * MIB",
+      "label": "owned-storage-cap"
+    },
+    {
+      "after": "    receipt['referenceAuthentication'] = authenticate_references(bindings)\n    target = qualify_saved_target()\n    receipt['savedTargetBinding'] = target['safeIdentity']\n",
+      "before": "    receipt['referenceAuthentication'] = authenticate_references(bindings)\n",
+      "label": "qualify-closed-chain-before-output-admission"
+    },
+    {
+      "after": "               'url': URL, 'originalRecipeURL': URL,\n               'actualRequestURL': target['url'], 'privateOnly': True,\n               'actualTargetSHA256': SAVED_TARGET_SHA256,\n               'maximumRequests': 1, 'controllerCommit': receipt['controllerCommit']})",
+      "before": "               'url': URL, 'maximumRequests': 1, 'controllerCommit': receipt['controllerCommit']})",
+      "label": "private-marker-distinguishes-provenance-and-actual-target"
+    },
+    {
+      "after": "connection = http.client.HTTPSConnection(SAVED_TARGET_HOST, timeout=REQUEST_SECONDS,",
+      "before": "connection = http.client.HTTPSConnection('github.com', timeout=REQUEST_SECONDS,",
+      "label": "one-static-target-host"
+    },
+    {
+      "after": "    try:\n        require_saved_target_window(target)\n        receipt['requestCount'] = 1\n",
+      "before": "    try:\n        receipt['requestCount'] = 1\n",
+      "label": "expiry-recheck-inside-original-connection-finally"
+    },
+    {
+      "after": "connection.request('GET', target['requestPath'], headers=",
+      "before": "connection.request('GET', HTTP_PATH, headers=",
+      "label": "unchanged-opaque-request-path-and-query"
+    },
+    {
+      "after": "\n# These are closed private text identities, not authorization or a live URL lookup.\nSAVED_SOURCE_COMMIT = '5cac28f1b25ff42db2c3cb0a4fab93401720def5'\nSAVED_SOURCE_SHA256 = '6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d'\nSAVED_PLAN_SHA256 = '1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1'\nSAVED_TARGET_HOST = 'release-assets.githubusercontent.com'\nSAVED_TARGET_PREFIX = 'https://release-assets.githubusercontent.com'\nSAVED_TARGET_BYTES = 918\nSAVED_TARGET_SHA256 = 'f71f88ca3d431ec5a077306d02e496b32d216f191d2567f19b8e56eb2d15acab'\nSAVED_REQUEST_PATH_BYTES = 874\nSAVED_REQUEST_PATH_SHA256 = '361a54331e4d4ae70fcae85dec2b20bac1a3f8214d63d6eb57849e5cdfc2b26e'\nSAVED_BINDING_RECORDS = {\n    'proposal': {\n        'path': '/Users/m1/builds/hanlin-linux-openssl-observed-location-assessment-ff770f81/private/03-exact-target-continuation-proposal.private.json',\n        'bytes': 2787,\n        'sha256': 'dcffed401260c70f7f0656fa6b821d37d4cfc95db52339304c58943538e93188'},\n    'trace': {\n        'path': '/Users/m1/builds/hanlin-linux-openssl-location-retention-ff770f81-r1/location-evidence.private.json',\n        'bytes': 1543,\n        'sha256': '5a2b9fe8d9a764423c5421c0e309cbaacbebea4b1cabee5cbe3717f01991f9d8'},\n    'receipt': {\n        'path': '/Users/m1/builds/hanlin-linux-openssl-location-retention-ff770f81-r1/receipt.json',\n        'bytes': 5526,\n        'sha256': '9430c16f8cf6cbc6e39d5c307fbc989ea2cfab7582c13cd21026c7e3142baf52'},\n    'closeout': {\n        'path': '/Users/m1/builds/hanlin-linux-openssl-location-retention-dispatch-ff770f81/root-closeout.json',\n        'bytes': 2754,\n        'sha256': '371b87ec03eed39814639c7232771b2bca62c0ac0c2516c978e1291249bae9d0'}}\n\n\n\nclass Refusal",
+      "before": "\n\nclass Refusal",
+      "label": "fixed-private-record-identity-constants"
+    },
+    {
+      "after": "def read_saved_binding_record(role):\n    identity = SAVED_BINDING_RECORDS[role]\n    path = Path(identity['path'])\n    require(stat.S_ISREG(path.lstat().st_mode), 'saved binding is not a regular nonsymlink file: ' + role)\n    with path.open('rb') as stream:\n        require(stat.S_ISREG(os.fstat(stream.fileno()).st_mode), 'saved binding opened a nonregular file: ' + role)\n        raw = stream.read(identity['bytes'] + 1)\n    require(len(raw) == identity['bytes'] and sha(raw) == identity['sha256'],\n            'saved binding exact byte identity mismatch: ' + role)\n    value = json.loads(raw)\n    require(type(value) is dict, 'saved binding JSON object required: ' + role)\n    return value\n\n\ndef require_saved_target_window(target):\n    now = time.time()\n    require(type(now) in (int, float) and 0 <= now < target['declaredExpiryEpoch'] - REQUEST_SECONDS,\n            'saved target declared expiry cannot cover the full request window')\n    # The hash-bound time is an unverified saved claim, not a signature validation\n    # or evidence that the remote service will presently accept this target.\n\n\ndef qualify_saved_target():\n    proposal = read_saved_binding_record('proposal')\n    trace = read_saved_binding_record('trace')\n    previous = read_saved_binding_record('receipt')\n    closed = read_saved_binding_record('closeout')\n    require(proposal['schema'] == 1 and proposal['sourceCommit'] == SAVED_SOURCE_COMMIT\n            and proposal['actualAuthorization'] is False\n            and proposal['status'] == 'PROPOSAL_ONLY_ROOT_DECISION_REQUIRED',\n            'saved proposal identity/stage mismatch')\n    require(proposal['provenanceOriginalDeclaredURL'] == URL\n            and proposal['originalRecipeSHA512'] == EXPECTED_SHA512\n            and proposal['newDistinctOperationMaximumGETs'] == 1\n            and proposal['newFiniteRequestBudgetSeconds'] == REQUEST_SECONDS\n            and proposal['redirects'] == 0 and proposal['retries'] == 0\n            and proposal['targetFallbackAllowed'] is False\n            and proposal['targetReserializationOrNormalizationAllowed'] is False\n            and proposal['expirySignatureVerified'] is False\n            and proposal['oldClosedOperationDeadlineNotExtended'] is True\n            and proposal['initialRequestWouldNotBeReplayed'] is True\n            and proposal['savedTrace'] == SAVED_BINDING_RECORDS['trace'],\n            'saved proposal fixed target policy mismatch')\n    require(trace['schema'] == 1 and trace['privateOnly'] is True\n            and trace['responseStatus'] == 302 and trace['locationFieldCount'] == 1\n            and trace['completeValueRetained'] is True\n            and trace['maximumLocationValueBytes'] == LOCATION_CAP\n            and trace['outcome'] == 'SINGLE_COMPLETE_LOCATION_VALUE_RETAINED'\n            and trace['redirectsFollowed'] == 0\n            and trace['destinationParsedNormalizedOrContacted'] is False\n            and trace['priorLocationValueInferred'] is False,\n            'saved single complete Location trace mismatch')\n    expected_field = {'index': 0, 'bytes': SAVED_TARGET_BYTES, 'sha256': SAVED_TARGET_SHA256}\n    require(trace['fieldIdentities'] == [expected_field]\n            and proposal['exactLocationBytes'] == SAVED_TARGET_BYTES\n            and proposal['exactLocationSHA256'] == SAVED_TARGET_SHA256\n            and proposal['exactTargetField'] == '/privateLocationValue',\n            'saved target field identity mismatch')\n    expected_trace = {key: SAVED_BINDING_RECORDS['trace'][key] for key in ('bytes', 'sha256')}\n    expected_receipt = {key: SAVED_BINDING_RECORDS['receipt'][key] for key in ('bytes', 'sha256')}\n    expected_summary = {\n        'responseStatus': 302, 'locationFieldCount': 1,\n        'maximumLocationValueBytes': LOCATION_CAP,\n        'outcome': 'SINGLE_COMPLETE_LOCATION_VALUE_RETAINED',\n        'completeValueRetained': True, 'singleFieldIdentity': expected_field}\n    require(previous['controllerCommit'] == SAVED_SOURCE_COMMIT\n            and previous['controllerSHA256'] == SAVED_SOURCE_SHA256\n            and previous['planSHA256'] == SAVED_PLAN_SHA256\n            and previous['status'] == 'FAILED' and previous['url'] == URL\n            and previous['requestCount'] == 1 and previous['maximumRequests'] == 1\n            and previous['retries'] == 0 and previous['sourceCustodyQualified'] is False\n            and previous['http']['status'] == 302 and previous['http']['redirectsFollowed'] == 0\n            and previous['locationEvidenceIdentity'] == dict(expected_trace,\n                logicalName='location-evidence.private.json', privateOnly=True)\n            and previous['locationEvidenceSummary'] == expected_summary,\n            'saved receipt to trace/source chain mismatch')\n    require(closed['status'] == 'ORIGINAL_FAILED_OPERATION_CLOSED_WITH_PRIVATE_LOCATION_EVIDENCE'\n            and closed['sourceCommit'] == SAVED_SOURCE_COMMIT\n            and closed['originalStatus'] == 'FAILED'\n            and closed['httpStatus'] == 302 and closed['requestCount'] == 1\n            and closed['newCustodyRows'] == 0\n            and closed['originalSourceAndPlanUnchanged'] is True\n            and closed['originalLeaderExited'] is True\n            and closed['rootObservedLeaderAbsent'] is True\n            and closed['fullDescendantClearanceClaimed'] is False\n            and closed['receiptIdentity'] == expected_receipt\n            and closed['privateLocationIdentity'] == expected_trace\n            and closed['locationEvidenceSummary'] == expected_summary,\n            'saved closed-operation chain mismatch')\n    target_url = trace['privateLocationValue']\n    require(type(target_url) is str and target_url == proposal['exactPrivateLocation'],\n            'saved target value correspondence mismatch')\n    target_bytes = target_url.encode('utf-8')\n    require(len(target_bytes) == SAVED_TARGET_BYTES and sha(target_bytes) == SAVED_TARGET_SHA256,\n            'saved complete target identity mismatch')\n    require(target_url.startswith(SAVED_TARGET_PREFIX + '/')\n            and all(33 <= ord(character) <= 126 for character in target_url)\n            and '#' not in target_url and target_url.count('?') == 1,\n            'saved fixed HTTPS target form mismatch')\n    request_path = target_url[len(SAVED_TARGET_PREFIX):]\n    require(len(request_path.encode('ascii')) == SAVED_REQUEST_PATH_BYTES\n            and sha(request_path.encode('ascii')) == SAVED_REQUEST_PATH_SHA256,\n            'saved exact request path/query mismatch')\n    try:\n        declared_expiry = datetime.datetime.fromisoformat(proposal['savedEarliestDeclaredExpiryUTC'])\n    except (TypeError, ValueError, OverflowError):\n        raise Refusal('saved declared expiry is not a valid fixed timestamp')\n    require(declared_expiry.tzinfo is not None\n            and declared_expiry.utcoffset() == datetime.timedelta(0),\n            'saved declared expiry must be UTC')\n    target = {\n        'url': target_url, 'requestPath': request_path,\n        'declaredExpiryEpoch': declared_expiry.timestamp(),\n        'safeIdentity': {\n            'mode': 'ONE_NEW_GET_TO_COMPLETE_PREVIOUSLY_SAVED_TARGET',\n            'host': SAVED_TARGET_HOST,\n            'completeTargetUTF8Bytes': SAVED_TARGET_BYTES,\n            'completeTargetSHA256': SAVED_TARGET_SHA256,\n            'exactRequestPathAndQueryBytes': SAVED_REQUEST_PATH_BYTES,\n            'exactRequestPathAndQuerySHA256': SAVED_REQUEST_PATH_SHA256,\n            'privateInputIdentities': {\n                role: {key: identity[key] for key in ('bytes', 'sha256')}\n                for role, identity in SAVED_BINDING_RECORDS.items()},\n            'originalRecipeURLIsProvenanceOnly': True,\n            'originalRequestReplayed': False,\n            'redirects': 0, 'retries': 0, 'fallbacks': 0,\n            'timeClaimsCryptographicallyVerified': False,\n            'remotePresentValidityEstablished': False,\n            'full120SecondWindowRequiredAtQualificationAndBeforeRequest': True}}\n    require_saved_target_window(target)\n    return target\n\n\ndef collect(plan, bindings, receipt, deadline):",
+      "before": "def collect(plan, bindings, receipt, deadline):",
+      "label": "bounded-binding-and-time-guards"
+    }
+  ]
+}
