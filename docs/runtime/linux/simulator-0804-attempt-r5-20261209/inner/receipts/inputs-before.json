@@ -1,0 +1,216 @@
+{
+  "at": "2026-12-09T00:11:03.935406+00:00",
+  "donor_mutation_requested": false,
+  "inputs": [
+    {
+      "actual_source_sha256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2",
+      "bytes": 10603,
+      "sha256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/receipts/candidate-consumed-identity.json",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/receipts/inherited-candidate-consumed-identity.json"
+    },
+    {
+      "actual_source_sha256": "7a3ba00d34c5f0f12ab663fa5e06186732ebb464736fae21fa54be7638ea34b2",
+      "bytes": 6944,
+      "sha256": "7a3ba00d34c5f0f12ab663fa5e06186732ebb464736fae21fa54be7638ea34b2",
+      "source": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/closed-assets.json",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/receipts/inherited-closed-assets.json"
+    },
+    {
+      "actual_source_sha256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673",
+      "bytes": 736,
+      "sha256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673",
+      "source": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/Package.swift"
+    },
+    {
+      "actual_source_sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d",
+      "bytes": 8721,
+      "sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d",
+      "source": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift"
+    },
+    {
+      "actual_source_sha256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7",
+      "bytes": 101,
+      "sha256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7",
+      "source": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/Resources/README.md",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/Tests/SwiptermSimulatorTests/Resources/README.md"
+    },
+    {
+      "actual_source_sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+      "bytes": 4043683,
+      "sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+      "source": "/Users/m1/builds/hanlin-linux-poc-ff770f81/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/Tests/SwiptermSimulatorTests/Resources/alpine-minirootfs-3.25.0-aarch64.tar.gz"
+    },
+    {
+      "actual_source_sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "bytes": 24422555,
+      "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/artifacts/https___github_com_swipt_automation_SwiptermKit_releases_download_binary_b5c4478e10b3_LibSwipterm_xcframework_zip",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/artifacts/https___github_com_swipt_automation_SwiptermKit_releases_download_binary_b5c4478e10b3_LibSwipterm_xcframework_zip"
+    },
+    {
+      "actual_source_sha256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+      "bytes": 30842714,
+      "sha256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/artifacts/https___github_com_swipt_automation_SwiptermKit_releases_download_binary_b5c4478e10b3_LibSwiptermKernel_xcframework_zip",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/artifacts/https___github_com_swipt_automation_SwiptermKit_releases_download_binary_b5c4478e10b3_LibSwiptermKernel_xcframework_zip"
+    },
+    {
+      "actual_source_sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+      "bytes": 21,
+      "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/HEAD",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/HEAD"
+    },
+    {
+      "actual_source_sha256": "15bc52679115ef51b76ec786edee9c733a46a725964662aadb6ff7b0a25ef592",
+      "bytes": 301,
+      "sha256": "15bc52679115ef51b76ec786edee9c733a46a725964662aadb6ff7b0a25ef592",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/config",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/config"
+    },
+    {
+      "actual_source_sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "bytes": 73,
+      "sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/description",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/description"
+    },
+    {
+      "actual_source_sha256": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "bytes": 478,
+      "sha256": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/hooks/applypatch-msg.sample",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/hooks/applypatch-msg.sample"
+    },
+    {
+      "actual_source_sha256": "efc1401b0e99d1ff51494d154d98b46c1e99059bcd8bf9f73cecde19fd3eb23b",
+      "bytes": 1972,
+      "sha256": "efc1401b0e99d1ff51494d154d98b46c1e99059bcd8bf9f73cecde19fd3eb23b",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/hooks/commit-msg.sample",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/hooks/commit-msg.sample"
+    },
+    {
+      "actual_source_sha256": "9159720099ad5595b8e66645cbfd47763c1e920f46e0b50ae75e642bbec57ef0",
+      "bytes": 4611,
+      "sha256": "9159720099ad5595b8e66645cbfd47763c1e920f46e0b50ae75e642bbec57ef0",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/hooks/fsmonitor-watchman.sample",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/hooks/fsmonitor-watchman.sample"
+    },
+    {
+      "actual_source_sha256": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "bytes": 189,
+      "sha256": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/hooks/post-update.sample",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/hooks/post-update.sample"
+    },
+    {
+      "actual_source_sha256": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "bytes": 424,
+      "sha256": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/hooks/pre-applypatch.sample",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/hooks/pre-applypatch.sample"
+    },
+    {
+      "actual_source_sha256": "57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b",
+      "bytes": 1649,
+      "sha256": "57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/hooks/pre-commit.sample",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/hooks/pre-commit.sample"
+    },
+    {
+      "actual_source_sha256": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "bytes": 416,
+      "sha256": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/hooks/pre-merge-commit.sample",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/hooks/pre-merge-commit.sample"
+    },
+    {
+      "actual_source_sha256": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "bytes": 1374,
+      "sha256": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/hooks/pre-push.sample",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/hooks/pre-push.sample"
+    },
+    {
+      "actual_source_sha256": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "bytes": 4898,
+      "sha256": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/hooks/pre-rebase.sample",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/hooks/pre-rebase.sample"
+    },
+    {
+      "actual_source_sha256": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "bytes": 544,
+      "sha256": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/hooks/pre-receive.sample",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/hooks/pre-receive.sample"
+    },
+    {
+      "actual_source_sha256": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "bytes": 1492,
+      "sha256": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/hooks/prepare-commit-msg.sample",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/hooks/prepare-commit-msg.sample"
+    },
+    {
+      "actual_source_sha256": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "bytes": 2783,
+      "sha256": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/hooks/push-to-checkout.sample",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/hooks/push-to-checkout.sample"
+    },
+    {
+      "actual_source_sha256": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "bytes": 2308,
+      "sha256": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/hooks/sendemail-validate.sample",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/hooks/sendemail-validate.sample"
+    },
+    {
+      "actual_source_sha256": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "bytes": 3650,
+      "sha256": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/hooks/update.sample",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/hooks/update.sample"
+    },
+    {
+      "actual_source_sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "bytes": 240,
+      "sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/info/exclude",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/info/exclude"
+    },
+    {
+      "actual_source_sha256": "f94e31dc8b34b9676626343802602edd79420041fd34a592383901826403caa9",
+      "bytes": 58808,
+      "sha256": "f94e31dc8b34b9676626343802602edd79420041fd34a592383901826403caa9",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.idx",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.idx"
+    },
+    {
+      "actual_source_sha256": "6c2464020c7b6473e21a8ac276a68194fc774a245918e1af17fd72e8dbced6e2",
+      "bytes": 2838425,
+      "sha256": "6c2464020c7b6473e21a8ac276a68194fc774a245918e1af17fd72e8dbced6e2",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.pack",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.pack"
+    },
+    {
+      "actual_source_sha256": "1d1315acccf30de287995aee765636b73740a323de4fabb42f1912a96b102bea",
+      "bytes": 8300,
+      "sha256": "1d1315acccf30de287995aee765636b73740a323de4fabb42f1912a96b102bea",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.rev",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.rev"
+    },
+    {
+      "actual_source_sha256": "25930bd7e18d1f067df210c8cd763fb4493d61834d00c68483ab9a95f5ffa82b",
+      "bytes": 2379,
+      "sha256": "25930bd7e18d1f067df210c8cd763fb4493d61834d00c68483ab9a95f5ffa82b",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a/packed-refs",
+      "target": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache/repositories/SwiptermKit-6a01125a/packed-refs"
+    }
+  ]
+}

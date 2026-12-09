@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "create",
+    "HanlinLinuxPOC-0804-ff770f81-660ef448ecc5",
+    "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
+    "com.apple.CoreSimulator.SimRuntime.iOS-27-0"
+  ],
+  "exit": 0,
+  "finished_at": "2026-12-09T00:11:08.265320+00:00",
+  "owned_pid": 62553,
+  "seconds": 0.4337234170000004,
+  "started_at": "2026-12-09T00:11:07.831792+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e70addedf27bbe1c45ce5362969bacf0cd4ee5bbee5717a1ffd79dbf071eb4a5",
+  "timed_out": false
+}

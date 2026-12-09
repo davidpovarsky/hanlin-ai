@@ -1,0 +1,176 @@
+{
+  "attachments": {
+    "manifest": "receipts/attachments/manifest.json",
+    "payload": "The exact UUID.json named by the current original xcresult export; no previous attachment substitution."
+  },
+  "dispatcherSHA256": "a6ec6c697a9733f89ea80639d4e0ebaddc857e5c20528ac7ce60f7b1951155cc",
+  "jobIDProvidedByRoot": "job_3630c546e687",
+  "metadataCommandReceipts": {
+    "prefix": "receipts/",
+    "stems": [
+      "cleanup-owned-device-after",
+      "cleanup-owned-device-before",
+      "cleanup-owned-device-shutdown",
+      "cleanup-owned-device-storage",
+      "preflight-load-observation",
+      "preflight-simulator-sdk",
+      "preflight-swap",
+      "preflight-swift-version",
+      "preflight-vm-stat",
+      "preflight-xcode-version",
+      "simulator-availability",
+      "simulator-create",
+      "simulator-created-identity",
+      "simulator-ready-identity",
+      "test-platform",
+      "test-signature-display",
+      "test-signature-verify",
+      "xcresult-attachments",
+      "xcresult-summary",
+      "copied-cache-bare",
+      "copied-cache-commit",
+      "copied-cache-manifest"
+    ],
+    "suffixes": [
+      ".json",
+      ".stdout.log",
+      ".stderr.log"
+    ]
+  },
+  "outerRootEvidence": {
+    "actualPaths": "Root-reported /Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r5; no workspace read during this preparation.",
+    "preflight": "Root reported actual fresh R5 preflight; no owner read/replay during this source-only preparation.",
+    "streams": "Retain actual named outer stdout/stderr streams; .stdout/.stderr suffixes are not excluded by a .log-only selector.",
+    "terminal": "Preserve the root-retained structured response and distinguish wrapper/controller/original-command exit layers.",
+    "workspace": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r5"
+  },
+  "ownership": {
+    "liveWorkspaceReads": "NOT_PERFORMED",
+    "nativeOrCleanupActions": "NOT_PERFORMED",
+    "replicationOrArchive": "root",
+    "scope": "Source-only checklist from already retained local frozen code. No live operation inspection.",
+    "terminalRetrieval": "root"
+  },
+  "preparationDateUTC": "2026-12-09",
+  "preparedFromExistingChecklistSHA256": "3693680d0a8f67fd8cb0bb8399ad4ba2397b451edb2c20c86af8fd63a5786a3f",
+  "proposedInnerWorkspace": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5",
+  "r1Reference": {
+    "closure": "1428f74c6525793ab65ca218bd8bb8bb7ce7c1b5",
+    "peerRetentionOwner": "root",
+    "result": "FAILED_ORIGINAL_RESOLVER_EXIT74",
+    "reviewSHA256": "0c9f0da67e175ca0bbf830b75ed57f018d20198f2bcba4f09c029c22fc630aa4",
+    "source": "24d4708717a3a6f716d652be77e4e032f4b646ca"
+  },
+  "r2Reference": {
+    "closure": "5db108527ebca94238d49bb303a0abcd3f4b5907",
+    "diagnosis": "f7a1c19c66dc5d0a4c5c8087b583cf03581bff29",
+    "peerRetentionOwner": "root",
+    "result": "FAILED_ORIGINAL_RESOLVER_EXIT1",
+    "reviewSHA256": "674f28ed63c8386270d0a248d60d883a9f0ecec9638215a36c9d2ed489901737",
+    "source": "c56ced0b0025004157fbd6394fa7912a56e8d3c2"
+  },
+  "r3Reference": {
+    "closure": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0",
+    "diagnosis": "5d9d1a08922c35ca1208ea2638b25c2007eeee1a",
+    "peerRetentionOwner": "root",
+    "result": "FAILED_READINESS120_SECONDS_AFTER_ORIGINAL_RESOLUTION_PASS",
+    "source": "ea6c895fca54ada0509859e9acfc695f1d0dde79"
+  },
+  "r4Reference": {
+    "closure": "57c3bb8d1b008d10d187e8fc284b4058b386ced8",
+    "diagnosis": "20554f30ccff664a3000ce24d3b1d684fbbc7818",
+    "executionHead": "85366b34786cee4fb113a2591061fbfa842662d6",
+    "peerRetentionOwner": "root",
+    "result": "FAILED_READINESS_GUARD_DEVICE_MEASUREMENT_CALLBACK_TIMEOUT_NOT_PHASE_TIMEOUT",
+    "reviewSHA256": "d8bd4fab2a2fe1000a77b3fbc019c3ff9bdfb3d3efe150f428edf83f5304492f",
+    "source": "a47de6b69c79f71b592ea8a8fe9b34d2ad4aa14a"
+  },
+  "retentionRules": [
+    "No writes or reads in the live inner/outer workspace while the root-owned operation is active.",
+    "After terminal handoff, preserve every actually existing reached-stage raw record unchanged; record missing/unreached files explicitly rather than synthesizing success-path receipts.",
+    "Bind actual source/controller/spec and original current0804 consumed identity to the new run. Historical0801 results remain separate.",
+    "Preserve generated dependency manifests under their genuine names; do not manufacture Package.resolved or originHash.",
+    "Do not rerun the dispatcher, resolver, test, code-sign command, signature, package command or source/binary input hash checks merely to reproduce existing receipts.",
+    "Raw native/framework/rootfs/cache/xcresult payloads stay in the private closure coordinated by root; this checklist only names text and existing metadata.",
+    "Retain the exact first failed phase and actual command exit/resource reason. Do not infer product, engine, kernel or network defects without evidence.",
+    "A pass requires the actual one current XCTest and11 current rows on the new owned UDID, plus actual input/cleanup evidence; source review and prior0801 success do not fill missing evidence.",
+    "Root retains the actual cleanup decision and archive/replica ownership; no autonomous cleanup or transfer is implied.",
+    "The R5 resolver must be the exact original SwiftPM argv from its frozen spec, with the original Apple sandbox enabled and the recorded local manifest-cache policy. Neither inherited plan text nor source review proves that setup worked.",
+    "Actual generated lock, state, checkout and consumed-slice receipts take priority over inherited expected identities. Record their absence if original resolution failed.",
+    "Keep actual resolver logs describing cache hits or downloads; declared resource scope is not an observed endpoint trace or an OS network allowlist.",
+    "Preserve any observed shared Xcode diagnostic/temporary path as a log/argv fact only. No shared-cache scan, deletion, inferred isolation or second helper invocation is permitted for closure.",
+    "Retain each reached copied-cache original-Git command and its actual exit/raw output, before inferring that the original resolver was invoked.",
+    "A successful copied-cache admission is only an input-staging gate; it is not a resolver, Simulator or product pass.",
+    "Original source-generated lock/state/artifacts, actual one XCTest/11 rows and owned-device cleanup remain separate acceptance gates.",
+    "All failed R1, R2, R3 and R4 workspaces/results stay untouched; later success never rewrites either first failure."
+  ],
+  "rootReportedExecutionBindings": {
+    "authorizationSHA256": "5b2480b3b2bbfd2147d27a4d6d12f69a841ff32845f0472cfce9a92256c35226",
+    "freshPreflightSHA256": "d4d290cc822ef6f7f364a43280b9208e628b9201e06bd60399752422fd7fce34",
+    "newPreflightObserverSHA256": "9255889e1beff8cc223f0565a362ef7f83fa125adb49cec717a9e892163caea3",
+    "outerSHA256": "e669860a1000f4a054776fdc8f99e21e20cef292f53818c53e7f52382be55c0f",
+    "preflightAuthoringCustody": "Root explicitly used a newly retained one-off read-only observer; no claim of byte-identical historical authoring source.",
+    "scope": "Parent-reported identities only; actual terminal/receipt bodies not read by this source preparation"
+  },
+  "schema": 1,
+  "scopeFlags": {
+    "G0Accepted": false,
+    "G1Accepted": false,
+    "distributionAllowed": false,
+    "physicalDeviceAccepted": false,
+    "productAccepted": false,
+    "securityClearance": false
+  },
+  "sharedGuardReceipts": {
+    "prefix": "receipts/",
+    "stems": [
+      "original-resolver",
+      "original-xctest",
+      "simulator-readiness"
+    ],
+    "suffixes": [
+      ".json",
+      "-running.json",
+      ".stdout.log",
+      ".stderr.log",
+      "-resources.jsonl",
+      "-resource-summary.json"
+    ]
+  },
+  "sourceController": "f85b80ef69daf6dad2ec0786eb342ce9d08ccefc",
+  "sourceExecutionHead": "6f90ae7ffeea94661a6d019f4cfef69b34b6ff5e",
+  "specificationSHA256": "8ebae96babb18c98d0320f9561bf19622aa65a9c1a44905aab66b3a38ceb91f6",
+  "status": "SOURCE_SCHEMA_CHECKLIST_ONLY_NOT_ACTUAL_RUN_OBSERVATION",
+  "textPathsConditionalOnReachedStage": [
+    "receipts/source-identity.json",
+    "receipts/dispatch-plan.json",
+    "receipts/preflight-memory.json",
+    "receipts/minimal-environment.json",
+    "receipts/inherited-candidate-consumed-identity.json",
+    "receipts/inherited-closed-assets.json",
+    "receipts/inputs-before.json",
+    "receipts/resolver-policy.json",
+    "receipts/consumed-before-test.json",
+    "receipts/owned-device-intent.json",
+    "receipts/owned-device.json",
+    "receipts/owned-device-resources.jsonl",
+    "receipts/consumed-after-test.json",
+    "receipts/fixed-staged-after.json",
+    "receipts/inputs-after.json",
+    "receipts/inputs-after-failure.json",
+    "receipts/cleanup.json",
+    "receipts/summary.json",
+    "Package.swift",
+    "Package.resolved",
+    "SourcePackages/workspace-state.json",
+    "Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift",
+    "Tests/SwiptermSimulatorTests/Resources/README.md",
+    "receipts/copied-cache-layout.json",
+    "receipts/copied-cache-admission.json"
+  ],
+  "transportPolicy": {
+    "authoritativeSnapshot": "Save selected existing closed text once on Mac1, then return compact count/path/hash metadata only.",
+    "boundedTransferOnlyIfNeeded": "Use an immutable saved gzip transport with bounded chunks below tool framing limits; never print a complete encoded snapshot.",
+    "scope": "No live workspace read before terminal, no job/native/helper/documentation replay, no binary/cache rehash just for closure."
+  }
+}

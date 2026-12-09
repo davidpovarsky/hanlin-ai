@@ -1,0 +1,65 @@
+{
+  "R4CohortPublicationReadbackVerified": true,
+  "approvedOuterSHA256": "e669860a1000f4a054776fdc8f99e21e20cef292f53818c53e7f52382be55c0f",
+  "atUTC": "2026-12-09T00:11:00.448971+00:00",
+  "authorizeExactlyOneR5": true,
+  "automaticRetry": false,
+  "controller": "f85b80ef69daf6dad2ec0786eb342ce9d08ccefc",
+  "exactIdentityOnlySubstitutions": [
+    {
+      "new": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r5",
+      "occurrences": 1,
+      "old": "/Users/m1/builds/hanlin-linux-sim-0804-outer-ff770f81-r4"
+    },
+    {
+      "new": "d4d290cc822ef6f7f364a43280b9208e628b9201e06bd60399752422fd7fce34",
+      "occurrences": 1,
+      "old": "57a2ec8de340277b0d59c32a4c14bfb1399d2b5a2e6620af5db5631c0fcbfb59"
+    },
+    {
+      "new": "1f014f500922db2de64d4eb119ace02f50e63c98aeaf627b7f84f9c5557addca",
+      "occurrences": 1,
+      "old": "72d5f67d84290939762835f8dfc0c6ed7b58cb4939d2b3350ba36e17721d2991"
+    },
+    {
+      "new": "a6ec6c697a9733f89ea80639d4e0ebaddc857e5c20528ac7ce60f7b1951155cc",
+      "occurrences": 1,
+      "old": "caef5811bfe5e53701f5f2f246b80d6e038d5d0ebff16446d48e52d7634a9db8"
+    },
+    {
+      "new": "8ebae96babb18c98d0320f9561bf19622aa65a9c1a44905aab66b3a38ceb91f6",
+      "occurrences": 1,
+      "old": "9db808f2270e692b4548545a8ce78fd0eb10203f10756075c85e47d25190e3f9"
+    },
+    {
+      "new": "dispatch-specification-r5.json",
+      "occurrences": 3,
+      "old": "dispatch-specification-r4.json"
+    },
+    {
+      "new": "6f90ae7ffeea94661a6d019f4cfef69b34b6ff5e",
+      "occurrences": 1,
+      "old": "85366b34786cee4fb113a2591061fbfa842662d6"
+    },
+    {
+      "new": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5",
+      "occurrences": 3,
+      "old": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4"
+    },
+    {
+      "new": "f85b80ef69daf6dad2ec0786eb342ce9d08ccefc",
+      "occurrences": 2,
+      "old": "a47de6b69c79f71b592ea8a8fe9b34d2ad4aa14a"
+    }
+  ],
+  "fourArchiveUnitsSeriallyFinished": true,
+  "operator": "/root",
+  "originalOuterControlUnchanged": true,
+  "originalOuterSHA256": "1ee7a9c6f4f12b954388153d0185fdc9fad869dc083d303279f0e47430ee2c01",
+  "preflightAgeSeconds": 65.769524,
+  "preflightSHA256": "d4d290cc822ef6f7f364a43280b9208e628b9201e06bd60399752422fd7fce34",
+  "productionOrDistributionAuthorized": false,
+  "reviewSHA256": "1f014f500922db2de64d4eb119ace02f50e63c98aeaf627b7f84f9c5557addca",
+  "schema": 1,
+  "sourceHead": "6f90ae7ffeea94661a6d019f4cfef69b34b6ff5e"
+}
