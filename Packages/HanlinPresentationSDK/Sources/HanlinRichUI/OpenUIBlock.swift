@@ -130,6 +130,8 @@ public struct OpenUIBlock: View {
                     // read-only projection retires the invisible evaluator.
                     if target == .swiftui, let tree = settled ?? runtime.visibleTree(for: part, state: state, configuration: configuration) {
                         NativeOpenUINode(value: tree, runtime: runtime, configuration: configuration)
+                            .environment(\.hanlinInspectionScope,
+                                HanlinInspectionScope(state: state, part: part, policy: configuration.policy))
                             .onChange(of: settled, initial: true) { _, finalTree in
                                 if let finalTree, HanlinEditorialProjectionCache.isInert(finalTree) {
                                     state.recordRenderedClipboardText(

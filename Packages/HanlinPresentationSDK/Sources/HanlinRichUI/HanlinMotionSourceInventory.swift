@@ -12,6 +12,9 @@ public struct HanlinMotionSourceInventory: Decodable, Sendable {
         public let description: String
         public let openUIStatus: String
         public let openUITypes: [String]?
+        public let openUIV2Types: [String]?
+        public let openUIV2Variant: String?
+        public var wiredTypes: [String] { (openUITypes ?? []) + (openUIV2Types ?? []) }
         public let sourceLinks: [SourceLink]
         public struct SourceLink: Decodable, Sendable {
             public let label: String

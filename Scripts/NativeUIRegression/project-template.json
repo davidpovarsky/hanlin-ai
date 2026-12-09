@@ -1,0 +1,510 @@
+{
+  "name": "HanlinInteractionRegression",
+  "options": {
+    "deploymentTarget": {
+      "iOS": "27.0"
+    }
+  },
+  "settings": {
+    "base": {
+      "PRODUCT_BUNDLE_IDENTIFIER": "io.github.davidpovarsky.HanlinInteractionRegression",
+      "SWIFT_VERSION": "6.0",
+      "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+      "CODE_SIGNING_ALLOWED": "NO",
+      "ENABLE_TESTABILITY": "YES",
+      "GENERATE_INFOPLIST_FILE": "YES",
+      "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "DEBUG SWIFT_PACKAGE",
+      "OTHER_SWIFT_FLAGS": [
+        "$(inherited)",
+        "-package-name",
+        "HanlinPresentationSDK"
+      ],
+      "TARGETED_DEVICE_FAMILY": "1,2"
+    }
+  },
+  "targets": {
+    "HanlinPlatformContracts": {
+      "type": "framework",
+      "platform": "iOS",
+      "sources": [
+        {
+          "path": "$REPO/Packages/HanlinPlatform/Sources/HanlinPlatformContracts",
+          "excludes": [
+            "Resources"
+          ]
+        },
+        {
+          "path": "$BUILD/Glue/HanlinPlatformContractsBundle.swift"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+          "buildPhase": "resources"
+        }
+      ],
+      "dependencies": [],
+      "settings": {
+        "base": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "io.github.davidpovarsky.regression.HanlinPlatformContracts",
+          "DEFINES_MODULE": "YES"
+        }
+      }
+    },
+    "HanlinPresentationKit": {
+      "type": "framework",
+      "platform": "iOS",
+      "sources": [
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit",
+          "excludes": [
+            "Resources"
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "target": "HanlinPlatformContracts"
+        }
+      ],
+      "settings": {
+        "base": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "io.github.davidpovarsky.regression.HanlinPresentationKit",
+          "DEFINES_MODULE": "YES"
+        }
+      }
+    },
+    "HanlinLocalization": {
+      "type": "framework",
+      "platform": "iOS",
+      "sources": [
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization",
+          "excludes": [
+            "Resources"
+          ]
+        },
+        {
+          "path": "$BUILD/Glue/HanlinLocalizationBundle.swift"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentWorkspace.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/he.lproj",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/WorkflowRuns.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/CoreAIModelSelection.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentAppleOperations.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentTeams.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/TranslationNativeTools.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/en.lproj",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsVisualBindings.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ApplePlayground.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/KnowledgeEmbeddingLifecycle.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsVisualStructuredValues.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/DataTable.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AlarmNativeTools.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/WorkspaceArtifactProvenance.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/CoreAIModelImport.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RuntimeLocalizable.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentTriggers.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/SkillInvocationArguments.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComposerCapabilityErrors.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsVisualStructure.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ConversationPersistence.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComponentCatalog.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ToolIdentity.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/SkillResourceEditing.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AppleNativeLocalizable.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentCreationReview.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComposerNativeTools.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentHomeLive.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsComponentOutline.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentTestingUI.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/SkillResourceImport.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentHomePreview.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/WorkflowExpressions.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentPresentation.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AppAgentTesting.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MCPLocalizable.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ExecutionScene.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/DataChart.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/NativeResults.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/VisionImagePresentation.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/SearchActivity.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/WorkflowInterface.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MessageQuotes.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentTemplates.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ConversationUIErrors.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentSchemas.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/SkillEditorSaveGuard.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/EmbeddedResultLifecycle.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/TriggerDeliveries.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/PresentationProfileStyle.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsVisualComposition.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/SkillImportRequirements.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/HanlinAssets.xcassets",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/WorkflowExpressionFields.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/TranslationChat.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/WorkspaceArtifactFilters.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsVisualPropertyInsertion.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/OpenUINativeComponents.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/MiniAppsStudio.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichMediaUI.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/TriggerExpressions.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentToolReuse.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ComposerTemplates.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/PhotosNativeTools.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/AgentProfiles.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/PhotoStudy.xcstrings",
+          "buildPhase": "resources"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/ArtifactTextEditing.xcstrings",
+          "buildPhase": "resources"
+        }
+      ],
+      "dependencies": [],
+      "settings": {
+        "base": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "io.github.davidpovarsky.regression.HanlinLocalization",
+          "DEFINES_MODULE": "YES"
+        }
+      }
+    },
+    "HanlinRichUI": {
+      "type": "framework",
+      "platform": "iOS",
+      "sources": [
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinRichUI",
+          "excludes": [
+            "Resources"
+          ]
+        },
+        {
+          "path": "$BUILD/Glue/HanlinRichUIBundle.swift"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI",
+          "type": "folder",
+          "buildPhase": "resources"
+        }
+      ],
+      "dependencies": [
+        {
+          "target": "HanlinPresentationKit"
+        },
+        {
+          "target": "HanlinLocalization"
+        }
+      ],
+      "settings": {
+        "base": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "io.github.davidpovarsky.regression.HanlinRichUI",
+          "DEFINES_MODULE": "YES"
+        }
+      }
+    },
+    "HanlinInteractionRegression": {
+      "type": "application",
+      "platform": "iOS",
+      "sources": [
+        {
+          "path": "App"
+        }
+      ],
+      "dependencies": [
+        {
+          "target": "HanlinRichUI"
+        },
+        {
+          "target": "HanlinPresentationKit"
+        },
+        {
+          "target": "HanlinChatUIControls"
+        }
+      ],
+      "settings": {
+        "base": {
+          "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
+          "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": [
+            "UIInterfaceOrientationPortrait",
+            "UIInterfaceOrientationPortraitUpsideDown",
+            "UIInterfaceOrientationLandscapeLeft",
+            "UIInterfaceOrientationLandscapeRight"
+          ],
+          "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": [
+            "UIInterfaceOrientationPortrait",
+            "UIInterfaceOrientationLandscapeLeft",
+            "UIInterfaceOrientationLandscapeRight"
+          ],
+          "ASSETCATALOG_COMPILER_APPICON_NAME": "",
+          "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "DEBUG"
+        }
+      }
+    },
+    "OriginalInteractionRegressionTests": {
+      "type": "bundle.ui-testing",
+      "platform": "iOS",
+      "sources": [
+        "UITests"
+      ],
+      "dependencies": [
+        {
+          "target": "HanlinInteractionRegression"
+        }
+      ],
+      "settings": {
+        "base": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "io.github.davidpovarsky.HanlinInteractionRegressionUITests",
+          "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "DEBUG"
+        }
+      }
+    },
+    "HanlinChatUIControls": {
+      "type": "framework",
+      "platform": "iOS",
+      "sources": [
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinInferenceValueControl.swift"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinChatAppearance.swift"
+        },
+        {
+          "path": "$REPO/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinHostSurfaceStyle.swift"
+        }
+      ],
+      "dependencies": [
+        {
+          "target": "HanlinPresentationKit"
+        }
+      ],
+      "settings": {
+        "base": {
+          "PRODUCT_BUNDLE_IDENTIFIER": "io.github.davidpovarsky.regression.HanlinChatUIControls",
+          "DEFINES_MODULE": "YES",
+          "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "DEBUG"
+        }
+      }
+    }
+  },
+  "schemes": {
+    "HanlinInteractionRegression": {
+      "build": {
+        "targets": {
+          "HanlinInteractionRegression": "all"
+        }
+      },
+      "test": {
+        "targets": [
+          "OriginalInteractionRegressionTests"
+        ],
+        "gatherCoverageData": false
+      }
+    }
+  }
+}

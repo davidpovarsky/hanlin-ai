@@ -109,6 +109,30 @@
         "upstream": "https://github.com/BigTsung/SwiftUI-Motion-Library/blob/541f258939b7e0b69c4225174c98b42931150317/Sources/MotionLibrary/Text/MorphingText.swift",
         "originalSHA256": "42069bd441b9226910c348eb8c345f7010fd1e3166a27a4f2f80f5705c75066e",
         "adaptation": " ML-200 manual interaction adapter."
+      },
+      {
+        "sourcePath": "Vendor/MotionLibrary/Sources/MotionLibrary/Card/ParallaxCarousel.swift",
+        "sdkFile": "MotionOriginal/ParallaxCarousel.swift",
+        "sha256": "98fde93af1e52c4f00baf4823722546627afe25e24076c02f9861bb12c7d5020",
+        "upstream": "https://github.com/BigTsung/SwiftUI-Motion-Library/blob/541f258939b7e0b69c4225174c98b42931150317/Sources/MotionLibrary/Card/ParallaxCarousel.swift",
+        "originalSHA256": "9df46ee2eef98e960aafaff3ee135614ae29775be26d85414e8d03bca71833ac",
+        "adaptation": "Reversed physical book/project slots and fixed scroll geometry; original parallax motion."
+      },
+      {
+        "sourcePath": "Vendor/MotionLibrary/Sources/MotionLibrary/Shape/ProgressRing.swift",
+        "sdkFile": "MotionOriginal/ProgressRing.swift",
+        "sha256": "4524b3424a37418af4bf50ec7f834a48cfed75b280b84ef3cc2ce89ebbfaba38",
+        "upstream": "https://github.com/BigTsung/SwiftUI-Motion-Library/blob/541f258939b7e0b69c4225174c98b42931150317/Sources/MotionLibrary/Shape/ProgressRing.swift",
+        "originalSHA256": "4524b3424a37418af4bf50ec7f834a48cfed75b280b84ef3cc2ce89ebbfaba38",
+        "adaptation": ""
+      },
+      {
+        "sourcePath": "Vendor/MotionLibrary/Sources/MotionLibrary/Card/FlipCard.swift",
+        "sdkFile": "MotionOriginal/FlipCard.swift",
+        "sha256": "fd7a4f50f506338fd4d9b2ea7ca42946d5e0ef10f213edda491e8f8891661e1d",
+        "upstream": "https://github.com/BigTsung/SwiftUI-Motion-Library/blob/541f258939b7e0b69c4225174c98b42931150317/Sources/MotionLibrary/Card/FlipCard.swift",
+        "originalSHA256": "fd7a4f50f506338fd4d9b2ea7ca42946d5e0ef10f213edda491e8f8891661e1d",
+        "adaptation": ""
       }
     ]
   },
@@ -936,7 +960,10 @@
           "sourceRecordMatched": true
         }
       ],
-      "openUIStatus": "unmapped"
+      "openUIStatus": "unmapped",
+      "openUIV2Types": [
+        "MotionStudyCard"
+      ]
     },
     {
       "id": "ML-025",
@@ -1863,7 +1890,10 @@
           "sourceRecordMatched": true
         }
       ],
-      "openUIStatus": "unmapped"
+      "openUIStatus": "unmapped",
+      "openUIV2Types": [
+        "MotionParallaxPhotos"
+      ]
     },
     {
       "id": "ML-057",
@@ -8112,7 +8142,12 @@
           "sourceRecordMatched": true
         }
       ],
-      "openUIStatus": "sharedSDKReview"
+      "openUIStatus": "sharedSDKReview",
+      "openUIV2Types": [
+        "MotionParallaxPhotos"
+      ],
+      "openUIV2Variant": "layered",
+      "sharedSDKImplementation": "HanlinDepthPhotoCarousel.swift (extracted original HanlinResponsePhotoCarousel, exact original 65% distance effect)"
     },
     {
       "id": "ML-237",

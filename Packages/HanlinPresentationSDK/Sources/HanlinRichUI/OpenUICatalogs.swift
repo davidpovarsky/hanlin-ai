@@ -10,6 +10,8 @@ public enum OpenUICatalogs {
     /// Explicit versioned native-only profile. Older hosts and stored profiles
     /// retain the exact original React/SwiftUI catalog and admission rules.
     public static let motionProfileReference = PresentationReference("hanlin.motion", version: 1)
+    public static let motionV2ProfileReference = PresentationReference("hanlin.motion", version: 2)
+    public static func motionV2() throws -> ComponentCatalogDescriptor { try catalog("motionV2", prompt: "motion-v2-prompt") }
     public static func motion() throws -> ComponentCatalogDescriptor {
         try catalog("motion", prompt: "motion-prompt")
     }
@@ -24,6 +26,12 @@ public enum OpenUICatalogs {
     }
 
     public static func host(appID: String, research: Bool = false, capabilities: Set<String> = [], motion: Bool = false) throws -> HostPresentationDescriptor {
+        try host(appID: appID, research: research, capabilities: capabilities, motion: motion, motionV2: false)
+    }
+
+    /// Explicit opt-in retains the existing v1 profile and initializer reference.
+    public static func host(appID: String, research: Bool = false, capabilities: Set<String> = [],
+                            motion: Bool = false, motionV2: Bool) throws -> HostPresentationDescriptor {
         let original = try original()
         let torah = try torah()
         let standard = PresentationProfile(id: "hanlin.standard", shellID: "hanlin.standard",
@@ -45,7 +53,14 @@ public enum OpenUICatalogs {
                 shellID: "hanlin.standard", catalogIDs: [descriptor.reference], capabilities: capabilities,
                 renderTargets: [.swiftui]))
         }
-        return .init(appID: appID, defaultProfile: motion ? motionProfileReference : research ? scholar.reference : standard.reference,
+        if motionV2 {
+            let descriptor = try self.motionV2()
+            catalogs.append(descriptor)
+            profiles.append(PresentationProfile(id: motionV2ProfileReference.id, version: motionV2ProfileReference.version,
+                shellID: "hanlin.standard", catalogIDs: [descriptor.reference], capabilities: capabilities,
+                renderTargets: [.swiftui]))
+        }
+        return .init(appID: appID, defaultProfile: motionV2 ? motionV2ProfileReference : motion ? motionProfileReference : research ? scholar.reference : standard.reference,
             availableProfiles: profiles, catalogProviders: catalogs,
             shells: [.init(id: "hanlin.standard", title: "Hanlin"),
                      .init(id: "hanlin.research", title: "Research", usesSourcesSidebar: true)],
@@ -68,6 +83,9 @@ public enum OpenUICatalogs {
         let manifest = try JSONDecoder().decode(CatalogManifest.self, from: data)
         let item: CatalogManifest.Catalog
         switch key {
+        case "motionV2":
+            guard let motion = manifest.motionV2 else { throw CocoaError(.fileNoSuchFile) }
+            item = motion
         case "motion":
             guard let motion = manifest.motion else { throw CocoaError(.fileNoSuchFile) }
             item = motion
@@ -75,11 +93,11 @@ public enum OpenUICatalogs {
         default: item = manifest.original
         }
         let instructions = try String(contentsOf: directory.appending(path: prompt + ".txt"), encoding: .utf8)
-        return .init(reference: .init(item.id, version: item.version), renderTargets: key == "motion" ? [.swiftui] : [.react, .swiftui],
+        return .init(reference: .init(item.id, version: item.version), renderTargets: (key == "motion" || key == "motionV2") ? [.swiftui] : [.react, .swiftui],
                      componentNames: item.components, modelInstructions: instructions)
     }
     private struct CatalogManifest: Decodable {
         struct Catalog: Decodable { let id: String; let version: Int; let components: [String] }
-        let original: Catalog; let torah: Catalog; let motion: Catalog?
+        let original: Catalog; let torah: Catalog; let motion: Catalog?; let motionV2: Catalog?
     }
 }

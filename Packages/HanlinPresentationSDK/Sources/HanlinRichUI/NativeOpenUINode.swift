@@ -14,6 +14,9 @@ struct NativeOpenUINode: View {
     @State private var accordionSelection = AccordionSelection()
     @State private var galleryMount: GalleryMount?
     @State private var selectedGalleryImage: GalleryPreview?
+    @State private var photoInspection: HanlinPhotoInspectionRequest?
+    @State private var chartInspection: String?
+    @Environment(\.hanlinInspectionScope) private var inspectionScope
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// Local state of the original Tabs view, scoped like React's keyed renderer.
@@ -127,11 +130,17 @@ struct NativeOpenUINode: View {
     private var type: String { node["typeName"]?.string ?? "" }
     private var id: String { node["id"]?.string ?? "" }
     private var enabled: Bool { node["enabled"] == .bool(true) }
+    private var chartStateKey: MessageInspectionKey? {
+        guard let inspectionScope, inspectionScope.part.isComplete else { return nil }
+        return .init(part: inspectionScope.part, policy: inspectionScope.policy.bridgeValue, nodeID: id + ":" + type)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
         Group {
-            if HanlinMotionOriginalNode.names.contains(type) {
+            if type == "MotionParallaxPhotos" {
+                parallaxPhotos
+            } else if HanlinMotionOriginalNode.names.contains(type) {
                 HanlinMotionOriginalNode(element: .init(id: id, typeName: type, properties: props, isEnabled: enabled),
                     actions: .init(read: { runtime.value(for: id, fallback: $0) },
                         write: { runtime.field(id, value: $0) }, trigger: { runtime.action(id) }))
@@ -155,7 +164,7 @@ struct NativeOpenUINode: View {
             }
             }
         }
-        .accessibilityIdentifier("openui-native-\(type)-\(text("name", fallback: id))")
+        .modifier(InspectionNodeAccessibility(type:type,id:id,name:text("name",fallback:id)))
         if !text("validationError").isEmpty {
             Text(text("validationError")).font(HanlinTypography.caption).foregroundStyle(.red)
                 .accessibilityLabel(text("validationError"))
@@ -503,7 +512,8 @@ struct NativeOpenUINode: View {
         case "Label": Text(text("text")).font(HanlinTypography.subheadline)
         case "CodeBlock": ScrollView(.horizontal) { Text(text("codeString")).font(HanlinTypography.callout.monospaced()).textSelection(.enabled) }
         case "Separator": Divider()
-        case "Image", "ImageBlock": image(url: text("src"), alt: text("alt"))
+        case "Image", "ImageBlock":
+            inspectablePhoto(url: text("src"), alt: text("alt"))
         case "Tag": Text(text("text")).font(HanlinTypography.caption).padding(.horizontal, 8).padding(.vertical, 4).background(.quaternary, in: Capsule())
         case "TagBlock":
             ScrollView(.horizontal) { HStack { ForEach(Array(array("tags").enumerated()), id: \.offset) { _, tag in
@@ -577,21 +587,33 @@ struct NativeOpenUINode: View {
                     // Retained native controls must belong to this source and
                     // this actual appearance, including an equal-source remount.
                     guard let mount, mount.source == source,
-                          currentMount.wrappedValue == mount, source.policy == .live, source.isReady,
-                          let renderer = source.renderer, let runtime, runtime.isReady,
-                          runtime.rendererGeneration == renderer else { return }
-                    selection.wrappedValue = GalleryPreview(image: loadedImage, alt: alt)
+                          currentMount.wrappedValue == mount, let runtime else { return }
+                    if source.policy == .live {
+                        guard source.isReady, let renderer = source.renderer, runtime.isReady,
+                              runtime.rendererGeneration == renderer else { return }
+                    } else {
+                        guard configuration.bundledPreviewImage?(item.object?["src"]?.string ?? "") != nil else { return }
+                    }
+                    let entries = array("images").enumerated().map { offset, row in
+                        HanlinPhotoInspectionEntry(id: String(offset),
+                            url: row.object?["src"]?.string ?? "", alt: row.object?["alt"]?.string ?? "",
+                            loaded: offset == index ? loadedImage : nil)
+                    }
+                    photoInspection = .init(entries: entries, initialID: String(index))
                 }
                 .frame(width: 220)
-                .disabled(source.policy != .live || !source.isReady || source.renderer == nil || mount?.source != source)
+                .disabled(mount?.source != source ||
+                    (source.policy == .live && (!source.isReady || source.renderer == nil)))
             }
         } }
         .onAppear {
             selection.wrappedValue = nil
+            photoInspection = nil
             currentMount.wrappedValue = GalleryMount(source: source)
         }
         .onChange(of: source) { _, next in
             selection.wrappedValue = nil
+            photoInspection = nil
             if currentMount.wrappedValue != nil {
                 currentMount.wrappedValue = GalleryMount(source: next)
             }
@@ -599,32 +621,10 @@ struct NativeOpenUINode: View {
         .onDisappear {
             currentMount.wrappedValue = nil
             selection.wrappedValue = nil
+            photoInspection = nil
         }
-        .sheet(item: selection) { preview in
-            VStack(spacing: 12) {
-                HStack {
-                    Spacer()
-                    Button {
-                        guard selection.wrappedValue?.id == preview.id else { return }
-                        selection.wrappedValue = nil
-                    } label: {
-                        Label {
-                            Text("Close", bundle: HanlinLocalization.bundle)
-                        } icon: { Image(systemName: "xmark") }
-                        .frame(minWidth: HanlinControlMetrics.minimumHitTarget,
-                               minHeight: HanlinControlMetrics.minimumHitTarget)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("openui-native-gallery-preview-close")
-                }
-                preview.image.resizable().scaledToFit()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .accessibilityLabel(preview.alt.isEmpty
-                        ? Text("Image", bundle: HanlinLocalization.bundle) : Text(verbatim: preview.alt))
-                    .accessibilityIdentifier("openui-native-gallery-preview-image")
-            }
-            .padding()
-            .frame(idealWidth: 720, idealHeight: 560)
+        .sheet(item: $photoInspection) { request in
+            HanlinPhotoInspection(request: request, configuration: configuration) { photoInspection = nil }
         }
     }
 
@@ -636,12 +636,20 @@ struct NativeOpenUINode: View {
 
     @ViewBuilder private var chart: some View {
         if type == "RadarChart" || type == "RadialChart" {
-            NativeOpenUIPolarChart(kind: type == "RadarChart" ? .radar : .radial, properties: props)
+            NativeOpenUIPolarChart(kind: type == "RadarChart" ? .radar : .radial, properties: props, editorialStyle: configuration.editorialStyle)
         } else if let projection = HanlinDataChartProjection(openUITypeName: type, properties: props) {
             HanlinDataChart(kind: projection.kind, points: projection.sourcePoints,
                             title: text("title"), height: number("height", fallback: 220),
-                            isDonut: text("variant") == "donut", editorialStyle: configuration.editorialStyle,
-                            xLabel: text("xLabel"), yLabel: text("yLabel"))
+                            isDonut: text("variant") == "donut",
+                            selection: Binding(get: { chartInspection }, set: { next in
+                                chartInspection = next
+                                if let inspectionScope, let key = chartStateKey {
+                                    inspectionScope.state.setInspectionValue(next, for: key)
+                                }
+                            }), editorialStyle: configuration.editorialStyle, xLabel: text("xLabel"), yLabel: text("yLabel"))
+            .onChange(of: chartStateKey, initial: true) { _, key in
+                chartInspection = key.flatMap { inspectionScope?.state.inspectionValue(for: $0) }
+            }
         }
     }
 
@@ -858,59 +866,168 @@ struct NativeOpenUINode: View {
         return result
     }
 
+    @State private var centeredPhotoID: String?
+    @State private var depthPresentation = HanlinDepthPhotoPresentation()
+    private var parallaxEntries: [HanlinPhotoInspectionEntry] {
+        let items = array("items")
+        guard (1...10).contains(items.count) else { return [] }
+        var seen=Set<String>()
+        return items.compactMap { item in
+            guard let obj=item.object,let id=obj["id"]?.string,!id.isEmpty,id.count<=80,
+                  seen.insert(id).inserted,let src=obj["src"]?.string,src.count<=2048,
+                  let alt=obj["alt"]?.string,alt.count<=160 else { return nil }
+            return .init(id:id,url:src,alt:alt,loaded:configuration.bundledPreviewImage?(src))
+        }
+    }
+    @ViewBuilder private var parallaxPhotos: some View {
+        let entries=parallaxEntries
+        if !entries.isEmpty && entries.count==array("items").count {
+            VStack(spacing:6) {
+                if text("style") == "layered" {
+                    HanlinDepthPhotoCarousel(photos:entries.map{.init(id:$0.id,title:$0.alt)},cardWidth:220,
+                        cardHeight:min(360,max(140,number("height",fallback:220))),presentation:depthPresentation,
+                        animateEntrance:false) { item in
+                        if let entry=entries.first(where:{$0.id==item.id}) {
+                            depthImage(entry,entries:entries)
+                        }
+                    }
+                    .onChange(of:depthPresentation.selectedID) { _, id in centeredPhotoID=id }
+                    .onChange(of:centeredPhotoID) { _, id in if depthPresentation.selectedID != id {depthPresentation.selectedID=id} }
+                } else {
+                    ParallaxCarousel(entries,selection:$centeredPhotoID,cardWidth:0.78,spacing:14,cornerRadius:14,parallax:0.35) { entry in
+                        depthImage(entry,entries:entries)
+                    }.frame(height:min(360,max(140,number("height",fallback:220))))
+                }
+                if let current=entries.first(where:{$0.id==centeredPhotoID}) ?? entries.first {
+                    Text(current.alt).font(HanlinTypography.caption).foregroundStyle(.secondary)
+                    HStack(spacing:10) {
+                        ForEach(entries) { entry in
+                            Button { withAnimation(.snappy) { centeredPhotoID=entry.id } } label: {
+                                Circle().fill(current.id==entry.id ? Color.accentColor : .secondary.opacity(0.4)).frame(width:7,height:7)
+                                    .frame(minWidth:44,minHeight:44).contentShape(Rectangle())
+                            }.buttonStyle(.plain).accessibilityLabel(Text(verbatim:entry.alt))
+                              .accessibilityAddTraits(current.id == entry.id ? .isSelected : [])
+                              .accessibilityIdentifier("hanlin-depth-select-"+entry.id)
+                        }
+                    }
+                }
+            }
+            .accessibilityElement(children: .contain)
+            .sheet(item:$photoInspection) { request in
+                HanlinPhotoInspection(request:request,configuration:configuration){photoInspection=nil}
+            }
+            .onChange(of:entries.map(\.url)) { _,_ in photoInspection=nil }
+        } else { Text("Preview unavailable",bundle:HanlinLocalization.bundle).foregroundStyle(.secondary) }
+    }
+
+    @ViewBuilder private func depthImage(_ entry:HanlinPhotoInspectionEntry,entries:[HanlinPhotoInspectionEntry]) -> some View {
+        if let loaded=entry.loaded {
+            depthButton(loaded,entry:entry,entries:entries)
+        } else if configuration.policy == .live,let url=URL(string:entry.url),
+                  url.scheme?.lowercased()=="https",url.host != nil,url.user == nil,url.password == nil {
+            AsyncImage(url:url) { phase in
+                if let loaded=phase.image { depthButton(loaded,entry:entry,entries:entries) }
+                else if phase.error != nil {Text(entry.alt).foregroundStyle(.secondary)}
+                else {ProgressView()}
+            }
+        } else { Text(entry.alt).foregroundStyle(.secondary) }
+    }
+    private func depthButton(_ loaded:Image,entry:HanlinPhotoInspectionEntry,entries:[HanlinPhotoInspectionEntry])->some View {
+        Button {
+            let pages=entries.map{current in
+                HanlinPhotoInspectionEntry(id:current.id,url:current.url,alt:current.alt,loaded:current.id==entry.id ? loaded:current.loaded)
+            }
+            photoInspection = .init(entries:pages,initialID:entry.id)
+        } label: {
+            loaded.resizable().scaledToFill().contentShape(Rectangle())
+        }.buttonStyle(.plain).accessibilityLabel(Text(verbatim:entry.alt))
+          .accessibilityIdentifier("hanlin-depth-photo-"+entry.id)
+    }
+
+    private struct InspectionNodeAccessibility: ViewModifier {
+        let type: String
+        let id: String
+        let name: String
+        func body(content: Content) -> some View {
+            if type == "Image" || type == "ImageBlock" {
+                content.accessibilityIdentifier("hanlin-editorial-photo")
+            } else if type == "MotionStudyCard" {
+                content.accessibilityIdentifier("hanlin-study-card")
+            } else if type == "MotionParallaxPhotos" {
+                content.accessibilityElement(children: .contain)
+            } else {
+                content.accessibilityIdentifier("openui-native-\(type)-\(name)")
+            }
+        }
+    }
+
+    @ViewBuilder private func inspectablePhoto(url: String, alt: String) -> some View {
+        image(url: url, alt: alt, previewIdentifier: "hanlin-editorial-photo") { loaded in
+            photoInspection = .init(entries: [.init(id: id, url: url, alt: alt, loaded: loaded)], initialID: id)
+        }
+        .sheet(item: $photoInspection) { request in
+            HanlinPhotoInspection(request: request, configuration: configuration) { photoInspection = nil }
+        }
+        .onChange(of: url) { _, _ in photoInspection = nil }
+        .onChange(of: configuration.policy) { _, _ in photoInspection = nil }
+    }
+
     @ViewBuilder private func image(url: String, alt: String,
                                    previewIdentifier: String? = nil,
                                    openPreview: (@MainActor (Image) -> Void)? = nil) -> some View {
         if configuration.policy == .localPreview {
-            // Exact allowlisted local asset, owned by the host. No network/file
-            // acquisition based on model-supplied URLs is enabled here.
             if let local = configuration.bundledPreviewImage?(url) {
-                RoundedRectangle(cornerRadius: 12).fill(.secondary.opacity(0.08))
-                    .aspectRatio(16.0 / 9.0, contentMode: .fit)
-                    .overlay { local.resizable().scaledToFit() }
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(Text(verbatim: alt))
-                    .accessibilityAddTraits(.isImage)
-                    .accessibilityIdentifier("hanlin-editorial-photo")
+                photoThumbnail(local, alt: alt, previewIdentifier: previewIdentifier, openPreview: openPreview)
             } else {
                 Text(alt).foregroundStyle(.secondary).accessibilityLabel(alt)
             }
-        } else if configuration.editorialStyle && openPreview == nil {
-            RoundedRectangle(cornerRadius: 12).fill(.secondary.opacity(0.08))
-                .aspectRatio(16.0 / 9.0, contentMode: .fit)
-                .overlay {
-                    AsyncImage(url: URL(string: url)) { phase in
-                        if let image = phase.image { image.resizable().scaledToFit() }
-                        else if phase.error != nil {
-                            Text(alt).font(HanlinTypography.caption).foregroundStyle(.secondary).padding(8)
-                        } else { ProgressView().accessibilityHidden(true) }
-                    }
-                }
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text(verbatim: alt))
-                .accessibilityAddTraits(.isImage)
-        } else {
-            AsyncImage(url: URL(string: url)) { phase in
-                if let image = phase.image {
-                    if let openPreview, let previewIdentifier {
-                        Button { openPreview(image) } label: {
-                            image.resizable().scaledToFit()
-                                .frame(minWidth: HanlinControlMetrics.minimumHitTarget,
-                                       minHeight: HanlinControlMetrics.minimumHitTarget)
+        } else if let admitted = URL(string: url), admitted.scheme?.lowercased() == "https",
+                  admitted.host != nil, admitted.user == nil, admitted.password == nil {
+            if configuration.editorialStyle {
+                RoundedRectangle(cornerRadius: 12).fill(.secondary.opacity(0.08))
+                    .aspectRatio(16.0 / 9.0, contentMode: .fit)
+                    .overlay {
+                        AsyncImage(url: admitted) { phase in
+                            if let image = phase.image {
+                                photoThumbnail(image, alt: alt, previewIdentifier: previewIdentifier,
+                                    openPreview: openPreview, fixedSlot: false)
+                            } else if phase.error != nil {
+                                Text(alt).font(HanlinTypography.caption).foregroundStyle(.secondary).padding(8)
+                            } else { ProgressView().accessibilityHidden(true) }
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(alt.isEmpty
-                            ? Text("Image", bundle: HanlinLocalization.bundle) : Text(verbatim: alt))
-                        .accessibilityHint(Text("Open full-size image", tableName: "RichMediaUI",
-                                                bundle: HanlinLocalization.bundle))
-                        .accessibilityIdentifier(previewIdentifier)
-                    } else { image.resizable().scaledToFit() }
+                    }
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+            } else {
+                AsyncImage(url: admitted) { phase in
+                    if let image = phase.image {
+                        photoThumbnail(image, alt: alt, previewIdentifier: previewIdentifier,
+                                       openPreview: openPreview, fixedSlot: false)
+                    } else { Text(alt).foregroundStyle(.secondary) }
                 }
-                else { Text(alt).foregroundStyle(.secondary) }
-            }.accessibilityLabel(alt.isEmpty && openPreview != nil
-                ? Text("Image", bundle: HanlinLocalization.bundle) : Text(verbatim: alt))
+            }
+        } else { Text(alt).foregroundStyle(.secondary) }
+    }
+
+    @ViewBuilder private func photoThumbnail(_ image: Image, alt: String,
+        previewIdentifier: String?, openPreview: (@MainActor (Image) -> Void)?,
+        fixedSlot: Bool = true) -> some View {
+        let photo = image.resizable().scaledToFit()
+        let content = Group {
+            if fixedSlot && configuration.editorialStyle {
+                RoundedRectangle(cornerRadius: 12).fill(.secondary.opacity(0.08))
+                    .aspectRatio(16.0 / 9.0, contentMode: .fit)
+                    .overlay { photo }.clipShape(RoundedRectangle(cornerRadius: 12))
+            } else { photo }
+        }
+        if let openPreview, let previewIdentifier {
+            Button { openPreview(image) } label: { content.contentShape(Rectangle()) }
+                .buttonStyle(.plain)
+                .accessibilityLabel(alt.isEmpty ? Text("Image", bundle: HanlinLocalization.bundle) : Text(verbatim: alt))
+                .accessibilityHint(Text("Open full-size image", tableName: "RichMediaUI", bundle: HanlinLocalization.bundle))
+                .accessibilityIdentifier(previewIdentifier)
+        } else {
+            content.accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(verbatim: alt)).accessibilityAddTraits(.isImage)
         }
     }
 }

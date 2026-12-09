@@ -36,6 +36,19 @@ public final class MessageOpenUIStateStore {
     public private(set) var expandedActivityIDs: Set<String>
     public private(set) var activityDisclosure: HanlinActivityDisclosureState?
     public private(set) var revision: UInt64 = 0
+    @ObservationIgnored private var inspectionValues: [MessageInspectionKey: String] = [:]
+    @ObservationIgnored private var inspectionOrder: [MessageInspectionKey] = []
+    package func inspectionValue(for key: MessageInspectionKey) -> String? { inspectionValues[key] }
+    package func setInspectionValue(_ value: String?, for key: MessageInspectionKey) {
+        inspectionOrder.removeAll { $0 == key }
+        if let value {
+            inspectionValues[key] = value
+            inspectionOrder.append(key)
+        } else { inspectionValues.removeValue(forKey: key) }
+        while inspectionOrder.count > 256 {
+            inspectionValues.removeValue(forKey: inspectionOrder.removeFirst())
+        }
+    }
     @ObservationIgnored public var onChange: (@MainActor (MessagePresentationSnapshot) -> Void)?
 
     /// Ephemeral, allowlisted rendered text only. No tool state or wire source
@@ -130,6 +143,15 @@ public final class MessageOpenUIStateStore {
         changed()
     }
     private func changed() { revision &+= 1; onChange?(snapshot) }
+}
+
+package struct MessageInspectionKey: Hashable, Sendable {
+    package let part: MessageRichPart
+    package let policy: String
+    package let nodeID: String
+    package init(part: MessageRichPart, policy: String, nodeID: String) {
+        self.part = part; self.policy = policy; self.nodeID = nodeID
+    }
 }
 
 public struct MessageRichPart: Codable, Hashable, Sendable, Identifiable {
