@@ -1,0 +1,24 @@
+{
+  "schema": "ROOT_ACK_FAST_FORWARD_INTEGRATION_1",
+  "atUTC": "2026-12-09T14:39:46.261809+00:00",
+  "owner": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3",
+  "branch": "hanlin/finite-openui-integration-20261209-3be487f3",
+  "before": "5f83c6f1cc77d8d36cfe27f1d24f7572b1d5c009",
+  "head": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+  "tree": "9be472304216216ea7adf07b105f9333279419bf",
+  "operation": "normal git merge --ff-only",
+  "sourceReviewSHA256": "43ab21ad0e95589154d5fcb29be769438d77cf9969bb22ec5077a8abc677b4fc",
+  "commitJoinSHA256": "a7c0bb4188e6c7d4fa70d3172d11519d190017b965f79416c80ef0fee25796a7",
+  "all11ProductFilesPhysicallyExact": true,
+  "additionalSparsePathsMaterialized": [
+    "Scripts/NativeScript/Tests/miniapps-sharing.test.mjs"
+  ],
+  "statusClean": true,
+  "WCIHeadAndStatusUnchanged": true,
+  "WCIStatusPorcelainZSHA256": "52829d46a323ea33e736d5039c115cbedae0dd359a5b400710e27d3062aabf94",
+  "preMergeDiagnostic": "38ccf64914178a5da246d8cfb6a9f30467e31f2af47d3f68a4f5400532f688e3: original snapshot used -z; initial comparison used newline. Same13 WCI statuses, no source change; corrected only snapshot encoding.",
+  "publicPush": false,
+  "nativeAcceptance": false,
+  "inventoryRegeneration": "NEXT finite plus ACK cut; OpenUI independently held"
+}

@@ -1,0 +1,28 @@
+{
+  "owner": "/root",
+  "atUTC": "2026-12-09T14:01:43.410298+00:00",
+  "status": "ACCEPTED_SOURCE_AND_RECORDED_PORTABLE_EVIDENCE_FOR_ISOLATED_INTEGRATION",
+  "commit": "5f83c6f1cc77d8d36cfe27f1d24f7572b1d5c009",
+  "tree": "80091063cf4e95e614a4b9eb71fbccb31608552a",
+  "base": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "peerReviewSHA256": "a22121257603b8ba9d92ac67745e8b255803ada377a58154861b79647944bec1",
+  "peerJoinSHA256": "299ac83d8e125a77c438780733764d77e3040a0a2d770d42b1e73cb9feba82ba",
+  "exactCommittedPaths": 136,
+  "productPaths": 11,
+  "evidencePaths": 125,
+  "allCommittedBlobsIndependentlyJoined": true,
+  "sourceReview": "Root read authored7-linechange,53-line testaddition and handler/native contract; full independentpeerreview read",
+  "actualPortableEvidence": {
+    "baselineSHA256": "7f18b49cce79778e113c90f74b868d958da63a8f06a79f5773945139414eae57",
+    "candidateSHA256": "3549df23ed7cf38a72b0618921afae84b2a80244680f88fcc2c69255b22d704b",
+    "passedOutcomes": 19,
+    "topLevelMethods": 13,
+    "nestedVariants": 6,
+    "failures": 0,
+    "replayedByRoot": false
+  },
+  "preciseCompilerDisclosure": "All130 compiler bodies equal;22 metadata mismatches include typescript.js0664/nlink23. Originalhashcontractpreserved,historicalmetadata notpromoted.",
+  "nativeAcceptance": false,
+  "publicPush": false,
+  "WCIChanged": false
+}

@@ -1,0 +1,41 @@
+{
+  "atUTC": "2026-12-09T14:50:52.622648+00:00",
+  "head": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+  "freeBytes": 6701068288,
+  "memAvailableBytes": 7542312960,
+  "originalPreSHA256": "6edec1780994789c627d63b4066a163449ab0faa3c6f63f3fbc73346984cf331",
+  "dependencyMaterializationSHA256": "e7472190032e04a2870456790d48c3c35e660868a890301807b57d2968048f44",
+  "commands": [
+    [
+      "reachability-write",
+      [
+        "python3",
+        "Scripts/Audit/audit_miniapp_reachability.py"
+      ]
+    ],
+    [
+      "source-inventory-check",
+      [
+        "/opt/nodejs/bin/node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--check"
+      ]
+    ],
+    [
+      "reachability-check",
+      [
+        "python3",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ]
+    ]
+  ],
+  "childSeconds": 60,
+  "termDrainSeconds": 5,
+  "killWaitSeconds": 2,
+  "successfulSourceWriteNotReplayed": true,
+  "same104InputsExact": true,
+  "sameResourceCommit": "msg-95bff772b2bf4a63aa414b88f1072c37"
+}
