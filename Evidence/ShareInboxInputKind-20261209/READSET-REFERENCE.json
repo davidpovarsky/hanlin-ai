@@ -1,0 +1,41 @@
+{
+  "schema": "EXACT_READSET_REFERENCE_01",
+  "durableRoot": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-runtime-audit-after-4b59-source01",
+  "manifestSHA256": "38bc0f5c3d86b694d1a3cc434d512b00eb4247c21efa5999494f2e290d23eda0",
+  "selectedFilesCopiedByteExact": [
+    {
+      "path": "SOURCE-SCOPE.json",
+      "bytes": 8175,
+      "sha256": "fa0e817a8d8d8f20d5f64426c89fc230aab5ebc5b9f913ec6a12b184016549fb"
+    },
+    {
+      "path": "SOURCE-IDENTITY.json",
+      "bytes": 2359,
+      "sha256": "7780eb25838c7b9e47b098e38a0383e421a2e1f5344e6290146fcb6f71ca9a82"
+    },
+    {
+      "path": "ADDITIONAL-SOURCE-IDENTITY.json",
+      "bytes": 1029,
+      "sha256": "73ff2799eea4c48b7c93e2931f9e37f156dabc48248d4fb70e261373fd028ae3"
+    },
+    {
+      "path": "SOURCE-SEARCHES.json",
+      "bytes": 11583,
+      "sha256": "1dde53c92b0c27ab57de5c2991d5537b02dab794fdce70f1231eaf93b5a475b9"
+    },
+    {
+      "path": "TASK-READBACK.json",
+      "bytes": 31919,
+      "sha256": "4204486b065898e7f6ac2ee0db83fcdf09338ecac2c7f133255df26fafa76c5b"
+    },
+    {
+      "path": "IMPLEMENTATION-BASE-CHECK.json",
+      "bytes": 721,
+      "sha256": "6eb6517996e40c470b950ae657f698a072ebea857dcd1dbf86c32ec5a5aa8129"
+    }
+  ],
+  "fullReadsetNotDuplicated": true,
+  "originalSourceFiles": "Git commit d691168f and retained full original sources at durableRoot/original; the two edited files are also retained under this cut/original.",
+  "foreignInboxNotInPublication": true,
+  "rootApproval": "Exact three-flag scope approved before product edits; Swift/Darwin NOT_RUN."
+}

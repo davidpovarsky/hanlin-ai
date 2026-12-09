@@ -1,0 +1,36 @@
+{
+  "base": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "prior": "91dc8495093660b9afbd4d24ff77013816cb5a16",
+  "priorIsAncestor": true,
+  "rows": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+      "baseSHA256": "4ec72603c1e300e4551faf24073e3c62807b16877b2070c29712397ea141e3f4",
+      "baseBlob": "c48ae4553f5f17edab1e5a9f506b4975b3f1d2a5",
+      "priorBytesEqual": true,
+      "candidateSHA256": "891e945e192b1e1e369c0eac1de9c4ad8794c8fa5c39b6b99c193470e8efb7d6",
+      "currentFrozenBytesEqual": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+      "baseSHA256": "0ba62c7fbbbe6c72ae60c9bd4d5bf0ed5832a75b083d1a714042195743886ac9",
+      "baseBlob": "487b7659224377d1016b96cb5f3c1affc92d5b54",
+      "priorBytesEqual": true,
+      "candidateSHA256": "40b17975d3e0269eb9897a04fa457e64d6d0683ae8752cca89006122b22414a3",
+      "currentFrozenBytesEqual": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+      "baseSHA256": "14e5867688e86df3136973613ad1243c3899dfbb016b52adb48fe5290faa2d66",
+      "baseBlob": "f92037362cbc5cb299f0242eea299c6375e62c4e",
+      "priorBytesEqual": true,
+      "candidateSHA256": "7fe3f94360e0eaca3bd5e0a0b54e7cf242fcf3f748d02d0d79d9e3336aea32c8",
+      "currentFrozenBytesEqual": true
+    }
+  ],
+  "completeProductPatchEqualsActualGitDiff": true,
+  "patchSHA256": "ec6a61b53829b755f3fc4855cd7d370b3dbb98e5dc9da3e2ef4cbfa5ed962c9b",
+  "noSourceMutation": true,
+  "testExecution": false,
+  "nativeExecution": false
+}

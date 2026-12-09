@@ -1,0 +1,90 @@
+{
+  "schema": "INDEPENDENT_SHARE_INBOX_ORIGINAL_CONTEXTS_01",
+  "base": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "readUTC": "2026-12-09T01:38:45.424768+00:00",
+  "sources": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleResourceAccess.swift",
+      "bytes": 13331,
+      "sha256": "ee995fb6264f6a021a51c51ff35c68f71754e72acae334f2ac4c2f34e71941a5",
+      "readRanges": [
+        {
+          "startLine": 24,
+          "endLine": 31,
+          "text": "/// Shared coordinated read primitive, not another file service or grant store.\n/// File snapshots stay on disk so PDF/ImageIO can parse large inputs lazily.\nenum HanlinAppleResourceAccess {\n    /// File-only Apple analyzers reuse the same authorized snapshot. Values\n    /// become a call-owned temporary file; original URLs retain coordinated IO.\n    static func fileSnapshot(_ input: HanlinAppleResourceInput,\n                             maximumByteCount: Int? = nil,\n                             checkCancellation: () throws -> Void = {}) throws -> HanlinAppleResourceSnapshot {"
+        },
+        {
+          "startLine": 120,
+          "endLine": 169,
+          "text": "    #if canImport(Darwin)\n    /// Hard-bounded copying stays inside the original file coordinator. The\n    /// opened source descriptor, not cached URL metadata, controls admission.\n    private static func copyBoundedFile(_ source: URL, to destination: URL,\n        maximumByteCount: Int, checkCancellation: () throws -> Void) throws {\n        let sourceFD = source.withUnsafeFileSystemRepresentation { path -> Int32 in\n            guard let path else { errno = EINVAL; return -1 }\n            return open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK)\n        }\n        guard sourceFD >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }\n        let reader = FileHandle(fileDescriptor: sourceFD, closeOnDealloc: true)\n        defer { try? reader.close() }\n        var attributes = stat()\n        guard fstat(sourceFD, &attributes) == 0 else {\n            throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)\n        }\n        guard (attributes.st_mode & S_IFMT) == S_IFREG, attributes.st_size >= 0 else {\n            throw HanlinAppleDeviceServiceError.invalidRequest(\"apple_resource_requires_regular_file\")\n        }\n        guard attributes.st_size <= Int64(maximumByteCount) else {\n            throw HanlinAppleDeviceServiceError.invalidRequest(\"apple_resource_byte_limit_exceeded\")\n        }\n\n        let destinationFD = destination.withUnsafeFileSystemRepresentation { path -> Int32 in\n            guard let path else { errno = EINVAL; return -1 }\n            return open(path, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, mode_t(S_IRUSR | S_IWUSR))\n        }\n        guard destinationFD >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }\n        let writer = FileHandle(fileDescriptor: destinationFD, closeOnDealloc: true)\n        var completed = false\n        defer {\n            try? writer.close()\n            if !completed { try? FileManager.default.removeItem(at: destination) }\n        }\n        var copied = 0\n        while true {\n            try checkCancellation()\n            let remaining = maximumByteCount - copied\n            // Read one lookahead byte at the limit to detect an uncoordinated\n            // growing source. Never write that byte or allocate above 64 KiB.\n            let readCount = remaining < 65_536 ? remaining + 1 : 65_536\n            let chunk = try reader.read(upToCount: readCount) ?? Data()\n            if chunk.isEmpty { break }\n            guard chunk.count <= remaining else {\n                throw HanlinAppleDeviceServiceError.invalidRequest(\"apple_resource_byte_limit_exceeded\")\n            }\n            try writer.write(contentsOf: chunk)\n            copied += chunk.count\n        }\n        try checkCancellation()"
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "bytes": 18267,
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c",
+      "readRanges": [
+        {
+          "startLine": 1,
+          "endLine": 7,
+          "text": "import Foundation\nimport HanlinPlatformContracts\n#if canImport(Darwin)\nimport Darwin\n#endif\n\nextension HanlinScriptExtensionStore {"
+        },
+        {
+          "startLine": 256,
+          "endLine": 296,
+          "text": "    private func readCommand(_ id: UUID) throws -> HanlinInvocationRecord? {\n        let completed = receiptURL(id)\n        try rejectSymlinks(to: completed, phase: .actionPerform)\n        if FileManager.default.fileExists(atPath: completed.path(percentEncoded: false)) { return try readCommandURL(completed) }\n        let url = commandURL(id)\n        try rejectSymlinks(to: url, phase: .actionPerform)\n        guard FileManager.default.fileExists(atPath: url.path(percentEncoded: false)) else { return nil }\n        return try readCommandURL(url)\n    }\n\n    private func readCommandURL(_ url: URL) throws -> HanlinInvocationRecord {\n        guard let id = UUID(uuidString: url.deletingPathExtension().lastPathComponent) else { throw HanlinInvocationQueueError.invalidEnvelope }\n        try rejectSymlinks(to: url, phase: .actionPerform)\n#if canImport(Darwin)\n        let fd = Darwin.open(url.path(percentEncoded: false), O_RDONLY | O_NOFOLLOW | O_NONBLOCK)\n        guard fd >= 0 else { throw HanlinScriptExtensionStoreError.invalidArtifactReference }\n        let handle = FileHandle(fileDescriptor: fd, closeOnDealloc: true)\n        defer { try? handle.close() }\n        var info = stat()\n        guard fstat(fd, &info) == 0, info.st_mode & S_IFMT == S_IFREG, info.st_nlink == 1 else {\n            throw HanlinInvocationQueueError.invalidEnvelope\n        }\n        let data = try handle.readToEnd() ?? Data()\n#else\n        throw HanlinScriptExtensionStoreError.appGroupUnavailable\n#endif\n#if canImport(Darwin)\n        let record = try Self.decoded(HanlinInvocationRecord.self, from: data)\n        guard record.id == id, record.deliverySchemaVersion == nil || record.deliverySchemaVersion == 1,\n              record.deliverySchemaVersion == nil || record.receipt != nil,\n              record.receipt == nil || record.receipt?.invocationID == id else { throw HanlinInvocationQueueError.invalidEnvelope }\n        if let receipt = record.receipt {\n            guard (0...16).contains(receipt.attempt), receipt.updatedAt.timeIntervalSince1970.isFinite,\n                  receipt.status != .succeeded || receipt.failure == nil,\n                  receipt.status != .running || (receipt.leaseID != nil && receipt.leaseExpiresAt != nil),\n                  !receipt.status.isTerminal || (receipt.leaseID == nil && receipt.leaseExpiresAt == nil) else {\n                throw HanlinInvocationQueueError.invalidEnvelope\n            }\n        }\n        try validateCommand(record.command)\n        return record"
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift",
+      "bytes": 10095,
+      "sha256": "559397402995fd72c3d5eb862c3150328d738add7b6d6c96c919a63a0c2123e4",
+      "readRanges": [
+        {
+          "startLine": 45,
+          "endLine": 66,
+          "text": "    /// Waits for the same owned snapshot while making cancellation independent\n    /// of whether the item provider invokes its completion after Progress.cancel().\n    @MainActor\n    public static func load(_ provider: NSItemProvider, store: HanlinShareInboxStore,\n                            batchID: UUID, ordinal: Int) async throws -> HanlinShareItem {\n        let pending = HanlinShareItemLoadContinuation()\n        let item = try await withTaskCancellationHandler {\n            try Task.checkCancellation()\n            return try await withCheckedThrowingContinuation { continuation in\n                guard pending.begin(continuation) else { return }\n                let progress = load(\n                    provider, store: store, batchID: batchID, ordinal: ordinal,\n                    checkingCancellation: { try pending.checkCancellation() }\n                ) { pending.complete($0) }\n                pending.install(progress)\n            }\n        } onCancel: {\n            pending.cancel()\n        }\n        try Task.checkCancellation()\n        return item\n    }"
+        },
+        {
+          "startLine": 68,
+          "endLine": 81,
+          "text": "    /// Completion receives an owned snapshot, never an NSItemProvider URL.\n    /// The copy must finish before the provider callback returns.\n    @discardableResult\n    public static func load(_ provider: NSItemProvider, store: HanlinShareInboxStore,\n                            batchID: UUID, ordinal: Int,\n                            completion: @escaping @Sendable (HanlinShareItem) -> Void) -> Progress? {\n        load(provider, store: store, batchID: batchID, ordinal: ordinal,\n             checkingCancellation: {}, completion: completion)\n    }\n\n    private static func load(_ provider: NSItemProvider, store: HanlinShareInboxStore,\n                             batchID: UUID, ordinal: Int,\n                             checkingCancellation: @escaping @Sendable () throws -> Void,\n                             completion: @escaping @Sendable (HanlinShareItem) -> Void) -> Progress? {"
+        },
+        {
+          "startLine": 139,
+          "endLine": 151,
+          "text": "    private static func copy(_ url: URL, store: HanlinShareInboxStore, batchID: UUID,\n                             ordinal: Int, type: String, name: String?,\n                             checkingCancellation: @Sendable () throws -> Void,\n                             completion: @Sendable (HanlinShareItem) -> Void) {\n        do {\n            completion(try store.copyFile(\n                url, batchID: batchID, ordinal: ordinal, typeIdentifier: type,\n                suggestedName: name, checkingCancellation: checkingCancellation\n            ))\n        } catch {\n            completion(.rejected(ordinal: ordinal, typeIdentifier: type, failure: .copyFailed))\n        }\n    }"
+        },
+        {
+          "startLine": 155,
+          "endLine": 211,
+          "text": "/// NSItemProvider may finish synchronously, after cancellation, or more than\n/// once. The lock protects only ownership; resume/cancel never call out under it.\nfinal class HanlinShareItemLoadContinuation: @unchecked Sendable {\n    private let lock = NSLock()\n    private var continuation: CheckedContinuation<HanlinShareItem, Error>?\n    private var outcome: Result<HanlinShareItem, Error>?\n    private var progress: Progress?\n    private var wasCancelled = false\n\n    func begin(_ continuation: CheckedContinuation<HanlinShareItem, Error>) -> Bool {\n        let terminal = lock.withLock { () -> Result<HanlinShareItem, Error>? in\n            if let outcome { return outcome }\n            self.continuation = continuation\n            return nil\n        }\n        if let terminal {\n            continuation.resume(with: terminal)\n            return false\n        }\n        return true\n    }\n\n    func install(_ progress: Progress?) {\n        let cancel = lock.withLock {\n            if outcome == nil { self.progress = progress }\n            return wasCancelled\n        }\n        if cancel { progress?.cancel() }\n    }\n\n    func complete(_ item: HanlinShareItem) {\n        resolve(.success(item), cancelled: false)\n    }\n\n    func cancel() {\n        resolve(.failure(CancellationError()), cancelled: true)\n    }\n\n    /// Provider callbacks may already be copying when their awaiting task ends.\n    func checkCancellation() throws {\n        if lock.withLock({ wasCancelled }) { throw CancellationError() }\n    }\n\n    private func resolve(_ result: Result<HanlinShareItem, Error>, cancelled: Bool) {\n        let owned = lock.withLock { () -> (CheckedContinuation<HanlinShareItem, Error>?, Progress?) in\n            guard outcome == nil else { return (nil, nil) }\n            outcome = result\n            wasCancelled = cancelled\n            let owned = (continuation, cancelled ? progress : nil)\n            continuation = nil\n            progress = nil\n            return owned\n        }\n        owned.1?.cancel()\n        owned.0?.resume(with: result)\n    }\n}"
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "readRanges": [
+        {
+          "startLine": 136,
+          "endLine": 147,
+          "text": "        .target(\n            name: \"HanlinScriptStore\",\n            dependencies: [\n                \"HanlinPlatformContracts\",\n                \"HanlinScriptContracts\",\n                \"HanlinMiniAppCore\"\n            ]\n        ),\n        .testTarget(\n            name: \"HanlinScriptStoreTests\",\n            dependencies: [\"HanlinScriptStore\", \"HanlinMiniAppCore\"]\n        ),"
+        },
+        {
+          "startLine": 192,
+          "endLine": 202,
+          "text": "        .target(\n            name: \"HanlinScriptDeviceServices\",\n            dependencies: [\n                \"HanlinPlatformContracts\",\n                \"HanlinScriptServices\"\n            ],\n            exclude: [\"README.md\"]\n        ),\n        .testTarget(\n            name: \"HanlinScriptDeviceServicesTests\",\n            dependencies: [\"HanlinScriptDeviceServices\"]"
+        },
+        {
+          "startLine": 251,
+          "endLine": 263,
+          "text": "        .target(\n            name: \"HanlinScriptExtensions\",\n            dependencies: [\n                \"HanlinScriptWidgetOriginal\",\n                \"HanlinExtensionContracts\",\n                .product(name: \"SwiftyJSON\", package: \"SwiftyJSON\"),\n                \"HanlinPlatformContracts\",\n                \"HanlinScriptContracts\",\n                \"HanlinScriptStore\",\n                \"HanlinScriptUI\",\n                \"HanlinChatCore\"\n            ],\n            exclude: [\"ScriptWidget/Original/MIT-previous.txt\", \"ScriptWidget/Original/LICENSE.txt\", \"ScriptWidget/Original/NOTICE.txt\", \"ScriptWidget/Original/Component/Attributes/Animation/ClockHandKit-LICENSE.txt\"],"
+        }
+      ]
+    }
+  ]
+}

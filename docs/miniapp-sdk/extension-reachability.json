@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+  "sourceCommit": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
-  "uncommittedSourcePaths": [],
+  "uncommittedSourcePaths": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift"
+  ],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
   "sdkAuthority": "source-inventory.json",
   "sdkSources": [
@@ -681,7 +683,7 @@
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
       "line": 45,
       "anchor": "public struct HanlinShareInboxStore",
-      "sha256": "36b6a5d9217f3dad964afaf8c83c8fdd03fd0773789f2e8e91e8c99baf941c2d"
+      "sha256": "014323f8ca30d56d27646fa9300534ef2127792bab1608d14043d9d111880176"
     },
     "shareProviderCopy": {
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift",
@@ -705,7 +707,7 @@
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
       "line": 146,
       "anchor": "public func scan() throws",
-      "sha256": "36b6a5d9217f3dad964afaf8c83c8fdd03fd0773789f2e8e91e8c99baf941c2d"
+      "sha256": "014323f8ca30d56d27646fa9300534ef2127792bab1608d14043d9d111880176"
     },
     "agentShareLifecycle": {
       "file": "AI_HLY/Downstream/SDK/HanlinApplicationLifecycle.swift",

@@ -1,0 +1,11 @@
+{
+  "classification": "AUTHORING_METADATA_QUERY_FAILED_BEFORE_WRITES",
+  "stage": "Initial branch-absence query expected exit 1 from non-quiet git show-ref; Git returned 128 for the absent ref. Changed only the query to --verify --quiet, then checked absent worktree/evidence/ref and created the isolated worktree. No product/test/native execution occurred in the failed query.",
+  "raw": {
+    "ok": false,
+    "returncode": 1,
+    "duration": 0.24,
+    "hub_request_id": "hreq_0fa6c3d871334d25",
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cb6ff62e6aad45bca735fb4916270bf5/script.py\", line 9, in <module>\n    p=subprocess.run([\"git\",\"--git-dir\",g,\"show-ref\",\"--verify\",\"refs/heads/\"+branch],capture_output=True,text=True,timeout=5);assert p.returncode==1,p.stdout+p.stderr\n                                                                                                                                      ^^^^^^^^^^^^^^^\nAssertionError: fatal: 'refs/heads/hanlin/share-inbox-input-kind-20261209-3be487f3' - not a valid ref"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1e26b11e189e4d7f823fe5c0c8950f68/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1e26b11e189e4d7f823fe5c0c8950f68/script.py\", line 24, in <module>\n    b=(target/p).read_bytes();assert hashlib.sha256(b).hexdigest()==h,p\n      ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1021, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/worktrees/hanlin-profile-selection-consistency-3be487f3/Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift'",
+  "duration": 1.04,
+  "returncode": 1,
+  "hub_request_id": "hreq_3ac7d13b997c415d"
+}

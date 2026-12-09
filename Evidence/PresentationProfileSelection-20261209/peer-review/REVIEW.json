@@ -1,0 +1,116 @@
+{
+  "schema": "INDEPENDENT_PRESENTATION_PROFILE_SELECTION_REVIEW_01",
+  "reviewer": "/root/miniapps_share",
+  "author": "/root/presentation_sdk",
+  "status": "NO_BLOCKING_SOURCE_FINDING_IN_SCOPED_THREE_FILE_DELTA",
+  "candidateRoot": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-profile-selection-source01",
+  "candidateManifestSHA256": "2791d5fb20bdbda7f76a4053bb3bf810a71fea02bf04e663b236633a88b2560f",
+  "patchSHA256": "ec6a61b53829b755f3fc4855cd7d370b3dbb98e5dc9da3e2ef4cbfa5ed962c9b",
+  "baseCommit": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "priorReadCommit": "91dc8495093660b9afbd4d24ff77013816cb5a16",
+  "originalGitProvenance": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+      "baseSHA256": "4ec72603c1e300e4551faf24073e3c62807b16877b2070c29712397ea141e3f4",
+      "baseBlob": "c48ae4553f5f17edab1e5a9f506b4975b3f1d2a5",
+      "priorBytesEqual": true,
+      "candidateSHA256": "891e945e192b1e1e369c0eac1de9c4ad8794c8fa5c39b6b99c193470e8efb7d6",
+      "currentFrozenBytesEqual": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+      "baseSHA256": "0ba62c7fbbbe6c72ae60c9bd4d5bf0ed5832a75b083d1a714042195743886ac9",
+      "baseBlob": "487b7659224377d1016b96cb5f3c1affc92d5b54",
+      "priorBytesEqual": true,
+      "candidateSHA256": "40b17975d3e0269eb9897a04fa457e64d6d0683ae8752cca89006122b22414a3",
+      "currentFrozenBytesEqual": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+      "baseSHA256": "14e5867688e86df3136973613ad1243c3899dfbb016b52adb48fe5290faa2d66",
+      "baseBlob": "f92037362cbc5cb299f0242eea299c6375e62c4e",
+      "priorBytesEqual": true,
+      "candidateSHA256": "7fe3f94360e0eaca3bd5e0a0b54e7cf242fcf3f748d02d0d79d9e3336aea32c8",
+      "currentFrozenBytesEqual": true
+    }
+  ],
+  "independentChecks": {
+    "manifestRows": 19,
+    "payloadBytes": 136350,
+    "completeFileSet": true,
+    "allRegularFilesMode0644": true,
+    "threeForwardReverseOperationsExact": true,
+    "completePatchMatchesActualGitDiff": true,
+    "oldOriginalBytesPreserved": true,
+    "sourceSuffixFromShellRegistryToEndExact": true,
+    "proof": "INDEPENDENT-CHECKS.json",
+    "proofSHA256": "21c3f4584d1e6ed670e6307fcc2a73aedcf228de380e908e8db332b6a80ad4af"
+  },
+  "sourceReasoning": [
+    {
+      "boundary": "Selected reference only",
+      "finding": "The new predicate requires equality with the already-selected PresentationReference and inequality with its first matching PresentationProfile. Other id/version references cannot trigger this new rejection. The original profileUnavailable guard remains before it."
+    },
+    {
+      "boundary": "Existing equality and error",
+      "finding": "PresentationProfile and PresentationReference retain synthesized Hashable/Equatable over their original stored values. The new code reuses duplicateRegistration(reference.key), which existing catalog and shell registries already use for differing definitions. No new type, registry, parser or error contract."
+    },
+    {
+      "boundary": "Precedence and conversation identity",
+      "finding": "The complete original conversation mismatch and assignment > matching-content binding > default selection prefix is unchanged. The selected-reference check occurs only after that prefix chooses a reference. Conflicting content bindings retain their original earlier error; explicit assignment retains its bypass of content defaults."
+    },
+    {
+      "boundary": "Identical duplicates and versions",
+      "finding": "Equal definitions never satisfy != profile. Another version has a different PresentationReference, so both version-specific selections remain independent. Matching definitions cannot be silently reordered into a different resolved value after this check."
+    },
+    {
+      "boundary": "Original downstream admission",
+      "finding": "ShellRegistry, ComponentCatalogRegistry, catalog mapping, capability intersection and render-target intersection through the returned resolved value are byte-identical. Existing host initializers, Codable behavior and stored historical snapshots are unchanged."
+    }
+  ],
+  "tests": {
+    "oldMethods": 22,
+    "oldAuthoredCases": 30,
+    "newMethods": 6,
+    "newAuthoredCases": 8,
+    "finalTwoFileMethods": 28,
+    "finalTwoFileAuthoredCases": 38,
+    "newIDs": [
+      "conflictingSelectedProfileDefinitionsFailInEitherOrder",
+      "identicalSelectedProfileDefinitionsPreserveResolvedSnapshot",
+      "distinctProfileVersionsRemainIndependentlySelectable",
+      "conflictsForUnselectedProfilesLeaveSelectedSnapshotUnchanged",
+      "selectedProfileConflictsRespectContentAndExplicitPrecedence",
+      "identicalProfileDefinitionsPreserveContentAndExplicitSelection"
+    ],
+    "meaningfulOracles": "Both profile-list orders are authored; the differing profile is independently a valid single-profile control; direct and Codable input are checked; exact duplicateRegistration key is asserted; identical and unselected-conflict controls compare the whole resolved value. Explicit and content selection plus version/capability preservation are covered in the existing original harness.",
+    "countBoundary": "Two bool-parameterized methods each add two cases; four other methods add one each. Inner loops over direct/decoded hosts or individual controls are not counted as independent executed cases. These are authored two-file counts, not whole-target totals.",
+    "originalAssertions": "PresentationScope is an exact old-file prefix; HostSurface's single new span/helper removes to the whole original file. All old assertions preserved.",
+    "baseline": "NOT_RUN",
+    "candidate": "NOT_RUN",
+    "reviewerExecutedSwiftOrTests": false
+  },
+  "evidenceScope": {
+    "readFull": [
+      "Candidate production source",
+      "Both complete candidate test files, including every original method",
+      "Full product delta and exact reversal data",
+      "SCOPE/IMPACT/SOURCE-CHECKS/README",
+      "Original setup failure/reconciliation and ownership record"
+    ],
+    "notes": [
+      "The author records original Swift baseline/candidate NOT_RUN; product diffcheck0 is source formatting evidence only.",
+      "The initial empty-index worktree setup failure remains historical authoring evidence and is not a product/native failure.",
+      "The frozen README/SCOPE name the earlier requested Source reviewer. Root subsequently reassigned this independent review to /root/miniapps_share; those candidate files were not altered."
+    ]
+  },
+  "limitations": [
+    "No Swift compilation, test invocation, alternative runtime harness, Mac read or device operation was performed.",
+    "The public-input ambiguity is a source finding; no existing built-in producer incident or security bypass is claimed.",
+    "Native19/11/59, A2UI generation and other original system acceptance gates remain separate and open.",
+    "This review covers the exact frozen three-file delta and its source evidence, not blanket approval of all profile producers or the entire test target."
+  ],
+  "candidateMutations": 0,
+  "macCalls": 0,
+  "blockingFindings": []
+}
