@@ -1,0 +1,111 @@
+{
+  "atUTC": "2026-12-09T02:32:15.499266+00:00",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-tabs-metadata-3be487f3",
+  "base": "ca1db73d3f93da56edf1f110700d39958755c902",
+  "paths": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "baseGitTuple": "100644 blob 35378a3d0e8a84b0953a6a1a5756b1cc13379c48\tPackages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "originalSHA256": "448986a60cddc80a668ee25bd38094ba752dbea847fb53c2dd8c0843d50237b3",
+      "currentSHA256": "a0fb2767562a41791a7583730b40abcaf99b3a39644fcabe5a7db7c153e5ce07",
+      "currentBytes": 18912,
+      "physicalMode": "0o664"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "baseGitTuple": "100644 blob 31acc0ba2e37606a8e83b1697a5364f805e993c5\tPackages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "originalSHA256": "9b00d6349889c3d7dbf1d6e9bb1ad898798b5a136dddd90286997148cbf48b7a",
+      "currentSHA256": "e472b42c673565dea2b42e6ae97604100e1cd92624f8880eeb1b8b6fa8fb01ab",
+      "currentBytes": 15237,
+      "physicalMode": "0o664"
+    }
+  ],
+  "fullLiveDiffMatchesFrozen": true,
+  "patchSHA256": "c9a6784684072035d40aa1a7451e1c298408f96e24419506cfdef7147c231080",
+  "trackedChangedPaths": [
+    "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+    "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdoutBytes": 41,
+      "stdoutSHA256": "2b7cc3f3aa70b31eee78f97ebe3eef8df4f10e510a58748a1449a97b98203428",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "diff",
+        "--name-only"
+      ],
+      "exit": 0,
+      "stdoutBytes": 172,
+      "stdoutSHA256": "5dbe5686102b5147211792938a9b37f1c1c8cf55540bd0880772cdbeea8ee6c8",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "show",
+        "ca1db73d3f93da56edf1f110700d39958755c902:Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift"
+      ],
+      "exit": 0,
+      "stdoutBytes": 18172,
+      "stdoutSHA256": "448986a60cddc80a668ee25bd38094ba752dbea847fb53c2dd8c0843d50237b3",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ls-tree",
+        "ca1db73d3f93da56edf1f110700d39958755c902",
+        "--",
+        "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift"
+      ],
+      "exit": 0,
+      "stdoutBytes": 135,
+      "stdoutSHA256": "e1ddaa30d2b696dc5a3fa676af3154d53fcd8643b38ab9cddbdd76ba64dc51ee",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "show",
+        "ca1db73d3f93da56edf1f110700d39958755c902:Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift"
+      ],
+      "exit": 0,
+      "stdoutBytes": 12747,
+      "stdoutSHA256": "9b00d6349889c3d7dbf1d6e9bb1ad898798b5a136dddd90286997148cbf48b7a",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ls-tree",
+        "ca1db73d3f93da56edf1f110700d39958755c902",
+        "--",
+        "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift"
+      ],
+      "exit": 0,
+      "stdoutBytes": 143,
+      "stdoutSHA256": "d972ae401e13ee21bf1686ff9a98c8215aa9e05feb8be02488848e4dc0c28121",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "diff",
+        "--binary",
+        "--",
+        "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+        "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift"
+      ],
+      "exit": 0,
+      "stdoutBytes": 5838,
+      "stdoutSHA256": "c9a6784684072035d40aa1a7451e1c298408f96e24419506cfdef7147c231080",
+      "stderr": ""
+    }
+  ],
+  "noMutation": true,
+  "noTests": true,
+  "noMac": true
+}

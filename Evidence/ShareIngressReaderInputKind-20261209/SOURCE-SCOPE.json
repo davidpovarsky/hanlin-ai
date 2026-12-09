@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "owner": "/root/miniapps_share",
+  "rootSourceAuthorization": true,
+  "baseCommit": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "branch": "hanlin/share-ingress-reader-input-kind-20261209-3be487f3",
+  "productPaths": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift"
+  ],
+  "entryAPI": "HanlinSharedMiniAppRequest.fromCommittedBatch(_:inbox:store:now:limits:)",
+  "privateCallsite": "readOwnedFile(_:batchID:inbox:maximumBytes:) line103",
+  "changes": "Add O_NONBLOCK to the existing second open; whole remaining6477 original source bytes recover by one literal reverse.",
+  "preserved": [
+    "O_RDONLY/O_NOFOLLOW/O_CLOEXEC",
+    "ownedFile validation before reopen",
+    "descriptor close/defer",
+    "fstat regular-file type and nlink1",
+    "nonnegative size equal to recorded item.bytes",
+    "original maximumPayloadBytes and oversized error",
+    "per-chunk Task.checkCancellation",
+    "exact bytes/SHA comparison",
+    "immutable batch equality",
+    "ordinary vs marked classification",
+    "delayed execution-store factory",
+    "public APIs/dependencies/target membership"
+  ],
+  "previousFrozenReadset": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-ingress-reader-readset01",
+    "manifestSHA256": "52d3d181b35586e6cf5be4f91a6835a155a089f08e5385e18ea3633f5348664e",
+    "reviewSHA256": "79c8e7d7a7a650ff14ed204635cd96a2aa33338616e7b41c08f90ed2b099f431",
+    "historicalNoEditAuthorizationUnchanged": true
+  },
+  "A2UIComparison": {
+    "receipt": "A2UI-INPUT-INTERSECTION.json",
+    "sha256": "6211b445e098f110fe8b182b4bd0c68402a5c2ab31408eab4a266b737f5e6aa6",
+    "intersectionsWith837": 0,
+    "intersectionsWith14": 0,
+    "packetAndControllerChanged": false,
+    "snapshotNotRelabelled": true
+  },
+  "priorArtifact1491Changed": false,
+  "newTestsAuthored": 0,
+  "SwiftInvoked": false,
+  "MacCalls": 0
+}

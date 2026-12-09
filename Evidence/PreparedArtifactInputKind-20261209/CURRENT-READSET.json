@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "ca1db73d3f93da56edf1f110700d39958755c902",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-prepared-artifact-input-kind-3be487f3",
+  "branch": "hanlin/prepared-artifact-input-kind-20261209-3be487f3",
+  "originalReadset": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/prepared-artifact-input-kind-readset01",
+    "manifestSHA256": "e7e32a12dadb7963e354919271dbb2993bb21516b7faffcf7d66735b29674e15",
+    "scopeSHA256": "4b2cf13596e2878a01002905a3b8f3ee4bf868631f33872ce6c35c5f149b491c",
+    "historicalBeforeRootAuthorizationUnchanged": true
+  },
+  "currentOriginals": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "bytes": 71525,
+      "sha256": "3022664559ba7ac7bc8309117d634121619ff0fb7376cdc86e00244409dc7b31",
+      "gitBlob": "a049f3dd332d45bab4f071dfb0994fe53e13ef97"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift",
+      "bytes": 25095,
+      "sha256": "a9def36726e9033db03c3b12d8f072d8461ddd300902882fb6a07f40d2fc94f8",
+      "gitBlob": "3b8d153f56b1c87de0cdf3c1f748af8554ec5e12"
+    }
+  ],
+  "exactFourCallers": [
+    {
+      "line": 752,
+      "caller": "storeArtifact bounded existing-file verification",
+      "maximumBytes": "original prepared-request data.count"
+    },
+    {
+      "line": 831,
+      "caller": "loadVerifiedArtifact",
+      "maximumBytes": "original optional API argument",
+      "regularFilePreflight": "original lines818-829"
+    },
+    {
+      "line": 1041,
+      "caller": "preparedRequestReservations marker",
+      "maximumBytes": "original expectedMarker.count"
+    },
+    {
+      "line": 1059,
+      "caller": "preparedRequestReservations ledger",
+      "maximumBytes": "original HanlinValueLimits.canonical.maximumPayloadBytes"
+    }
+  ],
+  "originalPattern": {
+    "existingPublishedInboxCommit": "0e0c929e2284614a8114ff174c8fd8795b8e13eb",
+    "currentBaseContainsPattern": true,
+    "reuse": "Use the existing O_NONBLOCK operand directly before the existing fstat type check; no helper dependency or new mechanism."
+  },
+  "requirements": [
+    {
+      "task": "1220373923201005",
+      "scope": "Original typed and durable AppGroup invocation storage with bounded malformed-store handling, no new runtime/store."
+    },
+    {
+      "task": "1220374076182161",
+      "scope": "Original Share input preservation and durable dispatch, including errors/cancellation and exact invocation receipts."
+    }
+  ],
+  "rootAuthorization": "Only original ScriptExtensions leaf open plus meaningful existing regular-file contract coverage; separate branch from ca1db; no live nonregular/blocking experiment, no Swift/native/Mac action.",
+  "ownershipRecord": "OWNERSHIP.json",
+  "frozenDeliveredIDCommitUntouched": "5873b83d4cb82981514c596e974ea1395e58a577",
+  "unmodifiedGenericBranch": "storeArtifact(maximumBytes:nil) retains its original Data(contentsOf:) call at line754; no claim that this change covers every storage API."
+}

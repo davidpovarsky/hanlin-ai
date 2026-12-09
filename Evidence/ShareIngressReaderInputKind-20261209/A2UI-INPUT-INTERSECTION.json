@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "atUTC": "2026-12-09T02:27:22.095968+00:00",
+  "reviewer": "/root/miniapps_share",
+  "status": "PRE_EDIT_INPUT_INTERSECTION_READ_ONLY",
+  "proposedProductPaths": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift"
+  ],
+  "sourceBase": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "originalSHA256": "1209d81002f10e4b4f0c143b6b9372de94a475f7f4b87d156a995115f2c7666b",
+  "packet": {
+    "manifestPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-generator-source03/SOURCE-MANIFEST.json",
+    "sha256": "db1a7ef04e5ef264f3fe3b19f8ff54c127c87cd4e497115ceacbfdded56b4338",
+    "rows": 837,
+    "integrationSnapshot": {
+      "commit": "004c3d1e2bc225cee7cf2077295aae1b50de7f5d",
+      "comparisonReportSHA256": "b56684b0171b54f1547fecc9cde349bd23e8bbee4f272fa03ea61b9158d0e877",
+      "comparisonConclusionSHA256": "3fa83e11eb8799fd3b648fda451887e63775eb0f9e9e9efde49c16a5c10f04fd",
+      "authoredProductSourceCutManifestSHA256": "4aa3bd0db1d9879dd7691641149734e7e3e3b8538367a032eafbff2b1de6b7d2",
+      "inputVectorMeaning": "Immutable integration004c source vector plus the ten packet inputs from the independently reviewed14-file authored source cut based on039c. Refreshed three bodies originate from004c, not039c.",
+      "all14AuthoredBasePathsMatchIntegration": true
+    },
+    "authoringBaseCommit": "039c6292befba4dfcc2abd75f43dbca4bae4ce30",
+    "sourceCutManifestSHA256": "4aa3bd0db1d9879dd7691641149734e7e3e3b8538367a032eafbff2b1de6b7d2"
+  },
+  "authored": {
+    "manifestPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-extraction-source03/MANIFEST.json",
+    "manifestSHA256": "4aa3bd0db1d9879dd7691641149734e7e3e3b8538367a032eafbff2b1de6b7d2",
+    "sourceFilesPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-extraction-source03/SOURCE-FILES.json",
+    "sourceFilesSHA256": "818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4",
+    "rows": 14,
+    "paths": [
+      "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAgentPresentationAdapter.swift",
+      "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UICompleteBatchValidator.swift",
+      "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIPresentationConsumer.swift",
+      "AI_HLYTests/HanlinA2UICompleteBatchValidatorTests.swift",
+      "Packages/HanlinPresentationSDK/Package.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIAgentPresentationAdapter.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UICompleteBatchValidator.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIPresentationConsumer.swift",
+      "Scripts/SDK/application_products.json",
+      "Scripts/SDK/generate_manifest.py",
+      "Scripts/SDK/tests/test_dynamic_package_boundaries.py",
+      "Scripts/SDK/tests/test_host_link_ownership.py",
+      "docs/a2ui/PUBLIC_PRESENTATION_CONSUMER.md",
+      "Scripts/ProductSplit/extension_inventory.py"
+    ]
+  },
+  "packetIntersections": [],
+  "authoredIntersections": [],
+  "pathMembershipAndPackageDeclarationsChanged": false,
+  "decision": "This exact one-body operand change has no path intersection with the frozen837 inputs or14 authored paths. It introduces no path/target/resource/import/manifest change, so it does not require silently refreshing or relabeling that generator packet. This is not a new native/source acceptance of the changed body.",
+  "packetOrControllerWrites": 0,
+  "generatorRuns": 0,
+  "MacCalls": 0,
+  "productEditsAtComparison": 0
+}

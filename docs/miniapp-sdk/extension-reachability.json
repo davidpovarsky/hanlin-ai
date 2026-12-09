@@ -1,8 +1,10 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "ca1db73d3f93da56edf1f110700d39958755c902",
+  "sourceCommit": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
-  "uncommittedSourcePaths": [],
+  "uncommittedSourcePaths": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift"
+  ],
   "status": "IN_PROGRESS_SOURCE_AUDIT",
   "sdkAuthority": "source-inventory.json",
   "sdkSources": [
@@ -1155,7 +1157,7 @@
       "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift",
       "line": 10,
       "anchor": "public static func fromCommittedBatch(",
-      "sha256": "1209d81002f10e4b4f0c143b6b9372de94a475f7f4b87d156a995115f2c7666b"
+      "sha256": "1f55096bcbf048a5741be3464c1887931ebbcc72c92f699f0059fa656fcea337"
     },
     "nativeShareAdapter": {
       "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",

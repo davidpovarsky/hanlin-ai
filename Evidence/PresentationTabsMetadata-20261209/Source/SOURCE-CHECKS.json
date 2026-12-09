@@ -1,0 +1,37 @@
+{
+  "kind": "SOURCE_BYTES_AND_SCOPE_ONLY",
+  "status": "PASS",
+  "fullFileReverseOperations": 4,
+  "originalDefinitions": 16,
+  "candidateDefinitions": 18,
+  "original16DefinitionBodiesAndOrderExact": true,
+  "completeResourceTuplesRetainedExact": 4,
+  "originalMethods": [
+    "exactBundledProvenanceAndExistingMappings",
+    "descriptionsDoNotMutateHistoricalProfilesOrInstallCatalogs",
+    "unsupportedReferencesAndUnmappedComponentsRemainUnavailable",
+    "changedBundledInterpreterCannotReuseReviewedDescriptions",
+    "mixedReviewedResourceTuplesRemainUnavailable",
+    "fieldAndActionMetadataPreservesOriginalProtocolBoundaries"
+  ],
+  "candidateMethods": [
+    "exactBundledProvenanceAndExistingMappings",
+    "descriptionsDoNotMutateHistoricalProfilesOrInstallCatalogs",
+    "unsupportedReferencesAndUnmappedComponentsRemainUnavailable",
+    "changedBundledInterpreterCannotReuseReviewedDescriptions",
+    "mixedReviewedResourceTuplesRemainUnavailable",
+    "tabsMetadataPreservesOriginalChildAndSelectionBoundaries",
+    "fieldAndActionMetadataPreservesOriginalProtocolBoundaries"
+  ],
+  "originalAuthoredCases": 7,
+  "candidateAuthoredCases": 9,
+  "newParameterizedCases": [
+    "original",
+    "torah"
+  ],
+  "originalAssertions": "Preserved; exact child-only expectation gains TabItem.",
+  "swiftExecutableObserved": null,
+  "swiftTests": "NOT_RUN",
+  "nativeUI": "NOT_RUN",
+  "macAction": false
+}

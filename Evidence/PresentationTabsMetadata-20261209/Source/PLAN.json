@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "owner": "/root/presentation_sdk",
+  "root": "/root",
+  "authority": "Exact two-file source extension authorized after original readset; no Mac allocation or execution.",
+  "base": "ca1db73d3f93da56edf1f110700d39958755c902",
+  "branch": "hanlin/tabs-metadata-20261209-3be487f3",
+  "audit": {
+    "directory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-tabs-metadata-gap-audit01",
+    "manifestSHA256": "e1dc1bee7f8ac20a2675f04d6a045f7f8dde0fc3cb6cb2635524a5e6abf5dcd5",
+    "findingSHA256": "e4899ee5338f9a9d4791e01edb30adae28328fecc6b8c9cec54dc605e2d5f426",
+    "readsetSHA256": "980a46fa9db6c4e6c75e18acc370e6ad632bf5b666110638f3cc818652b6394a"
+  },
+  "productFiles": [
+    "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+    "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift"
+  ],
+  "behavior": "Original gallery can retrieve Tabs/TabItem descriptions; existing Studio callback can retain that design reference. Runtime interpretation and selection remain original.",
+  "contract": {
+    "newComponents": [
+      "Tabs",
+      "TabItem"
+    ],
+    "newCatalogIDs": [],
+    "childOnlyAddition": "TabItem",
+    "newBindings": [],
+    "newActions": [],
+    "newStateFields": [],
+    "originalDefinitionsRetained": 16,
+    "reviewedResourceTuplesRetained": 4
+  },
+  "tests": {
+    "target": "HanlinChatUITests",
+    "suite": "OpenUIComponentMetadataTests",
+    "baselineMethods": 6,
+    "baselineAuthoredCases": 7,
+    "newMethods": 1,
+    "newAuthoredCases": 2,
+    "totalMethods": 7,
+    "totalAuthoredCases": 9,
+    "status": "NOT_RUN",
+    "addedMethod": "tabsMetadataPreservesOriginalChildAndSelectionBoundaries",
+    "arguments": [
+      "original",
+      "torah"
+    ],
+    "preservation": "Every old assertion remains, with only the exact child-only list extended by TabItem. Removing the new method and list member restores the complete original file.",
+    "obligations": [
+      "Tabs has an items list child slot and no resolved data fields.",
+      "TabItem has exact required value/trigger strings and a content list child slot.",
+      "value remains identity: both descriptors have no bindings or actions or accessible selection value field.",
+      "Original16 names remain alongside only Tabs/TabItem; each catalog retains its exact mapping and parent-only context."
+    ],
+    "nativeGate": "Use the original affected metadata suite in its original HanlinChatUITests target on matching source and resources after root admission. No alternative harness or cached-product qualification."
+  },
+  "scopePreserved": [
+    "Gallery and Studio source",
+    "Original package/target/API declarations",
+    "Native Tabs and React renderers",
+    "Scripts/OpenUI and every generated resource",
+    "Original manifest/prompt/bridge tuple matching and cache",
+    "Original 0.18.9 schema/child-type/requiredness/topology authority",
+    "A2UI packet03",
+    "No Snippet or TSX rendering/support assertion"
+  ],
+  "reviewer": "/root/shortcuts_source",
+  "actualPeer": "PENDING",
+  "setup": {
+    "directory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-tabs-metadata-source01/setup",
+    "note": "Initial no-checkout worktree had an empty index. Actual24679D status was the empty-index projection, not deleted original files. Original Git read-tree with exact sparse policy initialized only this new worktree; full index and clean source were verified before the two edits. No old worktree was modified."
+  }
+}

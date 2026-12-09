@@ -1,0 +1,22 @@
+{
+  "sourceOperation": {
+    "old": "descriptor = openat(descriptor, componentName, O_RDONLY | O_NOFOLLOW | (index == parts.count - 1 ? 0 : O_DIRECTORY))",
+    "new": "descriptor = openat(descriptor, componentName, O_RDONLY | O_NOFOLLOW | (index == parts.count - 1 ? O_NONBLOCK : O_DIRECTORY))",
+    "occurrences": 1
+  },
+  "wholeOriginal71525SourceBytesRecovered": true,
+  "allOtherReaderAndStoreBytesExact": true,
+  "testSingleInsertionBytes": 3222,
+  "testAnchor": "    private func make(_ request: HanlinSharedMiniAppRequest, _ fixture: Fixture,",
+  "wholeOriginal25095TestBytesRecovered": true,
+  "originalFourCallsitesUnchanged": true,
+  "rootAndIntermediateDirectoryFlagsUnchanged": true,
+  "genericUnboundedWriterBranchUnchanged": true,
+  "productDiffcheck": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "SwiftExecution": "NOT_RUN",
+  "liveNonRegularExperiment": false
+}

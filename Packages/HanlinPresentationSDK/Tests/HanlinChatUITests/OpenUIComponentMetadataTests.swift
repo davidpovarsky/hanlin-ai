@@ -30,7 +30,7 @@ struct OpenUIComponentMetadataTests {
         #expect(names.count == metadata.definitions.count)
         #expect(!names.isEmpty)
         #expect(metadata.childOnlyComponentNames == [
-            "CheckBoxItem", "RadioItem", "SelectItem", "SwitchItem"
+            "CheckBoxItem", "RadioItem", "SelectItem", "SwitchItem", "TabItem"
         ])
         #expect(Set(metadata.childOnlyComponentNames).isSubset(of: names))
         #expect(names.isSubset(of: Set(catalog.componentNames)))
@@ -174,6 +174,48 @@ struct OpenUIComponentMetadataTests {
             incompleteTabs.removeValue(forKey: "bridge.js")
             #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(incompleteTabs))
         }
+    }
+
+    @Test(arguments: ["original", "torah"])
+    func tabsMetadataPreservesOriginalChildAndSelectionBoundaries(_ key: String) async throws {
+        let catalog = try key == "torah" ? OpenUICatalogs.torah() : OpenUICatalogs.original()
+        let metadata = try await requiredMetadata(catalog.reference)
+        let names = Set(metadata.definitions.map { $0.mapping.typeName })
+        #expect(names == [
+            "Input", "TextArea", "Select", "SelectItem", "Slider", "Button", "Buttons",
+            "Form", "FormControl", "Label", "CheckBoxGroup", "CheckBoxItem",
+            "SwitchGroup", "SwitchItem", "RadioGroup", "RadioItem", "Tabs", "TabItem"
+        ])
+        let tabs = try #require(metadata.definition(named: "Tabs"))
+        let item = try #require(metadata.definition(named: "TabItem"))
+        #expect(tabs.reference == .init("hanlin.component.tabs"))
+        #expect(item.reference == .init("hanlin.component.tab-item"))
+
+        // Child slots retain their original schema authority. They are not
+        // resolved data properties, bindings or model-writable selection state.
+        #expect(tabs.resolvedPropertySchema == .object(
+            properties: [:], required: [], additionalProperties: false
+        ))
+        #expect(tabs.childSlots == [.init(property: "items", cardinality: .list)])
+        let string: HanlinValueSchema = .string(minLength: nil, maxLength: nil, pattern: nil)
+        #expect(item.resolvedPropertySchema == .object(
+            properties: ["value": string, "trigger": string],
+            required: ["value", "trigger"], additionalProperties: false
+        ))
+        #expect(item.childSlots == [.init(property: "content", cardinality: .list)])
+        #expect(item.requirements.accessibility.labelSource == .property("trigger"))
+        for definition in [tabs, item] {
+            #expect(definition.bindings.isEmpty)
+            #expect(definition.actions.isEmpty)
+            #expect(definition.requirements.accessibility.valueProperty == nil)
+            #expect(definition.mapping.catalog == catalog.reference)
+            #expect(!metadata.unavailableComponentNames.contains(definition.mapping.typeName))
+        }
+
+        // The existing gallery/Studio callback carries this parent requirement;
+        // describing TabItem does not make it a standalone rendered card.
+        #expect(metadata.childOnlyComponentNames.contains("TabItem"))
+        #expect(!metadata.childOnlyComponentNames.contains("Tabs"))
     }
 
     @Test func fieldAndActionMetadataPreservesOriginalProtocolBoundaries() async throws {

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_COMPARISON_PASS_ONLY",
+  "baseCommit": "ca1db73d3f93da56edf1f110700d39958755c902",
+  "checkedAtUTC": "2026-12-09T02:15:10.945713+00:00",
+  "originalGitBlobsEqualRetainedFiles": true,
+  "currentWorktreeEqualsFrozenSource": true,
+  "oneProductionLiteralReversalRestoresWhole71525Bytes": true,
+  "oneTestInsertionRemovalRestoresWhole25095Bytes": true,
+  "allOriginal14MethodsAndAssertionsUnchanged": true,
+  "allOriginal27AuthoredCasesUnchanged": true,
+  "allFourCallsitesUnchanged": true,
+  "rootAndIntermediateDirectoryFlagsUnchanged": true,
+  "originalDescriptorCloseFstatTypeSizeHashPathErrorBudgetAndCancellationCodeUnchanged": true,
+  "genericUnboundedWriterBranchUnchanged": true,
+  "productPatchEqualsExactTwoFileGitDiff": true,
+  "SwiftCompilerOrTestsInvoked": false,
+  "DarwinBehaviorProved": false,
+  "preliminaryCountObservation": {
+    "scope": "A read-only reporting regex initially counted only quoted arguments and therefore counted the original [false,true] method as one. Corrected source token count gives original14/27 and candidate15/29; no source/test bytes changed.",
+    "test": "anOversizedExpectedArtifactFailsBeforeReadingOrChangingAccounting"
+  }
+}

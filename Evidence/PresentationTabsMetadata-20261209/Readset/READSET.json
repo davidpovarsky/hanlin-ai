@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "auditor": "/root/presentation_sdk",
+  "commit": "ca1db73d3f93da56edf1f110700d39958755c902",
+  "readAtUTC": "2026-12-09T02:11:58.484035+00:00",
+  "scope": "read-only source/requirement audit; no tests, imports, generator, Mac calls or product mutations",
+  "currentFiles": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "bytes": 18172,
+      "sha256": "448986a60cddc80a668ee25bd38094ba752dbea847fb53c2dd8c0843d50237b3",
+      "sameAs82b6": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinComponentPreviewCatalog.swift",
+      "bytes": 21047,
+      "sha256": "a6e988af55c3647820493cb3c3103a2522d2e502ac328c0b635e4d54493d6f46",
+      "sameAs82b6": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift",
+      "bytes": 44150,
+      "sha256": "a70284c95a4ac21d6821a0fa5481be49bd5480aee5cc169e21687c724d06c02c",
+      "sameAs82b6": true
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+      "bytes": 88648,
+      "sha256": "1e496b17b7d962c7187d0e52223a330c2d499c92b32c089dff26d53f2c5bd19d",
+      "sameAs82b6": true,
+      "ranges": [
+        {
+          "start": 170,
+          "end": 245,
+          "text": "170:                 ToolbarItem(placement: .confirmationAction) {\n171:                     Button(studioText(\"Done\")) { dismiss() }\n172:                         .accessibilityIdentifier(\"miniapps-studio-done\")\n173:                 }\n174:             }\n175:         }\n176:         .sheet(item: $creationReference) { reference in\n177:             NavigationStack {\n178:                 MiniAppsStudioCreationView(onShowCatalog: {\n179:                     creationReference = nil\n180:                     dismiss()\n181:                 }, initialReference: reference)\n182:                 .toolbar {\n183:                     ToolbarItem(placement: .confirmationAction) {\n184:                         Button(studioText(\"Done\")) { creationReference = nil }\n185:                             .accessibilityIdentifier(\"miniapps-creation-reference-done\")\n186:                     }\n187:                 }\n188:             }\n189:         }\n190:         .alert(studioText(\"Design reference unavailable\"),\n191:                isPresented: Binding(get: { referenceError != nil }, set: { if !$0 { referenceError = nil } })) {\n192:             Button(studioText(\"OK\")) { referenceError = nil }\n193:         } message: { Text(referenceError ?? \"\") }\n194:     }\n195: \n196:     private var componentCatalog: some View {\n197:         HanlinComponentCatalogView(onUseComponent: { metadata, definition in\n198:             do {\n199:                 // The callback belongs to the original gallery and carries\n200:                 // only its bundled metadata, never edited preview source/state.\n201:                 guard metadata.schemaVersion == 1,\n202:                       definition.mapping.format == .openUI,\n203:                       definition.mapping.catalog == metadata.catalog,\n204:                       metadata.definition(named: definition.mapping.typeName) == definition else {\n205:                     throw MiniAppsStudioDesignReference.Failure.unavailable\n206:                 }\n207:                 let encoder = JSONEncoder()\n208:                 encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]\n209:                 let reference = MiniAppsStudioDesignReference(\n210:                     schemaVersion: 1, id: UUID(),\n211:                     componentName: definition.mapping.typeName,\n212:                     catalogID: metadata.catalog.id, catalogVersion: metadata.catalog.version,\n213:                     sourcePackages: metadata.sourcePackages, resourceSHA256: metadata.resourceSHA256,\n214:                     requiresParent: metadata.childOnlyComponentNames.contains(definition.mapping.typeName),\n215:                     definitionJSON: String(decoding: try encoder.encode(definition), as: UTF8.self))\n216:                 _ = try reference.encoded()\n217:                 creationReference = reference\n218:             } catch {\n219:                 referenceError = error.localizedDescription\n220:             }\n221:         })\n222:     }\n223: }\n224: \n225: \n226: private struct MiniAppsStudioCreationView: View {\n227:     let onShowCatalog: () -> Void\n228:     let initialReference: MiniAppsStudioDesignReference?\n229: \n230:     init(onShowCatalog: @escaping () -> Void, initialReference: MiniAppsStudioDesignReference? = nil) {\n231:         self.onShowCatalog = onShowCatalog\n232:         self.initialReference = initialReference\n233:     }\n234:     @Environment(\\.openURL) private var openURL\n235:     @Environment(\\.scenePhase) private var scenePhase\n236:     @SceneStorage(\"miniapps.studio.creation.prompt\") private var draftPrompt = \"\"\n237:     @SceneStorage(\"miniapps.studio.creation.engine\") private var draftEngine = \"expo\"\n238:     @SceneStorage(\"miniapps.studio.creation.selection\") private var selectedRequestID = \"\"\n239:     @SceneStorage(\"miniapps.studio.creation.reference\") private var draftReference = \"\"\n240:     @State private var appliedReferenceID: UUID?\n241:     @State private var request: MiniAppCreationRequest?\n242:     @State private var requests: [MiniAppCreationRequest] = []\n243:     @State private var receipts: [UUID: MiniAppAuthoringTransferReceipt] = [:]\n244:     @State private var receiptErrors: [UUID: String] = [:]\n245:     @State private var historyError: String?"
+        }
+      ],
+      "matches": [
+        {
+          "line": 19,
+          "text": "struct MiniAppsStudioDesignReference: Codable, Identifiable, Sendable {"
+        },
+        {
+          "line": 124,
+          "text": "    @State private var creationReference: MiniAppsStudioDesignReference?"
+        },
+        {
+          "line": 205,
+          "text": "                    throw MiniAppsStudioDesignReference.Failure.unavailable"
+        },
+        {
+          "line": 209,
+          "text": "                let reference = MiniAppsStudioDesignReference("
+        },
+        {
+          "line": 228,
+          "text": "    let initialReference: MiniAppsStudioDesignReference?"
+        },
+        {
+          "line": 230,
+          "text": "    init(onShowCatalog: @escaping () -> Void, initialReference: MiniAppsStudioDesignReference? = nil) {"
+        },
+        {
+          "line": 258,
+          "text": "    private var restoredDraftReference: MiniAppsStudioDesignReference? {"
+        },
+        {
+          "line": 259,
+          "text": "        try? MiniAppsStudioDesignReference.restored(from: draftReference)"
+        },
+        {
+          "line": 271,
+          "text": "            designReferenceSection"
+        },
+        {
+          "line": 348,
+          "text": "                let contents = MiniAppsStudioDesignReference.requestContents(request.prompt)"
+        },
+        {
+          "line": 390,
+          "text": "    private var designReferenceSection: some View {"
+        },
+        {
+          "line": 392,
+          "text": "            if let reference = MiniAppsStudioDesignReference.requestContents(request.prompt).reference {"
+        },
+        {
+          "line": 393,
+          "text": "                designReferenceDetails(reference, canRemove: false)"
+        },
+        {
+          "line": 396,
+          "text": "            designReferenceDetails(reference, canRemove: true)"
+        },
+        {
+          "line": 408,
+          "text": "    private func designReferenceDetails(_ reference: MiniAppsStudioDesignReference, canRemove: Bool) -> some View {"
+        },
+        {
+          "line": 511,
+          "text": "                        Text(MiniAppsStudioDesignReference.requestContents(previous.prompt).description).lineLimit(2)"
+        },
+        {
+          "line": 529,
+          "text": "                let reference = try MiniAppsStudioDesignReference.restored(from: draftReference)"
+        }
+      ]
+    }
+  ],
+  "contractFiles": [
+    {
+      "path": "Scripts/OpenUI/catalogs.jsx",
+      "sha256": "af8d88c7cff8dcebf2fca0d4856f5123cc905a92995ad58f09f74671ed5a0502",
+      "bytes": 3549
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "sha256": "9b00d6349889c3d7dbf1d6e9bb1ad898798b5a136dddd90286997148cbf48b7a",
+      "bytes": 12747
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/original-prompt.txt",
+      "sha256": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
+      "bytes": 34269,
+      "matches": "1: Use ordinary Markdown for prose and fenced openui-lang for rich UI. Add renderTarget=react or renderTarget=swiftui on each fence header. You choose each block's renderer. A whole response may be one OpenUI block. Every block in this message shares the same $variables and form state, even across renderers. React includes the complete original catalog. SwiftUI supports: Stack, Card, CardHeader, InlineHeader, TextContent, MarkDownRenderer, Text, BoldText, Label, CodeBlock, Separator, Image, ImageBlock, ImageGallery, Form, FormControl, Input, TextArea, Select, SelectItem, DatePicker, Slider, CheckBoxGroup, CheckBoxItem, RadioGroup, RadioItem, SwitchGroup, SwitchItem, Chips, ChipItem, OptionCards, OptionCard, Button, Buttons, Table, Col, BarChart, LineChart, AreaChart, HorizontalBarChart, Series, PieChart, ScatterChart, ScatterSeries, Point, RadarChart, RadialChart, Tabs, TabItem, Accordion, AccordionItem, Carousel, Steps, StepsItem, TagBlock, Tag, EntityList, ListBlock, ListItem, TextCallout, Callout. Select React for other original components. Do not output JavaScript or JSX. Use only real tools supplied by the host. Query/Mutation and @ToAssistant use the existing host permissions.\n2: \n3: ## Syntax Rules\n4: \n5: 1. Each statement is on its own line: `identifier = Expression`\n6: 2. `root` is the entry point — every program must define `root = Stack(...)`\n7: 3. Expressions are: strings (\"...\"), numbers, booleans (true/false), null, arrays ([...]), objects ({...}), or component calls TypeName(arg1, arg2, ...)\n28: \n29: ### Layout\n30: Stack(children: any[], direction?: \"row\" | \"column\", gap?: \"none\" | \"xs\" | \"s\" | \"m\" | \"l\" | \"xl\" | \"2xl\", align?: \"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\", justify?: \"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\", wrap?: boolean) — Flex container. direction: \"row\"|\"column\" (default \"column\"). gap: \"none\"|\"xs\"|\"s\"|\"m\"|\"l\"|\"xl\"|\"2xl\" (default \"m\"). align: \"start\"|\"center\"|\"end\"|\"stretch\"|\"baseline\". justify: \"start\"|\"center\"|\"end\"|\"between\"|\"around\"|\"evenly\".\n31: Tabs(items: TabItem[]) — Tabbed container\n32: TabItem(value: string, trigger: string, content: (TextContent | MarkDownRenderer | CardHeader | Callout | TextCallout | CodeBlock | Image | ImageBlock | ImageGallery | Separator | HorizontalBarChart | RadarChart | PieChart | RadialChart | SingleStackedBarChart | ScatterChart | AreaChart | BarChart | LineChart | Table | TagBlock | Form | Buttons | IconButton | Steps | InlineHeader | EntityList | EditableTable | SnippetCardBlock | OverviewCardBlock | ContextCardBlock | CompositeCardBlock | VisualCardBlock)[]) — value is unique id, trigger is tab label, content is array of components\n33: Accordion(items: AccordionItem[]) — Collapsible sections\n34: AccordionItem(value: string, trigger: string, content: (TextContent | MarkDownRenderer | CardHeader | Callout | TextCallout | CodeBlock | Image | ImageBlock | ImageGallery | Separator | HorizontalBarChart | RadarChart | PieChart | RadialChart | SingleStackedBarChart | ScatterChart | AreaChart | BarChart | LineChart | Table | TagBlock | Form | Buttons | IconButton | Steps | InlineHeader | EntityList | EditableTable | SnippetCardBlock | OverviewCardBlock | ContextCardBlock | CompositeCardBlock | VisualCardBlock)[]) — value is unique id, trigger is section title\n35: Steps(items: StepsItem[]) — Step-by-step guide\n36: StepsItem(title: string, details: string) — title and details text for one step\n37: Carousel(children: (TextContent | MarkDownRenderer | CardHeader | Callout | TextCallout | CodeBlock | Image | ImageBlock | ImageGallery | Separator | HorizontalBarChart | RadarChart | PieChart | RadialChart | SingleStackedBarChart | ScatterChart | AreaChart | BarChart | LineChart | Table | TagBlock | Form | Buttons | IconButton | Steps | InlineHeader | EntityList | EditableTable | SnippetCardBlock | OverviewCardBlock | ContextCardBlock | CompositeCardBlock | VisualCardBlock)[][], variant?: \"card\" | \"sunk\") — Horizontal scrollable carousel\n38: Separator(orientation?: \"horizontal\" | \"vertical\", decorative?: boolean) — Visual divider between content sections\n42: - Use nested Stacks when you need explicit rows/sections.\n43: - Show/hide sections: $editId != \"\" ? Card([editForm]) : null\n44: - Modal: Modal(\"Title\", $showModal, [content]) — $showModal is boolean, X/Escape auto-closes. Put Form with its own buttons inside children.\n45: - Use Tabs for alternative views (chart types, data sections) — no $variable needed\n46: - Shared filter across Tabs: same $days binding in Query args works across all TabItems\n47: \n48: ### Content\n49: Card(children: (TextContent | MarkDownRenderer | CardHeader | Callout | TextCallout | CodeBlock | Image | ImageBlock | ImageGallery | Separator | HorizontalBarChart | RadarChart | PieChart | RadialChart | SingleStackedBarChart | ScatterChart | AreaChart | BarChart | LineChart | Table | TagBlock | Form | Buttons | IconButton | Steps | InlineHeader | EntityList | EditableTable | SnippetCardBlock | OverviewCardBlock | ContextCardBlock | CompositeCardBlock | VisualCardBlock | Tabs | Carousel | Stack)[], variant?: \"card\" | \"sunk\" | \"clear\", direction?: \"row\" | \"column\", gap?: \"none\" | \"xs\" | \"s\" | \"m\" | \"l\" | \"xl\" | \"2xl\", align?: \"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\", justify?: \"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\", wrap?: boolean) — Styled container. variant: \"card\" (default, elevated) | \"sunk\" (recessed) | \"clear\" (transparent). Always full width. Accepts all Stack flex params (default: direction \"column\"). Cards flex to share space in row/wrap layouts.\n50: CardHeader(title?: string, subtitle?: string) — Header with optional title and subtitle\n51: TextContent(text: string, size?: \"small\" | \"default\" | \"large\" | \"small-heavy\" | \"large-heavy\") — Text block. Supports markdown. Optional size: \"small\" | \"default\" | \"large\" | \"small-heavy\" | \"large-heavy\".\n52: MarkDownRenderer(textMarkdown: string, variant?: \"clear\" | \"card\" | \"sunk\") — Renders markdown text with optional container variant\n53: Callout(variant: \"info\" | \"warning\" | \"error\" | \"success\" | \"neutral\", title: string, description: string, visible?: $binding<boolean>) — Callout banner. Optional visible is a reactive $boolean — auto-dismisses after 3s by setting $visible to false.\n54: TextCallout(variant?: \"neutral\" | \"info\" | \"warning\" | \"success\" | \"danger\", title?: string, description?: string) — Text callout with variant, title, and description\n55: Image(alt: string, src?: string) — Image with alt text and optional URL\n86: - Charts accept column arrays: LineChart(labels, [Series(\"Name\", values)]). Use array pluck: LineChart(data.rows.day, [Series(\"Views\", data.rows.views)])\n87: - Use Cards to wrap charts with CardHeader for titled sections\n88: - Chart + Table from same source: use @Sort or @Filter result for both LineChart and Table Col data\n89: - Multiple chart views: use Tabs — Tabs([TabItem(\"line\", \"Line\", [LineChart(...)]), TabItem(\"bar\", \"Bar\", [BarChart(...)])])\n90: \n91: ### Charts (1D)\n92: PieChart(labels: string[], values: number[], variant?: \"pie\" | \"donut\", appearance?: \"circular\" | \"semiCircular\") — Circular slices; use plucked arrays: PieChart(data.categories, data.values)\n93: RadialChart(labels: string[], values: number[]) — Radial bars; use plucked arrays: RadialChart(data.categories, data.values)\n94: SingleStackedBarChart(labels: string[], values: number[]) — Single horizontal stacked bar; use plucked arrays: SingleStackedBarChart(data.categories, data.values)\n95: Slice(category: string, value: number) — One slice with label and numeric value"
+    },
+    {
+      "path": "Scripts/OpenUI/package-lock.json",
+      "sha256": "be4f037a6b2030605906d348606b18687d65034c0bae43c51e2022800397e3d9",
+      "bytes": 156284,
+      "packages": {
+        "": {
+          "name": "hanlin-openui-assets",
+          "version": "1.0.0",
+          "dependencies": {
+            "@openuidev/lang-core": "1.1.1",
+            "@openuidev/react-headless": "0.18.9",
+            "@openuidev/react-lang": "1.1.1",
+            "@openuidev/react-ui": "0.18.9",
+            "react": "19.3.1",
+            "react-dom": "19.3.1",
+            "zod": "4.6.7",
+            "zustand": "4.5.7"
+          },
+          "devDependencies": {
+            "esbuild": "0.28.2"
+          }
+        },
+        "node_modules/@openuidev/lang-core": {
+          "version": "1.1.1",
+          "resolved": "https://registry.npmjs.org/@openuidev/lang-core/-/lang-core-1.1.1.tgz",
+          "integrity": "sha512-bZFkf0/CBqS551gykL6kHVVOn35ZfoRg73nDELTPPxO3NQOc29SIVznhIeE323xSth23I0pGusSimblNv4bZvg==",
+          "hasInstallScript": true,
+          "license": "MIT",
+          "dependencies": {
+            "ci-info": "^4.4.0"
+          },
+          "peerDependencies": {
+            "@modelcontextprotocol/sdk": ">=1.0.0",
+            "zod": "^3.25.0 || ^4.0.0"
+          },
+          "peerDependenciesMeta": {
+            "@modelcontextprotocol/sdk": {
+              "optional": true
+            }
+          }
+        },
+        "node_modules/@openuidev/react-lang": {
+          "version": "1.1.1",
+          "resolved": "https://registry.npmjs.org/@openuidev/react-lang/-/react-lang-1.1.1.tgz",
+          "integrity": "sha512-Mw6aj+pt7HLc6SrFmMglYOPzNUDoLmRcbL+50tw9RLttUaTU/lVASWV4arpcy0TcOy6jJchiZ/K4FKj1eXAQWg==",
+          "license": "MIT",
+          "dependencies": {
+            "@openuidev/devtools": "^0.3.1",
+            "@openuidev/lang-core": "^1.1.1",
+            "@openuidev/observability": "^0.0.4"
+          },
+          "peerDependencies": {
+            "@modelcontextprotocol/sdk": ">=1.0.0",
+            "react": "*",
+            "react-dom": "*",
+            "react-native": "*",
+            "zod": "^3.25.0 || ^4.0.0"
+          },
+          "peerDependenciesMeta": {
+            "@modelcontextprotocol/sdk": {
+              "optional": true
+            },
+            "react-dom": {
+              "optional": true
+            },
+            "react-native": {
+              "optional": true
+            }
+          }
+        },
+        "node_modules/@openuidev/react-ui": {
+          "version": "0.18.9",
+          "resolved": "https://registry.npmjs.org/@openuidev/react-ui/-/react-ui-0.18.9.tgz",
+          "integrity": "sha512-MUSw1jTAdKFTyhSFHVP15QzS0HkyCo9ANHFVqOTuSzaSBszZKR96hXtOylMqXWh/M35PzyDPmmxqW/bZqNfGGQ==",
+          "license": "MIT",
+          "dependencies": {
+            "@floating-ui/react-dom": "^2.1.2",
+            "@radix-ui/react-accordion": "^1.2.2",
+            "@radix-ui/react-aspect-ratio": "^1.1.1",
+            "@radix-ui/react-checkbox": "^1.1.3",
+            "@radix-ui/react-dialog": "^1.1.15",
+            "@radix-ui/react-dropdown-menu": "^2.1.7",
+            "@radix-ui/react-label": "^2.1.1",
+            "@radix-ui/react-radio-group": "^1.2.2",
+            "@radix-ui/react-select": "^2.1.5",
+            "@radix-ui/react-separator": "^1.1.7",
+            "@radix-ui/react-slider": "^1.2.2",
+            "@radix-ui/react-slot": "^1.2.4",
+            "@radix-ui/react-switch": "^1.1.2",
+            "@radix-ui/react-tabs": "^1.1.2",
+            "@radix-ui/react-toggle-group": "^1.1.2",
+            "@radix-ui/react-tooltip": "^1.2.7",
+            "@tanstack/react-table": "^8.21.3",
+            "clsx": "^2.1.1",
+            "d3-scale": "^4.0.2",
+            "d3-selection": "^3.0.0",
+            "d3-shape": "^3.2.0",
+            "date-fns": "^4.1.0",
+            "goober": "2.1.19",
+            "lodash-es": "^4.17.21",
+            "lucide-react": "^0.562.0",
+            "react-day-picker": "^9.5.1",
+            "react-markdown": "^10.1.0",
+            "react-syntax-highlighter": "^16.1.1",
+            "rehype-katex": "^7.0.1",
+            "remark-breaks": "^4.0.0",
+            "remark-emoji": "^5.0.1",
+            "remark-gfm": "^4.0.1",
+            "remark-math": "^6.0.0",
+            "tiny-invariant": "^1.3.3",
+            "unist-util-visit": "^5.1.0"
+          },
+          "peerDependencies": {
+            "@openuidev/react-headless": ">=0.18.2 <0.19.0",
+            "@openuidev/react-lang": ">=1.0.0 <2.0.0",
+            "react": "^18.3.1 || ^19.0.0",
+            "react-dom": "^18.0.0 || ^19.0.0",
+            "zod": "^3.25.0 || ^4.0.0",
+            "zustand": "^4.5.5"
+          }
+        }
+      }
+    }
+  ],
+  "semanticDefinition": {
+    "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinComponentDefinition.swift",
+    "sha256": "8e71d75966cda8b7d0133cf6f9959f03908a7f0baba5892d3087c6b9d76b5b23",
+    "bytes": 13273
+  },
+  "sourceNotes": [
+    "Current four core files independently compared byte-exact against 82b6.",
+    "Installed upstream source is a read-only copy from the already-used Share worktree; source package version0.18.9 agrees with original lock and bundled prompt. No package install, network fetch or upstream execution."
+  ]
+}
+
