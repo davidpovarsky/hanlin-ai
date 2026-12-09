@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "packetManifest": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-generator-source03/SOURCE-MANIFEST.json",
+  "packetManifestSHA256": "db1a7ef04e5ef264f3fe3b19f8ff54c127c87cd4e497115ceacbfdded56b4338",
+  "packetCount": 837,
+  "packetIntersections": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "bytes": 19617,
+      "sha256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f",
+      "mode": 420,
+      "gitMode": "100644",
+      "baseGitBlob": "9700d15bd7effbd377772963e2e873b3b93f1b87",
+      "authoredOverlay": false,
+      "role": "appSwiftInventory",
+      "mutableByOriginalGenerator": false
+    }
+  ],
+  "authoredManifest": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-extraction-source03/MANIFEST.json",
+  "authoredManifestSHA256": "4aa3bd0db1d9879dd7691641149734e7e3e3b8538367a032eafbff2b1de6b7d2",
+  "authoredCount": 14,
+  "authoredIntersections": [],
+  "packetChanged": false,
+  "decision": "This source successor changes exactly one frozen837 input. The original packet/controller stays untouched and cannot be relabeled as the new session source. Future generator/native consumption requires a separately reconciled source vector.",
+  "candidateSourceSHA256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+  "originalFrozenSourceSHA256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f",
+  "candidateMatchesFrozenPacketInput": false,
+  "packetModified": false
+}

@@ -1,0 +1,24 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "sh",
+    "-c",
+    "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+    "sh",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c3ec5d89a1a04c9d89aec629529487dc/sentinelx_env.sh",
+    "",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c3ec5d89a1a04c9d89aec629529487dc/script.py",
+    "SOURCE OWNERSHIP ONLY: /root/miniapps_share (agent-9c293c1cf55e4140a146da3aff2a16c1) is implementing the root-authorized existing Hanlin external-invocation generation fence on an isolated branch from bf19614c6929aab47ded99d29e50d984379b45d6. Only AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift and HanlinMiniAppsTests/CrossAppInvocationTests.swift are writable product scope. Existing loadGeneration/requestID, actual operation/completion callbacks, original store/ACK and all12 test bodies are preserved; no new engine/queue/API. Audit03 report5ba68 and P proposal review have no source blocker. Worktree /mnt/development/projects/worktrees/hanlin-external-miniapp-generation-3be487f3; branch fix/external-miniapp-callback-generation-20261209-3be487f3. All24 audited source blobs match724df atbf196. No Mac, compiler, test execution, capacity reservation, public ref, rootWCI or frozen A2UI837 packet changes. Session is one837 input and any eventual successor requires explicit new identity reconciliation. Please flag an actual overlapping source writer."
+  ],
+  "output": "{\"ok\": true, \"id\": \"msg-3f0129415dc04a2eafbf25062f4369a6\", \"created_at\": 1796790350, \"target\": \"all\"}\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c3ec5d89a1a04c9d89aec629529487dc/script.py\", line 13, in <module>\n    status=subprocess.check_output(['git','-C',str(W),'status','--porcelain=v1'],text=True,timeout=5);assert status==''\n                                                                                                             ^^^^^^^^^^\nAssertionError",
+  "duration": 1.32,
+  "returncode": 1,
+  "_notice": "You have 9 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.",
+  "hub_request_id": "hreq_8fbf0b83e1b9473f"
+}

@@ -1,0 +1,23 @@
+{
+  "operationCount": 13,
+  "operationIDs": [
+    "extract-original-load-lifecycle-and-production-callbacks",
+    "use-production-operation-factory",
+    "use-production-native-completion-factory",
+    "use-original-cancelled-load-retirement",
+    "preserve-direct-perform-and-check-origin",
+    "carry-origin-to-json-completion",
+    "carry-origin-to-cancellation-write-without-rotation",
+    "guard-standalone-return-admission",
+    "preserve-nonthrowing-direct-return",
+    "preserve-direct-native-completion-and-carry-origin",
+    "guard-json-completion-entry",
+    "carry-origin-to-final-result-write",
+    "guard-final-original-transaction"
+  ],
+  "testInsertionType": "string",
+  "testInsertionCharacters": 17283,
+  "originalSessionSHA256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f",
+  "originalTestsSHA256": "836ae3bbd6fe646b74a43eb420f1296140b2e9c09ff7c50e229f8ab5fcfbf718",
+  "reviewerDisplayCorrection": "Initial metadata display called Object.keys on a string, producing a truncated numeric-index list. The retained source string was complete; no source or tests were changed or executed."
+}

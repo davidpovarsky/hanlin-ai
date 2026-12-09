@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "title": "Independent source review: external MiniApp callback generation fence",
+  "reviewer": {
+    "task": "/root/presentation_sdk",
+    "agentID": "agent-ba2fd4f17e2148db9585aa5634288be4",
+    "run": "chat-1682cab8f30c4c4c8a903aa30b05086b"
+  },
+  "decision": "NO_BLOCKING_FINDING_IN_REVIEWED_SOURCE_SCOPE",
+  "candidateDirectory": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/external-miniapp-generation-fence-source01/immutable01",
+  "baseCommit": "bf19614c6929aab47ded99d29e50d984379b45d6",
+  "manifest": {
+    "sha256": "227186fb1c0240c749cc6ea8861d6a6c85c683d923c55a2d278fa7437e349064",
+    "bytes": 4747,
+    "payloadCount": 23,
+    "payloadBytes": 203040
+  },
+  "productPatch": {
+    "sha256": "f05a97a4449d859cd9e036cb2110ddaad0ae3f78c0e9e67acf220b3a379239a1",
+    "bytes": 26420
+  },
+  "candidateSources": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+      "bytes": 21702,
+      "physicalMode": "0664"
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "sha256": "5486ef02a8bf7f68a2f0ab306ec2318f30b5e8f08983bbd6c6be1950e4e30ceb",
+      "bytes": 34945,
+      "physicalMode": "0664"
+    }
+  ],
+  "originalSessionSHA256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f",
+  "originalTestsSHA256": "836ae3bbd6fe646b74a43eb420f1296140b2e9c09ff7c50e229f8ab5fcfbf718",
+  "scope": "Two original source/test files. Read full candidate session and test file, full patch and declared proof. Reuse prior full original session/test/store reads and bounded adapter/provider/platform reads only after base identity comparison. No author worktree edits, test replay, Swift compilation or Mac action.",
+  "findings": [],
+  "independentIdentityChecks": {
+    "payloadRows": 23,
+    "payloadBytes": 203040,
+    "allDeclaredBytesHashesModesExact": true,
+    "forwardSourceOperations": 13,
+    "reverseSourceOperations": 13,
+    "wholeFileForwardAndReverseExact": true,
+    "testInsertionRemovalRestoresOriginalWholeFile": true,
+    "testInsertionBytes": 17283,
+    "originalTestPrefixBytes": 17660,
+    "originalTestPrefixExact": true,
+    "originalMethodCount": 12,
+    "newMethodCount": 7,
+    "totalAuthoredMethodCount": 19,
+    "original24AuditedSourceBlobsEqualImplementationBase": true,
+    "liveCandidateFilesAndFullBaseGitPatchExact": true,
+    "observedHead": "bf19614c6929aab47ded99d29e50d984379b45d6",
+    "observedStatus": " M AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift\n M HanlinMiniAppsTests/CrossAppInvocationTests.swift\n",
+    "independentlyRetainedOriginalRoutines": 11,
+    "originalTransactionAndPostCommitReturnSuffixExact": true,
+    "transactionAndPostcommitSuffixSHA256": "1003e1efee493ffd122ecb2d6b5e960e3bf5c06fdadc73dfe33353eded12011f",
+    "originalReturnBodyAfterNewAdmissionCheckExact": true,
+    "returnBodySHA256": "c871601205fb25878c3519996bb925e71328a0f2139ce1e2d9ac2815f5c9137b",
+    "originalFileTailFromInputValueExact": true,
+    "originalTwoTaskCancellationChecksRetained": true,
+    "finalManifestAndTwoSourcePostreadExact": true,
+    "finalReadUTC": "2026-12-09T04:51:50.289588+00:00"
+  },
+  "sourceConclusions": [
+    {
+      "topic": "Actual lifecycle and callback route",
+      "sourceLines": [
+        57,
+        101,
+        102,
+        104,
+        117,
+        118,
+        130,
+        134,
+        139
+      ],
+      "conclusion": "The new internal lifecycle helpers contain the original state transitions and are used by the actual load method. The same makeLoadCallbacks factory used by production supplies both platform operations and native completion. Tests call that factory and the production helpers; they do not install a parallel lifecycle state machine or a test-only generation setter."
+    },
+    {
+      "topic": "Origin identity and bounded state",
+      "sourceLines": [
+        57,
+        78,
+        95
+      ],
+      "conclusion": "Both closures retain weak self plus an immutable tuple of the existing generation and requestID. requireCurrentLoad checks generation, immutable session requestID and the restored request ID. No new stored production identity, registry, tombstone or public export is introduced."
+    },
+    {
+      "topic": "Effect and transaction admission",
+      "sourceLines": [
+        159,
+        186,
+        275,
+        280,
+        306
+      ],
+      "conclusion": "The bound callback validates origin at operation/completion entry and carries it through JSON completion to the original finish transaction. Standalone miniapps.return validates before return admission. Existing synchronous attachment effects run on the MainActor without an intervening await after entry validation. Private async calls revalidate at their effect/commit entry; this review does not assume that every await suspends."
+    },
+    {
+      "topic": "Cancelled-load retry",
+      "sourceLines": [
+        59,
+        67,
+        71,
+        95,
+        134
+      ],
+      "conclusion": "A discarded cancelled load has no restored request and its escaped callbacks fail origin validation. Once a new load begins, the generation also differs. Same-generation end/discard guards prevent an old cleanup from clearing the newer load. Existing outer catch-generation check and owned-platform cleanup are retained."
+    },
+    {
+      "topic": "Existing direct callers",
+      "sourceLines": [
+        155,
+        252,
+        271
+      ],
+      "conclusion": "Direct perform and complete remain on the original unfenced contract through nil origin. Direct return remains nonthrowing. The public API set is unchanged; internal helper additions are explicitly declared. No unrelated transport or store error is converted into success."
+    },
+    {
+      "topic": "Cancellation and terminal rules",
+      "sourceLines": [
+        186,
+        205,
+        212,
+        240,
+        306
+      ],
+      "conclusion": "miniapps.cancel retains terminal-only behavior and does not rotate load generation. UI cancel and close retain their original generation retirement. There is no blanket result-is-nil authorization rule that would erase existing context/return or exact retry semantics."
+    },
+    {
+      "topic": "Durable terminal winner and return ACK",
+      "sourceLines": [
+        256,
+        306,
+        314,
+        316,
+        320
+      ],
+      "conclusion": "The existing encoded-byte MiniAppBridgeStore idempotence/conflict transaction and result publication remain unchanged. There is no added postcommit origin check. An already-saved winner therefore keeps its original return acknowledgment when close occurs synchronously during source opening or while source opening is awaited."
+    },
+    {
+      "topic": "Scope of the tests",
+      "conclusion": "The seven additions cover the production callback factory, lifecycle transitions, original store and source-return seam. They do not launch provider.refreshCatalog/provider.launch, a native engine or WKWebView. Their authored assertions are source evidence, not an executed integration result."
+    }
+  ],
+  "testReview": {
+    "status": "NOT_RUN",
+    "allSwiftAndNativeNotRun": true,
+    "originalMethods": [
+      "testCompletionIsSavedBeforeSourceOpensAndSurvivesColdRestore",
+      "testTwoWindowsKeepTheirOwnInputOutputAndCallbacks",
+      "testCancelAndDisplayDoneReturnNoDocumentMutation",
+      "testActualProducerAttachmentOperationsPreserveBytes",
+      "testUnavailableCallbackRetainsResultForSourceRecovery",
+      "testConflictingCompletionIsRejectedWhileIdenticalRetryRemainsIdempotent",
+      "testByteDistinctEquivalentCompletionIsRejectedWithoutOpeningItsCallback",
+      "testStaleSessionCannotAcknowledgeCompletionAfterAnotherSessionCancels",
+      "testTextStudioWindowsRestoreTheirOwnDrafts",
+      "testReusingValueWindowKeepsItsInvocationBindingCurrent",
+      "testRemovingInvocationOwnerCancelsWhileSessionIsStillRetained",
+      "testActualIncomingRequestsCreateDistinctIPadScenes"
+    ],
+    "newMethods": [
+      {
+        "method": "testRetiredLoadOperationCannotAffectReloadedPendingInvocation",
+        "coverage": "Retired operation rejects context, attachment read/write, completion, cancellation and return without writes or source opening; new load remains admitted and completes."
+      },
+      {
+        "method": "testRetiredNativeCompletionCannotPublishForReloadedInvocation",
+        "coverage": "Retired native completion cannot publish before or after the new load commits; current completion saves the expected request/result before opening."
+      },
+      {
+        "method": "testUICancelAndCloseInvalidateEscapedLoadCallbacks",
+        "coverage": "Existing UI cancel and close retire escaped callbacks while preserving the already-selected cancelled terminal result."
+      },
+      {
+        "method": "testCurrentLoadCallbacksPreserveExactRetryAndReturnAcknowledgement",
+        "coverage": "Current callbacks preserve exact-byte retry, byte-distinct conflict and actual failed source-open acknowledgment."
+      },
+      {
+        "method": "testBoundCancelKeepsOriginalGenerationAndTerminalContract",
+        "coverage": "miniapps.cancel keeps its original generation/context/return and terminal conflict behavior."
+      },
+      {
+        "method": "testSynchronousSourceOpenReentrancyPreservesCommittedWinner",
+        "coverage": "Synchronous close from the real source-open closure preserves both native completion and operation completion/return winners."
+      },
+      {
+        "method": "testAwaitedSourceOpenAfterClosePreservesCommittedWinner",
+        "coverage": "A continuation barrier holds the real source-open await, then close occurs before completion. The durable winner and original acknowledgment remain intact."
+      }
+    ],
+    "deferredSourceOpen": "Test-only continuation barrier stores only the pending Bool outcome/continuation; no request identity, result authority or replacement engine. The test completes/cancels its owned task in defer. The bounded 3-second expectation pattern is separately tied to an existing original XCTest source.",
+    "exactExpectedErrorCatches": "New cases catch only their intended CancellationError or MiniAppBridgeError.conflictingResult. Other thrown errors fail the throwing XCTest method.",
+    "counting": "19 authored XCTest methods = 12 retained + 7 appended. Looped variants are not reported as separate executed cases.",
+    "originalAssertions": "Whole original test file is restored exactly by removing the one new insertion; the original 12 method bodies and assertions remain unchanged."
+  },
+  "a2uiInputBoundary": {
+    "packetManifest": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-generator-source03/SOURCE-MANIFEST.json",
+    "packetManifestSHA256": "db1a7ef04e5ef264f3fe3b19f8ff54c127c87cd4e497115ceacbfdded56b4338",
+    "packetMembership": 837,
+    "intersection": [
+      {
+        "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+        "bytes": 19617,
+        "sha256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f",
+        "mode": 420,
+        "gitMode": "100644",
+        "baseGitBlob": "9700d15bd7effbd377772963e2e873b3b93f1b87",
+        "authoredOverlay": false,
+        "role": "appSwiftInventory",
+        "mutableByOriginalGenerator": false
+      }
+    ],
+    "authoredSourceIndex": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-extraction-source03/SOURCE-FILES.json",
+    "authoredSourceIndexSHA256": "818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4",
+    "authoredMembership": 14,
+    "authoredIntersection": [],
+    "candidateMatchesFrozenSession": false,
+    "packetChangedByReview": false,
+    "consequence": "The session is one original 837-file input and zero of the 14 authored overlays. The frozen packet still contains 2c76, while this candidate is 28e760. A future combined generator/native source vector must reconcile that difference separately. This source peer does not relabel, refresh or execute the frozen packet."
+  },
+  "retainedDiagnostics": {
+    "authorSetup": "The initial empty-index worktree setup assertion is retained in candidate metadata and its referenced raw. The corrected current worktree has exactly the two intended modified paths. This was not a product or test failure; no claim is made that the large raw was fully reread in this peer.",
+    "reviewerDisplay": "A reviewer metadata display initially treated the testInsertion string as an object, causing a truncated numeric-index display. The complete retained string was then correctly verified and removed to restore the original test file; no source/test change or execution occurred.",
+    "authorSeparateReadback": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/external-miniapp-generation-fence-source01/IMMUTABLE01-READBACK.json",
+      "bytes": 1030,
+      "sha256": "3c831ea235adfa6e272c4edfc4975b6bd945924dce37a0361e82a73082664504",
+      "body": {
+        "schema": 1,
+        "atUTC": "2026-12-09T04:43:53.387483+00:00",
+        "status": "IMMUTABLE_SOURCE_PACKET_READBACK_ONLY",
+        "directory": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/external-miniapp-generation-fence-source01/immutable01",
+        "manifestSHA256": "227186fb1c0240c749cc6ea8861d6a6c85c683d923c55a2d278fa7437e349064",
+        "payloads": 23,
+        "payloadBytes": 203040,
+        "allBytesModesAndFileSetExact": true,
+        "liveTwoFilesAndWholeGitDiffExact": true,
+        "head": "bf19614c6929aab47ded99d29e50d984379b45d6",
+        "branch": "fix/external-miniapp-callback-generation-20261209-3be487f3",
+        "sourceSHA256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+        "testsSHA256": "5486ef02a8bf7f68a2f0ab306ec2318f30b5e8f08983bbd6c6be1950e4e30ceb",
+        "productPatchSHA256": "f05a97a4449d859cd9e036cb2110ddaad0ae3f78c0e9e67acf220b3a379239a1",
+        "stagedPaths": [],
+        "committed": false,
+        "testRuns": 0,
+        "MacCalls": 0,
+        "swiftCompilation": "NOT_RUN",
+        "independentImplementationReview": "PENDING"
+      }
+    },
+    "oldPendingMetadata": "Author records that still say implementation review PENDING describe their frozen earlier observation and were not edited."
+  },
+  "gates": {
+    "sourceReview": "CLEAR_IN_THIS_SCOPE",
+    "swiftCompilation": "NOT_RUN",
+    "xctest": "NOT_RUN",
+    "nativeEngineOrWK": "NOT_RUN",
+    "sourceCommitByReviewer": false,
+    "testRunsByReviewer": 0,
+    "macCallsByReviewer": 0,
+    "sourceWorktreeMutationsByReviewer": 0,
+    "packetOrControllerMutationsByReviewer": 0,
+    "nativeAllocation": 0,
+    "originalLower19Share11Source59PhysicalReleaseGates": "UNCHANGED"
+  },
+  "proofFiles": [
+    "READSET.json",
+    "INDEPENDENT-CHECKS.json",
+    "VERIFY-SOURCE.py",
+    "FINAL-MEMBERSHIP-POSTREAD.json",
+    "VERIFY-MEMBERSHIP.py",
+    "REVIEWER-DIAGNOSTIC.json",
+    "README.md"
+  ]
+}

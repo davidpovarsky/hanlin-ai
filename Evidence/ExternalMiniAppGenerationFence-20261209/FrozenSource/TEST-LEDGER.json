@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "originalMethods": [
+    "testCompletionIsSavedBeforeSourceOpensAndSurvivesColdRestore",
+    "testTwoWindowsKeepTheirOwnInputOutputAndCallbacks",
+    "testCancelAndDisplayDoneReturnNoDocumentMutation",
+    "testActualProducerAttachmentOperationsPreserveBytes",
+    "testUnavailableCallbackRetainsResultForSourceRecovery",
+    "testConflictingCompletionIsRejectedWhileIdenticalRetryRemainsIdempotent",
+    "testByteDistinctEquivalentCompletionIsRejectedWithoutOpeningItsCallback",
+    "testStaleSessionCannotAcknowledgeCompletionAfterAnotherSessionCancels",
+    "testTextStudioWindowsRestoreTheirOwnDrafts",
+    "testReusingValueWindowKeepsItsInvocationBindingCurrent",
+    "testRemovingInvocationOwnerCancelsWhileSessionIsStillRetained",
+    "testActualIncomingRequestsCreateDistinctIPadScenes"
+  ],
+  "newMethods": [
+    {
+      "method": "testRetiredLoadOperationCannotAffectReloadedPendingInvocation",
+      "scope": "Pending cancelled-load A -> new load B, actual escaped operation closure",
+      "variants": [
+        "context",
+        "readAttachment",
+        "writeAttachment",
+        "complete",
+        "cancel",
+        "return while pending",
+        "return after B saves result"
+      ],
+      "preserves": [
+        "initial loading/request admission",
+        "old cleanup cannot clear B",
+        "no stale attachment/result/open effect",
+        "current exact input and ordinary attachment/result/return"
+      ]
+    },
+    {
+      "method": "testRetiredNativeCompletionCannotPublishForReloadedInvocation",
+      "scope": "Actual native completion A after B",
+      "variants": [
+        "before B result",
+        "after B result"
+      ],
+      "preserves": [
+        "current native completion saves exact ID/value before source opens",
+        "old closure remains retired"
+      ]
+    },
+    {
+      "method": "testUICancelAndCloseInvalidateEscapedLoadCallbacks",
+      "scope": "UI retirement",
+      "variants": [
+        "cancel",
+        "close"
+      ],
+      "preserves": [
+        "cancelled winner",
+        "no stale attachment/result/return or native completion",
+        "original open count remains"
+      ]
+    },
+    {
+      "method": "testCurrentLoadCallbacksPreserveExactRetryAndReturnAcknowledgement",
+      "scope": "Current bound operation/native completion",
+      "variants": [
+        "identical byte retry",
+        "canonically equivalent byte-distinct conflict",
+        "actual failed return acknowledgement"
+      ],
+      "preserves": [
+        "original conflictingResult",
+        "saved exact bytes",
+        "opened/requested/status fields"
+      ]
+    },
+    {
+      "method": "testBoundCancelKeepsOriginalGenerationAndTerminalContract",
+      "scope": "Original miniapps.cancel contract",
+      "variants": [
+        "terminal-only cancel",
+        "same-generation context/return",
+        "conflicting completion"
+      ],
+      "preserves": [
+        "no generation rotation",
+        "original cancellation receipt and source URL"
+      ]
+    },
+    {
+      "method": "testSynchronousSourceOpenReentrancyPreservesCommittedWinner",
+      "scope": "Synchronous reentry after original durable commit",
+      "variants": [
+        "native completion",
+        "standalone miniapps.return"
+      ],
+      "preserves": [
+        "close from actual openSource callback",
+        "no postcommit cancellation error",
+        "saved winner and actual open acknowledgement"
+      ]
+    },
+    {
+      "method": "testAwaitedSourceOpenAfterClosePreservesCommittedWinner",
+      "scope": "Awaited actual openSource entry after durable commit",
+      "variants": [
+        "native completion",
+        "standalone miniapps.return"
+      ],
+      "preserves": [
+        "XCTest expectation observes actual callback entry",
+        "existing3s expectation pattern, no sleeps",
+        "close then release original source-open continuation",
+        "saved winner and actual open acknowledgement"
+      ],
+      "helper": "DeferredSourceOpen is an in-test completion barrier only; it owns no invocation identity/store/engine. finish resolves a pending or later entry so cleanup does not strand that continuation."
+    }
+  ],
+  "counts": {
+    "originalUnchangedMethods": 12,
+    "newAuthoredMethods": 7,
+    "totalAuthoredMethods": 19,
+    "executedMethods": 0
+  },
+  "loopVariantsAreSeparateXCTestCases": false,
+  "baselineStatus": "NOT_RUN",
+  "candidateStatus": "NOT_RUN",
+  "nativeStatus": "NOT_RUN",
+  "noPortableSubstitute": true,
+  "originalMethodBodiesRetainedByteExact": true
+}

@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "status": "SOURCE_ONLY_PROPOSAL_NO_PRODUCT_EDIT",
+  "files": [
+    {
+      "path": "A2UI-INPUT-INTERSECTION.json",
+      "bytes": 1410,
+      "sha256": "fe9b9d7b8c91f4778a940fe5b712205c8c1f766928b5656b34ff3edf8d0a9d91",
+      "mode": 420
+    },
+    {
+      "path": "AUDITOR-LOOKUP-DIAGNOSTIC.json",
+      "bytes": 2414,
+      "sha256": "4d59dfac448585a7cd1231269ecb40c35407ab51551a8b958726c704aa7e344e",
+      "mode": 420
+    },
+    {
+      "path": "CURRENT-CONTRACT.json",
+      "bytes": 11931,
+      "sha256": "3955aff7a8ef96d1a2e191fb3ea0d17ddff2892b3563437c1252797adb73b5e1",
+      "mode": 420
+    },
+    {
+      "path": "ORIGINAL-TEST-METHODS.json",
+      "bytes": 1034,
+      "sha256": "2f7feb45113ea8472bcfee26bd8ffee8d7c73b4f3c615feaeced6cf0d7dbe5a1",
+      "mode": 420
+    },
+    {
+      "path": "README.md",
+      "bytes": 1629,
+      "sha256": "a283029e1321034f6e55f7af83afdfb781f372507cec7b5d55e8b9746a35ec54",
+      "mode": 420
+    },
+    {
+      "path": "REGRESSION-PROPOSAL.json",
+      "bytes": 3727,
+      "sha256": "fed54fd0c63111579109764d2dc50a28578f5dc9224b84fe1318ec51fccec7d8",
+      "mode": 420
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 9607,
+      "sha256": "5ba68db79983629ea52e6a2c42592f16a72d23ef48f7268fa4d3fd30b5835b38",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-READSET.json",
+      "bytes": 10691,
+      "sha256": "a14e6dbab4d9a2956471a4165c635d1a6b623bfc2ad4b5ad523100b1ac58c369",
+      "mode": 420
+    },
+    {
+      "path": "TASK-READSET.json",
+      "bytes": 72933,
+      "sha256": "bda21517f2042aee9baa5ed67c208de296e07b16ec3a6d3da5cdd2396f8ac0cf",
+      "mode": 420
+    },
+    {
+      "path": "readset/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "bytes": 23115,
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7",
+      "mode": 420
+    },
+    {
+      "path": "readset/AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+      "bytes": 27800,
+      "sha256": "9dc4445df16428faa2e8316077481bc353960edceeb20686a571d87ae9d658eb",
+      "mode": 420
+    },
+    {
+      "path": "readset/AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "bytes": 23337,
+      "sha256": "0e97b458e753dfaad9ccdcd03300fe6a6278cdb31160264c10b868ab23b4cd07",
+      "mode": 420
+    },
+    {
+      "path": "readset/AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "bytes": 19617,
+      "sha256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f",
+      "mode": 420
+    },
+    {
+      "path": "readset/AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "bytes": 10013,
+      "sha256": "416b7a39e1a2ccd11c2761639ace808d731edd5ec25b6725e69ed1cd9ce3bd67",
+      "mode": 420
+    },
+    {
+      "path": "readset/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "bytes": 202638,
+      "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb",
+      "mode": 420
+    },
+    {
+      "path": "readset/HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "bytes": 17662,
+      "sha256": "836ae3bbd6fe646b74a43eb420f1296140b2e9c09ff7c50e229f8ab5fcfbf718",
+      "mode": 420
+    },
+    {
+      "path": "readset/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "bytes": 11073,
+      "sha256": "8595195d38affce9282daed01b017ec7053bcdf94b50e911a70450a8c73f5292",
+      "mode": 420
+    },
+    {
+      "path": "readset/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+      "bytes": 8946,
+      "sha256": "247116ecc053640d68d3d683b79c58b4aef9beba17cea151a64c8870372e6531",
+      "mode": 420
+    },
+    {
+      "path": "readset/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",
+      "bytes": 10334,
+      "sha256": "29436a297e5ff84914ecf02783b4f51e1007f485285cdce3bd712b33566796ba",
+      "mode": 420
+    },
+    {
+      "path": "readset/Packages/HanlinExpoUI/src/host-services.ts",
+      "bytes": 10449,
+      "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+      "mode": 420
+    },
+    {
+      "path": "readset/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "bytes": 5153,
+      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+      "mode": 420
+    },
+    {
+      "path": "readset/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "bytes": 20204,
+      "sha256": "a11c19882eb0a0c80df113bea304db46e1408cbac49cf9cc836c47af8f2da822",
+      "mode": 420
+    },
+    {
+      "path": "readset/Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+      "bytes": 11787,
+      "sha256": "223f857f3467377bbf5e64f15b8bdc92783688af81f96de671fa8494b8fec64d",
+      "mode": 420
+    },
+    {
+      "path": "readset/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "bytes": 8678,
+      "sha256": "91997bcf2f94d0ef76e1b0ed61e2f1da73101947c21c47ff2efdd0308d1940e6",
+      "mode": 420
+    },
+    {
+      "path": "readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "bytes": 1461,
+      "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+      "mode": 420
+    },
+    {
+      "path": "readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "bytes": 6454,
+      "sha256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57",
+      "mode": 420
+    },
+    {
+      "path": "readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "bytes": 18267,
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c",
+      "mode": 420
+    },
+    {
+      "path": "readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "bytes": 3619,
+      "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+      "mode": 420
+    },
+    {
+      "path": "readset/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+      "bytes": 44620,
+      "sha256": "f5adca4139fea016f8c5b971aaa9f64b35977ad0adc86ec5c933ff26f05a574b",
+      "mode": 420
+    },
+    {
+      "path": "readset/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift",
+      "bytes": 13824,
+      "sha256": "53c3be52f5de0e1d26fa37e720968a9347f348780fad02b4c52b4831543fc3a7",
+      "mode": 420
+    },
+    {
+      "path": "readset/Scripts/OpenUI/bridge.jsx",
+      "bytes": 11360,
+      "sha256": "b12b444a0792203b14dcdafdea949a47329a82b2a996179de91099f58f1ba72e",
+      "mode": 420
+    },
+    {
+      "path": "readset/Scripts/OpenUI/native-input-order.test.mjs",
+      "bytes": 21550,
+      "sha256": "114099a7d6a6af8fe11ed430e5071ffe077e27f0e4724d9fbc44402bc40a65a4",
+      "mode": 420
+    },
+    {
+      "path": "readset/Scripts/OpenUI/native-runtime.mjs",
+      "bytes": 15375,
+      "sha256": "ccb7ea16164d425623f466523e35b82d3d637720b7cea724cb56ce4e1af96e1e",
+      "mode": 420
+    }
+  ],
+  "counts": {
+    "payloadFiles": 33,
+    "payloadBytes": 662712
+  },
+  "sourceCommit": "724dfc83ec2b4212ee3152fe1b60621bba46fe85"
+}

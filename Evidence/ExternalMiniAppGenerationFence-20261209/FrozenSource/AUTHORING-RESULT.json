@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "atUTC": "2026-12-09T04:36:48.821471+00:00",
+  "sourcePaths": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "bytes": 21702,
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213"
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "bytes": 34945,
+      "sha256": "5486ef02a8bf7f68a2f0ab306ec2318f30b5e8f08983bbd6c6be1950e4e30ceb"
+    }
+  ],
+  "patch": {
+    "bytes": 26420,
+    "sha256": "f05a97a4449d859cd9e036cb2110ddaad0ae3f78c0e9e67acf220b3a379239a1"
+  },
+  "operations": [
+    "extract-original-load-lifecycle-and-production-callbacks",
+    "use-production-operation-factory",
+    "use-production-native-completion-factory",
+    "use-original-cancelled-load-retirement",
+    "preserve-direct-perform-and-check-origin",
+    "carry-origin-to-json-completion",
+    "carry-origin-to-cancellation-write-without-rotation",
+    "guard-standalone-return-admission",
+    "preserve-nonthrowing-direct-return",
+    "preserve-direct-native-completion-and-carry-origin",
+    "guard-json-completion-entry",
+    "carry-origin-to-final-result-write",
+    "guard-final-original-transaction"
+  ],
+  "all13OperationsReverseByteExact": true,
+  "originalTestsPrefixBytesRetained": 17660,
+  "all12OriginalMethodNamesAndBodiesUnchanged": true,
+  "newMethods": [
+    "testRetiredLoadOperationCannotAffectReloadedPendingInvocation",
+    "testRetiredNativeCompletionCannotPublishForReloadedInvocation",
+    "testUICancelAndCloseInvalidateEscapedLoadCallbacks",
+    "testCurrentLoadCallbacksPreserveExactRetryAndReturnAcknowledgement",
+    "testBoundCancelKeepsOriginalGenerationAndTerminalContract",
+    "testSynchronousSourceOpenReentrancyPreservesCommittedWinner",
+    "testAwaitedSourceOpenAfterClosePreservesCommittedWinner"
+  ],
+  "methodCounts": {
+    "original": 12,
+    "new": 7,
+    "authoredTotal": 19,
+    "executed": 0
+  },
+  "productDiffCheck": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "testRuns": 0,
+  "nativeRuns": 0,
+  "swiftCompilerInvoked": false
+}

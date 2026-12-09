@@ -1,0 +1,37 @@
+{
+  "atUTC": "2026-12-09T04:26:37.185481+00:00",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-external-miniapp-generation-3be487f3",
+  "branch": "fix/external-miniapp-callback-generation-20261209-3be487f3",
+  "base": "bf19614c6929aab47ded99d29e50d984379b45d6",
+  "cleanAfterInitialization": true,
+  "paths": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "bytes": 19617,
+      "sha256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f"
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "bytes": 17662,
+      "sha256": "836ae3bbd6fe646b74a43eb420f1296140b2e9c09ff7c50e229f8ab5fcfbf718"
+    }
+  ],
+  "initialDiagnostic": "--no-checkout left the new owned index empty; sparse-checkout set did not initialize it. The initial clean assertion failed before source existed. Exact25019 deletion-status rows are retained, no product edits existed. Original git read-tree -mu HEAD initialized only this empty owned worktree and sparse patterns.",
+  "indexInitialization": {
+    "command": [
+      "git",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-external-miniapp-generation-3be487f3",
+      "read-tree",
+      "-mu",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "initialStatusSHA256": "ec7d2833a947bfd0563f9a71664c7a8b31505cad3ac28cd0a8865b944ac1cd64",
+  "publicRefsChanged": false,
+  "rootWCIChanged": false,
+  "testOrNativeRuns": 0
+}

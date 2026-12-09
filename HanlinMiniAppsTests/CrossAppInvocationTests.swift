@@ -305,4 +305,343 @@ final class CrossAppInvocationTests: XCTestCase {
             UIApplication.shared.requestSceneSessionDestruction(scene.session, options: nil)
         }
     }
+
+    func testRetiredLoadOperationCannotAffectReloadedPendingInvocation() async throws {
+        let (root, store) = try fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let original = request("pending input")
+        try store.enqueue(original)
+        let seed = try store.writeAttachment(Data([1, 2, 3]), name: "original.bin")
+        let seedID = try XCTUnwrap(seed.attachmentID)
+        let attachmentDirectory = try store.attachmentURL(id: seedID).deletingLastPathComponent()
+        let originalFiles = try FileManager.default.contentsOfDirectory(atPath: attachmentDirectory.path).sorted()
+        var openCalls = 0
+        let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { _ in
+            openCalls += 1
+            return true
+        }
+        let firstGeneration = try XCTUnwrap(session.beginLoad())
+        XCTAssertNil(session.beginLoad(), "An already-loading session must not create another generation.")
+        try session.restoreRequest()
+        let retired = session.makeLoadCallbacks(for: firstGeneration)
+        session.discardCancelledLoad(firstGeneration)
+        session.endLoad(firstGeneration)
+        XCTAssertNil(session.request)
+        XCTAssertFalse(session.loading)
+        XCTAssertNil(try store.result(id: original.id))
+        XCTAssertEqual(try store.pendingRequests(), [original])
+
+        let currentGeneration = try XCTUnwrap(session.beginLoad())
+        try session.restoreRequest()
+        let current = session.makeLoadCallbacks(for: currentGeneration)
+        session.discardCancelledLoad(firstGeneration)
+        session.endLoad(firstGeneration)
+        XCTAssertTrue(session.loading, "A retired load's cleanup must not reset the new load.")
+        XCTAssertEqual(session.request, original)
+        XCTAssertNil(session.beginLoad(), "A restored request must retain its current generation.")
+        session.endLoad(currentGeneration)
+
+        let attachmentPayload = String(decoding: try JSONEncoder().encode(
+            ["base64": Data([4, 5, 6]).base64EncodedString(), "name": "new.bin"]), as: UTF8.self)
+        let staleOperations = [
+            ("miniapps.context", "{}"),
+            ("miniapps.readAttachment", "{\"id\":\"\(seedID.uuidString)\"}"),
+            ("miniapps.writeAttachment", attachmentPayload),
+            ("miniapps.complete", #""retired output""#),
+            ("miniapps.cancel", "{}"),
+            ("miniapps.return", "{}")
+        ]
+        for (operation, payload) in staleOperations {
+            do {
+                _ = try await retired.operation(operation, payload)
+                XCTFail("The retired load must not dispatch \(operation).")
+            } catch is CancellationError {}
+        }
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: attachmentDirectory.path).sorted(),
+                       originalFiles)
+        XCTAssertNil(try store.result(id: original.id))
+        XCTAssertEqual(openCalls, 0)
+
+        let context = try await current.operation("miniapps.context", "{}")
+        XCTAssertEqual(try JSONDecoder().decode(MiniAppInvocation.self, from: Data(context.utf8)), original)
+        let encoded = try await current.operation("miniapps.writeAttachment", attachmentPayload)
+        let added = try JSONDecoder().decode(MiniAppContent.self, from: Data(encoded.utf8))
+        XCTAssertEqual(try Data(contentsOf: store.attachmentURL(id: XCTUnwrap(added.attachmentID))), Data([4, 5, 6]))
+        let saved = try await current.operation("miniapps.complete", #""current output""#)
+        XCTAssertEqual(saved, #"{"ok":true}"#)
+        do {
+            _ = try await retired.operation("miniapps.return", "{}")
+            XCTFail("A retired callback must not open the current generation's saved result.")
+        } catch is CancellationError {}
+        XCTAssertEqual(openCalls, 0)
+        _ = try await current.operation("miniapps.return", "{}")
+        XCTAssertEqual(openCalls, 1)
+        XCTAssertEqual(try store.result(id: original.id)?.text, "current output")
+    }
+
+    func testRetiredNativeCompletionCannotPublishForReloadedInvocation() async throws {
+        let (root, store) = try fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let original = request("native input")
+        try store.enqueue(original)
+        var openCalls = 0
+        let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { _ in
+            openCalls += 1
+            XCTAssertEqual(try? store.result(id: original.id)?.text, "current native output")
+            return true
+        }
+        let firstGeneration = try XCTUnwrap(session.beginLoad())
+        try session.restoreRequest()
+        let retired = session.makeLoadCallbacks(for: firstGeneration)
+        session.discardCancelledLoad(firstGeneration)
+        session.endLoad(firstGeneration)
+        let currentGeneration = try XCTUnwrap(session.beginLoad())
+        try session.restoreRequest()
+        let current = session.makeLoadCallbacks(for: currentGeneration)
+        session.endLoad(currentGeneration)
+
+        do {
+            try await retired.complete(.string("retired native output"))
+            XCTFail("The native completion closure must retain its originating load.")
+        } catch is CancellationError {}
+        XCTAssertNil(try store.result(id: original.id))
+        XCTAssertEqual(openCalls, 0)
+        try await current.complete(.string("current native output"))
+        let saved = try XCTUnwrap(store.result(id: original.id))
+        XCTAssertEqual(saved.requestID, original.id)
+        XCTAssertEqual(saved.text, "current native output")
+        XCTAssertEqual(openCalls, 1)
+        do {
+            try await retired.complete(.string("another retired output"))
+            XCTFail("A retained native callback must remain retired after the new result commits.")
+        } catch is CancellationError {}
+        XCTAssertEqual(try store.result(id: original.id), saved)
+        XCTAssertEqual(openCalls, 1)
+    }
+
+    func testUICancelAndCloseInvalidateEscapedLoadCallbacks() async throws {
+        for closesOwner in [false, true] {
+            let (root, store) = try fixture()
+            defer { try? FileManager.default.removeItem(at: root) }
+            let original = request("cancelled input")
+            try store.enqueue(original)
+            var openCalls = 0
+            let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { _ in
+                openCalls += 1
+                return true
+            }
+            let generation = try XCTUnwrap(session.beginLoad())
+            try session.restoreRequest()
+            let callbacks = session.makeLoadCallbacks(for: generation)
+            session.endLoad(generation)
+            if closesOwner { session.close() } else { await session.cancel() }
+            let cancelled = try XCTUnwrap(store.result(id: original.id))
+            XCTAssertEqual(cancelled.status, .cancelled)
+            let opensAfterRetirement = openCalls
+            let filesAfterRetirement = try FileManager.default.contentsOfDirectory(atPath: store.rootURL.path).sorted()
+            for (operation, payload) in [
+                ("miniapps.writeAttachment", #"{"base64":"AQI=","name":"retired.bin"}"#),
+                ("miniapps.complete", #""retired""#),
+                ("miniapps.return", "{}")
+            ] {
+                do {
+                    _ = try await callbacks.operation(operation, payload)
+                    XCTFail("Retired UI ownership must reject \(operation).")
+                } catch is CancellationError {}
+            }
+            do {
+                try await callbacks.complete(.string("retired"))
+                XCTFail("Retired UI ownership must reject native completion.")
+            } catch is CancellationError {}
+            XCTAssertEqual(try store.result(id: original.id), cancelled)
+            XCTAssertEqual(openCalls, opensAfterRetirement)
+            XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: store.rootURL.path).sorted(),
+                           filesAfterRetirement)
+        }
+    }
+
+    func testCurrentLoadCallbacksPreserveExactRetryAndReturnAcknowledgement() async throws {
+        let (root, store) = try fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let original = request("original")
+        try store.enqueue(original)
+        var openCalls = 0
+        let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { _ in
+            openCalls += 1
+            return false
+        }
+        let generation = try XCTUnwrap(session.beginLoad())
+        try session.restoreRequest()
+        let callbacks = session.makeLoadCallbacks(for: generation)
+        session.endLoad(generation)
+        let first = "a\u{0301}\u{0323}", reordered = "a\u{0323}\u{0301}"
+        XCTAssertEqual(first, reordered)
+        XCTAssertNotEqual(Data(first.utf8), Data(reordered.utf8))
+        let payload = String(decoding: try JSONEncoder().encode(first), as: UTF8.self)
+        let accepted = try await callbacks.operation("miniapps.complete", payload)
+        let repeated = try await callbacks.operation("miniapps.complete", payload)
+        XCTAssertEqual(accepted, #"{"ok":true}"#)
+        XCTAssertEqual(repeated, accepted)
+        do {
+            try await callbacks.complete(.string(reordered))
+            XCTFail("A current callback must preserve the original byte-distinct result conflict.")
+        } catch let error as MiniAppBridgeError {
+            XCTAssertEqual(error, .conflictingResult)
+        }
+        XCTAssertEqual(Data(try XCTUnwrap(store.result(id: original.id)).text.utf8), Data(first.utf8))
+        XCTAssertEqual(openCalls, 0)
+        let encoded = try await callbacks.operation("miniapps.return", "{}")
+        let acknowledgement = try XCTUnwrap(
+            try JSONSerialization.jsonObject(with: Data(encoded.utf8)) as? [String: Any])
+        XCTAssertEqual(acknowledgement["ok"] as? Bool, false)
+        XCTAssertEqual(acknowledgement["opened"] as? Bool, false)
+        XCTAssertEqual(acknowledgement["requested"] as? Bool, true)
+        XCTAssertEqual(acknowledgement["status"] as? String, "failed")
+        XCTAssertEqual(openCalls, 1)
+        XCTAssertEqual(Data(try XCTUnwrap(store.result(id: original.id)).text.utf8), Data(first.utf8))
+    }
+
+    func testBoundCancelKeepsOriginalGenerationAndTerminalContract() async throws {
+        let (root, store) = try fixture()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let original = request("cancel operation")
+        try store.enqueue(original)
+        var opened: [URL] = []
+        let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { url in
+            opened.append(url)
+            return true
+        }
+        let generation = try XCTUnwrap(session.beginLoad())
+        try session.restoreRequest()
+        let callbacks = session.makeLoadCallbacks(for: generation)
+        session.endLoad(generation)
+        let acknowledgement = try await callbacks.operation("miniapps.cancel", "{}")
+        XCTAssertEqual(acknowledgement, #"{"ok":true}"#)
+        let cancelled = try XCTUnwrap(store.result(id: original.id))
+        XCTAssertEqual(cancelled.status, .cancelled)
+        XCTAssertTrue(opened.isEmpty)
+        let context = try await callbacks.operation("miniapps.context", "{}")
+        XCTAssertEqual(try JSONDecoder().decode(MiniAppInvocation.self, from: Data(context.utf8)), original)
+        do {
+            _ = try await callbacks.operation("miniapps.complete", #""not the cancelled result""#)
+            XCTFail("The original terminal result must still reject a conflicting completion.")
+        } catch let error as MiniAppBridgeError {
+            XCTAssertEqual(error, .conflictingResult)
+        }
+        _ = try await callbacks.operation("miniapps.return", "{}")
+        XCTAssertEqual(opened, [try XCTUnwrap(original.callbackURL(for: cancelled))])
+        XCTAssertEqual(try store.result(id: original.id), cancelled)
+    }
+
+    func testSynchronousSourceOpenReentrancyPreservesCommittedWinner() async throws {
+        for returnsThroughOperation in [false, true] {
+            let (root, store) = try fixture()
+            defer { try? FileManager.default.removeItem(at: root) }
+            let original = request("input")
+            try store.enqueue(original)
+            weak var retainedSession: HanlinExternalMiniAppSession?
+            var openCalls = 0
+            let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { _ in
+                openCalls += 1
+                XCTAssertEqual(try? store.result(id: original.id)?.text, "committed")
+                retainedSession?.close()
+                return true
+            }
+            retainedSession = session
+            let generation = try XCTUnwrap(session.beginLoad())
+            try session.restoreRequest()
+            let callbacks = session.makeLoadCallbacks(for: generation)
+            session.endLoad(generation)
+            if returnsThroughOperation {
+                _ = try await callbacks.operation("miniapps.complete", #""committed""#)
+                let encoded = try await callbacks.operation("miniapps.return", "{}")
+                let acknowledgement = try XCTUnwrap(
+                    try JSONSerialization.jsonObject(with: Data(encoded.utf8)) as? [String: Any])
+                XCTAssertEqual(acknowledgement["opened"] as? Bool, true)
+                XCTAssertEqual(acknowledgement["status"] as? String, "opened")
+            } else {
+                try await callbacks.complete(.string("committed"))
+            }
+            let saved = try XCTUnwrap(store.result(id: original.id))
+            XCTAssertEqual(saved.status, .success)
+            XCTAssertEqual(saved.text, "committed")
+            XCTAssertEqual(session.result, saved)
+            XCTAssertNil(session.request)
+            XCTAssertEqual(openCalls, 1)
+        }
+    }
+
+    @MainActor
+    private final class DeferredSourceOpen {
+        private let started: XCTestExpectation
+        private var outcome: Bool?
+        private var continuation: CheckedContinuation<Bool, Never>?
+
+        init(started: XCTestExpectation) { self.started = started }
+
+        func open() async -> Bool {
+            started.fulfill()
+            return await withCheckedContinuation { continuation in
+                if let outcome { continuation.resume(returning: outcome) }
+                else { self.continuation = continuation }
+            }
+        }
+
+        func finish(_ opened: Bool) {
+            guard outcome == nil else { return }
+            outcome = opened
+            let pending = continuation
+            continuation = nil
+            pending?.resume(returning: opened)
+        }
+    }
+
+    func testAwaitedSourceOpenAfterClosePreservesCommittedWinner() async throws {
+        for returnsThroughOperation in [false, true] {
+            let (root, store) = try fixture()
+            defer { try? FileManager.default.removeItem(at: root) }
+            let original = request("input")
+            try store.enqueue(original)
+            let started = expectation(description: "The original source-open callback has begun.")
+            let gate = DeferredSourceOpen(started: started)
+            var openCalls = 0
+            let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { _ in
+                openCalls += 1
+                XCTAssertEqual(try? store.result(id: original.id)?.text, "committed")
+                return await gate.open()
+            }
+            let generation = try XCTUnwrap(session.beginLoad())
+            try session.restoreRequest()
+            let callbacks = session.makeLoadCallbacks(for: generation)
+            session.endLoad(generation)
+            let completion = Task { @MainActor in
+                if returnsThroughOperation {
+                    _ = try await callbacks.operation("miniapps.complete", #""committed""#)
+                    let encoded = try await callbacks.operation("miniapps.return", "{}")
+                    let acknowledgement = try XCTUnwrap(
+                        try JSONSerialization.jsonObject(with: Data(encoded.utf8)) as? [String: Any])
+                    XCTAssertEqual(acknowledgement["opened"] as? Bool, true)
+                    XCTAssertEqual(acknowledgement["status"] as? String, "opened")
+                } else {
+                    try await callbacks.complete(.string("committed"))
+                }
+            }
+            defer {
+                gate.finish(false)
+                completion.cancel()
+            }
+            await fulfillment(of: [started], timeout: 3)
+            let saved = try XCTUnwrap(store.result(id: original.id))
+            XCTAssertEqual(saved.status, .success)
+            XCTAssertEqual(saved.text, "committed")
+            session.close()
+            gate.finish(true)
+            try await completion.value
+            XCTAssertEqual(try store.result(id: original.id), saved)
+            XCTAssertEqual(session.result, saved)
+            XCTAssertNil(session.request)
+            XCTAssertFalse(session.returning)
+            XCTAssertEqual(openCalls, 1)
+        }
+    }
 }
