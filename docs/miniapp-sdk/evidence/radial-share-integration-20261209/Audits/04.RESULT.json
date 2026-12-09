@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "Scripts/Audit/audit_miniapp_reachability.py",
+    "--check"
+  ],
+  "sourceBase": "202e9c2564e0398e97dbdc21a86bfde7d4babda1",
+  "mergeHeads": [
+    "e1430f9063827a3e27f0382f2b7ad7008aceaf76",
+    "7c7c9dfd67f838625e998c13dbc74ece23ccdbda"
+  ],
+  "auditorRepairSHA256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+  "startedAtUTC": "2026-12-09T05:11:03.258118+00:00",
+  "elapsedSeconds": 10.087747948942706,
+  "exit": 0,
+  "stdoutSHA256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "PASS: 100 unique source-backed reachability cells; no E2E pass inferred.\n",
+  "stderr": "",
+  "timeoutSeconds": 60,
+  "scope": "Original source audit/generator only, synchronous subprocess completion; no native or E2E claim"
+}

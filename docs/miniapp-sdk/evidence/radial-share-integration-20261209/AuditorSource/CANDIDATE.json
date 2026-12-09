@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/usr/local/bin/node",
+    "--test",
+    "Scripts/Audit/Tests/expo-operation-contract.test.mjs"
+  ],
+  "exit": 0,
+  "elapsedSeconds": 0.2762033959152177,
+  "auditorSHA256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+  "testSHA256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4",
+  "stdoutSHA256": "3dfb4a588309f9a4b296267fbdf5b6883170f6f63bbbc2b0222c4433d9443148",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "\u2714 actual Expo grouped cases and explicitly connected external cases cover the typed facade (20.946007ms)\n\u2714 a delegated prefix cannot hide a missing operation or a disconnected callback (12.051368ms)\n\u2714 the connected assistant factory is explicit without relaxing other constructor arguments (12.998163ms)\n\u2714 Shortcuts progress requires its actual validated callback and owned claimed dispatch (30.031789ms)\n\u2714 unconnected or dead helper validation cannot qualify the Shortcuts operation (6.461364ms)\n\u2714 external operation audit follows the actual generation-bound load callback (11.826308ms)\n\u2714 unused generation validation cannot qualify an unconnected external callback (6.002769ms)\n\u2139 tests 7\n\u2139 suites 0\n\u2139 pass 7\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 203.215371\n",
+  "stderr": "",
+  "timeoutSeconds": 45,
+  "native": "NOT_RUN",
+  "closure": "Synchronous subprocess completion only"
+}

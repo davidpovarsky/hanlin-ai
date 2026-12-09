@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "integrationBase": "202e9c2564e0398e97dbdc21a86bfde7d4babda1",
+  "mergeHeads": [
+    "e1430f9063827a3e27f0382f2b7ad7008aceaf76",
+    "7c7c9dfd67f838625e998c13dbc74ece23ccdbda"
+  ],
+  "productPaths": [
+    "Scripts/Audit/miniapp-expo-operations.mjs",
+    "Scripts/Audit/Tests/expo-operation-contract.test.mjs"
+  ],
+  "actualFirstAuditFailure": "Original Node source audit rejected old inline linkage expectation after approved production callback factory; ../audit-01.RESULT.json and raw retained",
+  "scope": "Replace only callbackInstalled source recognizer in existing auditor with scoped actual load/factory/privateperform/originvalidation reads. Same explicit operation enumeration, delegate, constructor, LiveActivity, Shortcuts ownership and result schema remain. Not a Swift parser or runtime execution proof. Old inline-only source grammar is intentionally replaced to match the reviewed current source.",
+  "preservation": "One exact original callbackInstalled line reverses all auditor changes; original five node-test bodies/prefix byte-exact, two appended tests. Same frozen tests in baseline/candidate.",
+  "candidateAuditorSHA256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+  "testsSHA256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4",
+  "productionSessionSHA256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+  "gates": "Source-only portable contract7 methods; no Swift/native or original app assertion changes; publication held for independent peer."
+}

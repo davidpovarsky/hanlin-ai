@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_affected_validation.AffectedValidationPlannerTests.test_unknown_widget_archive_still_fails_closed",
+    "test_affected_validation.AffectedValidationPlannerTests.test_unknown_path_fails_planner_without_full_fallback",
+    "test_affected_validation.TestDependencyLedgerTests.test_ledger_fails_closed_on_unknown_suite",
+    "test_affected_validation.TestDependencyLedgerTests.test_consumed_docs_not_treated_as_no_impact"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/CI/Tests",
+  "startedAtUTC": "2026-12-09T05:20:29.192173+00:00",
+  "elapsedSeconds": 1.5214454700471833,
+  "exit": 0,
+  "timeoutSeconds": 60,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "daf36df6d70ce6533166e91e6ba8e053e2da3a047cb468e766d377a0f968631b",
+  "stdout": "",
+  "stderr": "test_unknown_widget_archive_still_fails_closed (test_affected_validation.AffectedValidationPlannerTests.test_unknown_widget_archive_still_fails_closed) ... ok\ntest_unknown_path_fails_planner_without_full_fallback (test_affected_validation.AffectedValidationPlannerTests.test_unknown_path_fails_planner_without_full_fallback) ... ok\ntest_ledger_fails_closed_on_unknown_suite (test_affected_validation.TestDependencyLedgerTests.test_ledger_fails_closed_on_unknown_suite) ... ok\ntest_consumed_docs_not_treated_as_no_impact (test_affected_validation.TestDependencyLedgerTests.test_consumed_docs_not_treated_as_no_impact) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 1.330s\n\nOK\n",
+  "scope": "Four unchanged CI methods at exact recorded working vector; no broad-suite replay or native acceptance",
+  "closure": "Synchronous subprocess completion only"
+}

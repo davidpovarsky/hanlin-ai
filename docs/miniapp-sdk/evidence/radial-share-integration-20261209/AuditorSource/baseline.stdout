@@ -1,0 +1,110 @@
+✖ actual Expo grouped cases and explicitly connected external cases cover the typed facade (24.768921ms)
+✖ a delegated prefix cannot hide a missing operation or a disconnected callback (9.655545ms)
+✖ the connected assistant factory is explicit without relaxing other constructor arguments (5.605036ms)
+✖ Shortcuts progress requires its actual validated callback and owned claimed dispatch (5.391823ms)
+✖ unconnected or dead helper validation cannot qualify the Shortcuts operation (6.014435ms)
+✖ external operation audit follows the actual generation-bound load callback (3.605428ms)
+✔ unused generation validation cannot qualify an unconnected external callback (5.820207ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 1
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 182.517248
+
+✖ failing tests:
+
+test at Scripts/Audit/Tests/expo-operation-contract.test.mjs:20:1
+✖ actual Expo grouped cases and explicitly connected external cases cover the typed facade (24.768921ms)
+  Error: Expo external-operation callback linkage changed; delegated source cases are not sufficient.
+      at auditExpoOperationRoutes (file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/miniapp-expo-operations.mjs:23:66)
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/Tests/expo-operation-contract.test.mjs:21:43)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at Scripts/Audit/Tests/expo-operation-contract.test.mjs:31:1
+✖ a delegated prefix cannot hide a missing operation or a disconnected callback (9.655545ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /explicit handlers/. Input:
+  
+  'Error: Expo external-operation callback linkage changed; delegated source cases are not sufficient.'
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/Tests/expo-operation-contract.test.mjs:33:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Expo external-operation callback linkage changed; delegated source cases are not sufficient.
+        at auditExpoOperationRoutes (file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/miniapp-expo-operations.mjs:23:66)
+        at file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/Tests/expo-operation-contract.test.mjs:33:23
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/Tests/expo-operation-contract.test.mjs:33:10)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    expected: /explicit handlers/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at Scripts/Audit/Tests/expo-operation-contract.test.mjs:41:1
+✖ the connected assistant factory is explicit without relaxing other constructor arguments (5.605036ms)
+  Error: Expo external-operation callback linkage changed; delegated source cases are not sufficient.
+      at auditExpoOperationRoutes (file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/miniapp-expo-operations.mjs:23:66)
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/Tests/expo-operation-contract.test.mjs:46:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at Scripts/Audit/Tests/expo-operation-contract.test.mjs:61:1
+✖ Shortcuts progress requires its actual validated callback and owned claimed dispatch (5.391823ms)
+  AssertionError [ERR_ASSERTION]: operation == "miniapps.shortcutProgress"
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/Tests/expo-operation-contract.test.mjs:108:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: Error: Expo external-operation callback linkage changed; delegated source cases are not sufficient.
+        at auditExpoOperationRoutes (file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/miniapp-expo-operations.mjs:23:66)
+        at file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/Tests/expo-operation-contract.test.mjs:108:25
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/Tests/expo-operation-contract.test.mjs:108:12)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    expected: /Shortcuts progress callback linkage changed/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at Scripts/Audit/Tests/expo-operation-contract.test.mjs:122:1
+✖ unconnected or dead helper validation cannot qualify the Shortcuts operation (6.014435ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Shortcuts progress callback linkage changed/. Input:
+  
+  'Error: Expo external-operation callback linkage changed; delegated source cases are not sufficient.'
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/Tests/expo-operation-contract.test.mjs:133:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Expo external-operation callback linkage changed; delegated source cases are not sufficient.
+        at auditExpoOperationRoutes (file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/miniapp-expo-operations.mjs:23:66)
+        at file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/Tests/expo-operation-contract.test.mjs:133:25
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/Tests/expo-operation-contract.test.mjs:133:12)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    expected: /Shortcuts progress callback linkage changed/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at Scripts/Audit/Tests/expo-operation-contract.test.mjs:142:1
+✖ external operation audit follows the actual generation-bound load callback (3.605428ms)
+  Error: Expo external-operation callback linkage changed; delegated source cases are not sufficient.
+      at auditExpoOperationRoutes (file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/miniapp-expo-operations.mjs:23:66)
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/Tests/expo-operation-contract.test.mjs:143:43)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

@@ -1,0 +1,262 @@
+{
+  "manifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-radial-share-integration01/auditor-linkage-repair01/MANIFEST.json",
+    "sha256": "c958f26e920dbd382fda945edc4d284d8c6df12ef6a0393995640b410c84b8c4",
+    "count": 16,
+    "payloadBytes": 82856
+  },
+  "rows": [
+    {
+      "path": "AUDITOR-REPLACEMENT.txt",
+      "bytes": 2055,
+      "sha256": "abf4a7925229aa6e626a5d7724f6288b6c9a56bc28e8883a5d9312a7b71f6393",
+      "mode": 420
+    },
+    {
+      "path": "BASELINE.json",
+      "bytes": 8934,
+      "sha256": "404d505c4a2809bcd651ad80bd021a79d292c4d11b9c4af61033c24c329fae3f",
+      "mode": 420
+    },
+    {
+      "path": "CANDIDATE-auditor.mjs",
+      "bytes": 12339,
+      "sha256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+      "mode": 420
+    },
+    {
+      "path": "CANDIDATE.json",
+      "bytes": 1519,
+      "sha256": "42d581e74497019b3ba119acd1ff9a9a5fa85be20e88084e6e4c7f0881a5d2d5",
+      "mode": 420
+    },
+    {
+      "path": "FROZEN-tests.mjs",
+      "bytes": 14180,
+      "sha256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4",
+      "mode": 420
+    },
+    {
+      "path": "ORIGINAL-auditor.mjs",
+      "bytes": 10574,
+      "sha256": "3f2b99ee458114297b399eaed61a8e7e8aeb691b0afc3fd06b8a1acc7003f618",
+      "mode": 420
+    },
+    {
+      "path": "ORIGINAL-tests.mjs",
+      "bytes": 10882,
+      "sha256": "bf2a3222c90d47d02debbe87c5af8fa14953b64466c473846b5ba9432a6f3550",
+      "mode": 420
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 1580,
+      "sha256": "585783e53d5a64c97cd881df785e5b3167de135c5f1af98dace22a255b65f88c",
+      "mode": 420
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 7222,
+      "sha256": "c6bd759876a77bd676bcab9a9e3634223f59ab72220a34ad962729876da4ffa5",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-EDIT.json",
+      "bytes": 795,
+      "sha256": "55952e02a3741a2f01afd9b4f209da887713b0f5724435f43343469b7b7a6f10",
+      "mode": 420
+    },
+    {
+      "path": "TEST-ADDITION.txt",
+      "bytes": 3298,
+      "sha256": "1d11f4521c045983e3b2fbb1428188e638eca5b20f07e02407b97fd18aede132",
+      "mode": 420
+    },
+    {
+      "path": "TEST-FREEZE.json",
+      "bytes": 564,
+      "sha256": "63abdd5f39a30a8fed66caef268f8f8cc1a562d058146e2d68383c2d3fe644b3",
+      "mode": 420
+    },
+    {
+      "path": "baseline.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "baseline.stdout",
+      "bytes": 8105,
+      "sha256": "b5544e92d04e7492fbe93d8354fd6d775db5032f3c24ca35d376c308c0e7772e",
+      "mode": 420
+    },
+    {
+      "path": "candidate.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "candidate.stdout",
+      "bytes": 809,
+      "sha256": "3dfb4a588309f9a4b296267fbdf5b6883170f6f63bbbc2b0222c4433d9443148",
+      "mode": 420
+    }
+  ],
+  "reversals": {
+    "auditorOneBlockByteExact": true,
+    "testsWholeOriginalPrefixExact": true,
+    "oldAuditorSHA256": "3f2b99ee458114297b399eaed61a8e7e8aeb691b0afc3fd06b8a1acc7003f618",
+    "newAuditorSHA256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+    "oldTestSHA256": "bf2a3222c90d47d02debbe87c5af8fa14953b64466c473846b5ba9432a6f3550",
+    "newTestSHA256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4",
+    "oldTestNames": [
+      "actual Expo grouped cases and explicitly connected external cases cover the typed facade",
+      "a delegated prefix cannot hide a missing operation or a disconnected callback",
+      "the connected assistant factory is explicit without relaxing other constructor arguments",
+      "Shortcuts progress requires its actual validated callback and owned claimed dispatch",
+      "unconnected or dead helper validation cannot qualify the Shortcuts operation"
+    ],
+    "newTestNames": [
+      "external operation audit follows the actual generation-bound load callback",
+      "unused generation validation cannot qualify an unconnected external callback"
+    ],
+    "unchangedAuditorPrefixBytes": 1162,
+    "unchangedAuditorSuffixBytes": 9122
+  },
+  "git": [
+    {
+      "path": "Scripts/Audit/miniapp-expo-operations.mjs",
+      "base": "202e9c2564e0398e97dbdc21a86bfde7d4babda1",
+      "baseSHA256": "3f2b99ee458114297b399eaed61a8e7e8aeb691b0afc3fd06b8a1acc7003f618",
+      "baseGitBlob": "e80e4f80d5f5e89bc91ad693a47bc309a200a91a",
+      "currentSHA256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+      "bytes": 12339,
+      "physicalMode": "0664"
+    },
+    {
+      "path": "Scripts/Audit/Tests/expo-operation-contract.test.mjs",
+      "base": "202e9c2564e0398e97dbdc21a86bfde7d4babda1",
+      "baseSHA256": "bf2a3222c90d47d02debbe87c5af8fa14953b64466c473846b5ba9432a6f3550",
+      "baseGitBlob": "ae7e47fb5611baf3be633bd382d1a16cde138ff7",
+      "currentSHA256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4",
+      "bytes": 14180,
+      "physicalMode": "0664"
+    }
+  ],
+  "liveDiff": {
+    "gitHead": "202e9c2564e0398e97dbdc21a86bfde7d4babda1",
+    "base": "202e9c2564e0398e97dbdc21a86bfde7d4babda1",
+    "paths": [
+      "Scripts/Audit/miniapp-expo-operations.mjs",
+      "Scripts/Audit/Tests/expo-operation-contract.test.mjs"
+    ],
+    "fullBaseGitDiffByteExactToFrozenPatch": true,
+    "patchSHA256": "c6bd759876a77bd676bcab9a9e3634223f59ab72220a34ad962729876da4ffa5",
+    "patchBytes": 7222,
+    "selectedStatus": " M Scripts/Audit/Tests/expo-operation-contract.test.mjs\n M Scripts/Audit/miniapp-expo-operations.mjs\n",
+    "initialAuditEmbeddedStdoutStderrHashesExact": true,
+    "noWorktreeOrIndexWrites": true
+  },
+  "actualSession": {
+    "path": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+    "bytes": 21702,
+    "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+    "equalApproved7c7cGitBlob": true,
+    "ranges": [
+      {
+        "needle": "private typealias LoadOrigin",
+        "from": 57,
+        "to": 57
+      },
+      {
+        "needle": "func load() async",
+        "from": 101,
+        "to": 153
+      },
+      {
+        "needle": "func makeLoadCallbacks(for generation",
+        "from": 78,
+        "to": 93
+      },
+      {
+        "needle": "private func perform(_ operation",
+        "from": 159,
+        "to": 198
+      },
+      {
+        "needle": "private func requireCurrentLoad",
+        "from": 95,
+        "to": 99
+      }
+    ]
+  },
+  "runs": [
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "Scripts/Audit/Tests/expo-operation-contract.test.mjs"
+      ],
+      "exit": 1,
+      "elapsedSeconds": 0.31997203500941396,
+      "auditorSHA256": "3f2b99ee458114297b399eaed61a8e7e8aeb691b0afc3fd06b8a1acc7003f618",
+      "testSHA256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4",
+      "stdoutSHA256": "b5544e92d04e7492fbe93d8354fd6d775db5032f3c24ca35d376c308c0e7772e",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeoutSeconds": 45,
+      "native": "NOT_RUN",
+      "closure": "Synchronous subprocess completion only",
+      "nodeSummary": {
+        "tests": 7,
+        "suites": 0,
+        "pass": 1,
+        "fail": 6,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 182.517248
+      }
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "Scripts/Audit/Tests/expo-operation-contract.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.2762033959152177,
+      "auditorSHA256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+      "testSHA256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4",
+      "stdoutSHA256": "3dfb4a588309f9a4b296267fbdf5b6883170f6f63bbbc2b0222c4433d9443148",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeoutSeconds": 45,
+      "native": "NOT_RUN",
+      "closure": "Synchronous subprocess completion only",
+      "nodeSummary": {
+        "tests": 7,
+        "suites": 0,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 203.215371
+      }
+    }
+  ],
+  "initialAudit": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-radial-share-integration01/audit-01.RESULT.json",
+    "bytes": 1641,
+    "sha256": "79595ae9b80a3c8755ecf329573958ef2bbe39408a60f349622be06bfca0222f",
+    "embeddedStreamHashesExact": true
+  },
+  "actions": {
+    "nodeCalls": 0,
+    "swiftCalls": 0,
+    "candidateImports": 0,
+    "testsReplayed": 0,
+    "macActions": 0,
+    "worktreeWrites": 0
+  }
+}

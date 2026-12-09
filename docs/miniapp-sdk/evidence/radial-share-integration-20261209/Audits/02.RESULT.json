@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/local/bin/node",
+    "Scripts/Audit/audit-miniapp-sdk.mjs",
+    "--typescript-module",
+    "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+    "--check"
+  ],
+  "sourceBase": "202e9c2564e0398e97dbdc21a86bfde7d4babda1",
+  "mergeHeads": [
+    "e1430f9063827a3e27f0382f2b7ad7008aceaf76",
+    "7c7c9dfd67f838625e998c13dbc74ece23ccdbda"
+  ],
+  "auditorRepairSHA256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+  "startedAtUTC": "2026-12-09T05:10:50.326212+00:00",
+  "elapsedSeconds": 0.7629078539321199,
+  "exit": 0,
+  "stdoutSHA256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "PASS: SDK source inventory matches 104 sources and 223 local public exports.\n",
+  "stderr": "",
+  "timeoutSeconds": 60,
+  "scope": "Original source audit/generator only, synchronous subprocess completion; no native or E2E claim"
+}

@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "path": "AUDITOR-REPLACEMENT.txt",
+      "bytes": 2055,
+      "sha256": "abf4a7925229aa6e626a5d7724f6288b6c9a56bc28e8883a5d9312a7b71f6393",
+      "mode": 420
+    },
+    {
+      "path": "BASELINE.json",
+      "bytes": 8934,
+      "sha256": "404d505c4a2809bcd651ad80bd021a79d292c4d11b9c4af61033c24c329fae3f",
+      "mode": 420
+    },
+    {
+      "path": "CANDIDATE-auditor.mjs",
+      "bytes": 12339,
+      "sha256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+      "mode": 420
+    },
+    {
+      "path": "CANDIDATE.json",
+      "bytes": 1519,
+      "sha256": "42d581e74497019b3ba119acd1ff9a9a5fa85be20e88084e6e4c7f0881a5d2d5",
+      "mode": 420
+    },
+    {
+      "path": "FROZEN-tests.mjs",
+      "bytes": 14180,
+      "sha256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4",
+      "mode": 420
+    },
+    {
+      "path": "ORIGINAL-auditor.mjs",
+      "bytes": 10574,
+      "sha256": "3f2b99ee458114297b399eaed61a8e7e8aeb691b0afc3fd06b8a1acc7003f618",
+      "mode": 420
+    },
+    {
+      "path": "ORIGINAL-tests.mjs",
+      "bytes": 10882,
+      "sha256": "bf2a3222c90d47d02debbe87c5af8fa14953b64466c473846b5ba9432a6f3550",
+      "mode": 420
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 1580,
+      "sha256": "585783e53d5a64c97cd881df785e5b3167de135c5f1af98dace22a255b65f88c",
+      "mode": 420
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 7222,
+      "sha256": "c6bd759876a77bd676bcab9a9e3634223f59ab72220a34ad962729876da4ffa5",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-EDIT.json",
+      "bytes": 795,
+      "sha256": "55952e02a3741a2f01afd9b4f209da887713b0f5724435f43343469b7b7a6f10",
+      "mode": 420
+    },
+    {
+      "path": "TEST-ADDITION.txt",
+      "bytes": 3298,
+      "sha256": "1d11f4521c045983e3b2fbb1428188e638eca5b20f07e02407b97fd18aede132",
+      "mode": 420
+    },
+    {
+      "path": "TEST-FREEZE.json",
+      "bytes": 564,
+      "sha256": "63abdd5f39a30a8fed66caef268f8f8cc1a562d058146e2d68383c2d3fe644b3",
+      "mode": 420
+    },
+    {
+      "path": "baseline.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "baseline.stdout",
+      "bytes": 8105,
+      "sha256": "b5544e92d04e7492fbe93d8354fd6d775db5032f3c24ca35d376c308c0e7772e",
+      "mode": 420
+    },
+    {
+      "path": "candidate.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "candidate.stdout",
+      "bytes": 809,
+      "sha256": "3dfb4a588309f9a4b296267fbdf5b6883170f6f63bbbc2b0222c4433d9443148",
+      "mode": 420
+    }
+  ],
+  "count": 16,
+  "bytes": 82856,
+  "sourceStatus": "FROZEN_PENDING_PEER"
+}
