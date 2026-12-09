@@ -9,3 +9,5 @@ Both package identity and recipe correspondence are checked against the exact ha
 The future profile retains20-second requests,570seconds of work plus30seconds of closure, the original600-second outer and proposed660-second Sentinel margin. Original per-response, decoded, aggregate and64MiB owned-storage bounds remain. Eighteen requests fit the original30 ceiling; no ancillary request, retry, redirect, alternate source, key import or signature action is introduced.
 
 The source-time accepted201 baseline is historical. Separate Node and Netbase acceptance is not assumed or rewritten. This preparation adds zero custody; root must reconcile later accepted tranches before result intake. Source review, exact original outer binding, fresh root authorization and one future operation remain separate gates.
+
+The e17519e5 source snapshot is preserved. A later static inspection found one overescaped raw-regex tab token, which would reject the original declaration before any request. The successor corrects that emitted literal and its author-template spelling, with dependent hashes updated. No collector, test or key operation was used for this correction.

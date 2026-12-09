@@ -80,7 +80,7 @@
     "rawSoleSourceAppendLoop": "for _i in $_arch_keys; do\n\tsource=\"$source ${_i#*:}\"\ndone",
     "sourceLoopEvaluated": false
   },
-  "collector_sha256": "24e25139bcf5cd08c0f02101780eb6f4f4468ed09b20b336dda794dcd4c60aa5",
+  "collector_sha256": "9b2ed70d10eca8797efad14130d59b965a4bbdbe84049ae3136b7e9177b14bc4",
   "inputs": [
     {
       "expectedBytes": null,
