@@ -1,0 +1,86 @@
+{
+  "alias": "services-6.4",
+  "archiveParsingPerformed": false,
+  "bytesNormalizedOrRewritten": false,
+  "controllerCommit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+  "controllerSHA256": "2f7b7b256b7c455bf046b5638bc3d6aa4723f66ac79ffcb544c8e17502e7d1ef",
+  "distributionAllowed": false,
+  "elapsedSeconds": 0.8480976250000001,
+  "finishedUTC": "2026-12-09T04:56:51.484897+00:00",
+  "http": {
+    "entityBytesOnlyNotHTTPFraming": true,
+    "reason": "OK",
+    "redirectsFollowed": 0,
+    "status": 200
+  },
+  "limits": {
+    "allRecipeInputsOrCorrespondingSourceComplete": false,
+    "hostToolchainVersionsExcluded": true,
+    "rawHTTPHeadersExcluded": true,
+    "rawNamedRefIsNotAnImmutableCommit": true,
+    "rawPathsAndRequestIdentifiersExcluded": true,
+    "receiptStorageObservationIsNotPeakOrWholeHostAccounting": true
+  },
+  "maximumRequests": 1,
+  "nativeExecutions": 0,
+  "packageInstallations": 0,
+  "payload": {
+    "bytes": 12813,
+    "path": "payloads/services-6.4",
+    "sha256": "f6183055fd949f9c53d49ee620f85d0150123ea691d25ed1bba0c641b4ee2f48",
+    "sha512": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888"
+  },
+  "planSHA256": "e558ce17ab07dace3679fbf64fa10b1c1e01244f3c4241d04123dcf7161f591a",
+  "productAcceptance": false,
+  "rawReceiptIdentity": {
+    "bytes": 8516,
+    "logicalRecord": "services/receipt.json",
+    "sha256": "891333885668ca87eb8b6453cc159186144f216ab2d0ebab09b513dd05af3b51"
+  },
+  "recipe": {
+    "aportsRevision": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+    "declaredInputCount": 14,
+    "installedPackages": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "GPL-2.0-only",
+        "name": "alpine-baselayout",
+        "version": "3.8.0-r0"
+      },
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "GPL-2.0-only",
+        "name": "alpine-baselayout-data",
+        "version": "3.8.0-r0"
+      }
+    ],
+    "officialRecipeResponseSHA256": "4d0728a54e68e8a9fc48ce5f6ebe91bd37cf18ddcccbab7369acf6d9b44155fe",
+    "originPackage": "alpine-baselayout",
+    "recipeGitBlobID": "5eb07ed9670c247267b5ebd5c62401fdff79a97e",
+    "recipeSHA256": "3fe6822a5c196cbd2c9deef7d29a79719e87574fd32b0ddbb9bb45b9936a720f"
+  },
+  "recipePayloadSHA512Verified": true,
+  "remoteCommitVerified": false,
+  "remoteNamedRef": "v6.4",
+  "requestCount": 1,
+  "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+  "requestFinishedUTC": "2026-12-09T04:56:51.483329+00:00",
+  "requestStartedUTC": "2026-12-09T04:56:50.874258+00:00",
+  "responseBodyComplete": true,
+  "retries": 0,
+  "schema": "hanlin.netbase.safe-result-projection.v1",
+  "signatureVerified": false,
+  "sourceCustodyQualified": true,
+  "sourceGitRevision": null,
+  "sourceInputKind": "RAW_TEXT",
+  "sourceOrPatchExecuted": false,
+  "sourceVersion": "6.4",
+  "startedUTC": "2026-12-09T04:56:50.636814+00:00",
+  "status": "ORIGINAL_NETBASE_SERVICES_RAW_TEXT_RECIPE_SHA512_VERIFIED",
+  "substitutions": 0,
+  "textUTF8ValidatedAfterChecksum": true,
+  "unit": "NETBASE_SERVICES_ORIGINAL_RAW_TEXT",
+  "url": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services",
+  "workElapsedSeconds": 0.847798209,
+  "workFinishedUTC": "2026-12-09T04:56:51.484596+00:00"
+}

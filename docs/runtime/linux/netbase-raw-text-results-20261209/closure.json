@@ -1,0 +1,116 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "author": "/root/quality_upstream",
+  "canonicalSourceRoot": "d11136678a56c45ec71e14081eda566601cd4a82",
+  "closedAtUTC": "2026-12-09T05:04:19.799592+00:00",
+  "completeCorrespondingSource": false,
+  "conditionalAccounting": "201 to 203 after independent Netbase result acceptance; if root separately accepts the distinct Node1 row, 202 to 204. This closure does not assert the current root-accepted total.",
+  "disposition": "CLOSED_NETBASE_TWO_RAW_TEXT_OPERATIONS_CONSISTENT",
+  "distributionAllowed": false,
+  "executedSourceCommit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+  "historicalRecordsPreserved": {
+    "closeoutsResultReviewPending": true,
+    "originalLedgerMissingCustodyStates": true,
+    "rootAuthorizationNotYetExecutedState": true,
+    "sourcePlansPendingReviewAndAuthorization": true
+  },
+  "independentResultReview": "PENDING",
+  "licenseClearance": false,
+  "limitations": [
+    "v6.4 is a named ref; no immutable upstream Netbase commit or signature was verified.",
+    "Checksums bind the received bytes to the retained Alpine recipe; they do not establish source completeness, build reproduction, license or security clearance.",
+    "Twelve previously custodied baselayout files plus these two aliases cover 14 literal checksum rows, without resolving computed install/build inputs or complete corresponding source.",
+    "Cleanup establishes saved normal leader reap and later numeric-PID absence/tmp-empty observations only; no arbitrary descendant clearance.",
+    "Bounds were enforced by the original operation; retained storage observations are not peak or whole-host accounting.",
+    "Source-review and historical input-collection operations were not repeated.",
+    "Raw host versions, headers/request IDs, markers, arguments, environment, jobs and process identifiers remain private."
+  ],
+  "newLiveOperations": {
+    "HTTP": 0,
+    "archiveReadsOrParsing": 0,
+    "collectors": 0,
+    "deviceQueries": 0,
+    "importsOfProjectCode": 0,
+    "jobQueries": 0,
+    "native": 0,
+    "processQueries": 0,
+    "signatures": 0,
+    "tests": 0
+  },
+  "productAcceptance": false,
+  "profiles": [
+    {
+      "actualHTTPStatus": 200,
+      "actualRequests": 1,
+      "collectorSeconds": 2.0443025,
+      "outerProjection": "profiles/netbase-protocols/outer-projection.json",
+      "outerSeconds": 2.300480791,
+      "payload": {
+        "bytes": 3144,
+        "path": "payloads/protocols-6.4",
+        "sha256": "4959498abbadaa1e50894a266f8d0d94500101cfe5b5f09dcad82e9d5bdfab46",
+        "sha512": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15"
+      },
+      "profile": "netbase-protocols",
+      "requestWindowUTC": [
+        "2026-12-09T04:54:45.076697+00:00",
+        "2026-12-09T04:54:46.901821+00:00"
+      ],
+      "resultProjection": "profiles/netbase-protocols/result.json",
+      "savedCloseoutUTC": "2026-12-09T04:56:44.536707+00:00",
+      "terminalWindowUTC": [
+        "2026-12-09T04:54:44.585350+00:00",
+        "2026-12-09T04:54:46.981146+00:00"
+      ]
+    },
+    {
+      "actualHTTPStatus": 200,
+      "actualRequests": 1,
+      "collectorSeconds": 0.8480976250000001,
+      "outerProjection": "profiles/netbase-services/outer-projection.json",
+      "outerSeconds": 1.070365709,
+      "payload": {
+        "bytes": 12813,
+        "path": "payloads/services-6.4",
+        "sha256": "f6183055fd949f9c53d49ee620f85d0150123ea691d25ed1bba0c641b4ee2f48",
+        "sha512": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888"
+      },
+      "profile": "netbase-services",
+      "requestWindowUTC": [
+        "2026-12-09T04:56:50.874258+00:00",
+        "2026-12-09T04:56:51.483329+00:00"
+      ],
+      "resultProjection": "profiles/netbase-services/result.json",
+      "savedCloseoutUTC": "2026-12-09T04:57:31.232046+00:00",
+      "terminalWindowUTC": [
+        "2026-12-09T04:56:50.323813+00:00",
+        "2026-12-09T04:56:51.524118+00:00"
+      ]
+    }
+  ],
+  "readerHistory": {
+    "classification": "Reviewer saved-ledger lookup only; no actual collection failure or replay",
+    "correction": "Use exact originPackage alpine-baselayout",
+    "lookupFailurePreserved": true
+  },
+  "rootAcceptance": "PENDING",
+  "rootAuthorizationIdentity": {
+    "bytes": 3432,
+    "logicalRecord": "rootIntake/authorization.json",
+    "sha256": "21a83ff3e8df3921d94ed689b75d8e6a4bf1d8494304930292d67934625b1129"
+  },
+  "schema": 1,
+  "scope": "Two already closed original raw-text operations, authoring from saved evidence only.",
+  "securityClearance": false,
+  "separateNode1Counted": false,
+  "sourcePeerSHA256": "65bb7ae555245694bc8af4031b46d332926fd932e60c4fa1ea0ce49a56ec4be4",
+  "sourceTimeBaseline": 201,
+  "totals": {
+    "HTTP200": 2,
+    "actualRequests": 2,
+    "newDistinctRecipeRows": 2,
+    "payloadBytes": 15957
+  },
+  "type": "SAFE_NETBASE_RAW_TEXT_RESULT_CLOSURE"
+}

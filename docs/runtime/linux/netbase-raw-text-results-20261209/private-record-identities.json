@@ -1,0 +1,205 @@
+{
+  "privateClosedSnapshot": {
+    "bytes": 401160,
+    "sha256": "2934cda7ae64a4c006f0e192388c6a666afecc8f6b9655fc4185d8df5c5f3446"
+  },
+  "records": [
+    {
+      "bytes": 6659,
+      "logicalRecord": "protocols/frozen-plan.json",
+      "sha256": "6181e2b0b9974a5418c15eac3f361d73b82ec143565abe7287c06499f85c49a2"
+    },
+    {
+      "bytes": 218,
+      "logicalRecord": "protocols/one-request-marker.json",
+      "sha256": "aa766fb493c8340901c3087d0a6cdafb8af0130326e0f0166f3423920807ba73"
+    },
+    {
+      "bytes": 3144,
+      "logicalRecord": "protocols/protocols-6.4",
+      "sha256": "4959498abbadaa1e50894a266f8d0d94500101cfe5b5f09dcad82e9d5bdfab46"
+    },
+    {
+      "bytes": 8514,
+      "logicalRecord": "protocols/receipt.json",
+      "sha256": "e1617ff439879fd77aaeb5783971435ad56b499955e34d64aeaf3a05a805e58f"
+    },
+    {
+      "bytes": 2794,
+      "logicalRecord": "protocols/reference-bindings.json",
+      "sha256": "e3f685a4c8421430ddd1ce79b999a992e27940af36768bbd38ae32e9649dc4fb"
+    },
+    {
+      "bytes": 109,
+      "logicalRecord": "protocolsOuter/.storage-pin",
+      "sha256": "c3b705cf29bb09785342f1c56ddf7cf211c63b7ce9b2729df01ef8b8f4c235c1"
+    },
+    {
+      "bytes": 0,
+      "logicalRecord": "protocolsOuter/collector.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 7354,
+      "logicalRecord": "protocolsOuter/collector.stdout",
+      "sha256": "98fe966e6bef133f20209674c165ab74a30f0e1a052f14899ad406d31da32d2b"
+    },
+    {
+      "bytes": 1983,
+      "logicalRecord": "protocolsOuter/dispatch-result.json",
+      "sha256": "1e50797aa9e8d66f7cd59f33b6fd16116e14a1eea58a9779b18e6d5fa6b8d6a9"
+    },
+    {
+      "bytes": 1501,
+      "logicalRecord": "protocolsOuter/dispatch-start.json",
+      "sha256": "75b11078b4fe1f294f56ff9ca6ca9f42e865a7c8cc69bc2311044875c7c6982a"
+    },
+    {
+      "bytes": 4582,
+      "logicalRecord": "protocolsOuter/dispatch.py",
+      "sha256": "d7d33a5d06e92394dd9c2d2600e3203ece2c120627af9394bbf7814e6de4c658"
+    },
+    {
+      "bytes": 2098,
+      "logicalRecord": "protocolsOuter/root-closeout.json",
+      "sha256": "52b1d749b81a713e9b4d08d62be7df897486d35933f199ec0cee860169b2c2d4"
+    },
+    {
+      "bytes": 30045,
+      "logicalRecord": "protocolsOuter/root-review.json",
+      "sha256": "65bb7ae555245694bc8af4031b46d332926fd932e60c4fa1ea0ce49a56ec4be4"
+    },
+    {
+      "bytes": 2451,
+      "logicalRecord": "protocolsOuter/sentinel-job.json",
+      "sha256": "08c13f42a19628ba75ec9d53ead6961f9aee262e559862f28015838226049b9e"
+    },
+    {
+      "bytes": 30510,
+      "logicalRecord": "protocolsOuter/source-delta.patch",
+      "sha256": "ff7df95f6df37480e8304998410f959ba16d0497b3f3519c732c706f13b4efa0"
+    },
+    {
+      "bytes": 188,
+      "logicalRecord": "rootIntake/authorization-df-k.txt",
+      "sha256": "e544bc288470ce5f03a80b6564eb6b7f6c2941fb8fab152a1f452d9d44b4381e"
+    },
+    {
+      "bytes": 5174,
+      "logicalRecord": "rootIntake/authorization-source.py",
+      "sha256": "a8d5dda942e14208416a4ca6ac1f21ed476570e2fb28d6d1df4da53d4c1e465b"
+    },
+    {
+      "bytes": 3432,
+      "logicalRecord": "rootIntake/authorization.json",
+      "sha256": "21a83ff3e8df3921d94ed689b75d8e6a4bf1d8494304930292d67934625b1129"
+    },
+    {
+      "bytes": 6819,
+      "logicalRecord": "rootIntake/close-profile.py",
+      "sha256": "4f7c55d74daf8e43ccbdcaf03b7c49a6de920b64458bba7cb96936ecaa46b9d6"
+    },
+    {
+      "bytes": 520,
+      "logicalRecord": "rootIntake/result.json",
+      "sha256": "259f38f2ba5db0517ce6c743edce321ca7211f94bd690c4c458342aa6c36a3f2"
+    },
+    {
+      "bytes": 1023,
+      "logicalRecord": "rootIntake/sentinel-job.json",
+      "sha256": "11f2065ff62c20bca25924d81c0fbf5aff637074f10e9746a97f30c5d138563c"
+    },
+    {
+      "bytes": 11852,
+      "logicalRecord": "rootIntake/source.py",
+      "sha256": "3052bf3e66569b2d3254580dd7c0b944dff0bc0826af9b676831227ca02138a9"
+    },
+    {
+      "bytes": 6648,
+      "logicalRecord": "services/frozen-plan.json",
+      "sha256": "e558ce17ab07dace3679fbf64fa10b1c1e01244f3c4241d04123dcf7161f591a"
+    },
+    {
+      "bytes": 217,
+      "logicalRecord": "services/one-request-marker.json",
+      "sha256": "45bf3177a936c0bb76c5dc99afef275c8a52e23bd61881c58441d9b549c88f57"
+    },
+    {
+      "bytes": 8516,
+      "logicalRecord": "services/receipt.json",
+      "sha256": "891333885668ca87eb8b6453cc159186144f216ab2d0ebab09b513dd05af3b51"
+    },
+    {
+      "bytes": 2794,
+      "logicalRecord": "services/reference-bindings.json",
+      "sha256": "e3f685a4c8421430ddd1ce79b999a992e27940af36768bbd38ae32e9649dc4fb"
+    },
+    {
+      "bytes": 12813,
+      "logicalRecord": "services/services-6.4",
+      "sha256": "f6183055fd949f9c53d49ee620f85d0150123ea691d25ed1bba0c641b4ee2f48"
+    },
+    {
+      "bytes": 108,
+      "logicalRecord": "servicesOuter/.storage-pin",
+      "sha256": "3044e792d1ebe0aee43b6aa73d6fdbcba2184a163bcb2c98d485a37c0b480baf"
+    },
+    {
+      "bytes": 0,
+      "logicalRecord": "servicesOuter/collector.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 7356,
+      "logicalRecord": "servicesOuter/collector.stdout",
+      "sha256": "093d00f9e14dcf0cd611ffd388158a98c35525665175125b997a7faff58223e4"
+    },
+    {
+      "bytes": 1980,
+      "logicalRecord": "servicesOuter/dispatch-result.json",
+      "sha256": "c43049244cb54b026e366feaba8985f5e2a89dc275dc12fc9cfda46d8f0186fb"
+    },
+    {
+      "bytes": 1498,
+      "logicalRecord": "servicesOuter/dispatch-start.json",
+      "sha256": "f4ecc441c1a30b617a8f599a84c181819e03450db91f54688d318eb62eeff84f"
+    },
+    {
+      "bytes": 4576,
+      "logicalRecord": "servicesOuter/dispatch.py",
+      "sha256": "8ad215a93fdc53d964be3517462772b510a43fe73888722c3634f496ff97357b"
+    },
+    {
+      "bytes": 2277,
+      "logicalRecord": "servicesOuter/root-closeout.json",
+      "sha256": "bd5b2ea4f12c08cd389ae16b85f33fa643ae39b9146462f46ba90ffdca46955a"
+    },
+    {
+      "bytes": 30045,
+      "logicalRecord": "servicesOuter/root-review.json",
+      "sha256": "65bb7ae555245694bc8af4031b46d332926fd932e60c4fa1ea0ce49a56ec4be4"
+    },
+    {
+      "bytes": 2448,
+      "logicalRecord": "servicesOuter/sentinel-job.json",
+      "sha256": "2867c3aee2ccf9293f376c417a0e7c0b683819077d59c84d1950102d197ae49f"
+    },
+    {
+      "bytes": 30490,
+      "logicalRecord": "servicesOuter/source-delta.patch",
+      "sha256": "250dd72ae21c2e6c94defc856666cc3b86a2a8d6a9b3f6e5113ecb60e7a86e39"
+    },
+    {
+      "bytes": 1792,
+      "logicalRecord": "sourcePeer/netbase-raw-source-review-manifest.json",
+      "sha256": "53b60cda9f5b4188a24da7d99081eab80da1733acdca3a24dfa828469b3d6c1f"
+    },
+    {
+      "bytes": 30045,
+      "logicalRecord": "sourcePeer/netbase-raw-source-review.json",
+      "sha256": "65bb7ae555245694bc8af4031b46d332926fd932e60c4fa1ea0ce49a56ec4be4"
+    }
+  ],
+  "schema": 1,
+  "scope": "Digest-only logical references. Original host paths, raw bodies/headers, job identifiers, argv, environment and process identifiers stay in the private snapshot."
+}
