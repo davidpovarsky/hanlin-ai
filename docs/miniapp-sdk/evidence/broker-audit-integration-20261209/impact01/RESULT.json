@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-09T00:50:03.805035+00:00",
+  "argv": [
+    "python3",
+    "-B",
+    "Scripts/CI/plan_affected_validation.py",
+    "--repository",
+    "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+    "--base-sha",
+    "7b71827eaf285d8550cf5459d013105256fe314c",
+    "--head-sha",
+    "004c3d1e2bc225cee7cf2077295aae1b50de7f5d",
+    "--json-output",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-broker-audit-integration01/impact01/PLAN.json"
+  ],
+  "exit": 0,
+  "seconds": 23.043999984045513,
+  "base": "7b71827eaf285d8550cf5459d013105256fe314c",
+  "head": "004c3d1e2bc225cee7cf2077295aae1b50de7f5d",
+  "stdoutSHA256": "14b9cc00560b583b50cf4c175cb9446b66742bbc6bcc106e0f303f3377208940",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "nativeGroupsExecuted": false,
+  "planSHA256": "3311705976910a5a6b0a49acbc31612a329ad32236c61263e6ec64d4b230aea8"
+}
