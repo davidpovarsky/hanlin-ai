@@ -1,0 +1,11 @@
+{
+  "productOnlyExit": 0,
+  "productStdout": "",
+  "productStderr": "",
+  "fullRawEvidenceExit": 2,
+  "fullRawEvidenceStdout": "Evidence/ExpoActionJSONSnapshot-20261209/PRODUCT.patch:8: trailing whitespace.\n+ \nEvidence/ExpoActionJSONSnapshot-20261209/baseline01/stdout.log:18: trailing whitespace.\n+  \nEvidence/ExpoActionJSONSnapshot-20261209/baseline01/stdout.log:26: trailing whitespace.\n+  \nEvidence/ExpoActionJSONSnapshot-20261209/baseline01/stdout.log:42: trailing whitespace.\n+  \nEvidence/ExpoActionJSONSnapshot-20261209/baseline01/stdout.log:50: trailing whitespace.\n+  \n",
+  "fullRawEvidenceStderr": "",
+  "rawArtifactBytesUnmodified": true,
+  "rawLogPublication": "Four exact owned evidence logs explicitly added despite repository *.log ignore. No ignore rule or raw bytes changed. Initial add refusal preserved in external publication receipt.",
+  "meaning": "Product-only whitespace check passes. Whole evidence check is recorded as observed; raw patch/reversal/context whitespace is retained without rewriting or claiming blanket PASS."
+}

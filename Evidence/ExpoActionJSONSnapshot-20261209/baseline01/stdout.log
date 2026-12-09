@@ -1,0 +1,60 @@
+✖ action result snapshot captures each getter once (5.335995ms)
+✖ action result snapshot ignores hidden serialization hooks (2.83975ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190.324135
+
+✖ failing tests:
+
+test at Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:270:1
+✖ action result snapshot captures each getter once (5.335995ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      id: 'request-1',
+      value: {
+  +     count: null
+  -     count: 7
+      }
+    }
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-action-json-snapshot-3be487f3/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:280:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { id: 'request-1', value: { count: null } },
+    expected: { id: 'request-1', value: { count: 7 } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:284:1
+✖ action result snapshot ignores hidden serialization hooks (2.83975ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      id: 'request-1',
+      value: {
+  +     count: null
+  -     count: 7
+      }
+    }
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-action-json-snapshot-3be487f3/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:295:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { id: 'request-1', value: { count: null } },
+    expected: { id: 'request-1', value: { count: 7 } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -266,3 +266,74 @@ test('an unversioned request cannot accept an unsolicited cancellation acknowled
     /Invalid action completion acknowledgement/);
   assert.equal(reads, 1);
 });
+
+test('action result snapshot captures each getter once', async () => {
+  let reads = 0;
+  const value = {
+    get count() {
+      reads++;
+      return reads === 1 ? 7 : NaN;
+    }
+  };
+  const ops = await oneRequest(() => value);
+  const completion = ops.find(x => x.operation === 'actions.complete').payload;
+  assert.deepEqual(completion, { id: 'request-1', value: { count: 7 } });
+  assert.equal(reads, 1);
+});
+
+test('action result snapshot ignores hidden serialization hooks', async () => {
+  let calls = 0;
+  const value = { count: 7 };
+  Object.defineProperty(value, 'toJSON', {
+    value() {
+      calls++;
+      return { count: NaN };
+    }
+  });
+  const ops = await oneRequest(() => value);
+  const completion = ops.find(x => x.operation === 'actions.complete').payload;
+  assert.deepEqual(completion, { id: 'request-1', value: { count: 7 } });
+  assert.equal(calls, 0);
+});
+
+test('snapshot walk preserves null-prototype objects, shared values and own special keys', async () => {
+  const shared = { count: 7, text: 'שלום🙂' };
+  const value = Object.create(null);
+  value.left = shared;
+  value.right = shared;
+  value.constructor = 'ordinary JSON data';
+  Object.defineProperty(value, '__proto__', { value: { safe: true }, enumerable: true });
+  const ops = await oneRequest(() => value);
+  const completion = ops.find(x => x.operation === 'actions.complete').payload;
+  const expected = JSON.parse('{"left":{"count":7,"text":"שלום🙂"},"right":{"count":7,"text":"שלום🙂"},"constructor":"ordinary JSON data","__proto__":{"safe":true}}');
+  assert.equal(completion.id, 'request-1');
+  assert.deepEqual(completion.value, expected);
+  assert.equal(Object.hasOwn(completion.value, '__proto__'), true);
+  assert.equal(Object.getPrototypeOf(completion.value), Object.prototype);
+  assert.equal(Object.getPrototypeOf(value), null);
+  assert.equal(value.left, shared);
+  assert.equal(value.right, shared);
+});
+
+test('snapshot walk preserves original rejection rules for nested and non-plain values', async () => {
+  const sparse = new Array(1);
+  const cyclic = []; cyclic.push(cyclic);
+  const inherited = Object.create({ inherited: true }); inherited.count = 7;
+  const invalid = [
+    ['nested non-finite', { value: [NaN] }],
+    ['nested undefined', { value: [undefined] }],
+    ['sparse array', sparse],
+    ['cyclic array', cyclic],
+    ['non-plain object', inherited],
+    ['date instance', new Date(0)],
+    ['function', { value() {} }],
+    ['symbol', { value: Symbol('synthetic') }],
+  ];
+  for (const [label, value] of invalid) {
+    const ops = await oneRequest(() => value);
+    const completion = ops.find(x => x.operation === 'actions.complete').payload;
+    assert.equal(completion.id, 'request-1', label);
+    assert.equal(typeof completion.error, 'string', label);
+    assert.equal(Object.hasOwn(completion, 'value'), false, label);
+  }
+});

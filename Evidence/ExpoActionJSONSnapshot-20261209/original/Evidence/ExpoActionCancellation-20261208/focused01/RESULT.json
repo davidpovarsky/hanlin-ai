@@ -1,0 +1,39 @@
+{
+  "kind": "ORIGINAL_TS_SERVICE_FOCUSED_TESTS",
+  "scope": "Actual original TypeScript service and original tests, with transport fixtures; no native Swift execution",
+  "startUTC": "2026-12-08T22:56:37.230835+00:00",
+  "elapsedSeconds": 0.3935627290047705,
+  "argv": [
+    "/usr/local/bin/node",
+    "--test",
+    "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-expo-action-cancellation-3be487f3",
+  "nodeVersion": "v24.22.0",
+  "exitCode": 0,
+  "files": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "sha256": "91997bcf2f94d0ef76e1b0ed61e2f1da73101947c21c47ff2efdd0308d1940e6"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift",
+      "sha256": "5674b5a58d30bc6f596023f08d929acf454c49f2593909b80bfc37e01df899f6"
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "sha256": "a846e4ee89935b6ce4b66871286271ae34fc3e30b2da5b8b6f6c4465a83de40f"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "sha256": "863439582e4ff1a1f5c046a611d737524edf0d6f3ea0410a631fa59bfe71426c"
+    }
+  ],
+  "stdoutSHA256": "6eba5a4cc4765c11483274992d43ac08f1c23388696739aa8a7545c640dc54f0",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "nativeSwift": "NOT_RUN"
+}

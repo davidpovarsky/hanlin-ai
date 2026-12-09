@@ -1,7 +1,7 @@
 {
-  "sourceCommit": "9cc53b984dab9f1960d3a17885eb74a18087ad07",
+  "sourceCommit": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
   "uncommittedSourcePaths": [
-    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift"
+    "Packages/HanlinExpoUI/src/miniapp-actions.ts"
   ],
   "schemaVersion": 1,
   "auditParser": {
@@ -7066,7 +7066,7 @@
       },
       {
         "source": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
-        "line": 42,
+        "line": 46,
         "name": "serveMiniAppActions",
         "kind": "FunctionDeclaration",
         "type": "Promise<void>"
@@ -16414,7 +16414,7 @@
     },
     {
       "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
-      "sha256": "a846e4ee89935b6ce4b66871286271ae34fc3e30b2da5b8b6f6c4465a83de40f"
+      "sha256": "0c0c5d4c481a2e87aa04795d41916475bf24341f1028148522e28463e109bc6a"
     },
     {
       "path": "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
