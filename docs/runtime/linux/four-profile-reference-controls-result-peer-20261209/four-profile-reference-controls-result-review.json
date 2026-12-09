@@ -1,0 +1,92 @@
+{
+  "conclusions": [
+    "Four original, unmocked authenticate_references calls passed for the exact Ada, simdjson, simdutf and XZ commits. Each result matches its original frozen expected authentication summary, selected checksum row and complete checksum-universe count.",
+    "The four cases account for 56 original-reference Git calls: seven size/blob reference pairs per case. The 40 before/after checkpoint Git calls bring the total to 96. These are call counts, not 56 distinct source documents.",
+    "The actual invocation arguments, environment and working directory equal the frozen invocation. All nine outer frozen-input records agree before and after; all twelve collector/plan/reference-binding input identities agree with the frozen source plan and each case before/after record.",
+    "The saved records report no HTTP request, network attempt, denied process attempt, archive-body read, archive-inspector call, collect call or collector main call. This outcome covers positive local-reference authentication only.",
+    "The outer ended naturally with return code zero, no timeout and no signals. Two saved observations record only the owned leader and group absent. No new process query or broader descendant/service-clearance claim is made.",
+    "The fresh root admission is bound by its exact saved digest. The earlier non-admission remains a separate preserved record; it was not an actual failed harness execution. Historical source NOT_RUN labels remain unchanged.",
+    "Archive custody stays unchanged at the source checkpoint of 237 accepted and 29 unresolved. G0, G1 and G6 approval remain false; no product, GCP platform, archive, parser, transport or distribution acceptance is added."
+  ],
+  "disposition": "NO_BLOCKING_RETAINED_RESULT_INCONSISTENCY",
+  "originalHarnessResultIdentity": {
+    "bytes": 2758,
+    "sha256": "780371c9d69861729288776dbd4ccc5c437bf6e57f26b827a148668e7707908a"
+  },
+  "originalOuterResultIdentity": {
+    "bytes": 7594,
+    "sha256": "583b70830e64f4b39e3dcb7a173e5992a13d8d9ab0f80f702b980f534f27a334"
+  },
+  "originalSavedRecordBytes": 63310,
+  "outcome": "PASS_ORIGINAL_REFERENCE_CONTROLS_ONLY",
+  "outcomeIdentity": {
+    "bytes": 12220,
+    "sha256": "dbd5ae54e1511b767f01ee256cfcb655f1d0b1e737bddb197de5dd2739c3cea3"
+  },
+  "preciseLimits": {
+    "REPOOverrideAndRestoration": "The unchanged reviewed harness finally restores the original REPO. Saved receipts establish the exact override and normal completed cases; they do not separately snapshot the restored in-memory global. No reviewer replay was performed.",
+    "cleanup": "The recorded empty temporary root is only the outer-owned temporary root; it was not injected into the frozen child environment. This is not clearance of every temporary or process location.",
+    "controls": "No negative case, failure path, archive inspection, real HTTP transport, runtime engine or future GCP operation was tested by this positive reference-control outcome.",
+    "elapsedTime": "All seven public elapsed-time values are exact original JSON number lexemes represented as strings. Outer, child wait/cleanup, harness and per-case clocks are distinct; no transport-wrapper timing is substituted.",
+    "failureFlag": "No original failure occurred; null firstFailure and all four passing cases. The false validation flag is not evidence of a discarded failure.",
+    "resources": "Only saved admission identity and disposition are reported. Raw resource observations remain private; no current capacity, host-wide inventory, peak-memory or future admission claim is made."
+  },
+  "primarySavedRecordCount": 16,
+  "privateCorrespondenceIdentity": {
+    "bytes": 37133,
+    "sha256": "82627e22e79599d623e38d4746a49cee0f8bac21c8d0aa472d08c77b81139073"
+  },
+  "privateCustodyIdentity": {
+    "bytes": 4933,
+    "sha256": "247eaea1582f7bef255d71ae8e990dc35d925e48672f642df77f09a344f75c5b"
+  },
+  "privateProofIndexIdentity": {
+    "bytes": 6771,
+    "sha256": "b9952af589f52664e09d585ac29657a969a9ed611cb2533e45fa1441b6dc0c18"
+  },
+  "projectionMappings": {
+    "explicitDerived": 25,
+    "originalNumberTokens": 7,
+    "typedExactJSON": 118
+  },
+  "publicBoundary": {
+    "invocationOrEnvironmentValuesCopiedPublicly": false,
+    "originalJSONCopiedPublicly": false,
+    "publicFilesOnly": [
+      "outcome.json",
+      "four-profile-reference-controls-result-review.json",
+      "manifest.json"
+    ],
+    "rawResourceRecordsCopiedPublicly": false,
+    "runtimeIdentifiersCopiedPublicly": false
+  },
+  "reviewKind": "INDEPENDENT_CLOSED_RETAINED_RESULT_REVIEW",
+  "reviewer": "/root/upstream_gate",
+  "reviewerHistory": {
+    "privateReaderAndOriginalValuesPublished": false,
+    "rootOrSourceWorktreeWrites": 0,
+    "savedSnapshotShapeCorrection": {
+      "classification": "REVIEWER_ONLY_METADATA_READER_ASSUMPTION",
+      "description": "One reader expected a list where the closed source snapshot used a name-keyed object. The stop occurred after seven raw result copies. Those retained copies were reused; no original control or source-reference operation was replayed.",
+      "privateHistoryIdentity": {
+        "bytes": 1090,
+        "sha256": "e43cce209dd7b679804ec66b0d6962f439ac38e359a16fec635a6a2517687f97"
+      }
+    },
+    "targetOperations": 0
+  },
+  "rootOwnsCanonicalRetentionAndAnyLaterDecision": true,
+  "schema": 1,
+  "sourceReviewReuse": {
+    "allOriginalSourceBytesAndLabelsPreserved": true,
+    "harness": {
+      "bytes": 25450,
+      "sha256": "3e422d3aa6e95c0f6f80f1f439f341e6b49dbd07dcab82e3e35855ca52b52c16"
+    },
+    "outer": {
+      "bytes": 17248,
+      "sha256": "caec3b737126429a1f4333cda47c2434888e2c7de28978039ab7f524b9bfbc3f"
+    },
+    "sourceOrPackageAuditRepeated": false
+  }
+}
