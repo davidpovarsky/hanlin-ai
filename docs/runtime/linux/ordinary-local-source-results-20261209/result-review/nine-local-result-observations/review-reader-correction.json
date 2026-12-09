@@ -1,0 +1,10 @@
+{
+  "scope": "Reviewer retained-text reader only; no actual collection/source/runtime failure.",
+  "initialObservation": "retained-record-reconciliation.json",
+  "error": "KeyError: bytes",
+  "cause": "closure.attempts[].source is a compact commit/path/SHA record without a bytes field. The separate canonical source references already carry and verify size and Git blob identity.",
+  "correction": "Use the compact closure source record's declared commit/path/SHA; keep full size/blob verification for canonical-input-references unchanged.",
+  "actualRequestsRepeated": 0,
+  "collectorsRepeated": 0,
+  "rawEvidenceMutated": false
+}

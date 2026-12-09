@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "scope": "Independent saved-text outcome review of frozen f398587c; no collection, source audit, native/API/job/process/archive replay.",
+  "closedAtUTC": "2026-12-09T01:25:49.608335+00:00",
+  "fileCount": 11,
+  "totalPayloadBytes": 461273,
+  "files": [
+    {
+      "path": "nine-local-inputs-result-review.json",
+      "bytes": 31906,
+      "sha256": "97bf4bc7031dfdc26df627d2e58f0e8e36e4391413b48d45a3013dbf0c6328f2"
+    },
+    {
+      "path": "../nine-local-result-observations/frozen-first-profile-record-schema.json",
+      "bytes": 87408,
+      "sha256": "fe532728d2fd80b9071d07c4a401fb70f91f59286980153addfd8e548c6ad4d4"
+    },
+    {
+      "path": "../nine-local-result-observations/frozen-inventory-and-closure.json",
+      "bytes": 93650,
+      "sha256": "5a757282f3cd825db15f3256ff5e364d291dcbfeb48cd52c4126fecd6ef26a0a"
+    },
+    {
+      "path": "../nine-local-result-observations/frozen-ledger-and-mapping-schema.json",
+      "bytes": 26709,
+      "sha256": "dee70a90350137e9e1db81698cb1d6067dd0d484a6bef6f2727aff6e1cbe455a"
+    },
+    {
+      "path": "../nine-local-result-observations/frozen-ledger-canonical-references-and-history.json",
+      "bytes": 82097,
+      "sha256": "83f956d3f52c780c6392ae1dae5d81561e7ce8fe0d185f3cea784a37b03b2e61"
+    },
+    {
+      "path": "../nine-local-result-observations/frozen-original-ledger-selected-rows.json",
+      "bytes": 16267,
+      "sha256": "118deeb164884a50c40d12f83996fa083c9333bae8256785a2334d26e1d688ab"
+    },
+    {
+      "path": "../nine-local-result-observations/reconcile-nine-retained-records-r2.py",
+      "bytes": 19412,
+      "sha256": "94400b5b246facd11f1d77d8d0ae639c4f36e541f77a3be0c246f4aff64c25a4"
+    },
+    {
+      "path": "../nine-local-result-observations/reconcile-nine-retained-records.py",
+      "bytes": 19297,
+      "sha256": "8743bd1c6175d364565755d4a589c2dabba61a66fd5159ab90f2a4cc3009cadb"
+    },
+    {
+      "path": "../nine-local-result-observations/retained-record-reconciliation-r2.json",
+      "bytes": 59354,
+      "sha256": "d6968cec0de49173f86b424c01088c037238aff121aa2623682b956b8167238a"
+    },
+    {
+      "path": "../nine-local-result-observations/retained-record-reconciliation.json",
+      "bytes": 24540,
+      "sha256": "f0df83fa13fdcb7ce73e89615db1ca60056a6b61780a1ed801aa37850f358acd"
+    },
+    {
+      "path": "../nine-local-result-observations/review-reader-correction.json",
+      "bytes": 633,
+      "sha256": "3a698f71e0e71ed8fa4bc4d551c6e2a428d99321e19685b2d34281d13fa02e16"
+    }
+  ],
+  "canonicalRetentionOwner": "/root",
+  "originalResultUnchanged": true
+}
