@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+  "expectedPath": "main/icu/standardize-vtzone-output.patch",
+  "expectedRecipeSHA512": "c76fd529f92a7b27a45a307c8bb91c109910d012478414b08983af3320e29fbe76e03d8434c4efbde68ecaa56a86130d6514428c5a1085985634bc3650e8e96e",
+  "method": "GET",
+  "number": 1,
+  "origin": "icu",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:03:29.730520+00:00",
+  "startedMonotonic": 0.35674875,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Ficu%2Fstandardize-vtzone-output.patch?ref=272562d96b1c5b44645b90b79985b1e9530fa1e3"
+}

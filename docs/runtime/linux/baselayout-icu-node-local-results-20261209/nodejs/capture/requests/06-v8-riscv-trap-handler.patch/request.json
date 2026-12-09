@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+  "expectedPath": "main/nodejs/v8-riscv-trap-handler.patch",
+  "expectedRecipeSHA512": "4ad794959735ad46653496e6026e6404356237a5b7c1911a5897dea6c9e1b5989e8506f0dcfc2d237f9d8d15938d6a20c05b018ccef78da043b92755b8911d10",
+  "method": "GET",
+  "number": 6,
+  "origin": "nodejs",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:04:17.764575+00:00",
+  "startedMonotonic": 1.130287291,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fv8-riscv-trap-handler.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+}

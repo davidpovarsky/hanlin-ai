@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+  "expectedPath": "main/nodejs/install-no-build.patch",
+  "expectedRecipeSHA512": "0bfd7cded28cd76cd71d6bbe6949244a3694abbaef910a5c4b1616414979f95ea71bc47018b16794081d26321d2e4e4f0a957ed6170fdf319efa424d909c15e8",
+  "method": "GET",
+  "number": 5,
+  "origin": "nodejs",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:04:17.604815+00:00",
+  "startedMonotonic": 0.97051925,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Finstall-no-build.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+}

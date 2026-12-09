@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+  "expectedPath": "main/nodejs/ppc64le-adjust-gcc-toc-flags.patch",
+  "expectedRecipeSHA512": "c41118cae1f2d0e1ad405e6220b8722b46de2a02641722109d30286a886be39b7d3529c61b04ef42164024e4abbe8a37badd6999f170f7115c64f496e1254890",
+  "method": "GET",
+  "number": 3,
+  "origin": "nodejs",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:04:17.318213+00:00",
+  "startedMonotonic": 0.683920083,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fppc64le-adjust-gcc-toc-flags.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+}

@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+  "expectedPath": "main/icu/pc.patch",
+  "expectedRecipeSHA512": "c42817874c7ec659295d0b4f4058458deea1b78cd0e690bcab4f5affe5edb258e510fcf1cce0586c86ea2ec342feb4d57c9357fc148259ee979257ea26c7aa84",
+  "method": "GET",
+  "number": 2,
+  "origin": "icu",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:03:30.054980+00:00",
+  "startedMonotonic": 0.681217875,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Ficu%2Fpc.patch?ref=272562d96b1c5b44645b90b79985b1e9530fa1e3"
+}
