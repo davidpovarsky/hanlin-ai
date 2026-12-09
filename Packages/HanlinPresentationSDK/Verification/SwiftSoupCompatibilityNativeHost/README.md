@@ -43,3 +43,7 @@ Before native execution compare the original accepted xctestrun and launch route
 **CANDIDATE / NOT_RUN** at initial publication. Generate a coherent native lock and prove actual SwiftSoup 2.14.4 at 8397a860 before starting a compiler. No public host factory, production provider, shared storage route, release branch or TestFlight build is enabled by this contribution.
 
 Original owner coordination: task https://app.asana.com/0/0/1221075810967698, root comment 1221305802899209. Actual authoring agent: /root/asana_sync_recovery under conversation conv-f19b6fc77c8943949985c2d70c6f8cf0.
+
+## Original launcher provenance
+
+The metadata host now uses the original application's LLDB TestAction and shouldUseLaunchSchemeArgsEnv=NO, independently read from the original f440 AI_HLY scheme and matching the qualified c806/published e3 route. B's fixture-only8abc1321 contribution is composed separately without altering its test sources or historical receipts. Generated INPUTS records the metadata scheme digest. The original debugger/wait semantics are preserved. Prepare with build-for-testing and inspect the generated xctestrun before test-without-building; no descriptor patch, permission relaxation or launch success is assumed.
