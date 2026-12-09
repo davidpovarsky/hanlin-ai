@@ -1,0 +1,1390 @@
+{
+  "canonicalReferenceFilesNotCopied": true,
+  "capturedPlanAndReferenceBytesEqualCanonicalSource": true,
+  "floatMappingCount": 8,
+  "mappingCount": 174,
+  "mappings": [
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/unit",
+      "sourcePointer": "/unit",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/status",
+      "sourcePointer": "/status",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/sourceVersion",
+      "sourcePointer": "/sourceVersion",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/controllerCommit",
+      "sourcePointer": "/controllerCommit",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/controllerSHA256",
+      "sourcePointer": "/controllerSHA256",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/planSHA256",
+      "sourcePointer": "/planSHA256",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/startedUTC",
+      "sourcePointer": "/startedUTC",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/requestStartedUTC",
+      "sourcePointer": "/requestStartedUTC",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/workFinishedUTC",
+      "sourcePointer": "/workFinishedUTC",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/finishedUTC",
+      "sourcePointer": "/finishedUTC",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/workElapsedSeconds",
+      "sourcePointer": "/workElapsedSeconds",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/elapsedSeconds",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/requestCount",
+      "sourcePointer": "/requestCount",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/maximumRequests",
+      "sourcePointer": "/maximumRequests",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/requestCountSemantics",
+      "sourcePointer": "/requestCountSemantics",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/errorBodyIsBoundedPrefix",
+      "sourcePointer": "/errorBodyIsBoundedPrefix",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/failure",
+      "sourcePointer": "/failure",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/referenceAuthentication",
+      "sourcePointer": "/referenceAuthentication",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/sourceCustodyQualified",
+      "sourcePointer": "/sourceCustodyQualified",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/retries",
+      "sourcePointer": "/retries",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/substitutions",
+      "sourcePointer": "/substitutions",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/archiveGitRevisionAsserted",
+      "sourcePointer": "/archiveGitRevisionAsserted",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/sourceGitRevision",
+      "sourcePointer": "/sourceGitRevision",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/signatureVerified",
+      "sourcePointer": "/signatureVerified",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/archiveMembersExtracted",
+      "sourcePointer": "/archiveMembersExtracted",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/nativeExecutions",
+      "sourcePointer": "/nativeExecutions",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/packageInstallations",
+      "sourcePointer": "/packageInstallations",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/productAcceptance",
+      "sourcePointer": "/productAcceptance",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/distributionAllowed",
+      "sourcePointer": "/distributionAllowed",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/http-failure-projection.json",
+      "publicPointer": "/status",
+      "sourcePointer": "/http/status",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/http-failure-projection.json",
+      "publicPointer": "/redirectsFollowed",
+      "sourcePointer": "/http/redirectsFollowed",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/http-failure-projection.json",
+      "publicPointer": "/requestCount",
+      "sourcePointer": "/requestCount",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/http-failure-projection.json",
+      "publicPointer": "/retries",
+      "sourcePointer": "/retries",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/http-failure-projection.json",
+      "publicPointer": "/responseBodyBytes",
+      "sourcePointer": "/retainedResponseBody/bytes",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/http-failure-projection.json",
+      "publicPointer": "/retainedZeroBodySHA256",
+      "sourcePointer": "/retainedResponseBody/sha256",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/http-failure-projection.json",
+      "publicPointer": "/archiveReceived",
+      "sourcePointer": "/archiveReceived",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/http-failure-projection.json",
+      "publicPointer": "/archiveParsed",
+      "sourcePointer": "/archiveParsed",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/http-failure-projection.json",
+      "publicPointer": "/recipeArchiveSHA512Verified",
+      "sourcePointer": "/recipeArchiveSHA512Verified",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/http-failure-projection.json",
+      "publicPointer": "/redirectLocationValueRetainedOrInferred",
+      "sourcePointer": "/redirectLocationValueRetainedOrInferred",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/unit",
+      "sourcePointer": "/unit",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/expectedCommit",
+      "sourcePointer": "/expectedCommit",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/collectorSHA256",
+      "sourcePointer": "/collectorSHA256",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/planSHA256",
+      "sourcePointer": "/planSHA256",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/rootReviewSHA256",
+      "sourcePointer": "/rootReviewSHA256",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/outerProcessDeadlineSeconds",
+      "sourcePointer": "/outerProcessDeadlineSeconds",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/terminationGraceSeconds",
+      "sourcePointer": "/terminationGraceSeconds",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/killGraceSeconds",
+      "sourcePointer": "/killGraceSeconds",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/retryCount",
+      "sourcePointer": "/retryCount",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/startedUTC",
+      "sourcePointer": "/startedUTC",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/finishedUTC",
+      "sourcePointer": "/finishedUTC",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/elapsedSeconds",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/exitCode",
+      "sourcePointer": "/exitCode",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/actions",
+      "sourcePointer": "/actions",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/ownedLeaderExited",
+      "sourcePointer": "/ownedLeaderExited",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/sourceUnchangedAfter",
+      "sourcePointer": "/sourceUnchangedAfter",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/planUnchangedAfter",
+      "sourcePointer": "/planUnchangedAfter",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/collector.stdout",
+      "sourcePointer": "/collector.stdout",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/collector.stderr",
+      "sourcePointer": "/collector.stderr",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/terminal-projection.json",
+      "publicPointer": "/status",
+      "sourcePointer": "/job/status",
+      "sourceRecord": "sentinel-job.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/terminal-projection.json",
+      "publicPointer": "/exit_code",
+      "sourcePointer": "/job/exit_code",
+      "sourceRecord": "sentinel-job.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/terminal-projection.json",
+      "publicPointer": "/started_at",
+      "sourcePointer": "/job/started_at",
+      "sourceRecord": "sentinel-job.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/terminal-projection.json",
+      "publicPointer": "/finished_at",
+      "sourcePointer": "/job/finished_at",
+      "sourceRecord": "sentinel-job.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/terminal-projection.json",
+      "publicPointer": "/duration_s",
+      "sourcePointer": "/job/duration_s",
+      "sourceRecord": "sentinel-job.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/terminal-projection.json",
+      "publicPointer": "/timeout_s",
+      "sourcePointer": "/job/timeout_s",
+      "sourceRecord": "sentinel-job.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/terminal-projection.json",
+      "publicPointer": "/output_truncated",
+      "sourcePointer": "/job/output_truncated",
+      "sourceRecord": "sentinel-job.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/closedUTC",
+      "sourcePointer": "/closedUTC",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/operationStatus",
+      "sourcePointer": "/operationStatus",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/acceptedForSerialNextDecision",
+      "sourcePointer": "/acceptedForSerialNextDecision",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/normalLeaderReaped",
+      "sourcePointer": "/normalLeaderReaped",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/tmpEmpty",
+      "sourcePointer": "/tmpEmpty",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/arbitraryDescendantClearanceClaimed",
+      "sourcePointer": "/arbitraryDescendantClearanceClaimed",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/actualRequestCount",
+      "sourcePointer": "/actualRequestCount",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/httpStatus",
+      "sourcePointer": "/httpStatus",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/responseBodyBytes",
+      "sourcePointer": "/responseBodyBytes",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/archiveParsed",
+      "sourcePointer": "/archiveParsed",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/archiveReceived",
+      "sourcePointer": "/archiveReceived",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/recipeArchiveSHA512Verified",
+      "sourcePointer": "/recipeArchiveSHA512Verified",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/retryAlternateOrRedirectPerformed",
+      "sourcePointer": "/retryAlternateOrRedirectPerformed",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/redirectLocationValueRetainedOrInferred",
+      "sourcePointer": "/redirectLocationValueRetainedOrInferred",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/sourceAndPlanUnchanged",
+      "sourcePointer": "/sourceAndPlanUnchanged",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/sourceCustodyQualified",
+      "sourcePointer": "/sourceCustodyQualified",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/acceptedCustodyRowsAdded",
+      "sourcePointer": "/acceptedCustodyRowsAdded",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/currentAcceptedCustodyUnchanged",
+      "sourcePointer": "/currentAcceptedCustodyUnchanged",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/priorCertifiPatchNotRecounted",
+      "sourcePointer": "/priorCertifiPatchNotRecounted",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/receiptSHA256",
+      "sourcePointer": "/receiptSHA256",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/dispatchSHA256",
+      "sourcePointer": "/dispatchSHA256",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/terminalSHA256",
+      "sourcePointer": "/terminalSHA256",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/authorizationSHA256",
+      "sourcePointer": "/authorizationSHA256",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/failedCaptureManifestSHA256",
+      "sourcePointer": "/failedCaptureManifestSHA256",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/captureFilesVerified",
+      "sourcePointer": "/captureFilesVerified",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/collectorSeconds",
+      "sourcePointer": "/collectorSeconds",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/G0Approved",
+      "sourcePointer": "/G0Approved",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/G1Approved",
+      "sourcePointer": "/G1Approved",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/G6Approved",
+      "sourcePointer": "/G6Approved",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/productAcceptance",
+      "sourcePointer": "/productAcceptance",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/distributionAllowed",
+      "sourcePointer": "/distributionAllowed",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "expectedSource": {
+        "exit": 1,
+        "stderr": "",
+        "stdout": ""
+      },
+      "method": "EXPLICIT_EMPTY_PROBE_EXIT1_BOOLEAN",
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/savedLaterNumericPIDAbsent",
+      "sourcePointer": "/laterNumericPIDProbe",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/status",
+      "sourcePointer": "/status",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/observedUTC",
+      "sourcePointer": "/observedUTC",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/rootCommit",
+      "sourcePointer": "/rootCommit",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/sourceCommit",
+      "sourcePointer": "/sourceCommit",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/collectorSHA256",
+      "sourcePointer": "/collectorSHA256",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/collectorDeltaSHA256",
+      "sourcePointer": "/collectorDeltaSHA256",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/planSHA256",
+      "sourcePointer": "/planSHA256",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/sourcePeerSHA256",
+      "sourcePointer": "/sourcePeerSHA256",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/outerSourceSHA256",
+      "sourcePointer": "/outerSourceSHA256",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/originalOuterPlanSHA256",
+      "sourcePointer": "/originalOuterPlanSHA256",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/canonicalSourceIntakeSHA256",
+      "sourcePointer": "/canonicalSourceIntakeSHA256",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/referencedCustodyBefore",
+      "sourcePointer": "/referencedCustodyBefore",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/unresolvedBefore",
+      "sourcePointer": "/unresolvedBefore",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/totalLiteralRows",
+      "sourcePointer": "/totalLiteralRows",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/fixedRequests",
+      "sourcePointer": "/fixedRequests",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/requestSeconds",
+      "sourcePointer": "/requestSeconds",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/workSeconds",
+      "sourcePointer": "/workSeconds",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/closureReserveSeconds",
+      "sourcePointer": "/closureReserveSeconds",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/outerWaitSeconds",
+      "sourcePointer": "/outerWaitSeconds",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/sentinelSeconds",
+      "sourcePointer": "/sentinelSeconds",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/terminationGraceSeconds",
+      "sourcePointer": "/terminationGraceSeconds",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/killGraceSeconds",
+      "sourcePointer": "/killGraceSeconds",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/firstFailureStops",
+      "sourcePointer": "/firstFailureStops",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/automaticRetry",
+      "sourcePointer": "/automaticRetry",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/redirects",
+      "sourcePointer": "/redirects",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/alternateRequests",
+      "sourcePointer": "/alternateRequests",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/sourceCustodyOnly",
+      "sourcePointer": "/sourceCustodyOnly",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/sourceExecutionOrPackageInstallationAuthorized",
+      "sourcePointer": "/sourceExecutionOrPackageInstallationAuthorized",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/historicalSourceTime234LabelsPreserved",
+      "sourcePointer": "/historicalSourceTime234LabelsPreserved",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/noticeOrCorrespondingSourceCompletenessAccepted",
+      "sourcePointer": "/noticeOrCorrespondingSourceCompletenessAccepted",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/originalNoticeAndArchiveCapsUnchanged",
+      "sourcePointer": "/originalNoticeAndArchiveCapsUnchanged",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/priorCertifiPatchExcludedAndNotRecounted",
+      "sourcePointer": "/priorCertifiPatchExcludedAndNotRecounted",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/G0Approved",
+      "sourcePointer": "/G0Approved",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/G1Approved",
+      "sourcePointer": "/G1Approved",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/productAcceptance",
+      "sourcePointer": "/productAcceptance",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "dispatch/authorization-projection.json",
+      "publicPointer": "/distributionAllowed",
+      "sourcePointer": "/distributionAllowed",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/capture-manifest-projection.json",
+      "publicPointer": "/scope",
+      "sourcePointer": "/scope",
+      "sourceRecord": "failed-capture-manifest.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/capture-manifest-projection.json",
+      "publicPointer": "/files",
+      "sourcePointer": "/files",
+      "sourceRecord": "failed-capture-manifest.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/capture-manifest-projection.json",
+      "publicPointer": "/payloadFiles",
+      "sourcePointer": "/payloadFiles",
+      "sourceRecord": "failed-capture-manifest.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/capture-manifest-projection.json",
+      "publicPointer": "/payloadBytes",
+      "sourcePointer": "/payloadBytes",
+      "sourceRecord": "failed-capture-manifest.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/capture-manifest-projection.json",
+      "publicPointer": "/originalHTTPStatus",
+      "sourcePointer": "/originalHTTPStatus",
+      "sourceRecord": "failed-capture-manifest.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/capture-manifest-projection.json",
+      "publicPointer": "/responseBodyBytes",
+      "sourcePointer": "/responseBodyBytes",
+      "sourceRecord": "failed-capture-manifest.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/capture-manifest-projection.json",
+      "publicPointer": "/sourceCustodyQualified",
+      "sourcePointer": "/sourceCustodyQualified",
+      "sourceRecord": "failed-capture-manifest.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/capture-manifest-projection.json",
+      "publicPointer": "/acceptedRowsAdded",
+      "sourcePointer": "/acceptedRowsAdded",
+      "sourceRecord": "failed-capture-manifest.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/capture-manifest-projection.json",
+      "publicPointer": "/archiveReceivedOrParsed",
+      "sourcePointer": "/archiveReceivedOrParsed",
+      "sourceRecord": "failed-capture-manifest.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "capture/capture-manifest-projection.json",
+      "publicPointer": "/redirectLocationValueRetainedOrInferred",
+      "sourcePointer": "/redirectLocationValueRetainedOrInferred",
+      "sourceRecord": "failed-capture-manifest.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "ledger-delta.json",
+      "publicPointer": "/beforeAccepted",
+      "sourcePointer": "/referencedCustodyBefore",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "ledger-delta.json",
+      "publicPointer": "/afterAccepted",
+      "sourcePointer": "/currentAcceptedCustodyUnchanged",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "ledger-delta.json",
+      "publicPointer": "/beforeUnresolved",
+      "sourcePointer": "/unresolvedBefore",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "ledger-delta.json",
+      "publicPointer": "/afterUnresolved",
+      "sourcePointer": "/unresolvedBefore",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "ledger-delta.json",
+      "publicPointer": "/selectedUnresolvedArchive",
+      "sourcePointer": "/selectedRow",
+      "sourceRecord": "canonical:source-scope.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "ledger-delta.json",
+      "publicPointer": "/alreadyAcceptedLocalInputNotRecounted",
+      "sourcePointer": "/alreadyAcceptedLocalInput",
+      "sourceRecord": "canonical:source-scope.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "ledger-delta.json",
+      "publicPointer": "/closedBaselineReferences",
+      "sourcePointer": "/baseline",
+      "sourceRecord": "canonical:source-scope.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/status",
+      "sourcePointer": "/status",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/failure",
+      "sourcePointer": "/failure",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/terminalExitCode",
+      "sourcePointer": "/job/exit_code",
+      "sourceRecord": "sentinel-job.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/outerExitCode",
+      "sourcePointer": "/exitCode",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/startedUTC",
+      "sourcePointer": "/job/started_at",
+      "sourceRecord": "sentinel-job.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/finishedUTC",
+      "sourcePointer": "/job/finished_at",
+      "sourceRecord": "sentinel-job.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/terminalDurationSeconds",
+      "sourcePointer": "/job/duration_s",
+      "sourceRecord": "sentinel-job.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/outerDurationSeconds",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/collectorDurationSeconds",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/requestCount",
+      "sourcePointer": "/requestCount",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/httpStatus",
+      "sourcePointer": "/http/status",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/responseBodyBytes",
+      "sourcePointer": "/retainedResponseBody/bytes",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/redirectsFollowed",
+      "sourcePointer": "/http/redirectsFollowed",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/retries",
+      "sourcePointer": "/retries",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/recipeArchiveSHA512Verified",
+      "sourcePointer": "/recipeArchiveSHA512Verified",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/archiveParsed",
+      "sourcePointer": "/archiveParsed",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/redirectLocationValueRetainedOrInferred",
+      "sourcePointer": "/redirectLocationValueRetainedOrInferred",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/sourceBinding/collectorSHA256",
+      "sourcePointer": "/controllerSHA256",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/sourceBinding/planSHA256",
+      "sourcePointer": "/planSHA256",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/sourceBinding/sourcePeerSHA256",
+      "sourcePointer": "/rootReviewSHA256",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/sourceBinding/outerSourceSHA256",
+      "sourcePointer": "/outerSourceSHA256",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/custody/acceptedBefore",
+      "sourcePointer": "/referencedCustodyBefore",
+      "sourceRecord": "authorization.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/custody/acceptedAfter",
+      "sourcePointer": "/currentAcceptedCustodyUnchanged",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "method": "EXACT_JSON_VALUE",
+      "publicPath": "closure.json",
+      "publicPointer": "/custody/unresolvedAfter",
+      "sourcePointer": "/unresolvedBefore",
+      "sourceRecord": "authorization.json"
+    }
+  ],
+  "noNewOriginalOperationOrLiveQuery": true,
+  "originalFloatLexemes": [
+    {
+      "originalJSONNumber": "0.489974792",
+      "publicJSONNumberByteEqual": true,
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/workElapsedSeconds",
+      "sourcePointer": "/workElapsedSeconds",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "originalJSONNumber": "0.490737209",
+      "publicJSONNumberByteEqual": true,
+      "publicPath": "capture/receipt-projection.json",
+      "publicPointer": "/elapsedSeconds",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "receipt.json"
+    },
+    {
+      "originalJSONNumber": "0.710116541",
+      "publicJSONNumberByteEqual": true,
+      "publicPath": "dispatch/outer-projection.json",
+      "publicPointer": "/elapsedSeconds",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "originalJSONNumber": "0.83",
+      "publicJSONNumberByteEqual": true,
+      "publicPath": "dispatch/terminal-projection.json",
+      "publicPointer": "/duration_s",
+      "sourcePointer": "/job/duration_s",
+      "sourceRecord": "sentinel-job.json"
+    },
+    {
+      "originalJSONNumber": "0.490737209",
+      "publicJSONNumberByteEqual": true,
+      "publicPath": "dispatch/cleanup-projection.json",
+      "publicPointer": "/collectorSeconds",
+      "sourcePointer": "/collectorSeconds",
+      "sourceRecord": "root-closeout.json"
+    },
+    {
+      "originalJSONNumber": "0.83",
+      "publicJSONNumberByteEqual": true,
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/terminalDurationSeconds",
+      "sourcePointer": "/job/duration_s",
+      "sourceRecord": "sentinel-job.json"
+    },
+    {
+      "originalJSONNumber": "0.710116541",
+      "publicJSONNumberByteEqual": true,
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/outerDurationSeconds",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "dispatch-result.json"
+    },
+    {
+      "originalJSONNumber": "0.490737209",
+      "publicJSONNumberByteEqual": true,
+      "publicPath": "closure.json",
+      "publicPointer": "/actualOperation/collectorDurationSeconds",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "receipt.json"
+    }
+  ],
+  "originalRawRecords": [
+    {
+      "bytes": 2433,
+      "logicalLabel": "authorization.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "065d309811aaacb04621d027cee4997bc88c709fa61e660ebbd5c8ae3aa36cab"
+    },
+    {
+      "bytes": 0,
+      "logicalLabel": "collector.stderr",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4234,
+      "logicalLabel": "collector.stdout",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "1bd15fd2dbb07870b24732953631fed59037d71001f05665bac595327a1f1404"
+    },
+    {
+      "bytes": 1959,
+      "logicalLabel": "dispatch-result.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "4ade0fcc885de1e2184f0fe12bdf334cf3a9b336adcec6ec8985dd7a76e9e459"
+    },
+    {
+      "bytes": 1177,
+      "logicalLabel": "failed-capture-manifest.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "848c53894328b4fa335990ad9ce74df521e3eb9ab94c105a2b477efbc0cbf73e"
+    },
+    {
+      "bytes": 9223,
+      "logicalLabel": "frozen-plan.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "3456600361aae1ff1083318e6ef2399d95953ce9c4fdb0a3da5c86e47aacd457"
+    },
+    {
+      "bytes": 218,
+      "logicalLabel": "one-request-marker.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "b7350d5489b51c3d427c3c078bd21390885b73dc8e17d5c11e7d75980971add8"
+    },
+    {
+      "bytes": 4734,
+      "logicalLabel": "receipt.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "aad3c6bc7e6398e7a4b3a31fe25038313a933ea0d776abf5361eb82ef37da034"
+    },
+    {
+      "bytes": 2725,
+      "logicalLabel": "reference-bindings.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "dab07e065213c14ce413bedf3d807e496c7ef12c12c8d8cb5243ea082315e806"
+    },
+    {
+      "bytes": 1636,
+      "logicalLabel": "root-closeout.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "c4c7c00a29c612da6b58fb3966e203a1f655272452e3c523aed0b6063453e38d"
+    },
+    {
+      "bytes": 2429,
+      "logicalLabel": "sentinel-job.json",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_RAW_RECORD; safe field projection or canonical reference only",
+      "sha256": "55c4d615bba75a467c073a85080be1d03a7452c66951351974618ab5160a0bad"
+    },
+    {
+      "authorReopened": false,
+      "bytes": 0,
+      "logicalLabel": "response-body.bin",
+      "publicFullCopy": false,
+      "retention": "PRIVATE_ZERO_LENGTH_ARTIFACT_IDENTITY_FROM_ORIGINAL_RECEIPT_AND_ROOT_MANIFEST",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "schema": 1,
+  "scope": "Explicit field-level whitelist correspondence. Raw values outside these mappings remain private.",
+  "stdoutReceiptFieldsEqual": true,
+  "stdoutReceiptIdentityAttachmentMatches": true,
+  "terminalOutputEqualsSavedOuterRecord": true
+}

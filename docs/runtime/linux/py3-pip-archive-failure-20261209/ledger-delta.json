@@ -1,0 +1,85 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "acceptedRowsAdded": 0,
+  "addedIdentities": [],
+  "afterAccepted": 234,
+  "afterUnresolved": 32,
+  "alreadyAcceptedLocalInputNotRecounted": {
+    "acceptedHistoricalTranche": {
+      "after": 117,
+      "before": 114
+    },
+    "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+    "bytes": 14603,
+    "canonicalLedger": {
+      "bytes": 6661,
+      "gitBlobID": "115b950facb81ffb587ca1d5a2af41b3972ec93c",
+      "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "path": "docs/runtime/linux/npm-pip-local-results-20261209/ledger-delta.json",
+      "role": "priorLocalPipLedger",
+      "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+    },
+    "canonicalRootIntake": {
+      "bytes": 23422,
+      "gitBlobID": "66dd7bf9fdd10cd65ba66e18ae4ec8aef2da1bd9",
+      "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "path": "docs/runtime/linux/npm-pip-local-results-20261209/root-intake.json",
+      "role": "priorLocalPipIntake",
+      "sha256": "b28768be702e3711b9b5830e80600b86823a3261260384b0ee96a6c9a3f16e43"
+    },
+    "gitBlobID": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+    "identity": [
+      "py3-pip",
+      "certifi-cacert-2026.10.23.patch",
+      "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4"
+    ],
+    "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+    "retrievedOrRecountedByThisProfile": false,
+    "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c"
+  },
+  "archiveChecksumAcceptance": false,
+  "beforeAccepted": 234,
+  "beforeUnresolved": 32,
+  "closedBaselineReferences": {
+    "accepted": 234,
+    "alreadyAcceptedLocalInputIn234": true,
+    "alreadyClosedIndependent234SetSHA256": "a0aa9465c16650c1a1b483af66cff20ce19724f27834022b1544ef5f42082d35",
+    "currentGNU12Ledger": {
+      "bytes": 18239,
+      "gitBlobID": "542e607984339e330d2ccaf84631fd374fa88bd1",
+      "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/ledger-delta.json",
+      "role": "current234Ledger",
+      "sha256": "28fedb266a6dbcb97131d86695f2699cf50b9b54a67ed25d415b07a2b3b8e3f8"
+    },
+    "currentRootIntake": {
+      "bytes": 15483,
+      "gitBlobID": "b961a31e5b9b2ec4fc52b77962c0ea32f1bb25ab",
+      "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+      "role": "current234Intake",
+      "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+    },
+    "newCustodyRows": 0,
+    "priorIndependentSetObservationSHA256": "35a407b0dc47b3def8037be4f1f3d4d62c5ac793d01f3b0bef5995fafa3709dc",
+    "selectedArchiveInRemaining32": true,
+    "sourceCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+    "total": 266,
+    "unresolved": 32
+  },
+  "distributionAllowed": false,
+  "fullAcceptedSetReconstructed": false,
+  "otherPendingRowsPromoted": false,
+  "productAcceptance": false,
+  "schema": 1,
+  "selectedUnresolvedArchive": {
+    "declaredSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+    "filename": "pip-26.2.1.tar.gz",
+    "originPackage": "py3-pip"
+  },
+  "sourceTime234Preserved": true,
+  "status": "FAILED_FIRST_ATTEMPT_ZERO_CUSTODY_DELTA",
+  "totalRows": 266
+}
