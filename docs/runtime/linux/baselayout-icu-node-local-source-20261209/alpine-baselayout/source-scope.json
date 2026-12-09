@@ -1,0 +1,284 @@
+{
+  "allOriginalChecksumRows": [
+    {
+      "declaredSHA512": "6e169c0975a1ad1ad871a863e8ee83f053de9ad0b58d94952efa4c28a8c221445d9e9732ad8b52832a50919c2f39aa965a929b3d5b3f9e62f169e2b2e0813d82",
+      "filename": "crontab"
+    },
+    {
+      "declaredSHA512": "558071efdce2fe92afe4277006235b1a6368b070337c7567e5632a1a3fe531f87ca692eb36f3dda498d4d29d1f834fc8f7139f2985669ae3400b6d103d6f4c5e",
+      "filename": "color_prompt.sh.disabled"
+    },
+    {
+      "declaredSHA512": "03361d912cf29c127608697ee14bfa5972f82a5c475e653378ca5f7670cbd8183efc7c8c339ff046ff6537944fe00c4a732bb6b552aecaecd1214ed3e11bdf90",
+      "filename": "20locale.sh"
+    },
+    {
+      "declaredSHA512": "a3783aaebd3df882c3b946cd79cfca5cbe5e830bbaf4347ca66c5af51c803db70684f5ae3fe91b34d966f43b3979074200ddfb0cad24e94e0cca3516acc9cecb",
+      "filename": "usr_merge_nag.sh"
+    },
+    {
+      "declaredSHA512": "bfe947bdd69e7d93b32c8cb4e2cabe5717cb6c1e1f49a74015ac2cfb13e96d1f12c4be23ae93a1d61aaa3760d33a032fa9bd99f227fb21223a76b5f5908acc65",
+      "filename": "aliases.conf"
+    },
+    {
+      "declaredSHA512": "b5a098097592612d244e03c295d660701c15deba25b6da6c32817d562a1c0b7e1c4f5ed260979780251b2e66a640324b1819469beb8cd2687a61fb789d81afd3",
+      "filename": "blacklist.conf"
+    },
+    {
+      "declaredSHA512": "49109d434b577563849c43dd8141961ca798dada74d4d3f49003dac1911f522c43438b8241fa254e4faacdd90058f4d39a7d69b1f493f6d57422c1f706547c95",
+      "filename": "i386.conf"
+    },
+    {
+      "declaredSHA512": "e71850ae6d77cf9c8f5380d6a557fd99ba63130ad3b4c776610c82055474933d956f413b32f3f38dc2b5af70a298c9365bc229e91ecadbf185c4519992a27896",
+      "filename": "group"
+    },
+    {
+      "declaredSHA512": "37d7b8348e604b12c055d9d7e79afb568ededea7153ff552c9f383cffd537d9c78cfd9facd612d2a6753fc626ff608a6d22d62637585a33166aa28f59fabed22",
+      "filename": "inittab"
+    },
+    {
+      "declaredSHA512": "f0d12f365839e7e262ec91e151119de7f2f253e9d0443157de4d52e183f421fbbb9eb0a83b9267a9ee850bebe41bff3c3cef553f9bda6e70d59a754a955be57d",
+      "filename": "passwd"
+    },
+    {
+      "declaredSHA512": "4eb857ed59c2edb257636d2bf196989e514a273e9701e9f076c9ae8c1589b4898269180569960acf072c0981ec7ea54014fd230f014401d6bb92314285d1e6aa",
+      "filename": "profile"
+    },
+    {
+      "declaredSHA512": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15",
+      "filename": "protocols-6.4"
+    },
+    {
+      "declaredSHA512": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888",
+      "filename": "services-6.4"
+    },
+    {
+      "declaredSHA512": "1088668c3bad677c47ef772f2d3af6cd23edfe95c6aeb3b83434a4c767ceccda56b9ffe98a002de49c2642d08b6468c1491913d1c017ec457ca20f7bb7019550",
+      "filename": "hier.7"
+    }
+  ],
+  "aportsRevision": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+  "archivePayloadOperations": 0,
+  "completeCorrespondingSource": false,
+  "conditionalRecipeScopeEvaluated": false,
+  "countsAreFilenameClassificationsOnly": true,
+  "exactRecipe": {
+    "bytes": 8642,
+    "gitBlobID": "5eb07ed9670c247267b5ebd5c62401fdff79a97e",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/APKBUILD",
+    "sha256": "3fe6822a5c196cbd2c9deef7d29a79719e87574fd32b0ddbb9bb45b9936a720f"
+  },
+  "excludedAppendedUpstreamPatches": [],
+  "excludedDeclaredInputs": [
+    {
+      "archivePayloadOpened": false,
+      "classification": "EXTERNAL_NONARCHIVE_SUPPORT",
+      "declaredSHA512": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15",
+      "filename": "protocols-6.4",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "EXTERNAL_NONARCHIVE_SUPPORT",
+      "declaredSHA512": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888",
+      "filename": "services-6.4",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    }
+  ],
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "GPL-2.0-only",
+      "name": "alpine-baselayout",
+      "version": "3.8.0-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "GPL-2.0-only",
+      "name": "alpine-baselayout-data",
+      "version": "3.8.0-r0"
+    }
+  ],
+  "limits": [
+    "Literal checksum custody is not target-selected build-input or complete corresponding-source proof.",
+    "No source, shell, patch, control flow, build or security behavior is evaluated or executed.",
+    "Received original text headers/notices stay byte-exact; checksum custody is not redistribution approval."
+  ],
+  "literalSelectionProof": {
+    "excludedRawTokens": [
+      "protocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols",
+      "services-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services"
+    ],
+    "initialTokens": [
+      "crontab",
+      "color_prompt.sh.disabled",
+      "20locale.sh",
+      "usr_merge_nag.sh",
+      "aliases.conf",
+      "blacklist.conf",
+      "i386.conf",
+      "group",
+      "inittab",
+      "passwd",
+      "profile",
+      "protocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols",
+      "services-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services",
+      "hier.7"
+    ],
+    "runtimeSelection": "Fixed literal names only, guarded by whole raw-declaration equality; no runtime parser or dynamic source selection.",
+    "selectedFixedNames": [
+      "crontab",
+      "color_prompt.sh.disabled",
+      "20locale.sh",
+      "usr_merge_nag.sh",
+      "aliases.conf",
+      "blacklist.conf",
+      "i386.conf",
+      "group",
+      "inittab",
+      "passwd",
+      "profile",
+      "hier.7"
+    ],
+    "selectedTokensInExactOriginalOrder": true
+  },
+  "networkRequests": 0,
+  "noticeInventoryComplete": false,
+  "originPackage": "alpine-baselayout",
+  "originalChecksumRowCount": 14,
+  "otherSupportFilenameCount": 12,
+  "patchFilenameCount": 0,
+  "rawControlFlowHintsNotEvaluated": [
+    {
+      "line": 47,
+      "raw": "\t\tif ($1 == \"root\") { pw = \"::\" }"
+    }
+  ],
+  "rawInitialSourceDeclaration": "source=\"crontab\n\tcolor_prompt.sh.disabled\n\t20locale.sh\n\tusr_merge_nag.sh\n\n\taliases.conf\n\tblacklist.conf\n\ti386.conf\n\n\tgroup\n\tinittab\n\tpasswd\n\tprofile\n\tprotocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols\n\tservices-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services\n\thier.7\n\t\"",
+  "schema": 1,
+  "selectedLiteralLocalInputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "6e169c0975a1ad1ad871a863e8ee83f053de9ad0b58d94952efa4c28a8c221445d9e9732ad8b52832a50919c2f39aa965a929b3d5b3f9e62f169e2b2e0813d82",
+      "filename": "crontab",
+      "path": "main/alpine-baselayout/crontab",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2Fcrontab?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "558071efdce2fe92afe4277006235b1a6368b070337c7567e5632a1a3fe531f87ca692eb36f3dda498d4d29d1f834fc8f7139f2985669ae3400b6d103d6f4c5e",
+      "filename": "color_prompt.sh.disabled",
+      "path": "main/alpine-baselayout/color_prompt.sh.disabled",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2Fcolor_prompt.sh.disabled?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "03361d912cf29c127608697ee14bfa5972f82a5c475e653378ca5f7670cbd8183efc7c8c339ff046ff6537944fe00c4a732bb6b552aecaecd1214ed3e11bdf90",
+      "filename": "20locale.sh",
+      "path": "main/alpine-baselayout/20locale.sh",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2F20locale.sh?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "a3783aaebd3df882c3b946cd79cfca5cbe5e830bbaf4347ca66c5af51c803db70684f5ae3fe91b34d966f43b3979074200ddfb0cad24e94e0cca3516acc9cecb",
+      "filename": "usr_merge_nag.sh",
+      "path": "main/alpine-baselayout/usr_merge_nag.sh",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2Fusr_merge_nag.sh?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "bfe947bdd69e7d93b32c8cb4e2cabe5717cb6c1e1f49a74015ac2cfb13e96d1f12c4be23ae93a1d61aaa3760d33a032fa9bd99f227fb21223a76b5f5908acc65",
+      "filename": "aliases.conf",
+      "path": "main/alpine-baselayout/aliases.conf",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2Faliases.conf?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "b5a098097592612d244e03c295d660701c15deba25b6da6c32817d562a1c0b7e1c4f5ed260979780251b2e66a640324b1819469beb8cd2687a61fb789d81afd3",
+      "filename": "blacklist.conf",
+      "path": "main/alpine-baselayout/blacklist.conf",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2Fblacklist.conf?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "49109d434b577563849c43dd8141961ca798dada74d4d3f49003dac1911f522c43438b8241fa254e4faacdd90058f4d39a7d69b1f493f6d57422c1f706547c95",
+      "filename": "i386.conf",
+      "path": "main/alpine-baselayout/i386.conf",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2Fi386.conf?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "e71850ae6d77cf9c8f5380d6a557fd99ba63130ad3b4c776610c82055474933d956f413b32f3f38dc2b5af70a298c9365bc229e91ecadbf185c4519992a27896",
+      "filename": "group",
+      "path": "main/alpine-baselayout/group",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2Fgroup?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "37d7b8348e604b12c055d9d7e79afb568ededea7153ff552c9f383cffd537d9c78cfd9facd612d2a6753fc626ff608a6d22d62637585a33166aa28f59fabed22",
+      "filename": "inittab",
+      "path": "main/alpine-baselayout/inittab",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2Finittab?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "f0d12f365839e7e262ec91e151119de7f2f253e9d0443157de4d52e183f421fbbb9eb0a83b9267a9ee850bebe41bff3c3cef553f9bda6e70d59a754a955be57d",
+      "filename": "passwd",
+      "path": "main/alpine-baselayout/passwd",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2Fpasswd?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "4eb857ed59c2edb257636d2bf196989e514a273e9701e9f076c9ae8c1589b4898269180569960acf072c0981ec7ea54014fd230f014401d6bb92314285d1e6aa",
+      "filename": "profile",
+      "path": "main/alpine-baselayout/profile",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2Fprofile?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "1088668c3bad677c47ef772f2d3af6cd23edfe95c6aeb3b83434a4c767ceccda56b9ffe98a002de49c2642d08b6468c1491913d1c017ec457ca20f7bb7019550",
+      "filename": "hier.7",
+      "path": "main/alpine-baselayout/hier.7",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-baselayout%2Fhier.7?ref=5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+    }
+  ],
+  "selectedLocalInputCount": 12,
+  "sourceDeclarationLines": {
+    "end": 34,
+    "start": 18
+  },
+  "sourceExecuted": false,
+  "sourceOrPatchBehaviorAnalyzed": false,
+  "status": "PREPARED_NOT_REQUESTED",
+  "stoppedAWKVulnerabilityReproducerExcluded": true,
+  "testsExecuted": 0
+}

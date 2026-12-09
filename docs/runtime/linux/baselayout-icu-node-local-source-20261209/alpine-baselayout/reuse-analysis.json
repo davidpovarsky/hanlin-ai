@@ -1,0 +1,72 @@
+{
+  "allImportsUnchanged": true,
+  "authenticationTransportPredecodeBoundsAndDeadlinesUnchanged": true,
+  "baseline": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "changeScope": "Fixed identities, whole raw initial-declaration equality, fixed selected-name list, explicit excluded-token rejection, allowlists, counts, paths and labels. validate_spec has a declared structural specialization; run changes string literals only.",
+  "changedDefinitions": [
+    "validate_spec",
+    "run"
+  ],
+  "collectorCalls": 0,
+  "collectorImports": 0,
+  "collectorSHA256": "6897c49e06931bb7fd9889194862d228066770ad68321639f2037795b485dc38",
+  "definitionsUnchangedInASTAndBytes": [
+    "StopOperation",
+    "DeadlineExceeded",
+    "require",
+    "sha",
+    "now",
+    "encoded",
+    "unique_json",
+    "EvidenceWriter",
+    "save",
+    "url_for",
+    "NoRedirect",
+    "deadline_signal",
+    "cancellation_signal",
+    "arm",
+    "immutable_blob",
+    "authenticate_api",
+    "request_once",
+    "main"
+  ],
+  "entireValidatorLiteralOnlyASTClaimed": false,
+  "networkRequests": 0,
+  "runControlStructureUnchangedExceptStringLiterals": true,
+  "schema": 1,
+  "testsExecuted": 0,
+  "validatorSpecialization": {
+    "completeRawDeclarationBytes": 327,
+    "completeRawDeclarationSHA256": "ff8c3156bf68193bd081431a54f80fd6df233389b45b84bf3e92e173e0114f31",
+    "excludedFixedTokenAndChecksumIdentifiers": [
+      "protocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols",
+      "protocols-6.4",
+      "services-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services",
+      "services-6.4"
+    ],
+    "explicitExcludedTokenGuardRequired": true,
+    "fixedLiteralListRequired": true,
+    "noRuntimeParserOrDynamicSourceSelection": true,
+    "selectedFixedNames": [
+      "crontab",
+      "color_prompt.sh.disabled",
+      "20locale.sh",
+      "usr_merge_nag.sh",
+      "aliases.conf",
+      "blacklist.conf",
+      "i386.conf",
+      "group",
+      "inittab",
+      "passwd",
+      "profile",
+      "hier.7"
+    ],
+    "wholeDeclarationEqualityRequired": true
+  }
+}

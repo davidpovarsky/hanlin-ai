@@ -1,0 +1,15 @@
+{
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_cb03ba63db084e699b3fd123c64aba49/script.py"
+  ],
+  "cwd": null,
+  "duration": 0.88,
+  "hub_request_id": "hreq_60cee41cc3144289",
+  "interpreter": "python3",
+  "ok": false,
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_cb03ba63db084e699b3fd123c64aba49/script.py\", line 255, in <module>\n    assert len(raw_equalities)==1 and len(raw_equalities[0].comparators)==1\nAssertionError",
+  "returncode": 1,
+  "sudo": false
+}
