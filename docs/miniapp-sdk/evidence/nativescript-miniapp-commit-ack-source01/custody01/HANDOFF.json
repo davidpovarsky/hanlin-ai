@@ -1,0 +1,160 @@
+{
+  "schema": "NATIVESCRIPT_MINIAPP_ACK_REVIEW_HANDOFF_1",
+  "base": "5f83c6f1cc77d8d36cfe27f1d24f7572b1d5c009",
+  "branch": "fix/nativescript-miniapp-commit-ack-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3",
+  "immutable": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01",
+  "manifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01/MANIFEST.json",
+    "bytes": 28129,
+    "sha256": "f93de51c9df3096ec654ff5a5903f4f0cbcb7c79e4bdae60cac9c2d235d84bab"
+  },
+  "readback": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/custody01/READBACK.json",
+    "bytes": 28994,
+    "sha256": "ba93ffa60b554d379f52ab8a807553a480d3ee3b176dc70572443616dbce0358"
+  },
+  "productPatch": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01/PRODUCT.patch",
+    "bytes": 23669,
+    "sha256": "bba830a4c34669e5debaf922ff98972b839eb43f0d2aa4de4ff0a54beabbcc13"
+  },
+  "authoredPatch": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01/AUTHORED.patch",
+    "bytes": 7632,
+    "sha256": "3272b1bf70c298d340ad95caa23c01151fbc2f60ba5fce088e895c36d2359255"
+  },
+  "source": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01/Source/Scripts/NativeScript/host-services.ts",
+    "bytes": 15723,
+    "sha256": "e64c0e329a07c8fc6ba14bcb3de0c52b9c574d54eb9e80069b1f49c8e8690b44"
+  },
+  "test": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01/Source/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs",
+    "bytes": 8221,
+    "sha256": "c52d3b6b442e83d09eae351b5871bba896e6214a0dc6b4af1210f41d50b43044"
+  },
+  "baseline": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01/actual-baseline01/RESULT.json",
+    "bytes": 1663,
+    "sha256": "c23daa7e6ceed0b1608abaf19b2f682074965193f7250a19c471af5e4f6c22b0"
+  },
+  "generatorWrite": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01/actual-generator-write01/RESULT.json",
+    "bytes": 1708,
+    "sha256": "7aa6f9737efcb55f00b871d5882995b33d67f757d00b5efb6f94744215cdbeb2"
+  },
+  "sharing": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01/actual-candidate-sharing01/RESULT.json",
+    "bytes": 1595,
+    "sha256": "e650aaa7fe93c1e08ac789eb35d0546d193388f2ad131c3c9e30b4541a68d5db"
+  },
+  "generatorCheck": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01/actual-candidate-check01/RESULT.json",
+    "bytes": 1816,
+    "sha256": "a9ccb5bee2c81c4108697d6ef39504ac0df8934e81afaf381dad62ca9b65f816"
+  },
+  "closure": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01/KNOWN-PROCESS-CLOSURE.json",
+    "bytes": 5269,
+    "sha256": "efd0eaea2d6809fa7f2843a3ec0860803221efd21400e67d2d7b758e7e52e23f"
+  },
+  "ledger": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01/CASE-LEDGER.json",
+    "bytes": 11666,
+    "sha256": "2a68318bc4826311023dfcc421b8db1618e73fe0032612e32441bc6c1a6a2a77"
+  },
+  "inverse": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01/FULL-INVERSE.json",
+    "bytes": 21059,
+    "sha256": "8d991206dbf6154e219aa2baeaa3ad3df6be010efdda9ccd5fb157bab7b4996f"
+  },
+  "sourceChecks": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01/SOURCE-CHECKS.json",
+    "bytes": 8720,
+    "sha256": "2fd0eb7124c6061a6c1d1c5ba113e7714256d0cc6a6c7eabd5ac8eff913d805e"
+  },
+  "impact": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01/SOURCE-IMPACT.json",
+    "bytes": 55191,
+    "sha256": "ac1ea9afa41b07e58ef693c235670eb1551e5b8bf6b67f8e1c722683a9167a67"
+  },
+  "integrationCommands": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01/INTEGRATION-COMMANDS.json",
+    "bytes": 8190,
+    "sha256": "d1dbac86ab92b4b0d58a1590f861798bc2ba5582200dbb6c655eb6f6f6821aa5"
+  },
+  "compilerPrecision": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01/Authority/PRIOR-COMPILER-PRECISION.json",
+    "bytes": 1695,
+    "sha256": "ddbef6ff1a706669f2e8c1f0cd33098d0f684d280683a7e58a127e5c83d32d2e"
+  },
+  "payloadCount": 125,
+  "payloadBytes": 7363267,
+  "changedPaths": [
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+    "Scripts/NativeScript/Tests/miniapps-sharing.test.mjs",
+    "Scripts/NativeScript/host-services.ts"
+  ],
+  "sourceInventoryIncrementalRows": [
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+      "recordedSHA256": "f5a2388f878d4cbc93e17cfc13a8e08d769ed1421b58dc9d5fc343404d70768f",
+      "base5f83SHA256": "73f985435506ffe6d137c3e38e6585ccd7f57bce4458d6cfea80bb8f1bb05ae8",
+      "candidateSHA256": "7640a7ed0a23859c2042862ecdfe834e97849d261fcdb8d8424d2cff1ae30cc5",
+      "baselineDiffersFromRecorded": true,
+      "changedByACK": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+      "recordedSHA256": "f400910c1cd2a452dbe4bcde3a9ea2982fd1d6b80e8c9c5c5ae64efecdaffa52",
+      "base5f83SHA256": "67c94cdda58b9dd537458c0333e1bd72743aa6b4f27c8e92c1f7ca22d3ef7f19",
+      "candidateSHA256": "8cd0fbd80ce35cb579adfaca1d67f5ae148842db76a7bdf7257774d7f59bfd4e",
+      "baselineDiffersFromRecorded": true,
+      "changedByACK": true
+    },
+    {
+      "path": "Scripts/NativeScript/host-services.ts",
+      "recordedSHA256": "272a289c0b8dec5754447eb525df702543fc21f3cccacdeb01fcf9320da41e26",
+      "base5f83SHA256": "ca82969fcc7bee38aec6e1ac372989acf589204470237f40f3f871e8a100aba8",
+      "candidateSHA256": "e64c0e329a07c8fc6ba14bcb3de0c52b9c574d54eb9e80069b1f49c8e8690b44",
+      "baselineDiffersFromRecorded": true,
+      "changedByACK": true
+    }
+  ],
+  "counts": {
+    "baseline": {
+      "top": 3,
+      "nested": 12,
+      "pass": 2,
+      "fail": 13
+    },
+    "sharing": {
+      "top": 5,
+      "nested": 12,
+      "pass": 17,
+      "fail": 0
+    },
+    "check": {
+      "top": 13,
+      "nested": 6,
+      "pass": 19,
+      "fail": 0
+    },
+    "combinedSuiteClaim": false
+  },
+  "forecastReleaseMessage": "msg-5bd941a2917d4af191606ead51285a34",
+  "rootReviewPending": true,
+  "localCommit": null,
+  "publicPush": false,
+  "native": "NOT_RUN",
+  "diagnostic": "Initial empty-index setup, static inverse literal count, automatic tool-script cleanup and evidence assembly diagnostics are preserved. Tested source/outputs unchanged."
+}

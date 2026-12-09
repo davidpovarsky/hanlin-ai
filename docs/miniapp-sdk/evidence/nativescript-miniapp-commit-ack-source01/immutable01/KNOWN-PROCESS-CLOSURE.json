@@ -1,0 +1,169 @@
+{
+  "schema": "PORTABLE_KNOWN_PROCESS_CLOSURE_1",
+  "at": "2026-12-09T14:14:58.061866+00:00",
+  "sourceAndGeneratedFreezeSHA256": "85c6b576d3b2c60a40f15fca121bcfe6049ebe185dcf758328559bb3c9ff1256",
+  "cohorts": [
+    {
+      "cohort": "actual-baseline01",
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/actual-baseline01/RESULT.json",
+        "bytes": 1663,
+        "sha256": "c23daa7e6ceed0b1608abaf19b2f682074965193f7250a19c471af5e4f6c22b0",
+        "mode": 420,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 3527654,
+        "mtimeNS": 1796825307105407927,
+        "ctimeNS": 1796825307105407927,
+        "stableBeforeAfter": true
+      },
+      "pid": 3692168,
+      "pgid": 3692168,
+      "naturalExit": 1,
+      "timedOut": false,
+      "signals": [],
+      "observations": [
+        {
+          "at": "2026-12-09T14:14:57.267579+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "at": "2026-12-09T14:14:57.267650+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ]
+    },
+    {
+      "cohort": "actual-generator-write01",
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/actual-generator-write01/RESULT.json",
+        "bytes": 1708,
+        "sha256": "7aa6f9737efcb55f00b871d5882995b33d67f757d00b5efb6f94744215cdbeb2",
+        "mode": 420,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 3527666,
+        "mtimeNS": 1796825390765395705,
+        "ctimeNS": 1796825390765395705,
+        "stableBeforeAfter": true
+      },
+      "pid": 3693773,
+      "pgid": 3693773,
+      "naturalExit": 0,
+      "timedOut": false,
+      "signals": [],
+      "observations": [
+        {
+          "at": "2026-12-09T14:14:57.271050+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "at": "2026-12-09T14:14:57.271105+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ]
+    },
+    {
+      "cohort": "actual-candidate-sharing01",
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/actual-candidate-sharing01/RESULT.json",
+        "bytes": 1595,
+        "sha256": "e650aaa7fe93c1e08ac789eb35d0546d193388f2ad131c3c9e30b4541a68d5db",
+        "mode": 420,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 3527676,
+        "mtimeNS": 1796825592232389222,
+        "ctimeNS": 1796825592232389222,
+        "stableBeforeAfter": true
+      },
+      "pid": 3695911,
+      "pgid": 3695911,
+      "naturalExit": 0,
+      "timedOut": false,
+      "signals": [],
+      "observations": [
+        {
+          "at": "2026-12-09T14:14:57.271635+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "at": "2026-12-09T14:14:57.271668+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ]
+    },
+    {
+      "cohort": "actual-candidate-check01",
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/actual-candidate-check01/RESULT.json",
+        "bytes": 1816,
+        "sha256": "a9ccb5bee2c81c4108697d6ef39504ac0df8934e81afaf381dad62ca9b65f816",
+        "mode": 420,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 3527683,
+        "mtimeNS": 1796825629798794249,
+        "ctimeNS": 1796825629798794249,
+        "stableBeforeAfter": true
+      },
+      "pid": 3696064,
+      "pgid": 3696064,
+      "naturalExit": 0,
+      "timedOut": false,
+      "signals": [],
+      "observations": [
+        {
+          "at": "2026-12-09T14:14:57.272463+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "at": "2026-12-09T14:14:57.272494+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "path": "/opt/nodejs/bin/node",
+      "bytes": 126816376,
+      "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "mode": 493,
+      "uid": 1001,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 1572867,
+      "mtimeNS": 1791963171000000000,
+      "ctimeNS": 1796065834803858695,
+      "stableBeforeAfter": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+      "bytes": 9112572,
+      "sha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+      "mode": 436,
+      "uid": 1000,
+      "nlink": 23,
+      "device": 2049,
+      "inode": 787195,
+      "mtimeNS": 1796683377000000000,
+      "ctimeNS": 1796802124205272608,
+      "stableBeforeAfter": true
+    }
+  ],
+  "scope": "Only four previously recorded owned child PID/PGID pairs checked twice. No whole-host idle or native claim. No signal sent. Dependency SHA contract unchanged; observed modes/nlinks are current only.",
+  "nativeExecuted": false
+}

@@ -1,0 +1,26 @@
+{
+  "scope": {
+    "base": "5f83c6f1cc77d8d36cfe27f1d24f7572b1d5c009",
+    "branch": "fix/nativescript-miniapp-commit-ack-20261209-3be487f3",
+    "worktree": "/mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3",
+    "evidence": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01",
+    "sourceWorktree": "/mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3"
+  },
+  "initialDiagnostic": "Diagnostics/INITIAL-SPARSE-SETUP-ASSERTION.json",
+  "resolution": {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3",
+      "read-tree",
+      "-mu",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "",
+    "scope": "Initialize the freshly owned empty index from exact5f83; no foreign worktree or existing product edit."
+  },
+  "clean": true,
+  "originalInputs": 32
+}

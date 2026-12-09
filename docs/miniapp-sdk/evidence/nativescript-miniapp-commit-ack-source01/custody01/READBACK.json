@@ -1,0 +1,890 @@
+{
+  "schema": "ACK_IMMUTABLE_READBACK_1",
+  "manifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/immutable01/MANIFEST.json",
+    "sha256": "f93de51c9df3096ec654ff5a5903f4f0cbcb7c79e4bdae60cac9c2d235d84bab",
+    "bytes": 28129
+  },
+  "files": [
+    {
+      "path": "AUTHORED-SOURCE-FREEZE.json",
+      "sha256": "11e21390fbb4d07ae22d7ba75281b4b41ba05b78d4c332d0dd621e512da2dc8b",
+      "bytes": 7583,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "AUTHORED.patch",
+      "sha256": "3272b1bf70c298d340ad95caa23c01151fbc2f60ba5fce088e895c36d2359255",
+      "bytes": 7632,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Authority/GCP-FORECAST-RELEASE.json",
+      "sha256": "ebedff6e7c2f47831082626b335b3b99262cbc396be3503d70879a23987e5fb3",
+      "bytes": 1077,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Authority/HEARTBEAT-FREEZE.json",
+      "sha256": "1fe5480b10157b7fde26e291be12d623f0b35447075e86e3378c1ccb9d022537",
+      "bytes": 1441,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Authority/INBOX-BEFORE.json",
+      "sha256": "6b9a814332fa0c95ec5b39d7141fe3f220f4d5140703dfe12706212784522540",
+      "bytes": 27787,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Authority/OWNERSHIP-SEND.json",
+      "sha256": "fa9b5b35ef79546cffd54fdf1726066a4850ff4ae2c6283a8541a575c5c430d7",
+      "bytes": 169,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Authority/PRIOR-COMPILER-PRECISION.json",
+      "sha256": "ddbef6ff1a706669f2e8c1f0cd33098d0f684d280683a7e58a127e5c83d32d2e",
+      "bytes": 1695,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Authority/PRIOR-FINITE-PEER.json",
+      "sha256": "a22121257603b8ba9d92ac67745e8b255803ada377a58154861b79647944bec1",
+      "bytes": 12002,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Authority/ROOT-SCOPE.json",
+      "sha256": "9021be44bfdb7c0044c0f55f01560531ec5cfbeb3dd5f2b51823f30665c07748",
+      "bytes": 696,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "BASELINE-SOURCE-FREEZE.json",
+      "sha256": "9033a5231fd1f0be2722a5b8cf10d0373ea7e02c249a98e535ad1bab1de1dd78",
+      "bytes": 7583,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "CASE-LEDGER.json",
+      "sha256": "2a68318bc4826311023dfcc421b8db1618e73fe0032612e32441bc6c1a6a2a77",
+      "bytes": 11666,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "COPY-ORIGINS.json",
+      "sha256": "47587b305177362f6f63f4c7af2dc6428395204766457fc1272d0d2d55944c3a",
+      "bytes": 60576,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Diagnostics/DIAGNOSTIC-ASSEMBLY03.json",
+      "sha256": "aa2cd04281f0c839e4f082e063e2b138afdb1d810b49a6c4806fc4141ddd462f",
+      "bytes": 3074,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Diagnostics/FREEZE-RG-AVAILABILITY.json",
+      "sha256": "e12f0c0f0f1ea38ea2a6a2f0abecc76c6f3b44d2486beb0539a1c3c8e899e4ae",
+      "bytes": 1315,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Diagnostics/INITIAL-SPARSE-SETUP-ASSERTION.json",
+      "sha256": "ab2796528651aaa337a9d448f32f5eea634c20f7c82a0ead493ca4a02a65f8bf",
+      "bytes": 5617689,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Diagnostics/STATIC-CHECK-SCRIPT-LOCATOR02.json",
+      "sha256": "b67d7af3cc1c36966c2f0664a67b960348ffcaf8b93666b1fe172d34534be614",
+      "bytes": 884,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Diagnostics/STATIC-INVERSE-ASSERTION01.json",
+      "sha256": "9e47ed9adcc8768944f47916d345dc38bf5d82cb56172fe11318261a41ac4047",
+      "bytes": 513,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Diagnostics/STATIC-INVERSE-CHECK-CORRECTED.py",
+      "sha256": "1e4daf27e986b1132db6a9d6979665686716b47ca6e0e939dd4f716968e6e56a",
+      "bytes": 9738,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Drivers/BASELINE-REVERSAL.json",
+      "sha256": "bcf53e13df5592ae6ed4b98f0d5c0bcf91eeed81bc72c92592cff37fce4d372c",
+      "bytes": 574,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Drivers/BASELINE.py",
+      "sha256": "96bc607ac2ca6d8633905f0ce57c21461bf7c674cee12f5e3f9c980b9118193f",
+      "bytes": 3223,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Drivers/CANDIDATE-CHECK-REVERSAL.json",
+      "sha256": "c9d02a7476f6dee2d90ca67eec6f890eabce3cb28e8ff14384bc62601705b10b",
+      "bytes": 489,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Drivers/CANDIDATE-CHECK.py",
+      "sha256": "d767e40c9c6de6878cc10698b153b47b75d16b3c839db313bc7473106f7bb6f0",
+      "bytes": 3487,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Drivers/CANDIDATE-SHARING-REVERSAL.json",
+      "sha256": "5babac1dc5b8abe32d2432e5132c565e4b913e1e25b7d9b1f45b7eaa10ca20a2",
+      "bytes": 1067,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Drivers/CANDIDATE-SHARING.py",
+      "sha256": "058599c3433b7adc1f7a78015a673b5c1d56a9c98a6f4a9035b57f8b21660bcc",
+      "bytes": 3271,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Drivers/GENERATOR-WRITE-REVERSAL.json",
+      "sha256": "48dfbd855f62960f21f910b70716bfc12b3ae465e749d3b7fb0f73c18d3161d0",
+      "bytes": 370,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Drivers/GENERATOR-WRITE.py",
+      "sha256": "60c6c316a083cf7a643a001143b115df88141e3da69613e9d29a99425e5abe3f",
+      "bytes": 3197,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "FINAL-SOURCE-BOUNDARY.json",
+      "sha256": "ea9a8decf5b1b3d94fcb72019b3213f889abc0eaa4f893827dda696543eb426b",
+      "bytes": 800,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "FINDING.json",
+      "sha256": "cce235535f5bb965537575da2de60c876d231d6e06a82c2d20fa018876373479",
+      "bytes": 1950,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "FULL-INVERSE.json",
+      "sha256": "8d991206dbf6154e219aa2baeaa3ad3df6be010efdda9ccd5fb157bab7b4996f",
+      "bytes": 21059,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "GENERATED-SOURCE-FREEZE.json",
+      "sha256": "85c6b576d3b2c60a40f15fca121bcfe6049ebe185dcf758328559bb3c9ff1256",
+      "bytes": 7583,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "INTEGRATION-COMMANDS.json",
+      "sha256": "d1dbac86ab92b4b0d58a1590f861798bc2ba5582200dbb6c655eb6f6f6821aa5",
+      "bytes": 8190,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "KNOWN-PROCESS-CLOSURE.json",
+      "sha256": "efd0eaea2d6809fa7f2843a3ec0860803221efd21400e67d2d7b758e7e52e23f",
+      "bytes": 5269,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "ORIGINAL-SOURCE-INPUTS.json",
+      "sha256": "931d6a42f074ca38d07e1316e713511b0c92345a4d21be9b41eb11b9cbcac7f8",
+      "bytes": 9055,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/AGENTS.md",
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+      "bytes": 14136,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+      "sha256": "f3026030af9d9a72505481fc2c15bb534ca1eb3e1a9b833e01869163ed94df35",
+      "bytes": 5106,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Packages/HanlinExpoUI/src/apple-services.ts",
+      "sha256": "18136082255e0f14aea33fafebe0f3f58946cba15e91442ad2704ed22b4bfc1b",
+      "bytes": 8503,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c",
+      "bytes": 6692,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Packages/HanlinExpoUI/src/system-surfaces.ts",
+      "sha256": "7a0ff824ab5bb6c3a4cae705022bf0103d15caa17ed72500aeb5a28cd117c432",
+      "bytes": 3491,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+      "sha256": "3e08456f111d8b1ebb66f87f641853545be3c3782aba9012847d42ad0113defb",
+      "bytes": 6566,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+      "sha256": "7ae73be4feb11f54fed447c7e83f04c7f4648e78ce89d62f64f8b1ffb30a59e5",
+      "bytes": 2934,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+      "sha256": "73f985435506ffe6d137c3e38e6585ccd7f57bce4458d6cfea80bb8f1bb05ae8",
+      "bytes": 8118,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+      "sha256": "67c94cdda58b9dd537458c0333e1bd72743aa6b4f27c8e92c1f7ca22d3ef7f19",
+      "bytes": 10726,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+      "sha256": "407c47ba3fa5c78a2b4fc4d73e13ef6288ce3c5daba39d7cb8949fb3aef94c1b",
+      "bytes": 3578,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+      "sha256": "da2bdfa1a2a6225ca05baac308fad111c75fcac1d1af1672ef08ef7bb3a803ca",
+      "bytes": 4566,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/package.json",
+      "sha256": "c42e3fe3eb38b7289ba3cf49ca0b56bcbd7ac2d27d68955f27e3d5e33e642a7e",
+      "bytes": 147,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+      "sha256": "0a90ba9127673416e3fbe67a058a210ebba3b95d89bed2cffbea3a75156f9713",
+      "bytes": 3788,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+      "sha256": "2fa4b62db7caf8a920ceb5b7ee243f36f3d5c0e8139b6df82d5ae964f8ac69ba",
+      "bytes": 159,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/Fixtures/HostServices/assistant.ts",
+      "sha256": "0c0d2964715e4da0f8418c5925fad3171c6776c64ba310a7be4b54c662965198",
+      "bytes": 1378,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/Fixtures/HostServices/files-invalid.ts",
+      "sha256": "3b7517a66c63c72dc5ea2121eedf30c7293bd3d16068250ae62fbcbee9a91935",
+      "bytes": 212,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/Fixtures/HostServices/files-packaged.ts",
+      "sha256": "841ab229884594edd5c433d1811c857b898b86a87ecada7ad5996c0513346318",
+      "bytes": 994,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/Fixtures/HostServices/files.ts",
+      "sha256": "c307bfd468cd4a2aae5efe2d5bf2efc63400612473fab7cbcdfc57992d76f018",
+      "bytes": 541,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/Fixtures/HostServices/invalid.ts",
+      "sha256": "47f20182b5dfe1051d380453ad6b467adf3b439fd07e433500f4a87d5b7cfd8d",
+      "bytes": 312,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/Fixtures/HostServices/live-activities.ts",
+      "sha256": "5d9427bad52584fa0f022658376f2496434e826b144c56e500ce4720bac42efb",
+      "bytes": 1869,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/Fixtures/HostServices/packaged.ts",
+      "sha256": "2ecbea98e79b0b11a693f3b759460057665b5a1dc404e5b9e45ab0ca1ad98aae",
+      "bytes": 1787,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/Fixtures/HostServices/valid.ts",
+      "sha256": "d07969601e7289e2f1cebc2d65304322996fd24de4505e9d18aa2674e9c86d8e",
+      "bytes": 728,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/Fixtures/HostServices/workspace-invalid.ts",
+      "sha256": "3f8b284e287d2de363c8308b8e93179c3206ec23e7d3c86eca13246643d80d8c",
+      "bytes": 1431,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/Fixtures/HostServices/workspace.ts",
+      "sha256": "e8fb198a206446862a9553f133a7a896204ad1b0be9cfdbe12fc801ae898650b",
+      "bytes": 1937,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs",
+      "sha256": "f968bca7095d2b80e64a4ecde69316929e062e3754fc62d4362743dff7887ed3",
+      "bytes": 2434,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/build-host-services.mjs",
+      "sha256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+      "bytes": 7189,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/dependency-lock.json",
+      "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+      "bytes": 1274,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/host-service-actions.test.mjs",
+      "sha256": "6ef79c2e9d5ec40c04693ab8cfff47cc4f05f1477d2328f3d64fc228a12caa1c",
+      "bytes": 9611,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/host-service-files.test.mjs",
+      "sha256": "0058eec64cd2df86d3230a0a7c40a5291ad7a87d3debf8e2dbf2f06635a16c25",
+      "bytes": 5349,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/host-services.ts",
+      "sha256": "ca82969fcc7bee38aec6e1ac372989acf589204470237f40f3f871e8a100aba8",
+      "bytes": 15278,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/package-lock.json",
+      "sha256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+      "bytes": 111524,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original/Scripts/NativeScript/package.json",
+      "sha256": "08fc03bfa87cd78f4f21f80e9324a4840061105f6e9ab081ed794c569ca7324b",
+      "bytes": 851,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original-Drivers/BASELINE.py",
+      "sha256": "c5bca3a726c5d5096a45b51f04824953bcb2ce8d44c7ea303a7918493a9135f1",
+      "bytes": 3231,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original-Drivers/CANDIDATE-CHECK.py",
+      "sha256": "fa682d4a0f8aed653e6e71781861d8656376fb0dfbc52ca8437bce6e27457b4f",
+      "bytes": 3489,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Original-Drivers/GENERATOR-WRITE.py",
+      "sha256": "ea0a2aa1437a5e4403398356cfcd60ac6b3949ff4c01ce38ee013182d537f47e",
+      "bytes": 3199,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "PLAN.json",
+      "sha256": "b9938b18de56459b0245df435dbce055d86ce733e835639768e8acbdfa542683",
+      "bytes": 3197,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "PRODUCT.patch",
+      "sha256": "bba830a4c34669e5debaf922ff98972b839eb43f0d2aa4de4ff0a54beabbcc13",
+      "bytes": 23669,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "README.md",
+      "sha256": "b29ed9f7e8d0449b97453eda66bcf4504dd3561a4e71d9838809685c6e780e33",
+      "bytes": 7081,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "READSET.json",
+      "sha256": "a23bdf6a000b87f0158ce11121a9fd9c2381839e1d59aad4099ba52c45b19abb",
+      "bytes": 3281,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "REVERSE-OPERATIONS.json",
+      "sha256": "ef13adcbd4f2b4c086695a68edc46087dbff37a91322972aea5a5b97d058078e",
+      "bytes": 1250,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Readset/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7",
+      "bytes": 23115,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Readset/AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+      "sha256": "9dc4445df16428faa2e8316077481bc353960edceeb20686a571d87ae9d658eb",
+      "bytes": 27800,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Readset/AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+      "bytes": 21702,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Readset/Packages/HanlinExpoUI/src/host-services.ts",
+      "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+      "bytes": 10449,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Readset/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeServicesBridge.m",
+      "sha256": "28909ea2c10145989c4605613f0ac6cc0185a5b34397bab70f8253291a004b3d",
+      "bytes": 35889,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Readset/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/HanlinNativeServicesBridge.h",
+      "sha256": "c2e8a138628dfd568a30dcaf0b2fd899347b6065354c86350db7d3f36f4c0b19",
+      "bytes": 8837,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Readset/Packages/HanlinPlatform/Sources/HanlinScriptingApplicationRuntime/HanlinScriptingApplicationSession.swift",
+      "sha256": "bd980931d57ea8557a5bf4d54bf479367be3f9e375cffb715c20b7632447b727",
+      "bytes": 208270,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Readset/Packages/HanlinPlatform/Sources/HanlinScriptingSDK/Resources/miniapps.d.ts",
+      "sha256": "62382db4f324a3a6791db7ebe263a93bf2cc25a44f53ef8ddea52e442988a160",
+      "bytes": 1462,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Readset/Scripts/NativeScript/Tests/window-factory.test.mjs",
+      "sha256": "5ec019c1202eec695355b3eb1ec8498134af3161df485a91b6f163e2ac193cab",
+      "bytes": 7945,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Readset/Scripts/NativeScript/window-factory.mjs",
+      "sha256": "f21bf759c988c9ae57ce90aaa3a68a8bb5c8696bb3f11551ebca94499c343e2d",
+      "bytes": 5423,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Readset/docs/miniapp-sdk/source-inventory.json",
+      "sha256": "efaa6b889459d8ba4494c511f99310309701caa2d77e7ee4a22cd2229832bf1a",
+      "bytes": 594118,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "sha256": "2fd0eb7124c6061a6c1d1c5ba113e7714256d0cc6a6c7eabd5ac8eff913d805e",
+      "bytes": 8720,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "SOURCE-IMPACT.json",
+      "sha256": "ac1ea9afa41b07e58ef693c235670eb1551e5b8bf6b67f8e1c722683a9167a67",
+      "bytes": 55191,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Source/AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+      "sha256": "1f8b3a2df91cbf97c3868d9b5b5ebcc768c2d7c479acaba3b45ad7b207c61d9c",
+      "bytes": 5106,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+      "sha256": "dc88197a9207620c8c45d0e7fd1d23fe0d2e4af2b48389d65d15171c1cdf7f22",
+      "bytes": 6566,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+      "sha256": "757da081e30ee53ca83c9fe3e31b9d7e344b9230822d7f497c162660b283e6a0",
+      "bytes": 2934,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+      "sha256": "7640a7ed0a23859c2042862ecdfe834e97849d261fcdb8d8424d2cff1ae30cc5",
+      "bytes": 8118,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+      "sha256": "8cd0fbd80ce35cb579adfaca1d67f5ae148842db76a7bdf7257774d7f59bfd4e",
+      "bytes": 11183,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+      "sha256": "6d740cbbf281ee1a2e8fed41ee20aca18a84054c51409408b2c3167fdda9b1a1",
+      "bytes": 3578,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+      "sha256": "32633f2a3bb693c3146e4372d15ec2d7c50e8f9359f4fa2169cae8f2b862897d",
+      "bytes": 4566,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+      "sha256": "b186a534894fb68c27f7546a64f05c832c372e133bf3c60fce739a3463142071",
+      "bytes": 3788,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+      "sha256": "19062a5afc830f817ecd348debf9a359911da9c07def3cef5817fa13066d1f12",
+      "bytes": 159,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Source/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs",
+      "sha256": "c52d3b6b442e83d09eae351b5871bba896e6214a0dc6b4af1210f41d50b43044",
+      "bytes": 8221,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Source/Scripts/NativeScript/host-services.ts",
+      "sha256": "e64c0e329a07c8fc6ba14bcb3de0c52b9c574d54eb9e80069b1f49c8e8690b44",
+      "bytes": 15723,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "TEST-ADDITION.mjs.txt",
+      "sha256": "07c568a5c760bcc8fa546b57eaa630d181ad8dd1b4a58b35b7544cff49bb5e30",
+      "bytes": 5787,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Toolchain/PRIOR-CURRENT-READBACK.json",
+      "sha256": "61a1142bd31fada137795cf4f0429a49e1c3a4d31cd985c724005a79a06b4c69",
+      "bytes": 64379,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Transport/BASELINE.json",
+      "sha256": "c05c03bb9bf7855574ae45068f9cba26f94d4fba240b8d06fbc6da7cc4e4797b",
+      "bytes": 17193,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Transport/CANDIDATE-CHECK.json",
+      "sha256": "d16a12b9058bbe3ef2415ab816fe2502a8613ad312928f288d2a87ed1e6324f1",
+      "bytes": 4666,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Transport/CANDIDATE-SHARING.json",
+      "sha256": "4bc460fb840f2fa6afbe37afff789175896d1f033cd58d8ce35468012cec59e1",
+      "bytes": 5112,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "Transport/GENERATOR-WRITE.json",
+      "sha256": "52e0ae27e5f33918d653f1ee446589dd5847ab29282a439e394d50befc1dc585",
+      "bytes": 3983,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "WORKTREE-CREATED.json",
+      "sha256": "d44410ffe9658d1f4d7a67f84a61cb82dd1a71f95f7b004c9b8d456701e59ace",
+      "bytes": 992,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-baseline01/DRIVER.py",
+      "sha256": "96bc607ac2ca6d8633905f0ce57c21461bf7c674cee12f5e3f9c980b9118193f",
+      "bytes": 3223,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-baseline01/PRE-RUN.json",
+      "sha256": "3436953e308b990913649fb69ed48645d9b0bb9eeff95b08eebcda36a3a0e918",
+      "bytes": 1005,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-baseline01/RESULT.json",
+      "sha256": "c23daa7e6ceed0b1608abaf19b2f682074965193f7250a19c471af5e4f6c22b0",
+      "bytes": 1663,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-baseline01/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-baseline01/stdout.log",
+      "sha256": "c869fd6b7cf31ceef3e707cccca9684d0d21af87f436beb78e17a7b7e37a4bd7",
+      "bytes": 13896,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-candidate-check01/DRIVER.py",
+      "sha256": "d767e40c9c6de6878cc10698b153b47b75d16b3c839db313bc7473106f7bb6f0",
+      "bytes": 3487,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-candidate-check01/POST-INPUTS.json",
+      "sha256": "06922510034111ef9106fb92b649a6c099786f23be242e682f50f780bae04284",
+      "bytes": 6882,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-candidate-check01/PRE-RUN.json",
+      "sha256": "d0f1d4a1796cdf1794540c8662a7cbf9c55f5a21fa068a4656cfc56061037bc7",
+      "bytes": 1079,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-candidate-check01/RESULT.json",
+      "sha256": "a9ccb5bee2c81c4108697d6ef39504ac0df8934e81afaf381dad62ca9b65f816",
+      "bytes": 1816,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-candidate-check01/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-candidate-check01/stdout.log",
+      "sha256": "37b43a96bd247e7d06b28719a710e27a92e5778f3a293d8d589e5eb6802d69a9",
+      "bytes": 1875,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-candidate-sharing01/DRIVER.py",
+      "sha256": "058599c3433b7adc1f7a78015a673b5c1d56a9c98a6f4a9035b57f8b21660bcc",
+      "bytes": 3271,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-candidate-sharing01/PRE-RUN.json",
+      "sha256": "706f4daa6b0f5b201c453ddbfbca162d6c5eff5d47bb8980cfa578c4bba434f2",
+      "bytes": 899,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-candidate-sharing01/RESULT.json",
+      "sha256": "e650aaa7fe93c1e08ac789eb35d0546d193388f2ad131c3c9e30b4541a68d5db",
+      "bytes": 1595,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-candidate-sharing01/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-candidate-sharing01/stdout.log",
+      "sha256": "191d8780fd8aa954bfb5bf34b306c691ca235d1227d4f419e9299aa2a10a9e3e",
+      "bytes": 1197,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-generator-write01/DRIVER.py",
+      "sha256": "60c6c316a083cf7a643a001143b115df88141e3da69613e9d29a99425e5abe3f",
+      "bytes": 3197,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-generator-write01/PRE-RUN.json",
+      "sha256": "1f5c0282cf8d7a2f50c9c006ca339807e74d857ab6ce3dfdc91405b916060e84",
+      "bytes": 1077,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-generator-write01/RESULT.json",
+      "sha256": "7aa6f9737efcb55f00b871d5882995b33d67f757d00b5efb6f94744215cdbeb2",
+      "bytes": 1708,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-generator-write01/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420,
+      "nlink": 1
+    },
+    {
+      "path": "actual-generator-write01/stdout.log",
+      "sha256": "7f655f532fc99ed42bc980f3062eea39147697d1bf6d6a3cfd8aeaeabf55e6d3",
+      "bytes": 112,
+      "mode": 420,
+      "nlink": 1
+    }
+  ],
+  "allExact": true,
+  "sourceWorkingBytesExact": true,
+  "indexStillBase": true,
+  "localCommit": null,
+  "native": "NOT_RUN"
+}

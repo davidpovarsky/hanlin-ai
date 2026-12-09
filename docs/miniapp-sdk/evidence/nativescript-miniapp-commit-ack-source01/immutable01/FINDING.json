@@ -1,0 +1,23 @@
+{
+  "schema": "NATIVESCRIPT_MINIAPPS_ACK_FINDING_1",
+  "base": "5f83c6f1cc77d8d36cfe27f1d24f7572b1d5c009",
+  "owner": "/root/miniapps_share",
+  "sourceFinding": "share parses valid JSON and casts it to T. complete/cancel await that promise and then issue miniapps.return. The type-only {ok:true} annotation is not a runtime receipt check.",
+  "existingNativeBoundary": "Provider-bound ObjC callback forwards result/error with existing callback/session lifetime checks. Swift NativeScript adapter forwards external operation success/error. Original session complete/cancel return literal ok:true only after finish/store success; no original Swift false-ACK emission is established.",
+  "returnBoundary": "returnToSource opens only with request/result/callback URL. perform(miniapps.return) releases the engine even after notAvailable. No UI/native failure is run or inferred.",
+  "expoComparison": "Expo invoke similarly parses response as T and complete/cancel then fire return. Expo is a separate unchanged comparison, not covered by the proposed NativeScript fix.",
+  "existingReuse": "fileRecord/fileAcknowledgment already checks non-null object, non-array, Object.hasOwn and strict Boolean true. Use these predicates inline in share only for complete/cancel, without file-specific error or receipt projection.",
+  "plannedChange": "Only original share parsing/resolve span, appended original miniapps-sharing tests and original generator outputs.",
+  "existingTests": {
+    "path": "Scripts/NativeScript/Tests/miniapps-sharing.test.mjs",
+    "methods": 2,
+    "coverage": "Captured session/payloads and native errors, missing raw receipt, invalid JSON; no valid-JSON false/missing-ok ACK or pending ACK sequencing."
+  },
+  "baseline": null,
+  "native": "NOT_RUN",
+  "scopeExclusions": [
+    "No Swift/ObjC/Expo/return/cancel-winner change",
+    "No validator/module/protocol/catalog/runtime",
+    "No WCI/frozen5f83/native packet mutation"
+  ]
+}

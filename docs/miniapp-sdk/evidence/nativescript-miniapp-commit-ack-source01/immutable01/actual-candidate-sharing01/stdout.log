@@ -1,0 +1,26 @@
+✔ cross-app facade keeps each captured native session and all payload bytes (8.353128ms)
+✔ native errors and invalid replies reject without inventing completion (1.702651ms)
+▶ MiniApps commit acknowledgments reject invalid JSON receipts without returning
+  ✔ complete: false acknowledgment (2.182733ms)
+  ✔ complete: missing acknowledgment (0.846552ms)
+  ✔ complete: JSON null (0.627974ms)
+  ✔ complete: string acknowledgment (1.524687ms)
+  ✔ complete: array receipt (0.821188ms)
+  ✔ complete: scalar receipt (3.433153ms)
+  ✔ cancel: false acknowledgment (0.992695ms)
+  ✔ cancel: missing acknowledgment (1.050674ms)
+  ✔ cancel: JSON null (2.14985ms)
+  ✔ cancel: string acknowledgment (0.461928ms)
+  ✔ cancel: array receipt (0.664152ms)
+  ✔ cancel: scalar receipt (0.270813ms)
+✔ MiniApps commit acknowledgments reject invalid JSON receipts without returning (25.000514ms)
+✔ MiniApps waits for its captured session acknowledgment before returning (0.995925ms)
+✔ MiniApps native commit errors preserve failure and never request return (1.072684ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 284.54016

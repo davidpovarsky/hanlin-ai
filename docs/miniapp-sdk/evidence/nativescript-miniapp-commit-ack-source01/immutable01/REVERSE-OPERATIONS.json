@@ -1,0 +1,17 @@
+{
+  "operations": [
+    {
+      "path": "Scripts/NativeScript/host-services.ts",
+      "old": "          try { resolve(JSON.parse(receipt) as T); } catch { reject(new Error('MiniApps returned invalid JSON.')); }",
+      "new": "          try {\n            const value: unknown = JSON.parse(receipt);\n            if ((operation === 'miniapps.complete' || operation === 'miniapps.cancel') &&\n                (value === null || typeof value !== 'object' || Array.isArray(value) ||\n                 !Object.hasOwn(value, 'ok') || (value as {ok?: unknown}).ok !== true)) {\n              reject(new Error('MiniApps operation was not acknowledged.'));\n              return;\n            }\n            resolve(value as T);\n          } catch { reject(new Error('MiniApps returned invalid JSON.')); }"
+    },
+    {
+      "path": "Scripts/NativeScript/Tests/miniapps-sharing.test.mjs",
+      "originalPrefixBytes": 2434,
+      "appendSHA256": "07c568a5c760bcc8fa546b57eaa630d181ad8dd1b4a58b35b7544cff49bb5e30"
+    }
+  ],
+  "sourceWholeInverseExact": true,
+  "testsOriginalPrefixExact": true,
+  "existingPredicateReuse": "Exact existing fileRecord/fileAcknowledgment semantics: object/non-array/own ok/stricttrue; no new helper or exported validator."
+}

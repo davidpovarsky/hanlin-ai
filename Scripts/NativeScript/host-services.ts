@@ -134,7 +134,16 @@ export function createHostServicesForBridge(bridge: NativeRuntimeBridge) {
         'hanlin.cross-app', operation, 'miniapps', JSON.stringify(payload), (receipt, error) => {
           if (error !== null) { reject(new Error(error)); return; }
           if (receipt === null) { reject(new Error('MiniApps returned no receipt.')); return; }
-          try { resolve(JSON.parse(receipt) as T); } catch { reject(new Error('MiniApps returned invalid JSON.')); }
+          try {
+            const value: unknown = JSON.parse(receipt);
+            if ((operation === 'miniapps.complete' || operation === 'miniapps.cancel') &&
+                (value === null || typeof value !== 'object' || Array.isArray(value) ||
+                 !Object.hasOwn(value, 'ok') || (value as {ok?: unknown}).ok !== true)) {
+              reject(new Error('MiniApps operation was not acknowledged.'));
+              return;
+            }
+            resolve(value as T);
+          } catch { reject(new Error('MiniApps returned invalid JSON.')); }
         });
     });
   }
