@@ -1,0 +1,184 @@
+{
+  "ancillaryHTTPRequests": 0,
+  "baseline": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "collectorImportedOrExecuted": false,
+  "helpers": [
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 48,
+      "name": "DeadlineExceeded",
+      "sha256": "035d5e1811633ab00d02bdcec5ec5a6492c7ec01970edbc217aa78ac9eb8ac3b"
+    },
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 713,
+      "name": "EvidenceWriter",
+      "sha256": "619de5759c8ddea9fea233a5a9bb6fbac963edd75bb2ce6ca7b8458e4d28c6d1"
+    },
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 143,
+      "name": "NoRedirect",
+      "sha256": "a3efaac4f8782a98b57262978ea1f5de681e8d50e3e6cc21e4f83165a5c61b06"
+    },
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 41,
+      "name": "StopOperation",
+      "sha256": "b836e30f3c0a8f17ff2a66da4aeb6dd88a6f874885c4fffe595e128ca9d992fc"
+    },
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 234,
+      "name": "arm",
+      "sha256": "62e6829f729aeccf89c50422a0add3b682a58bb95ace7ef3572e1d7ddd33df8a"
+    },
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 4111,
+      "name": "authenticate_api",
+      "sha256": "bc7c9fcae08c7252f01e27059595dcb8a35813bfd30d9d05dc580bc6a1718e3c"
+    },
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 114,
+      "name": "cancellation_signal",
+      "sha256": "dcf88d9d9b1a11245ed60ca9cf1611e80fff7e9aa62ace8443646106b9202edb"
+    },
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 116,
+      "name": "deadline_signal",
+      "sha256": "e04b109db486560cebf13897f0af4c50baee73fb33a723916b5aac5bf8dc9563"
+    },
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 130,
+      "name": "encoded",
+      "sha256": "04bf83f2d4ac5788e7dbce33c3ad7729c8e3ca428a135d5ae07eebb50bb9a525"
+    },
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 478,
+      "name": "immutable_blob",
+      "sha256": "64011b6987c47e75803ad027bb84253f2ed95bef411f72bafaf74abe1fbd1440"
+    },
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 455,
+      "name": "main",
+      "sha256": "b571f107b17e3b3eed26e4338ccf6d1d878c49f4f759ae80f46a58356c3aa14a"
+    },
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 79,
+      "name": "now",
+      "sha256": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade"
+    },
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 6708,
+      "name": "request_once",
+      "sha256": "a4d6e76d6bc5b7fee27aa8de59c33c9e1dbd74e98b033f40a48a9105f0ec7239"
+    },
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 78,
+      "name": "require",
+      "sha256": "2f3ce49d01a24d0adc26599de1cb63028c7772e21ae52aeee941f5c49f4cad80"
+    },
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 158,
+      "name": "save",
+      "sha256": "6e9e7229b2ab75207913b26b04073fea5b70ea2d224fcc6e577e9d2389c6b355"
+    },
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 59,
+      "name": "sha",
+      "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+    },
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 404,
+      "name": "unique_json",
+      "sha256": "4a85eb5f266d5a208af26ab3b087075f9e32be0121a4d48cd1abb881415a76c7"
+    },
+    {
+      "astEqual": true,
+      "byteEqual": true,
+      "bytes": 117,
+      "name": "url_for",
+      "sha256": "f7ed2e658cd2b18abec0b56456ad0e9b372c738c10266b08c01bdb114c7e637b"
+    }
+  ],
+  "importsEqual": true,
+  "ledgerOrderingDisposition": {
+    "changedDuringAuthoringBeforeAnyCollectorImport": false,
+    "comparison": "Exact18 distinct identities as a set for ledger; exact recipe order for request specification",
+    "originalLedgerOrderingEqualsRawRecipe": true
+  },
+  "limitsUnchangedExceptFixedProfileCount": true,
+  "networkRequests": 0,
+  "originalRequestCeiling": {
+    "bytes": 27626,
+    "gitBlobID": "3066b01e423bd9a589ef5e109d3f23ff5f62b731",
+    "gitCommit": "0c3a0c42bc825216b8e31d8e82030d9dcd9fb2d7",
+    "path": "docs/runtime/linux/busybox-support-unit2-20261208/collect_support.py",
+    "sha256": "3b852f8217528f157f383b3537ca27d2a6a78f9690a264026fe396d81e4204d4"
+  },
+  "requestCount": 18,
+  "runNonStringASTEqual": true,
+  "runStringChanges": [
+    {
+      "after": "ALL_18_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "before": "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+    },
+    {
+      "after": "Exact18-file completion required",
+      "before": "Exact14-file completion required"
+    },
+    {
+      "after": "ALL_18_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "before": "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+    },
+    {
+      "after": "alpine-keys",
+      "before": "musl"
+    }
+  ],
+  "schema": 1,
+  "tests": 0,
+  "unchangedHelperCount": 18,
+  "validatorChanges": [
+    "Exact whole architecture-key table and sole source append loop without evaluation.",
+    "Fixed18 names/order, complete18 checksum universe, no archive or derived-key selection.",
+    "Hash-bound original selected-package ledger with exact alpine-keys2.6-r0/aarch64 and recipe/API correspondence.",
+    "Source/spec/output/profile identity literals and18 requests under original30 ceiling."
+  ],
+  "validatorStructurallyChanged": true
+}

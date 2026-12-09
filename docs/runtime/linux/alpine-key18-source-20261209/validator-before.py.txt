@@ -1,0 +1,84 @@
+def validate_spec(args):
+    require(re.fullmatch(r'[0-9a-f]{40}', args.expected_commit), 'Exact frozen controller commit required')
+    require(subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=REPOSITORY,
+                                    timeout=10).decode().strip() == args.expected_commit, 'Controller HEAD mismatch')
+    require(not subprocess.check_output(['git', 'status', '--porcelain'], cwd=REPOSITORY,
+                                         timeout=10).strip(), 'Controller worktree must be clean')
+    directory = REPOSITORY / PREFIX
+    require(Path(__file__).resolve() == directory / 'collect_support.py', 'Controller path identity')
+    for name in ('collect_support.py', 'specification.json'):
+        actual = (directory / name).read_bytes()
+        require(len(actual) <= 256 * 1024, 'Controller input size cap')
+        frozen = subprocess.check_output(['git', 'cat-file', 'blob', args.expected_commit + ':' + PREFIX + '/' + name],
+                                         cwd=REPOSITORY, timeout=10)
+        require(actual == frozen, 'Frozen controller input changed: ' + name)
+    raw = (directory / 'specification.json').read_bytes()
+    require(sha(raw) == args.expected_spec_sha256, 'Specification digest mismatch')
+    spec = unique_json(raw)
+    require(spec['purpose'] == 'exact-musl-local-input-custody-unit6' and spec['schema'] == 1, 'Wrong unit')
+    require(spec['collector_sha256'] == sha(Path(__file__).read_bytes()), 'Collector digest mismatch')
+    lexical = unique_json(immutable_blob(LEXICAL_PATH, LEXICAL_SHA, 256 * 1024))
+    recipe = immutable_blob(RECIPE_PATH, RECIPE_SHA, 256 * 1024)
+    authentication = unique_json(immutable_blob(AUTHENTICATION_PATH, AUTHENTICATION_SHA, 16 * 1024))
+    require(hashlib.sha1(b'blob ' + str(len(recipe)).encode() + b'\0' + recipe).hexdigest() == RECIPE_BLOB,
+            'Retained recipe Git blob mismatch')
+    require(authentication['ref'] == authentication['commit_id'] == APORTS_COMMIT
+            and authentication['file_path'] == 'main/musl/APKBUILD'
+            and authentication['file_name'] == 'APKBUILD'
+            and authentication['content_sha256'] == authentication['decodedSHA256'] == RECIPE_SHA
+            and authentication['blob_id'] == authentication['computedGitBlob'] == RECIPE_BLOB
+            and authentication['size'] == authentication['decodedBytes'] == len(recipe),
+            'Original retained official recipe identity mismatch')
+    declarations = lexical['declarations']
+    for name, expected in (('pkgname', 'musl'), ('pkgver', '1.2.6'), ('pkgrel', '7')):
+        values = [d['literalValueIfUnambiguous'] for d in declarations if d['name'] == name]
+        require(values == [expected], 'Exact retained literal package identity')
+    source = [d for d in declarations if d['name'] == 'source']
+    require(len(source) == 1 and source[0]['simpleLexicalCaptureComplete'], 'One complete retained source declaration')
+    raw_source = source[0]['rawAssignmentOrFirstLine']
+    require(raw_source in recipe.decode('utf-8'), 'Retained source declaration differs from raw recipe')
+    lines = raw_source.splitlines()
+    require(lines[0] == 'source="https://musl.libc.org/releases/musl-$pkgver.tar.gz'
+            and lines[-1].strip() == '"', 'Original literal declaration boundaries')
+    source_names = [line.strip() for line in lines[1:-1] if line.strip()]
+    require(len(source_names) == MAX_REQUESTS and set(source_names) == ALLOWED_FILES,
+            'Exact14 declared local names; no source URL or shell evaluation')
+    pairs = re.findall(r'(?m)^([0-9a-f]{128})  ([^\s]+)\s*$', recipe.decode('utf-8'))
+    checksums = {}
+    for value, filename in pairs:
+        require(filename not in checksums, 'Duplicate recipe checksum filename')
+        checksums[filename] = value
+    require(len(checksums) == 15 and set(checksums) == ALLOWED_FILES | {'musl-1.2.6.tar.gz'},
+            'Exact original15 checksum rows; archive is excluded from this unit')
+    checksum_declarations = [d for d in declarations if d['name'] == 'sha512sums']
+    require(len(checksum_declarations) == 1
+            and checksum_declarations[0]['interpretation'] == 'LITERAL_ONLY_NO_SHELL_EVALUATION'
+            and re.findall(r'(?m)^([0-9a-f]{128})  ([^\s]+)\s*$',
+                           checksum_declarations[0]['literalValueIfUnambiguous']) == pairs,
+            'Original lexical checksum ledger differs from raw recipe')
+    expected_inputs = [{'filename': name, 'path': 'main/musl/' + name,
+                        'url': url_for('main/musl/' + name, APORTS_COMMIT),
+                        'expectedSHA512FromExactRecipe': checksums[name],
+                        'expectedBytes': None, 'expectedSHA256': None, 'status': 'NOT_REQUESTED'}
+                       for name in source_names]
+    require(spec['inputs'] == expected_inputs, 'Exact frozen14-input scope, recipe order and original SHA512')
+    seen = set()
+    for row in spec['inputs']:
+        filename = row['filename']
+        require(filename in ALLOWED_FILES and filename not in seen, 'Unsupported/duplicate support filename')
+        seen.add(filename)
+        require(row['path'] == 'main/musl/' + filename and row['url'] == url_for(row['path'], APORTS_COMMIT),
+                'Only exact official support-file API paths are allowed')
+        require(row['expectedSHA512FromExactRecipe'] == checksums.get(filename), 'Exact recipe SHA512 mismatch')
+        require(row['expectedBytes'] is None and row['expectedSHA256'] is None, 'Do not invent uncaptured file hashes')
+    require(seen == ALLOWED_FILES, 'Full frozen support set required')
+    limits = {'maximum_requests': 14, 'maximum_response_bytes': MAX_RESPONSE,
+              'maximum_decoded_bytes': MAX_DECODED, 'maximum_aggregate_response_bytes': MAX_AGGREGATE,
+              'maximum_aggregate_decoded_bytes': MAX_DECODED_AGGREGATE, 'request_seconds': REQUEST_SECONDS,
+              'campaign_seconds': CAMPAIGN_SECONDS, 'work_seconds': WORK_SECONDS, 'closeout_reserve_seconds': 30,
+              'maximum_owned_bytes': 64 * 1024**2, 'minimum_host_free_bytes': 128 * 1024**2}
+    require(spec['limits'] == limits and spec['output_root'] == str(OUTPUT), 'Fixed limits or output identity changed')
+    require(not OUTPUT.exists() and not OUTPUT.is_symlink(), 'Fresh owned path required; no replay')
+    require(OUTPUT.parent.resolve() == OUTPUT.parent and OUTPUT.parent.is_dir(), 'Owned output parent identity')
+    require(shutil.disk_usage(OUTPUT.parent).free >= limits['minimum_host_free_bytes'], 'Own storage margin unavailable')
+    return spec, raw
