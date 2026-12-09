@@ -1,0 +1,445 @@
+{
+  "accountingAndGates": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "actualRequestAuthorized": false,
+    "custodyAdded": 0,
+    "distributionAllowed": false,
+    "productAcceptance": false,
+    "rootSeparateOwnerResourceAdmissionRequired": true,
+    "rootSoleCanonicalIntakeAndActualDispatcher": true,
+    "sourceTimeAcceptedRows": 237,
+    "totalRows": 266,
+    "unresolvedRows": 29
+  },
+  "author": "/root/mac2_inventory",
+  "closedBaselineReuse": {
+    "collector": {
+      "bytes": 38785,
+      "gitBlobID": "0ec57a7b9c122152fad3418175d5065a3660095a",
+      "sha256": "e4461f5b4783842f531d36f5326c1469cb83dcc2032803912e11a3ac7d99a007"
+    },
+    "commit": "df2005ba510496690bc1541eec7cbb85e3552a44",
+    "historicalGCPPlanPreservedExactly": true,
+    "originalSourceOrRecipeAuthenticationReplayed": false,
+    "plan": {
+      "bytes": 9332,
+      "gitBlobID": "c6f3be6f75024eb2840b3620b4e176b8fa1fef8d",
+      "sha256": "1c1f53b16075d582cf4fee3be71c2200e5d418daa4d0b62553c26ddd0c6be356"
+    },
+    "priorGCPPreparationModified": false,
+    "referenceBindingsPolicyAndHistoricalMetadataPreservedExactly": true,
+    "sourcePeer": {
+      "bytes": 27450,
+      "manifestSHA256": "7d29190f48679af2da6c4d346dbf10df4469e87c3173e65166e638a76bd85b2a",
+      "sha256": "5412bc591b042144e17cd4ef9fd647e85c6a32ba16c97cb5995246dd577c75d8"
+    },
+    "sourceSnapshotIdentitiesVerified": true
+  },
+  "closedUTC": "2026-12-09T17:45:19.276719+00:00",
+  "controlsAndLimits": {
+    "archiveFitOrSuccessfulNoticeCaptureGuaranteed": false,
+    "archiveReadsOrParses": 0,
+    "archiveTransportOrInspectionRun": false,
+    "authenticatorCalls": 0,
+    "authorHistoryScope": "The frozen shared index preserves an earlier metadata-summary field assumption and recovery from its saved snapshot. It is an authoring-history event, not an actual collector failure or replay.",
+    "closedFourProfileMacReferenceControlsCoverThisProfile": false,
+    "futureOutputOrOuterProbes": 0,
+    "independentReviewerPreparationStops": 0,
+    "originalClosedGCPSourcePeerReusedByIdentityOnly": true,
+    "originalControlledFixtureProvenancePreserved": true,
+    "originalSourceAuthOrControlledTestsReplayed": false,
+    "outerPreparedByThisReview": false,
+    "platformExecutionEquivalenceEstablished": false,
+    "positiveMacReferenceAuthentication": "NOT_RUN",
+    "requestsExecuted": 0,
+    "resourceProcessOrDeviceQueries": 0,
+    "sourceOrCanonicalMutations": 0,
+    "targetImports": 0,
+    "testsExecuted": 0
+  },
+  "decision": "The exact frozen Brotli Mac source changes only four declared collector string literals from its closed GCP original. The full inverse, dependent plan values and preserved scope are consistent. This qualifies source only and grants no request, test, archive custody, resource admission or publication.",
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+  "findings": [],
+  "independentChecks": {
+    "collectorDelta": {
+      "ASTStringSites": 4,
+      "allNonStringASTEqual": true,
+      "allNumericAndNonStringConstantsEqual": true,
+      "changedDefinition": "main",
+      "collectorUnifiedDiffExact": true,
+      "fullInverseByteEqual": true,
+      "importsEqual": true,
+      "inverseIdentity": {
+        "bytes": 38785,
+        "gitBlobID": "0ec57a7b9c122152fad3418175d5065a3660095a",
+        "sha256": "e4461f5b4783842f531d36f5326c1469cb83dcc2032803912e11a3ac7d99a007"
+      },
+      "mainDifference": "One receipt unit string only; all argument parsing, expected commit/plan/hash/file checks and cleanup remain exact.",
+      "roles": [
+        "REPO",
+        "PREFIX",
+        "OUTPUT",
+        "receipt unit"
+      ],
+      "totalDefinitions": 17,
+      "unchangedDefinitionIdentities": [
+        {
+          "bytes": 35,
+          "name": "Refusal",
+          "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+        },
+        {
+          "bytes": 86,
+          "name": "require",
+          "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+        },
+        {
+          "bytes": 79,
+          "name": "utc",
+          "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+        },
+        {
+          "bytes": 59,
+          "name": "sha",
+          "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+        },
+        {
+          "bytes": 107,
+          "name": "git_blob",
+          "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+        },
+        {
+          "bytes": 284,
+          "name": "git",
+          "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+        },
+        {
+          "bytes": 480,
+          "name": "read_blob",
+          "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+        },
+        {
+          "bytes": 444,
+          "name": "digest_file",
+          "sha256": "ddcb11c8a16a971379a5ba1adb3eea3755a8f6ce5705c6be71251c90ef3fa866"
+        },
+        {
+          "bytes": 306,
+          "name": "write_json",
+          "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+        },
+        {
+          "bytes": 810,
+          "name": "storage_observation",
+          "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+        },
+        {
+          "bytes": 521,
+          "name": "safe_name",
+          "sha256": "5cb8b780b0d7d82dfa922a1cf062b4a0048338783f16a24dce82df8b7ee2c990"
+        },
+        {
+          "bytes": 457,
+          "name": "safe_link",
+          "sha256": "91d751a45610b93b7d4496aade39f4ec73d232fbce4680fe2ab12620f7c0475a"
+        },
+        {
+          "bytes": 1719,
+          "name": "physical_tar_inventory",
+          "sha256": "6236d7c6eb19be22420cc5d1201122fb7b79be508689dae7f9c9c00cef95e11d"
+        },
+        {
+          "bytes": 6061,
+          "name": "inspect_archive",
+          "sha256": "b35a093c73ee521a78017b868c45fdf2d5870aa7d64758743f170c08dd0d618d"
+        },
+        {
+          "bytes": 9287,
+          "name": "authenticate_references",
+          "sha256": "a83c93eac47deee90b3e7127a3cd0b664c5b9f7c1c666024b51412edb920d5f5"
+        },
+        {
+          "bytes": 10500,
+          "name": "collect",
+          "sha256": "489b144e453bdca6c8feef7b63cc2e041c5a1577c9f091b83f52fdcf237dbfff"
+        }
+      ],
+      "unchangedDefinitions": 16
+    },
+    "gitAndManifest": {
+      "all13ManifestPayloadsVerified": true,
+      "allGitBlobIDsAndSHA256AndWorkingBytesAgree": true,
+      "cleanSourceWorktreeAtRead": true,
+      "exact14AddedPrefixPaths": true,
+      "exactHeadAndSingleParent": true,
+      "noNetworkOrLazyFetch": true,
+      "privateAuthorFreezeIdentityMatchesHandoff": true
+    },
+    "metadata": {
+      "READMEPlanBindingsAndScopeRead": true,
+      "current237AuthorityUnchanged": true,
+      "noAutomaticExecutionAfterAdaOutcome": true,
+      "noTransferOfOtherProfilesControlAcceptance": true,
+      "oldGCPAndOriginalMetadataPreserved": true,
+      "positiveMacReferenceAuthenticationExplicitlyNotRun": true,
+      "sourceOnlyPreparationHistoryRetained": true
+    },
+    "runtimePlan": {
+      "URLExpectedSHA512AndFullRedirectPolicyUnchanged": true,
+      "actualDirectKeys": [
+        "expectedSHA512",
+        "outputDirectory",
+        "redirectPolicy",
+        "referenceBindingsSHA256",
+        "url"
+      ],
+      "changedDescriptiveKeys": [
+        "automaticExecutionAfterAdaOutcome",
+        "collectorSHA256",
+        "expectedGCPRepository",
+        "expectedMacRepository",
+        "futureMacOutputAndOuterProbed",
+        "hostBindingScope",
+        "hostRoutingIsNotRetryOrFallback",
+        "noNewRuntimeOrHarness",
+        "originalGCPPlanPath",
+        "originalGCPPlanSHA256",
+        "originalGCPSourceCommit",
+        "originalGCPSourceManifestSHA256",
+        "originalMacInterpreter",
+        "outputDirectory",
+        "owner",
+        "platformExecutionEquivalenceClaimed",
+        "positiveMacReferenceAuthenticationForThisProfile",
+        "priorGCPActualProfileAttempts",
+        "proposedOuterDirectory",
+        "prospectiveOperationRequiresSeparateRootDecision",
+        "resourceAdmission",
+        "sourceBaseCommit",
+        "sourceOnlyMacHostBinding",
+        "sourcePrefix",
+        "state",
+        "unit"
+      ],
+      "collectorSHA256MatchesFrozenFile": true,
+      "committedSourceFileIdentityChecksUnchanged": true,
+      "expectedOutputEqualsNewLiteral": true,
+      "fixedPolicyAndInheritedPlanHashesMatchExactBytes": true,
+      "fixedXcodePythonMetadataPreserved": true,
+      "onlyDirectValueChanged": "outputDirectory",
+      "planUnifiedDiffExact": true,
+      "referenceBindingSHA256MatchesExactUnchangedDocument": true,
+      "sourceRepositoryAndPrefixMatchCollector": true
+    }
+  },
+  "kind": "INDEPENDENT_BROTLI_MAC_SOURCE_BINDING_REVIEW",
+  "preservedFixedScope": {
+    "archiveFilename": "brotli-1.2.1.tar.gz",
+    "bareAndDottedNoticePredicateUnchanged": true,
+    "bounds": {
+      "alternateURLs": 0,
+      "closeoutReserveSeconds": 30,
+      "errorResponsePrefixBytes": 65536,
+      "maximumCompressedBytes": 8388608,
+      "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+      "maximumHTTPHeaderBytes": 65536,
+      "maximumHTTPRequests": 2,
+      "maximumInventoryBytes": 8388608,
+      "maximumLocationBytes": 8192,
+      "maximumNoticeBytes": 4194304,
+      "maximumNoticeFileBytes": 262144,
+      "maximumNoticeFiles": 32,
+      "maximumOwnedPaths": 100,
+      "maximumOwnedStorageBytes": 100663296,
+      "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+      "outerTotalDeadlineSeconds": 600,
+      "redirects": 1,
+      "requestDeadlineSeconds": 120,
+      "retries": 0,
+      "unchangedFreeSpaceMarginBytes": 67108864,
+      "workDeadlineSeconds": 570
+    },
+    "boundsAreFiniteCapsNotSizeOrFitObservations": true,
+    "expectedArchiveRoot": "brotli-1.2.1",
+    "expectedSHA512": "460591287d428c8b5a8a2766b5b424d14501fcda12c7118b8f3cc4bfae44b90ac75ca156557f07b6e22542612724d904533e5f70019be07dbbb604c46f03ab69",
+    "initialRecipeURL": "https://github.com/google/brotli/archive/refs/tags/v1.2.1.tar.gz",
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "brotli-libs",
+        "version": "1.2.1-r0"
+      }
+    ],
+    "noticeScope": "The original notice/header candidate predicate is preserved byte-for-byte. No Ada-specific path exception or broader predicate is imported; this review does not predict a notice-gate success.",
+    "priorAcceptedLocalInputsExcludedFromThisArchiveProfile": [
+      {
+        "declaredSHA512": "73b1fc67d7680d9841d90be020d224b158bab047e0641d129ce3f9cafe0d39a375b803ace3b3e0e0dc94b982dc566367b2c1407c120edaa32ab8f3bdf83740d7",
+        "filename": "optimize-mips.patch"
+      },
+      {
+        "declaredSHA512": "6fa19d521a50ba473be2b2cd6b13c3f9b9b988420b51a515823bd61db1b5142b51d2043c394feb815ba3ddab6e6cdc7b9c49acfe6efab59a58714cf29532fe6d",
+        "filename": "fix-lp64.patch"
+      }
+    ],
+    "priorLocalRowsNotRecounted": 2,
+    "rootExpectationStatus": "UNOBSERVED_FIXED_SOURCE_POLICY_CANDIDATE",
+    "sourceArtifactAndInstalledIdentitiesRemainSeparate": true,
+    "sourceVersion": "1.2.1",
+    "storageDesign": "8 MiB compressed + 64 MiB anonymous expanded tar + 8 MiB inventory + 4 MiB notices = 84 MiB, leaving 12 MiB within the unchanged 96 MiB owned cap. The unchanged 64 MiB free margin gives 160 MiB. This is not an observed size, fit guarantee, allocation or fresh admission.",
+    "transportPolicyUnchanged": {
+      "candidateIsStillUnobserved": true,
+      "fallbacks": 0,
+      "maximumRedirects": 1,
+      "maximumRequests": 2,
+      "normalizationOrResolverIntroduced": false,
+      "onlyRedirectStatus": 302,
+      "retries": 0,
+      "sharedSeconds": 120
+    },
+    "wholeChecksumUniverseRows": 3
+  },
+  "privacy": {
+    "rawOperationalValuesOrFutureAbsolutePathsPublished": false,
+    "rawReaderSourceSnapshotAndPrivateAuthorHistoryRemainPrivate": true,
+    "sourcePeerBundleDuplicatedIntoTargetSource": false
+  },
+  "retainedEvidence": {
+    "authorSavedOriginalInputs": {
+      "bytes": 186488,
+      "sha256": "272a0fe79a6e7bc168f05f4b16e8d7d95a8c0bdd10480f4548307c5601abe850"
+    },
+    "independentFrozenInputSnapshot": {
+      "bytes": 484463,
+      "sha256": "2d32fcea5f92d639cee6ecad2f34c34b5dd8e59b0030a57881e50e6c5c283d3e"
+    },
+    "independentSourceObservations": {
+      "bytes": 32985,
+      "sha256": "ca7f65e474456d92f439b381dedfda3503b5789053c0407a740e310fd758736d"
+    },
+    "twoProfileFreezeIndex": {
+      "bytes": 6826,
+      "sha256": "8da2c5598d1ca026f370a5272ab2d7ff19a40096ee62f29c6f3d9b1cc5ba97a8"
+    }
+  },
+  "reviewer": "/root/quality_upstream",
+  "schema": 1,
+  "subject": {
+    "cleanAtFrozenRead": true,
+    "collector": {
+      "bytes": 38769,
+      "gitBlobID": "7d13c71e5b519c7bcd0b1ac0e4d87f92d0f43837",
+      "sha256": "5d20d1d2f7229115451d991815bcc0017a692c0654315978ea695b97564f029b"
+    },
+    "collectorDelta": {
+      "bytes": 1461,
+      "gitBlobID": "58c6a8b1f7580527af24256c4be0d06867b384b5",
+      "sha256": "d924f7c8364a558eceb437e718af3272cc35e0b994190de1e38675b25ae1795f"
+    },
+    "commit": "6ff964b27e3aaac195b81af6e1ba8ca61b150e03",
+    "fileCount": 14,
+    "files": [
+      {
+        "bytes": 1884,
+        "gitBlobID": "5dc1419c90b3ba80ee070f340f385ae541630a3b",
+        "path": "docs/runtime/linux/brotli-mac-source-20261209/README.md",
+        "sha256": "ef71912fc73f8d17f9ca10a62c9cd120fbdba9aa3ac99e7f98ce40a6101dabc0"
+      },
+      {
+        "bytes": 38769,
+        "gitBlobID": "7d13c71e5b519c7bcd0b1ac0e4d87f92d0f43837",
+        "path": "docs/runtime/linux/brotli-mac-source-20261209/collect_brotli_source.py",
+        "sha256": "5d20d1d2f7229115451d991815bcc0017a692c0654315978ea695b97564f029b"
+      },
+      {
+        "bytes": 1461,
+        "gitBlobID": "58c6a8b1f7580527af24256c4be0d06867b384b5",
+        "path": "docs/runtime/linux/brotli-mac-source-20261209/collector-delta.patch",
+        "sha256": "d924f7c8364a558eceb437e718af3272cc35e0b994190de1e38675b25ae1795f"
+      },
+      {
+        "bytes": 2723,
+        "gitBlobID": "d868080e354a464fc46ed24f608adc4b7b739115",
+        "path": "docs/runtime/linux/brotli-mac-source-20261209/fixed-source-policy.json",
+        "sha256": "e47d267868218f8b6bc903acf3a8ce5fb56573b6311a8c5c6ae80c0f7832202c"
+      },
+      {
+        "bytes": 9332,
+        "gitBlobID": "c6f3be6f75024eb2840b3620b4e176b8fa1fef8d",
+        "path": "docs/runtime/linux/brotli-mac-source-20261209/historical-gcp-plan.json",
+        "sha256": "1c1f53b16075d582cf4fee3be71c2200e5d418daa4d0b62553c26ddd0c6be356"
+      },
+      {
+        "bytes": 6108,
+        "gitBlobID": "87e752ab444832c6601b26fcfb7410be0714cb07",
+        "path": "docs/runtime/linux/brotli-mac-source-20261209/historical-metadata.json",
+        "sha256": "4627bb2f3f3a42194d5dd6fc9017f3445ef8d16e23818b9d7a08f6abb81292d6"
+      },
+      {
+        "bytes": 15426,
+        "gitBlobID": "062fc065610d57899b672698883852467ad14603",
+        "path": "docs/runtime/linux/brotli-mac-source-20261209/inherited-strict-plan.json",
+        "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+      },
+      {
+        "bytes": 3088,
+        "gitBlobID": "282a534e5843fb60d90b88ac36cc982ccc5f6fb8",
+        "path": "docs/runtime/linux/brotli-mac-source-20261209/manifest.json",
+        "sha256": "9d176437010fd0c95b40b8d5bd661df7780a565e5a0b3447739e21622f044f6d"
+      },
+      {
+        "bytes": 6027,
+        "gitBlobID": "1a36816855e6b92c81d6d542e0c9c3d2d3220cf4",
+        "path": "docs/runtime/linux/brotli-mac-source-20261209/plan-delta.patch",
+        "sha256": "d5b817f5229a63ae51c8805e40d2e15ffb018cf4ccd927be8946364ba1b94e94"
+      },
+      {
+        "bytes": 10333,
+        "gitBlobID": "33f9bd14606d0ccf8e6a9f3953960afaa0099b70",
+        "path": "docs/runtime/linux/brotli-mac-source-20261209/plan.json",
+        "sha256": "f89e9a0af51f28ae1344d66513df03fe65cc85d286ee9c37b7c2f31d4d0ad971"
+      },
+      {
+        "bytes": 2717,
+        "gitBlobID": "7889f42169ada717a91b3da8da87921755fddda5",
+        "path": "docs/runtime/linux/brotli-mac-source-20261209/reference-bindings.json",
+        "sha256": "1f32b826256edeafd7cf2947d72d5cec888b75f324193a0b067d3d053e74668a"
+      },
+      {
+        "bytes": 4103,
+        "gitBlobID": "3a277d2c9f91e523a434b5de13a0645049db6d27",
+        "path": "docs/runtime/linux/brotli-mac-source-20261209/source-bindings.json",
+        "sha256": "9add3c937a3c9ea6e7e7b300605b660578d2df5591652cc9b1d3c839ba762f53"
+      },
+      {
+        "bytes": 12691,
+        "gitBlobID": "dc4089bdbcaeee321458e007251a38d0213bbd04",
+        "path": "docs/runtime/linux/brotli-mac-source-20261209/source-reuse-analysis.json",
+        "sha256": "d32d7811717ef69434d203e3f00a7d72478aa0dd1393e9361f16bd1b3967a491"
+      },
+      {
+        "bytes": 2723,
+        "gitBlobID": "a499cd0f4e2834b32beb8239db4c5fe27596c0f5",
+        "path": "docs/runtime/linux/brotli-mac-source-20261209/source-scope.json",
+        "sha256": "dc00cb3065aaff3ad8822fbbd32406318dce3fe6bd1f9a21bd9c32865608832d"
+      }
+    ],
+    "manifest": {
+      "bytes": 3088,
+      "gitBlobID": "282a534e5843fb60d90b88ac36cc982ccc5f6fb8",
+      "sha256": "9d176437010fd0c95b40b8d5bd661df7780a565e5a0b3447739e21622f044f6d"
+    },
+    "onlyPrefixAdditions": true,
+    "parent": "e9b97420db1a6a073ab0ad654fc8a5635f86251e",
+    "plan": {
+      "bytes": 10333,
+      "gitBlobID": "33f9bd14606d0ccf8e6a9f3953960afaa0099b70",
+      "sha256": "f89e9a0af51f28ae1344d66513df03fe65cc85d286ee9c37b7c2f31d4d0ad971"
+    },
+    "prefix": "docs/runtime/linux/brotli-mac-source-20261209",
+    "state": "SOURCE_ONLY_NOT_RUN",
+    "totalBytes": 117385
+  }
+}
