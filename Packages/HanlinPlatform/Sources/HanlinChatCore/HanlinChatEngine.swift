@@ -214,6 +214,16 @@ public actor HanlinChatEngine {
                 // Frame UTF-8 only after a complete line. Capture the very same
                 // bytes once, before decoding, including a trailing fragment.
                 var pending = Data()
+                var isFirstLine = true
+                func decodeLine(_ data: Data) -> String {
+                    defer { isFirstLine = false }
+                    // SSE ignores exactly one UTF-8 BOM at the stream start.
+                    // Raw transport tracing above the call sites retains it.
+                    if isFirstLine && data.starts(with: [0xEF, 0xBB, 0xBF]) {
+                        return String(decoding: data.dropFirst(3), as: UTF8.self)
+                    }
+                    return String(decoding: data, as: UTF8.self)
+                }
                 var previousWasCarriageReturn = false
                 for try await byte in bytes {
                     try Task.checkCancellation()
@@ -231,7 +241,7 @@ public actor HanlinChatEngine {
                     pending.append(byte)
                     previousWasCarriageReturn = byte == 0x0D
                     guard byte == 0x0A || previousWasCarriageReturn else { continue }
-                    let line = String(decoding: pending, as: UTF8.self)
+                    let line = decodeLine(pending)
                     pending.removeAll(keepingCapacity: true)
                     if let event = try parser.parseLive(line: line) {
                         publish(event)
@@ -239,7 +249,7 @@ public actor HanlinChatEngine {
                     }
                 }
                 if !pending.isEmpty {
-                    if let event = try parser.parseLive(line: String(decoding: pending, as: UTF8.self)) {
+                    if let event = try parser.parseLive(line: decodeLine(pending)) {
                         publish(event)
                     }
                 }
