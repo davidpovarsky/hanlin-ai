@@ -97,46 +97,14 @@ enum LabAttachmentPreview: Identifiable {
     }
 }
 
-/// Present Apple's own preview controller in a full-screen navigation
-/// controller, including its standard preview/share controls and a Done
-/// button that dismisses the fullScreenCover.
-struct LabQuickLook: UIViewControllerRepresentable {
+/// The same original Quick Look component is consumed by the SDK and product.
+struct LabQuickLook: View {
     let file: URL
     let hebrew: Bool
-    @Environment(\.dismiss) private var dismiss
 
-    func makeCoordinator() -> Coordinator {
-        Coordinator(file: file, onDone: { dismiss() })
-    }
-    func makeUIViewController(context: Context) -> UINavigationController {
-        let preview = QLPreviewController()
-        preview.dataSource = context.coordinator
-        let done = UIBarButtonItem(image: UIImage(systemName: "xmark"), style: .plain,
-                                   target: context.coordinator, action: #selector(Coordinator.close))
-        done.tintColor = .label
-        done.accessibilityLabel = hebrew ? "סגור" : "Close"
-        done.accessibilityIdentifier = "lab-quicklook-done"
-        preview.navigationItem.leftBarButtonItem = done
-        let controller = UINavigationController(rootViewController: preview)
-        controller.modalPresentationStyle = .fullScreen
-        return controller
-    }
-    func updateUIViewController(_ controller: UINavigationController, context: Context) {
-        guard context.coordinator.file != file,
-              let preview = controller.viewControllers.first as? QLPreviewController else { return }
-        context.coordinator.file = file
-        preview.reloadData()
-    }
-    final class Coordinator: NSObject, QLPreviewControllerDataSource {
-        var file: URL
-        let onDone: () -> Void
-        init(file: URL, onDone: @escaping () -> Void) {
-            self.file = file
-            self.onDone = onDone
-        }
-        @objc func close() { onDone() }
-        func numberOfPreviewItems(in controller: QLPreviewController) -> Int { 1 }
-        func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem { file as NSURL }
+    var body: some View {
+        HanlinFileQuickLook(file: file, closeLabel: hebrew ? "סגור" : "Close",
+            closeAccessibilityIdentifier: "lab-quicklook-done")
     }
 }
 

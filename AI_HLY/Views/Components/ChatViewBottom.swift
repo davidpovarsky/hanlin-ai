@@ -258,6 +258,11 @@ struct HanlinFollowLatestButton: View {
     }
 }
 
+private struct HanlinComposerFilePreview: Identifiable {
+    let id = UUID()
+    let file: URL
+}
+
 struct ChatViewBottom: View {
     var chatRecord: ChatRecords
     let modelTemp: [AllModels]
@@ -344,6 +349,7 @@ struct ChatViewBottom: View {
     @State private var showImagePicker = false
     @State private var showCameraPicker = false
     @State private var showDocumentPicker = false
+    @State private var documentPreview: HanlinComposerFilePreview?
     @State private var showShareInbox = false
     @State private var miniAppsLaunchSession = NativeAppsLaunchSession()
     @State private var promptEditor = HanlinPromptEditorAnchor()
@@ -502,6 +508,15 @@ struct ChatViewBottom: View {
             DocumentPicker(selectedDocumentURLs: $selectedDocumentURLs)
                 .ignoresSafeArea()
         }
+        .fullScreenCover(item: $documentPreview) { preview in
+            HanlinFileQuickLook(file: preview.file,
+                closeLabel: String(localized: "Close", bundle: HanlinLocalization.bundle))
+        }
+        .onChange(of: selectedDocumentURLs) { _, documents in
+            if let preview = documentPreview, !documents.contains(preview.file) {
+                documentPreview = nil
+            }
+        }
         .sheet(isPresented: $showShareInbox) {
             NavigationStack {
                 ChavrusaShareInboxView(platform: .shared, useInChat: { batchID in
@@ -574,6 +589,7 @@ struct ChatViewBottom: View {
             }
         }
         .onChange(of: effectiveDockContextKey) { _, newKey in
+            documentPreview = nil
             showShareInbox = false
             shareDraftContext = nil
             toolsManagementDestination = nil
@@ -1337,14 +1353,26 @@ struct ChatViewBottom: View {
                     HStack {
                         ForEach(selectedDocumentURLs, id: \.self) { document in
                             HStack {
-                                Image(systemName: "doc.text")
-                                    .foregroundColor(TemporaryRecord ? .primary : Color(.hanlinHLBluefont))
-                                    .font(HanlinTypography.footnote)
-                                Text(document.lastPathComponent)
-                                    .font(HanlinTypography.footnote)
-                                    .foregroundColor(.secondary)
-                                    .lineLimit(1)
-                                    .truncationMode(.middle)
+                                Button {
+                                    guard selectedDocumentURLs.contains(document) else { return }
+                                    documentPreview = HanlinComposerFilePreview(file: document)
+                                } label: {
+                                    HStack(spacing: 6) {
+                                        Image(systemName: "doc.text")
+                                            .foregroundColor(TemporaryRecord ? .primary : Color(.hanlinHLBluefont))
+                                            .font(HanlinTypography.footnote)
+                                        Text(document.lastPathComponent)
+                                            .font(HanlinTypography.footnote)
+                                            .foregroundColor(.secondary)
+                                            .lineLimit(1)
+                                            .truncationMode(.middle)
+                                    }
+                                    .frame(minHeight: HanlinControlMetrics.minimumHitTarget)
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(document.lastPathComponent)
+                                .accessibilityIdentifier("hanlin-preview-document-attachment")
                                 Button(action: {
                                     isFeedBack.toggle()
                                     if let index = selectedDocumentURLs.firstIndex(of: document) {
