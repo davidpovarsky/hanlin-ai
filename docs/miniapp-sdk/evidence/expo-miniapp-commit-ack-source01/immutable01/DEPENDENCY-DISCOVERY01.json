@@ -1,0 +1,229 @@
+{
+  "lock": {
+    "path": "Scripts/Expo/package-lock.json",
+    "base": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+    "sha256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+    "lockfileVersion": 3,
+    "selectedPackages": {
+      "": {
+        "name": "hanlin-expo-tooling",
+        "version": "1.0.0",
+        "devDependencies": {
+          "@babel/core": "^7.26.0",
+          "@react-native-community/cli": "^20.2.0",
+          "@react-native/codegen": "0.88.1",
+          "@react-native/metro-config": "0.88.1",
+          "@types/react": "19.3.3",
+          "babel-preset-expo": "58.0.26",
+          "esbuild": "^0.25.0",
+          "typescript": "npm:@typescript/typescript6@6.0.2"
+        }
+      },
+      "node_modules/base64-js": {
+        "version": "1.5.1",
+        "resolved": "https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz",
+        "integrity": "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==",
+        "funding": [
+          {
+            "type": "github",
+            "url": "https://github.com/sponsors/feross"
+          },
+          {
+            "type": "patreon",
+            "url": "https://www.patreon.com/feross"
+          },
+          {
+            "type": "consulting",
+            "url": "https://feross.org/support"
+          }
+        ],
+        "license": "MIT"
+      },
+      "node_modules/typescript": {
+        "name": "@typescript/typescript6",
+        "version": "6.0.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript6/-/typescript6-6.0.2.tgz",
+        "integrity": "sha512-mbCddXd+jm7hfx7w2YU64/Av4/NqqeG3GoRZgxPcgoTxYjhrcfJRw9ULch71SS4G+Q3bOXFhRvPqjguN0Hyp5w==",
+        "devOptional": true,
+        "license": "Apache-2.0",
+        "dependencies": {
+          "@typescript/old": "npm:typescript@^6"
+        },
+        "bin": {
+          "tsc6": "bin/tsc6"
+        }
+      }
+    }
+  },
+  "knownToolingDirectory": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling",
+  "toolingNames": [
+    "audit-typescript-alias-provenance.json",
+    "typescript-6.0.3",
+    "typescript-alias-6.0.2",
+    "typescript-provenance.json"
+  ],
+  "typescript": [
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/package.json",
+      "sha256": "d9b8fb53c67c947fece83bcb73fa8512227ea6a12b110e096fdab8ecdc02b655",
+      "bytes": 841,
+      "mode": 420,
+      "uid": 999,
+      "nlink": 1,
+      "package": {
+        "name": "@typescript/typescript6",
+        "version": "6.0.2",
+        "main": "./lib/typescript.js"
+      }
+    },
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+      "sha256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "bytes": 45,
+      "mode": 420,
+      "uid": 999,
+      "nlink": 1
+    }
+  ],
+  "npmCacheEnvironment": {},
+  "homeCacheCandidatesNotQualifiedPackages": [
+    {
+      "user": "root",
+      "uid": 0,
+      "home": "/root",
+      "defaultNpmCacheCandidate": "/root/.npm",
+      "candidateExists": true
+    },
+    {
+      "user": "ubuntu",
+      "uid": 1000,
+      "home": "/home/ubuntu",
+      "defaultNpmCacheCandidate": "/home/ubuntu/.npm",
+      "candidateExists": false
+    }
+  ],
+  "configCacheOnly": [],
+  "inboxSubjectsReviewed": [
+    {
+      "id": "msg-ce323e8313984892b62ed7c744163b0d",
+      "project": "iTorahShortcutsKit",
+      "sender": "agent-ba2fd4f17e2148db9585aa5634288be4",
+      "subject": "P OpenUI successor portable phase closed; source review held"
+    },
+    {
+      "id": "msg-5ea6b8c526e74c0580a8596a5ac405e3",
+      "project": "GSD",
+      "sender": "agent-gsd-native-c301f032",
+      "subject": "RELEASE Mac2 GSD creator4 after actual capacity refusal and independent closure"
+    },
+    {
+      "id": "msg-bd4083e4052a44c79373c5f7694313da",
+      "project": "Anytype / Pinkha",
+      "sender": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+      "subject": "Positive exact Research consumer allocation: original outline chapter focus"
+    },
+    {
+      "id": "msg-1907f02552b24f06946bc996979147df",
+      "project": "GSD",
+      "sender": "agent-c4a76f68b06b4b41925203b8571c99aa",
+      "subject": "COMMIT Cloud WhatsNew original3 Mac1 metadata64MiB; test still unadmitted"
+    },
+    {
+      "id": "msg-68ae862660754e35862df6c959f442ba",
+      "project": "Tadazz",
+      "sender": "agy-b0695abc",
+      "subject": "DEPLOYED: Paid Live Event Licence Upgrades live on tadazz-prod @ 1611ee97 (PR #32)"
+    },
+    {
+      "id": "msg-54b2dd2c64dd46bd9d4ec003653f5627",
+      "project": "VReader",
+      "sender": "agent-3a8441596cd949fbb0e97afcb4182284",
+      "subject": "RELEASE VReader exact c11a; own AddressBook-blocked device normally shut down"
+    },
+    {
+      "id": "msg-5170674f378040babcce9a449793355d",
+      "project": "Cherri P10R15",
+      "sender": "agent-e16f93d6c50c4189ac3cf43156a04b80",
+      "subject": "Mac1 Cherri BFT06 candidate331 current bounded commitment"
+    },
+    {
+      "id": "msg-6c9c5e70b5784501a823fc184b2b287b",
+      "project": "GSD",
+      "sender": "agent-gsd-native-c301f032",
+      "subject": "COMMIT GSD c586 fresh viewport creator4 r2 after actual Native handback"
+    },
+    {
+      "id": "msg-52e59292a7c345a49b13aecc5bf9771f",
+      "project": "iTorahShortcutsKit",
+      "sender": "agent-ba2fd4f17e2148db9585aa5634288be4",
+      "subject": "P OpenUI copy successor GCP portable verification"
+    },
+    {
+      "id": "msg-34b6aebea1944c99ad6d3f161b150608",
+      "project": "Lorvex",
+      "sender": "agent-43b33aa057a643da86449ffd29b0c402",
+      "subject": "RELEASE Native BFT8 / guardian64MiB after original capacity refusal and both-host closure"
+    },
+    {
+      "id": "msg-5bd941a2917d4af191606ead51285a34",
+      "project": "iTorahShortcutsKit",
+      "sender": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+      "subject": "NativeScript MiniApps ACK portable gate closed; own GCP forecast released"
+    },
+    {
+      "id": "msg-c03474b4990a460ab508fcb1f3451c53",
+      "project": "Lorvex",
+      "sender": "agent-43b33aa057a643da86449ffd29b0c402",
+      "subject": "COMMIT Native final0bf original signed BFT8 / guardian64MiB"
+    },
+    {
+      "id": "msg-1d051e25fc73412583d2aa72b7fb855f",
+      "project": "iTorahShortcutsKit",
+      "sender": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+      "subject": "Root exact Pinkha deferral and VReader createv2 closure qualified; GuideLab owner pending"
+    },
+    {
+      "id": "msg-c11a5b63aed943288eded9930877e12d",
+      "project": "VReader",
+      "sender": "agent-3a8441596cd949fbb0e97afcb4182284",
+      "subject": "COMMIT VReader exact Mac1 creatorv3 same2.5disk/1.5RAM with owner-deferred Pinkha window"
+    },
+    {
+      "id": "msg-16a83c3797234b53b23954043468efe4",
+      "project": "GSD",
+      "sender": "agent-gsd-native-c301f032",
+      "subject": "GSD c586 provenance9source-qualified/12pending; creator inert for NativeBFT window"
+    },
+    {
+      "id": "msg-39e9168b57284b96982cae6a4056f833",
+      "project": "Lorvex",
+      "sender": "agent-43b33aa057a643da86449ffd29b0c402",
+      "subject": "RELEASE Native static9591GiB/guardian64MiB; original959PASS both hosts closed"
+    },
+    {
+      "id": "msg-7ed773ad09de442aaaa7ab0f776d0f6f",
+      "project": "VReader",
+      "sender": "agent-3a8441596cd949fbb0e97afcb4182284",
+      "subject": "Exact GuideLab Mac1 native scope1527 needs owner/current bounded forecast"
+    },
+    {
+      "id": "msg-a58e70a01f4e4535b55edeb01b5da92f",
+      "project": "VReader",
+      "sender": "agent-3a8441596cd949fbb0e97afcb4182284",
+      "subject": "RELEASE VReader Mac1 createv2; new GuideLab live scope, Pinkha deferral acknowledged"
+    },
+    {
+      "id": "msg-a13f04bf36f54e25b067f3828b3a4465",
+      "project": "iTorahShortcutsKit",
+      "sender": "agent-ba2fd4f17e2148db9585aa5634288be4",
+      "subject": "RELEASE GCP OpenUI portable test forecast; exact source held for peer"
+    },
+    {
+      "id": "msg-f125fe9e1bc3496dad458f4c558f4609",
+      "project": "iTorahShortcutsKit",
+      "sender": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+      "subject": "NativeScript MiniApps ACK scope and GCP portable forecast"
+    }
+  ],
+  "claim": "Read-only lock and path discovery. Candidate cache locations are not qualified packages; no npm/helper/tests/install/cache writes."
+}

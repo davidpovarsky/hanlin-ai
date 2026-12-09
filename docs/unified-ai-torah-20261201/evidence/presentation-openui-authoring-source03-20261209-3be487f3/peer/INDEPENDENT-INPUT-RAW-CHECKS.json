@@ -1,0 +1,54 @@
+{
+  "scope": "Independent current304 physical and immutable raw-run join; no tests or observer executed",
+  "base": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "headExact": true,
+  "indexEmpty": true,
+  "fullKnownInputGitMembershipExact": true,
+  "inputRows": 304,
+  "unchangedOriginalRows": 302,
+  "changedPaths": [
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs"
+  ],
+  "physicalModeCounts": {
+    "0o664": 304
+  },
+  "currentCustodySHA256": "df3ef7afad55213186d9d646f10427f71dc95c2aa34ed4ee8735a6be6395647d",
+  "everyPhysicalByteModeAndGitBlobExact": true,
+  "originalInputsManifestSHA256": "bfb88912d4d5a7e36c333770fbb1a5827c3b445f33b7eec43fcc63e81128c4eb",
+  "currentReportedMethods": 5,
+  "rawRuns": [
+    {
+      "directory": "successor03-alias01",
+      "resultSHA256": "97b025b80c811bd95023e37bcaff93b4adafa0f6d1c0f12d39e6d9d22adb38ff",
+      "stdoutSHA256": "32384797ca6db2e7483ede4ad0bf70018ac2a6c443cc9fae67989a8512171028",
+      "methods": 1,
+      "sameSourceTestBytes": true,
+      "naturalZero": true,
+      "knownPairAbsentTwiceRecorded": true,
+      "stderrEmpty": true
+    },
+    {
+      "directory": "successor03-reference02",
+      "resultSHA256": "7cb09e6dd0a014851c7b09a3bc6a4c1be55177374508de43225a413a5296e0f3",
+      "stdoutSHA256": "d60d211f28d9149f6aeedecd9eafd6c4024ba16f67521d372ac655696e85d393",
+      "methods": 2,
+      "sameSourceTestBytes": true,
+      "naturalZero": true,
+      "knownPairAbsentTwiceRecorded": true,
+      "stderrEmpty": true
+    },
+    {
+      "directory": "successor03-positive03",
+      "resultSHA256": "fbfa7b9a4dae9ff7e8f41db845b5110b038f4cd3c58843e612c181a6a4cccd97",
+      "stdoutSHA256": "b19968ba03c5b23979ebbd651902e31fa02d00d3a8b66c3b0f4628d3928156e3",
+      "methods": 2,
+      "sameSourceTestBytes": true,
+      "naturalZero": true,
+      "knownPairAbsentTwiceRecorded": true,
+      "stderrEmpty": true
+    }
+  ],
+  "knownClosureIsRecordedAuthorEvidence": true,
+  "candidateOrNativeExecuted": false
+}

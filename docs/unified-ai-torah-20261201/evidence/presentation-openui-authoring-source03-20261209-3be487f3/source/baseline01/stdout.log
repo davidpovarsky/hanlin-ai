@@ -1,0 +1,28 @@
+✖ OpenUI native presentations preserve original source and exact profile through authoring (2802.480357ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3613.794203
+
+✖ failing tests:
+
+test at AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs:644:1
+✖ OpenUI native presentations preserve original source and exact profile through authoring (2802.480357ms)
+  AssertionError [ERR_ASSERTION]: {"schemaVersion":1,"engine":"nativescript","operation":"build","succeeded":false,"diagnostics":[{"code":"MINIAPP_NATIVE_PRESENTATION_INVALID","category":"error","message":"Native presentation form must declare an Expo or ScriptWidget renderer, a supported sourceFormat, and sourcePath.","file":"script.json"}],"sourceRoot":"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/baseline01/tmp/hanlin-authoring-4nTa5L/project","sdk":{"packageVersions":{"typescript":"5.9.3","@nativescript/core":"9.1.0","@nativescript/ios":"9.1.0"},"manifestSHA256":"d6476228dbe17ad63a8c18b574412a18365051e76944f4b62a6bc2e307fcfa5d","compilerVersion":"5.9.3"},"typecheck":{"strict":true,"checkJs":false,"skipLibCheck":false,"dependencyDeclarationsChecked":true}}
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs:652:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

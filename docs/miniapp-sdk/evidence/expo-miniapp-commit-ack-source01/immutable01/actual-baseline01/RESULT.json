@@ -1,0 +1,36 @@
+{
+  "command": [
+    "/opt/nodejs/bin/node",
+    "--test",
+    "--test-name-pattern",
+    "^MiniApps commit ACK",
+    "Tests/host-services.test.mjs"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo",
+  "authoredFreezeSHA256": "f69417b1a25d21fc01316e63f6da9dc33ecaa8bf86dc30fe98c4f937b69f6dfe",
+  "sourceSHA256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+  "testSHA256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+  "originalHarnessSHA256": "5b8d79ec4b0d085a771108575b62b727ee8ea3a07fc108988f5fde9c39ccd720",
+  "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+  "compilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+  "at": "2026-12-09T14:50:15.991435+00:00",
+  "freeBytes": 6706958336,
+  "memAvailableBytes": 7724224512,
+  "deadlineSeconds": 60,
+  "drainSeconds": 5,
+  "pid": 3727105,
+  "pgid": 3727105,
+  "exit": 1,
+  "elapsedSeconds": 2.3824724970618263,
+  "timedOut": false,
+  "signals": [],
+  "closure": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "postTestSHA256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+  "stdoutSHA256": "beb6a67e187271e31cc36c0b802c4ad4e6a88b748724ccb43b06d90e3e695073",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "atEnd": "2026-12-09T14:50:18.374735+00:00",
+  "claim": "One unchanged original Expo host-services Node test loader with new ACK selectors against original57d53 source. No generator/native execution."
+}

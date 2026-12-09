@@ -1,0 +1,30 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"sh\",\"-c\",\"if [ -n \\\"$1\\\" ]; then set -a; . \\\"$1\\\" || exit 126; set +a; rm -f -- \\\"$1\\\"; fi; if [ -n \\\"$2\\\" ]; then cd \\\"$2\\\" || { echo \\\"sentinelx: cannot enter $2\\\" >&2; exit 126; }; fi; shift 2; exec \\\"$@\\\"\",\"sh\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_851104cba4254facb5c8ceb3ba162496/sentinelx_env.sh\",\"\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_851104cba4254facb5c8ceb3ba162496/script.py\"],\"output\":\"{\\\"forecast\\\": \\\"{\\\\\\\"ok\\\\\\\": true, \\\\\\\"id\\\\\\\": \\\\\\\"msg-3c4900e2dddc446d9c76830a8a1f85fb\\\\\\\", \\\\\\\"created_at\\\\\\\": 1796827735, \\\\\\\"target\\\\\\\": \\\\\\\"all\\\\\\\"}\\\\n\\\", \\\"qualification\\\": \\\"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/DEPENDENCY-QUALIFICATION01/RESULT.json\\\", \\\"qualificationSHA256\\\": \\\"adbcb63b012ef419354801b3b5c61e2114dcbde06bb3617659e8baf65f3f827b\\\", \\\"compilerReportedVersion\\\": \\\"6.0.3\\\", \\\"aliasVersion\\\": \\\"6.0.2\\\", \\\"base64Version\\\": \\\"1.5.1\\\", \\\"testSHA256\\\": \\\"f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1\\\", \\\"testBytes\\\": 10796, \\\"oldBytes\\\": 6270, \\\"topLevel\\\": 9, \\\"newTopLevel\\\": 3, \\\"newNested\\\": 12, \\\"diff\\\": \\\" Scripts/Expo/Tests/host-services.test.mjs | 94 +++++++++++++++++++++++++++++++\\\\n 1 file changed, 94 insertions(+)\\\\n\\\"}\",\"duration\":9.07,\"returncode\":0}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "sh",
+      "-c",
+      "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+      "sh",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_851104cba4254facb5c8ceb3ba162496/sentinelx_env.sh",
+      "",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_851104cba4254facb5c8ceb3ba162496/script.py"
+    ],
+    "output": "{\"forecast\": \"{\\\"ok\\\": true, \\\"id\\\": \\\"msg-3c4900e2dddc446d9c76830a8a1f85fb\\\", \\\"created_at\\\": 1796827735, \\\"target\\\": \\\"all\\\"}\\n\", \"qualification\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/DEPENDENCY-QUALIFICATION01/RESULT.json\", \"qualificationSHA256\": \"adbcb63b012ef419354801b3b5c61e2114dcbde06bb3617659e8baf65f3f827b\", \"compilerReportedVersion\": \"6.0.3\", \"aliasVersion\": \"6.0.2\", \"base64Version\": \"1.5.1\", \"testSHA256\": \"f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1\", \"testBytes\": 10796, \"oldBytes\": 6270, \"topLevel\": 9, \"newTopLevel\": 3, \"newNested\": 12, \"diff\": \" Scripts/Expo/Tests/host-services.test.mjs | 94 +++++++++++++++++++++++++++++++\\n 1 file changed, 94 insertions(+)\\n\"}",
+    "duration": 9.07,
+    "returncode": 0
+  },
+  "isError": false
+}

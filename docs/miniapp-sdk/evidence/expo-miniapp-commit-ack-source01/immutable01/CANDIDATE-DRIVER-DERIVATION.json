@@ -1,0 +1,27 @@
+{
+  "baselineDriverSHA256": "db0dc825b280cc1b5676e6e2b19cef2d2c8daedf0182a5229b1d89e3f076d8ac",
+  "candidateDriverSHA256": "b80c822028cbb8ba10a2f53b86a048e4bf1ff9fa79ae7d3128af0668d6ae5d1a",
+  "replacements": [
+    {
+      "old": "D=E/'actual-baseline01'",
+      "new": "D=E/'actual-candidate01'",
+      "count": 1
+    },
+    {
+      "old": "BASELINE-SOURCE-FREEZE.json",
+      "new": "CANDIDATE-SOURCE-FREEZE.json",
+      "count": 2
+    },
+    {
+      "old": "plan['baselineCommand']",
+      "new": "plan['candidateCommand']",
+      "count": 2
+    },
+    {
+      "old": "One unchanged original Expo host-services Node test loader with new ACK selectors against original57d53 source. No generator/native execution.",
+      "new": "One complete unchanged original Expo host-services Node test file, original six methods plus three new ACK methods, against the minimal invoke guard. No generator/native execution.",
+      "count": 1
+    }
+  ],
+  "originalProcessBodyUnchanged": true
+}

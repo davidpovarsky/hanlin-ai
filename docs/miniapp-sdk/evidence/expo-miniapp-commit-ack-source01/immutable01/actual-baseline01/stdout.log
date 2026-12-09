@@ -1,0 +1,302 @@
+▶ MiniApps commit ACK rejects invalid receipts before return and permits a valid retry
+  ✖ complete: false (366.756166ms)
+  ✖ complete: missing (94.723912ms)
+  ✖ complete: null (112.535164ms)
+  ✖ complete: string (72.306656ms)
+  ✖ complete: array (85.275254ms)
+  ✖ complete: scalar (70.651805ms)
+  ✖ cancel: false (97.113516ms)
+  ✖ cancel: missing (70.507932ms)
+  ✖ cancel: null (49.724077ms)
+  ✖ cancel: string (60.217834ms)
+  ✖ cancel: array (52.235137ms)
+  ✖ cancel: scalar (52.897409ms)
+✖ MiniApps commit ACK rejects invalid receipts before return and permits a valid retry (1190.395171ms)
+✔ MiniApps commit ACK waits for the bound native response and preserves accepted return behavior (289.489061ms)
+✔ MiniApps commit ACK preserves native rejection identity without requesting return (128.356074ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 2
+ℹ fail 13
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2267.040091
+
+✖ failing tests:
+
+test at Tests/host-services.test.mjs:130:15
+✖ complete: false (366.756166ms)
+  AssertionError [ERR_ASSERTION]: A malformed commit receipt must not request miniapps.return
+  + actual - expected
+  
+    [
+      'miniapps.complete',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:141:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:130:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.complete', 'miniapps.return' ],
+    expected: [ 'miniapps.complete' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Tests/host-services.test.mjs:130:15
+✖ complete: missing (94.723912ms)
+  AssertionError [ERR_ASSERTION]: A malformed commit receipt must not request miniapps.return
+  + actual - expected
+  
+    [
+      'miniapps.complete',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:141:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:130:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.complete', 'miniapps.return' ],
+    expected: [ 'miniapps.complete' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Tests/host-services.test.mjs:130:15
+✖ complete: null (112.535164ms)
+  AssertionError [ERR_ASSERTION]: A malformed commit receipt must not request miniapps.return
+  + actual - expected
+  
+    [
+      'miniapps.complete',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:141:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:130:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.complete', 'miniapps.return' ],
+    expected: [ 'miniapps.complete' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Tests/host-services.test.mjs:130:15
+✖ complete: string (72.306656ms)
+  AssertionError [ERR_ASSERTION]: A malformed commit receipt must not request miniapps.return
+  + actual - expected
+  
+    [
+      'miniapps.complete',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:141:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:130:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.complete', 'miniapps.return' ],
+    expected: [ 'miniapps.complete' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Tests/host-services.test.mjs:130:15
+✖ complete: array (85.275254ms)
+  AssertionError [ERR_ASSERTION]: A malformed commit receipt must not request miniapps.return
+  + actual - expected
+  
+    [
+      'miniapps.complete',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:141:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:130:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.complete', 'miniapps.return' ],
+    expected: [ 'miniapps.complete' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Tests/host-services.test.mjs:130:15
+✖ complete: scalar (70.651805ms)
+  AssertionError [ERR_ASSERTION]: A malformed commit receipt must not request miniapps.return
+  + actual - expected
+  
+    [
+      'miniapps.complete',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:141:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:130:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.complete', 'miniapps.return' ],
+    expected: [ 'miniapps.complete' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Tests/host-services.test.mjs:130:15
+✖ cancel: false (97.113516ms)
+  AssertionError [ERR_ASSERTION]: A malformed commit receipt must not request miniapps.return
+  + actual - expected
+  
+    [
+      'miniapps.cancel',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:141:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:130:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.cancel', 'miniapps.return' ],
+    expected: [ 'miniapps.cancel' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Tests/host-services.test.mjs:130:15
+✖ cancel: missing (70.507932ms)
+  AssertionError [ERR_ASSERTION]: A malformed commit receipt must not request miniapps.return
+  + actual - expected
+  
+    [
+      'miniapps.cancel',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:141:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:130:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.cancel', 'miniapps.return' ],
+    expected: [ 'miniapps.cancel' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Tests/host-services.test.mjs:130:15
+✖ cancel: null (49.724077ms)
+  AssertionError [ERR_ASSERTION]: A malformed commit receipt must not request miniapps.return
+  + actual - expected
+  
+    [
+      'miniapps.cancel',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:141:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:130:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.cancel', 'miniapps.return' ],
+    expected: [ 'miniapps.cancel' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Tests/host-services.test.mjs:130:15
+✖ cancel: string (60.217834ms)
+  AssertionError [ERR_ASSERTION]: A malformed commit receipt must not request miniapps.return
+  + actual - expected
+  
+    [
+      'miniapps.cancel',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:141:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:130:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.cancel', 'miniapps.return' ],
+    expected: [ 'miniapps.cancel' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Tests/host-services.test.mjs:130:15
+✖ cancel: array (52.235137ms)
+  AssertionError [ERR_ASSERTION]: A malformed commit receipt must not request miniapps.return
+  + actual - expected
+  
+    [
+      'miniapps.cancel',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:141:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:130:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.cancel', 'miniapps.return' ],
+    expected: [ 'miniapps.cancel' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Tests/host-services.test.mjs:130:15
+✖ cancel: scalar (52.897409ms)
+  AssertionError [ERR_ASSERTION]: A malformed commit receipt must not request miniapps.return
+  + actual - expected
+  
+    [
+      'miniapps.cancel',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:141:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:130:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.cancel', 'miniapps.return' ],
+    expected: [ 'miniapps.cancel' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

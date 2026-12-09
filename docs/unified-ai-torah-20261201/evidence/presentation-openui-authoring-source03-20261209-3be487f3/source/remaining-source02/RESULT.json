@@ -1,0 +1,50 @@
+{
+  "scope": "Only the interrupted original-file OpenUI source/path method; same frozen source/test bytes and120s limit. The five previously completed PASS methods are not selected.",
+  "argv": [
+    "/opt/nodejs/bin/node",
+    "--test",
+    "--test-name-pattern=^OpenUI native sources retain original path containment and reject invalid text envelopes$",
+    "/mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3",
+  "environmentBindings": {
+    "HANLIN_AUTHORING_TYPESCRIPT": "file:///mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+    "HANLIN_AUTHORING_TMP": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/remaining-source02/tmp",
+    "HANLIN_MINIAPP_REPOSITORY_ROOT": "/mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3"
+  },
+  "beganAt": "2026-12-09T13:59:48.767455+00:00",
+  "endedAt": "2026-12-09T14:00:04.322014+00:00",
+  "durationSeconds": 15.554598005022854,
+  "timeoutSeconds": 120,
+  "returncode": 0,
+  "timedOut": false,
+  "pid": 3688453,
+  "pgid": 3688453,
+  "signals": [],
+  "knownScopeObservations": [
+    {
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    },
+    {
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    }
+  ],
+  "fixtureResidue": [],
+  "productSHA256": "871475df8bc9850857ab2a8172c68cd5eb6496e5c4d79841719ca1a435bf52cd",
+  "testSHA256": "972d591437316ae1f032d086f6c85650cd479851799c8e3f0bad1e7924866efb",
+  "logs": [
+    {
+      "path": "stdout.log",
+      "bytes": 227,
+      "sha256": "60de7acf094d028b601979c71a8b8615e0290de13d7b11c5222bf938c6d61de0"
+    },
+    {
+      "path": "stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "nativeTests": "NOT_RUN"
+}

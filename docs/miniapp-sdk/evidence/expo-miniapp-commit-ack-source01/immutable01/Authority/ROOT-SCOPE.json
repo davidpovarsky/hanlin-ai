@@ -1,0 +1,17 @@
+{
+  "schema": "EXPO_ACK_ROOT_SCOPE_1",
+  "sourceBase": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+  "rootNativeScriptReviewSHA256": "43ab21ad0e95589154d5fcb29be769438d77cf9969bb22ec5077a8abc677b4fc",
+  "direction": "After ACK commit, fresh owned worktree. Existing Expo facade and original test file only; qualify original TS/base64 route. Baseline first, own exact Booleantrue guard limited complete/cancel. Preserve other operations/return, no new runtime or dependencies. No Mac/public push.",
+  "authoredPaths": [
+    "Packages/HanlinExpoUI/src/host-services.ts",
+    "Scripts/Expo/Tests/host-services.test.mjs"
+  ],
+  "ownersChecked": [
+    "presentation_sdk: no writer in either file",
+    "shortcuts_source: no writer in either file"
+  ],
+  "worktree": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3",
+  "branch": "fix/expo-miniapp-commit-ack-20261209-3be487f3",
+  "actualTests": null
+}

@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_44520b4d40ed4abfaa3fa0c1d5398eb7/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_44520b4d40ed4abfaa3fa0c1d5398eb7/script.py\", line 17, in <module>\n    assert head==C and not status\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "duration": 2.93,
+  "returncode": 1,
+  "hub_request_id": "hreq_d007d8519ece460f"
+}

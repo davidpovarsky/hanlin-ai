@@ -1,0 +1,135 @@
+{
+  "schema": "LOCKED_EXISTING_BASE64_RECOVERY_1",
+  "sourceLock": {
+    "path": "Scripts/Expo/package-lock.json",
+    "base": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+    "sha256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+    "lockfileVersion": 3,
+    "selectedPackages": {
+      "": {
+        "name": "hanlin-expo-tooling",
+        "version": "1.0.0",
+        "devDependencies": {
+          "@babel/core": "^7.26.0",
+          "@react-native-community/cli": "^20.2.0",
+          "@react-native/codegen": "0.88.1",
+          "@react-native/metro-config": "0.88.1",
+          "@types/react": "19.3.3",
+          "babel-preset-expo": "58.0.26",
+          "esbuild": "^0.25.0",
+          "typescript": "npm:@typescript/typescript6@6.0.2"
+        }
+      },
+      "node_modules/base64-js": {
+        "version": "1.5.1",
+        "resolved": "https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz",
+        "integrity": "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==",
+        "funding": [
+          {
+            "type": "github",
+            "url": "https://github.com/sponsors/feross"
+          },
+          {
+            "type": "patreon",
+            "url": "https://www.patreon.com/feross"
+          },
+          {
+            "type": "consulting",
+            "url": "https://feross.org/support"
+          }
+        ],
+        "license": "MIT"
+      },
+      "node_modules/typescript": {
+        "name": "@typescript/typescript6",
+        "version": "6.0.2",
+        "resolved": "https://registry.npmjs.org/@typescript/typescript6/-/typescript6-6.0.2.tgz",
+        "integrity": "sha512-mbCddXd+jm7hfx7w2YU64/Av4/NqqeG3GoRZgxPcgoTxYjhrcfJRw9ULch71SS4G+Q3bOXFhRvPqjguN0Hyp5w==",
+        "devOptional": true,
+        "license": "Apache-2.0",
+        "dependencies": {
+          "@typescript/old": "npm:typescript@^6"
+        },
+        "bin": {
+          "tsc6": "bin/tsc6"
+        }
+      }
+    }
+  },
+  "downloadResultSHA256": "ca6c2a537e9d66f43000eb0fb5ce82b8be739441f0e861cd3d12f015011a3baf",
+  "packagePath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package",
+  "package": {
+    "name": "base64-js",
+    "version": "1.5.1",
+    "main": "index.js",
+    "dependencies": null
+  },
+  "files": [
+    {
+      "path": "package/LICENSE",
+      "bytes": 1081,
+      "mode": 420,
+      "regular": true,
+      "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1",
+      "actualPath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/LICENSE",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "package/base64js.min.js",
+      "bytes": 2192,
+      "mode": 420,
+      "regular": true,
+      "sha256": "d2e82495607abf54f16e21de04d90ba9ce1605451667d88425babece988f148b",
+      "actualPath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/base64js.min.js",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "package/index.js",
+      "bytes": 3932,
+      "mode": 420,
+      "regular": true,
+      "sha256": "829eadd8a1a441d25be0cb93b00e16a0d0c20fd294db95d8f2ed87e6954b7182",
+      "actualPath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/index.js",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "package/package.json",
+      "bytes": 1115,
+      "mode": 420,
+      "regular": true,
+      "sha256": "9758f3ab8c45e07bb9a368e32f9a8b3729623bbf47cbbb205b32d674ab2a91f0",
+      "actualPath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/package.json",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "package/README.md",
+      "bytes": 1143,
+      "mode": 420,
+      "regular": true,
+      "sha256": "057ef3ae4f4b4c9d3dcd257d3b2f38632de3c3a2ff068e5be14cb56a61d6daba",
+      "actualPath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/README.md",
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "package/index.d.ts",
+      "bytes": 161,
+      "mode": 420,
+      "regular": true,
+      "sha256": "96da6c81cd788939a7cf6546ea1f65ab5ca38952e5bd7d8c284bfe1f3c22dce7",
+      "actualPath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/index.d.ts",
+      "uid": 0,
+      "nlink": 1
+    }
+  ],
+  "npmExecuted": false,
+  "sharedCacheWritten": false,
+  "globalConfigChanged": false,
+  "loaded": false,
+  "newDependency": false,
+  "meaning": "Recovered the exact existing lock-declared dependency into new owned evidence; complete archive integrity authenticated before absent-only extraction."
+}

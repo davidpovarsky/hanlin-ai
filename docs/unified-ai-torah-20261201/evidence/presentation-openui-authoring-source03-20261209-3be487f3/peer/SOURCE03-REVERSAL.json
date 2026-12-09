@@ -1,0 +1,33 @@
+{
+  "predecessorSHA256": "93d6387902dc06e4eeca420588f6b5d8a0da5196d7de9797e7867857be81b533",
+  "sourceSHA256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+  "testSHA256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a",
+  "operations": [
+    {
+      "old": "    if (protectedPaths.some(owned => inside(owned, target) || inside(target, owned))) throw conflict();",
+      "new": "    // Match the original archive collision policy for comparison only; do not\n    // change filesystem paths or the caller's raw source/profile/result keys.\n    const pathKey = value => value.normalize('NFC').toLowerCase();\n    const targetKey = pathKey(target);\n    if (protectedPaths.some(owned => inside(pathKey(owned), targetKey) || inside(targetKey, pathKey(owned)))) throw conflict();"
+    }
+  ],
+  "wholeSourceReverseExact": true,
+  "prior51582TestPrefixExact": true,
+  "newMethods": 2,
+  "newScenarios": 6,
+  "nativePolicy": {
+    "path": "readset/Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinArchivePolicy.swift",
+    "sha256": "57b142d4770a8f8916d3d651f1a727a0ae55254cc05a082db12e1c5d22f30ba2",
+    "ranges": [
+      [
+        174,
+        197
+      ],
+      [
+        359,
+        382
+      ]
+    ],
+    "operation": "precomposed canonical mapping followed by en_US_POSIX lowercase for archive collision identity"
+  },
+  "jsComparison": "NFC plus locale-independent Unicode lowercase, only protected paths; all three actual protected names are ASCII. Filesystem paths and raw keys remain untouched.",
+  "nativeExecution": "NOT_RUN",
+  "aliasBaselineExecuted": false
+}

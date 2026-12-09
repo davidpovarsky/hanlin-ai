@@ -1,0 +1,32 @@
+{
+  "schema": "COMPILER_CUSTODY_WORDING_CORRECTION_1",
+  "priorCommit": "5f83c6f1cc77d8d36cfe27f1d24f7572b1d5c009",
+  "priorManifestSHA256": "5057fc70da1ac08b94c32cac579da606ae636a405192f9e2232368a27bbdce63",
+  "correction": "The22 current metadata differences include lib/typescript.js itself. Calling all22 ancillary was too narrow. Compiler bytes match SHA3ae902c9; current mode0664/nlink23 differs from historical0644/nlink1. Actor/causeUNKNOWN. Original portable driver's SHA-only dependency contract remains unchanged.",
+  "sourceCurrentReadback": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01/immutable01/Toolchain/CURRENT-READBACK.json",
+    "sha256": "61a1142bd31fada137795cf4f0429a49e1c3a4d31cd985c724005a79a06b4c69"
+  },
+  "compilerRows": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+      "bytes": 9112572,
+      "sha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+      "mode": 436,
+      "nlink": 23,
+      "uid": 1000,
+      "device": 2049,
+      "inode": 787195,
+      "mtimeNS": 1796683377000000000,
+      "historicalMode": 420,
+      "historicalNlink": 1
+    }
+  ],
+  "independentPeer": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-nativescript-finite-action-result-source01/REVIEW.json",
+    "sha256": "a22121257603b8ba9d92ac67745e8b255803ada377a58154861b79647944bec1"
+  },
+  "priorSourceOrEvidenceAmended": false,
+  "toolchainChanged": false,
+  "newNativeQualification": false
+}

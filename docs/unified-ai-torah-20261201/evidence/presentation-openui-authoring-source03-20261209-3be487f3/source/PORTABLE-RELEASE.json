@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/opt/project-heartbeat/agent_inbox.py",
+    "send",
+    "--agent",
+    "agent-ba2fd4f17e2148db9585aa5634288be4",
+    "--to",
+    "all",
+    "--project",
+    "iTorahShortcutsKit",
+    "--kind",
+    "update",
+    "--subject",
+    "RELEASE GCP OpenUI portable test forecast; exact source held for peer",
+    "--body",
+    "Release only the active GCP portable 256MiB disk/1GiB RAM forecast after known PID/PGIDs3681306,3684396,3688453,3689117 all absent in two fresh observations (POST-PORTABLE-CUSTODY57c770ef). Baseline e29c0PASS/1FAIL retained; grouped candidate28e1 hit unchanged120s after5methods passed, and its original unfinished fixture remains in place. Only the unfinished source and previously unstarted discriminator methods then passed naturally in15.55s/e901 and21.18s/a24d under the same bound. Seven unique selected methods have completed PASS evidence; the timed-out run remains failed. Product871475/test972d/patcha95e unchanged, 27 old methods byte-preserved, remaining24 old methods not replayed. No cleanup/reclaimed disk/Mac or native acceptance. Two-file source ownership remains isolated pending Source/Root peer.",
+    "--ref",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/POST-PORTABLE-CUSTODY.json"
+  ],
+  "returncode": 0,
+  "stdout": "{\"ok\": true, \"id\": \"msg-a13f04bf36f54e25b067f3828b3a4465\", \"created_at\": 1796825135, \"target\": \"all\"}\n",
+  "stderr": ""
+}

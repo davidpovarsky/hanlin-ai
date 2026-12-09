@@ -1,0 +1,252 @@
+{
+  "actual-baseline01": {
+    "resultSHA256": "a86d3cf59fb6e9dc3899fc4c7f6def1fa257e3c69678b0e551179aa78c066325",
+    "stdoutSHA256": "beb6a67e187271e31cc36c0b802c4ad4e6a88b748724ccb43b06d90e3e695073",
+    "counts": {
+      "tests": 15,
+      "pass": 2,
+      "fail": 13,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "topLevel": 3,
+    "nested": 12,
+    "outcomes": [
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / complete: false",
+        "name": "complete: false",
+        "nested": true,
+        "result": "FAIL"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / complete: missing",
+        "name": "complete: missing",
+        "nested": true,
+        "result": "FAIL"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / complete: null",
+        "name": "complete: null",
+        "nested": true,
+        "result": "FAIL"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / complete: string",
+        "name": "complete: string",
+        "nested": true,
+        "result": "FAIL"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / complete: array",
+        "name": "complete: array",
+        "nested": true,
+        "result": "FAIL"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / complete: scalar",
+        "name": "complete: scalar",
+        "nested": true,
+        "result": "FAIL"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / cancel: false",
+        "name": "cancel: false",
+        "nested": true,
+        "result": "FAIL"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / cancel: missing",
+        "name": "cancel: missing",
+        "nested": true,
+        "result": "FAIL"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / cancel: null",
+        "name": "cancel: null",
+        "nested": true,
+        "result": "FAIL"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / cancel: string",
+        "name": "cancel: string",
+        "nested": true,
+        "result": "FAIL"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / cancel: array",
+        "name": "cancel: array",
+        "nested": true,
+        "result": "FAIL"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / cancel: scalar",
+        "name": "cancel: scalar",
+        "nested": true,
+        "result": "FAIL"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry",
+        "name": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry",
+        "nested": false,
+        "result": "FAIL"
+      },
+      {
+        "id": "MiniApps commit ACK waits for the bound native response and preserves accepted return behavior",
+        "name": "MiniApps commit ACK waits for the bound native response and preserves accepted return behavior",
+        "nested": false,
+        "result": "PASS"
+      },
+      {
+        "id": "MiniApps commit ACK preserves native rejection identity without requesting return",
+        "name": "MiniApps commit ACK preserves native rejection identity without requesting return",
+        "nested": false,
+        "result": "PASS"
+      }
+    ],
+    "exit": 1
+  },
+  "actual-candidate01": {
+    "resultSHA256": "7ef1243e0c4a628ec88dd2a1afe314ed85948ea783601ac08fe01014edc367e1",
+    "stdoutSHA256": "510b6e1f3db42940ac398d4bbc70b6f63a1ced1f5ab866a37973e04cdc951078",
+    "counts": {
+      "tests": 21,
+      "pass": 21,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "topLevel": 9,
+    "nested": 12,
+    "outcomes": [
+      {
+        "id": "file bytes roundtrip without browser globals, including empty and all byte values",
+        "name": "file bytes roundtrip without browser globals, including empty and all byte values",
+        "nested": false,
+        "result": "PASS"
+      },
+      {
+        "id": "native rejection is preserved; absent Base64 stays distinct from empty data",
+        "name": "native rejection is preserved; absent Base64 stays distinct from empty data",
+        "nested": false,
+        "result": "PASS"
+      },
+      {
+        "id": "Expo assistant uses the actual shared facade through the bound native module",
+        "name": "Expo assistant uses the actual shared facade through the bound native module",
+        "nested": false,
+        "result": "PASS"
+      },
+      {
+        "id": "Apple facade preserves complete native envelopes and schema revisions",
+        "name": "Apple facade preserves complete native envelopes and schema revisions",
+        "nested": false,
+        "result": "PASS"
+      },
+      {
+        "id": "Apple facade does not retry rejected mutations or suppress native failures",
+        "name": "Apple facade does not retry rejected mutations or suppress native failures",
+        "nested": false,
+        "result": "PASS"
+      },
+      {
+        "id": "Apple shared Expo facade rejects lossy JSON instead of changing native intent",
+        "name": "Apple shared Expo facade rejects lossy JSON instead of changing native intent",
+        "nested": false,
+        "result": "PASS"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / complete: false",
+        "name": "complete: false",
+        "nested": true,
+        "result": "PASS"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / complete: missing",
+        "name": "complete: missing",
+        "nested": true,
+        "result": "PASS"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / complete: null",
+        "name": "complete: null",
+        "nested": true,
+        "result": "PASS"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / complete: string",
+        "name": "complete: string",
+        "nested": true,
+        "result": "PASS"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / complete: array",
+        "name": "complete: array",
+        "nested": true,
+        "result": "PASS"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / complete: scalar",
+        "name": "complete: scalar",
+        "nested": true,
+        "result": "PASS"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / cancel: false",
+        "name": "cancel: false",
+        "nested": true,
+        "result": "PASS"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / cancel: missing",
+        "name": "cancel: missing",
+        "nested": true,
+        "result": "PASS"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / cancel: null",
+        "name": "cancel: null",
+        "nested": true,
+        "result": "PASS"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / cancel: string",
+        "name": "cancel: string",
+        "nested": true,
+        "result": "PASS"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / cancel: array",
+        "name": "cancel: array",
+        "nested": true,
+        "result": "PASS"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry / cancel: scalar",
+        "name": "cancel: scalar",
+        "nested": true,
+        "result": "PASS"
+      },
+      {
+        "id": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry",
+        "name": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry",
+        "nested": false,
+        "result": "PASS"
+      },
+      {
+        "id": "MiniApps commit ACK waits for the bound native response and preserves accepted return behavior",
+        "name": "MiniApps commit ACK waits for the bound native response and preserves accepted return behavior",
+        "nested": false,
+        "result": "PASS"
+      },
+      {
+        "id": "MiniApps commit ACK preserves native rejection identity without requesting return",
+        "name": "MiniApps commit ACK preserves native rejection identity without requesting return",
+        "nested": false,
+        "result": "PASS"
+      }
+    ],
+    "exit": 0
+  }
+}
