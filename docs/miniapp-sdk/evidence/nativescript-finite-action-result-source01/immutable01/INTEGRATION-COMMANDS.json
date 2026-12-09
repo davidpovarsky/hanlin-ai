@@ -1,0 +1,134 @@
+{
+  "schema": "ORIGINAL_INTEGRATION_COMMAND_HANDOFF_1",
+  "producerCommands": [
+    {
+      "name": "source-inventory-write.json",
+      "historicalReceipt": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/source-inventory-write.json",
+        "bytes": 942,
+        "sha256": "9644e89d40adfb54b28875953582721abd0c4437e40fc8e4f129342b66f89db6",
+        "mode": 420
+      },
+      "argv": [
+        "/opt/nodejs/bin/node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--write"
+      ],
+      "historicalCWD": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+      "nextCWD": "<Root-owned isolated combined worktree>",
+      "notExecutedForThisCut": true
+    },
+    {
+      "name": "reachability-write.json",
+      "historicalReceipt": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/reachability-write.json",
+        "bytes": 823,
+        "sha256": "b2bf3ea5a46ce65130fe49c68edd228d3ca50f6625807ba56558dd0eb1ba4386",
+        "mode": 420
+      },
+      "argv": [
+        "python3",
+        "Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "historicalCWD": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+      "nextCWD": "<Root-owned isolated combined worktree>",
+      "notExecutedForThisCut": true
+    },
+    {
+      "name": "source-inventory-check.json",
+      "historicalReceipt": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/source-inventory-check.json",
+        "bytes": 938,
+        "sha256": "f896fe49f80eeeaca37d3553de44b36426a335503abeac67af2398479bec4cee",
+        "mode": 420
+      },
+      "argv": [
+        "/opt/nodejs/bin/node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--check"
+      ],
+      "historicalCWD": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+      "nextCWD": "<Root-owned isolated combined worktree>",
+      "notExecutedForThisCut": true
+    },
+    {
+      "name": "reachability-check.json",
+      "historicalReceipt": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/reachability-check.json",
+        "bytes": 764,
+        "sha256": "dde395ce46cff6a9f5c09b13063dcb261361ecb8d9830292ce9e30e87467cdd9",
+        "mode": 420
+      },
+      "argv": [
+        "python3",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "historicalCWD": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+      "nextCWD": "<Root-owned isolated combined worktree>",
+      "notExecutedForThisCut": true
+    }
+  ],
+  "planner": {
+    "historicalReceipt": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/CI-ACTUAL-COMMIT-TRANSPORT.json",
+      "bytes": 11682,
+      "sha256": "299a172fba2b6e6485b132b9bad7cf310b01ff309f12f8eb72ac36fbfc354108",
+      "mode": 420
+    },
+    "historicalArgv": [
+      "python3",
+      "-B",
+      "Scripts/CI/plan_affected_validation.py",
+      "--base-sha",
+      "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+      "--head-sha",
+      "c45647429f16ad77da8a307c3bd3cd4af4678040",
+      "--event-name",
+      "workflow_dispatch",
+      "--json-output",
+      "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/CI-ACTUAL-COMMIT.json"
+    ],
+    "nextHead": "<Root combined commit>",
+    "nextOutput": "<Root-owned new CI plan path>",
+    "keepOriginalFlagsAndBase": true,
+    "notExecutedForThisCut": true
+  },
+  "typescript6IsDistinctFromNativeScript593": true,
+  "typescript6SHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+  "fourAffectedInventoryInputs": [
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+      "recordedSHA256": "f5a2388f878d4cbc93e17cfc13a8e08d769ed1421b58dc9d5fc343404d70768f",
+      "baseSHA256": "f5a2388f878d4cbc93e17cfc13a8e08d769ed1421b58dc9d5fc343404d70768f",
+      "candidateSHA256": "73f985435506ffe6d137c3e38e6585ccd7f57bce4458d6cfea80bb8f1bb05ae8",
+      "changed": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+      "recordedSHA256": "f400910c1cd2a452dbe4bcde3a9ea2982fd1d6b80e8c9c5c5ae64efecdaffa52",
+      "baseSHA256": "f400910c1cd2a452dbe4bcde3a9ea2982fd1d6b80e8c9c5c5ae64efecdaffa52",
+      "candidateSHA256": "67c94cdda58b9dd537458c0333e1bd72743aa6b4f27c8e92c1f7ca22d3ef7f19",
+      "changed": true
+    },
+    {
+      "path": "Scripts/NativeScript/host-service-actions.test.mjs",
+      "recordedSHA256": "e9c34c46e265bcb55d2d540a21e7f519c6a35cd0c57f367f2a479d26aacd8157",
+      "baseSHA256": "e9c34c46e265bcb55d2d540a21e7f519c6a35cd0c57f367f2a479d26aacd8157",
+      "candidateSHA256": "6ef79c2e9d5ec40c04693ab8cfff47cc4f05f1477d2328f3d64fc228a12caa1c",
+      "changed": true
+    },
+    {
+      "path": "Scripts/NativeScript/host-services.ts",
+      "recordedSHA256": "272a289c0b8dec5754447eb525df702543fc21f3cccacdeb01fcf9320da41e26",
+      "baseSHA256": "272a289c0b8dec5754447eb525df702543fc21f3cccacdeb01fcf9320da41e26",
+      "candidateSHA256": "ca82969fcc7bee38aec6e1ac372989acf589204470237f40f3f871e8a100aba8",
+      "changed": true
+    }
+  ],
+  "policy": "Original producers/planner only. No CI policy/skip change, no old pass assigned to new inputs; Root runs once after combined integration."
+}

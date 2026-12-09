@@ -247,7 +247,12 @@ export function createHostServicesForBridge(bridge: NativeRuntimeBridge) {
         void Promise.resolve().then(() => handler({
           caller, parameters: JSON.parse(payloadJSON) as RuntimeJSONValue,
         })).then(value => {
-          const encoded = JSON.stringify(value);
+          const encoded = JSON.stringify(value, (_key, item: unknown) => {
+            if (typeof item === 'number' && !Number.isFinite(item)) {
+              throw new Error('Action result contains a non-finite number.');
+            }
+            return item;
+          });
           if (typeof encoded !== 'string') throw new Error('A MiniApp action must return a JSON value.');
           return encoded;
         }).then(

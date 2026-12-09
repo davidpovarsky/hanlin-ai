@@ -1,0 +1,68 @@
+{
+  "schema": "NATIVESCRIPT_FINITE_ACTION_RESULT_PLAN_1",
+  "owner": "/root/miniapps_share",
+  "base": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "branch": "fix/nativescript-finite-action-result-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3",
+  "evidence": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01",
+  "authoredPaths": [
+    "Scripts/NativeScript/host-services.ts",
+    "Scripts/NativeScript/host-service-actions.test.mjs"
+  ],
+  "generator": "Scripts/NativeScript/build-host-services.mjs",
+  "generatorSHA256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+  "compilerPath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+  "compilerSHA256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+  "compilerVersion": "5.9.3",
+  "nodePath": "/opt/nodejs/bin/node",
+  "nodeVersion": "v24.22.0",
+  "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+  "originalActionMethods": 6,
+  "unchangedFileMethods": 5,
+  "newTopLevelMethods": 2,
+  "newNestedVariants": 6,
+  "ordinaryFiniteNullFixtures": 7,
+  "baselineCommand": [
+    "/opt/nodejs/bin/node",
+    "--test",
+    "--test-name-pattern=non-finite action results|finite numeric action results",
+    "Scripts/NativeScript/host-service-actions.test.mjs"
+  ],
+  "writeCommand": [
+    "/opt/nodejs/bin/node",
+    "Scripts/NativeScript/build-host-services.mjs",
+    "--typescript-module",
+    "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+    "--write"
+  ],
+  "checkCommand": [
+    "/opt/nodejs/bin/node",
+    "Scripts/NativeScript/build-host-services.mjs",
+    "--typescript-module",
+    "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+    "--check"
+  ],
+  "checkScope": "Unchanged original generator strict source and positive/negative/package fixtures, exact generated drift, then original action and file Node test files. No separate repeated full action run.",
+  "processDeadlineSeconds": 60,
+  "timeoutDrainSeconds": 5,
+  "resourcePlan": {
+    "incrementalOwnedGCPDiskBytes": 268435456,
+    "minimumFreeBytes": 5368709120,
+    "minimumMemAvailableBytes": 1073741824,
+    "nativeBytes": 0,
+    "incrementalOwnedGCPRAMBytes": 1073741824
+  },
+  "rootAuthorization": "Root authorized exact c456 isolated finite-number correction, original helper/replacer/generator, original strict assertions and targeted checks; local commit authorized after evidence, no PR47/merge/push/native.",
+  "sourceLimits": [
+    "Only a finite-number rejection in original JSON.stringify result encoding.",
+    "Original handler chain, provider/caller/action/capability, reply/error handling and native cancellation winner unchanged.",
+    "No new validator/module/export/dependency or generator edit; no shared Expo source change.",
+    "Current NaN/Infinity-to-null data loss will be demonstrated by same new local test bytes before the correction.",
+    "All generated outputs produced by original TypeScript5.9.3 compiler/producer; native NOT_RUN.",
+    "Existing undefined/cycle/BigInt and nonnumeric serialization behavior remains in the original stringifier/error path; no broader snapshot guarantee."
+  ],
+  "results": null,
+  "sameBaselineCandidateTestSHA256": "6ef79c2e9d5ec40c04693ab8cfff47cc4f05f1477d2328f3d64fc228a12caa1c",
+  "originalActionPrefixBytes": 7234,
+  "originalActionPrefixSHA256": "e9c34c46e265bcb55d2d540a21e7f519c6a35cd0c57f367f2a479d26aacd8157"
+}

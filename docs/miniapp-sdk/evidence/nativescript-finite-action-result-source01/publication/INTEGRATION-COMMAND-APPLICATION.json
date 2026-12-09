@@ -1,0 +1,11 @@
+{
+  "scope": "Apply the original integration commands only in Root's separate combined worktree.",
+  "historicalCommands": "immutable01/INTEGRATION-COMMANDS.json",
+  "historicalPlannerBase": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+  "historicalPlannerHead": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "newPlannerBase": "Root selects the exact combined comparison base; c456 is this author's source base, and PR base95c909 is a distinct broader range.",
+  "newPlannerHead": "Root's actual integrated commit, not this branch's future local commit by assumption.",
+  "clarification": "The frozen keepOriginalFlagsAndBase field describes retained historical command provenance. It does not authorize treating old1f05/c456 as the new current invocation or a new passing plan.",
+  "executionInThisLane": false,
+  "policyChange": false
+}

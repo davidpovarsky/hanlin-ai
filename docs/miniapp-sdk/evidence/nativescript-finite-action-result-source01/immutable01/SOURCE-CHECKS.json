@@ -1,0 +1,74 @@
+{
+  "schema": "NATIVESCRIPT_FINITE_RESULT_SOURCE_CHECKS_1",
+  "base": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "original31GitBytesExact": true,
+  "final31FrozenBytesExact": true,
+  "changedPaths": [
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+    "Scripts/NativeScript/host-service-actions.test.mjs",
+    "Scripts/NativeScript/host-services.ts"
+  ],
+  "twoAuthoredPaths": [
+    "Scripts/NativeScript/host-services.ts",
+    "Scripts/NativeScript/host-service-actions.test.mjs"
+  ],
+  "nineGeneratedPaths": [
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs"
+  ],
+  "eightBannerOnlyPaths": [
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs"
+  ],
+  "oldActionTestBytesPreserved": 7234,
+  "oldActionMethods": [
+    "workspace facade retains its native provider and does not retry an acknowledged publication",
+    "bound action handlers retain their provider across overlapping async results",
+    "malformed input and synchronous or asynchronous handler failures return one owned error",
+    "untyped invalid output is rejected at the existing native JSON boundary",
+    "non-string handler error messages fail once and retain the provider for the next request",
+    "unprintable handler rejections fail once while ordinary strings and later requests remain usable"
+  ],
+  "unchangedFileMethods": [
+    "files transport retains original wire operations, areas and missing versus empty bytes",
+    "files transport captures independent providers across reverse-order completion",
+    "files transport propagates actual native errors without retry or a fallback route",
+    "files transport rejects missing, malformed or false read/write/delete/list receipts",
+    "files transport reports a write only after the original operation acknowledges it"
+  ],
+  "newMethods": [
+    "non-finite action results fail once and the same provider services the next request",
+    "finite numeric action results and explicit null retain their JSON value"
+  ],
+  "generatorSHA256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+  "generatorUnchanged": true,
+  "sourcePrefixSHA256": "0dc3dac0028c34b4d119d19abca13caa8bbeed01ae05d0991c32b2a2ab208332",
+  "sourceSuffixSHA256": "297640fe6e1895d2bbf040b408d4bcb2591c7282e1b4ec12ecda5891d3b8239d",
+  "originalProviderHandlerCompletionSuffixExact": true,
+  "publicDeclarationBodiesUnchanged": true,
+  "exactInverseCount": 12,
+  "productDiffMatchesRecordedPatch": true,
+  "gitExecutableModesUnchanged": true,
+  "note": "Worktree modes are recorded separately from Git100644. New owned evidence copies use0644; no shared toolchain/source chmod or link changes."
+}

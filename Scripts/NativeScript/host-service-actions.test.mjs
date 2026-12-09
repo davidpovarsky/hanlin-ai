@@ -143,3 +143,56 @@ test('unprintable handler rejections fail once while ordinary strings and later 
   assert.equal(ordinary.replies.length, 1);
   assert.equal(calls, 3);
 });
+
+test('non-finite action results fail once and the same provider services the next request', async t => {
+  const cases = [
+    ['root NaN', NaN],
+    ['root positive Infinity', Infinity],
+    ['root negative Infinity', -Infinity],
+    ['nested object NaN', {stats: {value: NaN}}],
+    ['nested array positive Infinity', [1, Infinity, null]],
+    ['nested object-array negative Infinity', {items: [{value: -Infinity}]}],
+  ];
+  for (const [label, value] of cases) {
+    await t.test(label, async () => {
+      const owner = provider();
+      let calls = 0;
+      createHostServicesForBridge(owner).registerRequestHandler('probe', 'inter-app.share', request => {
+        calls += 1;
+        if (request.parameters.invalid) return value;
+        return {caller: request.caller, parameters: request.parameters};
+      });
+      const rejected = await invoke(owner, 'probe', '{"invalid":true}');
+      assert.equal(rejected.value, null);
+      assert.equal(rejected.error, 'Action result contains a non-finite number.');
+      await Promise.resolve();
+      assert.equal(rejected.replies.length, 1);
+      const next = await invoke(owner, 'probe', '{"nonce":"after-non-finite","items":[null,true,3.25]}');
+      assert.equal(next.error, null);
+      assert.deepEqual(JSON.parse(next.value), {caller: 'hanlin.host',
+        parameters: {nonce: 'after-non-finite', items: [null, true, 3.25]}});
+      assert.equal(next.replies.length, 1);
+      assert.equal(rejected.replies.length, 1);
+      assert.equal(calls, 2);
+      assert.equal(owner.handlers.get('probe').capability, 'inter-app.share');
+    });
+  }
+});
+
+test('finite numeric action results and explicit null retain their JSON value', async () => {
+  for (const value of [
+    null, 0, -23.75, Number.MIN_VALUE, Number.MAX_VALUE,
+    [null, -3, 0.125, {text: 'kept', enabled: true}],
+    {title: 'שלום🙂', values: [null, true, 4.5],
+      nested: {smallest: Number.MIN_VALUE, largest: Number.MAX_VALUE}},
+  ]) {
+    const owner = provider();
+    createHostServicesForBridge(owner).registerRequestHandler('probe', 'inter-app.share', () => value);
+    const reply = await invoke(owner, 'probe', '{}');
+    assert.equal(reply.error, null);
+    assert.equal(typeof reply.value, 'string');
+    assert.deepEqual(JSON.parse(reply.value), value);
+    await Promise.resolve();
+    assert.equal(reply.replies.length, 1);
+  }
+});

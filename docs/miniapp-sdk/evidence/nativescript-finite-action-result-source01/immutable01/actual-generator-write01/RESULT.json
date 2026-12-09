@@ -1,0 +1,36 @@
+{
+  "command": [
+    "/opt/nodejs/bin/node",
+    "Scripts/NativeScript/build-host-services.mjs",
+    "--typescript-module",
+    "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+    "--write"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3",
+  "authoredFreezeSHA256": "a10797bb889124f2ca839842889ce78f07af7c34110a4a4a925854d91ea13710",
+  "sourceSHA256": "ca82969fcc7bee38aec6e1ac372989acf589204470237f40f3f871e8a100aba8",
+  "testSHA256": "6ef79c2e9d5ec40c04693ab8cfff47cc4f05f1477d2328f3d64fc228a12caa1c",
+  "generatorSHA256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+  "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+  "compilerSHA256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+  "at": "2026-12-09T13:36:48.028610+00:00",
+  "freeBytes": 10631127040,
+  "memAvailableBytes": 8445382656,
+  "deadlineSeconds": 60,
+  "drainSeconds": 5,
+  "pid": 3671165,
+  "pgid": 3671165,
+  "exit": 0,
+  "elapsedSeconds": 11.79463948099874,
+  "timedOut": false,
+  "signals": [],
+  "closure": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "postTestSHA256": "6ef79c2e9d5ec40c04693ab8cfff47cc4f05f1477d2328f3d64fc228a12caa1c",
+  "stdoutSHA256": "7f655f532fc99ed42bc980f3062eea39147697d1bf6d6a3cfd8aeaeabf55e6d3",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "atEnd": "2026-12-09T13:36:59.823897+00:00",
+  "claim": "One unchanged original producer --write invocation; no Node action/file test methods or native execution in this command."
+}

@@ -1,0 +1,181 @@
+{
+  "schema": "NATIVESCRIPT_FINITE_RESULT_INVERSES_1",
+  "base": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "operations": [
+    {
+      "path": "Scripts/NativeScript/host-services.ts",
+      "kind": "literal",
+      "new": "          const encoded = JSON.stringify(value, (_key, item: unknown) => {\n            if (typeof item === 'number' && !Number.isFinite(item)) {\n              throw new Error('Action result contains a non-finite number.');\n            }\n            return item;\n          });",
+      "old": "          const encoded = JSON.stringify(value);",
+      "count": 1
+    },
+    {
+      "path": "Scripts/NativeScript/host-service-actions.test.mjs",
+      "kind": "removeExactSuffix",
+      "suffixUTF8": "\ntest('non-finite action results fail once and the same provider services the next request', async t => {\n  const cases = [\n    ['root NaN', NaN],\n    ['root positive Infinity', Infinity],\n    ['root negative Infinity', -Infinity],\n    ['nested object NaN', {stats: {value: NaN}}],\n    ['nested array positive Infinity', [1, Infinity, null]],\n    ['nested object-array negative Infinity', {items: [{value: -Infinity}]}],\n  ];\n  for (const [label, value] of cases) {\n    await t.test(label, async () => {\n      const owner = provider();\n      let calls = 0;\n      createHostServicesForBridge(owner).registerRequestHandler('probe', 'inter-app.share', request => {\n        calls += 1;\n        if (request.parameters.invalid) return value;\n        return {caller: request.caller, parameters: request.parameters};\n      });\n      const rejected = await invoke(owner, 'probe', '{\"invalid\":true}');\n      assert.equal(rejected.value, null);\n      assert.equal(rejected.error, 'Action result contains a non-finite number.');\n      await Promise.resolve();\n      assert.equal(rejected.replies.length, 1);\n      const next = await invoke(owner, 'probe', '{\"nonce\":\"after-non-finite\",\"items\":[null,true,3.25]}');\n      assert.equal(next.error, null);\n      assert.deepEqual(JSON.parse(next.value), {caller: 'hanlin.host',\n        parameters: {nonce: 'after-non-finite', items: [null, true, 3.25]}});\n      assert.equal(next.replies.length, 1);\n      assert.equal(rejected.replies.length, 1);\n      assert.equal(calls, 2);\n      assert.equal(owner.handlers.get('probe').capability, 'inter-app.share');\n    });\n  }\n});\n\ntest('finite numeric action results and explicit null retain their JSON value', async () => {\n  for (const value of [\n    null, 0, -23.75, Number.MIN_VALUE, Number.MAX_VALUE,\n    [null, -3, 0.125, {text: 'kept', enabled: true}],\n    {title: 'שלום🙂', values: [null, true, 4.5],\n      nested: {smallest: Number.MIN_VALUE, largest: Number.MAX_VALUE}},\n  ]) {\n    const owner = provider();\n    createHostServicesForBridge(owner).registerRequestHandler('probe', 'inter-app.share', () => value);\n    const reply = await invoke(owner, 'probe', '{}');\n    assert.equal(reply.error, null);\n    assert.equal(typeof reply.value, 'string');\n    assert.deepEqual(JSON.parse(reply.value), value);\n    await Promise.resolve();\n    assert.equal(reply.replies.length, 1);\n  }\n});\n",
+      "suffixSHA256": "ceb33f03bf773bb9bc577d6953c5c44a669dd43cdaeeb8bddbfdb2f9eec1d500"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+      "kind": "literal",
+      "new": "43904fb8366251577765abc2097e58c0ee515aa725e2d165470d618073b81638",
+      "old": "9858d6c4602c56c2fc821e9be9f4e7b6ce43b2403d160e969074a8c6e931277e",
+      "count": 1
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+      "kind": "literal",
+      "new": "43904fb8366251577765abc2097e58c0ee515aa725e2d165470d618073b81638",
+      "old": "9858d6c4602c56c2fc821e9be9f4e7b6ce43b2403d160e969074a8c6e931277e",
+      "count": 1
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+      "kind": "literal",
+      "new": "43904fb8366251577765abc2097e58c0ee515aa725e2d165470d618073b81638",
+      "old": "9858d6c4602c56c2fc821e9be9f4e7b6ce43b2403d160e969074a8c6e931277e",
+      "count": 1
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+      "kind": "literal",
+      "new": "43904fb8366251577765abc2097e58c0ee515aa725e2d165470d618073b81638",
+      "old": "9858d6c4602c56c2fc821e9be9f4e7b6ce43b2403d160e969074a8c6e931277e",
+      "count": 1
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+      "kind": "literal",
+      "new": "const encoded = JSON.stringify(value, (_key, item) => {\n                        if (typeof item === 'number' && !Number.isFinite(item)) {\n                            throw new Error('Action result contains a non-finite number.');\n                        }\n                        return item;\n                    });",
+      "old": "const encoded = JSON.stringify(value);",
+      "count": 1
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+      "kind": "literal",
+      "new": "43904fb8366251577765abc2097e58c0ee515aa725e2d165470d618073b81638",
+      "old": "9858d6c4602c56c2fc821e9be9f4e7b6ce43b2403d160e969074a8c6e931277e",
+      "count": 1
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+      "kind": "literal",
+      "new": "43904fb8366251577765abc2097e58c0ee515aa725e2d165470d618073b81638",
+      "old": "9858d6c4602c56c2fc821e9be9f4e7b6ce43b2403d160e969074a8c6e931277e",
+      "count": 1
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+      "kind": "literal",
+      "new": "43904fb8366251577765abc2097e58c0ee515aa725e2d165470d618073b81638",
+      "old": "9858d6c4602c56c2fc821e9be9f4e7b6ce43b2403d160e969074a8c6e931277e",
+      "count": 1
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+      "kind": "literal",
+      "new": "43904fb8366251577765abc2097e58c0ee515aa725e2d165470d618073b81638",
+      "old": "9858d6c4602c56c2fc821e9be9f4e7b6ce43b2403d160e969074a8c6e931277e",
+      "count": 1
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+      "kind": "literal",
+      "new": "43904fb8366251577765abc2097e58c0ee515aa725e2d165470d618073b81638",
+      "old": "9858d6c4602c56c2fc821e9be9f4e7b6ce43b2403d160e969074a8c6e931277e",
+      "count": 1
+    }
+  ],
+  "files": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+      "oldBytes": 5106,
+      "oldSHA256": "de88661fd744b0ac27f78f0dd3afeff9b3048d693e2ba3ab61de427219c6b659",
+      "currentBytes": 5106,
+      "currentSHA256": "f3026030af9d9a72505481fc2c15bb534ca1eb3e1a9b833e01869163ed94df35",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+      "oldBytes": 6566,
+      "oldSHA256": "0b80fa6b6a187b7603fae34651a158fe6d85f17c1c1f57e1666a476a626ea72b",
+      "currentBytes": 6566,
+      "currentSHA256": "3e08456f111d8b1ebb66f87f641853545be3c3782aba9012847d42ad0113defb",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+      "oldBytes": 2934,
+      "oldSHA256": "f7aa6eb5ea202986c60231b57b963a1868d39701d5bcb78a085a8e2eb155b464",
+      "currentBytes": 2934,
+      "currentSHA256": "7ae73be4feb11f54fed447c7e83f04c7f4648e78ce89d62f64f8b1ffb30a59e5",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+      "oldBytes": 8118,
+      "oldSHA256": "f5a2388f878d4cbc93e17cfc13a8e08d769ed1421b58dc9d5fc343404d70768f",
+      "currentBytes": 8118,
+      "currentSHA256": "73f985435506ffe6d137c3e38e6585ccd7f57bce4458d6cfea80bb8f1bb05ae8",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+      "oldBytes": 10448,
+      "oldSHA256": "f400910c1cd2a452dbe4bcde3a9ea2982fd1d6b80e8c9c5c5ae64efecdaffa52",
+      "currentBytes": 10726,
+      "currentSHA256": "67c94cdda58b9dd537458c0333e1bd72743aa6b4f27c8e92c1f7ca22d3ef7f19",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+      "oldBytes": 3578,
+      "oldSHA256": "1eedb7db75c895e85b0e284969a1fbbf1ba87c2b5f471c8b1b8801988ac375f7",
+      "currentBytes": 3578,
+      "currentSHA256": "407c47ba3fa5c78a2b4fc4d73e13ef6288ce3c5daba39d7cb8949fb3aef94c1b",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+      "oldBytes": 4566,
+      "oldSHA256": "5ca079cb432f0048ab1e7e575e0e7310085b1d7d36a43f080b0b54e2c056a49a",
+      "currentBytes": 4566,
+      "currentSHA256": "da2bdfa1a2a6225ca05baac308fad111c75fcac1d1af1672ef08ef7bb3a803ca",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+      "oldBytes": 3788,
+      "oldSHA256": "54602493f4f4e34c83a9fb48e0d7f1f2d2316b7c17b22e985ca9f2f7f2587f32",
+      "currentBytes": 3788,
+      "currentSHA256": "0a90ba9127673416e3fbe67a058a210ebba3b95d89bed2cffbea3a75156f9713",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+      "oldBytes": 159,
+      "oldSHA256": "8b3c5b6aa94dc9116524522d189cbff7e8ab8f2478b015761a5de0659f3586fd",
+      "currentBytes": 159,
+      "currentSHA256": "2fa4b62db7caf8a920ceb5b7ee243f36f3d5c0e8139b6df82d5ae964f8ac69ba",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Scripts/NativeScript/host-service-actions.test.mjs",
+      "oldBytes": 7234,
+      "oldSHA256": "e9c34c46e265bcb55d2d540a21e7f519c6a35cd0c57f367f2a479d26aacd8157",
+      "currentBytes": 9611,
+      "currentSHA256": "6ef79c2e9d5ec40c04693ab8cfff47cc4f05f1477d2328f3d64fc228a12caa1c",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Scripts/NativeScript/host-services.ts",
+      "oldBytes": 15051,
+      "oldSHA256": "272a289c0b8dec5754447eb525df702543fc21f3cccacdeb01fcf9320da41e26",
+      "currentBytes": 15278,
+      "currentSHA256": "ca82969fcc7bee38aec6e1ac372989acf589204470237f40f3f871e8a100aba8",
+      "wholeInverseExact": true
+    }
+  ],
+  "all11WholeFilesRestore": true,
+  "operationCount": 12
+}

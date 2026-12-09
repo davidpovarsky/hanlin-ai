@@ -1,0 +1,16 @@
+{
+  "operations": [
+    {
+      "path": "Scripts/NativeScript/host-services.ts",
+      "old": "          const encoded = JSON.stringify(value);",
+      "new": "          const encoded = JSON.stringify(value, (_key, item: unknown) => {\n            if (typeof item === 'number' && !Number.isFinite(item)) {\n              throw new Error('Action result contains a non-finite number.');\n            }\n            return item;\n          });"
+    },
+    {
+      "path": "Scripts/NativeScript/host-service-actions.test.mjs",
+      "appendSHA256": "ceb33f03bf773bb9bc577d6953c5c44a669dd43cdaeeb8bddbfdb2f9eec1d500",
+      "originalPrefixBytes": 7234
+    }
+  ],
+  "sourceInverseExact": true,
+  "testPrefixExact": true
+}

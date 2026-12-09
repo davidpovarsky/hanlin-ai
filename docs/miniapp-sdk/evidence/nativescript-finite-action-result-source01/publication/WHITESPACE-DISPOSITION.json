@@ -1,0 +1,22 @@
+{
+  "schema": "EXACT_RAW_EVIDENCE_WHITESPACE_1",
+  "fullDiffCheck": {
+    "exit": 2,
+    "stdout": "docs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/Readset/PROJECT_AGENT_GUIDANCE.md:305: new blank line at EOF.\ndocs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/Readset/docs/ai-team/ASANA_POLICY.md:3: trailing whitespace.\n+**Owner Authorization Date:** 2026-10-18  \ndocs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/Readset/docs/ai-team/PROJECT_ASSIGNMENTS.md:3: trailing whitespace.\n+**Asana Project:** [Hanlin AI (1219603102275846)](https://app.asana.com/0/1219603102275846/list)  \ndocs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/Readset/docs/ai-team/PROJECT_ASSIGNMENTS.md:4: trailing whitespace.\n+**Base Branch:** `codex/agent-skills-embedded-results`  \ndocs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/Readset/docs/ai-team/PROJECT_ASSIGNMENTS.md:5: trailing whitespace.\n+**Setup PR:** https://github.com/davidpovarsky/hanlin-ai/pull/2  \ndocs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-baseline01/stdout.log:24: trailing whitespace.\n+  \ndocs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-baseline01/stdout.log:26: trailing whitespace.\n+  \ndocs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-baseline01/stdout.log:43: trailing whitespace.\n+  \ndocs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-baseline01/stdout.log:45: trailing whitespace.\n+  \ndocs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-baseline01/stdout.log:62: trailing whitespace.\n+  \ndocs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-baseline01/stdout.log:64: trailing whitespace.\n+  \ndocs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-baseline01/stdout.log:82: trailing whitespace.\n+  \ndocs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-baseline01/stdout.log:85: trailing whitespace.\n+  \ndocs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-baseline01/stdout.log:103: trailing whitespace.\n+  \ndocs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-baseline01/stdout.log:106: trailing whitespace.\n+  \ndocs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-baseline01/stdout.log:124: trailing whitespace.\n+  \ndocs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-baseline01/stdout.log:127: trailing whitespace.\n+  \n",
+    "stderr": ""
+  },
+  "productOnly": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "disposition": "Raw patch context and test logs are retained byte-exact. Full evidence whitespace diagnostics are not product/test failures and are not suppressed or rewritten.",
+  "ignoredRawLogsExplicitlyAdded": [
+    "docs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-baseline01/stderr.log",
+    "docs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-baseline01/stdout.log",
+    "docs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-candidate-check01/stderr.log",
+    "docs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-candidate-check01/stdout.log",
+    "docs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-generator-write01/stderr.log",
+    "docs/miniapp-sdk/evidence/nativescript-finite-action-result-source01/immutable01/actual-generator-write01/stdout.log"
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "schema": "NATIVESCRIPT_FINITE_RESULT_ACTUAL_CASES_1",
+  "sameTestSHA256": "6ef79c2e9d5ec40c04693ab8cfff47cc4f05f1477d2328f3d64fc228a12caa1c",
+  "original11TopLevelPreserved": true,
+  "newTopLevelCount": 2,
+  "nestedVariantCount": 6,
+  "validFixtureCountWithinOneMethod": 7,
+  "baseline": {
+    "result": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01/actual-baseline01/RESULT.json",
+      "bytes": 1645,
+      "sha256": "7f18b49cce79778e113c90f74b868d958da63a8f06a79f5773945139414eae57",
+      "mode": 420
+    },
+    "stdout": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01/actual-baseline01/stdout.log",
+      "bytes": 6494,
+      "sha256": "a434fca542d100a31206b76423b12e92f825935c706d06ea9e8784d28890240c",
+      "mode": 420
+    },
+    "stderr": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01/actual-baseline01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    "exit": 1,
+    "elapsedSeconds": 0.2658783090300858,
+    "counts": {
+      "tests": 8,
+      "pass": 1,
+      "fail": 7,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "cases": [
+      {
+        "name": "root NaN",
+        "nested": true,
+        "status": "FAIL",
+        "elapsedMs": 5.056509
+      },
+      {
+        "name": "root positive Infinity",
+        "nested": true,
+        "status": "FAIL",
+        "elapsedMs": 0.798856
+      },
+      {
+        "name": "root negative Infinity",
+        "nested": true,
+        "status": "FAIL",
+        "elapsedMs": 0.578815
+      },
+      {
+        "name": "nested object NaN",
+        "nested": true,
+        "status": "FAIL",
+        "elapsedMs": 0.772693
+      },
+      {
+        "name": "nested array positive Infinity",
+        "nested": true,
+        "status": "FAIL",
+        "elapsedMs": 0.800255
+      },
+      {
+        "name": "nested object-array negative Infinity",
+        "nested": true,
+        "status": "FAIL",
+        "elapsedMs": 0.655711
+      },
+      {
+        "name": "non-finite action results fail once and the same provider services the next request",
+        "nested": false,
+        "status": "FAIL",
+        "elapsedMs": 12.184867
+      },
+      {
+        "name": "finite numeric action results and explicit null retain their JSON value",
+        "nested": false,
+        "status": "PASS",
+        "elapsedMs": 2.930681
+      }
+    ],
+    "exactPID": 3670562,
+    "exactPGID": 3670562,
+    "closure": {
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    }
+  },
+  "candidate": {
+    "result": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01/actual-candidate-check01/RESULT.json",
+      "bytes": 1818,
+      "sha256": "3549df23ed7cf38a72b0618921afae84b2a80244680f88fcc2c69255b22d704b",
+      "mode": 420
+    },
+    "stdout": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01/actual-candidate-check01/stdout.log",
+      "bytes": 1879,
+      "sha256": "b1111cd09870c2620055dfbb2e9e050ed8046942a247711867f77ad9eb1201af",
+      "mode": 420
+    },
+    "stderr": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01/actual-candidate-check01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    "exit": 0,
+    "elapsedSeconds": 15.595188072999008,
+    "counts": {
+      "tests": 19,
+      "pass": 19,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "cases": [
+      {
+        "name": "workspace facade retains its native provider and does not retry an acknowledged publication",
+        "nested": false,
+        "status": "PASS",
+        "elapsedMs": 6.954869
+      },
+      {
+        "name": "bound action handlers retain their provider across overlapping async results",
+        "nested": false,
+        "status": "PASS",
+        "elapsedMs": 1.932082
+      },
+      {
+        "name": "malformed input and synchronous or asynchronous handler failures return one owned error",
+        "nested": false,
+        "status": "PASS",
+        "elapsedMs": 1.346543
+      },
+      {
+        "name": "untyped invalid output is rejected at the existing native JSON boundary",
+        "nested": false,
+        "status": "PASS",
+        "elapsedMs": 0.566759
+      },
+      {
+        "name": "non-string handler error messages fail once and retain the provider for the next request",
+        "nested": false,
+        "status": "PASS",
+        "elapsedMs": 1.600747
+      },
+      {
+        "name": "unprintable handler rejections fail once while ordinary strings and later requests remain usable",
+        "nested": false,
+        "status": "PASS",
+        "elapsedMs": 1.362289
+      },
+      {
+        "name": "root NaN",
+        "nested": true,
+        "status": "PASS",
+        "elapsedMs": 1.074066
+      },
+      {
+        "name": "root positive Infinity",
+        "nested": true,
+        "status": "PASS",
+        "elapsedMs": 2.245876
+      },
+      {
+        "name": "root negative Infinity",
+        "nested": true,
+        "status": "PASS",
+        "elapsedMs": 1.016654
+      },
+      {
+        "name": "nested object NaN",
+        "nested": true,
+        "status": "PASS",
+        "elapsedMs": 2.575696
+      },
+      {
+        "name": "nested array positive Infinity",
+        "nested": true,
+        "status": "PASS",
+        "elapsedMs": 3.865607
+      },
+      {
+        "name": "nested object-array negative Infinity",
+        "nested": true,
+        "status": "PASS",
+        "elapsedMs": 0.373795
+      },
+      {
+        "name": "non-finite action results fail once and the same provider services the next request",
+        "nested": false,
+        "status": "PASS",
+        "elapsedMs": 15.399715
+      },
+      {
+        "name": "finite numeric action results and explicit null retain their JSON value",
+        "nested": false,
+        "status": "PASS",
+        "elapsedMs": 1.099247
+      },
+      {
+        "name": "files transport retains original wire operations, areas and missing versus empty bytes",
+        "nested": false,
+        "status": "PASS",
+        "elapsedMs": 14.079888
+      },
+      {
+        "name": "files transport captures independent providers across reverse-order completion",
+        "nested": false,
+        "status": "PASS",
+        "elapsedMs": 1.264323
+      },
+      {
+        "name": "files transport propagates actual native errors without retry or a fallback route",
+        "nested": false,
+        "status": "PASS",
+        "elapsedMs": 2.5324
+      },
+      {
+        "name": "files transport rejects missing, malformed or false read/write/delete/list receipts",
+        "nested": false,
+        "status": "PASS",
+        "elapsedMs": 3.360332
+      },
+      {
+        "name": "files transport reports a write only after the original operation acknowledges it",
+        "nested": false,
+        "status": "PASS",
+        "elapsedMs": 1.191708
+      }
+    ],
+    "exactPID": 3671430,
+    "exactPGID": 3671430,
+    "closure": {
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    }
+  },
+  "accounting": "Baseline six invalid child failures plus their aggregate parent produce7 FAIL; ordinary null/finite method produces1 PASS. Candidate13 top-level+6 nested=19 PASS. Seven valid fixtures are assertions within one method, not seven cases.",
+  "native": "NOT_RUN",
+  "rerun": "None after actual original generator --check."
+}

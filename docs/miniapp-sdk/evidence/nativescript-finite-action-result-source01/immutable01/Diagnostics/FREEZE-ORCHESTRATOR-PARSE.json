@@ -1,0 +1,8 @@
+{
+  "phase": "local functions.exec JavaScript authoring before any remote call",
+  "error": "SyntaxError: Unexpected identifier 'JSON'",
+  "cause": "Unescaped Markdown backticks inside the JavaScript raw template used to author a read-only evidence/freezing script.",
+  "remoteExecution": false,
+  "sourceChanged": false,
+  "resolution": "Removed only Markdown quoting from the prose template; no operational source or test changed."
+}
