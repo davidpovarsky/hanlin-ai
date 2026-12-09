@@ -64,11 +64,21 @@ final class HanlinSimulatorAcceptanceUITests: XCTestCase {
         enterDraft(draft, in: input)
         XCUIDevice.shared.orientation = .landscapeLeft
         let window = app.windows.firstMatch
-        let landscape = expectation(for: NSPredicate { _, _ in window.frame.width > window.frame.height }, evaluatedWith: nil)
+        let landscape = expectation(for: NSPredicate { _, _ in
+            guard XCUIDevice.shared.orientation.isLandscape,
+                  window.frame.width > window.frame.height else { return false }
+            let imageSize = XCUIScreen.main.screenshot().image.size
+            return imageSize.width > imageSize.height
+        }, evaluatedWith: nil)
         XCTAssertEqual(XCTWaiter.wait(for: [landscape], timeout: 10), .completed, "A landscape viewport is required")
         XCTAssertEqual(input.value as? String, draft)
         assertInsideWindow(input)
-        let capture = XCTAttachment(screenshot: app.screenshot())
+        // Capture the actual screen after rotation; the application snapshot can
+        // retain its portrait crop even while its native window is landscape.
+        let screenCapture = XCUIScreen.main.screenshot()
+        XCTAssertGreaterThan(screenCapture.image.size.width, screenCapture.image.size.height,
+                             "The retained full-screen capture must show the observed landscape orientation")
+        let capture = XCTAttachment(screenshot: screenCapture)
         capture.name = "Landscape chat with preserved draft"
         capture.lifetime = .keepAlways
         add(capture)
