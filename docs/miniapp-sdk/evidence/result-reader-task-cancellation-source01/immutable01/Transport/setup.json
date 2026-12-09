@@ -1,0 +1,30 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"sh\",\"-c\",\"if [ -n \\\"$1\\\" ]; then set -a; . \\\"$1\\\" || exit 126; set +a; rm -f -- \\\"$1\\\"; fi; if [ -n \\\"$2\\\" ]; then cd \\\"$2\\\" || { echo \\\"sentinelx: cannot enter $2\\\" >&2; exit 126; }; fi; shift 2; exec \\\"$@\\\"\",\"sh\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9cf36f0af1f8472fa31a212dc8076451/sentinelx_env.sh\",\"\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9cf36f0af1f8472fa31a212dc8076451/script.py\"],\"output\":\"{\\\"setup\\\": {\\\"path\\\": \\\"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/result-reader-task-cancellation-source01/WORKTREE-SETUP.json\\\", \\\"bytes\\\": 4938, \\\"sha256\\\": \\\"17b0793f7fb9fdbba08512d9b6110b34af6617faf78b1c640eac73564f418b62\\\"}, \\\"base\\\": \\\"9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5\\\", \\\"branch\\\": \\\"test/invocation-result-reader-cancellation-20261209-3be487f3\\\", \\\"sparse\\\": [\\\"/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\\\"], \\\"sourceSHA256\\\": \\\"cfa49ffd9f28597e00e90cd05cc3a3097dedb69ac32f090101cb3e204667407d\\\", \\\"resource\\\": {\\\"forecastDiskBytes\\\": 16777216, \\\"forecastTransientRAMBytes\\\": 67108864, \\\"freeBeforeBytes\\\": 4690989056, \\\"freeAfterBytes\\\": 4685426688, \\\"ownedWorktreeAllocatedBytes\\\": 36864, \\\"ownedGitMetadataAllocatedBytes\\\": 4911104, \\\"ownedEvidenceAllocatedBytesSoFar\\\": 20480, \\\"processMaxRSSBytes\\\": 17547264, \\\"childrenMaxRSSBytes\\\": 76890112, \\\"claim\\\": \\\"metadata/source preparation only; no admission or execution of original audit/test/compiler/native commands\\\"}, \\\"commonConfigUnchanged\\\": true}\",\"duration\":1.47,\"returncode\":0}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "sh",
+      "-c",
+      "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+      "sh",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9cf36f0af1f8472fa31a212dc8076451/sentinelx_env.sh",
+      "",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9cf36f0af1f8472fa31a212dc8076451/script.py"
+    ],
+    "output": "{\"setup\": {\"path\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/result-reader-task-cancellation-source01/WORKTREE-SETUP.json\", \"bytes\": 4938, \"sha256\": \"17b0793f7fb9fdbba08512d9b6110b34af6617faf78b1c640eac73564f418b62\"}, \"base\": \"9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5\", \"branch\": \"test/invocation-result-reader-cancellation-20261209-3be487f3\", \"sparse\": [\"/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\"], \"sourceSHA256\": \"cfa49ffd9f28597e00e90cd05cc3a3097dedb69ac32f090101cb3e204667407d\", \"resource\": {\"forecastDiskBytes\": 16777216, \"forecastTransientRAMBytes\": 67108864, \"freeBeforeBytes\": 4690989056, \"freeAfterBytes\": 4685426688, \"ownedWorktreeAllocatedBytes\": 36864, \"ownedGitMetadataAllocatedBytes\": 4911104, \"ownedEvidenceAllocatedBytesSoFar\": 20480, \"processMaxRSSBytes\": 17547264, \"childrenMaxRSSBytes\": 76890112, \"claim\": \"metadata/source preparation only; no admission or execution of original audit/test/compiler/native commands\"}, \"commonConfigUnchanged\": true}",
+    "duration": 1.47,
+    "returncode": 0
+  },
+  "isError": false
+}

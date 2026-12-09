@@ -1,0 +1,150 @@
+{
+  "utc": "2026-12-09T15:28:23.995000+00:00",
+  "base": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+  "branch": "test/invocation-result-reader-cancellation-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+  "gitDir": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-result-reader-cancellation-3be487f3",
+  "sparsePatterns": [
+    "/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift"
+  ],
+  "materializedTrackedPath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+  "sourceSHA256": "cfa49ffd9f28597e00e90cd05cc3a3097dedb69ac32f090101cb3e204667407d",
+  "status": "clean",
+  "commonConfigSHA256Before": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+  "commonConfigSHA256After": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+  "commands": [
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3",
+      "args": [
+        "config",
+        "--get",
+        "extensions.worktreeConfig"
+      ],
+      "exit": 0,
+      "stdout": "true\n",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3",
+      "args": [
+        "rev-parse",
+        "--verify",
+        "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5^{commit}"
+      ],
+      "exit": 0,
+      "stdout": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5\n",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3",
+      "args": [
+        "check-ref-format",
+        "refs/heads/test/invocation-result-reader-cancellation-20261209-3be487f3"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3",
+      "args": [
+        "worktree",
+        "add",
+        "--no-checkout",
+        "-b",
+        "test/invocation-result-reader-cancellation-20261209-3be487f3",
+        "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+        "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Preparing worktree (new branch 'test/invocation-result-reader-cancellation-20261209-3be487f3')\n"
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+      "args": [
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+      "args": [
+        "read-tree",
+        "-mu",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5\n",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+      "args": [
+        "branch",
+        "--show-current"
+      ],
+      "exit": 0,
+      "stdout": "test/invocation-result-reader-cancellation-20261209-3be487f3\n",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+      "args": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+      "args": [
+        "rev-parse",
+        "--absolute-git-dir"
+      ],
+      "exit": 0,
+      "stdout": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-result-reader-cancellation-3be487f3\n",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+      "args": [
+        "sparse-checkout",
+        "list"
+      ],
+      "exit": 0,
+      "stdout": "/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\n",
+      "stderr": ""
+    }
+  ],
+  "resource": {
+    "forecastDiskBytes": 16777216,
+    "forecastTransientRAMBytes": 67108864,
+    "freeBeforeBytes": 4690989056,
+    "freeAfterBytes": 4685426688,
+    "ownedWorktreeAllocatedBytes": 36864,
+    "ownedGitMetadataAllocatedBytes": 4911104,
+    "ownedEvidenceAllocatedBytesSoFar": 20480,
+    "processMaxRSSBytes": 17547264,
+    "childrenMaxRSSBytes": 76890112,
+    "claim": "metadata/source preparation only; no admission or execution of original audit/test/compiler/native commands"
+  }
+}

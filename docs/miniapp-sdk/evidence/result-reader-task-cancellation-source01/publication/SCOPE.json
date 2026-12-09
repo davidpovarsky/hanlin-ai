@@ -1,0 +1,29 @@
+{
+  "schema": "RESULT_READER_TEST_LOCAL_PUBLICATION_SCOPE_1",
+  "base": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+  "branch": "test/invocation-result-reader-cancellation-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+  "testPath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+  "testSHA256": "54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a",
+  "authorManifestSHA256": "693d0eecd173d34d8b708ef207b965d81b8ac6e2e89419295d4e4b93b8c16c9e",
+  "peerReviewSHA256": "0ae77e6279cc34dcbf8d57b43bd5e55935210621da6b23a8fd8852f07ffe82de",
+  "rootReviewSHA256": "9c9c8bcc66600f68138b3ce5da0833d790e23df27e2ac43eb7bfa721f3aaa0db",
+  "copyMapSHA256": "d56abf146402be3d4ce657bbe9383dae77fa56bfcebbb00a5fcfc51e62931b4e",
+  "expectedChangedPaths": 46,
+  "counts": {
+    "methods": 8,
+    "authoredExpandedCases": 15,
+    "executed": 0,
+    "status": "ALL_NOT_RUN"
+  },
+  "historicalStatusQualification": "Frozen source/peer records retain their review-time uncommitted and pending-review state. This separate publication record and subsequent commit receipt supply actual local publication without altering original proofs.",
+  "resource": {
+    "futureMetadataRAMBudgetBytes": 134217728,
+    "originalSmallDiskBudgetBytes": 16777216,
+    "historicalInitialRAMForecastBytes": 67108864,
+    "historicalObservedGitChildMaxRSSBytes": 76890112,
+    "historicalForecastUnchanged": true,
+    "scope": "Forward-only metadata/source Git publication budget. No native/test/audit admission."
+  },
+  "scope": "One accepted test file plus exact43 author/custody/peer/Root copies and two publication metadata files. No production edits, tests, compiler, Mac, WCI or public push."
+}

@@ -1,0 +1,31 @@
+{
+  "initialMetadataForecast": {
+    "kind": "GCP metadata/source only",
+    "diskBytes": 16777216,
+    "transientRAMBytes": 67108864,
+    "originalHeavyAuditNotRun": true,
+    "originalDiskGateUnchanged": true
+  },
+  "actualSetup": {
+    "forecastDiskBytes": 16777216,
+    "forecastTransientRAMBytes": 67108864,
+    "freeBeforeBytes": 4690989056,
+    "freeAfterBytes": 4685426688,
+    "ownedWorktreeAllocatedBytes": 36864,
+    "ownedGitMetadataAllocatedBytes": 4911104,
+    "ownedEvidenceAllocatedBytesSoFar": 20480,
+    "processMaxRSSBytes": 17547264,
+    "childrenMaxRSSBytes": 76890112,
+    "claim": "metadata/source preparation only; no admission or execution of original audit/test/compiler/native commands"
+  },
+  "initialRAMForecastExceeded": true,
+  "actualChildOverForecastBytes": 9781248,
+  "qualifier": "The64MiB figure was a metadata preparation forecast, not an admitted native/test memory gate. Observed original Git child maxRSS76890112B is retained without relabeling. No original test/audit/compiler was run or its5GiB gate weakened.",
+  "freshFreeDiskBytes": 4675567616,
+  "currentProcessMaxRSSBytes": 18780160,
+  "currentChildrenMaxRSSBytes": 44670976,
+  "ownedWorktreeAllocatedBytes": 40960,
+  "ownedGitMetadataAllocatedBytes": 4911104,
+  "ownedEvidenceAllocatedBytesBeforeFinalMetadata": 884736,
+  "noNativeOrHeavyJob": true
+}
