@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "ROOT_UNKNOWN_PATH_EXCEPTION_FIELD_SETUP_FAILURE",
+  "job": "job_84c4ed24b001",
+  "started": "2026-12-09T04:22:14.787465+00:00",
+  "finished": "2026-12-09T04:22:28.933366+00:00",
+  "exit": 1,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_e7611487984849fc9f45fdf6e5ab99b0/script.py\", line 16, in <module>\n    try:plan([unknown])\n        ^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_e7611487984849fc9f45fdf6e5ab99b0/script.py\", line 12, in plan\n    def plan(paths):return m.plan_affected_validation(mapping_config=mapping,changed_files=paths,base_sha=BASE,head_sha=C,event_name='pull_request',base_sha_method='explicit-root-owned-integration').to_dict()\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/CI/plan_affected_validation.py\", line 612, in plan_affected_validation\n    raise UnmappedPathsError(unmapped_files)\nradar_original_ci_planner.UnmappedPathsError: Affected-test routing is incomplete. 1 unmapped path(s).\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_e7611487984849fc9f45fdf6e5ab99b0/script.py\", line 19, in <module>\n    assert unknown in str(ex),failure\n           ^^^^^^^^^^^^^^^^^^\nAssertionError: {'type': 'UnmappedPathsError', 'message': 'Affected-test routing is incomplete. 1 unmapped path(s).'}",
+  "sourceCommit": "bf19614c6929aab47ded99d29e50d984379b45d6",
+  "error": "Original UnmappedPathsError correctly rejected one unknown proof path; root incorrectly expected the path in str(exception) instead of the original typed field.",
+  "proofOnlyAndMapOnlyAssertionsReachedAndPassed": true,
+  "testsExecuted": false,
+  "reachabilityExecuted": false,
+  "sourceModified": false
+}

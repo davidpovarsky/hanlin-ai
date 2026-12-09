@@ -1,0 +1,58 @@
+{
+  "head": "bf19614c6929aab47ded99d29e50d984379b45d6",
+  "atUTC": "2026-12-09T04:27:12.309688+00:00",
+  "results": [
+    {
+      "label": "reachability-check",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+      "sourceCommit": "bf19614c6929aab47ded99d29e50d984379b45d6",
+      "startedUTC": "2026-12-09T04:26:58.138105+00:00",
+      "finishedUTC": "2026-12-09T04:27:10.809036+00:00",
+      "exit": 0,
+      "elapsedSeconds": 12.670409891055897,
+      "timeoutSeconds": 60,
+      "stdoutSHA256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "PASS: 100 unique source-backed reachability cells; no E2E pass inferred.\n",
+      "stderr": "",
+      "closureScope": "Synchronous subprocess completion only; no independent kernel PID/PGID/global-host closure claim",
+      "SwiftAndNative": "NOT_RUN"
+    },
+    {
+      "label": "original-focused-ci",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_affected_validation.AffectedValidationPlannerTests.test_unknown_widget_archive_still_fails_closed",
+        "test_affected_validation.AffectedValidationPlannerTests.test_unknown_path_fails_planner_without_full_fallback",
+        "test_affected_validation.TestDependencyLedgerTests.test_ledger_fails_closed_on_unknown_suite",
+        "test_affected_validation.TestDependencyLedgerTests.test_consumed_docs_not_treated_as_no_impact"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/CI/Tests",
+      "sourceCommit": "bf19614c6929aab47ded99d29e50d984379b45d6",
+      "startedUTC": "2026-12-09T04:27:10.809412+00:00",
+      "finishedUTC": "2026-12-09T04:27:12.309357+00:00",
+      "exit": 0,
+      "elapsedSeconds": 1.4996188200311735,
+      "timeoutSeconds": 60,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "468aa5dd4b9bb49ad547c4553480746828002d10ea389184adb98d66c872d704",
+      "stdout": "",
+      "stderr": "test_unknown_widget_archive_still_fails_closed (test_affected_validation.AffectedValidationPlannerTests.test_unknown_widget_archive_still_fails_closed) ... ok\ntest_unknown_path_fails_planner_without_full_fallback (test_affected_validation.AffectedValidationPlannerTests.test_unknown_path_fails_planner_without_full_fallback) ... ok\ntest_ledger_fails_closed_on_unknown_suite (test_affected_validation.TestDependencyLedgerTests.test_ledger_fails_closed_on_unknown_suite) ... ok\ntest_consumed_docs_not_treated_as_no_impact (test_affected_validation.TestDependencyLedgerTests.test_consumed_docs_not_treated_as_no_impact) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 1.276s\n\nOK\n",
+      "closureScope": "Synchronous subprocess completion only; no independent kernel PID/PGID/global-host closure claim",
+      "SwiftAndNative": "NOT_RUN"
+    }
+  ],
+  "originalBroad835": "Historical exact ed143/724df source; not reclassified as a fresh whole-candidate run",
+  "Swift": "NOT_RUN",
+  "native": "NOT_RUN"
+}
