@@ -1,0 +1,27 @@
+test_a_docs_only_change (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_a_docs_only_change) ... ok
+test_b_focused_swift_change (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_b_focused_swift_change) ... ok
+test_c_ui_change_without_device_build (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_c_ui_change_without_device_build) ... ok
+test_d_shared_dependency_expansion (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_d_shared_dependency_expansion) ... ok
+test_e_toolchain_mismatch_invalidation (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_e_toolchain_mismatch_invalidation) ... ok
+test_f_corrupt_cache_safe_fallback (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_f_corrupt_cache_safe_fallback) ... ok
+test_g_clean_evidence_reuse (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_g_clean_evidence_reuse) ... ok
+test_h_dependency_change_invalidates (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_h_dependency_change_invalidates) ... ok
+test_i_bounded_diagnostics_timeout (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_i_bounded_diagnostics_timeout) ... ok
+test_j_deterministic_failure_handling (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_j_deterministic_failure_handling) ... ok
+test_k_exact_test_selector_isolates (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_k_exact_test_selector_isolates) ... ok
+test_l_fake_pass_rejection (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_l_fake_pass_rejection) ... ok
+test_m_simulator_configuration_selection (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_m_simulator_configuration_selection) ... ok
+test_n_workflow_safety_and_permissions (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions) ... ok
+test_consumed_docs_not_treated_as_no_impact (test_affected_validation.TestDependencyLedgerTests.test_consumed_docs_not_treated_as_no_impact) ... ok
+test_evaluate_reuse_cli_roundtrip (test_affected_validation.TestDependencyLedgerTests.test_evaluate_reuse_cli_roundtrip) ... ok
+test_ledger_accepts_docs_only_commit (test_affected_validation.TestDependencyLedgerTests.test_ledger_accepts_docs_only_commit) ... ok
+test_ledger_accepts_identical_origin_and_target_sha (test_affected_validation.TestDependencyLedgerTests.test_ledger_accepts_identical_origin_and_target_sha) ... ok
+test_ledger_fails_closed_on_unknown_suite (test_affected_validation.TestDependencyLedgerTests.test_ledger_fails_closed_on_unknown_suite) ... ok
+test_ledger_invalidates_on_changed_shared_dependency (test_affected_validation.TestDependencyLedgerTests.test_ledger_invalidates_on_changed_shared_dependency) ... ok
+test_ledger_invalidates_on_changed_test_specific_dependency (test_affected_validation.TestDependencyLedgerTests.test_ledger_invalidates_on_changed_test_specific_dependency) ... ok
+test_ledger_rejects_non_passing_status (test_affected_validation.TestDependencyLedgerTests.test_ledger_rejects_non_passing_status) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 6.026s
+
+OK

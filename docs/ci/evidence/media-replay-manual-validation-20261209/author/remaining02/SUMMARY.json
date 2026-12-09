@@ -1,0 +1,38 @@
+{
+  "atUTC": "2026-12-09T19:53:15.302630+00:00",
+  "head": "f43a5753216da626774ee2b2d0b0b00b4d0852c0",
+  "phase": "remaining02",
+  "originalCommands": 2,
+  "selectedMethods": 65,
+  "priorWholeModuleRemainsTimedOut": true,
+  "reportingBoundary": "Remainder43+22 only; completed60 is separate actual evidence, not a single125PASS",
+  "records": [
+    {
+      "name": "affected-validation-remaining43",
+      "resultSHA256": "0641d638c5b5848e9bd9c95bdea3e92b37ef775e52c4a202977fe0fb947e5ad1",
+      "returncode": 0,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    },
+    {
+      "name": "affected-validation-infrastructure22",
+      "resultSHA256": "ce673acd595645a88e7ebe57d6ccb302e57ffa18d120f917025b58810b1b8abf",
+      "returncode": 0,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    }
+  ],
+  "success": true,
+  "all6InputsUnchangedDuringCommand": true,
+  "indexAndProtectedMetadataUnchanged": true,
+  "original116MethodBodiesPreserved": true,
+  "temporaryRootEmpty": true,
+  "allocatedAfterBytes": 7561216,
+  "maxChildRSSKiB": 29548,
+  "driverPeakRSSKiB": 29376,
+  "nativeAcceptance": "NOT_INFERRED"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "before": "assert len(sys.argv)==2 and sys.argv[1] in (\"baseline01\",\"candidate01\")",
+    "after": "assert len(sys.argv)==2 and sys.argv[1] in (\"remaining02\",)",
+    "occurrences": 1
+  },
+  {
+    "before": "phase=sys.argv[1];D=E/phase;D.mkdir(exist_ok=False)",
+    "after": "phase=sys.argv[1];inputPhase=\"candidate01\";D=E/phase;D.mkdir(exist_ok=False)",
+    "occurrences": 1
+  },
+  {
+    "before": "p=W/row[\"path\"];b=p.read_bytes();s=p.lstat();wanted=row[\"phase\"][phase]",
+    "after": "p=W/row[\"path\"];b=p.read_bytes();s=p.lstat();wanted=row[\"phase\"][inputPhase]",
+    "occurrences": 1
+  },
+  {
+    "before": "selectors=[\"test_affected_validation.\"+name for name in vector[\"baselineMethods\"]] if phase==\"baseline01\" else [vector[\"candidateModule\"]]\nselectedMethods=9 if phase==\"baseline01\" else 125\ncommands=[(\"affected-validation\",[\"/usr/bin/python3\",\"-B\",\"-m\",\"unittest\",\"-v\",*selectors])]",
+    "after": "selectionBytes=(E/\"remaining-source02/SELECTION.json\").read_bytes()\nassert sha(selectionBytes)=='aa337b4c2401c2b7f53ccec5edbf774767a41738e2b45170a3b87346080f7e88'\nselection=json.loads(selectionBytes)\nassert selection[\"phase\"]==phase and selection[\"inputPhase\"]==inputPhase and selection[\"inputVectorSHA256\"]==sha(vectorBytes)\nfor key in [\"previousResult\",\"previousLedger\",\"previousCustody\"]:\n row=selection[key];assert sha(pathlib.Path(row[\"path\"]).read_bytes())==row[\"sha256\"]\ncommands=[(row[\"name\"],row[\"argv\"]) for row in selection[\"commands\"]]\nassert [len(argv)-5 for name,argv in commands]==[43,22]\nassert all(argv[:5]==[\"/usr/bin/python3\",\"-B\",\"-m\",\"unittest\",\"-v\"] for name,argv in commands)\nselectedMethods=65",
+    "occurrences": 1
+  },
+  {
+    "before": "\"selectedMethods\":selectedMethods,\"PYTHONPATH\"",
+    "after": "\"selectedMethods\":selectedMethods,\"selectedMethodsPerCommand\":[43,22],\"priorWholeModuleResultSHA256\":selection[\"previousResult\"][\"sha256\"],\"selectionSHA256\":sha(selectionBytes),\"PYTHONPATH\"",
+    "occurrences": 1
+  },
+  {
+    "before": "\"originalCommands\":1,\"selectedMethods\":selectedMethods",
+    "after": "\"originalCommands\":2,\"selectedMethods\":selectedMethods,\"priorWholeModuleRemainsTimedOut\":True,\"reportingBoundary\":\"Remainder43+22 only; completed60 is separate actual evidence, not a single125PASS\"",
+    "occurrences": 1
+  }
+]

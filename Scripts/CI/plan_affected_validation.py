@@ -390,6 +390,7 @@ class ValidationPlan:
         not_required_tests: Optional[List[str]] = None,
         decisions_rationale: Optional[Dict[str, str]] = None,
         cost_estimates: Optional[Dict[str, Any]] = None,
+        manual_validation_requirements: Optional[List[Dict[str, Any]]] = None,
     ) -> None:
         self.base_sha = base_sha
         self.head_sha = head_sha
@@ -407,6 +408,7 @@ class ValidationPlan:
         self.not_required_tests = not_required_tests or []
         self.decisions_rationale = decisions_rationale or {}
         self.cost_estimates = cost_estimates or {}
+        self.manual_validation_requirements = manual_validation_requirements or []
 
     def get_required_build_type(self) -> str:
         if self.step_outputs.get("run_ipa_packaging"):
@@ -418,6 +420,8 @@ class ValidationPlan:
             return f"{cfg} Simulator App (Test-Only)"
         if self.step_outputs.get("run_phase1"):
             return "Phase 1 Swift Package & Baseline Validation"
+        if self.manual_validation_requirements:
+            return "Manual native validation required (NOT_RUN)"
         return "None (Documentation / Non-Runtime Change)"
 
     def get_selected_tests(self) -> List[str]:
@@ -447,6 +451,7 @@ class ValidationPlan:
             "no_impact_files": self.no_impact_files,
             "affected_components": self.affected_components,
             "selected_groups": self.selected_groups,
+            "manual_validation_requirements": self.manual_validation_requirements,
             "skipped_expensive_groups": self.skipped_expensive_groups,
             "selected_tests": self.get_selected_tests(),
             "reused_tests": self.reused_tests,
@@ -517,7 +522,10 @@ class ValidationPlan:
         # Affected components
         lines.append("### Affected Logical Components")
         if not self.affected_components:
-            lines.append("*No logical runtime components affected.*")
+            if self.manual_validation_requirements:
+                lines.append("*Dedicated manual-validation inputs changed.*")
+            else:
+                lines.append("*No logical runtime components affected.*")
         else:
             for comp, reasons in sorted(self.affected_components.items()):
                 reasons_str = "; ".join(reasons[:2])
@@ -527,13 +535,36 @@ class ValidationPlan:
         # Selected validation groups & tests
         lines.append("### Selected Validation Groups & Tests")
         if not self.selected_groups:
-            lines.append("*None -- all expensive validations safely skipped.*")
+            if self.manual_validation_requirements:
+                lines.append("*No automatic validation groups selected; manual validation remains required.*")
+            else:
+                lines.append("*None -- all expensive validations safely skipped.*")
         else:
             for group, reasons in sorted(self.selected_groups.items()):
                 lines.append(f"- **`{group}`**")
                 for r in sorted(set(reasons)):
                     lines.append(f"  - *Reason*: {r}")
         lines.append("")
+
+        if self.manual_validation_requirements:
+            lines.extend([
+                "### Required Manual Validation",
+                "",
+                "The existing workflow_dispatch gate applies. Automatic-job estimates exclude these pending manual obligations.",
+                "",
+            ])
+            for requirement in self.manual_validation_requirements:
+                lines.append(
+                    f"- **`{requirement['job']}`**: `{requirement['executionStatus']}`"
+                )
+                lines.append(
+                    f"  - `target_validation_group={requirement['target_validation_group']}`"
+                )
+                for path in requirement["affected_files"]:
+                    lines.append(f"  - Changed dedicated input: `{path}`")
+            lines.append("")
+            lines.append("*Dedicated-file scope only; shared dependencies retain their existing routing.*")
+            lines.append("")
 
         # Reused Tests from Evidence
         if self.reused_tests:
@@ -588,6 +619,19 @@ def plan_affected_validation(
     file_to_components: Dict[str, List[str]] = collections.defaultdict(list)
     unmapped_files: List[str] = []
 
+    manual_validation_requirements: List[Dict[str, Any]] = []
+    manual_input_files: Set[str] = set()
+    for requirement in mapping_config.get("manual_validation_requirements", {}).values():
+        affected_files = sorted(set(changed_files).intersection(requirement["paths"]))
+        if affected_files:
+            manual_validation_requirements.append({
+                "job": requirement["job"],
+                "target_validation_group": requirement["target_validation_group"],
+                "affected_files": affected_files,
+                "executionStatus": "NOT_RUN",
+            })
+            manual_input_files.update(affected_files)
+
     # Map every changed file
     for file_path in changed_files:
         matched_components: List[str] = []
@@ -600,10 +644,10 @@ def plan_affected_validation(
         is_no_impact = any(
             match_pattern(file_path, pat) for pat in no_impact_patterns
         )
-        if is_no_impact and not matched_components:
+        if is_no_impact and not matched_components and file_path not in manual_input_files:
             no_impact_files.append(file_path)
 
-        if not is_no_impact and not matched_components:
+        if not is_no_impact and not matched_components and file_path not in manual_input_files:
             unmapped_files.append(file_path)
 
     # UNMAPPED FILES GUARD: Fail immediately if unknown files exist.
@@ -760,6 +804,7 @@ def plan_affected_validation(
             not_required_tests=not_required_tests,
             decisions_rationale=decisions_rationale,
             cost_estimates=cost_estimates,
+            manual_validation_requirements=manual_validation_requirements,
         )
 
     # If full_validation is explicitly requested:
@@ -1320,6 +1365,7 @@ def plan_affected_validation(
         not_required_tests=not_required_tests,
         decisions_rationale=decisions_rationale,
         cost_estimates=cost_estimates,
+        manual_validation_requirements=manual_validation_requirements,
     )
 
 

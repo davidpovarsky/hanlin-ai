@@ -1,0 +1,52 @@
+{
+  "owner": "/root/shortcuts_source",
+  "agent": "agent-14daa35ad629433db81cee0c1ee427f6",
+  "base": "f43a5753216da626774ee2b2d0b0b00b4d0852c0",
+  "scope": [
+    "Scripts/CI/affected-validation-map.json",
+    "Scripts/CI/plan_affected_validation.py",
+    "Scripts/CI/Tests/test_affected_validation.py"
+  ],
+  "behavior": {
+    "manualField": "Additive manual_validation_requirements; one exact path-intersection record for the existing manual job and selector, executionStatus NOT_RUN, sorted deduplicated affected files.",
+    "automaticExecution": "No validation group, selected automatic test, step_output or workflow execution gate added or changed.",
+    "classification": "These four dedicated inputs are removed from no_impact_files and are not unmapped. Unlisted siblings, shared dependencies and unrelated paths retain their original routing.",
+    "summary": "Manual-only plans no longer claim docs-only/no validation required. Full or exact automatic selections preserve their separate NOT_RUN manual obligation.",
+    "sharedDependencyLimit": "No claim of transitive native fixture coverage; rule only covers four literal dedicated paths."
+  },
+  "sourceChecks": {
+    "reversals": 14,
+    "allOriginalMethodsAndHelpers": 121,
+    "originalTestMethods": 116,
+    "originalMapAfterRemovingNewField": "exact",
+    "groups": 25,
+    "components": 118,
+    "noImpactPatterns": 1246
+  },
+  "consumerRead": {
+    "workflow": {
+      "path": "readset/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+      "contract": "Existing a2ui-media-replay-ui job is workflow_dispatch plus target selector a2ui_media_replay_ui and !testflight_upload. Planning job excludes that dedicated selector. GITHUB_OUTPUT uses unchanged step_outputs; plan JSON is uploaded as the existing artifact."
+    },
+    "performanceReport": {
+      "path": "readset/Scripts/CI/generate_performance_report.py",
+      "sha256": "26d4fadecb5afee8e86c8fbaf1c7581639001433f6b48e9d29fab24b16bde598",
+      "contract": "Loads JSON and reads named fields with .get; does not reject additional keys or dispatch a manual requirement."
+    },
+    "searchBoundary": "Fixed-base Scripts/CI Python and .github workflow source reads; no claim for external unobserved consumers."
+  },
+  "testPlan": {
+    "historicalNineOnly": "TEST-PLAN.json remains unchanged.",
+    "current": "FULL-MODULE-CLOSURE-PLAN.json: baseline nine, then one full-module candidate 125, pending Root driver read.",
+    "sameTest": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+    "actualTestsRun": 0
+  },
+  "limits": {
+    "GitHubCI": "NOT_RUN",
+    "AppleOrNative": "NOT_RUN",
+    "standaloneSDKOrPackageChanges": false,
+    "currentIndex": "unchanged, test-only dirty worktree for baseline",
+    "sourceEvidenceModes": "Evidence0644; original materialized product0664/Git100644, no chmod."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format": "Exact structuredContent returned by original Sentinel notifications_get, serialized as JSON. Not fabricated raw transport stdout.",
+  "capturedAtUTC": "2026-12-09T20:04:44.990896+00:00",
+  "provider": {
+    "ok": true,
+    "job": {
+      "id": "job_680e8ca6508e",
+      "type": "job_result",
+      "source": "script_run@host_d9371d7904a92eba",
+      "severity": "info",
+      "tool": "script_run",
+      "host": "host_d9371d7904a92eba",
+      "status": "succeeded",
+      "exit_code": 0,
+      "created_at": 1796845987.8765707,
+      "started_at": null,
+      "finished_at": "2026-12-09T19:53:15.429865+00:00",
+      "duration_s": 52.39,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 195,
+      "read": true,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"name\": \"affected-validation-remaining43\", \"returncode\": 0, \"elapsedSeconds\": 43.708178246044554, \"resultSHA256\": \"0641d638c5b5848e9bd9c95bdea3e92b37ef775e52c4a202977fe0fb947e5ad1\", \"stdout\": \"\"}\n{\"name\": \"affected-validation-infrastructure22\", \"returncode\": 0, \"elapsedSeconds\": 6.808840270037763, \"resultSHA256\": \"ce673acd595645a88e7ebe57d6ccb302e57ffa18d120f917025b58810b1b8abf\", \"stdout\": \"\"}\n{\"summarySHA256\": \"380d92fa9a779e6e4d611793eaef023dcd20d9f8d60f0ddafac9f3f9e28ab244\", \"phase\": \"remaining02\", \"success\": true}"
+    }
+  },
+  "originalRequestTimeoutSeconds": 180,
+  "providerRecordedTimeoutSeconds": 195
+}

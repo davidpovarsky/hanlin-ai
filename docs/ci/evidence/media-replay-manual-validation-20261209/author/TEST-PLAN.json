@@ -1,0 +1,101 @@
+{
+  "atUTC": "2026-12-09T19:26:29.772456+00:00",
+  "owner": "/root/shortcuts_source",
+  "sourceCommit": "f43a5753216da626774ee2b2d0b0b00b4d0852c0",
+  "phase": "FROZEN_TEST_AND_CANDIDATE_SOURCE_BEFORE_ANY_RUN",
+  "worktreeState": "Original map/planner plus frozen extended original test file; candidate product bytes retained separately for post-baseline application.",
+  "paths": [
+    "Scripts/CI/affected-validation-map.json",
+    "Scripts/CI/plan_affected_validation.py",
+    "Scripts/CI/Tests/test_affected_validation.py"
+  ],
+  "originalTestMethods": 116,
+  "preservedAllOriginalMethodBodies": true,
+  "newMethods": 9,
+  "authoredScenarios": 14,
+  "cases": [
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job",
+      "authoredScenarios": 4,
+      "purpose": "Each of four exact dedicated inputs reports the existing manual job, selector and NOT_RUN; no no-impact classification."
+    },
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_manual_report_combines_only_changed_dedicated_files",
+      "authoredScenarios": 1,
+      "purpose": "One deterministic deduplicated obligation contains only actually changed dedicated inputs."
+    },
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_manual_report_preserves_automatic_execution_outputs",
+      "authoredScenarios": 1,
+      "purpose": "Fixture-only changes preserve all automatic outputs and selected tests; JSON/Markdown state the pending manual requirement."
+    },
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_manual_requirement_preserves_mixed_app_routing",
+      "authoredScenarios": 1,
+      "purpose": "Mixed original app and fixture changes retain exact original app groups, outputs and tests apart from changed-file count."
+    },
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_manual_rule_keeps_prose_evidence_and_unlisted_siblings_no_impact",
+      "authoredScenarios": 1,
+      "purpose": "Ordinary prose, evidence and unlisted siblings retain docs no-impact behavior."
+    },
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_manual_rule_preserves_unmapped_path_failure",
+      "authoredScenarios": 2,
+      "purpose": "Unknown paths still fail with and without explicit full validation; no fallback."
+    },
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_manual_rule_does_not_claim_shared_dependency_coverage",
+      "authoredScenarios": 2,
+      "purpose": "Shared helper and package keep their existing routing and gain no dedicated-file native coverage claim."
+    },
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_manual_requirement_remains_not_run_under_full_validation",
+      "authoredScenarios": 1,
+      "purpose": "Explicit full automatic validation leaves the separate manual obligation NOT_RUN."
+    },
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_manual_requirement_survives_exact_app_selection",
+      "authoredScenarios": 1,
+      "purpose": "The original exact-selector early return still reports the separate manual obligation without changing its explicit app outputs."
+    }
+  ],
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_report_combines_only_changed_dedicated_files",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_report_preserves_automatic_execution_outputs",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_preserves_mixed_app_routing",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_rule_keeps_prose_evidence_and_unlisted_siblings_no_impact",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_rule_preserves_unmapped_path_failure",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_rule_does_not_claim_shared_dependency_coverage",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_remains_not_run_under_full_validation",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_survives_exact_app_selection"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-media-replay-manual-validation-3be487f3",
+  "environment": {
+    "PYTHONPATH": "Scripts/CI/Tests",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GIT_OPTIONAL_LOCKS": "0"
+  },
+  "originalBoundedControl": "Reuse original driver400215 process-control loop e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603; child60/TERM5/KILL2. Root reviews concrete task binding before execution.",
+  "bounds": {
+    "childSeconds": 60,
+    "termDrainSeconds": 5,
+    "killWaitSeconds": 2,
+    "outerSeconds": 180,
+    "diskBytes": 67108864,
+    "addressSpaceBytes": 268435456,
+    "freeDiskGateBytes": 5368709120,
+    "availableRAMGateBytes": 1073741824
+  },
+  "baselineAndCandidateTestBytesIdentical": true,
+  "actualRuns": 0,
+  "nativeAcceptance": "NOT_RUN",
+  "workflowAndAutomaticExecution": "No workflow edit, new execution group or new step output; existing 25 validation groups/118 components/1246 no-impact patterns remain exact.",
+  "sourceSyntaxAndLiteralReversalOnly": true
+}

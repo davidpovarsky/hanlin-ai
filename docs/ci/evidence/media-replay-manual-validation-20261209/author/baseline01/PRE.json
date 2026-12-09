@@ -1,0 +1,125 @@
+{
+  "atUTC": "2026-12-09T19:39:00.361810+00:00",
+  "head": "f43a5753216da626774ee2b2d0b0b00b4d0852c0",
+  "phase": "baseline01",
+  "productHashes": {
+    "Scripts/CI/affected-validation-map.json": "617f3019afc98ddf32c8c65f4cfb3d0bdc6d8b8e8fd5e7148e5c14789abb5133",
+    "Scripts/CI/plan_affected_validation.py": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+    "Scripts/CI/Tests/test_affected_validation.py": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1"
+  },
+  "inputHashes": {
+    "AGENTS.md": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+    "PROJECT_AGENT_GUIDANCE.md": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e",
+    "Scripts/CI/affected-validation-map.json": "617f3019afc98ddf32c8c65f4cfb3d0bdc6d8b8e8fd5e7148e5c14789abb5133",
+    "Scripts/CI/plan_affected_validation.py": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+    "Scripts/CI/Tests/test_affected_validation.py": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+    ".github/workflows/build-ios26-unsigned-ipa.yml": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96"
+  },
+  "physicalInputs": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 14136,
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "PROJECT_AGENT_GUIDANCE.md",
+      "bytes": 21181,
+      "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "bytes": 191690,
+      "sha256": "617f3019afc98ddf32c8c65f4cfb3d0bdc6d8b8e8fd5e7148e5c14789abb5133",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "bytes": 84434,
+      "sha256": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 106256,
+      "sha256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "bytes": 228739,
+      "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    }
+  ],
+  "inputVectorSHA256": "b1e8eec93f6e232b0dd70d77e7372abb3442b84f1a63361c4fd5154a06a88925",
+  "indexSHA256": "6fd9e8720610fde7bafada97d06a6a8e6f24381a02f6554216b6fa9d4a69b00a",
+  "protectedBefore": {
+    "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-media-replay-manual-validation-3be487f3/index": "6fd9e8720610fde7bafada97d06a6a8e6f24381a02f6554216b6fa9d4a69b00a",
+    "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-media-replay-manual-validation-3be487f3/HEAD": "f0e12fb4516cf778a2cfc566611d8856628a595245961fbc6381929bf13c55a5",
+    "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-media-replay-manual-validation-3be487f3/info/sparse-checkout": "b03631062db82b1063efae89b063fa0ca9cd6633992a5ead82d07cc2caea0ddf",
+    "/mnt/development/projects/git-mirrors/hanlin-ai.git/config": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+    "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/fix/media-replay-manual-validation-20261209-3be487f3": "f3fb632477dc657a5bcd2170b07f48f1bebc1decbdd68932b2c0c1f5ac4feab3"
+  },
+  "freeBytes": 18788012032,
+  "memAvailableBytes": 9191378944,
+  "minimumFreeBytes": 5368709120,
+  "minimumMemAvailableBytes": 1073741824,
+  "resourceCommit": "msg-2276775e76f14896ae3bb705266a4593",
+  "commands": [
+    [
+      "affected-validation",
+      [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job",
+        "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_report_combines_only_changed_dedicated_files",
+        "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_report_preserves_automatic_execution_outputs",
+        "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_preserves_mixed_app_routing",
+        "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_rule_keeps_prose_evidence_and_unlisted_siblings_no_impact",
+        "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_rule_preserves_unmapped_path_failure",
+        "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_rule_does_not_claim_shared_dependency_coverage",
+        "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_remains_not_run_under_full_validation",
+        "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_survives_exact_app_selection"
+      ]
+    ]
+  ],
+  "selectedMethods": 9,
+  "PYTHONPATH": "Scripts/CI/Tests",
+  "TMPDIR": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/baseline01/tmp",
+  "python": {
+    "path": "/usr/bin/python3",
+    "realPath": "/usr/bin/python3.12",
+    "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "driverVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+  },
+  "childSeconds": 60,
+  "termDrainSeconds": 5,
+  "killWaitSeconds": 2,
+  "outerSeconds": 180,
+  "incrementalDiskCapBytes": 67108864,
+  "addressSpaceCapBytes": 268435456,
+  "perFileOutputCapBytes": 8388608,
+  "allocatedBeforeBytes": 7237632,
+  "noInstall": true,
+  "noNative": true,
+  "original116TestMethodBodiesPreserved": true,
+  "frozenTestSHA256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+  "originalProcessControlSHA256": "e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603"
+}

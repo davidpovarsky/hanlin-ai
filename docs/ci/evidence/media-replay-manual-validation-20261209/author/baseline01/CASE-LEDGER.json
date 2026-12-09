@@ -1,0 +1,107 @@
+{
+  "atUTC": "2026-12-09T19:43:24.802871+00:00",
+  "status": "BASELINE_ASSERTION_REPRODUCTION_RETAINED",
+  "resultSHA256": "2424a462684f7c1623da76ee8a32aa8a245a997ab3be0b84cda921957c90f6b9",
+  "stderrSHA256": "025c8c2f24a1c2c7eb9d4516416ba108996c6e489b52d80a48b9734e7f09758d",
+  "frozenTestSHA256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+  "mapSHA256": "617f3019afc98ddf32c8c65f4cfb3d0bdc6d8b8e8fd5e7148e5c14789abb5133",
+  "plannerSHA256": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+  "selectedMethods": 9,
+  "passingMethods": 3,
+  "failedMethods": 6,
+  "failedAssertionSubcases": 9,
+  "authoredScenarios": 14,
+  "reportedUnittestSeconds": 4.046,
+  "parentMeasuredSeconds": 4.3313699919963256,
+  "returncode": 1,
+  "rows": [
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job",
+      "authoredScenarios": 4,
+      "actualMethodStatus": "FAIL",
+      "actualFailureAssertionCount": 4,
+      "rawFailureHeaders": [
+        "FAIL: test_media_replay_dedicated_paths_require_the_existing_manual_job (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job) (path='docs/a2ui/MediaReplayUI/App.swift')",
+        "FAIL: test_media_replay_dedicated_paths_require_the_existing_manual_job (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job) (path='docs/a2ui/MediaReplayUI/MediaReplayUITests.swift')",
+        "FAIL: test_media_replay_dedicated_paths_require_the_existing_manual_job (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job) (path='docs/a2ui/prepare_media_replay_ui.py')",
+        "FAIL: test_media_replay_dedicated_paths_require_the_existing_manual_job (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job) (path='docs/a2ui/run_media_replay_ui.sh')"
+      ],
+      "purpose": "Each of four exact dedicated inputs reports the existing manual job, selector and NOT_RUN; no no-impact classification."
+    },
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_manual_report_combines_only_changed_dedicated_files",
+      "authoredScenarios": 1,
+      "actualMethodStatus": "FAIL",
+      "actualFailureAssertionCount": 1,
+      "rawFailureHeaders": [
+        "FAIL: test_media_replay_manual_report_combines_only_changed_dedicated_files (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_report_combines_only_changed_dedicated_files)"
+      ],
+      "purpose": "One deterministic deduplicated obligation contains only actually changed dedicated inputs."
+    },
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_manual_report_preserves_automatic_execution_outputs",
+      "authoredScenarios": 1,
+      "actualMethodStatus": "FAIL",
+      "actualFailureAssertionCount": 1,
+      "rawFailureHeaders": [
+        "FAIL: test_media_replay_manual_report_preserves_automatic_execution_outputs (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_report_preserves_automatic_execution_outputs)"
+      ],
+      "purpose": "Fixture-only changes preserve all automatic outputs and selected tests; JSON/Markdown state the pending manual requirement."
+    },
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_manual_requirement_preserves_mixed_app_routing",
+      "authoredScenarios": 1,
+      "actualMethodStatus": "FAIL",
+      "actualFailureAssertionCount": 1,
+      "rawFailureHeaders": [
+        "FAIL: test_media_replay_manual_requirement_preserves_mixed_app_routing (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_preserves_mixed_app_routing)"
+      ],
+      "purpose": "Mixed original app and fixture changes retain exact original app groups, outputs and tests apart from changed-file count."
+    },
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_manual_rule_keeps_prose_evidence_and_unlisted_siblings_no_impact",
+      "authoredScenarios": 1,
+      "actualMethodStatus": "PASS",
+      "actualFailureAssertionCount": 0,
+      "rawFailureHeaders": [],
+      "purpose": "Ordinary prose, evidence and unlisted siblings retain docs no-impact behavior."
+    },
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_manual_rule_preserves_unmapped_path_failure",
+      "authoredScenarios": 2,
+      "actualMethodStatus": "PASS",
+      "actualFailureAssertionCount": 0,
+      "rawFailureHeaders": [],
+      "purpose": "Unknown paths still fail with and without explicit full validation; no fallback."
+    },
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_manual_rule_does_not_claim_shared_dependency_coverage",
+      "authoredScenarios": 2,
+      "actualMethodStatus": "PASS",
+      "actualFailureAssertionCount": 0,
+      "rawFailureHeaders": [],
+      "purpose": "Shared helper and package keep their existing routing and gain no dedicated-file native coverage claim."
+    },
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_manual_requirement_remains_not_run_under_full_validation",
+      "authoredScenarios": 1,
+      "actualMethodStatus": "FAIL",
+      "actualFailureAssertionCount": 1,
+      "rawFailureHeaders": [
+        "FAIL: test_media_replay_manual_requirement_remains_not_run_under_full_validation (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_remains_not_run_under_full_validation)"
+      ],
+      "purpose": "Explicit full automatic validation leaves the separate manual obligation NOT_RUN."
+    },
+    {
+      "method": "AffectedValidationPlannerTests.test_media_replay_manual_requirement_survives_exact_app_selection",
+      "authoredScenarios": 1,
+      "actualMethodStatus": "FAIL",
+      "actualFailureAssertionCount": 1,
+      "rawFailureHeaders": [
+        "FAIL: test_media_replay_manual_requirement_survives_exact_app_selection (test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_survives_exact_app_selection)"
+      ],
+      "purpose": "The original exact-selector early return still reports the separate manual obligation without changing its explicit app outputs."
+    }
+  ],
+  "limits": "Authored scenario count is a source count, not a claim that every later assertion executed after a failure. Original 116 methods were not part of this baseline. No Apple/workflow acceptance."
+}

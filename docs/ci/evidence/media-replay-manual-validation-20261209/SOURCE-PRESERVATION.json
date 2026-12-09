@@ -1,0 +1,158 @@
+{
+  "atUTC": "2026-12-09T20:07:28.261499+00:00",
+  "base": "f43a5753216da626774ee2b2d0b0b00b4d0852c0",
+  "candidateProductRows": [
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "bytes": 192084,
+      "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6308685,
+      "mtimeNS": 1796845437059567958
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "bytes": 86963,
+      "sha256": "7df3dceeed65bb0fef4b70d4072dc9fcc0cdd33e275a0f740fe03d065181ca37",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6308686,
+      "mtimeNS": 1796845437063344062
+    },
+    {
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 106256,
+      "sha256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6308688,
+      "mtimeNS": 1796844388739567471
+    }
+  ],
+  "sixInputRows": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 14136,
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6308674,
+      "mtimeNS": 1796844192273260590
+    },
+    {
+      "path": "PROJECT_AGENT_GUIDANCE.md",
+      "bytes": 21181,
+      "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6308682,
+      "mtimeNS": 1796844192273260590
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "bytes": 192084,
+      "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6308685,
+      "mtimeNS": 1796845437059567958
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "bytes": 86963,
+      "sha256": "7df3dceeed65bb0fef4b70d4072dc9fcc0cdd33e275a0f740fe03d065181ca37",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6308686,
+      "mtimeNS": 1796845437063344062
+    },
+    {
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 106256,
+      "sha256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6308688,
+      "mtimeNS": 1796844388739567471
+    },
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "bytes": 228739,
+      "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6308691,
+      "mtimeNS": 1796844192279261212
+    }
+  ],
+  "priorProtectedMetadata": [
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-media-replay-manual-validation-3be487f3/index",
+      "bytes": 4985546,
+      "sha256": "6fd9e8720610fde7bafada97d06a6a8e6f24381a02f6554216b6fa9d4a69b00a",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-media-replay-manual-validation-3be487f3/HEAD",
+      "bytes": 69,
+      "sha256": "f0e12fb4516cf778a2cfc566611d8856628a595245961fbc6381929bf13c55a5",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-media-replay-manual-validation-3be487f3/info/sparse-checkout",
+      "bytes": 213,
+      "sha256": "b03631062db82b1063efae89b063fa0ca9cd6633992a5ead82d07cc2caea0ddf",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/config",
+      "bytes": 11593,
+      "sha256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+      "mode": 440,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/fix/media-replay-manual-validation-20261209-3be487f3",
+      "bytes": 41,
+      "sha256": "f3fb632477dc657a5bcd2170b07f48f1bebc1decbdd68932b2c0c1f5ac4feab3",
+      "mode": 432,
+      "uid": 0,
+      "nlink": 1
+    }
+  ],
+  "sourceManifest32Verified": true,
+  "old116MethodsAndFiveHelpersPreserved": "Bound by SOURCE-CHECKS01 and independent b69ffefb peer; no test edit after aca08 freeze.",
+  "actualDriversEqualFrozenSources": {
+    "baseline01": "driver-source01/RUN.py",
+    "candidate01": "driver-source01/RUN.py",
+    "remaining02": "remaining-source02/RUN.py"
+  },
+  "nativeAndGitHubCI": "NOT_RUN",
+  "purpose": "Snapshot before intentional own-index/branch changes for the authorized local commit. Common Git config and own sparse patterns remain protected; no Root/WCI mutation."
+}

@@ -1,0 +1,39 @@
+{
+  "authorManifestSHA256": "fcda6d2472c0b893500264a0d62e1d82b422ffcd60c627b1c76ea14e21df738d",
+  "payloads": 32,
+  "payloadBytes": 1355745,
+  "allHashesModesExact": true,
+  "copies": [
+    {
+      "path": "readset/AuthorCohort/SOURCE-MANIFEST01.json",
+      "originPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/SOURCE-MANIFEST01.json",
+      "bytes": 6558,
+      "sha256": "fcda6d2472c0b893500264a0d62e1d82b422ffcd60c627b1c76ea14e21df738d",
+      "mode": 420
+    },
+    {
+      "path": "readset/AuthorCohort/SOURCE-READBACK01.json",
+      "originPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/SOURCE-READBACK01.json",
+      "bytes": 465,
+      "sha256": "19281430bb4fad006042c508dd91a652386a7adc80400f5e4061bd51c678dbf5",
+      "mode": 420
+    },
+    {
+      "path": "readset/AuthorCohort/SOURCE-CONTRACT.json",
+      "originPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/SOURCE-CONTRACT.json",
+      "bytes": 2940,
+      "sha256": "c16d8a881e7f4c3d68c283fe6b04f7c3f11cfcfefb53906f78962c018063ebcc",
+      "mode": 420
+    },
+    {
+      "path": "readset/AuthorCohort/readset/Scripts/CI/generate_performance_report.py",
+      "originPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/readset/Scripts/CI/generate_performance_report.py",
+      "bytes": 22940,
+      "sha256": "26d4fadecb5afee8e86c8fbaf1c7581639001433f6b48e9d29fab24b16bde598",
+      "mode": 420
+    }
+  ],
+  "performanceConsumerFixedGitExact": true,
+  "candidateOrTestExecution": false,
+  "authorLaterActualsOutsideSourceManifest": true
+}

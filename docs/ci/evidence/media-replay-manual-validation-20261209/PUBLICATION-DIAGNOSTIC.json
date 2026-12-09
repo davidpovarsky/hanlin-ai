@@ -1,0 +1,12 @@
+{
+  "atUTC": "2026-12-09T20:07:28.265014+00:00",
+  "scope": "PUBLICATION_ORCHESTRATION_DIAGNOSTIC_ONLY",
+  "failedTool": "functions.exec JavaScript parse before remote tool call",
+  "exactError": "SyntaxError: Unexpected identifier 'a2ui'",
+  "causeObserved": "Markdown backticks embedded inside a JavaScript template literal ended that literal before the intended remote Python source could be submitted.",
+  "remoteInvocationOccurred": false,
+  "remoteWriteOccurred": false,
+  "sourceTestOrOutcomeChange": false,
+  "correction": "Only outer orchestration quoting was corrected; no source/test/driver or previous evidence was changed.",
+  "rawDiagnosticAvailability": "Exact tool error retained in conversation; no remote failure output exists."
+}

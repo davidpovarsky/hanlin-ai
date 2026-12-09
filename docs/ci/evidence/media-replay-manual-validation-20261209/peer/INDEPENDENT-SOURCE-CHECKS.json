@@ -1,0 +1,179 @@
+{
+  "atUTC": "2026-12-09T19:38:10.108377+00:00",
+  "candidatePatchSHA256": "c4f1ea28e956de237efe852a74eddc1a247758baf12a4f65ab27790cd5c9b1d0",
+  "fixedSourceCommit": "f43a5753216da626774ee2b2d0b0b00b4d0852c0",
+  "origins": [
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "fixedGitEntry": "100644 blob a32d1efe360c225352d1a9a3b9d8acaf5fddda0d\tScripts/CI/affected-validation-map.json",
+      "originalBytes": 191690,
+      "originalSHA256": "617f3019afc98ddf32c8c65f4cfb3d0bdc6d8b8e8fd5e7148e5c14789abb5133",
+      "candidateBytes": 192084,
+      "candidateSHA256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba"
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "fixedGitEntry": "100644 blob f9363862414865316ae83288da3eb53fb64ca6cd\tScripts/CI/plan_affected_validation.py",
+      "originalBytes": 84434,
+      "originalSHA256": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+      "candidateBytes": 86963,
+      "candidateSHA256": "7df3dceeed65bb0fef4b70d4072dc9fcc0cdd33e275a0f740fe03d065181ca37"
+    },
+    {
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "fixedGitEntry": "100644 blob effdcf3518e9284e9600db1d5ed1c08ff7fcb09f\tScripts/CI/Tests/test_affected_validation.py",
+      "originalBytes": 98158,
+      "originalSHA256": "4a726034b9735d7017e4e3af00c2b36c06e29144aae06df52a461b8a5335f55d",
+      "candidateBytes": 106256,
+      "candidateSHA256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1"
+    }
+  ],
+  "allThreeOriginalGitBlobsExact": true,
+  "wholeFileInverseGroups": 14,
+  "reverseGroups": [
+    {
+      "operation": 13,
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "occurrences": 1,
+      "afterSHA256": "c5e61aebfce563d937b284fbe936ceaccad8de26bceb8d2c89e8b39b3896679e",
+      "beforeSHA256": "2203c844fd482a451d305f9adababa792c4b5c1bd495eb1a2f3d2f45193781e2"
+    },
+    {
+      "operation": 12,
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "occurrences": 1,
+      "afterSHA256": "8a41ecb152330c9a09b6df8f64127d19b7230375dfb536aa15ae6be3b071a853",
+      "beforeSHA256": "986423f86cf6a4709910da13a0accf9e18d3d16b8d29efecab27cb3b071649b5"
+    },
+    {
+      "operation": 11,
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "occurrences": 1,
+      "afterSHA256": "bb88748baed0234ea9895e1a3b0d3e92b57c3f609cc73a90244883b7e71f26ef",
+      "beforeSHA256": "81f97dbd7e0533583d2e5d1b54a41362393e5a84c5af7c8186c18291a191f009"
+    },
+    {
+      "operation": 10,
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "occurrences": 1,
+      "afterSHA256": "b0a03fc9822700a46bfd29b848998485b5fd9ba21b77571eb87895e2417f9b57",
+      "beforeSHA256": "70081cc54fc45d08fe3e6791a34dca41f1fea3ee7f5537c9e37e69bcc722dec0"
+    },
+    {
+      "operation": 9,
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "occurrences": 1,
+      "afterSHA256": "af9fefd95731890728387698d8f1597c59b32b1448a629a260114a0ff260eba5",
+      "beforeSHA256": "b99a1eae714c54d5cce9f7dad6c44a0122b0fee52044b3d384a9c3c54bee0f34"
+    },
+    {
+      "operation": 8,
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "occurrences": 1,
+      "afterSHA256": "8491f9ce71731054d39b7b92ef242cac3ed468c5b491dffe31f982d8844be967",
+      "beforeSHA256": "bca5c55af04b22c11b79c0fbd6f7ee0ae656e708835cce470718afdedf666524"
+    },
+    {
+      "operation": 7,
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "occurrences": 1,
+      "afterSHA256": "dba48deb2e45abe5b6d320376e3a38c5bc1793b2ff3230d38ba6812120431d09",
+      "beforeSHA256": "f86298e1315725db358107accfc15888b05f2b2c797b052b4daf3217a82c696d"
+    },
+    {
+      "operation": 6,
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "occurrences": 1,
+      "afterSHA256": "5c715ae64bcb3109c605d90b11d22f495de0b691cf558881ebbe902b763c92ab",
+      "beforeSHA256": "03f4eb548a229335a3c8f14a3f7fedbd2ae4c1c338474158768a5db2e3220aef"
+    },
+    {
+      "operation": 5,
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "occurrences": 1,
+      "afterSHA256": "a1b406347fe9892e272a64e676ecc74fde97d67051526f63521806cb06d82870",
+      "beforeSHA256": "b4817594b5263bc530fd37ffb15337283cda70e8d1a366bffd1b6e4237f55143"
+    },
+    {
+      "operation": 4,
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "occurrences": 1,
+      "afterSHA256": "bf157132ea6fb9e5e21d0119ac01a81d6e990556aa2216acc34d647e1f1b1938",
+      "beforeSHA256": "5ed625970163bcacde7adf644253dffca9289d9a23a607108194fa2381521c68"
+    },
+    {
+      "operation": 3,
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "occurrences": 1,
+      "afterSHA256": "0600bf70ee50269f857f5e140aec6fe15c4ce726ad83b320fbc53749887b6d18",
+      "beforeSHA256": "6ce76faae2c3783396aa3a172230ed11b1d721c885edfa6bc66d5d7d448ecedc"
+    },
+    {
+      "operation": 2,
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "occurrences": 1,
+      "afterSHA256": "74e6adfeac09099c7925365555850ff550407da5c759163e58a4eb2bd6c684f2",
+      "beforeSHA256": "e08386666b5e03c13c3a8097a2619808b16c6e9c26bb015fca347d27ada1d367"
+    },
+    {
+      "operation": 1,
+      "path": "Scripts/CI/affected-validation-map.json",
+      "occurrences": 1,
+      "afterSHA256": "94ab28f07fe8516236d2e7b3d80fc85f468b86caa1aa73ed8c07a80752c7f6fa",
+      "beforeSHA256": "43829d3d984fd444096ec84c28987c328eef2b0773355786e249146d0f9d640c"
+    },
+    {
+      "operation": 0,
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "occurrences": 1,
+      "afterSHA256": "878d5d0d58565ac87ba5427f5b01d0d1b51f7208be0a5cd9b49da6f4b0a0dcc5",
+      "beforeSHA256": "7af420088d501ac79598417ca5f90a8cbf195b7053c9f82d0860a983684ad9f6"
+    }
+  ],
+  "wholeFileReverseAllThreeExact": true,
+  "authorPatchIndependentlyReconstructed": true,
+  "originalTests": 116,
+  "originalFunctionsAndMethodsPreserved": 121,
+  "newMethods": [
+    "AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job",
+    "AffectedValidationPlannerTests.test_media_replay_manual_report_combines_only_changed_dedicated_files",
+    "AffectedValidationPlannerTests.test_media_replay_manual_report_preserves_automatic_execution_outputs",
+    "AffectedValidationPlannerTests.test_media_replay_manual_requirement_preserves_mixed_app_routing",
+    "AffectedValidationPlannerTests.test_media_replay_manual_requirement_remains_not_run_under_full_validation",
+    "AffectedValidationPlannerTests.test_media_replay_manual_requirement_survives_exact_app_selection",
+    "AffectedValidationPlannerTests.test_media_replay_manual_rule_does_not_claim_shared_dependency_coverage",
+    "AffectedValidationPlannerTests.test_media_replay_manual_rule_keeps_prose_evidence_and_unlisted_siblings_no_impact",
+    "AffectedValidationPlannerTests.test_media_replay_manual_rule_preserves_unmapped_path_failure"
+  ],
+  "newAuthoredScenarios": 14,
+  "plannerChangedFunctions": [
+    "ValidationPlan.__init__",
+    "ValidationPlan.get_required_build_type",
+    "ValidationPlan.render_markdown_summary",
+    "ValidationPlan.to_dict",
+    "plan_affected_validation"
+  ],
+  "unchangedPlannerFunctions": 19,
+  "allOtherPlannerFunctionsTextAndASTExact": true,
+  "mapping": {
+    "oldFieldsExact": true,
+    "components": 118,
+    "validationGroups": 25,
+    "noImpactPatterns": 1246,
+    "newManualField": {
+      "a2ui_media_replay_ui": {
+        "job": "a2ui-media-replay-ui",
+        "target_validation_group": "a2ui_media_replay_ui",
+        "paths": [
+          "docs/a2ui/MediaReplayUI/App.swift",
+          "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+          "docs/a2ui/prepare_media_replay_ui.py",
+          "docs/a2ui/run_media_replay_ui.sh"
+        ]
+      }
+    }
+  },
+  "workflowSHA256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+  "candidateImportedOrExecuted": false,
+  "testOrPlannerInvocations": 0
+}

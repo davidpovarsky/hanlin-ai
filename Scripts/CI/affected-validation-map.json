@@ -1,6 +1,18 @@
 {
   "version": 1,
   "description": "Declarative component and validation mapping for affected-test CI routing",
+  "manual_validation_requirements": {
+    "a2ui_media_replay_ui": {
+      "job": "a2ui-media-replay-ui",
+      "target_validation_group": "a2ui_media_replay_ui",
+      "paths": [
+        "docs/a2ui/MediaReplayUI/App.swift",
+        "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+        "docs/a2ui/prepare_media_replay_ui.py",
+        "docs/a2ui/run_media_replay_ui.sh"
+      ]
+    }
+  },
   "no_impact_patterns": [
     "Evidence/PortableCI-Current3da0-20261208/ACCEPTANCE.json",
     "Evidence/PortableCI-Current3da0-20261208/CONTENTS.json",

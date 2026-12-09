@@ -1,0 +1,144 @@
+{
+  "schema": "INDEPENDENT_SOURCE_PEER_MANIFEST_1",
+  "atUTC": "2026-12-09T19:43:11.641768+00:00",
+  "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-media-replay-manual-validation-source01",
+  "reviewSHA256": "b69ffefbf1101d059d78beae970950e2e7992bea56a3bcee1f4a32c4e8c08841",
+  "payloadCount": 22,
+  "payloadBytes": 1088970,
+  "files": [
+    {
+      "path": "AUTHOR-COHORT-VERIFICATION.json",
+      "bytes": 1809,
+      "sha256": "63e4ba66ab1b51f4c7f9df7afb62c8cd1f178d835f090869680fe09d75beab87",
+      "mode": 420
+    },
+    {
+      "path": "Diagnostics/RG-UNAVAILABLE-RAW.json",
+      "bytes": 3089,
+      "sha256": "620e9dfa4518f87a78a39c9df9b3695074a45fb07f0b542b964d289bf1f5767e",
+      "mode": 420
+    },
+    {
+      "path": "INDEPENDENT-SOURCE-CHECKS.json",
+      "bytes": 7938,
+      "sha256": "71e03ff96399a878568737b33df2f6bb941313fb7cac2b92e0be7063f621c641",
+      "mode": 420
+    },
+    {
+      "path": "RESOURCE-COMMIT.json",
+      "bytes": 294,
+      "sha256": "718cbfa672647f642914a7699787fdedc84fddb3721ce4323e015a2765394ca5",
+      "mode": 420
+    },
+    {
+      "path": "REVIEW.json",
+      "bytes": 10312,
+      "sha256": "b69ffefbf1101d059d78beae970950e2e7992bea56a3bcee1f4a32c4e8c08841",
+      "mode": 420
+    },
+    {
+      "path": "REVIEWER-DIAGNOSTICS.json",
+      "bytes": 1304,
+      "sha256": "4c96d99f51941ef8da4bc5ea0fd3bd31fdc6da243f48c2d25e4ea849b3a850ab",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-COPY-MAP.json",
+      "bytes": 4260,
+      "sha256": "e0b24eab8c6d51566917fbcecd62d030dfb0d6c41c5dc6c89ed4a85b02db41b4",
+      "mode": 420
+    },
+    {
+      "path": "readset/AuthorCohort/SOURCE-CONTRACT.json",
+      "bytes": 2940,
+      "sha256": "c16d8a881e7f4c3d68c283fe6b04f7c3f11cfcfefb53906f78962c018063ebcc",
+      "mode": 420
+    },
+    {
+      "path": "readset/AuthorCohort/SOURCE-MANIFEST01.json",
+      "bytes": 6558,
+      "sha256": "fcda6d2472c0b893500264a0d62e1d82b422ffcd60c627b1c76ea14e21df738d",
+      "mode": 420
+    },
+    {
+      "path": "readset/AuthorCohort/SOURCE-READBACK01.json",
+      "bytes": 465,
+      "sha256": "19281430bb4fad006042c508dd91a652386a7adc80400f5e4061bd51c678dbf5",
+      "mode": 420
+    },
+    {
+      "path": "readset/AuthorCohort/readset/Scripts/CI/generate_performance_report.py",
+      "bytes": 22940,
+      "sha256": "26d4fadecb5afee8e86c8fbaf1c7581639001433f6b48e9d29fab24b16bde598",
+      "mode": 420
+    },
+    {
+      "path": "readset/CANDIDATE-PRODUCT.patch",
+      "bytes": 15605,
+      "sha256": "c4f1ea28e956de237efe852a74eddc1a247758baf12a4f65ab27790cd5c9b1d0",
+      "mode": 420
+    },
+    {
+      "path": "readset/Candidate/Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 106256,
+      "sha256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+      "mode": 420
+    },
+    {
+      "path": "readset/Candidate/Scripts/CI/affected-validation-map.json",
+      "bytes": 192084,
+      "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+      "mode": 420
+    },
+    {
+      "path": "readset/Candidate/Scripts/CI/plan_affected_validation.py",
+      "bytes": 86963,
+      "sha256": "7df3dceeed65bb0fef4b70d4072dc9fcc0cdd33e275a0f740fe03d065181ca37",
+      "mode": 420
+    },
+    {
+      "path": "readset/Original/Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 98158,
+      "sha256": "4a726034b9735d7017e4e3af00c2b36c06e29144aae06df52a461b8a5335f55d",
+      "mode": 420
+    },
+    {
+      "path": "readset/Original/Scripts/CI/affected-validation-map.json",
+      "bytes": 191690,
+      "sha256": "617f3019afc98ddf32c8c65f4cfb3d0bdc6d8b8e8fd5e7148e5c14789abb5133",
+      "mode": 420
+    },
+    {
+      "path": "readset/Original/Scripts/CI/plan_affected_validation.py",
+      "bytes": 84434,
+      "sha256": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+      "mode": 420
+    },
+    {
+      "path": "readset/REVERSE-OPERATIONS.json",
+      "bytes": 14996,
+      "sha256": "a1d7e9799eb8b05a9733952289d55054b1e318005d542d57a5fadc0b3b5ab8fa",
+      "mode": 420
+    },
+    {
+      "path": "readset/SOURCE-CHECKS01.json",
+      "bytes": 2585,
+      "sha256": "8890fc1b3a45b902c081ae4eeb7a121c5cb6d0fcfaf4984667a6701a155fe357",
+      "mode": 420
+    },
+    {
+      "path": "readset/TEST-PLAN.json",
+      "bytes": 5551,
+      "sha256": "6a297c1916d5f482c9dc4c115957ec1766531d6869cb32ef920d2d0feada3baf",
+      "mode": 420
+    },
+    {
+      "path": "readset/f43/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "bytes": 228739,
+      "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+      "mode": 420
+    }
+  ],
+  "sourceOnly": true,
+  "actualTestsOrPlannerInvocationsByReviewer": 0
+}
