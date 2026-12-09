@@ -1,0 +1,38 @@
+{
+  "cloudUploadAttempted": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/mpdecimal-4.0.1-source.tar.gz",
+  "destinationAfter": {
+    "bytes": 316268,
+    "inode": 42731659,
+    "mtime_ns": 1796775335180032967,
+    "sha256": "96d33abb4bb0070c7be0fed4246cd38416188325f820468214471938545b1ac8"
+  },
+  "destinationPreflight": {
+    "freeBefore": 23279792128,
+    "reservedNewExclusivePath": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/mpdecimal-4.0.1-source.tar.gz"
+  },
+  "expected": {
+    "bytes": 316268,
+    "sha256": "96d33abb4bb0070c7be0fed4246cd38416188325f820468214471938545b1ac8"
+  },
+  "finishedAtUTC": "2026-12-09T00:15:38.513423+00:00",
+  "schema": 1,
+  "source": "/Users/m1/builds/hanlin-linux-mpdecimal-source-ff770f81-r1/mpdecimal-4.0.1.tar.gz",
+  "sourceAfter": {
+    "bytes": 316268,
+    "inode": 134010756,
+    "mtime_ns": 1796774733877833231,
+    "sha256": "96d33abb4bb0070c7be0fed4246cd38416188325f820468214471938545b1ac8"
+  },
+  "sourceBefore": {
+    "bytes": 316268,
+    "inode": 134010756,
+    "mtime_ns": 1796774733877833231,
+    "sha256": "96d33abb4bb0070c7be0fed4246cd38416188325f820468214471938545b1ac8"
+  },
+  "startedAtUTC": "2026-12-09T00:15:27.507241+00:00",
+  "status": "PASS_PRIVATE_REPLICA_HASH_VERIFIED",
+  "transferExit": 0,
+  "transferPID": 3338316
+}

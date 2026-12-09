@@ -1,0 +1,177 @@
+{
+  "atUTC": "2026-12-09T00:12:46.664762+00:00",
+  "baselinePath": "/mnt/development/projects/hanlin-linux-archive-ff770f81/readline-source-transfer-20261208/transfer.py",
+  "baselineSHA256": "fbdb89ddbf6173535bcb30a70511ade3918ded477167af86d38b1edaca188b0d",
+  "cloudUploadAttempted": false,
+  "fixedSerialOrder": [
+    "libidn2",
+    "mpdecimal",
+    "bzip2",
+    "ncurses"
+  ],
+  "newTransferEngine": false,
+  "originalSCP3ControlUnchanged": true,
+  "profiles": [
+    {
+      "bytes": 3464,
+      "exactIdentityOnlyChanges": [
+        {
+          "after": "libidn2-source-transfer-20261209",
+          "before": "readline-source-transfer-20261208"
+        },
+        {
+          "after": "owned original libidn2 source private replica",
+          "before": "owned original readline source private replica"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-libidn2-source-ff770f81-r1/libidn2-2.3.8.tar.gz",
+          "before": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/readline-8.3.tar.gz"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/libidn2-2.3.8-source.tar.gz",
+          "before": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/readline-8.3-source.tar.gz"
+        },
+        {
+          "after": "2234804",
+          "before": "3419642"
+        },
+        {
+          "after": "f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a",
+          "before": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc"
+        }
+      ],
+      "expectedPayload": {
+        "archive": "libidn2-2.3.8.tar.gz",
+        "bytes": 2234804,
+        "destination": "libidn2-2.3.8-source.tar.gz",
+        "name": "libidn2",
+        "sha256": "f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a"
+      },
+      "path": "/mnt/development/projects/hanlin-linux-archive-ff770f81/four-source-replica-preparation-20261209/libidn2-transfer.py",
+      "profile": "libidn2",
+      "sha256": "00d412335bc33deafe195ef4a921db89ec9518f0d1b6e99564b258a6059fc37d",
+      "status": "PREPARED_NOT_EXECUTED"
+    },
+    {
+      "bytes": 3473,
+      "exactIdentityOnlyChanges": [
+        {
+          "after": "mpdecimal-source-transfer-20261209",
+          "before": "readline-source-transfer-20261208"
+        },
+        {
+          "after": "owned original mpdecimal source private replica",
+          "before": "owned original readline source private replica"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-mpdecimal-source-ff770f81-r1/mpdecimal-4.0.1.tar.gz",
+          "before": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/readline-8.3.tar.gz"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/mpdecimal-4.0.1-source.tar.gz",
+          "before": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/readline-8.3-source.tar.gz"
+        },
+        {
+          "after": "316268",
+          "before": "3419642"
+        },
+        {
+          "after": "96d33abb4bb0070c7be0fed4246cd38416188325f820468214471938545b1ac8",
+          "before": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc"
+        }
+      ],
+      "expectedPayload": {
+        "archive": "mpdecimal-4.0.1.tar.gz",
+        "bytes": 316268,
+        "destination": "mpdecimal-4.0.1-source.tar.gz",
+        "name": "mpdecimal",
+        "sha256": "96d33abb4bb0070c7be0fed4246cd38416188325f820468214471938545b1ac8"
+      },
+      "path": "/mnt/development/projects/hanlin-linux-archive-ff770f81/four-source-replica-preparation-20261209/mpdecimal-transfer.py",
+      "profile": "mpdecimal",
+      "sha256": "96b5dacafce25a9960dbbdb17b011d8f069c4cec585fccfc47d434e03acc321d",
+      "status": "PREPARED_NOT_EXECUTED"
+    },
+    {
+      "bytes": 3453,
+      "exactIdentityOnlyChanges": [
+        {
+          "after": "bzip2-source-transfer-20261209",
+          "before": "readline-source-transfer-20261208"
+        },
+        {
+          "after": "owned original bzip2 source private replica",
+          "before": "owned original readline source private replica"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-bzip2-source-ff770f81-r1/bzip2-1.0.8.tar.gz",
+          "before": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/readline-8.3.tar.gz"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/bzip2-1.0.8-source.tar.gz",
+          "before": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/readline-8.3-source.tar.gz"
+        },
+        {
+          "after": "810029",
+          "before": "3419642"
+        },
+        {
+          "after": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+          "before": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc"
+        }
+      ],
+      "expectedPayload": {
+        "archive": "bzip2-1.0.8.tar.gz",
+        "bytes": 810029,
+        "destination": "bzip2-1.0.8-source.tar.gz",
+        "name": "bzip2",
+        "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"
+      },
+      "path": "/mnt/development/projects/hanlin-linux-archive-ff770f81/four-source-replica-preparation-20261209/bzip2-transfer.py",
+      "profile": "bzip2",
+      "sha256": "5f95505bb2614d62288e811b9f27244354d36b3ff8e296553e7a13e597eabf7b",
+      "status": "PREPARED_NOT_EXECUTED"
+    },
+    {
+      "bytes": 3472,
+      "exactIdentityOnlyChanges": [
+        {
+          "after": "ncurses-source-transfer-20261209",
+          "before": "readline-source-transfer-20261208"
+        },
+        {
+          "after": "owned original ncurses source private replica",
+          "before": "owned original readline source private replica"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-ncurses-source-ff770f81-r1/ncurses-6.6-20261114.tgz",
+          "before": "/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1/readline-8.3.tar.gz"
+        },
+        {
+          "after": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/ncurses-6.6-20261114-source.tgz",
+          "before": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/readline-8.3-source.tar.gz"
+        },
+        {
+          "after": "3829146",
+          "before": "3419642"
+        },
+        {
+          "after": "9d093abbd0389149a90c9329a490ee37fc7ff2711ae2271eea6f5aeb51feead0",
+          "before": "fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc"
+        }
+      ],
+      "expectedPayload": {
+        "archive": "ncurses-6.6-20261114.tgz",
+        "bytes": 3829146,
+        "destination": "ncurses-6.6-20261114-source.tgz",
+        "name": "ncurses",
+        "sha256": "9d093abbd0389149a90c9329a490ee37fc7ff2711ae2271eea6f5aeb51feead0"
+      },
+      "path": "/mnt/development/projects/hanlin-linux-archive-ff770f81/four-source-replica-preparation-20261209/ncurses-transfer.py",
+      "profile": "ncurses",
+      "sha256": "f2a641e63e9011190864a94874442aa15f2886e769c7d80ed248692581c0f93f",
+      "status": "PREPARED_NOT_EXECUTED"
+    }
+  ],
+  "stopFirstFailure": true
+}

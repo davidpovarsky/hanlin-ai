@@ -1,0 +1,38 @@
+{
+  "cloudUploadAttempted": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/libidn2-2.3.8-source.tar.gz",
+  "destinationAfter": {
+    "bytes": 2234804,
+    "inode": 42731505,
+    "mtime_ns": 1796775231473450476,
+    "sha256": "f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a"
+  },
+  "destinationPreflight": {
+    "freeBefore": 23279951872,
+    "reservedNewExclusivePath": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/libidn2-2.3.8-source.tar.gz"
+  },
+  "expected": {
+    "bytes": 2234804,
+    "sha256": "f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a"
+  },
+  "finishedAtUTC": "2026-12-09T00:13:54.783269+00:00",
+  "schema": 1,
+  "source": "/Users/m1/builds/hanlin-linux-libidn2-source-ff770f81-r1/libidn2-2.3.8.tar.gz",
+  "sourceAfter": {
+    "bytes": 2234804,
+    "inode": 134008720,
+    "mtime_ns": 1796774644946956822,
+    "sha256": "f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a"
+  },
+  "sourceBefore": {
+    "bytes": 2234804,
+    "inode": 134008720,
+    "mtime_ns": 1796774644946956822,
+    "sha256": "f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a"
+  },
+  "startedAtUTC": "2026-12-09T00:13:43.704608+00:00",
+  "status": "PASS_PRIVATE_REPLICA_HASH_VERIFIED",
+  "transferExit": 0,
+  "transferPID": 3336976
+}
