@@ -1,0 +1,22 @@
+{
+  "schema": "SHARE_LEGACY_WAIT_AUDIT_READBACK_1",
+  "utc": "2026-12-09T16:07:45.779175+00:00",
+  "root": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-legacy-wait-cancellation-audit01",
+  "manifestSHA256": "7d9eb3c5a27fd47099969b928d532bed1911eeb0c02ca20a6b5ab53e69f87775",
+  "payloadCount": 31,
+  "payloadBytes": 990363,
+  "allBytesModesReadBack": true,
+  "sourceCommit": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+  "sourceRows": 12,
+  "reportSHA256": "34ff256cddac7ee822577204991726d8eceff748168e7672b1135a65b4848b3a",
+  "proposalSHA256": "e6ed12df9dbe59081415db31184ad048a93d18e102f27d1afbf4a29c436e0148",
+  "proposedPaths": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift"
+  ],
+  "837_14_44_intersection": 0,
+  "productEdits": 0,
+  "testsRun": 0,
+  "nativeRun": 0,
+  "selfMaxRSSBytes": 17444864
+}

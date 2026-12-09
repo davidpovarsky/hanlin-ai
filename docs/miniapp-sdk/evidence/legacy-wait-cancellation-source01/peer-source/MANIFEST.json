@@ -1,0 +1,89 @@
+{
+  "schema": "INDEPENDENT_LEGACY_WAIT_PEER_MANIFEST_1",
+  "utc": "2026-12-09T16:28:47.033732+00:00",
+  "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01",
+  "sourceManifestSHA256": "2ee990d9b4722ca3b9fe5c5f1e890316e82b23ac1b878f3c95f827d2e08803d5",
+  "files": [
+    {
+      "path": "Diagnostics/AUTHOR-SELECTION-RECONCILIATION.json",
+      "bytes": 631,
+      "sha256": "2fc05dc2279a07b3bf38f194f3433b5fa30cb6822d6f0b6754f1fa101f6ee6d0",
+      "mode": 420
+    },
+    {
+      "path": "Diagnostics/AUTHOR-SELECTION-RECONCILIATION.py",
+      "bytes": 1312,
+      "sha256": "c66934fde66878217bf9967b0416ee36eae3d281dee5c54bb9c006e40bc19fd3",
+      "mode": 420
+    },
+    {
+      "path": "Diagnostics/INITIAL-CHECK-RESULT.json",
+      "bytes": 943,
+      "sha256": "6129b3cf5666d5b32369a321fb2d36670f5a423b691c13fef58e968d066278e6",
+      "mode": 420
+    },
+    {
+      "path": "Diagnostics/INITIAL-CHECK.py",
+      "bytes": 7513,
+      "sha256": "8912a0e9171159620e3e5f64d2ea2681159f593d6f05dd72273ccdbd7481c9a3",
+      "mode": 420
+    },
+    {
+      "path": "Diagnostics/SELECTION-READ.json",
+      "bytes": 1562,
+      "sha256": "fbe8a534cd9edf3f759064fa46cd5e2713ddf3471331222dc6cf58cb412b0dcc",
+      "mode": 420
+    },
+    {
+      "path": "Diagnostics/SELECTION-READ.py",
+      "bytes": 1080,
+      "sha256": "6660b6ee90a23499ed6e541bcc4e6b35cdd85d01add7366b015986f53170b396",
+      "mode": 420
+    },
+    {
+      "path": "INDEPENDENT-CHECK.py",
+      "bytes": 7513,
+      "sha256": "a259c981507d7c765c334cb93a41bd36c644931a8ca25b6cd4f61bcd861b4f12",
+      "mode": 420
+    },
+    {
+      "path": "INDEPENDENT-CHECKS.json",
+      "bytes": 39496,
+      "sha256": "ddef6f35ebb351305c1b7da6075d16574259927864b918d6be3dcae9a1880218",
+      "mode": 420
+    },
+    {
+      "path": "REVIEW.json",
+      "bytes": 18729,
+      "sha256": "939ea235a611d0a3bf8a03d28d5f731ff800935604bf2c434137f09aa0342c9c",
+      "mode": 420
+    },
+    {
+      "path": "Reference/AUTHOR-HANDOFF.json",
+      "bytes": 2318,
+      "sha256": "1a36eb1e03f63a966852325ce1a1d18740a32752e68d88af46eeb8e2eda62306",
+      "mode": 420
+    },
+    {
+      "path": "Reference/AUTHOR-READBACK.json",
+      "bytes": 861,
+      "sha256": "0a0658c8a0d5cd8b355266a4829ba5e275588ed9c6750c0b81b78b9989863748",
+      "mode": 420
+    },
+    {
+      "path": "Reference/FIXTURE-CONTRACT-RANGES.json",
+      "bytes": 6623,
+      "sha256": "18e57d98c7ea874c5dfc8922cb4614070c1fe5c7cd14457b370ca9d55d269a13",
+      "mode": 420
+    },
+    {
+      "path": "Reference/Package.swift",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "mode": 420
+    }
+  ],
+  "payloadCount": 13,
+  "payloadBytes": 99768,
+  "noProductTestNativeExecution": true
+}

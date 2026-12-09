@@ -1,0 +1,56 @@
+{
+  "schema": "LEGACY_WAIT_CANCELLATION_SOURCE_PLAN_1",
+  "base": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+  "branch": "fix/legacy-wait-cancellation-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+  "scope": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift"
+  ],
+  "authority": {
+    "root": "Approved exact two-path source edit after full34ff/e6ed/93b2 read; no commit before Source+Root reviews.",
+    "proposal": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-legacy-wait-cancellation-audit01/PROPOSAL.json",
+    "proposalSHA256": "e6ed12df9dbe59081415db31184ad048a93d18e102f27d1afbf4a29c436e0148",
+    "ownershipMessage": "msg-15aa40225aa0408aa0eba4963e02f5fb"
+  },
+  "change": "The existing Wait intent now classifies stored.cancelled as CancellationError. Real original wait code is in one internal static helper called by perform; perform keeps original UUID/store/result+Snippet responsibilities.",
+  "legacyPreserved": [
+    "Legacy identifier, parameter/init/title/description/localization, openAppWhenRun=true and String result type.",
+    "Invalid UUID and missing-command/receipt errors; default store constructor.",
+    "Delivery expiry or createdAt+86_400; top-of-loop Task.checkCancellation before lookup.",
+    "Success branch stays before expiry checks; never reinterpret cancellationRequested as terminal cancellation or add a post-success cancellation check.",
+    "Original text passthrough/data.base64EncodedString()/nil=>null/jsonValue().canonicalJSONData() conversion.",
+    "Only queued/running check expiresAt>.now and sleep100ms; other terminal-status mapping unchanged.",
+    "No queue mutation/replay/acknowledgement/new cancellation request/latest fallback.",
+    "All eight current test methods and every existing helper remain byte exact."
+  ],
+  "testMethods": 10,
+  "expandedCases": 19,
+  "originalMethods": 8,
+  "originalCases": 15,
+  "addedMethods": 2,
+  "addedCases": 4,
+  "status": {
+    "source": "AUTHORED_FROZEN_PENDING_PEER",
+    "Swift": "NOT_RUN",
+    "tests": "NOT_RUN",
+    "native": "NOT_RUN",
+    "compiler": "NOT_RUN",
+    "producer": "NOT_RUN",
+    "commit": null,
+    "push": false
+  },
+  "budgets": {
+    "diskBytes": 16777216,
+    "ramBytes": 134217728
+  },
+  "modeQualification": "Git100644 and newly frozen proof0644 are distinct from owned worktree physical0664. Source bytes/nlink are bound; no chmod of source/shared files.",
+  "integrationBoundary": "P canonical1551 metadata is fixed9d0, contains both proposed paths, and its old Get-test is cfa49 before e89. Root must report the real current integration delta. Frozen837/14/SDK44 are disjoint; no broader vector qualification follows.",
+  "acceptanceLimits": [
+    "No Apple cancellation UI or system behavior claim",
+    "Historical fixtures use real store and explicit original now arguments, no mock clock or test sleeps",
+    "Exact old test bodies/helpers remain; only two methods appended",
+    "All test counts are authored cases, not passes",
+    "No background Get, queue/executor/codec, public API, catalog, package/pin or native-control change"
+  ]
+}

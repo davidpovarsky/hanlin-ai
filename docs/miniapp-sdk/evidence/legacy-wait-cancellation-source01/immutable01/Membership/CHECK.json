@@ -1,0 +1,70 @@
+{
+  "inputs": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/result-reader-task-cancellation-source01/immutable01/Membership/A2UI-837.json",
+      "bytes": 353575,
+      "sha256": "5ee48eaa35c325a789e1205d887468d282265b7e1bf9632c1b82b20921a2e08b",
+      "keys": [
+        "schemaVersion",
+        "baseCommit",
+        "sourceCutManifestSHA256",
+        "originalExtraction",
+        "files",
+        "counts",
+        "outputsAllowedToChangeOnly",
+        "actualGeneration",
+        "authoringBaseCommit",
+        "integrationSnapshot"
+      ],
+      "listCounts": {
+        "files": 837,
+        "outputsAllowedToChangeOnly": 2
+      },
+      "matches": []
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/result-reader-task-cancellation-source01/immutable01/Membership/A2UI-AUTHORED14.json",
+      "bytes": 4679,
+      "sha256": "818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4",
+      "keys": [
+        "base",
+        "files"
+      ],
+      "listCounts": {
+        "files": 14
+      },
+      "matches": []
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/result-reader-task-cancellation-source01/immutable01/Membership/SDK-CURRENT44.json",
+      "bytes": 15338,
+      "sha256": "e8917a48f7abba35b5e25c5210b64563f14873a8f2c4126a50e6070e9c132bae",
+      "keys": [
+        "schemaVersion",
+        "kind",
+        "sourceCommit",
+        "sourceTree",
+        "baselineSourceCommit",
+        "baselineSourceManifestSHA256",
+        "files",
+        "counts",
+        "sourceTransitionAccepted",
+        "actualSourceManifestPath",
+        "actualSourceManifestSHA256",
+        "actualSourceTransitionReceiptSHA256",
+        "nativeBuildAuthorized"
+      ],
+      "listCounts": {
+        "files": 44
+      },
+      "matches": []
+    }
+  ],
+  "targets": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift"
+  ],
+  "resource": {
+    "selfMaxRSSBytes": 17149952
+  }
+}
