@@ -1,0 +1,32 @@
+{
+  "noBinaryRehash": true,
+  "noDependencyOperation": true,
+  "noImportsOrTests": true,
+  "noNativeOrProcessOrDeviceProbe": true,
+  "noNetwork": true,
+  "noNodeInvocation": true,
+  "noRefQuery": true,
+  "noRootMutation": true,
+  "preparationAuthoringErrors": [
+    {
+      "cause": "Unescaped Markdown backticks in the authoring template",
+      "correction": "Constructed report and Markdown as serialized data before the bounded writer; no source reads or operations repeated.",
+      "errorType": "SyntaxError",
+      "filesCreated": false,
+      "message": "Unexpected identifier 'Tests'",
+      "remoteScriptDispatched": false,
+      "stage": "Functions JavaScript template parsing before any Sentinel call",
+      "testsOrRuntimeExecuted": false
+    }
+  ],
+  "readerErrors": [],
+  "schema": 1,
+  "scope": "Bounded frozen source qualification after Fetch2 result closure",
+  "sourceReads": [
+    "Frozen source manifest and package declaration",
+    "Portable-shell test/module and declared lock rows, not selected",
+    "Closed npm staging metadata, no environment or argv disclosure",
+    "Workspace-I/O test and original Worker/context/modules",
+    "Already closed Fetch source and result review"
+  ]
+}

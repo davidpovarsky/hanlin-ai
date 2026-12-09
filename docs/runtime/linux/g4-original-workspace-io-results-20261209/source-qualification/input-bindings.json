@@ -1,0 +1,129 @@
+{
+  "declaredHostPackage": {
+    "kind": "PARSED_SOURCE_DECLARATION_NOT_RAW_MANIFEST_COPY",
+    "parsed": {
+      "dependencies": {
+        "@npmcli/arborist": "9.9.3",
+        "@types/node": "24.5.2",
+        "@yarnpkg/fslib": "3.1.5",
+        "@yarnpkg/parsers": "3.1.0",
+        "@yarnpkg/shell": "4.1.3",
+        "node-fetch": "3.3.2",
+        "pacote": "21.5.3",
+        "semver": "7.8.5",
+        "ssri": "12.0.0",
+        "typescript": "6.0.3"
+      },
+      "engines": {
+        "node": "24.5.0"
+      },
+      "name": "hanlin-runtime-host",
+      "overrides": {
+        "glob": "14.0.4",
+        "minimatch": "11.0.5"
+      },
+      "private": true,
+      "scripts": {
+        "test": "node --test Tests/*.test.mjs",
+        "test:integration": "node --test Tests/cablate-google-map.integration.mjs && node --test Tests/lifecycle.integration.mjs && node --test Tests/server-everything.integration.mjs && node --test Tests/mcp-server-regression.integration.mjs"
+      },
+      "type": "module",
+      "version": "2.0.0"
+    },
+    "record": {
+      "bytes": 816,
+      "gitID": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+      "gitMode": "100644",
+      "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+      "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "stagedPath": "Host/package.json"
+    }
+  },
+  "declaredLockSHA256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+  "existingClosedFetchInvocationSHA256": "bf6780f06ed84c5ea5fbd8db4bdaf2153bbfcaa863b6b2aa7617fb00aeed2f5f",
+  "existingPackageLockOrRuntimeMutated": false,
+  "guardSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+  "installedLockSHA256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2",
+  "latestSuppliedClosedSourceReconciliation": {
+    "basis": "Root closed reconciliation also bound by actual Fetch outcome; no new ref query.",
+    "bytes": 23383,
+    "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "path": "/Users/m1/builds/hanlin-linux-custody148-owner-drift-reconciliation-ff770f81-3717/reconciliation.json",
+    "revision": "3717cb0f5717e52983e36635a51e740339785aa1",
+    "sha256": "1608354d19d3ee4ef295af3a83c6b255410ff0d97e413080e8d3b01916aee4e0"
+  },
+  "launcherSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+  "nodeBinaryAndInstalledDependencyBodiesRead": false,
+  "nodeSHA256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329",
+  "originalLockedInstall": {
+    "bytes": 5832,
+    "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/receipts/g4-npm-install-r2-operation.json",
+    "sha256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095",
+    "statusFromClosedRecord": "ORIGINAL_NPM_LOCKED_STAGING_PASS"
+  },
+  "originalSourceManifest": {
+    "bytes": 71780,
+    "hostRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "sha256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0"
+  },
+  "retainedFetchResultReview": {
+    "bytes": 12046,
+    "path": "/Users/m1/builds/hanlin-linux-g4-fetch-result-review-ff770f81/public/review.json",
+    "sha256": "ed834cef8eeb53749a22f6fcfde65061ee70e6f120b18c4288daf7d89af34b3f"
+  },
+  "schema": 1,
+  "sourceFiles": [
+    {
+      "bytes": 3020,
+      "gitBlobID": "b28144c0217caca21d66bd3bf0862a037c233fc4",
+      "gitMode": "100644",
+      "materializedRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "retainedSourcePath": "sources/workspace-io.test.mjs.txt",
+      "sha256": "d817d3b2d244013c900dfa2b72287bee4d577a07b4a1cb3aaddd4b681ab9f2a2",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/workspace-io.test.mjs",
+      "stagedPath": "Host/Tests/workspace-io.test.mjs"
+    },
+    {
+      "bytes": 1284,
+      "gitBlobID": "abfc752bdaa1c7576dc98a4a5953ef6006b9df6d",
+      "gitMode": "100644",
+      "materializedRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "retainedSourcePath": "sources/execution-worker.mjs.txt",
+      "sha256": "92e0368e0ab09270c8ab3f0a4c989b570c0f7bebb0d2a41fda35b7efb9e993f1",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-worker.mjs",
+      "stagedPath": "Host/execution-worker.mjs"
+    },
+    {
+      "bytes": 2959,
+      "gitBlobID": "711d6c642f3711cba9dda78b1b2b85b270bd639e",
+      "gitMode": "100644",
+      "materializedRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "retainedSourcePath": "sources/execution-context.mjs.txt",
+      "sha256": "ab9d145b80ffcae8f4e8fccd02e4c8f5db67f15dae57f5cacea49ed84424e4c7",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-context.mjs",
+      "stagedPath": "Host/execution-context.mjs"
+    },
+    {
+      "bytes": 3438,
+      "gitBlobID": "98b3e5fb752aaa6c5598ed766cc50a5b551f17c7",
+      "gitMode": "100644",
+      "materializedRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "retainedSourcePath": "sources/execution-modules.mjs.txt",
+      "sha256": "3a581b4f68a80b39ae013a0e345d973146533551eb1d6166e09cf970357e0252",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-modules.mjs",
+      "stagedPath": "Host/execution-modules.mjs"
+    },
+    {
+      "bytes": 2341,
+      "gitBlobID": "287c3105e93e7fbf05f3d7a1c3d1967340a0ebbc",
+      "gitMode": "100644",
+      "materializedRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "retainedSourcePath": "sources/fetch-compatibility.mjs.txt",
+      "sha256": "e1c2bdbe192a2d9b3f0e0aed7141796d91a730d76ce8746015eef1e4a5fff483",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/fetch-compatibility.mjs",
+      "stagedPath": "Host/fetch-compatibility.mjs"
+    }
+  ]
+}

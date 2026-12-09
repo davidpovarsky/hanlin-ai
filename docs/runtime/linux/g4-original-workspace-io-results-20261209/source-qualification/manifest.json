@@ -1,0 +1,79 @@
+{
+  "actualOperationAuthorized": false,
+  "files": [
+    {
+      "bytes": 3264,
+      "path": "README.md",
+      "sha256": "5f82f14d83bed3ffaa8c4efcd9d7563d09004504dd8fe24ea404c91496cd2157"
+    },
+    {
+      "bytes": 20456,
+      "path": "discovery-inventory.json",
+      "sha256": "7f71b658fd9ede2197d4a2d67d7163a5af5274181178242d97f0a40d2c7d7e5c"
+    },
+    {
+      "bytes": 5844,
+      "path": "input-bindings.json",
+      "sha256": "d88cd98f1776ae5e2aeed2c8226742c8e476cb1d245a9856e8b50890b6d54364"
+    },
+    {
+      "bytes": 5259,
+      "path": "inspected-not-selected/portable-shell.mjs.txt",
+      "sha256": "2059b49ae6e86d45d8533e2a2bd66e2f9604307c73b3784f04c370f8c87b91f3"
+    },
+    {
+      "bytes": 6081,
+      "path": "inspected-not-selected/portable-shell.test.mjs.txt",
+      "sha256": "709ad1b564b1f7a0daa87a35059d25dd8f4bd89db28bdcf4f4436a0706801b8a"
+    },
+    {
+      "bytes": 3018,
+      "path": "inspected-not-selected/prerequisite-disposition.json",
+      "sha256": "5ae26a58be86f301abc503a7700b3bb9d94ab0a31c6aeb7c770d3838ac0d3028"
+    },
+    {
+      "bytes": 1223,
+      "path": "proposed-profile.json",
+      "sha256": "3f90eb2cafdf07b919b7f65d52aa0c39ca324bb203c04b4b0ab09449afd806f4"
+    },
+    {
+      "bytes": 13058,
+      "path": "qualification.json",
+      "sha256": "b35d47dc7b8f1120eda095d175152faa713cdca32420bd314af439db37a553a3"
+    },
+    {
+      "bytes": 1213,
+      "path": "read-history.json",
+      "sha256": "bd742f8a5f2233b2f1b1f8f2a824f25ee2455780a115c729733f9e7aa5557361"
+    },
+    {
+      "bytes": 2959,
+      "path": "sources/execution-context.mjs.txt",
+      "sha256": "ab9d145b80ffcae8f4e8fccd02e4c8f5db67f15dae57f5cacea49ed84424e4c7"
+    },
+    {
+      "bytes": 3438,
+      "path": "sources/execution-modules.mjs.txt",
+      "sha256": "3a581b4f68a80b39ae013a0e345d973146533551eb1d6166e09cf970357e0252"
+    },
+    {
+      "bytes": 1284,
+      "path": "sources/execution-worker.mjs.txt",
+      "sha256": "92e0368e0ab09270c8ab3f0a4c989b570c0f7bebb0d2a41fda35b7efb9e993f1"
+    },
+    {
+      "bytes": 2341,
+      "path": "sources/fetch-compatibility.mjs.txt",
+      "sha256": "e1c2bdbe192a2d9b3f0e0aed7141796d91a730d76ce8746015eef1e4a5fff483"
+    },
+    {
+      "bytes": 3020,
+      "path": "sources/workspace-io.test.mjs.txt",
+      "sha256": "d817d3b2d244013c900dfa2b72287bee4d577a07b4a1cb3aaddd4b681ab9f2a2"
+    }
+  ],
+  "payloadBytes": 72458,
+  "rootSoleDispatcher": true,
+  "schema": 1,
+  "status": "SOURCE_QUALIFICATION_ONLY_NOT_RUN"
+}

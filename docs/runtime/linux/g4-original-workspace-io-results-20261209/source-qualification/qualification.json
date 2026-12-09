@@ -1,0 +1,249 @@
+{
+  "acceptance": {
+    "G4Complete": false,
+    "SwiftBrokerAccepted": false,
+    "bothAppsAccepted": false,
+    "embeddedNodeMobileAccepted": false,
+    "exactNode2450Accepted": false,
+    "performanceOrRoutingAccepted": false,
+    "physicalMatrixRowsExecuted": false,
+    "runtimePassed": false,
+    "securityOrG0Approved": false
+  },
+  "behavior": [
+    {
+      "assertions": [
+        "Creates a unique temporary workspace with benign Hebrew text and a generated ESM entry.",
+        "Starts the original execution-worker.mjs with workspace, entryPoint, moduleKind=esm and maximumOutputBytes=4096.",
+        "Requires type=completed and exact equal text from default fs.readFileSync, named readFileSync and named fs/promises readFile imports."
+      ],
+      "cleanup": "Original finally awaits worker?.terminate() then removes its temporary workspace.",
+      "name": "named fs and fs/promises imports use the execution workspace"
+    },
+    {
+      "assertions": [
+        "Creates a separate temporary workspace and benign source file.",
+        "The original Worker exercises named copyFileSync/renameSync and fs/promises copyFile/rename with relative source and destination paths.",
+        "Requires both resulting file bodies, realpathSync.native output and promisified exists result to match the known workspace."
+      ],
+      "cleanup": "Original t.after hooks register temporary-workspace removal and Worker termination; their source order is unchanged.",
+      "name": "relative copy and rename destinations plus native realpath stay in the execution workspace"
+    }
+  ],
+  "blockingFindingsForSelectedScope": [],
+  "directImportChain": {
+    "context": [
+      "execution-modules.mjs",
+      "Node built-ins"
+    ],
+    "fetchModuleAvailability": "Exact already-closed Fetch module and original locked dependencies. The selected fixture makes no Fetch calls or network connection.",
+    "modules": [
+      "Node built-in fs/path/module/url"
+    ],
+    "selectedPathBranches": "Generated entry imports only fs, fs/promises and util; no hanlin:runtime or package-generation fallback is requested.",
+    "test": [
+      "Node built-in test/assert/fs/path/os/crypto/worker_threads"
+    ],
+    "worker": [
+      "fetch-compatibility.mjs",
+      "execution-context.mjs",
+      "Node built-ins"
+    ]
+  },
+  "disposition": "ONE_ORDINARY_ORIGINAL_WORKSPACE_IO_GROUP_SOURCE_QUALIFIED_FOR_ROOT_REVIEW",
+  "evidenceLimits": [
+    "Source qualification is not execution; new tests and cleanup remain NOT_RUN.",
+    "Future TAP pass would support the exact assertions, not a filesystem/syscall trace or security sandbox claim.",
+    "Original temporary files are removed during normal cleanup; no separate post-run contents are promised.",
+    "Worker threads are not distinct OS child PIDs; no future sampled process count is assumed.",
+    "Freshness is limited to supplied closed 3717 reconciliation; no new reference observation occurred."
+  ],
+  "finiteOriginalRunDesign": {
+    "callerCancellationSeconds": 200,
+    "commandSeconds": 180,
+    "existingInvocationBaselineSHA256": "bf6780f06ed84c5ea5fbd8db4bdaf2153bbfcaa863b6b2aa7617fb00aeed2f5f",
+    "guardSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "launcherSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "maximumOwnedAllocatedBytes": 2147483648,
+    "maximumOwnedGroupRSSBytes": 4294967296,
+    "maximumRawLogBytes": 33554432,
+    "minimumRuntimeHostFreeDiskBytes": 6442450944,
+    "minimumRuntimeMemoryPressureFreePercent": 20,
+    "nice": 19,
+    "noIdleOrJobCountGate": true,
+    "observerJoinLimit": "No hard 16-second filesystem or observer-completion guarantee.",
+    "originalInitialFreeDiskBytes": 8589934592,
+    "originalInitialMemoryPressureFreePercent": 40,
+    "originalTestSpecificDeadline": null,
+    "outerSeconds": 240,
+    "sourceAndLockBeforeAfterGuardUnchanged": true,
+    "testConcurrency": 1
+  },
+  "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "ioScope": {
+    "networkOperationNeededBySelectedSource": false,
+    "securityBoundaryClaim": false,
+    "sharedStagingReadOnly": true,
+    "symlinkOrAbsolutePathConfinementProved": false,
+    "temporaryRoot": "Original os.tmpdir(), expected to use the proposed invocation's owned TMPDIR when root authorizes execution.",
+    "workingDirectory": "Original context overrides per-Worker process.cwd and wraps relative fs arguments; it does not invoke process-wide C chdir.",
+    "writes": "Only original fixture-generated data and main.mjs inside fresh mkdtemp roots."
+  },
+  "latestSuppliedClosedHostRevision": "3717cb0f5717e52983e36635a51e740339785aa1",
+  "materializedHostRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+  "newCoverage": "Exact named ESM builtin synchronization and source/destination handling for relative file pairs in the original Worker. Prior tests may have used file I/O; this original file and two named regressions were not selected.",
+  "nextRootDecision": {
+    "actualInvocationPrepared": false,
+    "automaticRetry": false,
+    "firstFailureTerminal": true,
+    "freshCapacityAndInputOwnershipCheckRequired": true,
+    "minimalOriginalAdaptation": "Reuse closed Fetch invocation control flow and five helpers, changing only operation identity/fresh path/stem and source profile. Keep guard/run_poc; no MCP evidence hook or preload.",
+    "newSourceOrEngineFallback": false,
+    "separateConcreteInvocationAndAuthorizationRequired": true
+  },
+  "ordinaryScope": "Normal local file I/O and Worker completion with benign text; no vulnerability/exploit reproducer, external service, device or OS command adapter.",
+  "packageScriptBasis": {
+    "declaredOriginalTestScript": "node --test Tests/*.test.mjs",
+    "scope": "Select the unchanged workspace-io file from the original Tests/*.test.mjs script set using the existing guarded Node test invocation; no new fixture or harness."
+  },
+  "preparation": {
+    "NodeInvocations": 0,
+    "alternativeInspectedNotSelected": "Portable-shell custom Yarn export prerequisite not established from saved install result; no patching route proposed.",
+    "binaryRehashes": 0,
+    "dependencyOperations": 0,
+    "helperImports": 0,
+    "nativeOrProcessOrDeviceProbes": 0,
+    "newNetworkQueries": 0,
+    "rootMutation": false,
+    "sourceReadsOnly": true,
+    "testInventoryCount": 43,
+    "tests": 0
+  },
+  "prerequisites": {
+    "actualFutureInputBindingStillRequired": true,
+    "actualResourceCapacityNotProbed": true,
+    "existingDependenciesOnly": true,
+    "installedLockSHA256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2",
+    "lockedInstallOperationSHA256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095",
+    "newDependencyDownloadOrPatch": false,
+    "nodeRegisterHooks": "Original Node 24.22.1 and already-used Worker lineage; new I/O assertions remain unexecuted.",
+    "sourceFileCount": 162,
+    "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0"
+  },
+  "previousCoverage": {
+    "basis": "Saved prior-15 qualification plus closed Fetch review with two new passes; root owns canonical intake.",
+    "closedDesktopCases": 17,
+    "fetchResultReviewSHA256": "ed834cef8eeb53749a22f6fcfde65061ee70e6f120b18c4288daf7d89af34b3f",
+    "priorGroupsReplayed": false,
+    "priorSelectedTestPaths": [
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/mcp-cancellation-ordering.test.mjs",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/typescript-jobs.test.mjs",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/cli-entry-resolution.test.mjs",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/mcp-event-stream-lifetime.test.mjs",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/fetch-compatibility.test.mjs"
+    ],
+    "scopeLimit": "No claim that underlying modules never ran; only these named original assertions were not selected.",
+    "thisFilePreviouslySelected": false
+  },
+  "rootCheckpointBasis": {
+    "currentRootHEADQueried": false,
+    "lastClosedExecutedRoot": "8a1b6d61a2cba0393b91bfa096ac7fe7fdc99bfb"
+  },
+  "schema": 1,
+  "selectedGroup": {
+    "actualWorkDirectoryCreatedOrProbed": false,
+    "bytes": 3020,
+    "command": [
+      "/usr/bin/nice",
+      "-n",
+      "19",
+      "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+      "--test",
+      "--test-concurrency=1",
+      "--test-reporter=tap",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/workspace-io.test.mjs"
+    ],
+    "expectedPass": 2,
+    "expectedTopLevelTests": 2,
+    "file": "Tests/workspace-io.test.mjs",
+    "gitBlobID": "b28144c0217caca21d66bd3bf0862a037c233fc4",
+    "names": [
+      "named fs and fs/promises imports use the execution workspace",
+      "relative copy and rename destinations plus native realpath stay in the execution workspace"
+    ],
+    "pattern": null,
+    "proposedStem": "g4-node-workspace-io",
+    "proposedWorkDirectory": "/Users/m1/builds/hanlin-linux-g4-node-workspace-io-ff770f81-r1",
+    "sha256": "d817d3b2d244013c900dfa2b72287bee4d577a07b4a1cb3aaddd4b681ab9f2a2"
+  },
+  "sourceFiles": [
+    {
+      "bytes": 3020,
+      "gitBlobID": "b28144c0217caca21d66bd3bf0862a037c233fc4",
+      "gitMode": "100644",
+      "materializedRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "retainedSourcePath": "sources/workspace-io.test.mjs.txt",
+      "sha256": "d817d3b2d244013c900dfa2b72287bee4d577a07b4a1cb3aaddd4b681ab9f2a2",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/workspace-io.test.mjs",
+      "stagedPath": "Host/Tests/workspace-io.test.mjs"
+    },
+    {
+      "bytes": 1284,
+      "gitBlobID": "abfc752bdaa1c7576dc98a4a5953ef6006b9df6d",
+      "gitMode": "100644",
+      "materializedRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "retainedSourcePath": "sources/execution-worker.mjs.txt",
+      "sha256": "92e0368e0ab09270c8ab3f0a4c989b570c0f7bebb0d2a41fda35b7efb9e993f1",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-worker.mjs",
+      "stagedPath": "Host/execution-worker.mjs"
+    },
+    {
+      "bytes": 2959,
+      "gitBlobID": "711d6c642f3711cba9dda78b1b2b85b270bd639e",
+      "gitMode": "100644",
+      "materializedRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "retainedSourcePath": "sources/execution-context.mjs.txt",
+      "sha256": "ab9d145b80ffcae8f4e8fccd02e4c8f5db67f15dae57f5cacea49ed84424e4c7",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-context.mjs",
+      "stagedPath": "Host/execution-context.mjs"
+    },
+    {
+      "bytes": 3438,
+      "gitBlobID": "98b3e5fb752aaa6c5598ed766cc50a5b551f17c7",
+      "gitMode": "100644",
+      "materializedRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "retainedSourcePath": "sources/execution-modules.mjs.txt",
+      "sha256": "3a581b4f68a80b39ae013a0e345d973146533551eb1d6166e09cf970357e0252",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/execution-modules.mjs",
+      "stagedPath": "Host/execution-modules.mjs"
+    },
+    {
+      "bytes": 2341,
+      "gitBlobID": "287c3105e93e7fbf05f3d7a1c3d1967340a0ebbc",
+      "gitMode": "100644",
+      "materializedRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "retainedSourcePath": "sources/fetch-compatibility.mjs.txt",
+      "sha256": "e1c2bdbe192a2d9b3f0e0aed7141796d91a730d76ce8746015eef1e4a5fff483",
+      "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/fetch-compatibility.mjs",
+      "stagedPath": "Host/fetch-compatibility.mjs"
+    }
+  ],
+  "status": "NOT_RUN_SOURCE_ONLY",
+  "toolchain": {
+    "actualAvailableDesktopVersionFromClosedRecords": "24.22.1",
+    "exactDeclaredVersionAcceptance": false,
+    "manifestDeclaredVersion": "24.5.0",
+    "newToolchainProposed": false,
+    "nodePath": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+    "nodeSHA256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329"
+  },
+  "workerLifecycle": {
+    "kind": "Two original Worker threads, one per test; no fixture child_process invocation.",
+    "missingMessageOrFailure": "No new per-test timeout. A stalled original promise remains bounded by the unchanged 180-second command guard, 200-second caller and 240-second outer; first failure retained.",
+    "normalCompletion": "Worker posts completed after awaiting the ESM default export; the fixture asserts that result and executes original termination/removal hooks.",
+    "standaloneWorkerExitReceiptPromised": false,
+    "testRunner": "Original Node runner may create its usual test-file child process; the existing owned-process guard remains."
+  }
+}
