@@ -2640,6 +2640,7 @@ struct ChatView: View {
         if nativeInteraction != nil { isRetry = false; isObserving = false; retryMessagesOverride = nil }
 
         let capabilityAttachments: [HanlinCapabilityAttachment]
+        let capabilityCatalog: [HanlinComposerCapabilityDescriptor]
         let capabilityData: Data?
         let quoteData: Data?
         do {
@@ -2654,7 +2655,8 @@ struct ChatView: View {
             } else {
                 capabilityAttachments = composerDraft.capabilitySnapshot
             }
-            try HanlinComposerCapabilities.validate(capabilityAttachments)
+            capabilityCatalog = try HanlinComposerCapabilities.catalog(in: context)
+            try HanlinComposerCapabilities.validate(capabilityAttachments, catalog: capabilityCatalog)
             if !capabilityAttachments.isEmpty && !requestCapabilities.tools {
                 throw HanlinComposerCapabilityError.toolsUnsupported
             }
@@ -2823,7 +2825,8 @@ struct ChatView: View {
                     chatID: originalConversationID,
                     temporary: originalTemporary
                 )
-                let assistantToolScope = try HanlinComposerCapabilities.scope(originalToolScope, attachments: capabilityAttachments)
+                let assistantToolScope = try HanlinComposerCapabilities.scope(originalToolScope,
+                    attachments: capabilityAttachments, catalog: capabilityCatalog)
                 guard activeAgentCoordinator === agentCoordinator, !Task.isCancelled else { return }
                 #if HANLIN_A2UI_POC
                 if let originalAction, a2uiPresentation?.isCurrent(originalAction) != true {

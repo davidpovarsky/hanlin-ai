@@ -4111,7 +4111,11 @@ class APIManager: HanlinCredentialResolver, HanlinMemoryStore {
         if !assistantToolScope.capabilityAttachments.isEmpty && !ifToolUse {
             throw HanlinComposerCapabilityError.toolsUnsupported
         }
-        try HanlinComposerCapabilities.validate(assistantToolScope.capabilityAttachments)
+        let capabilityCatalog = try HanlinComposerCapabilities.catalog(in: context)
+        try HanlinComposerCapabilities.validate(assistantToolScope.capabilityAttachments, catalog: capabilityCatalog)
+        if let restriction = assistantToolScope.capabilityRestriction {
+            try HanlinComposerCapabilities.validate(restriction, catalog: capabilityCatalog)
+        }
         if let agentSDKRequest, agentSDKRequest.uiRunID != runID { throw HanlinHostError.resultMismatch }
         let admission = try await admitRequest(agentSDKRequest, runID: runID)
         let admissionEpoch = admission.epoch, ownerAdmission = admission.owner, lifecycleAdmission = admission.lifecycle

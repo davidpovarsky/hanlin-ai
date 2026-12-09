@@ -490,9 +490,10 @@ public final class HanlinConversationController {
             try access.requireSelectable(model)
             guard let modelName = model.name else { throw HanlinConversationControllerError.unavailableModel }
             let admittedProfile = try model.agentProfileSnapshot()
-            try HanlinComposerCapabilities.validate(request.capabilityAttachments)
+            let capabilityCatalog = HanlinComposerCapabilities.catalog(agentModels: models)
+            try HanlinComposerCapabilities.validate(request.capabilityAttachments, catalog: capabilityCatalog)
             if let restriction = request.capabilityRestriction {
-                try HanlinComposerCapabilities.validate(restriction)
+                try HanlinComposerCapabilities.validate(restriction, catalog: capabilityCatalog)
             }
             if !request.capabilityAttachments.isEmpty && !model.supportsToolUse {
                 throw HanlinComposerCapabilityError.toolsUnsupported
@@ -546,7 +547,8 @@ public final class HanlinConversationController {
                 interaction: request.interaction)
             var originalToolScope = await MCPRuntimeProvider.shared.requestScope(chatID: conversationID, temporary: isTemporary)
             originalToolScope.capabilityRestriction = request.capabilityRestriction
-            let toolScope = try HanlinComposerCapabilities.scope(originalToolScope, attachments: request.capabilityAttachments)
+            let toolScope = try HanlinComposerCapabilities.scope(originalToolScope,
+                attachments: request.capabilityAttachments, catalog: capabilityCatalog)
             try requireCurrent(token)
             state = .streaming
             continuation.yield(.state(.streaming))

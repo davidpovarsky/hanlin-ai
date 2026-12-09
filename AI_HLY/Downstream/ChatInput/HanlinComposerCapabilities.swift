@@ -122,6 +122,12 @@ enum HanlinComposerCapabilities {
         }
     }
 
+    /// Resolve admission from this application's live store, using the same
+    /// original projection as its mounted picker. No host-global authority is added.
+    static func catalog(in context: ModelContext) throws -> [HanlinComposerCapabilityDescriptor] {
+        catalog(agentModels: try context.fetch(FetchDescriptor<AllModels>()))
+    }
+
     #else
     static func catalog() -> [HanlinComposerCapabilityDescriptor] { assistantCatalog() }
     #endif
