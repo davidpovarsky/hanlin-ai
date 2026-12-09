@@ -1,0 +1,52 @@
+{
+  "activation": {
+    "credentialMutation": false,
+    "observedAtUTC": "2026-12-09T00:19:42.711584+00:00",
+    "protectionReadTokenPresent": false,
+    "rawNamesBytes": 444,
+    "rawNamesRemainPrivate": true,
+    "rawNamesSHA256": "54367940662f51c9416a29e7e38b9be452efb345e230dfb1cbc21076c443b890",
+    "renovateTokenPresent": false,
+    "reportedTotal": 14,
+    "repositorySecretNamesReturned": 14,
+    "request": {
+      "endpoint": "repos/davidpovarsky/hanlin-ai/actions/secrets?per_page=100",
+      "exit": 0,
+      "selection": "total_count and secret names only",
+      "startedUTC": "2026-12-09T00:19:42.342627+00:00"
+    },
+    "scope": "Repository secret-name inventory only; no organization/environment/effective-job inference",
+    "secretValuesRead": false
+  },
+  "app160Ref": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+  "archiveBodyRequests": 0,
+  "assets": [
+    {
+      "digest": "sha256:696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "id": 850511066,
+      "name": "LibSwipterm.xcframework.zip",
+      "size": 24422555
+    },
+    {
+      "digest": "sha256:b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+      "id": 850511068,
+      "name": "LibSwiptermKernel.xcframework.zip",
+      "size": 30842714
+    }
+  ],
+  "atUTC": "2026-12-09T00:19:42.712420+00:00",
+  "binaryReleaseID": 473751631,
+  "kitMainRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "latestPublishedAt": "2026-12-08T13:08:39Z",
+  "latestReleaseID": 473751750,
+  "latestTag": "0.2.2026120804",
+  "metadataGETs": 6,
+  "ownPRBase": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+  "ownPRBodySHA256": "be02366efc8b2403b8e2ff715b376735a81a580b8a514e24989ddeada2f45ac0",
+  "ownPRDraft": true,
+  "ownPRHead": "69a8ee5af611303677d73bea6945038cdabc44db",
+  "ownPRState": "open",
+  "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+  "runtimeOrDistributionAcceptance": false,
+  "secretNameGETs": 1
+}
