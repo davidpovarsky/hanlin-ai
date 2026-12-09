@@ -1,0 +1,96 @@
+{
+  "actualAuthorization": false,
+  "allDefinitions": [
+    "Refusal",
+    "require",
+    "utc",
+    "sha",
+    "git_blob",
+    "git",
+    "read_blob",
+    "digest_file",
+    "write_json",
+    "storage_observation",
+    "safe_name",
+    "safe_link",
+    "physical_tar_inventory",
+    "inspect_archive",
+    "authenticate_references",
+    "collect",
+    "main"
+  ],
+  "allNumericConstantsUnchanged": true,
+  "authenticationBytes": 8297,
+  "authenticationSHA256": "c7c53ed0446acfac802fcf3081b280891d7007726ebcf44f6d1f0a33a52816e8",
+  "canonicalRetainedAt": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+  "changes": [
+    {
+      "new": "/mnt/development/projects/hanlin-linux-py3-pip-gcp-path-source-ff770f81",
+      "occurrences": 1,
+      "old": "/Users/m1/builds/hanlin-linux-py3-pip-archive-capacity-source-ff770f81",
+      "role": "repository"
+    },
+    {
+      "new": "docs/runtime/linux/py3-pip-gcp-path-source-20261209",
+      "occurrences": 1,
+      "old": "docs/runtime/linux/py3-pip-archive-capacity-source-20261209",
+      "role": "prefix"
+    },
+    {
+      "new": "/mnt/development/projects/hanlin-linux-py3-pip-archive-ff770f81-gcp-r1",
+      "occurrences": 1,
+      "old": "/Users/m1/builds/hanlin-linux-py3-pip-archive-ff770f81-r3",
+      "role": "output"
+    },
+    {
+      "new": "UNIT7_PY3_PIP_STRICT_REDIRECT_GCP_R1",
+      "occurrences": 1,
+      "old": "UNIT7_PY3_PIP_STRICT_REDIRECT_CAPACITY_SOURCE_R3",
+      "role": "unit"
+    }
+  ],
+  "fullReverseExact": true,
+  "importsByteASTUnchanged": true,
+  "mainPlanReadContractPreserved": true,
+  "mainUnitOnly": true,
+  "networkRequests": 0,
+  "newTargetPathsNotProbed": true,
+  "oldPlanRetainedExactSeparately": true,
+  "oldPolicyHistoricalCapsRemainHistorical": true,
+  "originalSevenReferenceRecordsUnchanged": true,
+  "originalSource": {
+    "bytes": 37792,
+    "commit": "5e926ec4bea8472403915e2302eea936d12171a3",
+    "sha256": "d0a2deb7397e77f93b370369fe97f46d53ba682809da6fa4b05f14af8b6a3245"
+  },
+  "readBlobSHA256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79",
+  "requestParserArchiveNoticeStorageAndCleanupUnchanged": true,
+  "runtimePlanRequiredKeys": [
+    "url",
+    "expectedSHA512",
+    "outputDirectory",
+    "referenceBindingsSHA256",
+    "redirectPolicy"
+  ],
+  "schema": 1,
+  "sourceImports": 0,
+  "tests": 0,
+  "unchangedDefinitions": [
+    "Refusal",
+    "require",
+    "utc",
+    "sha",
+    "git_blob",
+    "git",
+    "read_blob",
+    "digest_file",
+    "write_json",
+    "storage_observation",
+    "safe_name",
+    "safe_link",
+    "physical_tar_inventory",
+    "inspect_archive",
+    "authenticate_references",
+    "collect"
+  ]
+}
