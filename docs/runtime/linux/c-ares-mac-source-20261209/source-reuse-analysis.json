@@ -1,0 +1,154 @@
+{
+  "actualRequests": 0,
+  "all17DefinitionNonStringASTEqualToImmediate": true,
+  "allGlobalCapsStatementsEqual": true,
+  "allNumericLiteralsEqualToImmediate": true,
+  "authenticatorDeltaClass": "Fixed-string equivalence to the immediate Libpsl template; original UNIT7-relative structural specialization preserved and disclosed.",
+  "authenticatorStringSites": 11,
+  "authenticatorStringSubstitutionClasses": 9,
+  "baseline": {
+    "bytes": 30884,
+    "gitBlobID": "d12038fe633b008a9338f36f1866743e4ec43bdd",
+    "sha256": "ad2b56857beb26dc9fe35f0531c021874e18ddcd790d90a1b4b9dd64d4286146"
+  },
+  "changedGlobalIdentityNames": [
+    "REPO",
+    "PREFIX",
+    "OUTPUT",
+    "REF_PREFIX",
+    "URL",
+    "HTTP_PATH",
+    "ARCHIVE_NAME",
+    "ROOT_NAME",
+    "ORIGINAL_VERSION",
+    "APORTS_REVISION",
+    "EXPECTED_SHA512"
+  ],
+  "collectChange": "One correct C-ares success-status literal only.",
+  "correctedHDRBaseline": {
+    "bytes": 31077,
+    "gitBlobID": "850b9926b78bb9860a6103cc5ac5a919d6dee4d3",
+    "sha256": "4f8d9c2816de1b05fa18e27dd423b604c3c1af752971f6f17625f079c14d9f18"
+  },
+  "fullReverseToCorrectedHDRBytesEqual": true,
+  "fullReverseToImmediateBytesEqual": true,
+  "fullReverseToOriginalUNIT7BytesEqual": true,
+  "futureOutputOrOuterProbes": false,
+  "importsASTEqual": true,
+  "mainChanges": "Two exact collector basename sites plus one C-ares receipt unit; no control-flow change.",
+  "newFramework": false,
+  "originalUNIT7Baseline": {
+    "bytes": 30028,
+    "gitBlobID": "3a51c5ba20d37f49a7fb4347628287435721eacd",
+    "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+  },
+  "positiveReferenceAuthentication": "NOT_RUN",
+  "privateExactTransformJournalIdentity": {
+    "bytes": 99260,
+    "gitBlobID": "750bb5df3fb6cbe4d4332ccf6361df066d7f92a8",
+    "sha256": "210464d50c54084a87f235a95d74ffa62b0b935fc67bc79704985f9778cf5b20"
+  },
+  "runtimePlanDirectKeys": [
+    "expectedSHA512",
+    "outputDirectory",
+    "referenceBindingsSHA256",
+    "url"
+  ],
+  "schema": 1,
+  "scope": "SOURCE_ONLY_C_ARES_FIXED_ORIGINAL_TEMPLATE_SUCCESSOR",
+  "successor": {
+    "bytes": 30872,
+    "gitBlobID": "65e7fb0fa396cc8ac0e2d5a18090a5dcbbdc2a11",
+    "sha256": "31ba566a0a8ce8aecf7aaa7f5a83178c22731f9a2accfdeb2164a2455bb0525c"
+  },
+  "targetImportsOrCalls": 0,
+  "transformClasses": 15,
+  "transformSites": 16,
+  "unchangedDefinitionCount": 14,
+  "unchangedDefinitions": [
+    {
+      "bytes": 35,
+      "gitBlobID": "ba689beb35387adddea591ee11ebe2aa63940823",
+      "name": "Refusal",
+      "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+    },
+    {
+      "bytes": 86,
+      "gitBlobID": "d93178127cb81db7c7734fd94d33ce07c0bf4d57",
+      "name": "require",
+      "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+    },
+    {
+      "bytes": 79,
+      "gitBlobID": "d5453f791889396695319bbb3fd3bb9f7e3e0ce5",
+      "name": "utc",
+      "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+    },
+    {
+      "bytes": 59,
+      "gitBlobID": "befe7a63f37a4c105c81835da13f49ad15f81280",
+      "name": "sha",
+      "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+    },
+    {
+      "bytes": 107,
+      "gitBlobID": "f42cb08bf9e4f7c1f56325451c5e65b3f08eb9a6",
+      "name": "git_blob",
+      "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+    },
+    {
+      "bytes": 284,
+      "gitBlobID": "30710afcc0af4a534ded91cbe0a27c5ba3c4c966",
+      "name": "git",
+      "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+    },
+    {
+      "bytes": 480,
+      "gitBlobID": "529a6eaacd8cfa8cba02ba46c3a29699e20b016b",
+      "name": "read_blob",
+      "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+    },
+    {
+      "bytes": 444,
+      "gitBlobID": "eb3748aaee39898a877ce14521c426b1c33f447c",
+      "name": "digest_file",
+      "sha256": "ddcb11c8a16a971379a5ba1adb3eea3755a8f6ce5705c6be71251c90ef3fa866"
+    },
+    {
+      "bytes": 306,
+      "gitBlobID": "92b87f9d7cdf64174b7abedf972dfe6b5c46b479",
+      "name": "write_json",
+      "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+    },
+    {
+      "bytes": 810,
+      "gitBlobID": "f655d16920f01c03b90949302c125054a62fb595",
+      "name": "storage_observation",
+      "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+    },
+    {
+      "bytes": 521,
+      "gitBlobID": "56bdb87a6dbf5e01ea3d2fcf084bc6db17725614",
+      "name": "safe_name",
+      "sha256": "5cb8b780b0d7d82dfa922a1cf062b4a0048338783f16a24dce82df8b7ee2c990"
+    },
+    {
+      "bytes": 457,
+      "gitBlobID": "0e98419eec07e727a2d7b43f7b037317b2953e9c",
+      "name": "safe_link",
+      "sha256": "91d751a45610b93b7d4496aade39f4ec73d232fbce4680fe2ab12620f7c0475a"
+    },
+    {
+      "bytes": 1719,
+      "gitBlobID": "9a9238a55b8c14caed5e1ffb2961b6200e6fed30",
+      "name": "physical_tar_inventory",
+      "sha256": "6236d7c6eb19be22420cc5d1201122fb7b79be508689dae7f9c9c00cef95e11d"
+    },
+    {
+      "bytes": 6061,
+      "gitBlobID": "35479431f66d5232d9696721f1783a751a9d8149",
+      "name": "inspect_archive",
+      "sha256": "b35a093c73ee521a78017b868c45fdf2d5870aa7d64758743f170c08dd0d618d"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+--- closed-libpsl/collect_libpsl_source.py
++++ collect_c_ares_source.py
+@@ -20,20 +20,20 @@
+ import time
+ 
+ 
+-REPO = Path('/Users/m1/builds/hanlin-linux-libpsl-mac-source-ff770f81')
+-PREFIX = 'docs/runtime/linux/libpsl-mac-source-20261209'
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-libpsl-mac-execution-ff770f81-r1')
++REPO = Path('/Users/m1/builds/hanlin-linux-c-ares-mac-source-ff770f81')
++PREFIX = 'docs/runtime/linux/c-ares-mac-source-20261209'
++OUTPUT = Path('/Users/m1/builds/hanlin-linux-c-ares-mac-execution-ff770f81-r1')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+-REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/18-libpsl-main/'
++REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/08-c-ares-main/'
+ LEDGER_PATH = 'docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json'
+-URL = 'https://github.com/rockdaboot/libpsl/releases/download/0.21.5/libpsl-0.21.5.tar.gz'
+-HTTP_PATH = '/rockdaboot/libpsl/releases/download/0.21.5/libpsl-0.21.5.tar.gz'
+-ARCHIVE_NAME = 'libpsl-0.21.5.tar.gz'
+-ROOT_NAME = 'libpsl-0.21.5'
+-ORIGINAL_VERSION = '0.21.5'
+-APORTS_REVISION = '6bd45b53fb316dc01bda59f5feaf1e127eb64f22'
+-EXPECTED_SHA512 = 'c14d575cecc0f1693894dd79565b6b9220084ddfa43b908a1cefe16d147cdd5ec47796eb0c2135e2f829a951abaf39d8a371ab5c1352f57b36e610e25adf91f5'
++URL = 'https://github.com/c-ares/c-ares/releases/download/v1.34.9/c-ares-1.34.9.tar.gz'
++HTTP_PATH = '/c-ares/c-ares/releases/download/v1.34.9/c-ares-1.34.9.tar.gz'
++ARCHIVE_NAME = 'c-ares-1.34.9.tar.gz'
++ROOT_NAME = 'c-ares-1.34.9'
++ORIGINAL_VERSION = '1.34.9'
++APORTS_REVISION = '863067b6a03960f8a8c52f4b8f668f71601ea706'
++EXPECTED_SHA512 = 'f4be5818d14cec48e96cc66d3f7dea3de60e3ae3d990972cf2e055140ad995a3bbf38f2a6ffd5c671f04b5f105f28ef022af721477a2d126be0803355c7c297a'
+ MIB = 1024 * 1024
+ COMPRESSED_CAP = 8 * MIB
+ EXPANDED_CAP = 64 * MIB
+@@ -293,14 +293,14 @@
+         require(row['gitCommit'] == revision, 'fixed reference commit mismatch')
+         docs[row['path']] = read_blob(revision, row['path'], row)
+     ledger = json.loads(docs[LEDGER_PATH])
+-    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'libpsl']
++    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'c-ares']
+     require(len(origin_rows) == 1, 'one fixed original origin required')
+     origin = origin_rows[0]
+     require(origin['aportsCommitDeclared'] == APORTS_REVISION,
+             'frozen original ledger identity mismatch')
+     package_identity = {(row['name'], row['version'], row['architecture']) for row in origin['packages']}
+     require(len(origin['packages']) == 1 and package_identity ==
+-            {('libpsl', '0.21.5-r3', 'aarch64')}, 'closed installed package identity mismatch')
++            {('c-ares', '1.34.9-r0', 'aarch64')}, 'closed installed package identity mismatch')
+     recipe = docs[REF_PREFIX + 'APKBUILD']
+     api_bytes = docs[REF_PREFIX + 'response.body']
+     api = json.loads(api_bytes)
+@@ -309,7 +309,7 @@
+     auth = json.loads(docs[REF_PREFIX + 'authenticated-source.json'])
+     lexical = json.loads(docs[REF_PREFIX + 'lexical-declarations.json'])
+     require(api['ref'] == api['commit_id'] == APORTS_REVISION, 'aports API revision mismatch')
+-    require(api['file_path'] == 'main/libpsl/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')
++    require(api['file_path'] == 'main/c-ares/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')
+     require(base64.b64decode(api['content'], validate=True) == recipe, 'recipe API bytes mismatch')
+     require(api['content_sha256'] == sha(recipe) and api['blob_id'] == git_blob(recipe)
+             and api['size'] == len(recipe), 'recipe API content identity mismatch')
+@@ -319,7 +319,7 @@
+             and response['decodedRecipeSHA256'] == sha(recipe)
+             and response['decodedRecipeBytes'] == len(recipe), 'retained response binding mismatch')
+     require(request['expectedAportsCommit'] == APORTS_REVISION
+-            and request['expectedPath'] == 'main/libpsl/APKBUILD'
++            and request['expectedPath'] == 'main/c-ares/APKBUILD'
+             and request['url'] == response['responseURL'], 'original request binding mismatch')
+     require(auth['ref'] == auth['commit_id'] == APORTS_REVISION
+             and auth['computedGitBlob'] == git_blob(recipe)
+@@ -330,33 +330,33 @@
+     text = recipe.decode('utf-8')
+     declarations = lexical['declarations']
+     require(declarations == origin['rawRecipeDeclarations'], 'retained lexical/ledger parity mismatch')
+-    for name, value in [('pkgname', 'libpsl'), ('pkgver', '0.21.5'), ('pkgrel', '3')]:
++    for name, value in [('pkgname', 'c-ares'), ('pkgver', '1.34.9'), ('pkgrel', '0')]:
+         require(text.splitlines().count(name + '=' + value) == 1 and
+                 [d['literalValueIfUnambiguous'] for d in declarations if d['name'] == name] == [value],
+                 'ambiguous literal package identity declaration')
+-    literal_pkgver = '0.21.5'
++    literal_pkgver = '1.34.9'
+     archive_version = literal_pkgver
+-    require(literal_pkgver == ORIGINAL_VERSION == '0.21.5', 'fixed original version mismatch')
++    require(literal_pkgver == ORIGINAL_VERSION == '1.34.9', 'fixed original version mismatch')
+     # No retained builddir exists. This is a fixed filename-derived fail-closed policy,
+     # not a recipe builddir, observed root, or assertion of the release asset contents.
+     require([d for d in declarations if d['name'] == 'builddir'] == []
+             and not any(line.startswith('builddir=') for line in text.splitlines()),
+             'unexpected retained builddir declaration')
+-    require(ROOT_NAME == 'libpsl-0.21.5' and ARCHIVE_NAME == ROOT_NAME + '.tar.gz',
++    require(ROOT_NAME == 'c-ares-1.34.9' and ARCHIVE_NAME == ROOT_NAME + '.tar.gz',
+             'fixed filename-derived unobserved root policy mismatch')
+     source_rows = [d for d in declarations if d['name'] == 'source']
+     require(len(source_rows) == 1 and source_rows[0]['simpleLexicalCaptureComplete'] is True,
+             'one complete retained initial source declaration required')
+     source_text = source_rows[0]['rawAssignmentOrFirstLine']
+-    require(source_text == 'source="https://github.com/rockdaboot/libpsl/releases/download/$pkgver/libpsl-$pkgver.tar.gz"' and text.count(source_text) == 1,
++    require(source_text == 'source="https://github.com/c-ares/c-ares/releases/download/v$pkgver/c-ares-$pkgver.tar.gz"' and text.count(source_text) == 1,
+             'exact original archive URL/source statement mismatch')
+-    source_url_template = 'https://github.com/rockdaboot/libpsl/releases/download/$pkgver/libpsl-$pkgver.tar.gz'
++    source_url_template = 'https://github.com/c-ares/c-ares/releases/download/v$pkgver/c-ares-$pkgver.tar.gz'
+     require(source_url_template.count('$pkgver') == 2
+             and source_url_template.replace('$pkgver', archive_version) == URL,
+             'fixed literal URL substitution mismatch')
+     local_tokens = [line.strip() for line in source_text.splitlines()[1:-1] if line.strip()]
+     require(local_tokens == [], 'static local-input declaration boundary mismatch')
+-    expected_checksums = {'libpsl-0.21.5.tar.gz': 'c14d575cecc0f1693894dd79565b6b9220084ddfa43b908a1cefe16d147cdd5ec47796eb0c2135e2f829a951abaf39d8a371ab5c1352f57b36e610e25adf91f5'}
++    expected_checksums = {'c-ares-1.34.9.tar.gz': 'f4be5818d14cec48e96cc66d3f7dea3de60e3ae3d990972cf2e055140ad995a3bbf38f2a6ffd5c671f04b5f105f28ef022af721477a2d126be0803355c7c297a'}
+     sum_rows = [d for d in declarations if d['name'] == 'sha512sums']
+     require(len(sum_rows) == 1 and isinstance(sum_rows[0]['literalValueIfUnambiguous'], str)
+             and text.count(sum_rows[0]['rawAssignmentOrFirstLine']) == 1,
+@@ -462,7 +462,7 @@
+     receipt['recipeArchiveSHA512Verified'] = True
+     inspect_archive(archive, receipt)
+     receipt['sourceCustodyQualified'] = True
+-    receipt['status'] = 'ORIGINAL_LIBPSL_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
++    receipt['status'] = 'ORIGINAL_C_ARES_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
+ 
+ 
+ def main():
+@@ -474,7 +474,7 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_LIBPSL_ORIGINAL_RELEASE_ARCHIVE_MAC_R1', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_C_ARES_ORIGINAL_RELEASE_ARCHIVE_MAC_R1', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,
+@@ -494,8 +494,8 @@
+                 'controller HEAD mismatch')
+         require(not git('status', '--porcelain').strip(), 'controller worktree is not clean')
+         script = Path(__file__).resolve()
+-        require(script == REPO / PREFIX / 'collect_libpsl_source.py', 'unexpected controller path')
+-        for name in ('collect_libpsl_source.py', 'plan.json', 'reference-bindings.json'):
++        require(script == REPO / PREFIX / 'collect_c_ares_source.py', 'unexpected controller path')
++        for name in ('collect_c_ares_source.py', 'plan.json', 'reference-bindings.json'):
+             actual = (script.parent / name).read_bytes()
+             committed = git('cat-file', 'blob', args.expected_commit + ':' + PREFIX + '/' + name)
+             require(actual == committed, 'frozen controller input changed: ' + name)
