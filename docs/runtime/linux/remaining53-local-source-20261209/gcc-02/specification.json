@@ -1,0 +1,156 @@
+{
+  "collector_sha256": "3b2fb566eb2ebb550edc660bb00be7d49e46dc32da77b3362e08d932f45640cd",
+  "inputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "eecc77e2a9cf956fd752693ad7f8ff8253a7bb557e00564bb488bbc1deac895e63104cc1182a0bdd700e440763f4a72e29876f560e13e4f5e6de2a1d9438c2f6",
+      "filename": "0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch",
+      "path": "main/gcc/0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "2b09f90d9cb417170060c8ce198bd4aa2e4ef163286c8f24f6e6c5a673ae80f5a883b078b1a5dd5fa71bc1502e08c886687072694da039eb82baa1ea1948ac2c",
+      "filename": "0032-gdc-unconditionally-link-libgphobos-against-libucont.patch",
+      "path": "main/gcc/0032-gdc-unconditionally-link-libgphobos-against-libucont.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0032-gdc-unconditionally-link-libgphobos-against-libucont.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "99c74242b6d79e6a814f1199b9fb0b56c6a43eb93e5d1a79b674cea750bb025363cdd1505d05cd2195a43c918831fa586c427556ee5bc826aa79cd82e7ee1c24",
+      "filename": "0033-druntime-link-against-libucontext-on-all-platforms.patch",
+      "path": "main/gcc/0033-druntime-link-against-libucontext-on-all-platforms.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0033-druntime-link-against-libucontext-on-all-platforms.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "4f8f7876bf8647cda47cbd2b145ff31efe2a7ac21c012c4134174f93482aad1fbab2592c66aacc3b05fccd1a694ff97511b794139db4aac719e243c114373240",
+      "filename": "0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch",
+      "path": "main/gcc/0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "0069da1d8cb9adb9bab081a34fec680a9ebb1236e606a2497e4565e99bef434518a0f06474a9a1fdfa70811ed3da5d35ca95d267268328f2764bf41c50e924de",
+      "filename": "0035-libphobos-do-not-use-LFS64-symbols.patch",
+      "path": "main/gcc/0035-libphobos-do-not-use-LFS64-symbols.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0035-libphobos-do-not-use-LFS64-symbols.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "1cbe85b63ef13bdf2804bfd3173998a6e86752d8ffc09d4cc75a9ba80b98aec5a04efa732bce97a2f50a90c84b92c442ca8f6639841fe7d6618f928ea65916a6",
+      "filename": "0036-libgo-fix-lfs64-use.patch",
+      "path": "main/gcc/0036-libgo-fix-lfs64-use.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0036-libgo-fix-lfs64-use.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "98fcd5b893a1646edab961a5d00246151c47b449f8eca99c51f4026ffdb53f60b5b9f6426437c0a6411342da10db8983e20337a29cd46ed22b70e0478573ea30",
+      "filename": "0037-loongarch-disable-multilib-support.patch",
+      "path": "main/gcc/0037-loongarch-disable-multilib-support.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0037-loongarch-disable-multilib-support.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "1ad48e39dab351b7bb3e17d9b4b8b78e7de7c736e212638c9d6874b1dde0360dcfc85586c39f515fbd2a6d9910fedc4f0c6ad7ff652b10a5c288c47173671ec7",
+      "filename": "0038-static-PIE-ensure-static-reaches-the-linker.patch",
+      "path": "main/gcc/0038-static-PIE-ensure-static-reaches-the-linker.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0038-static-PIE-ensure-static-reaches-the-linker.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "9f4c3fa0d17cfcd72626bdbaf51992ff3018f878d673ab19b9056047ee2630b581e5a5a4d4857444f08ba9bcdb0fc94f90dcda6180816e39690d1652843f0d8a",
+      "filename": "0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch",
+      "path": "main/gcc/0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "d166475e340c91bbb24cf257240aab37129b04f2609e5ce323b530ab83853a4c34c525e0072c15732717f1681db07e6b3b0a4d268720c31f460435ccf4c99b7f",
+      "filename": "0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch",
+      "path": "main/gcc/0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "c717764ef52c0226a23cbf434654cdefa6cbf38ec625648575d9143c5513b16d8914c25015db743033b8a46ac5b2c33ab75e1b67076128d67bb1319e5a83dd85",
+      "filename": "0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch",
+      "path": "main/gcc/0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "5dd452a80c496a587a8826b04a4917045e4028631606e85cabd8e87e0460642d188a2156c4e0cf37a5d88e66ebd08a08393d48a6065045178c69eaba2edd063e",
+      "filename": "0042-libsanitizer-struct_sock_fprog_sz.patch",
+      "path": "main/gcc/0042-libsanitizer-struct_sock_fprog_sz.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0042-libsanitizer-struct_sock_fprog_sz.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "aff3b00b6244b361a5936ca37823cfde3aa6824ab1845a9c5c8b69bbd93d4bffc9b581802d1f365dcf834d042688068551fa27a181bcf85fe3aeea92afd306af",
+      "filename": "0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch",
+      "path": "main/gcc/0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "c3b64b05332bd4dd7fad3fff3cacd4f9de0512943f1548c6f1205fab1a74c83622024f30471805f57d625198cc32f647b32172914528fd5605d0bf61cb0c3ff1",
+      "filename": "0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch",
+      "path": "main/gcc/0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "e91873055550eba051d9297bec5c6acd27abb9ee6ce8911cdd04b5faf37d77b6b2a7607ec588d2863f13f14b48af9398cb4ac42443d8567bfa5037dc6bd50404",
+      "filename": "0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch",
+      "path": "main/gcc/0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+    }
+  ],
+  "limits": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_requests": 15,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "output_root": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-ff770f81-r1",
+  "purpose": "exact-gcc-02-local-input-custody-profile",
+  "schema": 1
+}

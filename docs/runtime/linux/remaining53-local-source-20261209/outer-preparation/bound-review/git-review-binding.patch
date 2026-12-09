@@ -1,0 +1,11 @@
+--- pending-review/git-dispatch.template.py
++++ bound-review/git-dispatch.py
+@@ -6,7 +6,7 @@
+ expectedHead='5773ba9be29a93161c055f54b399319abdff7986'
+ expectedSource='d39aa01271df28504725c6d19060b9996eef611a08fd86d5fb126fc5ea0d0c32'
+ expectedSpec='0860455eb9720c3615e969fc6d54fe3c1cda5bdeca6ee527fd28109e571ab093'
+-expectedReview='PENDING_NEW_ATTRIBUTED_SOURCE_REVIEW_SHA256'
++expectedReview='595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0'
+ out=pathlib.Path('/Users/m1/builds/hanlin-linux-git-local-inputs-ff770f81-r1')
+ outer=pathlib.Path('/Users/m1/builds/hanlin-linux-git-local-inputs-dispatch-ff770f81')
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expectedSource

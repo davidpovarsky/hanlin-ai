@@ -1,0 +1,41 @@
+--- original-unit6-dispatch.py.txt
++++ gcc-02-dispatch.template.py
+@@ -1,14 +1,14 @@
+ import pathlib,subprocess,hashlib,json,datetime,os,signal,time,shutil,sys
+ work=pathlib.Path('/Users/m1/builds/hanlin-linux-ci-controls-ff770f81')
+-source=work/'docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py'
++source=work/'docs/runtime/linux/remaining53-local-source-20261209/gcc-02/collect_support.py'
+ spec=source.parent/'specification.json'
+-review=source.parent/'source-review/closed/musl-unit6-source-review.json'
+-expectedHead='8d0ae363524dfd3f16233b7bad224a4143b963a6'
+-expectedSource='6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb'
+-expectedSpec='44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6'
+-expectedReview='9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e'
+-out=pathlib.Path('/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1')
+-outer=pathlib.Path('/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81')
++review=source.parent/'/Users/m1/builds/hanlin-linux-remaining53-source-review-ff770f81/closed/remaining53-source-review.json'
++expectedHead='5773ba9be29a93161c055f54b399319abdff7986'
++expectedSource='3b2fb566eb2ebb550edc660bb00be7d49e46dc32da77b3362e08d932f45640cd'
++expectedSpec='ecda786254d762ef4ec74a21770ee28666514661cd7264ed89438ca9619b55c2'
++expectedReview='PENDING_NEW_ATTRIBUTED_SOURCE_REVIEW_SHA256'
++out=pathlib.Path('/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-ff770f81-r1')
++outer=pathlib.Path('/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-dispatch-ff770f81')
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expectedSource
+ assert hashlib.sha256(spec.read_bytes()).hexdigest()==expectedSpec
+ assert hashlib.sha256(review.read_bytes()).hexdigest()==expectedReview
+@@ -18,13 +18,13 @@
+ assert not outer.exists()
+ os.umask(0o077)
+ outer.mkdir(mode=0o700);(outer/'tmp').mkdir()
+-(outer/'.storage-pin').write_text('conv-ff770f81be75451e8b0afb40f1d7e7da UNIT6 original musl local-input source custody; root owns archival\n')
++(outer/'.storage-pin').write_text('conv-ff770f81be75451e8b0afb40f1d7e7da Original gcc-02 local-input source custody; root owns archival\n')
+ (outer/'dispatch.py').write_bytes(pathlib.Path(__file__).read_bytes())
+ shutil.copyfile(review,outer/'independent-source-review.json')
+ env={'PATH':'/usr/bin:/bin:/usr/sbin:/sbin','LANG':'C','LC_ALL':'C','PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':'/dev/null','GIT_TERMINAL_PROMPT':'0','TMPDIR':str(outer/'tmp')}
+ argv=['/usr/bin/nice','-n','19','/Applications/Xcode.app/Contents/Developer/usr/bin/python3',str(source),'--execute-authorized-once','--expected-commit',expectedHead,'--expected-spec-sha256',expectedSpec]
+ started=datetime.datetime.now(datetime.timezone.utc).isoformat();t0=time.monotonic()
+-record={'schema':1,'unit':'UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS','startedUTC':started,'argv':argv,'cwd':str(work),'environment':env,'expectedCommit':expectedHead,'collectorSHA256':expectedSource,'specSHA256':expectedSpec,'independentSourceReviewSHA256':expectedReview,'outerProcessDeadlineSeconds':600,'terminationGraceSeconds':10,'killGraceSeconds':5,'retryCount':0,'actions':[]}
++record={'schema':1,'unit':'ORIGINAL_GCC-02_LOCAL_INPUTS_PROFILE','startedUTC':started,'argv':argv,'cwd':str(work),'environment':env,'expectedCommit':expectedHead,'collectorSHA256':expectedSource,'specSHA256':expectedSpec,'independentSourceReviewSHA256':expectedReview,'outerProcessDeadlineSeconds':600,'terminationGraceSeconds':10,'killGraceSeconds':5,'retryCount':0,'actions':[]}
+ (outer/'dispatch-start.json').write_text(json.dumps(record,indent=2,sort_keys=True)+'\n')
+ with (outer/'collector.stdout').open('xb') as stdout,(outer/'collector.stderr').open('xb') as stderr:
+  p=subprocess.Popen(argv,cwd=work,env=env,stdout=stdout,stderr=stderr,start_new_session=True)

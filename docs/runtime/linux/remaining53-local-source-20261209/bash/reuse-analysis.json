@@ -1,0 +1,78 @@
+{
+  "allImportsUnchanged": true,
+  "ancillaryHTTPRequestsInSource": 0,
+  "authenticationTransportPredecodeBoundsAndDeadlinesUnchanged": true,
+  "baseline": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "changeScope": "Fixed identities, whole raw initial-declaration equality, fixed selected-name list, explicit excluded-token rejection, allowlists, counts, paths and labels. validate_spec has a declared structural specialization; run changes string literals only.",
+  "changedDefinitions": [
+    "validate_spec",
+    "run"
+  ],
+  "collectorCalls": 0,
+  "collectorImports": 0,
+  "collectorSHA256": "f33dca96a2f8c06b41bcbded12dd6be5e9d2fdeadf86016826b5afadcba9d062",
+  "definitionsUnchangedInASTAndBytes": [
+    "StopOperation",
+    "DeadlineExceeded",
+    "require",
+    "sha",
+    "now",
+    "encoded",
+    "unique_json",
+    "EvidenceWriter",
+    "save",
+    "url_for",
+    "NoRedirect",
+    "deadline_signal",
+    "cancellation_signal",
+    "arm",
+    "immutable_blob",
+    "authenticate_api",
+    "request_once",
+    "main"
+  ],
+  "entireValidatorLiteralOnlyASTClaimed": false,
+  "networkRequests": 0,
+  "originalGlobalRequestCeiling": 30,
+  "profileRequestCount": 3,
+  "runControlStructureUnchangedExceptStringLiterals": true,
+  "schema": 1,
+  "soleRunRequestOnceCallSite": 1,
+  "testsExecuted": 0,
+  "validatorSpecialization": {
+    "bothExactGCCPkgnameDeclarationsRequired": false,
+    "completeRawDeclarationBytes": 132,
+    "completeRawDeclarationSHA256": "f37b14af89b0f4af91a0633f76326b2637cd141fd96340230677955ae7f69073",
+    "declaredPkgnameStatements": null,
+    "deferredFixedNamesCannotBeRequestedByThisProfile": [],
+    "excludedFixedTokenAndChecksumIdentifiers": [
+      "$pkgname-$_myver-1.tar.gz::https://ftp.gnu.org/gnu/bash/bash-$_myver.tar.gz",
+      "bash-5.3-1.tar.gz",
+      "bash53-001",
+      "bash53-002",
+      "bash53-003",
+      "bash53-004",
+      "bash53-005",
+      "bash53-006",
+      "bash53-007",
+      "bash53-008",
+      "bash53-009"
+    ],
+    "explicitExcludedTokenGuardRequired": true,
+    "fixedAPIOrigin": "main/bash",
+    "fixedLiteralListRequired": true,
+    "noRuntimeParserOrDynamicSourceSelection": true,
+    "selectedFixedNames": [
+      "bashrc",
+      "bash-noinfo.patch",
+      "profile-bashrc.sh"
+    ],
+    "wholeDeclarationEqualityRequired": true
+  }
+}

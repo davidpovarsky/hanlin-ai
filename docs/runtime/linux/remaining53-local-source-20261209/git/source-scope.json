@@ -1,0 +1,143 @@
+{
+  "allOriginalChecksumRows": [
+    {
+      "declaredSHA512": "61b657e0b852f4e0a6a84af77d1e296b60bd6308a75014fc49fc83fda17052143d05bb4bfb521b3aceca7aa32a2f3a98cee6b4852c8dcc7ae481645480671a4c",
+      "filename": "git-2.56.1.tar.xz"
+    },
+    {
+      "declaredSHA512": "89528cdd14c51fd568aa61cf6c5eae08ea0844e59f9af9292da5fc6c268261f4166017d002d494400945e248df6b844e2f9f9cd2d9345d516983f5a110e4c42a",
+      "filename": "git-daemon.initd"
+    },
+    {
+      "declaredSHA512": "fbf1f425206a76e2a8f82342537ed939ff7e623d644c086ca2ced5f69b36734695f9f80ebda1728f75a94d6cd2fcb71bf845b64239368caab418e4d368c141ec",
+      "filename": "git-daemon.confd"
+    }
+  ],
+  "aportsRevision": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+  "archivePayloadOperations": 0,
+  "completeCorrespondingSource": false,
+  "conditionalPkgnameEvaluated": false,
+  "conditionalRecipeScopeEvaluated": false,
+  "countsAreFilenameClassificationsOnly": true,
+  "deferredFixedInputsInOtherProfile": [],
+  "exactPkgnameDeclarations": null,
+  "exactRecipe": {
+    "bytes": 9624,
+    "gitBlobID": "4c92b895f1d5facd4cbc4d87328ce56158ca8234",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/13-git-main/APKBUILD",
+    "sha256": "a15eca3af0e6ae396dbff7e3ba96374f1225d889a3e45c91c3742da5fe07fc02"
+  },
+  "excludedAppendedUpstreamPatches": [],
+  "excludedDeclaredInputs": [
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "61b657e0b852f4e0a6a84af77d1e296b60bd6308a75014fc49fc83fda17052143d05bb4bfb521b3aceca7aa32a2f3a98cee6b4852c8dcc7ae481645480671a4c",
+      "filename": "git-2.56.1.tar.xz",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    }
+  ],
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "GPL-2.0-only",
+      "name": "git",
+      "version": "2.56.1-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "GPL-2.0-only",
+      "name": "git-init-template",
+      "version": "2.56.1-r0"
+    }
+  ],
+  "limits": [
+    "Literal checksum custody is not target-selected build-input or complete corresponding-source proof.",
+    "No source, shell, patch, control flow, build or security behavior is evaluated or executed.",
+    "Received original text headers/notices stay byte-exact; checksum custody is not redistribution approval."
+  ],
+  "literalSelectionProof": {
+    "excludedRawTokens": [
+      "https://www.kernel.org/pub/software/scm/git/git-$pkgver.tar.xz"
+    ],
+    "initialTokens": [
+      "https://www.kernel.org/pub/software/scm/git/git-$pkgver.tar.xz",
+      "git-daemon.initd",
+      "git-daemon.confd"
+    ],
+    "runtimeSelection": "Fixed literal names only, guarded by whole raw-declaration equality; no runtime parser or dynamic source selection.",
+    "selectedFixedNames": [
+      "git-daemon.initd",
+      "git-daemon.confd"
+    ],
+    "selectedTokensInExactOriginalOrder": true
+  },
+  "networkRequests": 0,
+  "noticeInventoryComplete": false,
+  "originPackage": "git",
+  "originalChecksumRowCount": 3,
+  "otherSupportFilenameCount": 2,
+  "patchFilenameCount": 0,
+  "profile": "git",
+  "rawControlFlowHintsNotEvaluated": [
+    {
+      "line": 120,
+      "raw": "if [ -z \"$BOOTSTRAP\" ] && [ -z \"$APORTS_BOOTSTRAP\" ]; then"
+    },
+    {
+      "line": 160,
+      "raw": "\tif [ -z \"$_full_build\" ]; then"
+    },
+    {
+      "line": 177,
+      "raw": "\tif [ -n \"$_full_build\" ]; then"
+    },
+    {
+      "line": 192,
+      "raw": "\tif [ -n \"$_full_build\" ]; then"
+    },
+    {
+      "line": 218,
+      "raw": "\tif [ -n \"$_full_build\" ]; then"
+    },
+    {
+      "line": 244,
+      "raw": "\tfor i in \"$(_perl_config vendorlib)\" \"$(_perl_config vendorarch)\"; do"
+    }
+  ],
+  "rawInitialSourceDeclaration": "source=\"https://www.kernel.org/pub/software/scm/git/git-$pkgver.tar.xz\n\tgit-daemon.initd\n\tgit-daemon.confd\n\t\"",
+  "schema": 1,
+  "selectedLiteralLocalInputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "89528cdd14c51fd568aa61cf6c5eae08ea0844e59f9af9292da5fc6c268261f4166017d002d494400945e248df6b844e2f9f9cd2d9345d516983f5a110e4c42a",
+      "filename": "git-daemon.initd",
+      "path": "main/git/git-daemon.initd",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgit%2Fgit-daemon.initd?ref=f2a107417b574d025cbde2a6631fbc54017d6a85"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "fbf1f425206a76e2a8f82342537ed939ff7e623d644c086ca2ced5f69b36734695f9f80ebda1728f75a94d6cd2fcb71bf845b64239368caab418e4d368c141ec",
+      "filename": "git-daemon.confd",
+      "path": "main/git/git-daemon.confd",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgit%2Fgit-daemon.confd?ref=f2a107417b574d025cbde2a6631fbc54017d6a85"
+    }
+  ],
+  "selectedLocalInputCount": 2,
+  "sourceDeclarationLines": {
+    "end": 115,
+    "start": 112
+  },
+  "sourceExecuted": false,
+  "sourceOrPatchBehaviorAnalyzed": false,
+  "status": "PREPARED_NOT_REQUESTED",
+  "stoppedAWKVulnerabilityReproducerExcluded": true,
+  "testsExecuted": 0
+}

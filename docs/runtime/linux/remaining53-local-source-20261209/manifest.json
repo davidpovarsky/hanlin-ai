@@ -1,0 +1,311 @@
+{
+  "actualRequests": 0,
+  "archivePayloadOperations": 0,
+  "collectorExecuted": false,
+  "files": [
+    {
+      "bytes": 3683,
+      "path": "README.md",
+      "sha256": "50bc91ec3b41edd41567e2eb7abbb429183ffadb1dd346b4f37e36d9897b0a3f"
+    },
+    {
+      "bytes": 30559,
+      "path": "ada/collect_support.py",
+      "sha256": "d9691c7f5acb1d207b1df26d76415d3e91c3aef7ee0f2dfe434797aef207c063"
+    },
+    {
+      "bytes": 11740,
+      "path": "ada/collector-delta.patch",
+      "sha256": "d7da9669715b2a9539212fd65cc8a6101439996e5f99c605c5a8f406babd99af"
+    },
+    {
+      "bytes": 5953,
+      "path": "ada/plan.json",
+      "sha256": "13dab9e7e50fede734b95c0881ab4c6c686d65a935be101b3fc7062a3dd5be79"
+    },
+    {
+      "bytes": 2226,
+      "path": "ada/reference-bindings.json",
+      "sha256": "a257fcc4e80613ddd8b44ad4606a7958aa5467a3822735aeba3719179e2b1a1d"
+    },
+    {
+      "bytes": 2360,
+      "path": "ada/reuse-analysis.json",
+      "sha256": "26fcc5a9cb40872d78aec11e564c4c866da4837bec1557e887400c46b63f23d5"
+    },
+    {
+      "bytes": 4048,
+      "path": "ada/source-scope.json",
+      "sha256": "ab6f6478dc9aed1e5ef8f169dc2e50e9e6bf21d0e77d41f8a057f71cb31a90e7"
+    },
+    {
+      "bytes": 1244,
+      "path": "ada/specification.json",
+      "sha256": "84995713ed8e9d64fceb8305eb6f04a0254efe42de782d4c199f4b5b6306b1fd"
+    },
+    {
+      "bytes": 1889,
+      "path": "authoring-history-reference.json",
+      "sha256": "fd9c2c4c5867295b53aab4b9a7b3b1cce66e12f49a547472f14d82378837e3b4"
+    },
+    {
+      "bytes": 30908,
+      "path": "bash/collect_support.py",
+      "sha256": "f33dca96a2f8c06b41bcbded12dd6be5e9d2fdeadf86016826b5afadcba9d062"
+    },
+    {
+      "bytes": 12092,
+      "path": "bash/collector-delta.patch",
+      "sha256": "889f8c3f5c220fd340f75e3b10f98744dae3a10c0bc77cdfc43d618705dbd745"
+    },
+    {
+      "bytes": 10651,
+      "path": "bash/plan.json",
+      "sha256": "d54e9d24a65aa4702402f4444fcf78ca9e3010319e8a9068a040a02f78e30f9c"
+    },
+    {
+      "bytes": 2230,
+      "path": "bash/reference-bindings.json",
+      "sha256": "59a5872609cd0cdde542dce7c5edecf85dc340355189d359e4055afd359556bb"
+    },
+    {
+      "bytes": 2581,
+      "path": "bash/reuse-analysis.json",
+      "sha256": "274c0f53af943d527ff5dd4d00820cb47643bd1fb1308d002e42d05f017cb270"
+    },
+    {
+      "bytes": 13369,
+      "path": "bash/source-scope.json",
+      "sha256": "c04e3211a7be3f68a9c3c80cb2ad59795c2386a61e2aec94b1b2c1a91296c444"
+    },
+    {
+      "bytes": 2240,
+      "path": "bash/specification.json",
+      "sha256": "7bd3caa7da35c377a783e7f20c6e1754f1bbdda4043fbdfa16d874d25785555a"
+    },
+    {
+      "bytes": 16623,
+      "path": "batch-plan.json",
+      "sha256": "9223ff51fbf60bd3121f24fb5a420ef708413e19da4d678d746f6e8b8f3e6553"
+    },
+    {
+      "bytes": 632,
+      "path": "classification-reference.json",
+      "sha256": "782cba84cad8a1d35cdf4415eb6364e7292d26214639a00fa470528a6f3ef97b"
+    },
+    {
+      "bytes": 44265,
+      "path": "cumulative-custody-binding.json",
+      "sha256": "de263138a61f3d704d4cbf2d810936a3967ca3b97121a3c3e3298b4b6508024a"
+    },
+    {
+      "bytes": 39140,
+      "path": "gcc-01/collect_support.py",
+      "sha256": "8140c36dd6da5d21ea57b6019701887c07a896f66643da5524d875187843d688"
+    },
+    {
+      "bytes": 20358,
+      "path": "gcc-01/collector-delta.patch",
+      "sha256": "8d7344079e97214614ab78935742641d27163cde881fc6e28642974579a4b557"
+    },
+    {
+      "bytes": 29761,
+      "path": "gcc-01/plan.json",
+      "sha256": "1c52b9b9b2e1036f73735f626240f94ce3f4ae782ae25c99377bc88b2dac9b9d"
+    },
+    {
+      "bytes": 2228,
+      "path": "gcc-01/reference-bindings.json",
+      "sha256": "98de30f8f2cf66e2316f85e44d26a7c257346440931110902f50231ffe48531d"
+    },
+    {
+      "bytes": 6913,
+      "path": "gcc-01/reuse-analysis.json",
+      "sha256": "52e7511fb921f1ada5d19419c526a30162a8c6ce371202ed28c533ebee6c2e79"
+    },
+    {
+      "bytes": 50688,
+      "path": "gcc-01/source-scope.json",
+      "sha256": "bc775967dcccaa0e68791ae97f8ef928384f50390686f1472f36f9a219de2bf5"
+    },
+    {
+      "bytes": 19438,
+      "path": "gcc-01/specification.json",
+      "sha256": "481e5a0a22444df562e928c90b551c0f6dd55e6e7ad16e7eeaa8545e1fb9655b"
+    },
+    {
+      "bytes": 39080,
+      "path": "gcc-02/collect_support.py",
+      "sha256": "3b2fb566eb2ebb550edc660bb00be7d49e46dc32da77b3362e08d932f45640cd"
+    },
+    {
+      "bytes": 20283,
+      "path": "gcc-02/collector-delta.patch",
+      "sha256": "2e19052cdff4d5ade69d721bc855c056047d33e18b4a381e04147f8605c96d3b"
+    },
+    {
+      "bytes": 26096,
+      "path": "gcc-02/plan.json",
+      "sha256": "e9643ab5846e753d2b77f7cc127f9200b5150bac67c622673fe5b18240dc2445"
+    },
+    {
+      "bytes": 2228,
+      "path": "gcc-02/reference-bindings.json",
+      "sha256": "98de30f8f2cf66e2316f85e44d26a7c257346440931110902f50231ffe48531d"
+    },
+    {
+      "bytes": 7688,
+      "path": "gcc-02/reuse-analysis.json",
+      "sha256": "79786ef7a631deee61e7ef1cfbebc35e29a5afde5d5274ad5e5b9179642c4dd4"
+    },
+    {
+      "bytes": 47023,
+      "path": "gcc-02/source-scope.json",
+      "sha256": "a76039a612b4846fa0b61367211a3bd96d8fbc774d0f50ed84a2898cd029c853"
+    },
+    {
+      "bytes": 10378,
+      "path": "gcc-02/specification.json",
+      "sha256": "ecda786254d762ef4ec74a21770ee28666514661cd7264ed89438ca9619b55c2"
+    },
+    {
+      "bytes": 30576,
+      "path": "git/collect_support.py",
+      "sha256": "d39aa01271df28504725c6d19060b9996eef611a08fd86d5fb126fc5ea0d0c32"
+    },
+    {
+      "bytes": 11758,
+      "path": "git/collector-delta.patch",
+      "sha256": "3e905f6220440af39a45308369e45eb8d968b2f895988e107bf7d6701f2d1241"
+    },
+    {
+      "bytes": 6439,
+      "path": "git/plan.json",
+      "sha256": "f0f83cbc447637938be1fd247861e6828cf015c010f1e1bc69641b92967f607e"
+    },
+    {
+      "bytes": 2226,
+      "path": "git/reference-bindings.json",
+      "sha256": "7771f9ba7781bbab6dff54585ce8e057965f105ac9bf803be51dc404c971b44d"
+    },
+    {
+      "bytes": 2369,
+      "path": "git/reuse-analysis.json",
+      "sha256": "ab3825a4b088c141114eb0d47448e44fda270bc5142bc3261a210a5c930ab90b"
+    },
+    {
+      "bytes": 5446,
+      "path": "git/source-scope.json",
+      "sha256": "572fcc4111778f06570611f6d39b8f6f1e64297933782d139bd264744871616e"
+    },
+    {
+      "bytes": 1729,
+      "path": "git/specification.json",
+      "sha256": "0860455eb9720c3615e969fc6d54fe3c1cda5bdeca6ee527fd28109e571ab093"
+    },
+    {
+      "bytes": 30612,
+      "path": "openssl/collect_support.py",
+      "sha256": "6035eb29c75f5667b8d9ce346dc80c5ab24d0be8bef119ba549f7244f9db7688"
+    },
+    {
+      "bytes": 11797,
+      "path": "openssl/collector-delta.patch",
+      "sha256": "b259b5f10cc6d2af2705e8ed7a4a50f78259d102484cbb18daec0ea64d698b56"
+    },
+    {
+      "bytes": 5922,
+      "path": "openssl/plan.json",
+      "sha256": "5c690b778d5af355a39eeb7e6cb2d4e119a2ba1b4bcca8dd56620745252d9ea7"
+    },
+    {
+      "bytes": 2242,
+      "path": "openssl/reference-bindings.json",
+      "sha256": "5048fb78a2c6a464ab134d6cff1ceb2d4ea5fa769fff61ac1f30b3f6c9d727ec"
+    },
+    {
+      "bytes": 2374,
+      "path": "openssl/reuse-analysis.json",
+      "sha256": "3a1150e39f375759e35bfa61441e59a2b512bbda5375c330873e93b30e3872c9"
+    },
+    {
+      "bytes": 4300,
+      "path": "openssl/source-scope.json",
+      "sha256": "9540191f0f04c0eb4fb6ed56d0ce1de265b57336bbc4100d94dbbff10f427f21"
+    },
+    {
+      "bytes": 1200,
+      "path": "openssl/specification.json",
+      "sha256": "cf4de551386ccf78462b42cb146be57b3697099401669e3107fbe717f41a1f7e"
+    },
+    {
+      "bytes": 813,
+      "path": "original-request-ceiling-reference.json",
+      "sha256": "6533ba1fdc4d32f4307b46e12bddd0126294e75b302d874a36e5bbd8351304a6"
+    },
+    {
+      "bytes": 6952,
+      "path": "outer-preparation.json",
+      "sha256": "ff7c579d41429c98edf649002ac1c792b6cc991e37a6d8db63a6396d538d76ed"
+    },
+    {
+      "bytes": 9366,
+      "path": "preparation.json",
+      "sha256": "2affbcb9d85fde4e7ecb8ba3e65cf470778534d818af47f2c03ad1e2554cd826"
+    },
+    {
+      "bytes": 75904,
+      "path": "prepare_profiles.py",
+      "sha256": "167f925968d3a2fdd91c987a133b1b7c10d187ad258abcf0be8b2e46a9a2c057"
+    },
+    {
+      "bytes": 729,
+      "path": "previous-result-peer-reference.json",
+      "sha256": "efceb57efaadcf2f549b2c74369d4ef9e584ddf268a749f916954d526f4a412b"
+    },
+    {
+      "bytes": 1772,
+      "path": "prior-authoring-history-reference.json",
+      "sha256": "6d26f8ca1b177039ecc83679b80aeb5ed0860dfbd6a1acf7371a8f9ca3200574"
+    },
+    {
+      "bytes": 30605,
+      "path": "zstd/collect_support.py",
+      "sha256": "cdc7e543333158af9f2cf95102acbe0e14ba23dbfc349032e3cd872ebc38d97a"
+    },
+    {
+      "bytes": 11787,
+      "path": "zstd/collector-delta.patch",
+      "sha256": "6fa8ad0330ef469b8a0ddffeeb9883e2bcf2a724d52a5c830ba840c1c3b0ce2a"
+    },
+    {
+      "bytes": 5969,
+      "path": "zstd/plan.json",
+      "sha256": "4275d5b1af4a412a74c32edb949bf92003aaef1b02a8cc5a1751669f360b69cd"
+    },
+    {
+      "bytes": 2230,
+      "path": "zstd/reference-bindings.json",
+      "sha256": "0f62e99d94cea118773a65ad267b2d7cd5fd99ff29a64dc68226bda398afcc8c"
+    },
+    {
+      "bytes": 2376,
+      "path": "zstd/reuse-analysis.json",
+      "sha256": "171924d760e0d1df4a1ad2ede0836a8c82c4a7ecaae464d848fd9216109f9379"
+    },
+    {
+      "bytes": 4319,
+      "path": "zstd/source-scope.json",
+      "sha256": "2698026933fb636ca2eafaebed5b78d88235977b471f19205aa8bed40ce7148c"
+    },
+    {
+      "bytes": 1257,
+      "path": "zstd/specification.json",
+      "sha256": "67d5012d8730c1626d35eb390ce9b6052526a08bcee269f17488ba0547174389"
+    }
+  ],
+  "purpose": "Source-only53 fixed ordinary local rows with original request ceiling preserved",
+  "schema": 1,
+  "sourceBase": "b8b14d4c57571406a65121ca63f596809ca3d45e",
+  "testsExecuted": 0
+}
