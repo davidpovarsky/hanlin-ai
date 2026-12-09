@@ -1,0 +1,34 @@
+{
+  "actions": [],
+  "collector.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "collector.stdout": {
+    "bytes": 4678,
+    "sha256": "f5173988df4f4c1548a8768418930ca257b01874ddb2a6a9a6c035f19c005b57"
+  },
+  "collectorSHA256": "2acf85476333203911ede437bad4e67b249c11606ee37f05f4e467ed6738245a",
+  "elapsedSeconds": 0.6910205420000001,
+  "exitCode": 1,
+  "expectedCommit": "b54f5613428022e24e0e7e80e4c987b63d719162",
+  "finishedUTC": "2026-12-09T06:16:09.811438+00:00",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "ownedLeaderExited": true,
+  "planSHA256": "fd74487bfa3a19274927cc1f514a79374ad6deeaae3e711aea4e440788349a25",
+  "planUnchangedAfter": true,
+  "retryCount": 0,
+  "rootReviewSHA256": "a2776d8dd03e5326bb53f9b136385e192f88d43787e59a06093a1c54e4758ed7",
+  "schema": 1,
+  "scope": "Explicit safe field projection of the immutable original record; raw record remains private.",
+  "sourceRecord": {
+    "bytes": 1943,
+    "logicalLabel": "dispatch-result.json",
+    "sha256": "37267efb11ee3f0d193c043430e8fa95096957983432facb5d5016b7fce538f4"
+  },
+  "sourceUnchangedAfter": true,
+  "startedUTC": "2026-12-09T06:16:09.120408+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "NPM_ORIGINAL_REGISTRY_SOURCE"
+}
