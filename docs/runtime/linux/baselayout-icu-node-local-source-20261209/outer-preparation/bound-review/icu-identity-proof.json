@@ -1,0 +1,85 @@
+{
+  "actualDirectoriesCreatedOrInspected": false,
+  "allNonStringLiteralsUnchanged": true,
+  "baselineSHA256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e",
+  "capacityObserved": false,
+  "changedStringLiteralCount": 10,
+  "changedStringLiterals": [
+    {
+      "after": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+      "before": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+      "line": 6
+    },
+    {
+      "after": "9e391b13a309007cb021a7211bf7f8cb815c282d31f9e2b2854d5cbe15b74207",
+      "before": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb",
+      "line": 7
+    },
+    {
+      "after": "463a4b16419a1f65b94a03da4b0d801fa78da0123d4b9e50b986f6257d79532e",
+      "before": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6",
+      "line": 8
+    },
+    {
+      "after": "97d6e09a84a8c083b3a4e8887afd09db6c882a9a30cf5fa65db16fa55a650408",
+      "before": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e",
+      "line": 9
+    },
+    {
+      "after": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/icu/collect_support.py",
+      "before": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+      "line": 3
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/closed/baselayout-icu-node-source-review.json",
+      "before": "source-review/closed/musl-unit6-source-review.json",
+      "line": 5
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-icu-local-inputs-ff770f81-r1",
+      "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1",
+      "line": 10
+    },
+    {
+      "after": "/Users/m1/builds/hanlin-linux-icu-local-inputs-dispatch-ff770f81",
+      "before": "/Users/m1/builds/hanlin-linux-musl-local-inputs-unit6-dispatch-ff770f81",
+      "line": 11
+    },
+    {
+      "after": "conv-ff770f81be75451e8b0afb40f1d7e7da Original icu local-input source custody; root owns archival\n",
+      "before": "conv-ff770f81be75451e8b0afb40f1d7e7da UNIT6 original musl local-input source custody; root owns archival\n",
+      "line": 21
+    },
+    {
+      "after": "ORIGINAL_ICU_LOCAL_INPUTS_PROFILE",
+      "before": "UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS",
+      "line": 27
+    }
+  ],
+  "collectorOrOuterExecuted": false,
+  "controlASTUnchangedAfterStringNormalization": true,
+  "outerRoot": "/Users/m1/builds/hanlin-linux-icu-local-inputs-dispatch-ff770f81",
+  "outputRoot": "/Users/m1/builds/hanlin-linux-icu-local-inputs-ff770f81-r1",
+  "pendingTemplateSHA256": "f2b20a7cd43dce03bec524ce8903dd0ce0d2f73fa2c37a114a1d56d892dc42c0",
+  "pendingToBoundChangedStringLiterals": [
+    {
+      "after": "97d6e09a84a8c083b3a4e8887afd09db6c882a9a30cf5fa65db16fa55a650408",
+      "before": "PENDING_NEW_ATTRIBUTED_SOURCE_REVIEW_SHA256",
+      "line": 9
+    }
+  ],
+  "planSHA256": "ea8bc84f92de12d2e350482f28b261c310450781d481cfde5e9423c71b23dd57",
+  "profile": "icu",
+  "reviewBytes": 26477,
+  "reviewFileReadOrCopied": {
+    "copied": false,
+    "readForExactHashOnly": true
+  },
+  "reviewPath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/closed/baselayout-icu-node-source-review.json",
+  "reviewSHA256": "97d6e09a84a8c083b3a4e8887afd09db6c882a9a30cf5fa65db16fa55a650408",
+  "schema": 1,
+  "sourceCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+  "sourceSHA256": "9e391b13a309007cb021a7211bf7f8cb815c282d31f9e2b2854d5cbe15b74207",
+  "specSHA256": "463a4b16419a1f65b94a03da4b0d801fa78da0123d4b9e50b986f6257d79532e",
+  "status": "SOURCE_PREPARED_NEW_REVIEW_BOUND_NOT_DISPATCHED"
+}

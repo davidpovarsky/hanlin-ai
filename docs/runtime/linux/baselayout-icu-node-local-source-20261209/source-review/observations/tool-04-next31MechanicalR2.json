@@ -1,0 +1,23 @@
+{
+  "kind": "SAVED_REVIEW_TOOL_RESULT_SERIALIZATION",
+  "operationKey": "next31MechanicalR2",
+  "result": {
+    "_notice": "You have 9 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.",
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_d479be38ce9f4620805bfe71f1c6f5be/script.py"
+    ],
+    "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+    "duration": 0.17,
+    "hub_request_id": "hreq_cc73fdc83c184c45",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 268, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 97, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 87, in _run_code\n    exec(code, run_globals)\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_d479be38ce9f4620805bfe71f1c6f5be/script.py\", line 33, in <module>\n    q=root/\"observations/02-source-ast-and-validator-deltas.json\";b=(json.dumps(out,indent=2,sort_keys=True)+\"\\n\").encode();q.write_bytes(b)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/__init__.py\", line 234, in dumps\n    return cls(\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py\", line 201, in encode\n    chunks = list(chunks)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py\", line 431, in _iterencode\n    yield from _iterencode_dict(o, _current_indent_level)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py\", line 405, in _iterencode_dict\n    yield from chunks\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py\", line 405, in _iterencode_dict\n    yield from chunks\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py\", line 405, in _iterencode_dict\n    yield from chunks\n  [Previous line repeated 1 more time]\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py\", line 438, in _iterencode\n    o = _default(o)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py\", line 179, in default\n    raise TypeError(f'Object of type {o.__class__.__name__} '\nTypeError: Object of type set is not JSON serializable",
+    "returncode": 1,
+    "sudo": false
+  },
+  "scope": "Original tool output string preserved; structured JSON serialization is not a transport-byte assertion."
+}

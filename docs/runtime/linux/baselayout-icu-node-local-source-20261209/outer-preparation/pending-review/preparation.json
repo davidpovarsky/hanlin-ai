@@ -1,0 +1,83 @@
+{
+  "additionalMarginBytes": 67108864,
+  "baselineSHA256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e",
+  "batchPlanSHA256": "15656016dd101bbaaab2f060b5446c84225d97bdd2f05bf45d044a856eb482ac",
+  "collectorCloseoutSeconds": 30,
+  "collectorWorkSeconds": 570,
+  "envelopeIsPlannedNotObserved": true,
+  "fixedOrder": [
+    "alpine-baselayout",
+    "icu",
+    "nodejs"
+  ],
+  "importsOrExecutionsOfCollectorOrOuter": 0,
+  "killGraceSeconds": 5,
+  "maximumAggregateDecodedBytesPerProfile": 8388608,
+  "maximumAggregateResponseBytesPerProfile": 16777216,
+  "maximumDecodedBytesPerFile": 1048576,
+  "maximumOwnedStorageBytesPerProfile": 67108864,
+  "maximumRequestsIfAllPredecessorsPass": 31,
+  "maximumResponseBytesPerFile": 2097152,
+  "networkRequests": 0,
+  "newSourceReview": {
+    "approvalClaimed": false,
+    "bytes": null,
+    "path": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/closed/baselayout-icu-node-source-review.json",
+    "pathConfirmedByReviewer": true,
+    "readOrCopied": false,
+    "sha256": null
+  },
+  "outerChildWaitSeconds": 600,
+  "priorPreparationMethodSHA256": "9986fa7635dde06571910854b13b24987ff197b21901a3955571a01a57299451",
+  "profiles": [
+    {
+      "bytes": 4233,
+      "inputCount": 12,
+      "literalDiffSHA256": "3af0c877d3f141035c29471d077ce5d213a388ae6000cf49c54145a7d7980bf0",
+      "outerRoot": "/Users/m1/builds/hanlin-linux-alpine-baselayout-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-alpine-baselayout-local-inputs-ff770f81-r1",
+      "path": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/alpine-baselayout-dispatch.template.py",
+      "profile": "alpine-baselayout",
+      "proofSHA256": "7d3f2f25b74fa28980c1fca7d971f934a3f5d069df160a2a2e3bfc582d81f250",
+      "reviewBindingPending": true,
+      "sha256": "fe97e263dd65facb8f347ffb2d333b73d4f0ed805b8537512d4faf55393492d6"
+    },
+    {
+      "bytes": 4163,
+      "inputCount": 4,
+      "literalDiffSHA256": "6caea42b41e8b0cfb2f2a183325dda6ac6e0752278b6bf46c5e584b390fa8243",
+      "outerRoot": "/Users/m1/builds/hanlin-linux-icu-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-icu-local-inputs-ff770f81-r1",
+      "path": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/icu-dispatch.template.py",
+      "profile": "icu",
+      "proofSHA256": "8dc34513380fc61f8b0028c504e46f7432c1cb0cb5e3d47536ec58aeb2bbc537",
+      "reviewBindingPending": true,
+      "sha256": "f2b20a7cd43dce03bec524ce8903dd0ce0d2f73fa2c37a114a1d56d892dc42c0"
+    },
+    {
+      "bytes": 4178,
+      "inputCount": 15,
+      "literalDiffSHA256": "d5586d8e3ed08efacb55831bbcc7176353e6d52b292ae5b2c6c66bbf32f74f8c",
+      "outerRoot": "/Users/m1/builds/hanlin-linux-nodejs-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-nodejs-local-inputs-ff770f81-r1",
+      "path": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/nodejs-dispatch.template.py",
+      "profile": "nodejs",
+      "proofSHA256": "b31e5cc8ac90d1e97c5a53f81f0585a405da57b8e6ba8a0c0f94a2907de0ab89",
+      "reviewBindingPending": true,
+      "sha256": "27e811d74e91a9164daa35dbaa5abf943fe35afe3942162f89e40cb54e6dd272"
+    }
+  ],
+  "proposedSentinelTimeoutSeconds": 660,
+  "requestSeconds": 20,
+  "rootPublicationAndFreshAuthorizationRequired": true,
+  "schema": 1,
+  "serialStopAfterFirstNonAcceptingOrUnknown": true,
+  "sourceCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+  "sourceManifestSHA256": "a623dda4ca2e37e554f13e8a5bb5a3a4fa3cee6335b06fb875aa72782ab9055c",
+  "sourceOrActualDirectoriesMutated": false,
+  "status": "SOURCE_PREPARED_NEW_REVIEW_HASH_UNBOUND_NOT_DISPATCHED",
+  "terminationGraceSeconds": 10,
+  "tests": 0,
+  "threeProfileOwnedCapBytes": 201326592,
+  "totalPlannedEnvelopeBytes": 268435456
+}

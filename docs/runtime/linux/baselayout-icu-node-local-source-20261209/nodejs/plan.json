@@ -1,0 +1,236 @@
+{
+  "G0Approved": false,
+  "aportsRevision": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+  "archiveParsing": false,
+  "archiveRequests": 0,
+  "cleanupScope": "Original HTTP context and owned evidence closure; unchanged outer manages only its own child on timeout.",
+  "collectorDeltaSHA256": "ef430644b0b0c0247dcbfc3e300e3cdc62d395951499e77b8de6ba3ee7f56d56",
+  "collectorSHA256": "bbecafe4d07f2a91326d180224b692245ed96229b952571335d56d18b816d496",
+  "completeCorrespondingSource": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "declaredLimitsAreCapsNotPredictedMeasurements": true,
+  "dispatch": "Root binds a clean reviewed HEAD/spec/review into the original UNIT6 outer by identity/path strings only; nice19, credential-free allowlist,600s child,570s work plus30s closure.",
+  "distributionAllowed": false,
+  "excludedDeclaredInputs": [
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d",
+      "filename": "node-v26.13.1.tar.gz",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "SIMPLE_VARIABLE_DERIVATION_NOT_SELECTED",
+      "declaredSHA512": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+      "filename": "nodejs.pc.in",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    }
+  ],
+  "expectedDownloadedByteSizes": null,
+  "failureDisposition": "Stop first access/rate/hash/path/size/format/deadline failure; no retry, remaining row or subsequent profile.",
+  "inputCount": 15,
+  "inputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "f538042ce7830792c4aeb56e65a81c61a0accbb41794187548da40d654e284526683d920789fe88be4e57e6e61444349f42a617f0def05dd70f2394c1e64ff3b",
+      "filename": "remove-unused-openssl-config.patch",
+      "path": "main/nodejs/remove-unused-openssl-config.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fremove-unused-openssl-config.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "6888cacd31c479d4adc219f025bc012f4890d1fdd6a9cc93cc8b3af1bf9211f53eb9d851f621b7f8fe92e94e507358831ab6104b96ff7f8ebfb60e1208a97b47",
+      "filename": "fix-shared-simdutf.patch",
+      "path": "main/nodejs/fix-shared-simdutf.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Ffix-shared-simdutf.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "c41118cae1f2d0e1ad405e6220b8722b46de2a02641722109d30286a886be39b7d3529c61b04ef42164024e4abbe8a37badd6999f170f7115c64f496e1254890",
+      "filename": "ppc64le-adjust-gcc-toc-flags.patch",
+      "path": "main/nodejs/ppc64le-adjust-gcc-toc-flags.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fppc64le-adjust-gcc-toc-flags.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "c0ae4ca099132c6c166a8dc76a80b95300341e6e252990387ba9e6d905351e40e9626fe76a9a004f7eaafb1525772159ac9bc80c6647bf30f25741188ca25293",
+      "filename": "crates-auditable.patch",
+      "path": "main/nodejs/crates-auditable.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fcrates-auditable.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "0bfd7cded28cd76cd71d6bbe6949244a3694abbaef910a5c4b1616414979f95ea71bc47018b16794081d26321d2e4e4f0a957ed6170fdf319efa424d909c15e8",
+      "filename": "install-no-build.patch",
+      "path": "main/nodejs/install-no-build.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Finstall-no-build.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "4ad794959735ad46653496e6026e6404356237a5b7c1911a5897dea6c9e1b5989e8506f0dcfc2d237f9d8d15938d6a20c05b018ccef78da043b92755b8911d10",
+      "filename": "v8-riscv-trap-handler.patch",
+      "path": "main/nodejs/v8-riscv-trap-handler.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fv8-riscv-trap-handler.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "5cf9198a9c391248241aeb681e682d07e47500f30fd41f54970f49acbc096fdc25419f2a07d28bd701d227fd437ad669baa9d80cddf8aa5e69541697cf5b2496",
+      "filename": "v8-no-static-zlib.patch",
+      "path": "main/nodejs/v8-no-static-zlib.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fv8-no-static-zlib.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "be11f111280f2f8af99dfdd56d23a5929bc77a19575d6166847ef31af9c1c79f65ba591644e15b95a35ff8dc763486d63b64825be71eb455eb0c90830a0c8092",
+      "filename": "v8-disable-trap-handler-on-riscv-sv39.patch",
+      "path": "main/nodejs/v8-disable-trap-handler-on-riscv-sv39.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fv8-disable-trap-handler-on-riscv-sv39.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "fb91dfcbc255af41c8a7a7da19f95c8b183b785ab96157940f959a688a36773922596aad789854071c1fa9608f815be8ae8259c58e1763455249038d868530be",
+      "filename": "v8-ppc_vsx-inl.patch",
+      "path": "main/nodejs/v8-ppc_vsx-inl.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fv8-ppc_vsx-inl.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "080b511466e3b5132c0ccc8b014af94e7535bdf4ee37a1e8618d955f732c5dd170b5672ebdfdfeae6e19befe9002fd586ff44cbbf8dc5b2ecbbd339749cffa03",
+      "filename": "v8-x86_mm_cvtsi128_si64.patch",
+      "path": "main/nodejs/v8-x86_mm_cvtsi128_si64.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fv8-x86_mm_cvtsi128_si64.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "452a0ed29a7449cb7b71e40441e8e0109613740333b3ad2449d45b491a51277bd4353d06b117640faa5fd43763cb3a803d4e163b576cc9ad63baa3f3e1e0625e",
+      "filename": "v8-yield-processor.patch",
+      "path": "main/nodejs/v8-yield-processor.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fv8-yield-processor.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "3c10cea0a415d68702d2307112c7d2ac683e1f9b2a6080fa816e8bb7db98240efe8f23b2f360372b8d6c0f050f01df1300629bd66e4d6b9a0ed19d6ea38e680c",
+      "filename": "v8-armhf_fixedtag.patch",
+      "path": "main/nodejs/v8-armhf_fixedtag.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fv8-armhf_fixedtag.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "3eb297664df47a7ff2e22b73d12889e484f4a0bea27dd79ad3996e1684921e4e5ca06c04fbbdfb3a9e736b125d4233706113304cc78c42c1f72d0cbe686d05f3",
+      "filename": "v8-s390x_mmap.patch",
+      "path": "main/nodejs/v8-s390x_mmap.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fv8-s390x_mmap.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "64d27443aea29f2d7a7588e31e1d2721c918f7c55281da7cd0501e92aec17720622f92a4c5921874c115cd9effe5d50fef9c744fb7f10cd251bbed19537bf348",
+      "filename": "v8-maglev-ir-riscv.patch",
+      "path": "main/nodejs/v8-maglev-ir-riscv.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fv8-maglev-ir-riscv.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "124b499706553a1f6c5bb1954e67cbe04498a932600e0f27e895235ab4d80b7ff82c27f13cf3cfcafcb214bddfe9fa36b4e65ef8c4efc65d3fea1d6c91f002ae",
+      "filename": "v8-temporal-zoneinfo64-length.patch",
+      "path": "main/nodejs/v8-temporal-zoneinfo64-length.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fv8-temporal-zoneinfo64-length.patch?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+    }
+  ],
+  "legalClearance": false,
+  "limits": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_requests": 15,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "minimumHostFreeBytes": 134217728,
+  "nativeBuildsOrGuestExecutions": 0,
+  "noLoadIdleOrOtherJobGate": true,
+  "originalOuterBaseline": {
+    "bytes": 4117,
+    "gitBlobID": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+    "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+  },
+  "originalOuterConcreteBinding": "PENDING_NEW_SOURCE_FREEZE_AND_NEW_ATTRIBUTED_PEER_REVIEW",
+  "originalSourceAndResultFreezesChanged": false,
+  "outerRoot": "/Users/m1/builds/hanlin-linux-nodejs-local-inputs-dispatch-ff770f81",
+  "outputRoot": "/Users/m1/builds/hanlin-linux-nodejs-local-inputs-ff770f81-r1",
+  "ownedStorageBytes": 67108864,
+  "owner": "/root/mac2_inventory",
+  "patchApplication": false,
+  "productAcceptance": false,
+  "profile": "nodejs",
+  "qualification": "Require API ref/commit/path/base64/content SHA256/Git-blob and exact original recipe SHA512 before each row qualifies.",
+  "recipeReferenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+  "recipeSHA256": "e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf",
+  "requestsMadeDuringPreparation": 0,
+  "reuseBaseline": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "rootOwnsReplicationAndPublication": true,
+  "schema": 1,
+  "securityBehaviorTests": false,
+  "securityClearance": false,
+  "signatureOperations": 0,
+  "sourceBase": "872973f39cd81e480f87a6a770c5476479fd3a4f",
+  "sourceOrPatchEvaluation": false,
+  "sourceShellEvaluation": false,
+  "specificationSHA256": "5046bdadf64ef44ca86b792343ac70011ec2758db6eb7a189a8c6b87c23cf8e7",
+  "state": "FROZEN_SOURCE_PENDING_INDEPENDENT_REVIEW_AND_ROOT_DISPATCH",
+  "stoppedAWKVulnerabilityReproducerExcluded": true,
+  "testsExecuted": 0,
+  "transport": "Original sequential HTTPS GitLab file API at the exact immutable revision; no redirects, proxies, credentials, retries or alternates.",
+  "unresolvedAfterPotentialCustody": [
+    "Target-selected source/build/toolchain obligations and complete notices remain unproven.",
+    "Corresponding-source distribution and legal/product acceptance remain open."
+  ],
+  "vulnerabilityReproduction": false
+}

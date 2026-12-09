@@ -1,0 +1,12 @@
+{
+  "actualOperationReplayed": false,
+  "change": "Add `len(n.ops)==1 and isinstance(n.ops[0],ast.Eq)` to the source-authoring AST predicate.",
+  "collectorImportedOrExecuted": false,
+  "firstAttemptStoppedBeforeSourceWrites": true,
+  "generatedCollectorSemanticChange": false,
+  "reason": "The proof selected every ast.Compare whose left operand is raw_source, including original membership `raw_source in recipe`. Require one ast.Eq operator to select the newly bound whole-declaration equality only.",
+  "requests": 0,
+  "schema": 1,
+  "tests": 0,
+  "type": "AUTHORING_STATIC_BINDING_PREDICATE_CORRECTION"
+}

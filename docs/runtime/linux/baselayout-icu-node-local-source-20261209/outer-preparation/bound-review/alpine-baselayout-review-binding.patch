@@ -1,0 +1,11 @@
+--- pending-review/alpine-baselayout-dispatch.template.py
++++ bound-review/alpine-baselayout-dispatch.py
+@@ -6,7 +6,7 @@
+ expectedHead='d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6'
+ expectedSource='6897c49e06931bb7fd9889194862d228066770ad68321639f2037795b485dc38'
+ expectedSpec='376a47a3370435a0a92fb874a78b75a979b28d33cd917d0e22545a9170c01e0c'
+-expectedReview='PENDING_NEW_ATTRIBUTED_SOURCE_REVIEW_SHA256'
++expectedReview='97d6e09a84a8c083b3a4e8887afd09db6c882a9a30cf5fa65db16fa55a650408'
+ out=pathlib.Path('/Users/m1/builds/hanlin-linux-alpine-baselayout-local-inputs-ff770f81-r1')
+ outer=pathlib.Path('/Users/m1/builds/hanlin-linux-alpine-baselayout-local-inputs-dispatch-ff770f81')
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expectedSource

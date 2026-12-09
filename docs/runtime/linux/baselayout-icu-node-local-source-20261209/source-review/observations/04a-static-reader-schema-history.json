@@ -1,0 +1,17 @@
+{
+  "actualField": "expectedAportsCommit",
+  "classification": "REVIEWER_SAVED_METADATA_SCHEMA_ERROR_NOT_COLLECTOR_FAILURE",
+  "collectorImportsOrInvocations": 0,
+  "correctedObservationSHA256": "70e840f4f5289a32ab604ec21597ed971b04f8901506e1d8d6ac47674bd5e6be",
+  "correctedReaderExit": 0,
+  "correction": "Used the exact expectedAportsCommit and expectedPath fields from the already saved historical request record; no API request or original-source re-read.",
+  "firstReaderExit": 1,
+  "firstReaderOutput": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 268, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 97, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 87, in _run_code\n    exec(code, run_globals)\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_9e5126910f6f4b7984efc7dd8a3c6c64/script.py\", line 104, in <module>\n    assert request[\"expectedCommit\"]==constants[\"APORTS_COMMIT\"] if \"expectedCommit\" in request else request[\"expectedRef\"]==constants[\"APORTS_COMMIT\"]\nKeyError: 'expectedRef'",
+  "incorrectFields": [
+    "expectedCommit",
+    "expectedRef"
+  ],
+  "newNetworkRequests": 0,
+  "schema": 1,
+  "schemaObservationExit": 0
+}

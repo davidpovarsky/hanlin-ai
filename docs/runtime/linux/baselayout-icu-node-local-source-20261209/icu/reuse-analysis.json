@@ -1,0 +1,68 @@
+{
+  "allImportsUnchanged": true,
+  "authenticationTransportPredecodeBoundsAndDeadlinesUnchanged": true,
+  "baseline": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "changeScope": "Fixed identities, whole raw initial-declaration equality, fixed selected-name list, explicit excluded-token rejection, allowlists, counts, paths and labels. validate_spec has a declared structural specialization; run changes string literals only.",
+  "changedDefinitions": [
+    "validate_spec",
+    "run"
+  ],
+  "collectorCalls": 0,
+  "collectorImports": 0,
+  "collectorSHA256": "9e391b13a309007cb021a7211bf7f8cb815c282d31f9e2b2854d5cbe15b74207",
+  "definitionsUnchangedInASTAndBytes": [
+    "StopOperation",
+    "DeadlineExceeded",
+    "require",
+    "sha",
+    "now",
+    "encoded",
+    "unique_json",
+    "EvidenceWriter",
+    "save",
+    "url_for",
+    "NoRedirect",
+    "deadline_signal",
+    "cancellation_signal",
+    "arm",
+    "immutable_blob",
+    "authenticate_api",
+    "request_once",
+    "main"
+  ],
+  "entireValidatorLiteralOnlyASTClaimed": false,
+  "networkRequests": 0,
+  "runControlStructureUnchangedExceptStringLiterals": true,
+  "schema": 1,
+  "testsExecuted": 0,
+  "validatorSpecialization": {
+    "completeRawDeclarationBytes": 482,
+    "completeRawDeclarationSHA256": "e42610bd03cb248b3b6fb8723d93e71bb35958c925ee07234b4238e962be45ad",
+    "excludedFixedTokenAndChecksumIdentifiers": [
+      "https://github.com/unicode-org/icu/releases/download/release-$pkgver/icu4c-$pkgver-data-bin-b.zip",
+      "https://github.com/unicode-org/icu/releases/download/release-$pkgver/icu4c-$pkgver-data-bin-l.zip",
+      "https://github.com/unicode-org/icu/releases/download/release-$pkgver/icu4c-$pkgver-data.zip",
+      "https://github.com/unicode-org/icu/releases/download/release-$pkgver/icu4c-$pkgver-sources.tgz",
+      "icu4c-78.3-data-bin-b.zip",
+      "icu4c-78.3-data-bin-l.zip",
+      "icu4c-78.3-data.zip",
+      "icu4c-78.3-sources.tgz"
+    ],
+    "explicitExcludedTokenGuardRequired": true,
+    "fixedLiteralListRequired": true,
+    "noRuntimeParserOrDynamicSourceSelection": true,
+    "selectedFixedNames": [
+      "standardize-vtzone-output.patch",
+      "pc.patch",
+      "data-filter-en.yml",
+      "fix-32-bit-test.patch"
+    ],
+    "wholeDeclarationEqualityRequired": true
+  }
+}
