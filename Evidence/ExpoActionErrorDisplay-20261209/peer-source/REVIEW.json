@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "status": "NO_BLOCKING_FINDING_IN_REVIEWED_SOURCE_AND_RETAINED_EVIDENCE",
+  "reviewer": {
+    "agent": "/root/shortcuts_source",
+    "heartbeatAgent": "agent-14daa35ad629433db81cee0c1ee427f6",
+    "conversation": "conv-3be487f363704f81bcec61339386b15f"
+  },
+  "ownership": {
+    "sourceOwner": "/root/miniapps_share",
+    "integrationOwner": "/root",
+    "assignment": "Root reassigned this independent Expo peer from Presentation to Source; Presentation explicitly confirmed that its review had not started. Table/Col belongs to Share and was not reviewed here.",
+    "frozenRequirementsPeerField": "The original REQUIREMENTS.json still names Presentation. It is retained unchanged as the original assignment record."
+  },
+  "source": {
+    "directory": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-error-display-source01",
+    "manifestSHA256": "1313037db14e3a3ffe106b484eb3212fd6f7f4af8fe249e1a43245a6eff6c323",
+    "baseCommit": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+    "branch": "hanlin/expo-action-error-display-20261209-3be487f3",
+    "worktree": "/mnt/development/projects/worktrees/hanlin-expo-action-error-display-3be487f3",
+    "patchSHA256": "cc639138e57f4ff3e3dd99906c4aed13fca813c07a44deaca679ace78e3d23e6",
+    "payloadCount": 22,
+    "payloadBytes": 106591,
+    "serviceOldSHA256": "0a3dadfffffece0c851400e0d2a8cdd5fb59b0ad3211e9985fdfacbf27d6fa58",
+    "serviceNewSHA256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+    "testOldSHA256": "88f79e97a9f6b3dbf00be43edbde6926a7506cd007427513f8bf3f4be62e1d3a",
+    "testNewSHA256": "a11c19882eb0a0c80df113bea304db46e1408cbac49cf9cc836c47af8f2da822"
+  },
+  "readScope": [
+    "Full original and candidate service, full original test bytes and complete new test suffix, complete product diff and frozen scope/requirements/reversal/source-boundary records.",
+    "Full actual baseline and candidate raw stdout, stderr, result records and original case ledger; no test replay.",
+    "Original formatter-search result and source-readset metadata, full original HanlinMiniAppActionChannel.swift, and ExpoHostServicesAdapter.swift lines 89-140 containing the complete actions.complete consumer.",
+    "Independent read-only original Git HEAD/status/staged two-file diff/ls-tree, original object byte comparison and physical candidate byte comparison."
+  ],
+  "findings": [
+    {
+      "id": "failure-display-contract",
+      "result": "CONSISTENT",
+      "detail": "The original actions.complete consumer recognizes only a string error as ChannelError.executionFailed. A non-string Error.message previously left error as an object, which does not select that failure branch. The new catch emits a real string and never adds a successful value for this path.",
+      "evidence": "Original adapter SHA d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7, lines 101-128; baseline third raw assertion; candidate explicit typeof/no-value assertions."
+    },
+    {
+      "id": "display-exception-boundary",
+      "result": "CONSISTENT",
+      "detail": "The nested try retains the original Error/message versus String(error) selection. If finite display evaluation throws or returns a non-string message, the fixed 'Action failed.' string is retained. Ordinary Error/string text, including an empty string, is retained exactly because acceptance is based on typeof, not truthiness.",
+      "evidence": "One changed catch; four added methods with null-prototype rejection, throwing Error.message, non-string Error.message, and four ordinary variants in one method."
+    },
+    {
+      "id": "completion-identity-transport",
+      "result": "PRESERVED_BYTE_EXACT",
+      "detail": "The snapshot/captured invocationID/deliveryID prefix and entire completion/ACK suffix are identical. actions.next, completion, transport errors, token checks, cancelled disposition and legacy no-token rejection remain at their original boundaries; the formatter catch does not absorb completion errors.",
+      "evidence": "Independent full-source reversal and separately hashed equal prefix/suffix in INPUT-BINDINGS.json; original ACK/cancellation/transport tests retained and present in current 37-outcome raw."
+    },
+    {
+      "id": "reuse-and-scope",
+      "result": "NARROW",
+      "detail": "No helper, export, package dependency, native consumer, runtime engine or schema is added. The retained bounded formatter search covers the original Expo/import/build paths and does not establish that no formatter exists elsewhere in the repository.",
+      "evidence": "Exact one-catch reversal; original FORMATTER-SEARCH.json c760c03bb65d19a05dcc0d56e963267dc36d0109d569718417fa456ea2ac554b."
+    },
+    {
+      "id": "test-quality-and-preservation",
+      "result": "CONSISTENT",
+      "detail": "All original 17,366 test bytes are an exact prefix. The same 20,204 test bytes were used before and after the product edit. New assertions prove a failed completion and continuing sequential service, prevent object-valued errors becoming successful replies, and retain ordinary text. The ordinary-text loop contributes one method, not four test outcomes.",
+      "evidence": "Exact 2,838-byte addition; independent method membership and retained raw parsing."
+    }
+  ],
+  "retainedTestEvidence": {
+    "executedByReviewer": false,
+    "nodeVersion": "v24.22.0",
+    "originalOuterSeconds": 15,
+    "baseline": {
+      "resultSHA256": "31b320a99403e9ec78e122480558adb5c38b5c32b4eb703f96aac5d891a85630",
+      "stdoutSHA256": "5f5ceda6311fa956ebbf1f95832f3075996fb5effe5ec9e7c427b239f5d8ee1a",
+      "methods": 4,
+      "pass": 1,
+      "fail": 3,
+      "exitCode": 1,
+      "timeout": false,
+      "note": "Repeated failure-detail footer excluded from the independently parsed unique-case ledger."
+    },
+    "candidate": {
+      "resultSHA256": "759a9ce8c26e0926413f22341a0c23d70d7c109f9fa8f083e6ecb38a198106de",
+      "stdoutSHA256": "31a09f70a594f32f35ca911b2cdaabb078916971b59c24ca0f02075dbbf428cf",
+      "topLevelMethods": 21,
+      "nestedOutcomes": 16,
+      "totalPass": 37,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "exitCode": 0,
+      "timeout": false,
+      "note": "The original 33 outcomes are present in this actual candidate run. No historical pass substitution."
+    }
+  },
+  "independentStaticChecks": {
+    "file": "STATIC-CHECKS.json",
+    "count": 52,
+    "allPassed": true,
+    "kind": "Bytes, hashes, original Git readback, exact string reversal and retained raw-log parsing only; reviewed source was never imported or executed.",
+    "caseLedger": "CASE-LEDGER.json",
+    "sha256": "970ba465bf0688100ecdc2292078fafabb5a4dc9d3d098cc3d41a9f6536966df",
+    "caseLedgerSHA256": "135747f3b6b2c53ef18bab70c44ff3400d6c829c3a3b76b2fb95771b8bd26cdb"
+  },
+  "limitations": [
+    "Source peer and retained Node evidence only. Swift, native app, simulator/device, external service and installed action execution were not run or qualified by this review.",
+    "Finite throwing/non-string display cases are covered. No new timeout or termination guarantee is claimed for non-terminating user accessors or arbitrary host-global mutation.",
+    "The whole Swift adapter file was hash-bound; only the identified consumer range was read for this peer. The separate action-channel file was read in full.",
+    "No product edit, staging/commit/push, root worktree mutation, Mac action, archive action, allocation or test replay was performed by the reviewer.",
+    "This receipt is a scoped independent source finding and does not authorize integration or native execution."
+  ]
+}

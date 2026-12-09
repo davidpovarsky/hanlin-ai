@@ -1,0 +1,84 @@
+{
+  "readOnlyDiagnostics": [
+    {
+      "argv": [
+        "add",
+        "--dry-run",
+        "--",
+        "Evidence/ExpoActionErrorDisplay-20261209/baseline01/stdout.log",
+        "Evidence/ExpoActionErrorDisplay-20261209/baseline01/stderr.log",
+        "Evidence/ExpoActionErrorDisplay-20261209/focused01/stdout.log",
+        "Evidence/ExpoActionErrorDisplay-20261209/focused01/stderr.log"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "The following paths are ignored by one of your .gitignore files:\nEvidence/ExpoActionErrorDisplay-20261209/baseline01/stderr.log\nEvidence/ExpoActionErrorDisplay-20261209/baseline01/stdout.log\nEvidence/ExpoActionErrorDisplay-20261209/focused01/stderr.log\nEvidence/ExpoActionErrorDisplay-20261209/focused01/stdout.log\nhint: Use -f if you really want to add them.\nhint: Turn this message off by running\nhint: \"git config advice.addIgnoredFile false\"\n"
+    },
+    {
+      "argv": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all",
+        "--ignored",
+        "--",
+        "Evidence/ExpoActionErrorDisplay-20261209/baseline01/stdout.log",
+        "Evidence/ExpoActionErrorDisplay-20261209/baseline01/stderr.log",
+        "Evidence/ExpoActionErrorDisplay-20261209/focused01/stdout.log",
+        "Evidence/ExpoActionErrorDisplay-20261209/focused01/stderr.log"
+      ],
+      "exitCode": 0,
+      "stdout": "!! Evidence/ExpoActionErrorDisplay-20261209/baseline01/stderr.log\n!! Evidence/ExpoActionErrorDisplay-20261209/baseline01/stdout.log\n!! Evidence/ExpoActionErrorDisplay-20261209/focused01/stderr.log\n!! Evidence/ExpoActionErrorDisplay-20261209/focused01/stdout.log\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ls-files",
+        "--stage",
+        "--",
+        "Evidence/ExpoActionErrorDisplay-20261209/baseline01/stdout.log",
+        "Evidence/ExpoActionErrorDisplay-20261209/baseline01/stderr.log",
+        "Evidence/ExpoActionErrorDisplay-20261209/focused01/stdout.log",
+        "Evidence/ExpoActionErrorDisplay-20261209/focused01/stderr.log"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "rev-parse",
+        "--git-path",
+        "info/sparse-checkout"
+      ],
+      "exitCode": 0,
+      "stdout": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-expo-action-error-display-3be487f3/info/sparse-checkout\n",
+      "stderr": ""
+    }
+  ],
+  "logs": [
+    {
+      "path": "Evidence/ExpoActionErrorDisplay-20261209/baseline01/stdout.log",
+      "exists": true,
+      "bytes": 4867,
+      "sha256": "5f5ceda6311fa956ebbf1f95832f3075996fb5effe5ec9e7c427b239f5d8ee1a"
+    },
+    {
+      "path": "Evidence/ExpoActionErrorDisplay-20261209/baseline01/stderr.log",
+      "exists": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Evidence/ExpoActionErrorDisplay-20261209/focused01/stdout.log",
+      "exists": true,
+      "bytes": 2912,
+      "sha256": "31a09f70a594f32f35ca911b2cdaabb078916971b59c24ca0f02075dbbf428cf"
+    },
+    {
+      "path": "Evidence/ExpoActionErrorDisplay-20261209/focused01/stderr.log",
+      "exists": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

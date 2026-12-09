@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "atUTC": "2026-12-09T03:09:22.904104+00:00",
+  "kind": "EXACT_GCP_METADATA_PUBLICATION",
+  "directory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-action-error-display-source01",
+  "archiveSHA256": "0f88b156665c613a8647b4ed19afdf1e8ebf64df29ee950b72e8cd72f65d3ebc",
+  "files": [
+    {
+      "path": "CASE-LEDGER.json",
+      "bytes": 16276,
+      "sha256": "135747f3b6b2c53ef18bab70c44ff3400d6c829c3a3b76b2fb95771b8bd26cdb",
+      "mode": "0644"
+    },
+    {
+      "path": "CONSUMER-READSET.json",
+      "bytes": 1527,
+      "sha256": "f099c33f6c6c587949c51a149f26c5098dcda53d59ba0015f98845b1da707daa",
+      "mode": "0644"
+    },
+    {
+      "path": "FROZEN-SOURCE-MANIFEST.json",
+      "bytes": 4558,
+      "sha256": "1313037db14e3a3ffe106b484eb3212fd6f7f4af8fe249e1a43245a6eff6c323",
+      "mode": "0644"
+    },
+    {
+      "path": "INPUT-BINDINGS.json",
+      "bytes": 4624,
+      "sha256": "a91d433d1d9df9595d6bf81c35d1f03d95dd9120be19a0773d9a83e166c2876b",
+      "mode": "0644"
+    },
+    {
+      "path": "MANIFEST.json",
+      "bytes": 1685,
+      "sha256": "c16229cdd60be8c0baf4cb1f5971f64194e5cd8f01223c5dde69393fbeebfea3",
+      "mode": "0644"
+    },
+    {
+      "path": "PEER-GIT-READ.json",
+      "bytes": 7605,
+      "sha256": "ff919ceb8d6a653d5dd08c27e7bbf4d03b497651df12d8b240280c95c2015e15",
+      "mode": "0644"
+    },
+    {
+      "path": "REVIEW.json",
+      "bytes": 7652,
+      "sha256": "84724231c7fbaccb867489811b5ab653ba2740e4ad11287348a407a16c8c1a4d",
+      "mode": "0644"
+    },
+    {
+      "path": "STATIC-CHECKER.py",
+      "bytes": 8816,
+      "sha256": "e07c1926f4366d2c450ef52b9043efd810cd03057dd8a72cb4b300dd6ee39f64",
+      "mode": "0644"
+    },
+    {
+      "path": "STATIC-CHECKS.json",
+      "bytes": 10174,
+      "sha256": "970ba465bf0688100ecdc2292078fafabb5a4dc9d3d098cc3d41a9f6536966df",
+      "mode": "0644"
+    }
+  ],
+  "fileCount": 9,
+  "payloadBytes": 62917,
+  "allReadbackExact": true,
+  "sourceOrTestsExecuted": false,
+  "macActions": 0
+}

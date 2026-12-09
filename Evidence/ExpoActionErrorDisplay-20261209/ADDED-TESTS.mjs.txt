@@ -1,0 +1,62 @@
+
+test('an unformattable handler rejection is a failed reply and the next request is serviced', async () => {
+  const rejection = Object.create(null);
+  rejection.reason = 'synthetic unavailable';
+  const replies = [];
+  const operations = [];
+  const closed = new Error('test session closed');
+  let reads = 0;
+  const invoke = async (operation, payload) => {
+    operations.push(operation);
+    if (operation === 'actions.register') return { ok: true };
+    if (operation === 'actions.next') {
+      if (reads === 0) { reads++; return firstDelivery; }
+      if (reads === 1) { reads++; return secondDelivery; }
+      throw closed;
+    }
+    assert.equal(operation, 'actions.complete');
+    replies.push(payload);
+    return completionACK(payload.id === firstDelivery.id ? firstDelivery : secondDelivery);
+  };
+  await assert.rejects(serveMiniAppActions(invoke, { search: request => {
+    if (request.id === firstDelivery.id) throw rejection;
+    return 'second-result';
+  } }), error => error === closed);
+  assert.deepEqual(replies, [
+    { id: firstDelivery.id, deliveryID: firstDelivery.deliveryID, error: 'Action failed.' },
+    { id: secondDelivery.id, deliveryID: secondDelivery.deliveryID, value: 'second-result' }
+  ]);
+  assert.deepEqual(operations, [
+    'actions.register', 'actions.next', 'actions.complete',
+    'actions.next', 'actions.complete', 'actions.next'
+  ]);
+});
+
+test('an unreadable Error message still produces a failed completion', async () => {
+  const rejection = new Error('synthetic failure');
+  Object.defineProperty(rejection, 'message', {
+    get() { throw new Error('synthetic display unavailable'); }
+  });
+  const ops = await oneRequest(() => { throw rejection; });
+  assert.deepEqual(ops.find(x => x.operation === 'actions.complete').payload,
+    { id: 'request-1', error: 'Action failed.' });
+});
+
+test('a non-string Error message cannot become a successful reply', async () => {
+  const rejection = new Error('synthetic failure');
+  rejection.message = { reason: 'synthetic non-string display' };
+  const ops = await oneRequest(() => { throw rejection; });
+  const completion = ops.find(x => x.operation === 'actions.complete').payload;
+  assert.deepEqual(completion, { id: 'request-1', error: 'Action failed.' });
+  assert.equal(typeof completion.error, 'string');
+  assert.equal(Object.hasOwn(completion, 'value'), false);
+});
+
+test('ordinary Error and string rejections retain their exact display text', async () => {
+  for (const rejection of [new Error('synthetic failure'), new Error(''), 'synthetic string', '']) {
+    const expected = rejection instanceof Error ? rejection.message : rejection;
+    const ops = await oneRequest(() => { throw rejection; });
+    assert.deepEqual(ops.find(x => x.operation === 'actions.complete').payload,
+      { id: 'request-1', error: expected });
+  }
+});
