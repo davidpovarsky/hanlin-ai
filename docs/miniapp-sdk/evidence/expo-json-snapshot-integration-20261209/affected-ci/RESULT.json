@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "Scripts/CI/plan_affected_validation.py",
+    "--repository",
+    "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+    "--base-sha",
+    "7b71827eaf285d8550cf5459d013105256fe314c",
+    "--head-sha",
+    "91dc8495093660b9afbd4d24ff77013816cb5a16",
+    "--json-output",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-json-snapshot-integration01/affected-ci/PLAN.json"
+  ],
+  "exitCode": 0,
+  "elapsedSeconds": 31.126436877064407,
+  "stdoutSHA256": "6463582fc869ef79c9a9d9ca8ae135335a215456511c56d3c75222b08a6b758f",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "planSHA256": "4548b70dfb9dcd360d262d2a509fef62a88d2ee13ebcd04cbebcbb1a74be660b",
+  "scope": "Original affected validation planning only; selected groups were not executed."
+}
