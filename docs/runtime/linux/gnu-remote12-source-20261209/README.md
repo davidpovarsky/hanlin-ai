@@ -23,3 +23,9 @@ The original14-request ceiling remains; required counts are9 and3. Each fixed pr
 A first failure retains bounded partial bytes and closes with unstarted aliases; successful bytes are renamed to their fixed alias without normalization. Raw operational receipts remain private candidates for later safe projection. No actual output or capacity path was probed during preparation.
 
 Source syntax/identity/AST proofs are preparation only. Independent source review and root's separate actual authorization are required before operation. Historical evidence remains unchanged; source custody completeness, legal/security/product/distribution and G0/G1 acceptance remain open.
+
+## Narrow ledger-schema successor
+
+The original frozen source d01f18cb42479c703f76cf66deb6b4cc90527cbe is preserved. Independent static review found GNU12-SOURCE-001: it compared the retained ledger's nested literalChecksumRowAccountingOnly object with boolean True, which would stop before any request. This successor binds that exact object, schema and historical source-time fields. The source-time 201 baseline and pending conditional 203/204 history remain unchanged; the separate pinned root intake remains the authority for accepted 204. No collector was imported, invoked or tested.
+
+Only validate_spec and one fixed literal constant change in each collector. The request, authentication, run, deadlines and limits remain byte-identical to the predecessor. The predecessor static-source-correspondence.json is historical; ledger-schema-correction.json supplies the successor's new source/spec identities and exact-object correspondence. The original raw-transport-delta.patch snippet remains unchanged, including its inherited missing-final-newline formatting limit; the full collector-delta.patch is regenerated from the exact original UNIT6 source. Existing pending outer templates still bind the blocked predecessor and must not be used for this successor.

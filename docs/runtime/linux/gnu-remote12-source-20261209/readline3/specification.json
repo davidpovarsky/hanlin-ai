@@ -26,7 +26,7 @@
       "sha512": "6b3ebffe994d0cd4d3466b15e3aee9a73613109283a4442f3bf10e28edcd1204df824c71356d66d01ac21014a806023a101fedf94526a19f6f590d9ffdc864cd"
     }
   ],
-  "collector_sha256": "a3cfbbb260d1ca68d27a31694ee86b27b1b9f5c81ca6bb4e9358b0900ee215b6",
+  "collector_sha256": "2ed7ff1c492f0b2a988ca1bde2c591ef0b906440f131c6a912d698338f7f9ff6",
   "excluded_checksum_names": [
     "readline-8.3.tar.gz",
     "fix-ncurses-underlinking.patch",
@@ -35,6 +35,44 @@
   "execution_envelope": {
     "outer_process_seconds": 600,
     "sentinel_seconds": 660
+  },
+  "historical_ledger_scope": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "acceptedSourceTimeBaseline": {
+      "acceptedCount": 201,
+      "acceptedRoot": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+      "authority": "Root acceptance handoff04:28UTC; exact existing Git bytes verified here.",
+      "currentCustodyDelta": 0,
+      "ledger": {
+        "bytes": 76192,
+        "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+        "gitCommit": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+        "path": "docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json",
+        "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+      },
+      "newResultVerificationPerformed": false,
+      "nodeTemplateNotCounted": true,
+      "schema": 1,
+      "total": 266
+    },
+    "literalChecksumRowAccountingOnly": {
+      "acceptedAtSourceFreeze": 201,
+      "conditionalAfterNetbaseAcceptance": 203,
+      "conditionalIfRootSeparatelyAcceptsNode1AndNetbase": 204,
+      "conditionalUnresolvedAfterNetbaseAcceptance": 63,
+      "conditionalUnresolvedIfBothSeparatelyAccepted": 62,
+      "currentRootAcceptedTotalNotAsserted": true,
+      "netbaseAdditionalRows": 2,
+      "separateNode1AddedHere": 0,
+      "total": 266,
+      "withoutReferencedCustodyAtSourceFreeze": 65
+    },
+    "newDistinctRows": 2,
+    "priorSnapshotModified": false,
+    "rootAcceptance": "PENDING",
+    "schema": 1,
+    "type": "two_additive_original_netbase_raw_text_custody_rows"
   },
   "initial_source_declaration": "source=\"https://ftp.gnu.org/gnu/readline/readline-$_myver.tar.gz\n\tfix-ncurses-underlinking.patch\n\tinputrc\n\t\"",
   "inputs": [

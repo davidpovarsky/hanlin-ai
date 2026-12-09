@@ -54,7 +54,7 @@
       "sha512": "07f37cee118e510ae58ea408f9d97b942017e1378532d4e3cd5a4d7405994ddadaba5d3ddb4bbda6b375760967faa51add7f46914ba919a27c14e7036f64f3be"
     }
   ],
-  "collector_sha256": "cd93f0ce42dca24186f7f2b56539f5b4f534fd9cd4ba893d82d01e3d4892a262",
+  "collector_sha256": "81592973d0a3e2f0f98d497098407ddde0465cf405dbdbfe6799cdc33c1038d7",
   "excluded_checksum_names": [
     "bash-5.3-1.tar.gz",
     "bashrc",
@@ -64,6 +64,44 @@
   "execution_envelope": {
     "outer_process_seconds": 600,
     "sentinel_seconds": 660
+  },
+  "historical_ledger_scope": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "acceptedSourceTimeBaseline": {
+      "acceptedCount": 201,
+      "acceptedRoot": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+      "authority": "Root acceptance handoff04:28UTC; exact existing Git bytes verified here.",
+      "currentCustodyDelta": 0,
+      "ledger": {
+        "bytes": 76192,
+        "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+        "gitCommit": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+        "path": "docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json",
+        "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+      },
+      "newResultVerificationPerformed": false,
+      "nodeTemplateNotCounted": true,
+      "schema": 1,
+      "total": 266
+    },
+    "literalChecksumRowAccountingOnly": {
+      "acceptedAtSourceFreeze": 201,
+      "conditionalAfterNetbaseAcceptance": 203,
+      "conditionalIfRootSeparatelyAcceptsNode1AndNetbase": 204,
+      "conditionalUnresolvedAfterNetbaseAcceptance": 63,
+      "conditionalUnresolvedIfBothSeparatelyAccepted": 62,
+      "currentRootAcceptedTotalNotAsserted": true,
+      "netbaseAdditionalRows": 2,
+      "separateNode1AddedHere": 0,
+      "total": 266,
+      "withoutReferencedCustodyAtSourceFreeze": 65
+    },
+    "newDistinctRows": 2,
+    "priorSnapshotModified": false,
+    "rootAcceptance": "PENDING",
+    "schema": 1,
+    "type": "two_additive_original_netbase_raw_text_custody_rows"
   },
   "initial_source_declaration": "source=\"$pkgname-$_myver-1.tar.gz::https://ftp.gnu.org/gnu/bash/bash-$_myver.tar.gz\n\tbashrc\n\tbash-noinfo.patch\n\tprofile-bashrc.sh\n\t\"",
   "inputs": [

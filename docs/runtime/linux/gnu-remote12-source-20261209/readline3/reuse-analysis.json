@@ -7,12 +7,42 @@
   },
   "behavioralTestsRun": false,
   "collector": {
-    "bytes": 41663,
-    "sha256": "a3cfbbb260d1ca68d27a31694ee86b27b1b9f5c81ca6bb4e9358b0900ee215b6"
+    "bytes": 43462,
+    "sha256": "2ed7ff1c492f0b2a988ca1bde2c591ef0b906440f131c6a912d698338f7f9ff6"
   },
   "collectorImported": false,
   "collectorInvoked": false,
   "immutableBlobDelta": "Only optional revision=REFERENCE plus using that fixed revision; normalized body is exact baseline. Each new fixed reference is bounded to its exact known byte length.",
+  "ledgerSchemaCorrection": {
+    "allOtherDefinitionCount": 17,
+    "allOtherDefinitionsByteAndASTIdentical": [
+      "StopOperation",
+      "DeadlineExceeded",
+      "require",
+      "sha",
+      "now",
+      "encoded",
+      "unique_json",
+      "EvidenceWriter",
+      "save",
+      "deadline_signal",
+      "cancellation_signal",
+      "arm",
+      "immutable_blob",
+      "authenticate_raw_body",
+      "request_once",
+      "run",
+      "main"
+    ],
+    "collectorImportedOrInvoked": false,
+    "historicalObjectAndSchemaBound": true,
+    "newConstant": "HISTORICAL_LEDGER_SCOPE",
+    "onlyChangedDefinition": "validate_spec",
+    "predecessorCollectorSHA256": "a3cfbbb260d1ca68d27a31694ee86b27b1b9f5c81ca6bb4e9358b0900ee215b6",
+    "predecessorCommit": "d01f18cb42479c703f76cf66deb6b4cc90527cbe",
+    "rootIntake204AuthorityUnchanged": true,
+    "twoExactTextReversalsRecoverPredecessor": true
+  },
   "modifiedDefinitions": [
     "immutable_blob",
     "validate_spec",

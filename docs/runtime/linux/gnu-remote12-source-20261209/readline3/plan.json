@@ -47,7 +47,7 @@
     "--expected-commit",
     "EXACT_REVIEWED_CONTROLLER_COMMIT",
     "--expected-spec-sha256",
-    "9bfd851e52b022fccfefe0a09f62d979f663597c374f20b6587aeb1baf32682d"
+    "0ea052376c1afb7cb855df6d04a516879b559e243dad04575081a2b257fa9426"
   ],
   "fixedInputs": [
     {
@@ -163,6 +163,50 @@
   ],
   "installedVersion": "8.3.3-r1",
   "key18PendingExcluded": true,
+  "ledgerSchemaCorrection": {
+    "historicalLedgerScope": {
+      "G0Approved": false,
+      "G1Approved": false,
+      "acceptedSourceTimeBaseline": {
+        "acceptedCount": 201,
+        "acceptedRoot": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+        "authority": "Root acceptance handoff04:28UTC; exact existing Git bytes verified here.",
+        "currentCustodyDelta": 0,
+        "ledger": {
+          "bytes": 76192,
+          "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+          "gitCommit": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+          "path": "docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json",
+          "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+        },
+        "newResultVerificationPerformed": false,
+        "nodeTemplateNotCounted": true,
+        "schema": 1,
+        "total": 266
+      },
+      "literalChecksumRowAccountingOnly": {
+        "acceptedAtSourceFreeze": 201,
+        "conditionalAfterNetbaseAcceptance": 203,
+        "conditionalIfRootSeparatelyAcceptsNode1AndNetbase": 204,
+        "conditionalUnresolvedAfterNetbaseAcceptance": 63,
+        "conditionalUnresolvedIfBothSeparatelyAccepted": 62,
+        "currentRootAcceptedTotalNotAsserted": true,
+        "netbaseAdditionalRows": 2,
+        "separateNode1AddedHere": 0,
+        "total": 266,
+        "withoutReferencedCustodyAtSourceFreeze": 65
+      },
+      "newDistinctRows": 2,
+      "priorSnapshotModified": false,
+      "rootAcceptance": "PENDING",
+      "schema": 1,
+      "type": "two_additive_original_netbase_raw_text_custody_rows"
+    },
+    "historicalScope": "Exact nested object/schema and source-time pending acceptance; current custody comes only from the separate pinned root intake.",
+    "issue": "GNU12-SOURCE-001",
+    "noRuntimeOrRequestPerformed": true,
+    "predecessorCommit": "d01f18cb42479c703f76cf66deb6b4cc90527cbe"
+  },
   "legalClearance": false,
   "limits": {
     "campaign_seconds": 600,

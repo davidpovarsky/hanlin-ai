@@ -1,28 +1,34 @@
 {
   "files": [
     {
-      "bytes": 2970,
-      "gitBlobID": "cad9bf79f8e588f7cca18935398215cae9ef1935",
+      "bytes": 4239,
+      "gitBlobID": "2621a2712581303a710f9872fad1d414fff50c52",
       "path": "README.md",
-      "sha256": "24cff3a97ae96b104fba9624cc6ae25b78cbb0360f93d713780d988eecb228d5"
+      "sha256": "7d2896123c93af25d746902aa3199b19dd9f36bbcdf0627781c837f37497739b"
     },
     {
-      "bytes": 44999,
-      "gitBlobID": "fbad9d1b8bd322839fc178633a61fd2eb5793b57",
+      "bytes": 46798,
+      "gitBlobID": "86c04df9609044ebba7cbc801778927d9b500dad",
       "path": "bash9/collect_raw_text.py",
-      "sha256": "cd93f0ce42dca24186f7f2b56539f5b4f534fd9cd4ba893d82d01e3d4892a262"
+      "sha256": "81592973d0a3e2f0f98d497098407ddde0465cf405dbdbfe6799cdc33c1038d7"
     },
     {
-      "bytes": 60114,
-      "gitBlobID": "7ffb63734e741d586752231cf261d48c462e6a5b",
+      "bytes": 61921,
+      "gitBlobID": "8fca2f32fd7ca84e2b16f48f79df238d80048be9",
       "path": "bash9/collector-delta.patch",
-      "sha256": "30d5e546ec4441b8746db9d34ba537a1f3d1b7fbf654afe87b5be91deb9317bc"
+      "sha256": "dd507b5e7786cce4f7493863f7561c6b35e8c5b31de8698d4784dcd478fd7a91"
     },
     {
-      "bytes": 13048,
-      "gitBlobID": "d798b59111d172d63ff2873bfe98a87ad3e03c7a",
+      "bytes": 8369,
+      "gitBlobID": "e86e17876375e4b1b0442f87fb782b6763c3a742",
+      "path": "bash9/ledger-schema-correction.patch",
+      "sha256": "eedaa9e28b923a133f1ddac37d4f9c4c3db63a5b37ae3c342c769bcdef0e2de6"
+    },
+    {
+      "bytes": 14966,
+      "gitBlobID": "2b5d6ab2579efa84a314abfa129e2ef268ccec32",
       "path": "bash9/plan.json",
-      "sha256": "4227896c726357f8f390a53818154aa8eecc0c20e47049962cc5a68e5ea287c6"
+      "sha256": "e52bf6a937a8be029bc34edbb26e49edc9e5a6dcfc09bf1948ec0b7139511db1"
     },
     {
       "bytes": 14547,
@@ -37,28 +43,34 @@
       "sha256": "0d14ac89ceac96bfd3e8c23a70001901c8a783e03725ea316e1614226994395a"
     },
     {
-      "bytes": 4823,
-      "gitBlobID": "5c83fd2ce8ed16625dbcdcc182bf4dee4fdde63d",
+      "bytes": 5731,
+      "gitBlobID": "18492ec9107212c8f12a938a72cdb4f3aa9b23ba",
       "path": "bash9/reuse-analysis.json",
-      "sha256": "813a689e60f7c344c197926009f9870996b50fda164f9a9d3402b3d5731839e8"
+      "sha256": "9af554be4e53f9e733c43e2564d9b6be477a9b67645f6f7449190ce5be4c55b6"
     },
     {
-      "bytes": 14559,
-      "gitBlobID": "b0bd379fcf9444012c08e495a245bee859cbd99a",
+      "bytes": 16072,
+      "gitBlobID": "b08c0fb164e7438fd79e703406b8bd60e9c62cde",
       "path": "bash9/specification.json",
-      "sha256": "195a2ba15a7bc13ab5dc4ed35b2c5e5eebe161d6f2005d5a09174dc1e47b66a7"
+      "sha256": "a6ef850f19b1d1c339f31d27354c910233ef95c1d5409a84c304ced84287c6fe"
     },
     {
-      "bytes": 2507,
-      "gitBlobID": "845189f148e2bcc92a8b1aaf3ddc025ae395b879",
+      "bytes": 2830,
+      "gitBlobID": "f0fbff0cf09bc388a1577661598cfbcf0d1aaa46",
       "path": "batch-plan.json",
-      "sha256": "5b645f24d2fb1a0f1c9b25368f22661307c693ebcd45baf2e23434acb7c9b06b"
+      "sha256": "83f7e3742bde1f4f92d30f8bee39b0cf635b6b2ad5f339469c5b5e6251a48ea0"
     },
     {
-      "bytes": 1089,
-      "gitBlobID": "a79da276519006054449b2a57f5db9bb3b0794d2",
+      "bytes": 2658,
+      "gitBlobID": "3dfc93677384e173a13c30427820214e1cff3775",
       "path": "current-accepted-custody-reference.json",
-      "sha256": "933ad0984f71ac234723c3eae3be79455098b16fdab06bd6a382d99284c4d8ba"
+      "sha256": "63d61c42e7837627e1791cea4a2fc690a16735056f6059d5075dc3bb09c5a55f"
+    },
+    {
+      "bytes": 5845,
+      "gitBlobID": "595e1b8f411f9ae0b6c13e75f88ff9bda0e3273b",
+      "path": "ledger-schema-correction.json",
+      "sha256": "56e3d96e6ab82b9029e277a8556f58949a1f44ec7a873a0fd3c3d215d1d1ef4e"
     },
     {
       "bytes": 510,
@@ -67,22 +79,28 @@
       "sha256": "f08c75d0b21d325c9b5e1e03fc2f05e24ffc951dc7b3b8e8f64098a7c8c8ec80"
     },
     {
-      "bytes": 41663,
-      "gitBlobID": "808d8f1c137a306a0e3fd70ed77ca347846db96a",
+      "bytes": 43462,
+      "gitBlobID": "0eeaae8e598b0e80da8a1ca128f53588e31aadef",
       "path": "readline3/collect_raw_text.py",
-      "sha256": "a3cfbbb260d1ca68d27a31694ee86b27b1b9f5c81ca6bb4e9358b0900ee215b6"
+      "sha256": "2ed7ff1c492f0b2a988ca1bde2c591ef0b906440f131c6a912d698338f7f9ff6"
     },
     {
-      "bytes": 56782,
-      "gitBlobID": "74588b18642ad0eb6496a79c78fcca6a48b59ad8",
+      "bytes": 58589,
+      "gitBlobID": "79771547cc833cda7c944475db5a5e15d835f79e",
       "path": "readline3/collector-delta.patch",
-      "sha256": "4e785a81602af578af82cb7684c13b3887af7c56d3fe6487d5eb03910f4d6fbb"
+      "sha256": "cdf581fbed12f8b3f1a716c8014edd4e7eb5459a8d9a6156b9f22a0069eb97e0"
     },
     {
-      "bytes": 9266,
-      "gitBlobID": "de31d2a347fd123606160b92552f0dd24380aff8",
+      "bytes": 8421,
+      "gitBlobID": "47e5a08e14a52557f899c5ab658a101b121d433e",
+      "path": "readline3/ledger-schema-correction.patch",
+      "sha256": "548e41d126ab8a46408fc0eca655b2262927b283b1f5527ea5a82c2ead934355"
+    },
+    {
+      "bytes": 11184,
+      "gitBlobID": "f5a6a5d0f63d5979bbf1e67f1420fe4f3ff9f3b0",
       "path": "readline3/plan.json",
-      "sha256": "fd8cbeae4fff47b6303631a0642624c43f095eec6e314e76946bf037cddb3330"
+      "sha256": "dd97c6ba7abd47eb1dc3175c16f23d3c680b05cfda0a0dca888cb503c441cb28"
     },
     {
       "bytes": 14551,
@@ -97,16 +115,16 @@
       "sha256": "7fb2cbe59c5907072e0bf8f5af1fa2e32e88029103e29e6c8efb68d1a92844c2"
     },
     {
-      "bytes": 4823,
-      "gitBlobID": "c0f1dbcd6cbaf2d2ca9910d318f300bfba165275",
+      "bytes": 5731,
+      "gitBlobID": "bd8e621c709fa0f2395b4df31594f47d1faf2f5b",
       "path": "readline3/reuse-analysis.json",
-      "sha256": "b23af521629c65cc98559a0d659e936fc99d030dc16cf6c59407e52096d6dd70"
+      "sha256": "598ad5760f815c90ca473d3137b1a19f811b6410b2f907b3c78ea82d5d24cad9"
     },
     {
-      "bytes": 10717,
-      "gitBlobID": "024e8f28fd737e9d4a86fc35ec6e126e9fd037dc",
+      "bytes": 12230,
+      "gitBlobID": "4a024a2bedd487b75b589d7d4c93cbc3ae9db7a4",
       "path": "readline3/specification.json",
-      "sha256": "9bfd851e52b022fccfefe0a09f62d979f663597c374f20b6587aeb1baf32682d"
+      "sha256": "0ea052376c1afb7cb855df6d04a516879b559e243dad04575081a2b257fa9426"
     },
     {
       "bytes": 4465,
@@ -133,8 +151,8 @@
       "sha256": "720781958d9394417e282385ea0f94d8df1ab9600d25f8b8ed2279e3bd71a137"
     }
   ],
-  "payloadBytes": 314613,
-  "payloadFiles": 22,
+  "payloadBytes": 356299,
+  "payloadFiles": 25,
   "schema": 1,
   "scope": "Source-only fixed GNU12 profiles; raw operational records absent; manifest excludes itself"
 }
