@@ -1,0 +1,141 @@
+{
+  "status": "RUNNING",
+  "startedUTC": "2026-12-09T01:43:36.702703+00:00",
+  "authoritySHA256": "67910ad8812cc89f7de3026ec7b1af4c9170443dbe699852cbb001e4ea8bd249",
+  "ledgerMessage": {
+    "ok": true,
+    "id": "msg-55cb2f5324074214ad85fb369a9a0ff1",
+    "created_at": 1796780550,
+    "target": "all"
+  },
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests"
+  ],
+  "commandCeilingSeconds": 180,
+  "timeoutCleanupSeconds": 5,
+  "toolEnvelopeRequestedSeconds": 220,
+  "expectedMethods": 2,
+  "sourceBefore": [
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 758886,
+      "sha256": "e697abbdb94b7d2c4391643eb3a4c35d0bf2a617a33c609c4b66477d25f90b04",
+      "mode": "0o664",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596043,
+      "mtimeNs": 1796780615354475158
+    },
+    {
+      "path": "source/Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+      "bytes": 60414,
+      "sha256": "5e4a8e9e1677a32b42d89af8e86a0fa9f6b0cebeb9758fc02bd08e1ae70cd6af",
+      "mode": "0o664",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596046,
+      "mtimeNs": 1796780615355308072
+    },
+    {
+      "path": "source/Scripts/SDK/generate_app_intents_resources.py",
+      "bytes": 6638,
+      "sha256": "2b37a2164138973054b4bf296806a8f9dbce8db88b251232db944ad5ea004a72",
+      "mode": "0o664",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596049,
+      "mtimeNs": 1796780615355527280
+    },
+    {
+      "path": "source/Scripts/SDK/install.py",
+      "bytes": 27917,
+      "sha256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+      "mode": "0o775",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596050,
+      "mtimeNs": 1796780615355669029
+    },
+    {
+      "path": "source/Scripts/SDK/native_artifacts.py",
+      "bytes": 55791,
+      "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+      "mode": "0o775",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596051,
+      "mtimeNs": 1796780615355806696
+    },
+    {
+      "path": "source/Scripts/SDK/tests/test_app_intents_install.py",
+      "bytes": 6824,
+      "sha256": "f1c9903bd3cb3786102c884c4651ee6d5a14840e6c41b04b4874feeb3b8b2ffc",
+      "mode": "0o664",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596053,
+      "mtimeNs": 1796780615356164986
+    },
+    {
+      "path": "source/Scripts/SDK/tests/test_install.py",
+      "bytes": 20286,
+      "sha256": "5d8e49dd0c35b27b7a20a3672b14e1f6da371adf334b5029e92d4c4ee7d1cea8",
+      "mode": "0o664",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596054,
+      "mtimeNs": 1796780615356293111
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "bytes": 4507,
+      "sha256": "7946e0e691289da4eafe187045bed1cbee8431b5a45003de8fb38ee2d7958f39",
+      "mode": "0o644",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596036,
+      "mtimeNs": 1796780615354027576
+    }
+  ],
+  "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "testEnvironment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "PATH": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin",
+    "HANLIN_SDK_TEST_ROOT": "/Users/m1/builds/hanlin-share-package-ingress-localization-3be487f3/runtime/fixtures",
+    "TMPDIR": "/Users/m1/builds/hanlin-share-package-ingress-localization-3be487f3/runtime/tmp",
+    "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/m1/builds/hanlin-share-package-ingress-localization-3be487f3/runtime/module-cache/swiftpm",
+    "CLANG_MODULE_CACHE_PATH": "/Users/m1/builds/hanlin-share-package-ingress-localization-3be487f3/runtime/module-cache/clang",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "controllerPID": 71472,
+  "controllerPGID": 71472,
+  "signalsSent": [],
+  "nativeAcceptance": false,
+  "preTestResources": [
+    {
+      "utc": "2026-12-09T01:43:35.522625+00:00",
+      "freeBytes": 20992475136,
+      "pressure": 1,
+      "availableBytes": 4728864768,
+      "swapouts": 24416650,
+      "pageSize": 16384,
+      "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     7682.\nPages active:                                 287823.\nPages inactive:                               280945.\nPages speculative:                              6745.\nPages throttled:                                   0.\nPages wired down:                             279642.\nPages purgeable:                                4297.\n\"Translation faults\":                    27275045893.\nPages copy-on-write:                       712591463.\nPages zero filled:                       15839051180.\nPages reactivated:                        1067806440.\nPages purged:                               73318334.\nFile-backed pages:                            194706.\nAnonymous pages:                              380807.\nPages stored in compressor:                   465560.\nPages occupied by compressor:                 152211.\nDecompressions:                           1120180302.\nCompressions:                             1591903415.\nPageins:                                  1092123268.\nPageouts:                                    3570675.\nSwapins:                                    20115636.\nSwapouts:                                   24416650.\n"
+    },
+    {
+      "utc": "2026-12-09T01:43:36.689812+00:00",
+      "freeBytes": 20992503808,
+      "pressure": 1,
+      "availableBytes": 4722343936,
+      "swapouts": 24416650,
+      "pageSize": 16384,
+      "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     7151.\nPages active:                                 288203.\nPages inactive:                               281078.\nPages speculative:                              6912.\nPages throttled:                                   0.\nPages wired down:                             279578.\nPages purgeable:                                4299.\n\"Translation faults\":                    27275051693.\nPages copy-on-write:                       712591878.\nPages zero filled:                       15839052116.\nPages reactivated:                        1067806444.\nPages purged:                               73318334.\nFile-backed pages:                            195142.\nAnonymous pages:                              381051.\nPages stored in compressor:                   465315.\nPages occupied by compressor:                 152126.\nDecompressions:                           1120180548.\nCompressions:                             1591903415.\nPageins:                                  1092123543.\nPageouts:                                    3570675.\nSwapins:                                    20115636.\nSwapouts:                                   24416650.\n"
+    }
+  ],
+  "testPID": 71487,
+  "testPGID": 71487
+}

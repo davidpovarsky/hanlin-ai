@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "git",
+    "-C",
+    "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+    "diff",
+    "--cached",
+    "--check",
+    "--",
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+    "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift",
+    "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+    "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+    "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": ""
+}

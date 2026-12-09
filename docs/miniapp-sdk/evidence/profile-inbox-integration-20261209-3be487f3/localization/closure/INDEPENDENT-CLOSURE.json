@@ -1,0 +1,258 @@
+{
+  "schema": "LOCALIZATION_MAC2_INDEPENDENT_CLOSURE_01",
+  "status": "EXACT_INPUTS_TWO_TESTS_AND_KNOWN_SCOPE_CLOSED",
+  "startedUTC": "2026-12-09T01:48:47.265214+00:00",
+  "readerPID": 74548,
+  "readerPGID": 74548,
+  "signalsSent": [],
+  "candidateExecuted": false,
+  "testExecuted": false,
+  "observations": [
+    {
+      "atUTC": "2026-12-09T01:48:47.362672+00:00",
+      "knownExistenceChecks": [
+        {
+          "kind": "pid",
+          "id": 71472,
+          "state": "ESRCH",
+          "operation": "existence query with signal zero"
+        },
+        {
+          "kind": "pid",
+          "id": 71487,
+          "state": "ESRCH",
+          "operation": "existence query with signal zero"
+        },
+        {
+          "kind": "pgid",
+          "id": 71472,
+          "state": "ESRCH",
+          "operation": "existence query with signal zero"
+        },
+        {
+          "kind": "pgid",
+          "id": 71487,
+          "state": "ESRCH",
+          "operation": "existence query with signal zero"
+        }
+      ],
+      "remainingKnownOrExactScope": []
+    },
+    {
+      "atUTC": "2026-12-09T01:48:48.512114+00:00",
+      "knownExistenceChecks": [
+        {
+          "kind": "pid",
+          "id": 71472,
+          "state": "ESRCH",
+          "operation": "existence query with signal zero"
+        },
+        {
+          "kind": "pid",
+          "id": 71487,
+          "state": "ESRCH",
+          "operation": "existence query with signal zero"
+        },
+        {
+          "kind": "pgid",
+          "id": 71472,
+          "state": "ESRCH",
+          "operation": "existence query with signal zero"
+        },
+        {
+          "kind": "pgid",
+          "id": 71487,
+          "state": "ESRCH",
+          "operation": "existence query with signal zero"
+        }
+      ],
+      "remainingKnownOrExactScope": []
+    }
+  ],
+  "errors": [],
+  "namespace": "/Users/m1/builds/hanlin-share-package-ingress-localization-3be487f3",
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "uid": 501,
+  "sourceFiles": [
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 758886,
+      "sha256": "e697abbdb94b7d2c4391643eb3a4c35d0bf2a617a33c609c4b66477d25f90b04",
+      "mode": "0o664",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596043,
+      "mtimeNs": 1796780615354475158
+    },
+    {
+      "path": "source/Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+      "bytes": 60414,
+      "sha256": "5e4a8e9e1677a32b42d89af8e86a0fa9f6b0cebeb9758fc02bd08e1ae70cd6af",
+      "mode": "0o664",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596046,
+      "mtimeNs": 1796780615355308072
+    },
+    {
+      "path": "source/Scripts/SDK/generate_app_intents_resources.py",
+      "bytes": 6638,
+      "sha256": "2b37a2164138973054b4bf296806a8f9dbce8db88b251232db944ad5ea004a72",
+      "mode": "0o664",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596049,
+      "mtimeNs": 1796780615355527280
+    },
+    {
+      "path": "source/Scripts/SDK/install.py",
+      "bytes": 27917,
+      "sha256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+      "mode": "0o775",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596050,
+      "mtimeNs": 1796780615355669029
+    },
+    {
+      "path": "source/Scripts/SDK/native_artifacts.py",
+      "bytes": 55791,
+      "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+      "mode": "0o775",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596051,
+      "mtimeNs": 1796780615355806696
+    },
+    {
+      "path": "source/Scripts/SDK/tests/test_app_intents_install.py",
+      "bytes": 6824,
+      "sha256": "f1c9903bd3cb3786102c884c4651ee6d5a14840e6c41b04b4874feeb3b8b2ffc",
+      "mode": "0o664",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596053,
+      "mtimeNs": 1796780615356164986
+    },
+    {
+      "path": "source/Scripts/SDK/tests/test_install.py",
+      "bytes": 20286,
+      "sha256": "5d8e49dd0c35b27b7a20a3672b14e1f6da371adf334b5029e92d4c4ee7d1cea8",
+      "mode": "0o664",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596054,
+      "mtimeNs": 1796780615356293111
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "bytes": 4507,
+      "sha256": "7946e0e691289da4eafe187045bed1cbee8431b5a45003de8fb38ee2d7958f39",
+      "mode": "0o644",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596036,
+      "mtimeNs": 1796780615354027576
+    }
+  ],
+  "sourcesUnchangedSinceStage": true,
+  "sourceManifest": {
+    "path": "SOURCE-MANIFEST.json",
+    "bytes": 4507,
+    "sha256": "7946e0e691289da4eafe187045bed1cbee8431b5a45003de8fb38ee2d7958f39",
+    "mode": "0o644",
+    "uid": 501,
+    "nlink": 1,
+    "inode": 43596036,
+    "mtimeNs": 1796780615354027576
+  },
+  "packet": {
+    "path": "SOURCE-PACKET.tar.gz",
+    "bytes": 117983,
+    "sha256": "a4d956b6004bf2d9a78e6e8625bf1d560df92646baf3b06112c2d3a1aaa2e314",
+    "mode": "0o644",
+    "uid": 501,
+    "nlink": 1,
+    "inode": 43596035,
+    "mtimeNs": 1796780615353813535
+  },
+  "actualArtifacts": [
+    {
+      "path": "STAGE.json",
+      "bytes": 5975,
+      "sha256": "63e5bde99608d594ce3e2c3219dcf64f389084adfbaaeb5feea14adc4f86c7a9",
+      "mode": "0o644",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596056,
+      "mtimeNs": 1796780615357828315
+    },
+    {
+      "path": "execution01/GENERATOR-CHECK.json",
+      "bytes": 317,
+      "sha256": "55d20328c456cd6f618a2a4a5a25b4fba8f9c6f4b20ef9bc930bc99fa355ce50",
+      "mode": "0o644",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596066,
+      "mtimeNs": 1796780615519653027
+    },
+    {
+      "path": "execution01/RESULT.json",
+      "bytes": 11912,
+      "sha256": "83352f610f5f0b54af94af705c871538cef192756810f4c1b6aabd5d44513c14",
+      "mode": "0o644",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43597183,
+      "mtimeNs": 1796780622382948140
+    },
+    {
+      "path": "execution01/START.json",
+      "bytes": 7183,
+      "sha256": "dddbc5d616ebe147ca5fdff65100aa47cd2e8853f743f9cacac9b84feaa04565",
+      "mode": "0o644",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596068,
+      "mtimeNs": 1796780616708621474
+    },
+    {
+      "path": "execution01/unittest.raw.log",
+      "bytes": 423,
+      "sha256": "1cd348f1864e028e88c011e87b03725070e6742abad4c38237df40af71e482fa",
+      "mode": "0o644",
+      "uid": 501,
+      "nlink": 1,
+      "inode": 43596067,
+      "mtimeNs": 1796780622148087509
+    }
+  ],
+  "temporaryFixturesEmpty": true,
+  "caseLines": [
+    "test_selected_widget_and_application_table_is_installed_and_updates_from_pin (Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests) ... ok",
+    "test_unselected_table_is_absent_and_stale_selected_projection_is_rejected (Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests) ... ok"
+  ],
+  "summaryLines": [
+    "Ran 2 tests in 5.316s",
+    "OK"
+  ],
+  "testSeconds": 5.316,
+  "controllerElapsedSeconds": 5.67509,
+  "generatorCheckExit": 0,
+  "generatorCheckStdout": "AppIntents host projection: 101 keys (18 original retained), en/he/zh-Hans; canonical translations retained\n",
+  "originalResultSHA256": "83352f610f5f0b54af94af705c871538cef192756810f4c1b6aabd5d44513c14",
+  "historicalPostResources": {
+    "utc": "2026-12-09T01:43:42.380266+00:00",
+    "freeBytes": 20991467520,
+    "pressure": 1,
+    "availableBytes": 4789633024,
+    "swapouts": 24416650,
+    "pageSize": 16384,
+    "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     8891.\nPages active:                                 287482.\nPages inactive:                               283445.\nPages speculative:                              3603.\nPages throttled:                                   0.\nPages wired down:                             279635.\nPages purgeable:                                4311.\n\"Translation faults\":                    27275477526.\nPages copy-on-write:                       712639233.\nPages zero filled:                       15839146818.\nPages reactivated:                        1067806454.\nPages purged:                               73318384.\nFile-backed pages:                            191880.\nAnonymous pages:                              382650.\nPages stored in compressor:                   464717.\nPages occupied by compressor:                 151992.\nDecompressions:                           1120181153.\nCompressions:                             1591903415.\nPageins:                                  1092138776.\nPageouts:                                    3570675.\nSwapins:                                    20115640.\nSwapouts:                                   24416650.\n"
+  },
+  "newResourceProbePerformed": false,
+  "nativeAcceptance": false,
+  "scopeLimit": "Paired existence and ps checks cover only the recorded controller/test PIDs and PGIDs and the exact fixture namespace. No whole-host, all-descendant or unobserved XPC closure claim. No signals, cleanup or test replay.",
+  "finishedUTC": "2026-12-09T01:48:48.514191+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "git",
+    "-C",
+    "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+    "merge",
+    "--no-ff",
+    "--no-commit",
+    "--no-edit",
+    "0e0c929e2284614a8114ff174c8fd8795b8e13eb",
+    "f1fa3fdfb5e6ab983338513e6f38a5530339c098"
+  ],
+  "exit": 0,
+  "stdout": "Fast-forwarding to: 0e0c929e2284614a8114ff174c8fd8795b8e13eb\nTrying simple merge with f1fa3fdfb5e6ab983338513e6f38a5530339c098\n",
+  "stderr": "Automatic merge went well; stopped before committing as requested\n"
+}

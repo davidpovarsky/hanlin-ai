@@ -1,0 +1,11 @@
+# Profile/Inbox integration and original installer fixture evidence
+
+Integration source is 9a47a7754de9b527e9f9808d00d618b519bd9af3: original parent82b6 plus independently reviewed Profilef1fa and Inbox0e0. It reuses the canonical PresentationProfile resolver and HanlinShareInboxStore; no competing catalog/runtime/store is added.
+
+The four original inventory/reachability audit commands passed on this combined tree. Their 104-source inventory does not cover PresentationProfile.swift and is not a Swift qualification for that change. Generated semantic changes are limited to recorded source provenance and the two actual Inbox source references. CI adds exactly55 reviewed evidence paths without wildcard widening; original CLI passed. Direct original-API guards confirm exact evidence/docs do not select product validation, the map itself still selects ci_router, and unknown evidence siblings remain rejected. The combined original plan selects44 tests and requires simulator/device/IPA work; those requirements are not completed by a planner PASS.
+
+The original Mac2 localization installer fixture executed once:2/2 PASS in5.316s; generator --check exit0, all seven original inputs and101-key projection exact. Independent known-PID/PGID checks twice and exact namespace inspection found no remaining phase processes. Root acceptance and .25GiB disk/.5GiB RAM release are included. This qualifies the original real-Git/Swift-manifest installation fixtures, not product Swift/AppIntent metadata, Share/Snippet UI, physical devices, RTL, accessibility, signing or distribution.
+
+All Profile/Inbox Swift methods remain NOT_RUN here. Historical failures and raw whitespace diagnostics are retained. Existing Expo30PASS belongs to its previously recorded source cut, not a newly repeated run. A2UI input-reuse review is source evidence only; its837-input packet remains the original004c snapshot plus039c authored overlay, and stage/generate/check are independently gated. Current changed native implementations must be used for later behavioral acceptance.
+
+Two unrelated mode-only worktree changes are preserved and unstaged. No main merge, dependency-pin change, signing or TestFlight occurred. MANIFEST.json records exact copied bytes and their original evidence paths.

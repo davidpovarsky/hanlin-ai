@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "atUTC": "2026-12-09T01:55:00.137463+00:00",
+  "reviewer": "/root/shortcuts_source",
+  "status": "SOURCE_BASED_REUSE_SUPPORTED_NO_PACKET_REFRESH_FOR_THESE_TWO_CUTS",
+  "requestedScope": "Frozen A2UI packet03/current837 vector plus authored14 versus exact profilef1fa3f and Inbox0e0c on82b6",
+  "sourcePacket": {
+    "directory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-generator-source03",
+    "archiveSHA256": "3ce237ca974020866057f00b591e3e3341162789c0c6451bfe56e8931338fd30",
+    "manifestSHA256": "db1a7ef04e5ef264f3fe3b19f8ff54c127c87cd4e497115ceacbfdded56b4338",
+    "inputs": 837,
+    "integrationSnapshot": "004c3d1e2bc225cee7cf2077295aae1b50de7f5d",
+    "authoringBase": "039c6292befba4dfcc2abd75f43dbca4bae4ce30",
+    "authoredSourceCutManifestSHA256": "4aa3bd0db1d9879dd7691641149734e7e3e3b8538367a032eafbff2b1de6b7d2",
+    "compositeMeaning": "Immutable integration004c source vector plus the ten packet inputs from the independently reviewed14-file authored source cut based on039c. Refreshed three bodies originate from004c, not039c."
+  },
+  "existingControl": {
+    "directory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-generator-control-source03",
+    "manifestSHA256": "5fc8e99f862c0ab3524f8bd8611f16ccc2b31ecf4b575ac8437ac6206eebd18c",
+    "peerReviewSHA256": "3c6baaa8b38d08ef6f29607282e0c379c4b9871d031e655be0eea03341a5391b",
+    "changedHere": false,
+    "authorityEffect": "None; this read neither changes nor grants stage/generate/check authority."
+  },
+  "reviewedCuts": [
+    {
+      "commit": "f1fa3fdfb5e6ab983338513e6f38a5530339c098",
+      "parent": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+      "productChanges": 3,
+      "evidenceChanges": 28,
+      "packetIntersections": [],
+      "authoredCutIntersections": []
+    },
+    {
+      "commit": "0e0c929e2284614a8114ff174c8fd8795b8e13eb",
+      "parent": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+      "productChanges": 2,
+      "evidenceChanges": 27,
+      "packetIntersections": [],
+      "authoredCutIntersections": []
+    }
+  ],
+  "pathMap": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+      "before": {
+        "commit": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+        "gitTuple": "100644 blob c48ae4553f5f17edab1e5a9f506b4975b3f1d2a5",
+        "bytes": 13985,
+        "sha256": "4ec72603c1e300e4551faf24073e3c62807b16877b2070c29712397ea141e3f4"
+      },
+      "after": {
+        "commit": "f1fa3fdfb5e6ab983338513e6f38a5530339c098",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+        "gitTuple": "100644 blob 1d9bf8373409888d6423c7fe35c26a8a9dc84e67",
+        "bytes": 14178,
+        "sha256": "891e945e192b1e1e369c0eac1de9c4ad8794c8fa5c39b6b99c193470e8efb7d6"
+      },
+      "in837Packet": false,
+      "in14AuthoredCut": false,
+      "sourceCommit": "f1fa3fdfb5e6ab983338513e6f38a5530339c098",
+      "semantics": "Three-line runtime selected-reference duplicate-payload guard after the existing first match; no package/product/target declaration change.",
+      "generatorReadsBody": false,
+      "generationInputEffect": "NONE_IN_THIS_EXACT_SCOPE"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+      "before": {
+        "commit": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+        "gitTuple": "100644 blob f92037362cbc5cb299f0242eea299c6375e62c4e",
+        "bytes": 9952,
+        "sha256": "14e5867688e86df3136973613ad1243c3899dfbb016b52adb48fe5290faa2d66"
+      },
+      "after": {
+        "commit": "f1fa3fdfb5e6ab983338513e6f38a5530339c098",
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+        "gitTuple": "100644 blob 0bb8b819b29bf23325a21927b3fd4cb4420c0dfb",
+        "bytes": 13631,
+        "sha256": "7fe3f94360e0eaca3bd5e0a0b54e7cf242fcf3f748d02d0d79d9e3336aea32c8"
+      },
+      "in837Packet": false,
+      "in14AuthoredCut": false,
+      "sourceCommit": "f1fa3fdfb5e6ab983338513e6f38a5530339c098",
+      "semantics": "Added original Swift test methods for selected profile behavior; existing test target declaration and path remain unchanged.",
+      "generatorReadsBody": false,
+      "generationInputEffect": "NONE_IN_THIS_EXACT_SCOPE"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+      "before": {
+        "commit": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+        "gitTuple": "100644 blob 487b7659224377d1016b96cb5f3c1affc92d5b54",
+        "bytes": 5091,
+        "sha256": "0ba62c7fbbbe6c72ae60c9bd4d5bf0ed5832a75b083d1a714042195743886ac9"
+      },
+      "after": {
+        "commit": "f1fa3fdfb5e6ab983338513e6f38a5530339c098",
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+        "gitTuple": "100644 blob 82819a4faa0bbb8307b59550300fb2ddee8eaaba",
+        "bytes": 9901,
+        "sha256": "40b17975d3e0269eb9897a04fa457e64d6d0683ae8752cca89006122b22414a3"
+      },
+      "in837Packet": false,
+      "in14AuthoredCut": false,
+      "sourceCommit": "f1fa3fdfb5e6ab983338513e6f38a5530339c098",
+      "semantics": "Added original Swift test methods for duplicate/profile precedence behavior; existing test target declaration and path remain unchanged.",
+      "generatorReadsBody": false,
+      "generationInputEffect": "NONE_IN_THIS_EXACT_SCOPE"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+      "before": {
+        "commit": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+        "gitTuple": "100644 blob 6184da7eeae9ca69d35f5d54aa8edf4fae8ca579",
+        "bytes": 19904,
+        "sha256": "36b6a5d9217f3dad964afaf8c83c8fdd03fd0773789f2e8e91e8c99baf941c2d"
+      },
+      "after": {
+        "commit": "0e0c929e2284614a8114ff174c8fd8795b8e13eb",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+        "gitTuple": "100644 blob 319aacb445ba98d88d5df287db7857abd6262dda",
+        "bytes": 19943,
+        "sha256": "014323f8ca30d56d27646fa9300534ef2127792bab1608d14043d9d111880176"
+      },
+      "in837Packet": false,
+      "in14AuthoredCut": false,
+      "sourceCommit": "0e0c929e2284614a8114ff174c8fd8795b8e13eb",
+      "semantics": "O_NONBLOCK appended at three existing runtime read-open calls; no manifest, path, resource or ownership declaration change.",
+      "generatorReadsBody": false,
+      "generationInputEffect": "NONE_IN_THIS_EXACT_SCOPE"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift",
+      "before": {
+        "commit": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift",
+        "gitTuple": "100644 blob 521d753d3257e5baf813203a72ddbcbebeeeb9de",
+        "bytes": 17808,
+        "sha256": "ef8e5d32329e00a040a307d2c31a372d439657a83f61356134158d5f1cadfd12"
+      },
+      "after": {
+        "commit": "0e0c929e2284614a8114ff174c8fd8795b8e13eb",
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift",
+        "gitTuple": "100644 blob 76efd75db48db6b18518e6cf04bd10f32ab55fc8",
+        "bytes": 23192,
+        "sha256": "d286a54914b2ee71b0af0ba9bb15d2c2340a43d84df48487e3e75ab7d806681e"
+      },
+      "in837Packet": false,
+      "in14AuthoredCut": false,
+      "sourceCommit": "0e0c929e2284614a8114ff174c8fd8795b8e13eb",
+      "semantics": "Appended directory-rejection/ordinary-file contract methods; no new source file, target or resource.",
+      "generatorReadsBody": false,
+      "generationInputEffect": "NONE_IN_THIS_EXACT_SCOPE"
+    }
+  ],
+  "independentChecks": {
+    "comparison": "COMPARISON.json",
+    "comparisonSHA256": "e38aa3e10e6a053f9fa5e39212cb03f3d603f71fa23dbbf748f031dc7503223f",
+    "commonParentExact": true,
+    "packetInputsIntersectingEitherCut": 0,
+    "authoredInputsIntersectingEitherCut": 0,
+    "existingPacketGitPathsUnchangedFrom004cThrough82b6AndBothCuts": 834,
+    "authoredNewSourcesAbsentFromBothBases": [
+      "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIAgentPresentationAdapter.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UICompleteBatchValidator.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIPresentationConsumer.swift"
+    ],
+    "all14AuthoredBaseIdentitiesUnchanged": true,
+    "appSwiftMembershipUnchanged": true,
+    "topPackageManifestMembershipUnchanged": true,
+    "allChangedGitPathsRead": true
+  },
+  "generatorSemantics": {
+    "originalGeneratorSHA256": "340232b550b78e240a55ea68923ade0f62ac25463289061b4dd4b52fb65a2038",
+    "readBoundary": "GENERATOR-READ-BOUNDARY.json",
+    "inputClosure": "29 package declarations, PBX project, exact lock, application products, Python import closure, app761/resource36 path inventory, and three original shared sources retained for custody.",
+    "changedBodyScope": "Two runtime package implementation bodies plus three Swift test bodies; these five paths are outside837 and outside14. They do not change any manifest or filesystem membership used by the original generator.",
+    "expectedOutputEffect": "No ownership/dependency/target/source-list or output-receipt change from these two cuts under the same original generator execution environment.",
+    "actualOutputComparison": "NOT_RUN; no generated output has been created or compared by this audit."
+  },
+  "decision": {
+    "reuseExistingPacketAndControl": true,
+    "refreshRequiredByTheseCuts": false,
+    "keepSnapshotAndOverlayProvenance": true,
+    "doNotRelabelPacketAsComplete82b6OrMergedNativeSource": true,
+    "futureCombinedTree": "If root combines these exact disjoint cuts without changing generator inputs, the same source-input witness applies. A broader future input change must be assessed on its own actual scope.",
+    "nativeBehaviorBoundary": "Any later Swift/native acceptance of profile or Inbox behavior must consume the integrated current product source; the generator-only packet cannot qualify those changed implementations or tests."
+  },
+  "execution": {
+    "sourceEdits": 0,
+    "packetWritesOrRegeneration": 0,
+    "stagerOrControllerRuns": 0,
+    "generatorOrDumpPackageCalls": 0,
+    "testRuns": 0,
+    "MacCalls": 0,
+    "allocationOrRelease": 0
+  },
+  "readMethodNotes": [
+    "The initial metadata read queried two presumed module filenames that were absent in that exact packet. The authoritative INPUT-CLOSURE identified the actual Scripts/CI/IntegrationValidation/project_graph.py and application_products.json paths, which were then read fully. This did not change any packet/source or inference of global absence.",
+    "No old source test or runtime result was replayed or attributed to these cuts."
+  ]
+}

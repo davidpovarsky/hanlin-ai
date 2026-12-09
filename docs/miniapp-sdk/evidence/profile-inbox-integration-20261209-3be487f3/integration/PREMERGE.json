@@ -1,0 +1,102 @@
+{
+  "atUTC": "2026-12-09T01:44:12.545811+00:00",
+  "head": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "branch": "hanlin/shortcuts-sdk-ingress-20261209-3be487f3",
+  "staged": "",
+  "foreign": [
+    {
+      "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source-run03/Scripts/SDK/native_artifacts.py",
+      "sha256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334",
+      "bytes": 50426,
+      "mode": "0o755",
+      "inode": 7888347,
+      "nlink": 59,
+      "uid": 0
+    },
+    {
+      "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source/Scripts/SDK/native_artifacts.py",
+      "sha256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334",
+      "bytes": 50426,
+      "mode": "0o755",
+      "inode": 7888347,
+      "nlink": 59,
+      "uid": 0
+    }
+  ],
+  "commits": [
+    {
+      "commit": "0e0c929e2284614a8114ff174c8fd8795b8e13eb",
+      "parents": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+      "paths": [
+        "Evidence/ShareInboxInputKind-20261209/ADDED-TESTS.swift",
+        "Evidence/ShareInboxInputKind-20261209/AUTHORING-REF-QUERY.json",
+        "Evidence/ShareInboxInputKind-20261209/MANIFEST.json",
+        "Evidence/ShareInboxInputKind-20261209/PRODUCT.patch",
+        "Evidence/ShareInboxInputKind-20261209/PUBLICATION-NOTES.md",
+        "Evidence/ShareInboxInputKind-20261209/README.md",
+        "Evidence/ShareInboxInputKind-20261209/READSET-REFERENCE.json",
+        "Evidence/ShareInboxInputKind-20261209/REVERSAL.json",
+        "Evidence/ShareInboxInputKind-20261209/TEST-STATUS.json",
+        "Evidence/ShareInboxInputKind-20261209/WORKTREE-OWNERSHIP.json",
+        "Evidence/ShareInboxInputKind-20261209/original/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+        "Evidence/ShareInboxInputKind-20261209/original/Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift",
+        "Evidence/ShareInboxInputKind-20261209/peer-review/INDEPENDENT-CHECKS.json",
+        "Evidence/ShareInboxInputKind-20261209/peer-review/MANIFEST.json",
+        "Evidence/ShareInboxInputKind-20261209/peer-review/ORIGINAL-CONTEXTS.json",
+        "Evidence/ShareInboxInputKind-20261209/peer-review/README.md",
+        "Evidence/ShareInboxInputKind-20261209/peer-review/REVIEW-METHOD-CORRECTION.json",
+        "Evidence/ShareInboxInputKind-20261209/peer-review/REVIEW.json",
+        "Evidence/ShareInboxInputKind-20261209/peer-review/TRANSFER.json",
+        "Evidence/ShareInboxInputKind-20261209/provenance/ADDITIONAL-SOURCE-IDENTITY.json",
+        "Evidence/ShareInboxInputKind-20261209/provenance/IMPLEMENTATION-BASE-CHECK.json",
+        "Evidence/ShareInboxInputKind-20261209/provenance/SOURCE-IDENTITY.json",
+        "Evidence/ShareInboxInputKind-20261209/provenance/SOURCE-SCOPE.json",
+        "Evidence/ShareInboxInputKind-20261209/provenance/SOURCE-SEARCHES.json",
+        "Evidence/ShareInboxInputKind-20261209/provenance/TASK-READBACK.json",
+        "Evidence/ShareInboxInputKind-20261209/source/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+        "Evidence/ShareInboxInputKind-20261209/source/Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+        "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift"
+      ],
+      "stat": "0e0c929e228 Use nonblocking opens for Share Inbox file admission\n .../ShareInboxInputKind-20261209/ADDED-TESTS.swift |  81 +++++\n .../AUTHORING-REF-QUERY.json                       |  11 +\n .../ShareInboxInputKind-20261209/MANIFEST.json     | 124 +++++++\n .../ShareInboxInputKind-20261209/PRODUCT.patch     | 123 +++++++\n .../PUBLICATION-NOTES.md                           |  28 ++\n Evidence/ShareInboxInputKind-20261209/README.md    |  46 +++\n .../READSET-REFERENCE.json                         |  41 +++\n .../ShareInboxInputKind-20261209/REVERSAL.json     |  55 +++\n .../ShareInboxInputKind-20261209/TEST-STATUS.json  |  45 +++\n .../WORKTREE-OWNERSHIP.json                        | 120 +++++++\n .../HanlinScriptStore/HanlinShareInboxStore.swift  | 393 +++++++++++++++++++++\n .../HanlinShareInboxStoreTests.swift               | 287 +++++++++++++++\n .../peer-review/INDEPENDENT-CHECKS.json            | 195 ++++++++++\n .../peer-review/MANIFEST.json                      |  36 ++\n .../peer-review/ORIGINAL-CONTEXTS.json             |  90 +++++\n .../peer-review/README.md                          |   7 +\n .../peer-review/REVIEW-METHOD-CORRECTION.json      |  38 ++\n .../peer-review/REVIEW.json                        | 198 +++++++++++\n .../peer-review/TRANSFER.json                      |  47 +++\n .../provenance/ADDITIONAL-SOURCE-IDENTITY.json     |  26 ++\n .../provenance/IMPLEMENTATION-BASE-CHECK.json      |  25 ++\n .../provenance/SOURCE-IDENTITY.json                |  53 +++\n .../provenance/SOURCE-SCOPE.json                   | 162 +++++++++\n .../provenance/SOURCE-SEARCHES.json                |  56 +++\n .../provenance/TASK-READBACK.json                  | 198 +++++++++++\n .../HanlinScriptStore/HanlinShareInboxStore.swift  | 393 +++++++++++++++++++++\n .../HanlinShareInboxStoreTests.swift               | 368 +++++++++++++++++++\n .../HanlinScriptStore/HanlinShareInboxStore.swift  |   6 +-\n .../HanlinShareInboxStoreTests.swift               |  81 +++++\n 29 files changed, 3330 insertions(+), 3 deletions(-)\n"
+    },
+    {
+      "commit": "f1fa3fdfb5e6ab983338513e6f38a5530339c098",
+      "parents": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+      "paths": [
+        "Evidence/PresentationProfileSelection-20261209/FINAL-HANDOFF.json",
+        "Evidence/PresentationProfileSelection-20261209/INTAKE.json",
+        "Evidence/PresentationProfileSelection-20261209/README.md",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/EDIT-RESULT.json",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/EDIT-SOURCE.py",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/IMPACT.json",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/MANIFEST.json",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/OWNERSHIP-INBOX.json",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/PRODUCT.patch",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/READ-GUIDANCE.json",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/README.md",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/REVERSAL.json",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/SCOPE.json",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/SOURCE-CHECKS.json",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/WORKTREE-INITIALIZATION-FAILURE.json",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/WORKTREE-INITIALIZED.json",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/WORKTREE-RECONCILIATION.json",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/original/Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/original/Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/original/Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/source/Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/source/Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+        "Evidence/PresentationProfileSelection-20261209/candidate01/source/Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+        "Evidence/PresentationProfileSelection-20261209/peer-review/GIT-PROVENANCE.json",
+        "Evidence/PresentationProfileSelection-20261209/peer-review/INDEPENDENT-CHECKS.json",
+        "Evidence/PresentationProfileSelection-20261209/peer-review/MANIFEST.json",
+        "Evidence/PresentationProfileSelection-20261209/peer-review/REVIEW.json",
+        "Evidence/PresentationProfileSelection-20261209/peer-review/TRANSFER.json",
+        "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+        "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+        "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift"
+      ],
+      "stat": "f1fa3fdfb5e Reject conflicting definitions for the selected presentation profile\n .../FINAL-HANDOFF.json                             |  37 ++\n .../INTAKE.json                                    | 173 ++++++++\n .../README.md                                      |   9 +\n .../candidate01/EDIT-RESULT.json                   |  47 +++\n .../candidate01/EDIT-SOURCE.py                     | 195 +++++++++\n .../candidate01/IMPACT.json                        |  76 ++++\n .../candidate01/MANIFEST.json                      | 121 ++++++\n .../candidate01/OWNERSHIP-INBOX.json               |  15 +\n .../candidate01/PRODUCT.patch                      | 168 ++++++++\n .../candidate01/READ-GUIDANCE.json                 |  42 ++\n .../candidate01/README.md                          |  49 +++\n .../candidate01/REVERSAL.json                      |  54 +++\n .../candidate01/SCOPE.json                         |  73 ++++\n .../candidate01/SOURCE-CHECKS.json                 |  62 +++\n .../WORKTREE-INITIALIZATION-FAILURE.json           |  16 +\n .../candidate01/WORKTREE-INITIALIZED.json          |  28 ++\n .../candidate01/WORKTREE-RECONCILIATION.json       |  28 ++\n .../PresentationProfile.swift                      | 270 ++++++++++++\n .../HostSurfaceDescriptorTests.swift               | 166 ++++++++\n .../PresentationScopeTests.swift                   |  95 +++++\n .../PresentationProfile.swift                      | 273 ++++++++++++\n .../HostSurfaceDescriptorTests.swift               | 220 ++++++++++\n .../PresentationScopeTests.swift                   | 176 ++++++++\n .../peer-review/GIT-PROVENANCE.json                |  36 ++\n .../peer-review/INDEPENDENT-CHECKS.json            | 457 +++++++++++++++++++++\n .../peer-review/MANIFEST.json                      |  23 ++\n .../peer-review/REVIEW.json                        | 116 ++++++\n .../peer-review/TRANSFER.json                      |  29 ++\n .../PresentationProfile.swift                      |   3 +\n .../HostSurfaceDescriptorTests.swift               |  54 +++\n .../PresentationScopeTests.swift                   |  81 ++++\n 31 files changed, 3192 insertions(+)\n"
+    }
+  ]
+}
