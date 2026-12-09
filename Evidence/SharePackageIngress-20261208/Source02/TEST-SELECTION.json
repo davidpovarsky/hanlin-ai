@@ -1,0 +1,28 @@
+{
+  "originalSuite": "ShareInboxHostIntegrationTests",
+  "originalMethods": [
+    "mixedBatchBecomesNamedVerifiedChatAttachmentsWithoutConsumingTheInbox",
+    "invalidCapacityRejectedItemsAndTamperedBytesCannotChangeTheSourceBatch",
+    "cancelledDraftPreparationKeepsTheOriginalFile",
+    "providerBatchSurvivesSourceDeletionAndIsReadByTheRealHostInbox"
+  ],
+  "reusedSuite": "HanlinExternalPackageIngressTests",
+  "reusedMethods": [
+    "packageFilenameAndProviderTypeKeepCanonicalSuffix",
+    "openInPreservesTheProviderFormatInsteadOfClaimingEveryZipIsAMiniApp",
+    "genericZipDiscoveryRequiresManifestAtSupportedRoot",
+    "ownedPackageKeepsManifestAndBytesAfterOriginalProviderDisappears"
+  ],
+  "authoredMethods": 8,
+  "expandedCases": 8,
+  "actualSwiftExecution": "NOT_RUN",
+  "actualUIKitAppGroupExecution": "NOT_RUN",
+  "OSShareSheetOpenIn": "NOT_RUN",
+  "sourceReason": "No Swift executable in current GCP; Mac execution expressly outside this task. Original methods copied unchanged; no substitute runner or parser created.",
+  "historicalOwnerReport": {
+    "task": "1221152680456641",
+    "comment": "1221251186992006",
+    "claim": "4 external ingress methods PASS in earlier owner cohort; not independently accepted for current039c-derived source."
+  },
+  "originalFourMethodsBodyPreserved": true
+}

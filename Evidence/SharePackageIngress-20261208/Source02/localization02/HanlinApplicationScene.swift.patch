@@ -1,0 +1,25 @@
+--- a/AI_HLY/Downstream/SDK/HanlinApplicationScene.swift
++++ b/AI_HLY/Downstream/SDK/HanlinApplicationScene.swift
+@@ -76,7 +76,7 @@
+                             if let error { packageIngressError = error.localizedDescription }
+                             else {
+                                 UIApplication.shared.open(SplitCompanionCatalogRoute.url, options: [:]) { opened in
+-                                    if !opened { packageIngressError = "The package is saved. Open Hanlin MiniApps to review it." }
++                                    if !opened { packageIngressError = String(localized: "The package is saved. Open Hanlin MiniApps to review it.", bundle: HanlinLocalization.bundle) }
+                                 }
+                             }
+                         }
+@@ -105,11 +105,11 @@
+                         )
+                     }
+                 }
+-                .alert("Package import unavailable", isPresented: Binding(
++                .alert(Text("Package import unavailable", bundle: HanlinLocalization.bundle), isPresented: Binding(
+                     get: { packageIngressError != nil },
+                     set: { if !$0 { packageIngressError = nil } }
+                 )) {
+-                    Button("OK") { packageIngressError = nil }
++                    Button(hanlin: "OK") { packageIngressError = nil }
+                 } message: { Text(packageIngressError ?? "") }
+             }
+         }

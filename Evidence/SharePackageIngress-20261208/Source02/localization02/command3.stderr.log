@@ -1,0 +1,134 @@
+test_selected_widget_and_application_table_is_installed_and_updates_from_pin (Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_selected_widget_and_application_table_is_installed_and_updates_from_pin) ... 
+  test_selected_widget_and_application_table_is_installed_and_updates_from_pin (Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_selected_widget_and_application_table_is_installed_and_updates_from_pin) (product='HanlinWidgetUI') ... ERROR
+  test_selected_widget_and_application_table_is_installed_and_updates_from_pin (Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_selected_widget_and_application_table_is_installed_and_updates_from_pin) (product='HanlinApplication') ... ERROR
+test_selected_widget_and_application_table_is_installed_and_updates_from_pin (Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_selected_widget_and_application_table_is_installed_and_updates_from_pin) ... ERROR
+test_unselected_table_is_absent_and_stale_selected_projection_is_rejected (Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_unselected_table_is_absent_and_stale_selected_projection_is_rejected) ... ERROR
+
+======================================================================
+ERROR: test_selected_widget_and_application_table_is_installed_and_updates_from_pin (Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_selected_widget_and_application_table_is_installed_and_updates_from_pin) (product='HanlinWidgetUI')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 414, in generate_profile
+    description = json.loads(run(["swift", "package", "--package-path", str(root), "dump-package"]))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 49, in run
+    result = subprocess.run(arguments, cwd=cwd, text=True, stdout=subprocess.PIPE,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'swift'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/tests/test_app_intents_install.py", line 80, in test_selected_widget_and_application_table_is_installed_and_updates_from_pin
+    receipt = self.fixture.install()
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/tests/test_install.py", line 69, in install
+    return installer.install(self.host, self.lock, "Vendor/HanlinSDK", self.root / "cache",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 434, in install
+    description = generate_profile(root, lock["products"])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 421, in generate_profile
+    reset_generated(root)
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 127, in reset_generated
+    native = native_artifact_tools()
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 101, in native_artifact_tools
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/native_artifacts.py'
+
+======================================================================
+ERROR: test_selected_widget_and_application_table_is_installed_and_updates_from_pin (Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_selected_widget_and_application_table_is_installed_and_updates_from_pin) (product='HanlinApplication')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/tests/test_app_intents_install.py", line 80, in test_selected_widget_and_application_table_is_installed_and_updates_from_pin
+    receipt = self.fixture.install()
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/tests/test_install.py", line 69, in install
+    return installer.install(self.host, self.lock, "Vendor/HanlinSDK", self.root / "cache",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 429, in install
+    root, _ = prepare_checkout(host, lock, destination, repository, source_cache)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 379, in prepare_checkout
+    verify_owned_changes(destination, receipt)
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 123, in verify_owned_changes
+    raise ValueError(f"Generated SDK file was edited outside the installer: {path}")
+ValueError: Generated SDK file was edited outside the installer: Package.swift
+
+======================================================================
+ERROR: test_selected_widget_and_application_table_is_installed_and_updates_from_pin (Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_selected_widget_and_application_table_is_installed_and_updates_from_pin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/tests/test_app_intents_install.py", line 92, in test_selected_widget_and_application_table_is_installed_and_updates_from_pin
+    receipt = self.fixture.install()
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/tests/test_install.py", line 69, in install
+    return installer.install(self.host, self.lock, "Vendor/HanlinSDK", self.root / "cache",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 429, in install
+    root, _ = prepare_checkout(host, lock, destination, repository, source_cache)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 379, in prepare_checkout
+    verify_owned_changes(destination, receipt)
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 123, in verify_owned_changes
+    raise ValueError(f"Generated SDK file was edited outside the installer: {path}")
+ValueError: Generated SDK file was edited outside the installer: Package.swift
+
+======================================================================
+ERROR: test_unselected_table_is_absent_and_stale_selected_projection_is_rejected (Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_unselected_table_is_absent_and_stale_selected_projection_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 414, in generate_profile
+    description = json.loads(run(["swift", "package", "--package-path", str(root), "dump-package"]))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 49, in run
+    result = subprocess.run(arguments, cwd=cwd, text=True, stdout=subprocess.PIPE,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'swift'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/tests/test_app_intents_install.py", line 110, in test_unselected_table_is_absent_and_stale_selected_projection_is_rejected
+    receipt = self.fixture.install()
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/tests/test_install.py", line 69, in install
+    return installer.install(self.host, self.lock, "Vendor/HanlinSDK", self.root / "cache",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 434, in install
+    description = generate_profile(root, lock["products"])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 421, in generate_profile
+    reset_generated(root)
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 127, in reset_generated
+    native = native_artifact_tools()
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/install.py", line 101, in native_artifact_tools
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1128, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1186, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3/Scripts/SDK/native_artifacts.py'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.734s
+
+FAILED (errors=4)

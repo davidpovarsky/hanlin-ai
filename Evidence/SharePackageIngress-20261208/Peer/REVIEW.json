@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/presentation_sdk",
+  "owner": "/root/miniapps_share",
+  "status": "SOURCE_REVIEW_NO_OPEN_BLOCKING_FINDING_AFTER_IMMUTABLE03_IMPORT_CORRECTION",
+  "scope": "Independent source/API/authority/custody review only; no Swift, simulator, product, fixture or source-test replay.",
+  "baseCommit": "039c6292befba4dfcc2abd75f43dbca4bae4ce30",
+  "candidateDirectory": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-package-ingress-reuse-source01/immutable03",
+  "candidateManifestSHA256": "a94fba42f51f4e52c074e8befa136a8d2d4f4114b576cd557a8cf476ed074b1f",
+  "candidateFullPatchSHA256": "44212b9c9b04f3358041a8062de79617fecf208207fb7fc79d0cb8f35067ab9a",
+  "predecessor02ManifestSHA256": "ba0c5f7014358fbdee5e4515d3e250401b1f9744f81b38442f0fe8cf25b18a7d",
+  "originalReusePatchSHA256": "e33c439879da2f8f3c15790d186d09812561b7237e5b269dfcdb1a0ca3cb79f3",
+  "sourceFiles": [
+    {
+      "path": "source/AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+      "sha256": "1177ced9d64163ba85bfcdc679f9f6904b9e516bb929452cc4d85d4a22be7a69",
+      "bytes": 6714,
+      "status": "UNCHANGED_FROM02",
+      "priorSHA256": "1177ced9d64163ba85bfcdc679f9f6904b9e516bb929452cc4d85d4a22be7a69"
+    },
+    {
+      "path": "source/AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+      "sha256": "5d19f5ade6947811127b6e9b91bae2af62743ab5b9f2ff0f1d180dae7ba6570d",
+      "bytes": 24677,
+      "status": "UNCHANGED_FROM02",
+      "priorSHA256": "5d19f5ade6947811127b6e9b91bae2af62743ab5b9f2ff0f1d180dae7ba6570d"
+    },
+    {
+      "path": "source/AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+      "sha256": "de2ec54c55bad2233cf5e43150069f962641fe979e67545b14440f42c79148b2",
+      "bytes": 21625,
+      "status": "UNCHANGED_FROM02",
+      "priorSHA256": "de2ec54c55bad2233cf5e43150069f962641fe979e67545b14440f42c79148b2"
+    },
+    {
+      "path": "source/AI_HLYTests/ShareInboxHostIntegrationTests.swift",
+      "sha256": "3c1e4401cac14481d48aac021f25114cff9d8eb46ba1aec4496d1c1d30c62f08",
+      "bytes": 11911,
+      "status": "UNCHANGED_FROM02",
+      "priorSHA256": "3c1e4401cac14481d48aac021f25114cff9d8eb46ba1aec4496d1c1d30c62f08"
+    },
+    {
+      "path": "source/HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "sha256": "d3a80f8e6634cbb581b3a701cedf297ffc27f6a6e83f277c790340c586c34a57",
+      "bytes": 16160,
+      "status": "EXACT_ONE_IMPORT_REVERSES_TO02",
+      "priorSHA256": "f23fb37357e16651d005d64d7535cbbe50052cf433a6504ea134e6e20653bf64"
+    },
+    {
+      "path": "source/Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+      "sha256": "29c065341b1063c17b24904c08423dc63eef6847e2967616c7546b5075e10e4d",
+      "bytes": 10625,
+      "status": "UNCHANGED_FROM02",
+      "priorSHA256": "29c065341b1063c17b24904c08423dc63eef6847e2967616c7546b5075e10e4d"
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "sha256": "e697abbdb94b7d2c4391643eb3a4c35d0bf2a617a33c609c4b66477d25f90b04",
+      "bytes": 758886,
+      "status": "UNCHANGED_FROM02",
+      "priorSHA256": "e697abbdb94b7d2c4391643eb3a4c35d0bf2a617a33c609c4b66477d25f90b04"
+    }
+  ],
+  "independentVerification": {
+    "current48Payloads": "Every path, byte length, SHA256 and mode independently matched current MANIFEST.",
+    "predecessor46PayloadsStillExact": true,
+    "originalReuse": "The five pre-localization operational/test postimages independently equal whole Git files at33771f7 (which includes original8a5/4b018), not a12-commit branch merge.",
+    "shareController": "Removing only CoreFoundation import and the original payload-free Darwin wake restores exact039c controller8e1d. Durable commit precedes wake; existing interactive handler, cancel/drain and terminal body remains exact.",
+    "testSource": "The entire original four-test suite is unchanged after accounting for the two added imports and separating blank lines; four external-ingress methods equal original33771.",
+    "localization": "Six exact literal reversals restore the two immutable01 host files. Removing three keys restores all1462 prior entries and exact original canonical catalog bytes9acf. New en/he/zh-Hans copy was read in full. Original101-key AppIntents projection is unchanged.",
+    "importCorrection": "Exactly one explicit HanlinLocalization import was added in immutable03; complete reverse gives f23fb from02; other six source files unchanged.",
+    "originalAPIs": "Read actual039c ScriptingPackageImportView initializer and preview/install ownership, original secure copy and current platform gates; new call-site labels match."
+  },
+  "closedFinding": {
+    "id": "MINIAPPS_LOCALIZATION_IMPORT",
+    "introducedIn": "immutable02",
+    "finding": "New HanlinLocalization.bundle and localized Button API lacked an explicit import in HanlinMiniAppsApp.swift. MiniApps links the existing product but none of the three exported-import app files is in its213 explicit source members; its synchronized folder supplies no exported route.",
+    "evidence": "The unchanged original project_graph.parse_project function93482 read exact039c PBX d1ee. No new project parser, Xcode or compiler was used.",
+    "fix": "immutable03 adds only import HanlinLocalization after HanlinMiniAppsBridge.",
+    "deltaSHA256": "78b970a1e4cb328650666e0c174bbef1a70b2595f61ee3ce27ad666b6d5ca84f",
+    "proofSHA256": "bcba612cbe18bf5d6b593bcdeb58a83673c937bf5d3b6d6efbdbf3fcfd6dc231",
+    "status": "CLOSED_IN_SOURCE; compiled qualification remains NOT_RUN"
+  },
+  "authorityReview": [
+    "Security scope starts in the OS file callback and remains held across the original coordinated copy/commit. The original App Group store owns intake; only the operation's named copy is disposable.",
+    "Generic ZIP keeps its original type. The original ZIP metadata search only selects an import preview; PackageCenter remains responsible for complete validation/extraction/manifest/install admission.",
+    "Existing actor/MainActor coordination rechecks import/transfer/activity after awaiting copy; errors do not consume immutable batches, and a rejected candidate does not prevent later candidates from being considered.",
+    "Darwin wake contains no path or payload and only triggers a rescan. No automatic install, MiniApp action or private application launch was introduced.",
+    "Ordinary documents retain the original QuickLook route. Existing ScriptingPackageImportView remains the preview/install consumer; no replacement parser, inbox or renderer was added.",
+    "Current Form/ACK/cancellation product changes are preserved outside this seven-file cut."
+  ],
+  "evidenceInterpretation": {
+    "authoredSwiftMethods": 8,
+    "currentSwiftExecution": "NOT_RUN",
+    "currentUIKitAppGroupOS": "NOT_RUN",
+    "historicalOwnerFourPass": "Separate earlier cohort only, not accepted on current039c-derived sources.",
+    "generatorWriteAndCheck": "Owner actual original generator returned0 twice; raw/result read, not rerun.",
+    "installer": "Owner actual two methods ended with four ERROR events. Raw shows unavailable swift, missing sparse rollback native_artifacts input, and subsequent edited-Package.swift rejection after rollback failed. No installer PASS claim. Restoring original rollback source afterward is not a rerun.",
+    "fixtureFuture": "Separate inert original fixture packet/peer is not ingress/native acceptance.",
+    "generatedIntegration": "Root must refresh original reachability refs shareWrite/shareRead/shareReview/miniAppsBootstrap using its unchanged producer; no capability or native-acceptance promotion."
+  },
+  "reviewDiagnostics": [
+    "One large read-only retrieval was truncated; subsequent bounded reads completed the source read without mutation.",
+    "Initial reviewer original-suite normalization omitted added HanlinScriptCompiler import. Direct diff isolated only the two intended imports and blank separators; corrected full-suite comparison passed. No candidate assertion was changed."
+  ],
+  "openBlockingFindings": [],
+  "nativeOrDeviceAdmission": false,
+  "testsExecutedByReviewer": 0,
+  "macCallsByReviewer": 0,
+  "futureMac1Bytes": 0,
+  "futureMac2Bytes": 0,
+  "reviewedAtUTC": "2026-12-09T00:07:12.688837+00:00",
+  "independentReversePatchCheck": {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-package-ingress-reuse-3be487f3",
+      "apply",
+      "--check",
+      "--reverse",
+      "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-package-ingress-reuse-source01/immutable03/FULL.patch"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "",
+    "productWrites": false
+  },
+  "evidenceFiles": [
+    {
+      "path": "INDEPENDENT-SOURCE-CHECKS.json",
+      "bytes": 23222,
+      "sha256": "2d73ea683520e43782b336b522fa3678510cfcd66797e5b4aaff711838f11995",
+      "mode": 420
+    },
+    {
+      "path": "IMPORT-CORRECTION-CHECKS.json",
+      "bytes": 20164,
+      "sha256": "63e2bb4174712d860d45512c46154e1bad121199aed472029a778194fd0d85f4",
+      "mode": 420
+    },
+    {
+      "path": "ORIGINAL-PBX-MEMBERSHIP.json",
+      "bytes": 59390,
+      "sha256": "388f99d078c4ac88c4f09fa6970ede87a97b2be70a9161f23c60d55edb8dc93d",
+      "mode": 420
+    },
+    {
+      "path": "API-AND-LOCALIZATION-READ.json",
+      "bytes": 42057,
+      "sha256": "01d66d0d9dae510385ca50472cb969331e737b8de861215400a143678d83d696",
+      "mode": 420
+    }
+  ]
+}
