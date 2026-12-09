@@ -1,0 +1,55 @@
+{
+  "archivePayloadOperations": 0,
+  "baseHead": "edcd0866ce8e72822978a5ce52d34b57c796be1f",
+  "collectorImportsOrCalls": 0,
+  "finishedAtUTC": "2026-12-09T00:33:19.201256+00:00",
+  "networkRequests": 0,
+  "newFunctionDefinitions": 0,
+  "outerIdentityMapPendingNewReview": true,
+  "perProfileChangedDefinitions": [
+    "validate_spec",
+    "run"
+  ],
+  "perProfileUnchangedDefinitions": 18,
+  "priorFilesChanged": false,
+  "profiles": [
+    {
+      "aportsRevision": "33283848034c9885d984c8e8697c645c57324938",
+      "collectorSHA256": "078d002e3dc4b6b25a749aff4ae949a60c60c1f5cbcbcd5f44ef2d129eee9cc0",
+      "inputCount": 6,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-bzip2-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-bzip2-local-inputs-ff770f81-r1",
+      "planSHA256": "c6e7aa293e12104cf00f22a8c243cc5b837d8d3723ceac40f0ec0aeea51bed3c",
+      "profile": "bzip2",
+      "recipeSHA256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2",
+      "specificationSHA256": "668f60cb120f4f0b74afc46ed9d508c269508ffa7953602e46ab562783c3668e"
+    },
+    {
+      "aportsRevision": "ab3642382454a22a21319ef99ee271d18233b069",
+      "collectorSHA256": "694c1759ba50a6d2f7d4744e3c5ff1076473baab801211e8f3a194e709738e95",
+      "inputCount": 1,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-ncurses-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-ncurses-local-inputs-ff770f81-r1",
+      "planSHA256": "c81f8a6c1e40140f41be3a81f6b50e62a044d9b091efd31ef832fd6c1620c1e2",
+      "profile": "ncurses",
+      "recipeSHA256": "e1b6ab22668312d3c41b55155a581e52590a6dece0cef5d823cdabfaf114e022",
+      "specificationSHA256": "8f2ef2f6c1e0f19d57732f3dd49dc253004b085ecf68b70e40238a60a9d01964"
+    },
+    {
+      "aportsRevision": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "collectorSHA256": "d0edee3a90fc7b6e8c0a43baafa97a39d712b676644010099c0ab5141e9ab875",
+      "inputCount": 2,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-readline-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-readline-local-inputs-ff770f81-r1",
+      "planSHA256": "e9fae44a1223f703f72b498448d455ec52044366ec913c78e8ecaa1490be3668",
+      "profile": "readline",
+      "recipeSHA256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9",
+      "specificationSHA256": "78a32ae608569040fbed07d7cf7d9eea96ec89558977009d19b93af7e730c939"
+    }
+  ],
+  "retainedReferenceCount": 18,
+  "schema": 1,
+  "sourceOnly": true,
+  "sourceOnlyAuthoringScriptSHA256": "947ee3d8e49bdfb4f71f57ba98b5e26cd352a2849ca8eaf14d28c96988d6bca7",
+  "testsExecuted": 0
+}

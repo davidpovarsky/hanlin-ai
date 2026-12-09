@@ -1,0 +1,130 @@
+{
+  "allOriginalChecksumRows": [
+    {
+      "declaredSHA512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344",
+      "filename": "readline-8.3.tar.gz"
+    },
+    {
+      "declaredSHA512": "3fa096385feee5f6c01866ef220a92ba646dcebf59c6bba701bc5a3d234df899c37c8f7954b900aa2738c70697b7444da2c9b76dc64ba33c68dec02ac2244371",
+      "filename": "fix-ncurses-underlinking.patch"
+    },
+    {
+      "declaredSHA512": "5dbe872e94166aaed7ca2edec5a34ef9b13b254381e252cc6d851877b461579903cbb5b5dc588eabececcf1ebe636f6cb4da406cd01b64757f8c7e7f62e9a276",
+      "filename": "inputrc"
+    },
+    {
+      "declaredSHA512": "ced50af353ed527f6ec0eac5f65261f2ed208825ec72fe2acf5f0217f34f84f33dcbf01b895325f6b33664b5a426bac99506193e2ddb6eea8c79ccad37364b89",
+      "filename": "readline83-001.patch"
+    },
+    {
+      "declaredSHA512": "e45ad6443bd4e271ec8e8ab883de561b6420aec362b0b7f0256086cb5a023d946df55994ed99c76ceb191e8a25e8059ae9b553ef1d546626d671b80af292f04d",
+      "filename": "readline83-002.patch"
+    },
+    {
+      "declaredSHA512": "6b3ebffe994d0cd4d3466b15e3aee9a73613109283a4442f3bf10e28edcd1204df824c71356d66d01ac21014a806023a101fedf94526a19f6f590d9ffdc864cd",
+      "filename": "readline83-003.patch"
+    }
+  ],
+  "aportsRevision": "a854c03acdac188901fb012f7acbee70a36e8041",
+  "archivePayloadOperations": 0,
+  "completeCorrespondingSource": false,
+  "conditionalRecipeScopeEvaluated": false,
+  "countsAreFilenameClassificationsOnly": true,
+  "exactRecipe": {
+    "bytes": 2415,
+    "gitBlobID": "4e3e8299678264484b5650e7fd2fc18d0f83e2de",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/APKBUILD",
+    "sha256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9"
+  },
+  "excludedAlreadyClosedArchive": {
+    "archivePayloadOpened": false,
+    "declaredSHA512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344",
+    "filename": "readline-8.3.tar.gz",
+    "refetch": false,
+    "retainedResultReceipt": {
+      "bytes": 6714,
+      "gitBlobID": "d96c7e40491bb78bd47ac34360eaee5ded8ae8c5",
+      "gitCommit": "2e8158935368738ae91c80e6e504ed0c61aa917c",
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/capture/receipt.json",
+      "sha256": "a7c2c6d2b11d8b2d6523ee796197f992940c7dffa39b29b08a3bda192f068195"
+    }
+  },
+  "excludedAppendedUpstreamPatches": [
+    {
+      "declaredSHA512": "ced50af353ed527f6ec0eac5f65261f2ed208825ec72fe2acf5f0217f34f84f33dcbf01b895325f6b33664b5a426bac99506193e2ddb6eea8c79ccad37364b89",
+      "filename": "readline83-001.patch",
+      "reason": "Outside initial literal local-source block; no append-loop evaluation or upstream-patch request."
+    },
+    {
+      "declaredSHA512": "e45ad6443bd4e271ec8e8ab883de561b6420aec362b0b7f0256086cb5a023d946df55994ed99c76ceb191e8a25e8059ae9b553ef1d546626d671b80af292f04d",
+      "filename": "readline83-002.patch",
+      "reason": "Outside initial literal local-source block; no append-loop evaluation or upstream-patch request."
+    },
+    {
+      "declaredSHA512": "6b3ebffe994d0cd4d3466b15e3aee9a73613109283a4442f3bf10e28edcd1204df824c71356d66d01ac21014a806023a101fedf94526a19f6f590d9ffdc864cd",
+      "filename": "readline83-003.patch",
+      "reason": "Outside initial literal local-source block; no append-loop evaluation or upstream-patch request."
+    }
+  ],
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "GPL-3.0-or-later",
+      "name": "readline",
+      "version": "8.3.3-r1"
+    }
+  ],
+  "limits": [
+    "Literal checksum custody is not target-selected build-input or complete corresponding-source proof.",
+    "No source, shell, patch, control flow, build or security behavior is evaluated or executed.",
+    "Received original text headers/notices stay byte-exact; checksum custody is not redistribution approval."
+  ],
+  "networkRequests": 0,
+  "noticeInventoryComplete": false,
+  "originPackage": "readline",
+  "originalChecksumRowCount": 6,
+  "otherSupportFilenameCount": 1,
+  "patchFilenameCount": 1,
+  "rawControlFlowHintsNotEvaluated": [
+    {
+      "line": 28,
+      "raw": "while [ $_i -le ${pkgver##*.} ]; do"
+    },
+    {
+      "line": 53,
+      "raw": "\tif ! readelf -d \"$pkgdir\"/usr/lib/libreadline.so | grep -q 'NEEDED.*ncurses'; then"
+    }
+  ],
+  "rawInitialSourceDeclaration": "source=\"https://ftp.gnu.org/gnu/readline/readline-$_myver.tar.gz\n\tfix-ncurses-underlinking.patch\n\tinputrc\n\t\"",
+  "schema": 1,
+  "selectedLiteralLocalInputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "3fa096385feee5f6c01866ef220a92ba646dcebf59c6bba701bc5a3d234df899c37c8f7954b900aa2738c70697b7444da2c9b76dc64ba33c68dec02ac2244371",
+      "filename": "fix-ncurses-underlinking.patch",
+      "path": "main/readline/fix-ncurses-underlinking.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Freadline%2Ffix-ncurses-underlinking.patch?ref=a854c03acdac188901fb012f7acbee70a36e8041"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "5dbe872e94166aaed7ca2edec5a34ef9b13b254381e252cc6d851877b461579903cbb5b5dc588eabececcf1ebe636f6cb4da406cd01b64757f8c7e7f62e9a276",
+      "filename": "inputrc",
+      "path": "main/readline/inputrc",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Freadline%2Finputrc?ref=a854c03acdac188901fb012f7acbee70a36e8041"
+    }
+  ],
+  "selectedLocalInputCount": 2,
+  "sourceDeclarationLines": {
+    "end": 24,
+    "start": 21
+  },
+  "sourceExecuted": false,
+  "sourceOrPatchBehaviorAnalyzed": false,
+  "status": "PREPARED_NOT_REQUESTED",
+  "testsExecuted": 0
+}

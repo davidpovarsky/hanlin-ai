@@ -1,0 +1,28 @@
+{
+  "atUTC": "2026-12-09T00:54:36.485331+00:00",
+  "automaticRetry": false,
+  "batchOwnedPlusMarginBytes": 268435456,
+  "collectorExecutionsAtAuthorization": 0,
+  "decision": "AUTHORIZE_FIXED_SERIAL_ORIGINAL_SOURCE_CUSTODY_ONLY",
+  "executionSourceHead": "1b41c57d91f5c14eaff36560eb115fe2b5c9c894",
+  "freeDiskBytes": 15856005120,
+  "maximumRequestsIfAllPredecessorsPass": 9,
+  "noProductionOrDistributionApproval": true,
+  "order": [
+    "bzip2",
+    "ncurses",
+    "readline"
+  ],
+  "originalHostDiskReserveBytes": 6442450944,
+  "peerSHA256": "b78b0180ca31b460d77cb30278de2d9478aeb16a8cc88307591af2c55be38291",
+  "peerVerdict": "NO_BLOCKING_FINDINGS_FOR_FROZEN_NINE_LOCAL_INPUT_SOURCE_PROFILES",
+  "profileOuterSHA256": {
+    "bzip2": "d4e2dce481a7d4aa8e98f9e401e2d56b13d32a4ca9188d3434b6d87a3bace46d",
+    "ncurses": "7e63ab1955cd9cb98295e5075af2d81d504ceb4733fb9971fd53bb64c547acc6",
+    "readline": "a7a50ce4f4ba7be596fa2dd45205993141c5e6694f6d0340cd6b76718843f76e"
+  },
+  "rootConversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "schema": 1,
+  "sourceWorktreeClean": true,
+  "stopOnFirstNonacceptingOrUnknown": true
+}

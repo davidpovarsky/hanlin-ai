@@ -1,0 +1,544 @@
+{
+  "G0Approved": false,
+  "blockingFindings": [],
+  "boundsPerProfile": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "closedAtUTC": "2026-12-09T00:47:28.239198+00:00",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "coverage": {
+    "completeCorrespondingSource": false,
+    "historicalTotalLedgerRows": 266,
+    "historicalWithReferencedCustody": 97,
+    "maximumPotentialAdditionalRowsOnlyAfterActualVerifiedCustody": 9,
+    "newRowsFromPreparationOrReview": 0
+  },
+  "dispatchAuthorizedByThisReview": false,
+  "disposition": "NO_BLOCKING_FINDINGS_FOR_FROZEN_NINE_LOCAL_INPUT_SOURCE_PROFILES",
+  "distributionAllowed": false,
+  "executionStatus": "NOT_RUN",
+  "frozenBatchPlan": {
+    "bytes": 5965,
+    "path": "source/batch-plan.json",
+    "sha256": "d50d960057395640057b77af1c8af9cb037d9c07dec6534a9076e1f941b98fd2"
+  },
+  "frozenManifest": {
+    "bytes": 4559,
+    "path": "source/manifest.json",
+    "sha256": "d8bacc0d1742caf7ed74c62f09ba0f87cc0175da93b3e787e8c6b0aa98ed2d3b"
+  },
+  "inheritedUNIT6ExecutionAcceptanceTransferred": false,
+  "legalClearance": false,
+  "limitsAndUnprovedFacts": [
+    "The nine support contents have not been requested, authenticated or applied by this reviewed profile; network accessibility, future responses, exact payload sizes and runtime closeout remain unproved.",
+    "The retained prior archive receipt JSON files are context only. Neither their archive payloads nor any original signatures/binaries were reopened or rehashed.",
+    "Only the initial local-support declarations are covered. Computed upstream source selection, appended readline patches, patch application, complete source/notice/build-toolchain obligations and redistribution are not established.",
+    "The profiles do not implement a new resolver, source manager, batch scheduler, engine, workflow or policy. Root still owns each concrete dispatcher and any later custody/ledger update.",
+    "Frozen source/profile labels such as NOT_RUN and pending peer/dispatch are historical source-preparation statements; this review does not rewrite them."
+  ],
+  "originalCollectorBaseline": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "originalOuterBaseline": {
+    "bytes": 4117,
+    "gitBlobID": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+    "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+  },
+  "parent": "/root",
+  "productAcceptance": false,
+  "profiles": [
+    {
+      "actualCollectionStatus": "NOT_RUN",
+      "changedDefinitions": [
+        "validate_spec",
+        "run"
+      ],
+      "changedGlobalAssignmentNames": [
+        "ALLOWED_FILES",
+        "APORTS_COMMIT",
+        "AUTHENTICATION_PATH",
+        "AUTHENTICATION_SHA",
+        "LEXICAL_PATH",
+        "LEXICAL_SHA",
+        "MAX_REQUESTS",
+        "OUTPUT",
+        "PREFIX",
+        "RECIPE_BLOB",
+        "RECIPE_PATH",
+        "RECIPE_SHA"
+      ],
+      "collector": {
+        "bytes": 30397,
+        "path": "source/bzip2/collect_support.py",
+        "sha256": "078d002e3dc4b6b25a749aff4ae949a60c60c1f5cbcbcd5f44ef2d129eee9cc0"
+      },
+      "downloadedByteSize": "UNKNOWN_NOT_REQUESTED",
+      "downloadedSHA256": "UNKNOWN_NOT_REQUESTED",
+      "helperByteAndASTParity": {
+        "count": 18,
+        "names": [
+          "StopOperation",
+          "DeadlineExceeded",
+          "require",
+          "sha",
+          "now",
+          "encoded",
+          "unique_json",
+          "EvidenceWriter",
+          "save",
+          "url_for",
+          "NoRedirect",
+          "deadline_signal",
+          "cancellation_signal",
+          "arm",
+          "immutable_blob",
+          "authenticate_api",
+          "request_once",
+          "main"
+        ]
+      },
+      "inputs": [
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "d0430ae96d7a2d4e658a101c84262ba11048e3e3110ae9d7855b36792abc7827c0daba3cdcdec629130a9d3beb128052de458242e494a35962e903e50eddfe45",
+          "filename": "bzip2-1.0.4-makefile-CFLAGS.patch",
+          "path": "main/bzip2/bzip2-1.0.4-makefile-CFLAGS.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbzip2%2Fbzip2-1.0.4-makefile-CFLAGS.patch?ref=33283848034c9885d984c8e8697c645c57324938"
+        },
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "2d9a306bc0f552a58916ebc702d32350a225103c487e070d2082121a54e07f1813d3228f43293cc80a4bee62053fd597294c99a1751b1685cd678f4e5c6a2fe7",
+          "filename": "bzip2-1.0.4-man-links.patch",
+          "path": "main/bzip2/bzip2-1.0.4-man-links.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbzip2%2Fbzip2-1.0.4-man-links.patch?ref=33283848034c9885d984c8e8697c645c57324938"
+        },
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "b6810c73428f17245e0d7c2decd00c88986cd8ad1cfe4982defe34bdab808d53870ed92cb513b2d00c15301747ceb6ca958fb0e0458d0663b7d8f7c524f7ba4e",
+          "filename": "bzip2-1.0.2-progress.patch",
+          "path": "main/bzip2/bzip2-1.0.2-progress.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbzip2%2Fbzip2-1.0.2-progress.patch?ref=33283848034c9885d984c8e8697c645c57324938"
+        },
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "aefcafaaadc7f19b20fe023e0bd161127b9f32e0cd364621f6e5c03e95fb976e7e69e354ec46673a554392519532a3bfe56d982a5cde608c10e0b18c3847a030",
+          "filename": "bzip2-1.0.3-no-test.patch",
+          "path": "main/bzip2/bzip2-1.0.3-no-test.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbzip2%2Fbzip2-1.0.3-no-test.patch?ref=33283848034c9885d984c8e8697c645c57324938"
+        },
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "dd624110ce06426d2990ad1de96f5b6a2790c599030fb8848e26b64aa847cf956806f7a539fe61c6005d99bfc135920fc704f274862d2557ab1861adb7391d45",
+          "filename": "saneso.patch",
+          "path": "main/bzip2/saneso.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbzip2%2Fsaneso.patch?ref=33283848034c9885d984c8e8697c645c57324938"
+        },
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "e17c6f8f88a89d38667a68cd1397c863663c7996a9f18481f3f6ed35902044220c01e5fe19f114159fceac068a4dd32c2ddc903f0d0901cdf722c841dd9f2b93",
+          "filename": "bzip2.pc.in",
+          "path": "main/bzip2/bzip2.pc.in",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbzip2%2Fbzip2.pc.in?ref=33283848034c9885d984c8e8697c645c57324938"
+        }
+      ],
+      "maximumRequests": 6,
+      "newOuterSlot": {
+        "expectedHead": null,
+        "expectedReview": null,
+        "expectedSource": "078d002e3dc4b6b25a749aff4ae949a60c60c1f5cbcbcd5f44ef2d129eee9cc0",
+        "expectedSpec": "668f60cb120f4f0b74afc46ed9d508c269508ffa7953602e46ab562783c3668e",
+        "identityBindingStatus": "PENDING_NEW_FROZEN_HEAD_AND_NEW_ATTRIBUTED_REVIEW",
+        "oldReviewMustNotBeRelabeled": true,
+        "originalControlASTMustRemainUnchanged": true,
+        "outerRoot": "/Users/m1/builds/hanlin-linux-bzip2-local-inputs-dispatch-ff770f81",
+        "outputRoot": "/Users/m1/builds/hanlin-linux-bzip2-local-inputs-ff770f81-r1",
+        "profile": "bzip2",
+        "reviewPath": null,
+        "sourcePath": "docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2/collect_support.py",
+        "specPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2/specification.json"
+      },
+      "originalAportsRevision": "33283848034c9885d984c8e8697c645c57324938",
+      "originalRecipe": {
+        "bytes": 2540,
+        "gitBlobID": "6e5ba04a7413a8b300d0c40d3528496181c219b6",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/07-bzip2-main/APKBUILD",
+        "sha256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2"
+      },
+      "plan": {
+        "bytes": 7308,
+        "path": "source/bzip2/plan.json",
+        "sha256": "c6e7aa293e12104cf00f22a8c243cc5b837d8d3723ceac40f0ec0aeea51bed3c"
+      },
+      "profile": "bzip2",
+      "runControlAST": "Equal to the original UNIT6 run after normalizing string constants only; numeric/control AST remains equal.",
+      "specification": {
+        "bytes": 3979,
+        "path": "source/bzip2/specification.json",
+        "sha256": "668f60cb120f4f0b74afc46ed9d508c269508ffa7953602e46ab562783c3668e"
+      }
+    },
+    {
+      "actualCollectionStatus": "NOT_RUN",
+      "changedDefinitions": [
+        "validate_spec",
+        "run"
+      ],
+      "changedGlobalAssignmentNames": [
+        "ALLOWED_FILES",
+        "APORTS_COMMIT",
+        "AUTHENTICATION_PATH",
+        "AUTHENTICATION_SHA",
+        "LEXICAL_PATH",
+        "LEXICAL_SHA",
+        "MAX_REQUESTS",
+        "OUTPUT",
+        "PREFIX",
+        "RECIPE_BLOB",
+        "RECIPE_PATH",
+        "RECIPE_SHA"
+      ],
+      "collector": {
+        "bytes": 30315,
+        "path": "source/ncurses/collect_support.py",
+        "sha256": "694c1759ba50a6d2f7d4744e3c5ff1076473baab801211e8f3a194e709738e95"
+      },
+      "downloadedByteSize": "UNKNOWN_NOT_REQUESTED",
+      "downloadedSHA256": "UNKNOWN_NOT_REQUESTED",
+      "helperByteAndASTParity": {
+        "count": 18,
+        "names": [
+          "StopOperation",
+          "DeadlineExceeded",
+          "require",
+          "sha",
+          "now",
+          "encoded",
+          "unique_json",
+          "EvidenceWriter",
+          "save",
+          "url_for",
+          "NoRedirect",
+          "deadline_signal",
+          "cancellation_signal",
+          "arm",
+          "immutable_blob",
+          "authenticate_api",
+          "request_once",
+          "main"
+        ]
+      },
+      "inputs": [
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "201ef1876655101cedabc83a0ce46f75079b08f565ca8de4cf96fd69e41332a2d0597b77fe360dc58b10772586fa39bd52ac9ee670a912fef84840278356065a",
+          "filename": "cleanup-pkgconfig-ldflags.patch",
+          "path": "main/ncurses/cleanup-pkgconfig-ldflags.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fncurses%2Fcleanup-pkgconfig-ldflags.patch?ref=ab3642382454a22a21319ef99ee271d18233b069"
+        }
+      ],
+      "maximumRequests": 1,
+      "newOuterSlot": {
+        "expectedHead": null,
+        "expectedReview": null,
+        "expectedSource": "694c1759ba50a6d2f7d4744e3c5ff1076473baab801211e8f3a194e709738e95",
+        "expectedSpec": "8f2ef2f6c1e0f19d57732f3dd49dc253004b085ecf68b70e40238a60a9d01964",
+        "identityBindingStatus": "PENDING_NEW_FROZEN_HEAD_AND_NEW_ATTRIBUTED_REVIEW",
+        "oldReviewMustNotBeRelabeled": true,
+        "originalControlASTMustRemainUnchanged": true,
+        "outerRoot": "/Users/m1/builds/hanlin-linux-ncurses-local-inputs-dispatch-ff770f81",
+        "outputRoot": "/Users/m1/builds/hanlin-linux-ncurses-local-inputs-ff770f81-r1",
+        "profile": "ncurses",
+        "reviewPath": null,
+        "sourcePath": "docs/runtime/linux/ordinary-local-source-batch-20261209/ncurses/collect_support.py",
+        "specPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/ncurses/specification.json"
+      },
+      "originalAportsRevision": "ab3642382454a22a21319ef99ee271d18233b069",
+      "originalRecipe": {
+        "bytes": 4624,
+        "gitBlobID": "22040a534041560838810d4cc04f37d09e280666",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/23-ncurses-main/APKBUILD",
+        "sha256": "e1b6ab22668312d3c41b55155a581e52590a6dece0cef5d823cdabfaf114e022"
+      },
+      "plan": {
+        "bytes": 4594,
+        "path": "source/ncurses/plan.json",
+        "sha256": "c81f8a6c1e40140f41be3a81f6b50e62a044d9b091efd31ef832fd6c1620c1e2"
+      },
+      "profile": "ncurses",
+      "runControlAST": "Equal to the original UNIT6 run after normalizing string constants only; numeric/control AST remains equal.",
+      "specification": {
+        "bytes": 1263,
+        "path": "source/ncurses/specification.json",
+        "sha256": "8f2ef2f6c1e0f19d57732f3dd49dc253004b085ecf68b70e40238a60a9d01964"
+      }
+    },
+    {
+      "actualCollectionStatus": "NOT_RUN",
+      "changedDefinitions": [
+        "validate_spec",
+        "run"
+      ],
+      "changedGlobalAssignmentNames": [
+        "ALLOWED_FILES",
+        "APORTS_COMMIT",
+        "AUTHENTICATION_PATH",
+        "AUTHENTICATION_SHA",
+        "LEXICAL_PATH",
+        "LEXICAL_SHA",
+        "MAX_REQUESTS",
+        "OUTPUT",
+        "PREFIX",
+        "RECIPE_BLOB",
+        "RECIPE_PATH",
+        "RECIPE_SHA"
+      ],
+      "collector": {
+        "bytes": 30419,
+        "path": "source/readline/collect_support.py",
+        "sha256": "d0edee3a90fc7b6e8c0a43baafa97a39d712b676644010099c0ab5141e9ab875"
+      },
+      "downloadedByteSize": "UNKNOWN_NOT_REQUESTED",
+      "downloadedSHA256": "UNKNOWN_NOT_REQUESTED",
+      "helperByteAndASTParity": {
+        "count": 18,
+        "names": [
+          "StopOperation",
+          "DeadlineExceeded",
+          "require",
+          "sha",
+          "now",
+          "encoded",
+          "unique_json",
+          "EvidenceWriter",
+          "save",
+          "url_for",
+          "NoRedirect",
+          "deadline_signal",
+          "cancellation_signal",
+          "arm",
+          "immutable_blob",
+          "authenticate_api",
+          "request_once",
+          "main"
+        ]
+      },
+      "inputs": [
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "3fa096385feee5f6c01866ef220a92ba646dcebf59c6bba701bc5a3d234df899c37c8f7954b900aa2738c70697b7444da2c9b76dc64ba33c68dec02ac2244371",
+          "filename": "fix-ncurses-underlinking.patch",
+          "path": "main/readline/fix-ncurses-underlinking.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Freadline%2Ffix-ncurses-underlinking.patch?ref=a854c03acdac188901fb012f7acbee70a36e8041"
+        },
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "5dbe872e94166aaed7ca2edec5a34ef9b13b254381e252cc6d851877b461579903cbb5b5dc588eabececcf1ebe636f6cb4da406cd01b64757f8c7e7f62e9a276",
+          "filename": "inputrc",
+          "path": "main/readline/inputrc",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Freadline%2Finputrc?ref=a854c03acdac188901fb012f7acbee70a36e8041"
+        }
+      ],
+      "maximumRequests": 2,
+      "newOuterSlot": {
+        "expectedHead": null,
+        "expectedReview": null,
+        "expectedSource": "d0edee3a90fc7b6e8c0a43baafa97a39d712b676644010099c0ab5141e9ab875",
+        "expectedSpec": "78a32ae608569040fbed07d7cf7d9eea96ec89558977009d19b93af7e730c939",
+        "identityBindingStatus": "PENDING_NEW_FROZEN_HEAD_AND_NEW_ATTRIBUTED_REVIEW",
+        "oldReviewMustNotBeRelabeled": true,
+        "originalControlASTMustRemainUnchanged": true,
+        "outerRoot": "/Users/m1/builds/hanlin-linux-readline-local-inputs-dispatch-ff770f81",
+        "outputRoot": "/Users/m1/builds/hanlin-linux-readline-local-inputs-ff770f81-r1",
+        "profile": "readline",
+        "reviewPath": null,
+        "sourcePath": "docs/runtime/linux/ordinary-local-source-batch-20261209/readline/collect_support.py",
+        "specPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/readline/specification.json"
+      },
+      "originalAportsRevision": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "originalRecipe": {
+        "bytes": 2415,
+        "gitBlobID": "4e3e8299678264484b5650e7fd2fc18d0f83e2de",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/APKBUILD",
+        "sha256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9"
+      },
+      "plan": {
+        "bytes": 6086,
+        "path": "source/readline/plan.json",
+        "sha256": "e9fae44a1223f703f72b498448d455ec52044366ec913c78e8ecaa1490be3668"
+      },
+      "profile": "readline",
+      "runControlAST": "Equal to the original UNIT6 run after normalizing string constants only; numeric/control AST remains equal.",
+      "specification": {
+        "bytes": 1774,
+        "path": "source/readline/specification.json",
+        "sha256": "78a32ae608569040fbed07d7cf7d9eea96ec89558977009d19b93af7e730c939"
+      }
+    }
+  ],
+  "qualificationIsNewAndProfileSpecific": true,
+  "reviewID": "hanlin-nine-ordinary-local-inputs-source-review-20261209",
+  "reviewedDecisions": [
+    {
+      "area": "New exact source identities",
+      "conclusion": "The three fixed original aports commits, recipe SHA256/Git-blob identities, retained API ref/commit/path/size, and literal pkgname/version/release agree. The collector rechecks the recipe, lexical declaration and original authentication blobs at their fixed local Git reference before any request."
+    },
+    {
+      "area": "Exact nine request scope",
+      "conclusion": "Only the initial literal local-source lines are admitted, in original recipe order. Every selected filename, encoded API path, immutable ref and recipe SHA512 equals its full specification row. Archive URLs remain unrequested; source expressions and append loops are not evaluated."
+    },
+    {
+      "area": "Readline exclusions",
+      "conclusion": "readline83-001.patch, readline83-002.patch and readline83-003.patch remain recorded checksum declarations but are outside the initial two-name local block. The collectors and specs contain no request for these three upstream patches. The original append loop is not executed."
+    },
+    {
+      "area": "Original helpers and narrow delta",
+      "conclusion": "All 18 original helper/class definitions match the UNIT6 baseline in exact source segment bytes and AST. Only validate_spec and run differ. The latter has string-only AST changes. Imports, top-level node shape and main entrypoint are unchanged; 12 global assignments change only recipe/path/hash/allowlist/count/output identities."
+    },
+    {
+      "area": "Pre-request identity and ownership",
+      "conclusion": "Original validate_spec requires an exact clean controller HEAD, correct own path, exact Git-byte collector/spec equality, caller-bound spec SHA and collector SHA. The single new output must be absent and nonsymlink with an exact resolved parent. Output/storage prerequisites are checked during a future actual attempt; this review made no live preflight."
+    },
+    {
+      "area": "API authentication and ambiguity",
+      "conclusion": "The unchanged decoder rejects duplicate JSON keys and nonfinite values, requires exact filename/path/ref/commit and typed size, bounds remaining decoded bytes before strict base64 decoding, compares actual decoded size/SHA256/Git blob and original recipe SHA512, and preserves last_commit_id without falsely requiring it equal ref. Present safe identity headers must agree. Invalid UTF-8/NUL support text is rejected."
+    },
+    {
+      "area": "Transport and first failure",
+      "conclusion": "The unchanged original transport uses default TLS, no redirects, an empty proxy handler, no credential headers, and sequential exact file URLs. HTTP errors, including 404, are terminal; no alternate, retry, remaining-row continuation or next-profile execution occurs inside a collector after failure. Root must separately stop the serial batch after any non-accepting or unknown outcome."
+    },
+    {
+      "area": "Finite bounds and evidence retention",
+      "conclusion": "The original 20-second signal deadline covers the request/read loop, with 570 seconds work and 30 seconds evidence closure within the 600-second collector campaign. Raw response/selected headers/timing, decoded support bytes and identity receipts are retained under explicit response/decoded/aggregate/owned caps. The same original outer remains required, including its 600-second child bound and owned-group 10/5-second termination grace."
+    },
+    {
+      "area": "Honest unknowns and outcomes",
+      "conclusion": "Unknown support-file sizes and whole-content SHA256 values remain null/NOT_REQUESTED before actual retrieval. Original recipe SHA512 is a prospective equality requirement, not evidence of a completed download. No archived source payload was opened or rehashed for this review."
+    },
+    {
+      "area": "Future dispatch slots",
+      "conclusion": "The three outer slots bind new collector/spec/output/outer paths, but execution HEAD and new peer fields intentionally remain null. They must be concretely bound to this newly retained review and a clean execution HEAD by root before dispatch. No old UNIT6 review may be relabeled, and no executable new outer exists in this source freeze."
+    }
+  ],
+  "reviewedPrefix": "docs/runtime/linux/ordinary-local-source-batch-20261209",
+  "reviewedRevision": "1b41c57d91f5c14eaff36560eb115fe2b5c9c894",
+  "reviewedSourceRoot": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+  "reviewer": "/root/upstream_gate",
+  "reviewerOperations": {
+    "actualOutputDirectoryProbes": 0,
+    "archivePayloadReads": 0,
+    "collectorExecutions": 0,
+    "collectorImports": 0,
+    "dispatcherExecutions": 0,
+    "runtimeOrNativeOperations": 0,
+    "signatureOperations": 0,
+    "sourceHTTPRequests": 0,
+    "testsExecuted": 0
+  },
+  "reviewerReadCorrections": {
+    "correctionsAffectedOnlySavedTextReaders": true,
+    "history": {
+      "bytes": 2577,
+      "path": "observations/review-scope-and-read-history.json",
+      "sha256": "e098babeb65d388eb73f8a8eb8c780ece7eafc6be5b124bace62ed99b755220a"
+    },
+    "localRelativePathCheckErrorPreserved": true,
+    "noCollectorOrRequestReplay": true,
+    "remoteInitialCountErrorPreserved": true
+  },
+  "rootBatchSemantics": {
+    "additionalOuterTerminationGraceOnFailureSeconds": [
+      10,
+      5
+    ],
+    "envelopeIsNotActualResourceMeasurement": true,
+    "maximumCollectorTimeIfAllThreeCompleteSeconds": 1800,
+    "maximumOwnRetainedStorageBytesAcrossProfiles": 201326592,
+    "maximumRequestsIfAllPriorProfilesAccept": 9,
+    "order": [
+      "bzip2",
+      "ncurses",
+      "readline"
+    ],
+    "proposedBatchFreeSpaceEnvelopeBytes": 268435456,
+    "requestCaps": [
+      6,
+      1,
+      2
+    ],
+    "rootAloneDispatches": true,
+    "serialOnly": true,
+    "stopAfterFirstNonAcceptingOrUnknownOutcome": true
+  },
+  "rootSeparateDispatchDecisionRequired": true,
+  "schema": 1,
+  "scope": "Independent source/spec/text review of exactly nine future original GitLab file-API custody requests: bzip2 six, ncurses one, readline two. This is not an execution review, source-completeness decision, legal approval, security clearance or authorization to dispatch.",
+  "securityClearance": false,
+  "sourceAndReferenceBinding": {
+    "manifestPayloads": 27,
+    "method": "Read exact frozen Git blob text, independently recompute saved-text byte length/SHA256/Git blob, compare complete frozen manifest, then parse AST and JSON as data. No reviewed module was imported or executed.",
+    "notATestSuite": true,
+    "originalStaticObservation": {
+      "bytes": 54043,
+      "path": "observations/static-bindings.json",
+      "sha256": "be062d19d6f91763b7acf3c8103af7461048ed4e54d2538bc60bdad7cd2d433c"
+    },
+    "otherCompletedStaticComparisons": 177,
+    "referenceSnapshot": {
+      "bytes": 27007,
+      "path": "references-read.json.gz",
+      "sha256": "4068700d0ef2f468a5b8a65b93f4d1cc81e17eefa559c0ae69633391e0f9e709"
+    },
+    "referenceTextBytes": 114924,
+    "relativePathCorrection": {
+      "bytes": 14120,
+      "path": "observations/relative-path-disposition.json",
+      "sha256": "be4c0279b40abb1a6be8f1007bff3c9975cb35969f8beb5436fe635c3fbdf92c"
+    },
+    "retainedTextReferences": 21,
+    "sourceBindingsAcceptedAfterAddendum": 28,
+    "sourceFiles": 28,
+    "sourceSnapshot": {
+      "bytes": 59049,
+      "path": "source-read.json.gz",
+      "sha256": "8a5ff0353cd47dd7e2aa7abe6a439bd6f92bba28594009cf43966f87b5171e6a"
+    },
+    "sourceTextBytes": 230338
+  },
+  "sourceOwner": "/root/mac2_inventory"
+}
