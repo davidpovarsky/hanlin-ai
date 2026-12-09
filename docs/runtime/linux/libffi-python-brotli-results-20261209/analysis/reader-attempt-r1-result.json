@@ -1,0 +1,15 @@
+{
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_800fa354973a4799bbdbe780fa5e0033/script.py"
+  ],
+  "cwd": null,
+  "duration": 0.55,
+  "hub_request_id": "hreq_f4683d334ff64b79",
+  "interpreter": "python3",
+  "ok": false,
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_800fa354973a4799bbdbe780fa5e0033/script.py\", line 216, in <module>\n    assert job['output_truncated'] is False and job['timeout_s']==640\nAssertionError",
+  "returncode": 1,
+  "sudo": false
+}

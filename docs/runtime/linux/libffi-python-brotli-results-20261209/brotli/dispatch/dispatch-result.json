@@ -1,0 +1,54 @@
+{
+  "actions": [],
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/collect_support.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+    "--expected-spec-sha256",
+    "179ba42d0062ffe91f773ef6c698e1008a1e0828f7a4af3801f02d444abbdf97"
+  ],
+  "collector.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "collector.stdout": {
+    "bytes": 722,
+    "sha256": "66de02041c12662aedae2341a517aa81fce86e2ae97777e2883138f2548d4038"
+  },
+  "collectorSHA256": "232a5a888faee150f36e8000b72e84aaa335a2ca51ee2f73bbd143c801a55cb5",
+  "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+  "elapsedSeconds": 0.950807208,
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-brotli-local-inputs-dispatch-ff770f81/tmp"
+  },
+  "exitCode": 0,
+  "expectedCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+  "finishedUTC": "2026-12-09T01:39:35.695361+00:00",
+  "independentSourceReviewSHA256": "f7dca57a54047ab49594f95e741b125e1ac68ac4c8a82a73eba092420c7c913e",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "ownedLeaderExited": true,
+  "pgid": 11607,
+  "pid": 11607,
+  "retryCount": 0,
+  "schema": 1,
+  "sourceUnchangedAfter": true,
+  "specSHA256": "179ba42d0062ffe91f773ef6c698e1008a1e0828f7a4af3801f02d444abbdf97",
+  "specUnchangedAfter": true,
+  "startedUTC": "2026-12-09T01:39:34.744580+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "ORIGINAL_BROTLI_LOCAL_INPUTS_PROFILE"
+}

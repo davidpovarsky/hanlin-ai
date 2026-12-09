@@ -1,0 +1,37 @@
+{
+  "actualSavedValueAllThree": 660,
+  "disposition": "First closure reader stopped before additive result path creation. Bind the actual saved Sentinel margin to 660 seconds, retain first source/result, and leave original 600-second outer plus 570/30-second collector limits unchanged.",
+  "initialAssumption": {
+    "field": "job.timeout_s",
+    "seconds": 640
+  },
+  "networkRequests": 0,
+  "originalCollectorReplay": false,
+  "processOrJobQueries": false,
+  "savedTerminals": [
+    {
+      "bytes": 2585,
+      "path": "/Users/m1/builds/hanlin-linux-libffi-local-inputs-dispatch-ff770f81/sentinel-job.json",
+      "profile": "libffi",
+      "sha256": "36e9b85107ab68697e0170ba9d6919c29db5eae68ea5dd0478f1ff2a98ce9e44",
+      "timeoutSeconds": 660
+    },
+    {
+      "bytes": 2588,
+      "path": "/Users/m1/builds/hanlin-linux-python3-local-inputs-dispatch-ff770f81/sentinel-job.json",
+      "profile": "python3",
+      "sha256": "6020c4151ddc9f54947350b63b818a06a450e8da2bf1396947aeb5fe060b1d56",
+      "timeoutSeconds": 660
+    },
+    {
+      "bytes": 2585,
+      "path": "/Users/m1/builds/hanlin-linux-brotli-local-inputs-dispatch-ff770f81/sentinel-job.json",
+      "profile": "brotli",
+      "sha256": "d5276cdd3688b4edcdbcb3d8425cf39e6f885d3d2de992032ee3ec9c06c67975",
+      "timeoutSeconds": 660
+    }
+  ],
+  "schema": 1,
+  "scope": "Saved-record closure only; original collectors and outer executions are unchanged.",
+  "testsExecuted": 0
+}

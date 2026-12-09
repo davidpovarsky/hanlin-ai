@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+  "expectedPath": "main/python3/idle.desktop",
+  "expectedRecipeSHA512": "f1ecb004871dc7e0c794eebe94ca1084b211924ecc97edc57f32a7c8df5d572e9ca6cdc45d6fc08009e480eb9a2c9f3d359d46989dc72c03679eb94ad97a2916",
+  "method": "GET",
+  "number": 1,
+  "origin": "python3",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T01:38:21.218348+00:00",
+  "startedMonotonic": 0.345363041,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpython3%2Fidle.desktop?ref=576bdecb74452b7f9dbc0b7086d746880bf1afc6"
+}
