@@ -92,6 +92,12 @@ def generate():
     destination.mkdir(exist_ok=True)
     (destination/"project.pbxproj").write_text("// !$*UTF8*$!\n" + render(graph) + "\n")
     scheme = ET.parse(ORIGINAL/"xcshareddata/xcschemes/ComposerNativeHost.xcscheme")
+    # Exact TestAction route from the actual native-qualified original c806e88d
+    # and its published e3a9e1f6 AI_HLY.xcscheme; retain the original LLDB debugger.
+    test_action = scheme.find("TestAction")
+    assert test_action.attrib["selectedDebuggerIdentifier"] == "Xcode.DebuggerFoundation.Debugger.LLDB"
+    test_action.set("selectedLauncherIdentifier", "Xcode.DebuggerFoundation.Launcher.LLDB")
+    test_action.set("shouldUseLaunchSchemeArgsEnv", "NO")
     for reference in scheme.findall(".//BuildableReference"):
         old = reference.attrib["BlueprintName"]
         name = SCHEME if old == "AI_Hanlin" else TEST_TARGET
@@ -113,6 +119,13 @@ def generate():
         "selected_suites":[Path(name).stem for name in FILES],
         "package_manifest_sha256":hashlib.sha256((ROOT/"Packages/HanlinPresentationSDK/Package.swift").read_bytes()).hexdigest(),
         "generated_graph_sha256":hashlib.sha256((destination/"project.pbxproj").read_bytes()).hexdigest(),
+        "generated_scheme_sha256":hashlib.sha256((path/(SCHEME+".xcscheme")).read_bytes()).hexdigest(),
+        "qualified_original_test_action":{"revision":"c806e88d37dee6667a5a23d173e22004f5a257c9",
+            "published_revision":"e3a9e1f656647fb6c3f9608617e90df87569188a",
+            "path":"AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+            "selectedDebuggerIdentifier":test_action.attrib["selectedDebuggerIdentifier"],
+            "selectedLauncherIdentifier":test_action.attrib["selectedLauncherIdentifier"],
+            "shouldUseLaunchSchemeArgsEnv":test_action.attrib["shouldUseLaunchSchemeArgsEnv"]},
         "test_status":"NOT_RUN"
     }
     (HERE/"INPUTS.json").write_text(json.dumps(manifest,indent=2)+"\n")
