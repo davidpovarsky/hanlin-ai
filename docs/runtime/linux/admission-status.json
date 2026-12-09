@@ -164,6 +164,112 @@
       "totalLiteralRows": 266,
       "unresolvedAfter": 118
     },
+    "bashArchiveActualFailure": {
+      "G0Approved": false,
+      "G1Approved": false,
+      "G6Approved": false,
+      "acceptedRowsAdded": 0,
+      "actualAttemptAcceptedCustody": 235,
+      "alreadyAcceptedOtherInputsNotRecounted": 12,
+      "archiveParsed": false,
+      "archiveReceived": false,
+      "bodyArtifactCreated": false,
+      "bodyReadStarted": false,
+      "currentAcceptedCustody": 235,
+      "declaredHTTPContentLength": 11355854,
+      "declaredLengthIsNotReceivedBytes": true,
+      "distributionAllowed": false,
+      "exactFloatTokenMappings": 8,
+      "historicalFailureAndPendingLabelsPreserved": true,
+      "historicalSourceAcceptedCustody": 235,
+      "httpStatus": 200,
+      "independentResultReviewManifestSHA256": "2a5af93bc416c61112ddd318eab40e506403a3068743e797ffe9a09253a7fcff",
+      "independentResultReviewSHA256": "8c2d4669a612db4c2b11187cd0719a858b26a8122d242ea219cba20d96ef0d84",
+      "observedAtUTC": "2026-12-09T09:35:50.722606+00:00",
+      "originalCompressedCapBytes": 8388608,
+      "originalDurationTokens": [
+        {
+          "originalJSONNumber": "0.612791208",
+          "publicJSONNumberByteEqual": true,
+          "publicPath": "capture/receipt-projection.json",
+          "publicPointer": "/elapsedSeconds",
+          "sourcePointer": "/elapsedSeconds",
+          "sourceRecord": "receipt.json"
+        },
+        {
+          "originalJSONNumber": "0.611281958",
+          "publicJSONNumberByteEqual": true,
+          "publicPath": "capture/receipt-projection.json",
+          "publicPointer": "/workElapsedSeconds",
+          "sourcePointer": "/workElapsedSeconds",
+          "sourceRecord": "receipt.json"
+        },
+        {
+          "originalJSONNumber": "0.84550425",
+          "publicJSONNumberByteEqual": true,
+          "publicPath": "dispatch/outer-projection.json",
+          "publicPointer": "/elapsedSeconds",
+          "sourcePointer": "/elapsedSeconds",
+          "sourceRecord": "dispatch-result.json"
+        },
+        {
+          "originalJSONNumber": "0.97",
+          "publicJSONNumberByteEqual": true,
+          "publicPath": "dispatch/terminal-projection.json",
+          "publicPointer": "/duration_s",
+          "sourcePointer": "/job/duration_s",
+          "sourceRecord": "sentinel-job.json"
+        },
+        {
+          "originalJSONNumber": "0.612791208",
+          "publicJSONNumberByteEqual": true,
+          "publicPath": "dispatch/cleanup-projection.json",
+          "publicPointer": "/collectorSeconds",
+          "sourcePointer": "/collectorSeconds",
+          "sourceRecord": "root-closeout.json"
+        },
+        {
+          "originalJSONNumber": "0.612791208",
+          "publicJSONNumberByteEqual": true,
+          "publicPath": "closure.json",
+          "publicPointer": "/actualOperation/collectorDurationSeconds",
+          "sourcePointer": "/elapsedSeconds",
+          "sourceRecord": "receipt.json"
+        },
+        {
+          "originalJSONNumber": "0.84550425",
+          "publicJSONNumberByteEqual": true,
+          "publicPath": "closure.json",
+          "publicPointer": "/actualOperation/outerDurationSeconds",
+          "sourcePointer": "/elapsedSeconds",
+          "sourceRecord": "dispatch-result.json"
+        },
+        {
+          "originalJSONNumber": "0.97",
+          "publicJSONNumberByteEqual": true,
+          "publicPath": "closure.json",
+          "publicPointer": "/actualOperation/terminalDurationSeconds",
+          "sourcePointer": "/job/duration_s",
+          "sourceRecord": "sentinel-job.json"
+        }
+      ],
+      "originalOperationReplayed": false,
+      "productAcceptance": false,
+      "recipeArchiveSHA512Verified": false,
+      "redirectsFollowed": 0,
+      "requestCount": 1,
+      "resultCommit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+      "retainedArchiveBodyBytes": 0,
+      "retries": 0,
+      "rootIntake": "docs/runtime/linux/bash-archive-failure-20261209/root-intake.json",
+      "safeFieldMappings": 185,
+      "separateSuccessorNotIncluded": true,
+      "sourceCustodyQualified": false,
+      "status": "FIRST_HTTP200_DECLARED_LENGTH_FAILURE_RETAINED",
+      "totalLiteralRows": 266,
+      "unresolved": 31,
+      "zeroLengthBodyIdentityAsserted": false
+    },
     "bashArchiveSourceQualified": {
       "G0Approved": false,
       "G1Approved": false,
@@ -3189,7 +3295,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T09:14:33.065365+00:00",
+  "observedAtUTC": "2026-12-09T09:35:50.722606+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,

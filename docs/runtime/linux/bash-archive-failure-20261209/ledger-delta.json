@@ -1,0 +1,113 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "acceptedRowsAdded": 0,
+  "addedIdentities": [],
+  "additionalInstallScriptsQualified": false,
+  "afterAccepted": 235,
+  "afterUnresolved": 31,
+  "alreadyAcceptedOtherInputsNotRecounted": [
+    [
+      "bash",
+      "bashrc",
+      "a9ff38b7a11c7a4935726dddcdde320a0d9616f50bae390f149e23d47bdf07a4c6e09ade2eea2dd9fa8dc449f3d1992a327e19cd57af1b8aad77b39d681c7dff"
+    ],
+    [
+      "bash",
+      "bash-noinfo.patch",
+      "9d8845491d0fe335bdd8e9a2bd98bda54bfed2ae3c35b2196c6d5a38bdf96c4d97572ba7d6b19ab605ef4e8f001f64cf3312f87dedebb9e37a95ad2c44e33cdb"
+    ],
+    [
+      "bash",
+      "profile-bashrc.sh",
+      "9b44e2fc4a37fb97bdd75f1563a7b472c3f1260f2da5542f8f063b7647cf751006e70c683c573d0eea4c4bd64863b90997472f5fbc3f9c1ee775cd662b6eab31"
+    ],
+    [
+      "bash",
+      "bash53-001",
+      "66d0987f1a8951974c3a707a1980ef391a1f2a2938f0fa46adb77fcdcef6a3ca49e67182b9640ece3e59bb289e5b4a17eb870aa2a525a03e829a7be158d020a6"
+    ],
+    [
+      "bash",
+      "bash53-002",
+      "05caea1c1f5a3d27f2aa351c24f324f9d544ded89db4183ae2872e0283dde62dd6166ca4e780304398935b4aa3fb4db77ecf57acd0f0e295d279ffe40b772158"
+    ],
+    [
+      "bash",
+      "bash53-003",
+      "3d4004653cb3f2cba984e67b8e7ae54c19351e176b62bb415f88fdd482ae04be063dacf6303c8343ab6c8bf4f2388026c1742ac603a5cd5c330db22a4b76f4cb"
+    ],
+    [
+      "bash",
+      "bash53-004",
+      "d3c7c83ae0742f2a4e1bc96e8fdb3f05c8c0a7e631d3473922ac245f83194925ae443e761269fa6a519298b1123ee4008bcbcdaf9180dff0a0df7fbe5e029bbb"
+    ],
+    [
+      "bash",
+      "bash53-005",
+      "e81b43b084c1e9d59acd174d0792a93053780bdef61e7f4072d90b425d99a3fb7d35ef4c0ab79c4fb24bb6b38a8d9e99aad2fceac6efddf723a2cd123b32f0ea"
+    ],
+    [
+      "bash",
+      "bash53-006",
+      "f7e303405571635e20c26507c46f9ae0a61ea1328fa0492f2eba2095d398f799e62c1dbf0c07b440c290244f2c54186691ef4aaa2d65f2de101f9888386e2391"
+    ],
+    [
+      "bash",
+      "bash53-007",
+      "5f9419b34c759b92a29f25d97e5da3f02603b3138afc11523c7bd304139db0cd02ff82a093cf78a338a7f9d88cb50a880fa6a105be83f8ca85ea8ff7d5c5d80b"
+    ],
+    [
+      "bash",
+      "bash53-008",
+      "094b7dc2abe6fc41c62494c6b69640fbd8c6bd93e7cde0618504bb8589fc51fec2fb1686b2729c37e430d336d93ec174233d78f23c82026aca49a240a00477c1"
+    ],
+    [
+      "bash",
+      "bash53-009",
+      "07f37cee118e510ae58ea408f9d97b942017e1378532d4e3cd5a4d7405994ddadaba5d3ddb4bbda6b375760967faa51add7f46914ba919a27c14e7036f64f3be"
+    ]
+  ],
+  "archiveChecksumAcceptance": false,
+  "beforeAccepted": 235,
+  "beforeUnresolved": 31,
+  "closedBaseline": {
+    "acceptedSQLiteAuthority": {
+      "bytes": 11089,
+      "gitBlobID": "2a1b467d09ddaeda0d80a76005e4e6a025f6d571",
+      "gitCommit": "68b3b909664bf64ef8a9bf586905b20fb2787e2f",
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+      "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+    },
+    "acceptedSQLiteIdentity": [
+      "sqlite",
+      "sqlite-autoconf-3540100.tar.gz",
+      "3df4348f54f5cd0554eec6d91e1d08a70535b7b78f497b2c6f24910b5087f6ef70483c9e35fa388bd8f38483cb8d1cb84e98ccdd58b9f525a10e0cf48c8c6742"
+    ],
+    "historicalAccepted234SetSHA256": "a0aa9465c16650c1a1b483af66cff20ce19724f27834022b1544ef5f42082d35",
+    "historicalRoot234Authority": {
+      "bytes": 15483,
+      "gitBlobID": "b961a31e5b9b2ec4fc52b77962c0ea32f1bb25ab",
+      "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "path": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+      "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+    }
+  },
+  "currentRootAcceptanceRecomputed": false,
+  "distributionAllowed": false,
+  "fullAcceptedSetReconstructed": false,
+  "historicalCountScope": "The source and actual-attempt baseline is235/266 with31 unresolved. Historical234 map and SQLite addition remain separate. This failure adds zero; later root events and separately authorized successors remain separate.",
+  "otherAlreadyAcceptedRows": 12,
+  "otherPendingRowsPromoted": false,
+  "productAcceptance": false,
+  "schema": 1,
+  "selectedUnresolvedArchive": {
+    "declaredSHA512": "426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8",
+    "filename": "bash-5.3-1.tar.gz",
+    "originPackage": "bash"
+  },
+  "sourceTime235AndHistorical234Preserved": true,
+  "status": "FAILED_FIRST_ATTEMPT_ZERO_CUSTODY_DELTA",
+  "totalRows": 266
+}

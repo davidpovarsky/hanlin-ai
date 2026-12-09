@@ -1,0 +1,62 @@
+{
+  "headerLengthSource": "Already typed integer in saved root closeout; raw headers private.",
+  "noReceivedLengthInferredFromHeader": true,
+  "originalProjectionLineage": {
+    "fiveHelpersByteAndASTEqual": [
+      {
+        "byteAndASTEqual": true,
+        "bytes": 93,
+        "name": "encoded",
+        "sha256": "5203cb69e1a21d0c430c6d283099e58f6b238c1e74db85e5c3e4a1eebd916aa1"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 91,
+        "name": "identity",
+        "sha256": "3c7b64f3f717ec32e035dbdd57dc6d1c1be01fb705325560ea4c352a05b15126"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 60,
+        "name": "source_identity",
+        "sha256": "834508d85afc4afcdbf76f1c459a8e371599d5ab44abade451452148b2d9b840"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 43,
+        "name": "addj",
+        "sha256": "6052db83e4e67b2948e5972da417cb0f2c97a2bbf0416672063d364c88a206ce"
+      },
+      {
+        "byteAndASTEqual": true,
+        "bytes": 438,
+        "name": "project",
+        "sha256": "feb22a7c5a126fa9551b1631ccae4ee685c86dd3c5c494128d78ac180b013a2a"
+      }
+    ],
+    "patternSHA256": "50f3a9e7a3feb7fcd910d038b953c322df6faacaa5152175d6bdbe561b3b0701"
+  },
+  "originalRecordsChanged": false,
+  "privacyBoundary": "Raw headers, runtime/capacity, argv/environment/process/job/host identifiers, markers, streams, terminals and authoring readers remain private.",
+  "privateRawGitAncestorCreated": false,
+  "publicExactArchiveOrNoticeBodies": 0,
+  "publicZeroBodyArtifact": false,
+  "resultAuthoringStops": [
+    {
+      "actualOperationReplayed": false,
+      "classification": "AUTHOR_DISPLAY_ONLY_SCHEMA_ASSUMPTION",
+      "detail": "Display treated saved safeHeaders list as dictionary; continuation used saved snapshot and original root integer. Headers remain private.",
+      "savedCaptureUnchanged": true,
+      "stage": "After saving four-text capture snapshot, before public projection or worktree"
+    },
+    {
+      "actualOperationReplayed": false,
+      "classification": "PRE_TOOL_SOURCE_COMPOSITION_STOP",
+      "detail": "README backticks ended the raw-string literal; composition was corrected before any remote reader invocation or public writes.",
+      "stage": "JavaScript parsing before Sentinel invocation"
+    }
+  ],
+  "rootOwnsSoleCanonicalIntake": true,
+  "schema": 1,
+  "sourceReviewAndHistoricalLabelsPreserved": true
+}
