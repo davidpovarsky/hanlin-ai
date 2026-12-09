@@ -1,0 +1,128 @@
+{
+  "schema": "MEDIA_WORKSPACE_PENDING_NATIVE_TEST_LEDGER_1",
+  "baseCommit": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "originalMethods": 16,
+  "appendedMethods": 2,
+  "totalAuthoredMethods": 18,
+  "tests": [
+    {
+      "name": "testHistoryYouTubeAllowsOnlyExplicitLocalMedia",
+      "origin": "UNCHANGED_ORIGINAL",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testHistoryVideoAllowsExplicitLoadAndApprovedSource",
+      "origin": "UNCHANGED_ORIGINAL",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testHistoryAudioAllowsExplicitLoadAndApprovedSource",
+      "origin": "UNCHANGED_ORIGINAL",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testSealingALiveOwnerDoesNotGrantHistoryMediaPermission",
+      "origin": "UNCHANGED_ORIGINAL",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testParentDisabledBlocksAndUnloadsEveryMediaBuilder",
+      "origin": "UNCHANGED_ORIGINAL",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testBoundURLReplacementUnloadsEveryRequestedPlayer",
+      "origin": "UNCHANGED_ORIGINAL",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testBackgroundDisappearanceAndDisposalUnloadEveryPlayer",
+      "origin": "UNCHANGED_ORIGINAL",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testHistoryGalleryLoadsThreeRealSourcesAndNativeQuickLook",
+      "origin": "UNCHANGED_ORIGINAL",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testHistoryLinkPreviewFetchesRealMetadataWithoutGrantingFormAuthority",
+      "origin": "UNCHANGED_ORIGINAL",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testGalleryAndLinkSourceReplacementRequireAnotherRequest",
+      "origin": "UNCHANGED_ORIGINAL",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testGalleryAndLinkParentDisableAndBackgroundRevokeLocalLoading",
+      "origin": "UNCHANGED_ORIGINAL",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testPrivateGalleryAndCredentialedLinkSourcesHaveNoLoadControl",
+      "origin": "UNCHANGED_ORIGINAL",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+      "origin": "UNCHANGED_ORIGINAL",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+      "origin": "UNCHANGED_ORIGINAL",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+      "origin": "UNCHANGED_ORIGINAL",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions",
+      "origin": "UNCHANGED_ORIGINAL",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+      "origin": "APPENDED",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction",
+      "origin": "APPENDED",
+      "status": "NOT_RUN"
+    }
+  ],
+  "preservation": {
+    "originalTestBytes": 28530,
+    "wholeOriginalFileReconstructedExactly": true,
+    "originalAssertionsAndHelpersUnchanged": true
+  },
+  "authoredContracts": [
+    {
+      "name": "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+      "meaning": "Start actual mounted create action; wait for pending; explicit Hide settles cancellation with zero commit/return and no available ACK. Remount preserves original table mode and refreshed snapshot; a new action ACK commits once. Hide after that ACK preserves success.",
+      "scopeLimit": "No delivered old captured ACK is simulated; the existing ACK control reads only current pending state."
+    },
+    {
+      "name": "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction",
+      "meaning": "Start actual mounted action; explicit Disable settles cancellation, surfaces the original Kit error UI, and leaves actions disabled. Re-enable admits a new action. Later disable/re-enable after ACK preserves acknowledged success.",
+      "scopeLimit": "CancellationError settlement is the private fixture's host behavior; no general SwiftUI or Task.cancel guarantee is inferred."
+    }
+  ],
+  "outerFixtureDeparture": {
+    "sourceHook": "TaskWorkspaceReplayView VStack onDisappear calls cancelPendingAction",
+    "status": "SOURCE_ONLY_NOT_RUN",
+    "limit": "The two appended methods cover user Hide/Disable. They do not claim a separate hosted scene-disposal execution."
+  },
+  "execution": {
+    "baseline": 0,
+    "candidate": 0,
+    "compiler": 0,
+    "producer": 0,
+    "mac": 0
+  }
+}

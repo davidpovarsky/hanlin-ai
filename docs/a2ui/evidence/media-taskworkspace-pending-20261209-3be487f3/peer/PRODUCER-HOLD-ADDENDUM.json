@@ -1,0 +1,80 @@
+{
+  "schema": "MEDIA_PENDING_PRODUCER_PREREQUISITE_ADDENDUM_1",
+  "reviewer": "/root/shortcuts_source",
+  "effectiveIntegrationDisposition": "HOLD_FOR_REVIEWED_THIRD_PATH_SUCCESSOR",
+  "priorLifecycleReceipt": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-media-taskworkspace-pending-source01/REVIEW.json",
+    "sha256": "1011c5ec8a57692e34680d5797752d43e79256301f31886c09df047051c82709"
+  },
+  "priorAuthorManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/MANIFEST.json",
+    "sha256": "5ea8dc5df64284d8e3f2a71fbb8e44245891111a0d9aa7988ff19834b0366278"
+  },
+  "finding": "The unchanged original producer requires exactly MEDIA_CASES(12) + WORKSPACE_CASES(4) in source order. The candidate test file now authors 18 methods. The plan predicate therefore cannot accept that source vector. This is a statically demonstrated integration prerequisite, not a measured producer or native failure.",
+  "producer": {
+    "commit": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+    "path": "docs/a2ui/prepare_media_replay_ui.py",
+    "bytes": 9200,
+    "sha256": "e7567054579c256f8a086bd4dadce0bfd00bf1ec50f46a3d314c8863450c3f31",
+    "selectedSource": [
+      {
+        "kind": "constant",
+        "names": [
+          "MEDIA_CASES"
+        ],
+        "firstLine": 23,
+        "lastLine": 36,
+        "text": "MEDIA_CASES = (\n    'testHistoryYouTubeAllowsOnlyExplicitLocalMedia',\n    'testHistoryVideoAllowsExplicitLoadAndApprovedSource',\n    'testHistoryAudioAllowsExplicitLoadAndApprovedSource',\n    'testSealingALiveOwnerDoesNotGrantHistoryMediaPermission',\n    'testParentDisabledBlocksAndUnloadsEveryMediaBuilder',\n    'testBoundURLReplacementUnloadsEveryRequestedPlayer',\n    'testBackgroundDisappearanceAndDisposalUnloadEveryPlayer',\n    'testHistoryGalleryLoadsThreeRealSourcesAndNativeQuickLook',\n    'testHistoryLinkPreviewFetchesRealMetadataWithoutGrantingFormAuthority',\n    'testGalleryAndLinkSourceReplacementRequireAnotherRequest',\n    'testGalleryAndLinkParentDisableAndBackgroundRevokeLocalLoading',\n    'testPrivateGalleryAndCredentialedLinkSourcesHaveNoLoadControl',\n)"
+      },
+      {
+        "kind": "constant",
+        "names": [
+          "WORKSPACE_CASES"
+        ],
+        "firstLine": 37,
+        "lastLine": 42,
+        "text": "WORKSPACE_CASES = (\n    'testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding',\n    'testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure',\n    'testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority',\n    'testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions',\n)"
+      },
+      {
+        "kind": "function",
+        "name": "plan",
+        "firstLine": 66,
+        "lastLine": 79,
+        "text": "def plan():\n    paths = package_inputs()\n    paths += [REPOSITORY / path for path in [APP, TEST, FIXTURE]]\n    cases = re.findall(r'^    func (test\\w+)\\(', (REPOSITORY / TEST).read_text(encoding='utf-8'), re.M)\n    assert cases == list(MEDIA_CASES + WORKSPACE_CASES) and len(cases) == len(set(cases)), cases\n    # Authenticate parseable complete fixture frames before dispatch; SDK validation is native.\n    frames = [json.loads(line) for line in (REPOSITORY / FIXTURE).read_text(encoding='utf-8').splitlines()]\n    assert len(frames) == 3 and all(frame['version'] == '1.0' for frame in frames)\n    return {'scope': 'shared SDK component UI; full app/provider/domain persistence/Share/Snippet/physical NOT_RUN',\n            'upstream': UPSTREAM, 'revision': REVISION, 'taskviz_revision': TASKVIZ_REVISION,\n            'package_roots': list(PACKAGE_ROOTS), 'source_bytes': sum(p.stat().st_size for p in paths),\n            'media_cases': list(MEDIA_CASES), 'workspace_cases': list(WORKSPACE_CASES), 'cases': cases,\n            'files': [{'path': p.relative_to(REPOSITORY).as_posix(), 'sha256': sha(p.read_bytes())} for p in paths],\n            'project_spec_sha256': sha(json.dumps(spec(), indent=2).encode())}"
+      },
+      {
+        "kind": "function",
+        "name": "main",
+        "firstLine": 127,
+        "lastLine": 152,
+        "text": "def main():\n    parser = argparse.ArgumentParser(description=__doc__)\n    parser.add_argument('--output', type=Path)\n    args = parser.parse_args()\n    inputs = plan()\n    if args.output:\n        target = args.output.resolve()\n        if sys.platform != 'darwin' or target.exists() or target.is_relative_to(REPOSITORY):\n            raise ValueError('Use a fresh macOS scratch directory outside the checkout')\n        target.mkdir()\n        for row in inputs['files']:\n            original = REPOSITORY / row['path']\n            data = original.read_bytes()\n            assert sha(data) == row['sha256'], row['path']\n            if row['path'] in [APP, FIXTURE]:\n                destination = target / 'App' / original.name\n            elif row['path'] == TEST:\n                destination = target / 'UITests' / original.name\n            else:\n                assert any(row['path'].startswith(root + '/') for root in PACKAGE_ROOTS), row['path']\n                destination = target / row['path']\n            destination.parent.mkdir(parents=True, exist_ok=True)\n            destination.write_bytes(data)\n        (target / 'project.json').write_bytes(json.dumps(spec(), indent=2).encode())\n        (target / 'proof-inputs.json').write_bytes((json.dumps(inputs, indent=2) + '\\n').encode())\n    print(json.dumps(inputs, indent=2))"
+      }
+    ]
+  },
+  "candidateTest": {
+    "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+    "bytes": 34241,
+    "sha256": "401d54c10931c1b785398b9cec27027b9f6b1cc788bdfe79e75b04c45dbfd927",
+    "methods": 18
+  },
+  "missingFromWorkspaceTuple": [
+    "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+    "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+  ],
+  "effect": "The original main() calls plan() before the output creation branch. With these test bytes, its exact case-list assertion would fail, conditional on preceding package input discovery succeeding. No output or assertion failure was actually executed by this reviewer.",
+  "preservation": "The completed two-file lifecycle and custody findings remain valid for the exact 5ea8 cut. Its final integration suitability sentence is superseded by this explicit hold. Neither the earlier review nor author immutable01 is rewritten.",
+  "rootAuthorizedNextScope": "Append only the two authored names to the existing WORKSPACE_CASES tuple, preserving the 16 prior names/order and all producer logic. A fresh full three-path source/consumer review is required before final integration clearance.",
+  "execution": {
+    "producer": 0,
+    "tests": 0,
+    "compiler": 0,
+    "Mac": 0
+  },
+  "mutations": {
+    "authorSource": 0,
+    "authorIndex": 0,
+    "RootWorktree": 0,
+    "refs": 0
+  },
+  "atUTC": "2026-12-09T18:51:47.218104+00:00"
+}

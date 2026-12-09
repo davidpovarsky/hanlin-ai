@@ -291,6 +291,13 @@ private final class TaskWorkspaceReplayFixture: HanlinA2UIResultEventSink {
         pending.continuation.resume(throwing: error)
     }
 
+    /// This fixture retires only its uncommitted operation, not the result owner.
+    /// An already acknowledged commit has no pending continuation to cancel.
+    func cancelPendingAction() {
+        guard let pending else { return }
+        reject(operationID: pending.id, error: CancellationError())
+    }
+
     func selectBoardFromModel() { updateMode("board") }
     func refreshSnapshot() { snapshot.title = "Mounted fixture tasks refreshed" }
     func toggleUnknownWorkspace() {
@@ -370,8 +377,14 @@ private struct TaskWorkspaceReplayView: View {
                 .accessibilityIdentifier("proof-workspace-counts")
             Text(fixture.receipt).accessibilityIdentifier("proof-workspace-receipt")
             HStack {
-                Button("Disable") { fixture.disabled.toggle() }.accessibilityIdentifier("proof-workspace-disable")
-                Button("Hide") { fixture.visible.toggle() }.accessibilityIdentifier("proof-workspace-hide")
+                Button("Disable") {
+                    if !fixture.disabled { fixture.cancelPendingAction() }
+                    fixture.disabled.toggle()
+                }.accessibilityIdentifier("proof-workspace-disable")
+                Button("Hide") {
+                    if fixture.visible { fixture.cancelPendingAction() }
+                    fixture.visible.toggle()
+                }.accessibilityIdentifier("proof-workspace-hide")
                 Button("Seal") { fixture.seal() }.accessibilityIdentifier("proof-workspace-seal")
                 Button("Close") { fixture.close() }.accessibilityIdentifier("proof-workspace-close")
             }
@@ -401,6 +414,7 @@ private struct TaskWorkspaceReplayView: View {
             }
         }
         .padding()
+        .onDisappear { fixture.cancelPendingAction() }
     }
 }
 

@@ -1,0 +1,25 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_453ae6e37726499194d56b9470d22723/script.py\"],\"output\":\"Traceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_453ae6e37726499194d56b9470d22723/script.py\\\", line 35, in <module>\\n    for p in files:cp(p,p.relative_to(E).as_posix())\\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_453ae6e37726499194d56b9470d22723/script.py\\\", line 32, in cp\\n    assert src.read_bytes()==b and src.lstat()==s\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError\",\"duration\":0.25,\"returncode\":1,\"hub_request_id\":\"hreq_b08d75f7b5e9492f\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_453ae6e37726499194d56b9470d22723/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_453ae6e37726499194d56b9470d22723/script.py\", line 35, in <module>\n    for p in files:cp(p,p.relative_to(E).as_posix())\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_453ae6e37726499194d56b9470d22723/script.py\", line 32, in cp\n    assert src.read_bytes()==b and src.lstat()==s\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "duration": 0.25,
+    "returncode": 1,
+    "hub_request_id": "hreq_b08d75f7b5e9492f"
+  },
+  "isError": false
+}

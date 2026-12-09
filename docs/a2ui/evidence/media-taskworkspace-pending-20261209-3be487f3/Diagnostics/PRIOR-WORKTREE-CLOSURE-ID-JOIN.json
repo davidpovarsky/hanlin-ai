@@ -1,0 +1,83 @@
+{
+  "schema": "WORKTREE_SETUP_CLOSURE_ID_JOIN_1",
+  "originalReceiptSHA256": "eb7633c3a540f8c9b4348cd81e02eaf48dda222d0952a38a0873de0551091a8e",
+  "diagnostic": "The setup receipt used pid/pgid keys for ABSENT states, shadowing numeric IDs in those rows. The same ordered commands retain the actual numeric IDs. This is an exact ordinal join of existing observations, not a new observation.",
+  "observations": [
+    [
+      {
+        "pid": 3867802,
+        "pgid": 3867802,
+        "pidState": "ABSENT",
+        "pgidState": "ABSENT"
+      },
+      {
+        "pid": 3867805,
+        "pgid": 3867805,
+        "pidState": "ABSENT",
+        "pgidState": "ABSENT"
+      },
+      {
+        "pid": 3867806,
+        "pgid": 3867806,
+        "pidState": "ABSENT",
+        "pgidState": "ABSENT"
+      },
+      {
+        "pid": 3867807,
+        "pgid": 3867807,
+        "pidState": "ABSENT",
+        "pgidState": "ABSENT"
+      },
+      {
+        "pid": 3867811,
+        "pgid": 3867811,
+        "pidState": "ABSENT",
+        "pgidState": "ABSENT"
+      },
+      {
+        "pid": 3867832,
+        "pgid": 3867832,
+        "pidState": "ABSENT",
+        "pgidState": "ABSENT"
+      }
+    ],
+    [
+      {
+        "pid": 3867802,
+        "pgid": 3867802,
+        "pidState": "ABSENT",
+        "pgidState": "ABSENT"
+      },
+      {
+        "pid": 3867805,
+        "pgid": 3867805,
+        "pidState": "ABSENT",
+        "pgidState": "ABSENT"
+      },
+      {
+        "pid": 3867806,
+        "pgid": 3867806,
+        "pidState": "ABSENT",
+        "pgidState": "ABSENT"
+      },
+      {
+        "pid": 3867807,
+        "pgid": 3867807,
+        "pidState": "ABSENT",
+        "pgidState": "ABSENT"
+      },
+      {
+        "pid": 3867811,
+        "pgid": 3867811,
+        "pidState": "ABSENT",
+        "pgidState": "ABSENT"
+      },
+      {
+        "pid": 3867832,
+        "pgid": 3867832,
+        "pidState": "ABSENT",
+        "pgidState": "ABSENT"
+      }
+    ]
+  ]
+}

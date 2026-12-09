@@ -1,0 +1,24 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_aeadfc754d6547f99ce313b4a88c56ca/script.py\"],\"output\":\"{\\\"sha256\\\": \\\"499dcd4b7509d25fab03c96e9acba7e93542e91da6d0164f59edc33b095dfde8\\\", \\\"bytes\\\": 1731, \\\"response\\\": {\\\"ok\\\": true, \\\"id\\\": \\\"msg-c4c5f3884be5474090d8f6f9a496df1b\\\", \\\"created_at\\\": 1796840979, \\\"target\\\": \\\"all\\\"}}\",\"duration\":0.16,\"returncode\":0}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_aeadfc754d6547f99ce313b4a88c56ca/script.py"
+    ],
+    "output": "{\"sha256\": \"499dcd4b7509d25fab03c96e9acba7e93542e91da6d0164f59edc33b095dfde8\", \"bytes\": 1731, \"response\": {\"ok\": true, \"id\": \"msg-c4c5f3884be5474090d8f6f9a496df1b\", \"created_at\": 1796840979, \"target\": \"all\"}}",
+    "duration": 0.16,
+    "returncode": 0
+  },
+  "isError": false
+}

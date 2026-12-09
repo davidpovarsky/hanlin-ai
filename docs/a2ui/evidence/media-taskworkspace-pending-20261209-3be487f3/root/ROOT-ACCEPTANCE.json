@@ -1,0 +1,20 @@
+{
+  "kind": "ROOT_THREE_PATH_SOURCE_ACCEPTANCE",
+  "base": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "sourceHashes": {
+    "docs/a2ui/MediaReplayUI/App.swift": "26e41fb4e01dd6019d22130bce57f84ed19cbcdba2bdac881f988366663249da",
+    "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift": "401d54c10931c1b785398b9cec27027b9f6b1cc788bdfe79e75b04c45dbfd927",
+    "docs/a2ui/prepare_media_replay_ui.py": "06f10b57992d58d196cf89386dcab6b871e29bb61abfc16ceb6d0a4dc95c7a40"
+  },
+  "peerSHA256": "1aab882db2646a0ba790ca4a0044845b4d48e072b1a657cd2821694817268fc6",
+  "wholeProducerInverse": true,
+  "mediaCases": 12,
+  "workspaceCases": 6,
+  "nativeMethods": 18,
+  "producer": "NOT_RUN",
+  "native": "NOT_RUN",
+  "sourceIntegrationAccepted": true,
+  "localCommitAuthorized": true,
+  "pushAuthorizedByThisReceipt": false,
+  "materializationAndNoOutputPlan": "Separate bounded execution scope after donor and actual allocation checks"
+}

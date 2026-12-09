@@ -1,0 +1,5 @@
+{
+  "kind": "Author evidence-copy bookkeeping assertion",
+  "cause": "The first source-copy stability check compared all stat fields, including access time; reading a source can legitimately update access time. No source/candidate mutation or producer/test invocation occurred. The incomplete immutable01 is retained and is not an accepted cohort.",
+  "correction": "The separate immutable02 uses exact bytes plus dev/inode/mode/size/uid/gid/nlink/mtime_ns/ctime_ns. It preserves the first partial copy and raw failure; no original guard or source logic changes."
+}
