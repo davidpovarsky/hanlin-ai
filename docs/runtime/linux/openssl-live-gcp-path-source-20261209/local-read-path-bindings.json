@@ -1,0 +1,50 @@
+{
+  "actualLocalReadPathsNotProbed": true,
+  "copyOrRefreshPerformedHere": false,
+  "historicalIdentityTableUnchanged": true,
+  "internalSavedTraceProvenancePathUnchanged": true,
+  "localRoleSet": [
+    "proposal",
+    "trace",
+    "receipt",
+    "closeout"
+  ],
+  "noFallbackOrAliasToProvenancePath": true,
+  "records": [
+    {
+      "bytes": 2787,
+      "localReadPath": "/mnt/development/projects/hanlin-linux-openssl-live-baseline-ff770f81/proposal.original.json",
+      "rawContentCopiedIntoPublicSource": false,
+      "readAdmission": "Original regular-nonsymlink/exact byte count/exact SHA256 before JSON",
+      "role": "proposal",
+      "sha256": "dcffed401260c70f7f0656fa6b821d37d4cfc95db52339304c58943538e93188"
+    },
+    {
+      "bytes": 1543,
+      "localReadPath": "/mnt/development/projects/hanlin-linux-openssl-live-baseline-ff770f81/trace.original.json",
+      "rawContentCopiedIntoPublicSource": false,
+      "readAdmission": "Original regular-nonsymlink/exact byte count/exact SHA256 before JSON",
+      "role": "trace",
+      "sha256": "5a2b9fe8d9a764423c5421c0e309cbaacbebea4b1cabee5cbe3717f01991f9d8"
+    },
+    {
+      "bytes": 5526,
+      "localReadPath": "/mnt/development/projects/hanlin-linux-openssl-live-baseline-ff770f81/receipt.original.json",
+      "rawContentCopiedIntoPublicSource": false,
+      "readAdmission": "Original regular-nonsymlink/exact byte count/exact SHA256 before JSON",
+      "role": "receipt",
+      "sha256": "9430c16f8cf6cbc6e39d5c307fbc989ea2cfab7582c13cd21026c7e3142baf52"
+    },
+    {
+      "bytes": 2754,
+      "localReadPath": "/mnt/development/projects/hanlin-linux-openssl-live-baseline-ff770f81/closeout.original.json",
+      "rawContentCopiedIntoPublicSource": false,
+      "readAdmission": "Original regular-nonsymlink/exact byte count/exact SHA256 before JSON",
+      "role": "closeout",
+      "sha256": "371b87ec03eed39814639c7232771b2bca62c0ac0c2516c978e1291249bae9d0"
+    }
+  ],
+  "rootAloneTransfersExactPrivateBytes": true,
+  "schema": 1,
+  "state": "SOURCE_ONLY_PRIVATE_TRANSFER_REQUIRED"
+}

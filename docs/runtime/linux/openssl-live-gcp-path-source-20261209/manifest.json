@@ -1,0 +1,86 @@
+{
+  "files": [
+    {
+      "bytes": 2935,
+      "path": "README.md",
+      "sha256": "410d842a6cd7b2030b8ec8b89647c48cfe10b4695d9f54bf11b0eb353bf54d83"
+    },
+    {
+      "bytes": 2723,
+      "path": "closed-chain-bindings.json",
+      "sha256": "62d0e2993582c1e1954db08ad170a2d9da864053f9e7c15f0821df6a2e7b15ee"
+    },
+    {
+      "bytes": 62081,
+      "path": "collect_openssl_source.py",
+      "sha256": "2eac6cebf176f66ed44ce4dba7dc0c2dee4cb472c1bc1b24245b6ba7f75e663a"
+    },
+    {
+      "bytes": 2824,
+      "path": "collector-delta.patch",
+      "sha256": "a120412f2e4fc861239fea6eba7bc0210fa2ac08d8fb9d30b752e3716043f8e3"
+    },
+    {
+      "bytes": 2654,
+      "path": "control-provenance.json",
+      "sha256": "f7d92b67bd2afa8a8b50832544082190e89700360c7609b6a8ab332b42c4e5a3"
+    },
+    {
+      "bytes": 27359,
+      "path": "historical-live-plan.json",
+      "sha256": "2bd8ea4b69783ae59d00bcf11ccac80835810ba8d578b27ddd359a3610f84b38"
+    },
+    {
+      "bytes": 9040,
+      "path": "live-location-policy.json",
+      "sha256": "34593779f258453108466395464239de43c1cca96371df03ee3e608169153c9a"
+    },
+    {
+      "bytes": 2062,
+      "path": "local-read-path-bindings.json",
+      "sha256": "271eb25e6bf7d3d0c757a666d82c73999f135aa608b78b9b172265428049f0cb"
+    },
+    {
+      "bytes": 2880,
+      "path": "original-source-bindings.json",
+      "sha256": "9bb8b82e145fbbd87f4221aa79e96ce0425ca6fcdb9af5ac18cb4eb80037cecc"
+    },
+    {
+      "bytes": 7885,
+      "path": "plan-delta.patch",
+      "sha256": "f98da92bf33b11862fe3c4bdbb0ae3b81e338dd86a4602a04dac3fe4e8a8a595"
+    },
+    {
+      "bytes": 27658,
+      "path": "plan.json",
+      "sha256": "8dd53705d0714fb3e136a06c99ab790a48cd0ecd28ad58e2bbabb06a6d622be3"
+    },
+    {
+      "bytes": 2706,
+      "path": "reference-bindings.json",
+      "sha256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614"
+    },
+    {
+      "bytes": 2374,
+      "path": "reuse-analysis.json",
+      "sha256": "5266af477fda33c4d48c8d6361756419d41afcc144a4ce22b815dfb0e8a3b83e"
+    },
+    {
+      "bytes": 1183,
+      "path": "root-source-scope.json",
+      "sha256": "d285704c5bfaf5a2d9de6e09c7e1656f87ccbc7b051695f167e64e4e6afc799c"
+    },
+    {
+      "bytes": 2095,
+      "path": "source-scope.json",
+      "sha256": "e96211229a793dc8a7e1d2a22b865fe2d2a55822054fe758b586f9a8ae7fca32"
+    },
+    {
+      "bytes": 4022,
+      "path": "source-transform.json",
+      "sha256": "7facd16480e003ae3b9d99767ec0620c67319edbdaadb62043025cd55399bbe6"
+    }
+  ],
+  "schema": 1,
+  "status": "SOURCE_ONLY_GCP_PATH_SPECIALIZATION_NOT_RUN"
+}
