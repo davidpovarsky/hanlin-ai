@@ -1,0 +1,457 @@
+{
+  "schema": "INDEPENDENT_PROFILE_SELECTION_SOURCE_CHECKS_01",
+  "reviewer": "/root/miniapps_share",
+  "atUTC": "2026-12-09T01:35:28.377322+00:00",
+  "manifestSHA256": "2791d5fb20bdbda7f76a4053bb3bf810a71fea02bf04e663b236633a88b2560f",
+  "payloadsVerified": [
+    {
+      "path": "EDIT-RESULT.json",
+      "bytes": 13430,
+      "sha256": "de5f5c54d3fdc73ff6f74bc7911e4ff87c1ef8a33ef8887a77fe70a86d20faef",
+      "mode": 420
+    },
+    {
+      "path": "EDIT-SOURCE.py",
+      "bytes": 12139,
+      "sha256": "315fa05ab92ff8c5d218e62ddc0e36a17edcb58a62fda8868fd6014a104abb80",
+      "mode": 420
+    },
+    {
+      "path": "IMPACT.json",
+      "bytes": 3613,
+      "sha256": "300c8083b731a66ae23495b617bbbb730e7bf21c63773293f75795e3a87a3884",
+      "mode": 420
+    },
+    {
+      "path": "OWNERSHIP-INBOX.json",
+      "bytes": 498,
+      "sha256": "5f5a65deba29f0c078c90f16d2d8d04e81cc0114cf00680dcbb7200458c64754",
+      "mode": 420
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 11246,
+      "sha256": "ec6a61b53829b755f3fc4855cd7d370b3dbb98e5dc9da3e2ef4cbfa5ed962c9b",
+      "mode": 420
+    },
+    {
+      "path": "READ-GUIDANCE.json",
+      "bytes": 3456,
+      "sha256": "380109b6a461d335897b9d1a5183975f2578c7b5b4d32882e18c2b935a47a267",
+      "mode": 420
+    },
+    {
+      "path": "README.md",
+      "bytes": 2696,
+      "sha256": "d893476cb30c235f69b20082e4bdd5bd593ac96c969aa4352d5c537c20bb2ef1",
+      "mode": 420
+    },
+    {
+      "path": "REVERSAL.json",
+      "bytes": 11487,
+      "sha256": "13ed630d6f6da73a882c7421d742515d3e5cc5ce3e10e1e757283c22413e3b78",
+      "mode": 420
+    },
+    {
+      "path": "SCOPE.json",
+      "bytes": 4946,
+      "sha256": "a3fb43b035247b59e92b84c27b272689e433461f932d03f5b16477fbc58962fc",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 2430,
+      "sha256": "b127a0c032288bb339d9c9858ab04e8dde0b1cc0ade9abd48fd3f54863513f7a",
+      "mode": 420
+    },
+    {
+      "path": "WORKTREE-INITIALIZATION-FAILURE.json",
+      "bytes": 1189,
+      "sha256": "6d1e95dedca763496c1dcaea2ae6d688a2d670b7de8713f5f6904a206a6ab9c0",
+      "mode": 420
+    },
+    {
+      "path": "WORKTREE-INITIALIZED.json",
+      "bytes": 1151,
+      "sha256": "3ce78ec0506373b6e51cc577ecb99a08e94283677d69d3b29d49b595245aaecd",
+      "mode": 420
+    },
+    {
+      "path": "WORKTREE-RECONCILIATION.json",
+      "bytes": 1331,
+      "sha256": "7bfdfc6044db19b1a513d4c47840a99d1482a0b7a07b7cf53c8146888e56208c",
+      "mode": 420
+    },
+    {
+      "path": "original/Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+      "bytes": 13985,
+      "sha256": "4ec72603c1e300e4551faf24073e3c62807b16877b2070c29712397ea141e3f4",
+      "mode": 420
+    },
+    {
+      "path": "original/Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+      "bytes": 9952,
+      "sha256": "14e5867688e86df3136973613ad1243c3899dfbb016b52adb48fe5290faa2d66",
+      "mode": 420
+    },
+    {
+      "path": "original/Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+      "bytes": 5091,
+      "sha256": "0ba62c7fbbbe6c72ae60c9bd4d5bf0ed5832a75b083d1a714042195743886ac9",
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+      "bytes": 14178,
+      "sha256": "891e945e192b1e1e369c0eac1de9c4ad8794c8fa5c39b6b99c193470e8efb7d6",
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+      "bytes": 13631,
+      "sha256": "7fe3f94360e0eaca3bd5e0a0b54e7cf242fcf3f748d02d0d79d9e3336aea32c8",
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+      "bytes": 9901,
+      "sha256": "40b17975d3e0269eb9897a04fa457e64d6d0683ae8752cca89006122b22414a3",
+      "mode": 420
+    }
+  ],
+  "completePayloadSet": true,
+  "reversals": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+      "kind": "replace-once",
+      "forwardExact": true,
+      "reverseExact": true,
+      "oldBytes": 13985,
+      "oldSHA256": "4ec72603c1e300e4551faf24073e3c62807b16877b2070c29712397ea141e3f4",
+      "newBytes": 14178,
+      "newSHA256": "891e945e192b1e1e369c0eac1de9c4ad8794c8fa5c39b6b99c193470e8efb7d6"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+      "kind": "append-exact",
+      "forwardExact": true,
+      "reverseExact": true,
+      "oldBytes": 5091,
+      "oldSHA256": "0ba62c7fbbbe6c72ae60c9bd4d5bf0ed5832a75b083d1a714042195743886ac9",
+      "newBytes": 9901,
+      "newSHA256": "40b17975d3e0269eb9897a04fa457e64d6d0683ae8752cca89006122b22414a3"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+      "kind": "insert-before-once",
+      "forwardExact": true,
+      "reverseExact": true,
+      "oldBytes": 9952,
+      "oldSHA256": "14e5867688e86df3136973613ad1243c3899dfbb016b52adb48fe5290faa2d66",
+      "newBytes": 13631,
+      "newSHA256": "7fe3f94360e0eaca3bd5e0a0b54e7cf242fcf3f748d02d0d79d9e3336aea32c8"
+    }
+  ],
+  "counts": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+      "original": {
+        "methods": [
+          {
+            "name": "hostCapabilitiesBoundModelPresentation",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "conversationAssignmentCannotCrossConversation",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "previousCatalogVersionSurvivesNewConversationProfile",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "unknownProfileDoesNotSilentlyChangeTheConversation",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "bothRenderersShareStateWithoutFeedbackOrSiblingDataLoss",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "messageAndHostStateAreIsolated",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "detailsRemainClosedUntilTheUserExpandsThem",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "plainJSONStatePreservesBooleanAndNumberTypes",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          }
+        ],
+        "methodCount": 8,
+        "authoredCaseCount": 8
+      },
+      "source": {
+        "methods": [
+          {
+            "name": "hostCapabilitiesBoundModelPresentation",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "conversationAssignmentCannotCrossConversation",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "previousCatalogVersionSurvivesNewConversationProfile",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "unknownProfileDoesNotSilentlyChangeTheConversation",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "bothRenderersShareStateWithoutFeedbackOrSiblingDataLoss",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "messageAndHostStateAreIsolated",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "detailsRemainClosedUntilTheUserExpandsThem",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "plainJSONStatePreservesBooleanAndNumberTypes",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "conflictingSelectedProfileDefinitionsFailInEitherOrder",
+            "authoredArgumentList": "[false, true]",
+            "authoredCases": 2
+          },
+          {
+            "name": "identicalSelectedProfileDefinitionsPreserveResolvedSnapshot",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "distinctProfileVersionsRemainIndependentlySelectable",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "conflictsForUnselectedProfilesLeaveSelectedSnapshotUnchanged",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          }
+        ],
+        "methodCount": 12,
+        "authoredCaseCount": 13
+      },
+      "addedMethods": [
+        "conflictingSelectedProfileDefinitionsFailInEitherOrder",
+        "conflictsForUnselectedProfilesLeaveSelectedSnapshotUnchanged",
+        "distinctProfileVersionsRemainIndependentlySelectable",
+        "identicalSelectedProfileDefinitionsPreserveResolvedSnapshot"
+      ]
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+      "original": {
+        "methods": [
+          {
+            "name": "absentSurfacePreservesOriginalValues",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "explicitLightDarkAndContrastPalettesResolveIndependently",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "lightOnlyBrandingNeverLeaksIntoDarkMode",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "unknownSurfaceVersionsRetainOriginal",
+            "authoredArgumentList": "[0, 2, Int.max]",
+            "authoredCases": 3
+          },
+          {
+            "name": "malformedSpacingCannotReachLayout",
+            "authoredArgumentList": "[-1.0, Double.infinity, Double.nan, 129.0]",
+            "authoredCases": 4
+          },
+          {
+            "name": "directionalInsetsAndAllTypographyRolesRoundTrip",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "fontNamesCannotBecomeDownloadOrFileInstructions",
+            "authoredArgumentList": "[\"https://example.org/font\", \"/tmp/font.ttf\", \"C:\\\\Fonts\\\\font.ttf\", \"\"]",
+            "authoredCases": 4
+          },
+          {
+            "name": "colorCodecRejectsOutOfRangeComponents",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "oldHostDescriptorDecodesWithAbsentOptionalFields",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "originalHostInitializerReferencesKeepExactSourceSignature",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "contentDefaultPrecedencePreservesExplicitConversationProfile",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "unknownContentBindingStillPassesOriginalProfileAdmission",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "conflictingContentDefaultsFailWithoutRewritingExplicitAssignment",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "currentHostStyleDoesNotAlterHistoricalProfileOrGrantCapabilities",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          }
+        ],
+        "methodCount": 14,
+        "authoredCaseCount": 22
+      },
+      "source": {
+        "methods": [
+          {
+            "name": "absentSurfacePreservesOriginalValues",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "explicitLightDarkAndContrastPalettesResolveIndependently",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "lightOnlyBrandingNeverLeaksIntoDarkMode",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "unknownSurfaceVersionsRetainOriginal",
+            "authoredArgumentList": "[0, 2, Int.max]",
+            "authoredCases": 3
+          },
+          {
+            "name": "malformedSpacingCannotReachLayout",
+            "authoredArgumentList": "[-1.0, Double.infinity, Double.nan, 129.0]",
+            "authoredCases": 4
+          },
+          {
+            "name": "directionalInsetsAndAllTypographyRolesRoundTrip",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "fontNamesCannotBecomeDownloadOrFileInstructions",
+            "authoredArgumentList": "[\"https://example.org/font\", \"/tmp/font.ttf\", \"C:\\\\Fonts\\\\font.ttf\", \"\"]",
+            "authoredCases": 4
+          },
+          {
+            "name": "colorCodecRejectsOutOfRangeComponents",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "oldHostDescriptorDecodesWithAbsentOptionalFields",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "originalHostInitializerReferencesKeepExactSourceSignature",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "contentDefaultPrecedencePreservesExplicitConversationProfile",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "unknownContentBindingStillPassesOriginalProfileAdmission",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "conflictingContentDefaultsFailWithoutRewritingExplicitAssignment",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "currentHostStyleDoesNotAlterHistoricalProfileOrGrantCapabilities",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          },
+          {
+            "name": "selectedProfileConflictsRespectContentAndExplicitPrecedence",
+            "authoredArgumentList": "[false, true]",
+            "authoredCases": 2
+          },
+          {
+            "name": "identicalProfileDefinitionsPreserveContentAndExplicitSelection",
+            "authoredArgumentList": null,
+            "authoredCases": 1
+          }
+        ],
+        "methodCount": 16,
+        "authoredCaseCount": 25
+      },
+      "addedMethods": [
+        "identicalProfileDefinitionsPreserveContentAndExplicitSelection",
+        "selectedProfileConflictsRespectContentAndExplicitPrecedence"
+      ]
+    }
+  ],
+  "oldOriginalMethods": 22,
+  "oldAuthoredCases": 30,
+  "newMethods": 6,
+  "newAuthoredCases": 8,
+  "finalMethods": 28,
+  "finalAuthoredCases": 38,
+  "originalShellRegistryThroughFileEndUnchanged": true,
+  "productOrTestExecution": false,
+  "SwiftExecution": "NOT_RUN",
+  "MacCalls": 0
+}

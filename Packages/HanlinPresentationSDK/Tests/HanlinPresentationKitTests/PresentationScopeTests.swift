@@ -93,3 +93,84 @@ private func host(app: String = "hanlin", version: Int = 1,
     #expect(value.object?["count"] == .number(1))
     #expect(try JSONDecoder().decode(PresentationValue.self, from: JSONEncoder().encode(value)) == value)
 }
+
+@Test(arguments: [false, true])
+func conflictingSelectedProfileDefinitionsFailInEitherOrder(_ reversed: Bool) throws {
+    let originalHost = host()
+    let original = try #require(originalHost.availableProfiles.first)
+    let conflicting = PresentationProfile(id: original.id, version: original.version,
+        shellID: original.shellID, catalogIDs: original.catalogIDs, themeID: "alternate",
+        motionPresetID: original.motionPresetID, answerMode: original.answerMode,
+        capabilities: original.capabilities, renderTargets: original.renderTargets,
+        sourcePresentation: original.sourcePresentation)
+    #expect(conflicting.reference == original.reference && conflicting != original)
+    let conversationID = UUID()
+    for profile in [original, conflicting] {
+        let validHost = hostWithProfiles([profile], replacing: originalHost)
+        #expect(try ProfileResolver.resolve(host: validHost, conversationID: conversationID).profile == profile)
+    }
+    let candidate = hostWithProfiles(reversed ? [conflicting, original] : [original, conflicting],
+                                    replacing: originalHost)
+    let decoded = try JSONDecoder().decode(HostPresentationDescriptor.self,
+        from: JSONEncoder().encode(candidate))
+    for candidateHost in [candidate, decoded] {
+        #expect(throws: PresentationResolutionError.duplicateRegistration(original.reference.key)) {
+            try ProfileResolver.resolve(host: candidateHost, conversationID: conversationID)
+        }
+    }
+}
+
+@Test func identicalSelectedProfileDefinitionsPreserveResolvedSnapshot() throws {
+    let originalHost = host(targets: [.swiftui])
+    let profile = try #require(originalHost.availableProfiles.first)
+    let conversationID = UUID()
+    let expected = try ProfileResolver.resolve(host: originalHost, conversationID: conversationID)
+    let candidate = hostWithProfiles([profile, profile], replacing: originalHost)
+    let decoded = try JSONDecoder().decode(HostPresentationDescriptor.self,
+        from: JSONEncoder().encode(candidate))
+    for candidateHost in [candidate, decoded] {
+        #expect(try ProfileResolver.resolve(host: candidateHost, conversationID: conversationID) == expected)
+    }
+}
+
+@Test func distinctProfileVersionsRemainIndependentlySelectable() throws {
+    let originalHost = host()
+    let original = try #require(originalHost.availableProfiles.first)
+    let next = PresentationProfile(id: original.id, version: original.version + 1,
+        shellID: original.shellID, catalogIDs: original.catalogIDs, themeID: "next",
+        motionPresetID: original.motionPresetID, answerMode: original.answerMode,
+        capabilities: original.capabilities, renderTargets: original.renderTargets,
+        sourcePresentation: original.sourcePresentation)
+    let candidate = hostWithProfiles([next, original], replacing: originalHost)
+    let conversationID = UUID()
+    let previous = try ProfileResolver.resolve(host: candidate, conversationID: conversationID)
+    let selected = try ProfileResolver.resolve(host: candidate, conversationID: conversationID,
+        assignment: .init(conversationID: conversationID, profile: next.reference))
+    #expect(previous.profile == original)
+    #expect(selected.profile == next)
+    #expect(previous.capabilities == ["read"] && selected.capabilities == ["read"])
+    #expect(previous.renderTargets == selected.renderTargets)
+}
+
+@Test func conflictsForUnselectedProfilesLeaveSelectedSnapshotUnchanged() throws {
+    let originalHost = host()
+    let selected = try #require(originalHost.availableProfiles.first)
+    let other = PresentationProfile(id: "other", shellID: selected.shellID,
+        catalogIDs: selected.catalogIDs)
+    let conflictingOther = PresentationProfile(id: other.id, shellID: other.shellID,
+        catalogIDs: other.catalogIDs, themeID: "alternate")
+    #expect(other.reference == conflictingOther.reference && other != conflictingOther)
+    let candidate = hostWithProfiles([other, selected, conflictingOther], replacing: originalHost)
+    let conversationID = UUID()
+    let expected = try ProfileResolver.resolve(host: originalHost, conversationID: conversationID)
+    #expect(try ProfileResolver.resolve(host: candidate, conversationID: conversationID) == expected)
+}
+
+private func hostWithProfiles(_ profiles: [PresentationProfile],
+                              replacing original: HostPresentationDescriptor) -> HostPresentationDescriptor {
+    .init(appID: original.appID, defaultProfile: original.defaultProfile,
+        availableProfiles: profiles, catalogProviders: original.catalogProviders,
+        shells: original.shells, hostCapabilities: original.hostCapabilities,
+        renderTargets: original.renderTargets, surface: original.surface,
+        contentProfiles: original.contentProfiles)
+}

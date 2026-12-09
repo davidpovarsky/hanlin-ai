@@ -1,0 +1,73 @@
+{
+  "schema": "PRESENTATION-PROFILE-SELECTION-SCOPE-01",
+  "status": "ROOT_AUTHORIZED_SOURCE_ONLY",
+  "author": "/root/presentation_sdk",
+  "reviewerRequested": "/root/shortcuts_source",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-profile-selection-consistency-3be487f3",
+  "branch": "hanlin/profile-selection-consistency-20261209-3be487f3",
+  "baseCommit": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "priorReadCommit": "91dc8495093660b9afbd4d24ff77013816cb5a16",
+  "baseDelta": "The new base adds only the root's Expo JSON snapshot integration evidence; the three owned source/test inputs are byte-identical.",
+  "ownedPaths": [
+    "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+    "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+    "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift"
+  ],
+  "originalInputRows": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+      "bytes": 13985,
+      "sha256": "4ec72603c1e300e4551faf24073e3c62807b16877b2070c29712397ea141e3f4"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+      "bytes": 5091,
+      "sha256": "0ba62c7fbbbe6c72ae60c9bd4d5bf0ed5832a75b083d1a714042195743886ac9"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+      "bytes": 9952,
+      "sha256": "14e5867688e86df3136973613ad1243c3899dfbb016b52adb48fe5290faa2d66"
+    }
+  ],
+  "rootAuthorization": "Proceed in an isolated source branch from the verified current integration commit, owning only the three original files. Reject conflicting payloads only for the selected reference, reuse original equality and duplicateRegistration, accept identical duplicates, preserve precedence and unrelated-reference behavior, and preserve every existing assertion. Swift execution remains NOT_RUN until an actual admitted environment. Packet03 is immutable.",
+  "ownership": {
+    "originalTask": "1220636669052920",
+    "componentsTask": "1221071215513385",
+    "architectureTask": "1221233946586333",
+    "rootConversation": "conv-3be487f363704f81bcec61339386b15f",
+    "inboxMessageID": "msg-1cdb5641b94e4c7f892dbf59f6248374",
+    "shareSibling": "Acknowledged no overlap; its readset remains Share/MiniApps/Expo invocation and input paths.",
+    "sourceSibling": "Acknowledged no overlap; original peer queued after current assigned audit.",
+    "scopeLimit": "Task assignee=null and 20 current inbox messages are not proof of global inactivity. Isolated ownership follows the explicit root assignment."
+  },
+  "behavior": {
+    "finding": "The original resolver selects the first available profile matching the selected id/version even when another matching definition has a different payload.",
+    "kind": "Deterministic public SDK profile-selection correctness",
+    "publicEntry": "Both public HostPresentationDescriptor initializers store availableProfiles verbatim; synthesized Codable decoding adds no profile registry validation. ProfileResolver.resolve accepts that descriptor directly.",
+    "builtInCallers": "OpenUICatalogs.host currently constructs four unique references; richDocument, component preview and Share resolveProfile consume that original host. No duplicate built-in producer was found in this bounded read.",
+    "proposedRule": "After unchanged assignment/content/default reference selection and original profileUnavailable guard, reject any same-reference profile unequal to the selected profile. Reuse PresentationResolutionError.duplicateRegistration(reference.key) and synthesized PresentationProfile equality.",
+    "compatibility": [
+      "Equal duplicates remain accepted.",
+      "Same ID with different versions remains independently selectable.",
+      "An unselected conflicting reference does not invalidate a selected valid reference.",
+      "Conversation mismatch and assignment/content/default precedence remain unchanged.",
+      "The original shell/catalog validation, capability and render-target intersections remain byte-identical.",
+      "Persisted resolved snapshots and host action authority are not rewritten."
+    ]
+  },
+  "execution": {
+    "swiftCompilation": "NOT_RUN",
+    "swiftTests": "NOT_RUN",
+    "newBaselineExecution": "NOT_RUN",
+    "MacCalls": 0,
+    "MacAllocationBytes": 0,
+    "generatorPacket03": "UNCHANGED"
+  },
+  "requiredSourceReview": [
+    "Full three-file diff and original assertions.",
+    "Selected-reference-only conflict rule and first-wins elimination for conflicting payloads.",
+    "Default, explicit and content selection; equal duplicates, Codable input, versions and unrelated-reference behavior.",
+    "Exact original source/test reversals and authentic NOT_RUN status."
+  ]
+}

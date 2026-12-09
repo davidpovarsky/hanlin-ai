@@ -1,0 +1,76 @@
+{
+  "sourceTarget": "HanlinPresentationKit",
+  "originalTestTarget": "HanlinPresentationKitTests",
+  "packageManifestPath": "Packages/HanlinPresentationSDK/Package.swift",
+  "packageManifestSHA256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+  "newTests": [
+    {
+      "file": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+      "method": "conflictingSelectedProfileDefinitionsFailInEitherOrder",
+      "authoredCases": 2,
+      "requirements": [
+        "both list orders",
+        "valid single-profile controls",
+        "direct and Codable host inputs",
+        "exact original duplicateRegistration key"
+      ]
+    },
+    {
+      "file": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+      "method": "identicalSelectedProfileDefinitionsPreserveResolvedSnapshot",
+      "authoredCases": 1,
+      "requirements": [
+        "identical duplicates",
+        "direct and Codable input",
+        "whole resolved value and capability/target preservation"
+      ]
+    },
+    {
+      "file": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+      "method": "distinctProfileVersionsRemainIndependentlySelectable",
+      "authoredCases": 1,
+      "requirements": [
+        "same ID/different version",
+        "default and explicit selection",
+        "original capability intersection"
+      ]
+    },
+    {
+      "file": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+      "method": "conflictsForUnselectedProfilesLeaveSelectedSnapshotUnchanged",
+      "authoredCases": 1,
+      "requirements": [
+        "unselected conflicting reference ignored",
+        "whole selected snapshot unchanged"
+      ]
+    },
+    {
+      "file": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+      "method": "selectedProfileConflictsRespectContentAndExplicitPrecedence",
+      "authoredCases": 2,
+      "requirements": [
+        "both list orders",
+        "content-selected conflict",
+        "explicit-selected conflict",
+        "valid explicit assignment bypasses other-reference conflict",
+        "valid single-profile control"
+      ]
+    },
+    {
+      "file": "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+      "method": "identicalProfileDefinitionsPreserveContentAndExplicitSelection",
+      "authoredCases": 1,
+      "requirements": [
+        "identical duplicate under content default",
+        "identical duplicate under explicit assignment",
+        "whole resolved value equality"
+      ]
+    }
+  ],
+  "sourceChange": "Selected-reference conflict rejection only; no new public API/type/registry.",
+  "originalAssertions": "All original bytes of both original test files are retained; remove only the two authored insertions to reconstruct both originals.",
+  "consumerImpact": "Public descriptor inputs and resolver; inspected built-in OpenUICatalogs, richDocument, component preview and Share inputs are unique. Consumer bytes remain unchanged. Their prior executions are not reclassified as testing this new resolver.",
+  "futureExecution": "Use the original HanlinPresentationKitTests target and authentic current source/dependency inputs. Root owns any real Swift/native admission. No alternative harness or copied target is supplied.",
+  "native19_11_59": "Existing outstanding native gates remain open; this source subset does not replace them.",
+  "status": "SOURCE_ONLY_NOT_RUN"
+}

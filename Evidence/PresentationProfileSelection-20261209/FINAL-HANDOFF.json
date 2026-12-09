@@ -1,0 +1,37 @@
+{
+  "schema": "PRESENTATION_PROFILE_SELECTION_FINAL_HANDOFF_01",
+  "author": "/root/presentation_sdk",
+  "integrationOwner": "/root",
+  "baseCommit": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "branch": "hanlin/profile-selection-consistency-20261209-3be487f3",
+  "sourceCut": "candidate01/MANIFEST.json",
+  "sourceManifestSHA256": "2791d5fb20bdbda7f76a4053bb3bf810a71fea02bf04e663b236633a88b2560f",
+  "productPatchSHA256": "ec6a61b53829b755f3fc4855cd7d370b3dbb98e5dc9da3e2ef4cbfa5ed962c9b",
+  "actualPeer": "/root/miniapps_share",
+  "peerReview": "peer-review/REVIEW.json",
+  "peerSHA256": "b1b5c3d3ec11e3a57aff29ca0a04f0d1cca6a7109017742336ddf1336a6092c7",
+  "reviewReassignment": "Frozen candidate README/SCOPE retain the originally requested Source peer. Root subsequently assigned the independent review to Share; the actual b1b5 receipt is final. Frozen candidate bytes were not rewritten.",
+  "sourceScope": "Reject differing definitions only for the already-selected id/version using existing profile equality and duplicateRegistration. Identical duplicates, other versions, unrelated conflicts and original precedence remain.",
+  "productPaths": [
+    "Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+    "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+    "Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift"
+  ],
+  "oldMethods": 22,
+  "oldAuthoredCases": 30,
+  "newMethods": 6,
+  "newAuthoredCases": 8,
+  "finalTwoFileMethods": 28,
+  "finalTwoFileAuthoredCases": 38,
+  "swiftBaseline": "NOT_RUN",
+  "swiftCandidate": "NOT_RUN",
+  "macCalls": 0,
+  "nativeGates": "No native19/11/59, device, package build or generated A2UI acceptance follows from this source publication.",
+  "readset": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-next-source-gap-audit01",
+    "manifestSHA256": "969e43e011e9329fa380892cf7144fb51bc386b9eb663c2152b5e100d9beab8c",
+    "asanaCommentBoundary": "Original connector bounded reads retained; no claim to all latest paginated stories."
+  },
+  "preservedRawEvidence": "All candidate01 and peer-review rows copied byte-exact, including authoring setup failure/reconciliation. No whitespace normalization.",
+  "authorization": "Root explicitly authorized exact isolated branch commit/push after independent peer; root owns combined integration and Mac work."
+}
