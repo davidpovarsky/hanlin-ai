@@ -1,0 +1,59 @@
+{
+  "base": "005c2e44bf64054362c5fbcfa89a1d24dfaa101d",
+  "productPaths": [
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+    "Scripts/SDK/tests/test_miniapp_share_adapter.py"
+  ],
+  "newPathsRemovedOnReverse": [
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift"
+  ],
+  "readme": {
+    "oldSHA256": "8ad848d4f85e89b9a1b42283fad6b5da708b55fcded5732aa04a9ddb1b9d170f",
+    "newSHA256": "92cdcae81b531000605d1d21d2ee0000caefd86ddc1c067bc35c4ae21abb8f9d",
+    "appendOffset": 3474,
+    "appendFile": "Proof/README-APPEND.txt",
+    "wholeInverseExact": true
+  },
+  "test": {
+    "oldSHA256": "710b44213fd54b4424f7c7ee56f5de14fcd0b4a14b84ded664ed81ebcb94b6c1",
+    "newSHA256": "e8f63a7ea76964d3cceee95d7c7a66bb7799512bb70c6f01739eb6395a0c4c2c",
+    "insertionFile": "Proof/TEST-INSERTION.txt",
+    "occurrences": 1,
+    "wholeInverseExact": true
+  },
+  "restoredQA": [
+    {
+      "currentPath": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+      "original": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-proposal01/immutable01/Historical/HanlinSystemShareViewController.swift",
+      "sha256": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b",
+      "wholeBytesEqual": true
+    },
+    {
+      "currentPath": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+      "original": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-proposal01/immutable01/Historical/HanlinMiniAppsQA-Info.plist",
+      "sha256": "93c710f586418b1ac0b08fa53a9efa4b7fa71b7e340231b1642b2ae6f209625c",
+      "wholeBytesEqual": true
+    },
+    {
+      "currentPath": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+      "original": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-proposal01/immutable01/Historical/HanlinShareSystemTests.swift",
+      "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633",
+      "wholeBytesEqual": true
+    }
+  ],
+  "appSwitch": {
+    "staticLiteralEvaluationOnly": true,
+    "threeInsertions": 3,
+    "expectedHistoricalSHA256": "edc6ea451102d358b8c23f0559a075185a1a1ac8b07b82fc81bbfadc57157557",
+    "exact": true
+  },
+  "oldFiveMethodsAndHelpersExact": true,
+  "canonicalHostUnchanged": true
+}

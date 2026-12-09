@@ -1,0 +1,24 @@
+{
+  "content": [
+    {
+      "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a931f073031f41e59ef379c21d01ef8b/script.py\"],\"output\":\"{\\\"path\\\": \\\"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-share-system-fixture-current-binding-source01/STATIC-CUSTODY-CHECKS.json\\\", \\\"sha256\\\": \\\"a89504668786e9ad2b5a48f9d60a41574061a2e64426e23e2d977e6b4bfa992f\\\", \\\"bytes\\\": 53465, \\\"counts\\\": {\\\"payloads\\\": 51, \\\"payloadBytes\\\": 989181, \\\"origins\\\": 39, \\\"productPaths\\\": 6, \\\"SDK44\\\": 44, \\\"SDK44Bytes\\\": 270543}, \\\"authorMetadataUnchanged\\\": true, \\\"patchSHA256\\\": \\\"297693e6d3e9bc60cafb99594a5e36af33f0c936edb129e9f17c81a4349f1b9f\\\", \\\"wholeInverses\\\": {\\\"READMEAppend\\\": true, \\\"testInsertion\\\": true, \\\"fourNewPathsAbsentAtBase\\\": true, \\\"appThreeInsertions\\\": true}, \\\"portableMethods\\\": 9, \\\"UI\\\": 11, \\\"ownAllocatedBytes\\\": 704512}\",\"duration\":0.83,\"returncode\":0}",
+      "type": "text"
+    }
+  ],
+  "isError": false,
+  "structuredContent": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a931f073031f41e59ef379c21d01ef8b/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.83,
+    "interpreter": "python3",
+    "ok": true,
+    "output": "{\"path\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-share-system-fixture-current-binding-source01/STATIC-CUSTODY-CHECKS.json\", \"sha256\": \"a89504668786e9ad2b5a48f9d60a41574061a2e64426e23e2d977e6b4bfa992f\", \"bytes\": 53465, \"counts\": {\"payloads\": 51, \"payloadBytes\": 989181, \"origins\": 39, \"productPaths\": 6, \"SDK44\": 44, \"SDK44Bytes\": 270543}, \"authorMetadataUnchanged\": true, \"patchSHA256\": \"297693e6d3e9bc60cafb99594a5e36af33f0c936edb129e9f17c81a4349f1b9f\", \"wholeInverses\": {\"READMEAppend\": true, \"testInsertion\": true, \"fourNewPathsAbsentAtBase\": true, \"appThreeInsertions\": true}, \"portableMethods\": 9, \"UI\": 11, \"ownAllocatedBytes\": 704512}",
+    "returncode": 0,
+    "sudo": true
+  }
+}

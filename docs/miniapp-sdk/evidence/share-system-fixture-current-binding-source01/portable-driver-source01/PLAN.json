@@ -1,0 +1,84 @@
+{
+  "kind": "INERT_ORIGINAL_PORTABLE_CONTROLLER_BINDING",
+  "sourceFreeze": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/immutable01",
+  "sourceManifestSHA256": "2dc814c65cf586cd49addef65c71d0db12d9eceb4b0bd1fbbf803dafa1c06014",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/SDK/tests",
+    "-p",
+    "test_miniapp_share_adapter.py",
+    "-v"
+  ],
+  "originalTestPlanCommand": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/SDK/tests",
+    "-p",
+    "test_miniapp_share_adapter.py",
+    "-v"
+  ],
+  "interpreterResolutionExact": true,
+  "driverArgv": [
+    "/usr/bin/python3",
+    "-B",
+    "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/portable-driver-source01/RUN.py",
+    "candidate01"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+  "phase": "candidate01",
+  "actualOutput": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/candidate01",
+  "actualOutputAbsentAtPreparation": true,
+  "futureAbsenceRecheckedByOriginalMkdir": true,
+  "inputVectorSHA256": "38b914e54626ca00bcdad579587dc18c12fdfbb800a17f77b405ad71f968b4f5",
+  "inputCount": 16,
+  "protectedCount": 10,
+  "newResourceCommitment": null,
+  "executionAuthorized": false,
+  "actual": null,
+  "bounds": {
+    "childSeconds": 60,
+    "termDrainSeconds": 5,
+    "killWaitSeconds": 2,
+    "outerSeconds": 180,
+    "ownedDiskBytes": 67108864,
+    "RAMBytes": 268435456,
+    "eachOutputFileBytes": 8388608,
+    "hostFreeFloorBytes": 5368709120,
+    "hostAvailableRAMFloorBytes": 1073741824
+  },
+  "originalControlLoopSHA256": "e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603",
+  "unchangedHelpers": [
+    "allocation",
+    "git",
+    "write"
+  ],
+  "sideEffectsIfLaterAdmitted": [
+    "Creates only candidate01 receipt/log directory and owned tmp child",
+    "Runs the one original nine-method unittest command with isolated TMPDIR and Git config environment",
+    "Test code creates/deletes its own temporary Git fixture repositories and five-file data outputs",
+    "Controller checks original known PID/PGID closure, unchanged inputs/index/protected bytes/status and empty tmp before summary"
+  ],
+  "forbiddenCommands": [
+    "--generate",
+    "SDK/install.py execution",
+    "SDK generate.py",
+    "HostIntegration/install.py execution",
+    "XcodeGen",
+    "Swift",
+    "Mac"
+  ],
+  "limitations": [
+    "Actual execution remains withheld pending Root review, source peer and a fresh original resource notice.",
+    "No new runner/helper implementation; all original control-loop bytes and write/git/allocation definitions remain exact.",
+    "The preserved original controller checks resource availability before launch and total owned allocation before/after; no stronger continuous allocator is claimed."
+  ]
+}

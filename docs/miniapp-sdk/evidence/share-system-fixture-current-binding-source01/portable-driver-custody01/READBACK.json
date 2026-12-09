@@ -1,0 +1,69 @@
+{
+  "atUTC": "2026-12-09T20:18:58.152658+00:00",
+  "manifestSHA256": "6d4b4ce4d1651d3267d901624a31041113501a414c645a1261ea2152347e3fdd",
+  "payloads": [
+    {
+      "path": "INPUTS.json",
+      "bytes": 12436,
+      "sha256": "38b914e54626ca00bcdad579587dc18c12fdfbb800a17f77b405ad71f968b4f5",
+      "mode": "0o644",
+      "equal": true
+    },
+    {
+      "path": "ORIGINAL-PROCESS-LOOP.txt",
+      "bytes": 1639,
+      "sha256": "e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603",
+      "mode": "0o644",
+      "equal": true
+    },
+    {
+      "path": "Original/RUN.py",
+      "bytes": 8051,
+      "sha256": "dcf5e9c8996599a647886a3d4716c45bb89a3ab60ae42380d4c5bd2c8bb551a2",
+      "mode": "0o644",
+      "equal": true
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 3081,
+      "sha256": "3b5636bbe68b6e882930db5deca850387c8ff181082a29084d0b1104f3b81ff2",
+      "mode": "0o644",
+      "equal": true
+    },
+    {
+      "path": "REVERSE-OPERATIONS.json",
+      "bytes": 5547,
+      "sha256": "bf5b8063ceee93bcb5d43fe1000efb890246763a1aab0a11a257358e027b11b9",
+      "mode": "0o644",
+      "equal": true
+    },
+    {
+      "path": "RUN.py",
+      "bytes": 8965,
+      "sha256": "90093dfa5c215eb49429ce4d1081fc94d586c80b2350ce497bdeb5a8ad0fab10",
+      "mode": "0o644",
+      "equal": true
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 1187,
+      "sha256": "bf1b1bad9e352d0834815084f8ef724b09172074b483ea209291c5f9672fad7f",
+      "mode": "0o644",
+      "equal": true
+    }
+  ],
+  "inputRows": 16,
+  "protectedRows": 10,
+  "toolRows": 2,
+  "wholeInverseExact": true,
+  "originalLoopSHA256": "e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603",
+  "actualOutputAbsent": true,
+  "sourcePeer": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-share-system-fixture-current-binding-source01/REVIEW.json",
+    "bytes": 11839,
+    "sha256": "c5555aeeb8039728b707339747c0a57716f3a0c3a116e833e148500883417aad"
+  },
+  "candidateOrControllerExecuted": false,
+  "allTests": "NOT_RUN",
+  "MacCalls": 0
+}

@@ -1,0 +1,128 @@
+{
+  "kind": "ACTUAL_SINGLE_ORIGINAL_PORTABLE_RUN_EVIDENCE",
+  "schemaVersion": 1,
+  "atUTC": "2026-12-09T20:25:42.379756+00:00",
+  "files": [
+    {
+      "path": "candidate01/PRE.json",
+      "bytes": 11067,
+      "sha256": "706aeec87b48febf84e7e791162ed880203971615e86c2dec4f5419c75aa35f3",
+      "mode": "0o644"
+    },
+    {
+      "path": "candidate01/RUN.py",
+      "bytes": 8965,
+      "sha256": "90093dfa5c215eb49429ce4d1081fc94d586c80b2350ce497bdeb5a8ad0fab10",
+      "mode": "0o644"
+    },
+    {
+      "path": "candidate01/SUMMARY.json",
+      "bytes": 753,
+      "sha256": "a3b7b2356a96da96400c01f5fe4175789e936c7621105e6d2c1e9b40ff92afca",
+      "mode": "0o644"
+    },
+    {
+      "path": "candidate01/miniapp-share-adapter.json",
+      "bytes": 2542,
+      "sha256": "49de757bb170d02a4b81d99b7869442744fb0488f04feffe180d9a590f11d8c0",
+      "mode": "0o644"
+    },
+    {
+      "path": "candidate01/miniapp-share-adapter.stderr",
+      "bytes": 1743,
+      "sha256": "092c8e65272d33a2e009c66051d9bee77ef6aa4bdb982016c1273c12d683f8de",
+      "mode": "0o644"
+    },
+    {
+      "path": "candidate01/miniapp-share-adapter.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "portable-execution01/CASE-LEDGER.json",
+      "bytes": 3338,
+      "sha256": "ac223ee687bafa148dec4c4293e2aa370c45bedaef415de8fc5d24c7c49f09d4",
+      "mode": "0o644"
+    },
+    {
+      "path": "portable-execution01/CLOSURE-AND-RELEASE.json",
+      "bytes": 1667,
+      "sha256": "38b668705d1fd3ccedcce21b8c0584a0327666dc53a3623e2caa1638f6ad169b",
+      "mode": "0o644"
+    },
+    {
+      "path": "portable-execution01/DISPATCH.json",
+      "bytes": 1607,
+      "sha256": "30e97a52ec8b58c3d97caecd8277a6da9ebfc15604a508919a4f77db502ddbd0",
+      "mode": "0o644"
+    },
+    {
+      "path": "portable-execution01/FRESH-PREFLIGHT.json",
+      "bytes": 598,
+      "sha256": "c080e5d41f8c27c28b1f7112dcda7784c070c2cd0961d4b87eb37668ac5bbda4",
+      "mode": "0o644"
+    },
+    {
+      "path": "portable-execution01/HEARTBEAT-CLOSED.json",
+      "bytes": 1565,
+      "sha256": "db0d65e9dc45689dc1d5b611bbbe6d0b8456356287bdd4222f07d732fb3a319a",
+      "mode": "0o644"
+    },
+    {
+      "path": "portable-execution01/HEARTBEAT.json",
+      "bytes": 1503,
+      "sha256": "d9268e55762153f8660142ec33a3da840f1357ed1e6c71ea720258806e0a5345",
+      "mode": "0o644"
+    },
+    {
+      "path": "portable-execution01/PROVIDER-RESULT.json",
+      "bytes": 2232,
+      "sha256": "286ddf29fc54a71f3c4f2c0efd89385360b304d74a47493e2fba44be5ebd6a90",
+      "mode": "0o644"
+    },
+    {
+      "path": "portable-execution01/PROVIDER-TERMINAL.json",
+      "bytes": 1133,
+      "sha256": "a016202d8d46d48478530cbc740b3b991552a292fa34fa9d350a91426f1bca51",
+      "mode": "0o644"
+    },
+    {
+      "path": "portable-execution01/RELEASE-NOTICE.json",
+      "bytes": 1532,
+      "sha256": "89c72a45aebc04a2a3c377a39514390edb6597c118be0dcea56b9cb6bfa675b5",
+      "mode": "0o644"
+    },
+    {
+      "path": "portable-execution01/RESOURCE-NOTICE.json",
+      "bytes": 1581,
+      "sha256": "170edceabbc6a7fbb1fc9800f270253e0f85a40732a48c3874d2745896986bce",
+      "mode": "0o644"
+    },
+    {
+      "path": "portable-execution01/ROOT-AUTHORIZATION.json",
+      "bytes": 1582,
+      "sha256": "940470c563ca55b8643ce39286e0c85701786f7f0a6a88a4b8b4e503b6ea9699",
+      "mode": "0o644"
+    },
+    {
+      "path": "portable-execution01/independent-closure01/OBSERVATION.json",
+      "bytes": 21151,
+      "sha256": "14241924351a208dd82c57ccffd6bc47b3c7327d023c437a1d8089b41e50dd25",
+      "mode": "0o644"
+    },
+    {
+      "path": "portable-execution01/stdout.original",
+      "bytes": 313,
+      "sha256": "e453d100bb85630858c94b9c6e83a7999a02be342f4c5509f694fe32acda5047",
+      "mode": "0o644"
+    }
+  ],
+  "counts": {
+    "files": 19,
+    "bytes": 64872
+  },
+  "actualRuns": 1,
+  "sourceManifestSHA256": "2dc814c65cf586cd49addef65c71d0db12d9eceb4b0bd1fbbf803dafa1c06014",
+  "driverSourceSHA256": "90093dfa5c215eb49429ce4d1081fc94d586c80b2350ce497bdeb5a8ad0fab10"
+}

@@ -1,0 +1,82 @@
+{
+  "absent": true,
+  "at": "2026-12-09T19:39:41.903513+00:00",
+  "baseCommit": "005c2e44bf64054362c5fbcfa89a1d24dfaa101d",
+  "baseTree": "95e6fcd8ab9b11c580350f0d55980eeac5d50630",
+  "branchAbsenceDiagnostic": {
+    "meaning": "Initial metadata checker expected the quiet exit code from a nonquiet show-ref; no worktree/ref/product mutation occurred.",
+    "originalReturncode": 128,
+    "originalStderr": "fatal: 'refs/heads/fix/share-system-fixture-binding-20261209-3be487f3' - not a valid ref\n",
+    "originalStdout": "",
+    "quietReturncode": 1
+  },
+  "capacity": {
+    "MemAvailable": 9243099136,
+    "freeBytes": 18787467264,
+    "hostGatePass": true,
+    "minimumAvailableRAMBytes": 1073741824,
+    "minimumFreeBytes": 5368709120,
+    "ownDiskCapBytes": 67108864,
+    "ownRAMCapBytes": 268435456
+  },
+  "commonConfig": {
+    "bytes": 11593,
+    "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/config",
+    "sha256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35"
+  },
+  "newBranch": "fix/share-system-fixture-binding-20261209-3be487f3",
+  "newWorktree": "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+  "sixInputs": [
+    {
+      "baseEntry": null,
+      "equalToF43": true,
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py"
+    },
+    {
+      "baseEntry": null,
+      "equalToF43": true,
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift"
+    },
+    {
+      "baseEntry": null,
+      "equalToF43": true,
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist"
+    },
+    {
+      "baseEntry": null,
+      "equalToF43": true,
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift"
+    },
+    {
+      "baseEntry": "100644 blob 7d73f8f545fd19cd80c174edfbc411b8ad2d6dac\tPackages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+      "bytes": 3474,
+      "equalToF43": true,
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+      "sha256": "8ad848d4f85e89b9a1b42283fad6b5da708b55fcded5732aa04a9ddb1b9d170f"
+    },
+    {
+      "baseEntry": "100644 blob 2fe58a786b76a334f5435c12184fdf72e39569bc\tScripts/SDK/tests/test_miniapp_share_adapter.py",
+      "bytes": 4161,
+      "equalToF43": true,
+      "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "sha256": "710b44213fd54b4424f7c7ee56f5de14fcd0b4a14b84ded664ed81ebcb94b6c1"
+    }
+  ],
+  "updateProject": {
+    "bytes": 57398,
+    "header": "#!/usr/bin/env python3\n\"\"\"Wire the original Hanlin executable to its single shared SDK implementation.\"\"\"\nfrom pathlib import Path, PurePosixPath\nimport importlib.util\nimport subprocess\nimport argparse,json,os,re,shlex,sys,hashlib\nROOT=Path(__file__).resolve().parents[2]\nsys.path.insert(0,str(ROOT/\"Scripts/CI/IntegrationValidation\"))\nsys.path.insert(0,str(ROOT/\"Scripts/ProductSplit\"))\nfrom project_graph import parse_project\nFILE=ROOT/\"AI_HLY.xcodeproj/project.pbxproj\"\nROOT_PACKAGE=\"AC1900000000000000000001\"\nPRODUCTS={\"HanlinApplication\":\"AC1900000000000000000002\",\"HanlinA2UI\":\"AC1900000000000000000003\",\n          \"HanlinHostContracts\":\"AC1500000000000000000002\",\n          \"HanlinSchemaValidation\":\"AC1900000000000000000065\",\n          \"HanlinLocalization\":\"AC1900000000000000000004\",\n          \"HanlinAgentActivityCore\":\"AC1900000000000000000005\",\n          \"HanlinExtensionContracts\":\"AC1900000000000000000040\",\n          \"HanlinShareExtensionUI\":\"AC1900000000000000000041\",\n          \"HanlinMiniAppShareUI\":\"AC1FFA1F42462B3BE19E1A6A\",\n          \"HanlinNotificationExtension\":\"AC1900000000000000000042\",\n          \"HanlinTranslationUI\":\"AC1900000000000000000043\",\n          \"HanlinWidgetUI\":\"AC1900000000000000000044\",\n          \"HanlinExpoWidgetsOriginal\":\"AC1900000000000000000050\",\n          \"HanlinExpoWidgetsExtension\":\"AC1900000000000000000056\",\n          \"HanlinKeyboardUI\":\"AC1900000000000000000060\",\n          \"HanlinNotificationContentUI\":\"AC1900000000000000000061\",\n          \"HanlinCameraCaptureUI\":\"AC1900000000000000000062\",\n           \"HanlinMiniAppsUI\":\"AC1900000000000000000045\",\n           \"HanlinPresentationKit\":\"AC1800000000000000000002\",\n           \"HanlinRichUI\":\"AC1800000000000000000003\",\n           \"TorahLibraryKit\":\"F70000000000000000000051\"}\n\n# Preserve existing target/build IDs. Four slots per target remain disjoint\n# from product IDs, shared source IDs and the original localization test IDs.\n# Additional products use explicit free IDs without shifting existing allocations.\nEXTRA_PRODUCT_BUILDS = {\n    (\"HanlinMiniApps\", \"HanlinMiniAppsUI\"): \"AC1900000000000000000046\",\n    (\"HanlinMiniApps\", \"HanlinPresentationKit\"): \"AC1900000000000000000047\",\n    (\"HanlinMiniApps\", \"TorahLibraryKit\"): \"AC1900000000000000000048\",\n    (\"HanlinApp\", \"HanlinTranslationUI\"): \"AC1900000000000000000049\",\n    (\"HanlinMiniApps\", \"HanlinTranslationUI\"): \"AC190000000000000000004A\",\n    (\"AI_HLYTests\", \"HanlinTranslationUI\"): \"AC190000000000000000004B\",\n    (\"HanlinApp\", \"HanlinExpoWidgetsOriginal\"): \"AC1900000000000000000051\",\n    (\"HanlinMiniApps\", \"HanlinExpoWidgetsOriginal\"): \"AC1900000000000000000052\",\n    (\"AI_HLYTests\", \"HanlinExpoWidgetsOriginal\"): \"AC1900000000000000000053\",\n    (\"HanlinScriptingWidgets\", \"HanlinExpoWidgetsExtension\"): \"AC1900000000000000000057\",\n    (\"HanlinMiniApps\", \"HanlinWidgetUI\"): \"AC1900000000000000000055\",\n    (\"HanlinMiniApps\", \"HanlinCameraCaptureUI\"): \"AC1900000000000000000063\",\n    (\"HanlinMiniApps\", \"HanlinRichUI\"): \"AC1900000000000000000064\",\n    (\"HanlinMiniApps\", \"HanlinHostContracts\"): \"AC1500000000000000000005\",\n    (\"HanlinMiniApps\", \"HanlinSchemaValidation\"): \"AC1900000000000000000066\"\n}\nTARGET_PRODUCTS={\n    \"HanlinApp\": [\"HanlinApplication\"],\n    \"AI_HLYTests\": [\"HanlinApplication\"],\n    \"HanlinMiniApps\": [\"HanlinA2UI\", \"HanlinLocalization\", \"HanlinAgentActivityCore\", \"HanlinExtensionContracts\", \"HanlinMiniAppsUI\", \"HanlinPresentationKit\", \"TorahLibraryKit\", \"HanlinTranslationUI\", \"HanlinExpoWidgetsOriginal\", \"HanlinWidgetUI\", \"HanlinCameraCaptureUI\", \"HanlinHostContracts\", \"HanlinRichUI\", \"HanlinSchemaValidation\"],\n    \"ChavrusaChatShare\": [\"HanlinShareExtensionUI\", \"HanlinExtensionContracts\"],\n    \"ChavrusaChatNotificationService\": [\"HanlinNotificationExtension\", \"HanlinExtensionContracts\"],\n    \"ChavrusaChatTranslationProvider\": [\"HanlinTranslationUI\", \"HanlinExtensionContracts\"],\n    \"HanlinScriptingWidgets\": [\"HanlinWidgetUI\", \"HanlinExtensionContracts\", \"HanlinExpoWidgetsExtension\"],\n}\n\nclass Span:\n    def __init__(self,text,start,end):self.text,self.left,self.right=text,start,end\n    def start(self):return self.left\n    def end(self):return self.right\n    def group(self):return self.text[self.left:self.right]\n\ndef object_span(text,key):\n    pattern=r'(?m)^\\t\\t\"?'+re.escape(key)+r'\"?(?: /\\*.*?\\*/)? = \\{'\n    match=re.search(pattern,text)\n    if not match:raise ValueError(\"Missing project object \"+key)\n    index=match.end();depth=1;quoted=False\n    while index<len(text):\n        char=text[index]\n        if quoted:\n            if char==\"\\\\\":index+=2;continue\n            if char=='\"':quoted=False\n        elif char=='\"':quoted=True\n        elif text[index:index+2]==\"/*\":\n            index=text.index(\"*/\",index+2)+2;continue\n        elif text[index:index+2]==\"//\":\n            index=text.index(\"\\n\",index+2)+1;continue\n        elif char==\"{\":depth+=1\n        elif char==\"}\":\n            depth-=1\n            if depth==0:\n                end=index+1\n                while end<len(text) and text[end] in \";\\n\":end+=1\n                return Span(text,match.start(),end)\n        index+=1\n    raise ValueError(\"Unclosed project object \"+key)\n\ndef edit_object(text,key,fn):\n    m=object_span(text,key)\n    return text[:m.start()]+fn(m.group())+text[m.end():]\n\ndef replace_list(block,name,values):\n    replacement=name+\" = (\\n\"+\"\".join(\"\\t\\t\\t\\t\"+json.dumps(v)+\" ,\\n\" for v in values)+\"\\t\\t\\t);\"\n    pattern=r'\"?'+re.escape(name)+r'\"? = \\([\\s\\S]*?\\);'\n    result,count=re.subn(pattern,lambda _:replacement,block,count=1)\n    if count!=1:raise ValueError(\"Missing project list \"+name)\n    return result\n\ndef insert_object(text,section,key,body):\n    if re.search(r\"(?m)^\\t\\t\"+key+r\"\\b\",text):return text\n    marker=\"/* End \"+section+\" section */\"\n    assert marker in text,section\n    rendered=\"\\t\\t\"+key+\" = {\\n\"+body+\"\\t\\t};\\n\"\n    return text.replace(marker,rendered+marker,1)\n\n# The SDK implementation dependencies live in application_products.json.\n# These thin hosts declare and link only their owning Application image;\n# other executables retain their independent products.\nHOST_LINK_OWNERS = {\"HanlinApp\": \"HanlinApplication\", \"AI_HLYTests\": \"HanlinApplication\"}\n\n\ndef application_product_closure(manifest):\n    targets = {target[\"name\"]: target for target in manifest[\"targets\"]}\n",
+    "imports": [
+      "from pathlib import Path, PurePosixPath",
+      "import importlib.util",
+      "import subprocess",
+      "import argparse,json,os,re,shlex,sys,hashlib",
+      "from project_graph import parse_project"
+    ],
+    "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b"
+  },
+  "worktreeConfig": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "true\n"
+  }
+}
