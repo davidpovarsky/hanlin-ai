@@ -1,0 +1,9 @@
+{
+  "stage": "local JavaScript source construction",
+  "error": "SyntaxError: Unexpected token '.'",
+  "cause": "Unescaped GitHub expression interpolation inside a JavaScript template literal",
+  "remoteCallOccurred": false,
+  "productChanged": false,
+  "testExecuted": false,
+  "correction": "Represent the same fixed expression with adjacent Python string construction; no workflow or test source change."
+}

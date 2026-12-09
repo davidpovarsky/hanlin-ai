@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "base": "41f0a8c45c9256f29550197670ad12e991b9827d",
+  "files": [
+    {
+      "path": "AUTHOR-READBACK.json",
+      "sha256": "a089728e4648b0e2af3deac26de12e70d030c272a0189cce745bd5043e8cf089",
+      "bytes": 7439,
+      "mode": 420
+    },
+    {
+      "path": "COPY-MAP.json",
+      "sha256": "a473b10618292fb88ebedcda470ca40048c784f19f09ad68d4c4d8160c7926a5",
+      "bytes": 17396,
+      "mode": 436
+    },
+    {
+      "path": "Integration/CI-PLAN.json",
+      "sha256": "58f5de5aa76b7f294e74ae9d98664529934f18a671e02ee5b385c01a551b4e85",
+      "bytes": 44277,
+      "mode": 436
+    },
+    {
+      "path": "Integration/SOURCE-INPUTS-UNCHANGED.json",
+      "sha256": "24f452816321eabf515dba1ae0358cd2561c7632ba9ec518b85dd4e5e32433fb",
+      "bytes": 19159,
+      "mode": 436
+    },
+    {
+      "path": "README.md",
+      "sha256": "62919c83edee8b6bab86612677c5a16485d4a8ae7fb27b0ca30654ee40bb74eb",
+      "bytes": 2886,
+      "mode": 436
+    },
+    {
+      "path": "ROOT-SOURCE-REVIEW.json",
+      "sha256": "9e5ed34fc9bd46ae3f271b7223a5dc20fb7f10729030622a2bee63273ea363ad",
+      "bytes": 15158,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/AUTHOR-EDITS.json",
+      "sha256": "0f8c55d085388cb3140394e699e533c0038eb108f866f20342b1e6e0cdda310e",
+      "bytes": 1285,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/CASE-LEDGER.json",
+      "sha256": "c0c56dfc7975c6bcd7a8970c1679edd15a96f9fd4432ab71fcac6eef3397e588",
+      "bytes": 2104,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/INDEX-PRESERVATION.json",
+      "sha256": "637b82da9fb0b58753fa384ff68d2a7e523adfc819d51dec2bc18fbc5600c391",
+      "bytes": 394,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/MANIFEST.json",
+      "sha256": "e75fe7b8d917fd130d73cc5522ca8560338ddf65bca9fcbb5cf85a873aefd5d8",
+      "bytes": 7519,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/Original/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56",
+      "bytes": 228084,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/PLAN.json",
+      "sha256": "5aa84e826e1547cfe5722a05e348b42cdf7c3e8bef8684b3a23fc7c57488605e",
+      "bytes": 2913,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/PRODUCT.patch",
+      "sha256": "c7024612299834d074ee87fa7857aa719d6217bca5f06153f79fa97d15744920",
+      "bytes": 1361,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/README.md",
+      "sha256": "2b6c06fde1145fb322dba4fb3592bb99c1471efa3b242de6643299c1c3974b35",
+      "bytes": 3517,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/READSET.json",
+      "sha256": "9d4d9a35eebeed27a5c07a98e71c7cc4ccadae932fbc80564c80b866abf927c0",
+      "bytes": 363403,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/REVERSE-OPERATIONS.json",
+      "sha256": "ea188163eccc0fd63be81c7844f886c278e61030c5b2e947ceaa9c7d76b50bf4",
+      "bytes": 1206,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/Source/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+      "bytes": 228739,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/VALIDATE-WORKFLOW.py",
+      "sha256": "bd1d606b8c94afd0774460692e881f2c817f6ed787833f056afc3793d04c7864",
+      "bytes": 10907,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/VALIDATION-EXEC.json",
+      "sha256": "e1ba7218d948e50387a41486a0732d70baebbccac9b6c8a7956cd717e96b84d5",
+      "bytes": 2911,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/VALIDATION-EXEC.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/VALIDATION-EXEC.stdout",
+      "sha256": "92f59de0040a44382f1605fb7f153caad5d0f234631ecd25bd8299cd62f828a0",
+      "bytes": 1752,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/VALIDATOR-AUTHORING-DIAGNOSTIC.json",
+      "sha256": "ecc5da532f43ba6285514a336224a948b32d2d55b79accc788cff974f3e33fde",
+      "bytes": 410,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/WORKTREE-PREPARATION.json",
+      "sha256": "a21e3c7c4d15a74ea0051bf51c078f8ff8dd80745658323c7e0d6ffe18dbdf95",
+      "bytes": 6394,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/ORIGINAL-YAML-METHOD.json",
+      "sha256": "5841bff2762c3f629ac4114e4f1249076c1f48c5901cd3ad81fb0ba54d88395c",
+      "bytes": 1577,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/PIPELINE-RESULT.json",
+      "sha256": "c873deb8c37ca49d2ebe8bdeec491ecaa3d925b66cef4cabc5c3062f8431984a",
+      "bytes": 6160,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/RESULT.json",
+      "sha256": "73eb6b9028bd72f02ad634b679d6c5ab4084501ad8d2eee429b0e9294181fcfc",
+      "bytes": 1607,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/SOURCE-SEMANTICS.json",
+      "sha256": "6fcbea3abbf8f55d443887d3d6d35ab5a729d8378c44600bc536fb0c68c7b48e",
+      "bytes": 8001,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/bash-syntax.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/bash-syntax.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/node-stub.fixture",
+      "sha256": "644229d513afe0b2b32763ce6105e948d72aed23324a9399ea5f207b28ee9733",
+      "bytes": 141,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/original-yaml-method.stderr",
+      "sha256": "2f06bf8ab2039ed3cf32e19a9e9a7e00cc9ca722eb8bc403d831d95bb57e332d",
+      "bytes": 388,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/original-yaml-method.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/pipeline/command-failure/argv.raw",
+      "sha256": "5515c23b678e82fa99110d8f6b67073fd7a82423e3e94cb3a1e5d0aff91d0b84",
+      "bytes": 60,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/pipeline/command-failure/expo-operation-contract-tests.log",
+      "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+      "bytes": 36,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/pipeline/command-failure/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/pipeline/command-failure/stdout.raw",
+      "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+      "bytes": 36,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/pipeline/command-success/argv.raw",
+      "sha256": "5515c23b678e82fa99110d8f6b67073fd7a82423e3e94cb3a1e5d0aff91d0b84",
+      "bytes": 60,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/pipeline/command-success/expo-operation-contract-tests.log",
+      "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+      "bytes": 36,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/pipeline/command-success/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/pipeline/command-success/stdout.raw",
+      "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+      "bytes": 36,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/pipeline/log-write-failure/argv.raw",
+      "sha256": "5515c23b678e82fa99110d8f6b67073fd7a82423e3e94cb3a1e5d0aff91d0b84",
+      "bytes": 60,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/pipeline/log-write-failure/stderr.raw",
+      "sha256": "61574cab2d45b9f79966ce20be51b662a7aa0036e39f1b8fab98efa168d64be8",
+      "bytes": 55,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/pipeline/log-write-failure/stdout.raw",
+      "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+      "bytes": 36,
+      "mode": 420
+    },
+    {
+      "path": "SourceFreeze/validation/workflow-run-block.sh",
+      "sha256": "5683f7106e37330577b49d903f47bf67082449216be28ab11b834e85a6057ead",
+      "bytes": 132,
+      "mode": 420
+    }
+  ],
+  "native": "NOT_RUN",
+  "originalNodeTests": "NOT_RERUN",
+  "originalYAMLMethodsExecutedByAuthor": 1,
+  "controlledShellFixtureCases": 3
+}

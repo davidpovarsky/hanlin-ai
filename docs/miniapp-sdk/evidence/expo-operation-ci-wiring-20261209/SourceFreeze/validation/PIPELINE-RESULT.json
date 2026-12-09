@@ -1,0 +1,125 @@
+{
+  "status": "EXECUTED_PASS_CONTROLLED_SHELL_FIXTURE",
+  "scope": "Exact candidate Bash run block, recording node stub and real tee only. No Node tests or GitHub runner.",
+  "cases": [
+    {
+      "argv": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/validation/pipeline/command-success/argv.raw",
+        "bytes": 60,
+        "sha256": "5515c23b678e82fa99110d8f6b67073fd7a82423e3e94cb3a1e5d0aff91d0b84",
+        "mode": "0644"
+      },
+      "cwd": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/validation/expo-audit-wiring-8f1qrowl/command-success",
+      "timeoutSeconds": 5,
+      "returncode": 0,
+      "elapsedSeconds": 0.009675460983999074,
+      "closureScope": "subprocess.run returned synchronously; no independent PID/PGID observation",
+      "case": "command-success",
+      "recordingStubOnly": true,
+      "realNodeInvoked": false,
+      "controlledCommandExit": 0,
+      "logWriteBlockedByDirectory": false,
+      "exactCommandArgv": [
+        "--test",
+        "Scripts/Audit/Tests/expo-operation-contract.test.mjs"
+      ],
+      "stdout": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/validation/pipeline/command-success/stdout.raw",
+        "bytes": 36,
+        "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+        "mode": "0644"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/validation/pipeline/command-success/stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "0644"
+      },
+      "log": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/validation/pipeline/command-success/expo-operation-contract-tests.log",
+        "bytes": 36,
+        "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+        "mode": "0644"
+      }
+    },
+    {
+      "argv": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/validation/pipeline/command-failure/argv.raw",
+        "bytes": 60,
+        "sha256": "5515c23b678e82fa99110d8f6b67073fd7a82423e3e94cb3a1e5d0aff91d0b84",
+        "mode": "0644"
+      },
+      "cwd": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/validation/expo-audit-wiring-8f1qrowl/command-failure",
+      "timeoutSeconds": 5,
+      "returncode": 23,
+      "elapsedSeconds": 0.00785964191891253,
+      "closureScope": "subprocess.run returned synchronously; no independent PID/PGID observation",
+      "case": "command-failure",
+      "recordingStubOnly": true,
+      "realNodeInvoked": false,
+      "controlledCommandExit": 23,
+      "logWriteBlockedByDirectory": false,
+      "exactCommandArgv": [
+        "--test",
+        "Scripts/Audit/Tests/expo-operation-contract.test.mjs"
+      ],
+      "stdout": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/validation/pipeline/command-failure/stdout.raw",
+        "bytes": 36,
+        "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+        "mode": "0644"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/validation/pipeline/command-failure/stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "0644"
+      },
+      "log": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/validation/pipeline/command-failure/expo-operation-contract-tests.log",
+        "bytes": 36,
+        "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+        "mode": "0644"
+      }
+    },
+    {
+      "argv": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/validation/pipeline/log-write-failure/argv.raw",
+        "bytes": 60,
+        "sha256": "5515c23b678e82fa99110d8f6b67073fd7a82423e3e94cb3a1e5d0aff91d0b84",
+        "mode": "0644"
+      },
+      "cwd": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/validation/expo-audit-wiring-8f1qrowl/log-write-failure",
+      "timeoutSeconds": 5,
+      "returncode": 1,
+      "elapsedSeconds": 0.01236332196276635,
+      "closureScope": "subprocess.run returned synchronously; no independent PID/PGID observation",
+      "case": "log-write-failure",
+      "recordingStubOnly": true,
+      "realNodeInvoked": false,
+      "controlledCommandExit": 0,
+      "logWriteBlockedByDirectory": true,
+      "exactCommandArgv": [
+        "--test",
+        "Scripts/Audit/Tests/expo-operation-contract.test.mjs"
+      ],
+      "stdout": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/validation/pipeline/log-write-failure/stdout.raw",
+        "bytes": 36,
+        "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+        "mode": "0644"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/validation/pipeline/log-write-failure/stderr.raw",
+        "bytes": 55,
+        "sha256": "61574cab2d45b9f79966ce20be51b662a7aa0036e39f1b8fab98efa168d64be8",
+        "mode": "0644"
+      },
+      "log": {
+        "status": "EXPECTED_WRITE_FAILURE",
+        "pathWasDirectory": true
+      }
+    }
+  ],
+  "temporaryFixtureRemovedNormally": true
+}

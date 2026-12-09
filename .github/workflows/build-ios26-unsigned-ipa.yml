@@ -801,6 +801,19 @@ jobs:
             -p 'test_*.py' \
             -v 2>&1 | tee simulator-acceptance-python-tests.log
 
+      - name: Set up pinned Node for Expo operation contract tests
+        if: ${{ steps.plan.outputs.run_ci_router == 'true' || steps.plan.outputs.run_full_validation == 'true' }}
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24.5.0
+
+      - name: Test Expo operation audit contracts
+        if: ${{ steps.plan.outputs.run_ci_router == 'true' || steps.plan.outputs.run_full_validation == 'true' }}
+        run: |
+          set -euo pipefail
+          node --test Scripts/Audit/Tests/expo-operation-contract.test.mjs \
+            2>&1 | tee expo-operation-contract-tests.log
+
       - name: Upload validation plan artifact
         if: always()
         uses: actions/upload-artifact@v7.0.2
@@ -809,6 +822,7 @@ jobs:
           path: |
             ci-validation-plan.json
             simulator-acceptance-python-tests.log
+            expo-operation-contract-tests.log
           if-no-files-found: warn
           retention-days: 14
 
