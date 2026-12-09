@@ -1,0 +1,116 @@
+{
+  "schema": "MEDIA_ORIGINAL_NO_OUTPUT_CLI_RESULT_1",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "docs/a2ui/prepare_media_replay_ui.py"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-media-workspace-pending-retirement-3be487f3",
+  "head": "0b4a2242c7297273e3d81a4caf3677af0caa48a7",
+  "startedUTC": "2026-12-09T19:26:38.694370+00:00",
+  "endedUTC": "2026-12-09T19:26:39.714097+00:00",
+  "elapsedSeconds": 1.019725359044969,
+  "pid": 3895901,
+  "pgid": 3895901,
+  "knownClosure": [
+    {
+      "atUTC": "2026-12-09T19:26:39.311775+00:00",
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    },
+    {
+      "atUTC": "2026-12-09T19:26:39.512044+00:00",
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    }
+  ],
+  "returncode": 0,
+  "timedOut": false,
+  "signals": [],
+  "raw": {
+    "stdout": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/no-output-plan01/execution01/stdout.json",
+      "bytes": 333763,
+      "sha256": "55513e276af84b510a4cf574ab471e80413f7a693dc0217520869be0bd9ed517"
+    },
+    "stderr": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/no-output-plan01/execution01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "all18NativeMethods": "NOT_RUN",
+  "originalProducerInvocations": 1,
+  "nativeAcceptance": false,
+  "portablePlan": {
+    "scope": "shared SDK component UI; full app/provider/domain persistence/Share/Snippet/physical NOT_RUN",
+    "upstream": "https://github.com/a2ui-project/a2ui",
+    "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+    "taskviz_revision": "c26ea9b07345e0950d2849830bb6e8883016d626",
+    "package_roots": [
+      "Packages/HanlinPresentationSDK",
+      "Packages/HanlinPlatform",
+      "Packages/HanlinAgentSDK"
+    ],
+    "source_bytes": 48705123,
+    "media_cases": [
+      "testHistoryYouTubeAllowsOnlyExplicitLocalMedia",
+      "testHistoryVideoAllowsExplicitLoadAndApprovedSource",
+      "testHistoryAudioAllowsExplicitLoadAndApprovedSource",
+      "testSealingALiveOwnerDoesNotGrantHistoryMediaPermission",
+      "testParentDisabledBlocksAndUnloadsEveryMediaBuilder",
+      "testBoundURLReplacementUnloadsEveryRequestedPlayer",
+      "testBackgroundDisappearanceAndDisposalUnloadEveryPlayer",
+      "testHistoryGalleryLoadsThreeRealSourcesAndNativeQuickLook",
+      "testHistoryLinkPreviewFetchesRealMetadataWithoutGrantingFormAuthority",
+      "testGalleryAndLinkSourceReplacementRequireAnotherRequest",
+      "testGalleryAndLinkParentDisableAndBackgroundRevokeLocalLoading",
+      "testPrivateGalleryAndCredentialedLinkSourcesHaveNoLoadControl"
+    ],
+    "workspace_cases": [
+      "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+      "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+      "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+      "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions",
+      "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+      "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+    ],
+    "cases": [
+      "testHistoryYouTubeAllowsOnlyExplicitLocalMedia",
+      "testHistoryVideoAllowsExplicitLoadAndApprovedSource",
+      "testHistoryAudioAllowsExplicitLoadAndApprovedSource",
+      "testSealingALiveOwnerDoesNotGrantHistoryMediaPermission",
+      "testParentDisabledBlocksAndUnloadsEveryMediaBuilder",
+      "testBoundURLReplacementUnloadsEveryRequestedPlayer",
+      "testBackgroundDisappearanceAndDisposalUnloadEveryPlayer",
+      "testHistoryGalleryLoadsThreeRealSourcesAndNativeQuickLook",
+      "testHistoryLinkPreviewFetchesRealMetadataWithoutGrantingFormAuthority",
+      "testGalleryAndLinkSourceReplacementRequireAnotherRequest",
+      "testGalleryAndLinkParentDisableAndBackgroundRevokeLocalLoading",
+      "testPrivateGalleryAndCredentialedLinkSourcesHaveNoLoadControl",
+      "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+      "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+      "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+      "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions",
+      "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+      "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+    ],
+    "project_spec_sha256": "1537ef5e775ad60b4de2c23ecf7384404da1f861af5af33a7a5c0bfbab96d53d",
+    "sourceFiles": 1554
+  },
+  "custody": {
+    "all1553MaterializedBytesModesUnchanged": true,
+    "all31CommittedPhysicalIdentitiesUnchanged": true,
+    "headIndexSparseTrackedVectorSharedConfigUnchanged": true,
+    "clean": true,
+    "allocations": {
+      "/mnt/development/projects/worktrees/hanlin-media-workspace-pending-retirement-3be487f3": 53587968,
+      "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-media-workspace-pending-retirement-3be487f3": 5173248,
+      "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01": 4431872
+    },
+    "wholeAllocatedBytes": 63193088,
+    "bytecodeCreated": false
+  },
+  "errors": [],
+  "status": "PASS_ORIGINAL_NO_OUTPUT_PLAN_ONLY"
+}

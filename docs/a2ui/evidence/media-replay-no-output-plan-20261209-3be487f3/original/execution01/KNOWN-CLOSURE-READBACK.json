@@ -1,0 +1,59 @@
+{
+  "schema": "MEDIA_ORIGINAL_NO_OUTPUT_CLI_KNOWN_CHILD_CLOSURE_1",
+  "atUTC": "2026-12-09T19:28:19.411479+00:00",
+  "resultSHA256": "6ee23bdea2d794bfdf3b878afefa5165ed53711cc8691e2d24740e93b5ce50f1",
+  "naturalReturncode": 0,
+  "originalReportedElapsedSeconds": 1.019725359044969,
+  "samples": [
+    {
+      "atUTC": "2026-12-09T19:28:17.829690+00:00",
+      "observedPID": 3895901,
+      "observedPGID": 3895901,
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    },
+    {
+      "atUTC": "2026-12-09T19:28:18.129885+00:00",
+      "observedPID": 3895901,
+      "observedPGID": 3895901,
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    }
+  ],
+  "scope": "Only the authentic recorded producer PID and PGID; no all-descendant or native-process claim",
+  "all1553GitBlobsPhysicalBytesModesVerified": true,
+  "all31CommittedPhysicalIdentitiesVerified": true,
+  "physicalWorktreeFileSetExact": 1585,
+  "headIndexSparseTrackedVectorConfigUnchanged": true,
+  "clean": true,
+  "allocations": [
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-media-workspace-pending-retirement-3be487f3",
+      "allocatedBytes": 53587968,
+      "files": 1585,
+      "dirs": 276
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-media-workspace-pending-retirement-3be487f3",
+      "allocatedBytes": 5173248,
+      "files": 8,
+      "dirs": 3
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01",
+      "allocatedBytes": 4456448,
+      "files": 168,
+      "dirs": 70
+    }
+  ],
+  "wholeAllocatedBytes": 63217664,
+  "signalsSentByReader": 0,
+  "nativeMethods": "18 NOT_RUN",
+  "producerInvocations": 1,
+  "producerReplayed": false,
+  "terminal": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/no-output-plan01/execution01/SENTINEL-TERMINAL.json",
+    "bytes": 10812,
+    "sha256": "87d86273fad80ecac68708dc69c8d46c8b60404b1ff0dc5eb053e401cb6e09ba"
+  }
+}

@@ -1,0 +1,7 @@
+# Pending TaskWorkspace fixture: original portable plan
+
+The accepted three-file source is local commit 0b4a2242c7297273e3d81a4caf3677af0caa48a7 (parent 0ea778e8f98f528e87e0bb901826d1c5b2a3a496). Its original no-output Python CLI ran exactly once and returned natural exit 0. The actual output identifies 1,554 source rows, 48,705,123 bytes, and all 18 ordered methods (12 media + 6 TaskWorkspace). This validates the original preparation plan, package/source pin declarations, fixture parsing, and method selection. All 18 native UI methods remain NOT_RUN.
+
+The exact 1,553 missing tracked inputs were materialized from fixed Git bytes in the owned sparse worktree. All 31 previously committed product/proof paths were explicitly included and retained. The before/after bytes, modes, Git blobs, HEAD, index, sparse definition, and shared configuration join; the donor is clean. The original 60-second command bound, TERM5/KILL2 and outer180 apply. The whole 64 MiB scope remained below its cap; the raw 8 MiB ceiling was additionally constrained by that measured whole budget.
+
+The recorded producer PID/PGID were absent twice in the driver and again in a separate read-only observation. No descendant completeness, native build/test, main-app consumer, Share, Snippet, or physical UI acceptance follows. The raw preparation/provenance diagnostics and prior hold/resolution remain preserved. No retry, source rewrite, output project, install, resolve, compiler, Mac operation, push, or workflow dispatch occurred.

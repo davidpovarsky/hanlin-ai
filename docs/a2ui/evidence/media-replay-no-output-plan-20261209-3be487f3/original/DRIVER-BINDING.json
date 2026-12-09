@@ -1,0 +1,30 @@
+{
+  "schema": "MEDIA_ORIGINAL_DRIVER_SINGLE_CLI_BINDING_1",
+  "originalDriver": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/RUN.py",
+    "sha256": "d204160bc63d309284e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a"
+  },
+  "originalTimeoutBodyExact": true,
+  "originalTimeoutBody": "  try:rc=child.wait(timeout=60)\n  except subprocess.TimeoutExpired:\n   timed=True;signals.append(\"TERM\");os.killpg(pgid,signal.SIGTERM)\n   try:rc=child.wait(timeout=5)\n   except subprocess.TimeoutExpired:\n    signals.append(\"KILL\");os.killpg(pgid,signal.SIGKILL);rc=child.wait(timeout=2)",
+  "bindingChanges": [
+    "Owned fixed0b4 worktree and fresh execution01 namespace",
+    "Single original Python CLI without --output instead of four unrelated audit commands",
+    "Authenticate1553 exact materialized inputs and31 committed physical files",
+    "Root-authorized256MiB AS and stricter whole64MiB budget;8MiB output maximum retained, equal per-file limits derived from remaining whole budget",
+    "Second known PID/PGID observation and before/after exact input/index/HEAD joins",
+    "Raw stdout/stderr kept once with exact identities, no duplicate full JSON embedding"
+  ],
+  "grants": {
+    "rootOneNoOutputCLI": true,
+    "native": false,
+    "compiler": false,
+    "install": false,
+    "producerMaterializeOutput": false
+  },
+  "nativeMethods": "18 NOT_RUN",
+  "candidateDriver": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/no-output-plan01/RUN.py",
+    "bytes": 10448,
+    "sha256": "498c0eeb6a2baf78327a58ed674602bc38081085864fbf4ab91ea00e86126f81"
+  }
+}

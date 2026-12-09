@@ -1,0 +1,48 @@
+{
+  "schema": "MEDIA_NO_OUTPUT_PLAN_INPUT_MATERIALIZATION_1",
+  "startedUTC": "2026-12-09T19:22:56.594272+00:00",
+  "endedUTC": "2026-12-09T19:22:59.512160+00:00",
+  "elapsedSeconds": 2.9178820089437068,
+  "head": "0b4a2242c7297273e3d81a4caf3677af0caa48a7",
+  "status": "EXACT_TRACKED_INPUTS_MATERIALIZED_NO_PRODUCER_EXECUTED",
+  "files": 1553,
+  "logicalBytes": 48669396,
+  "inputManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/no-output-plan01/MATERIALIZED-INPUTS.json",
+    "bytes": 488228,
+    "sha256": "7f74e1b4d6403c7cf59b6bb31460326e15334499872117b25e31c0154b1a9808"
+  },
+  "preservedCommittedFiles": 31,
+  "allProtectedPhysicalIdentitiesUnchanged": true,
+  "oldIndexSHA256": "eafa0423c4eff2c1d111fd302f833f63f5129700d684a576f81377c3f94ecc5b",
+  "newIndexSHA256": "2becdf534a088a50d307b9dcea59b877392c33a0d177a15fb361341629b4b477",
+  "trackedIndexVectorSHA256": "59eb282e2a13602963b58936bab820297217a808e57d9fbc88a367e0b9f070c3",
+  "oldSparseSHA256": "c2d4f0e90e8c1231b1ff2026d522e2c9a13d2054ce4f400d22c1b1de21a7b459",
+  "newSparseSHA256": "303188657510346a87b01438bc7a76939c061b088f3fb2f9f549daf8ed47ec3a",
+  "sparsePaths": 1584,
+  "sharedConfigUnchanged": true,
+  "allocations": {
+    "/mnt/development/projects/worktrees/hanlin-media-workspace-pending-retirement-3be487f3": 53583872,
+    "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-media-workspace-pending-retirement-3be487f3": 5173248,
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01": 3534848
+  },
+  "pid": 3894242,
+  "pgid": 3894242,
+  "returncode": 0,
+  "signals": [],
+  "knownClosure": [
+    {
+      "atUTC": "2026-12-09T19:22:58.370813+00:00",
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    },
+    {
+      "atUTC": "2026-12-09T19:22:58.571039+00:00",
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    }
+  ],
+  "sourceBytesChanged": false,
+  "producerExecuted": false,
+  "nativeMethods": "18 NOT_RUN"
+}

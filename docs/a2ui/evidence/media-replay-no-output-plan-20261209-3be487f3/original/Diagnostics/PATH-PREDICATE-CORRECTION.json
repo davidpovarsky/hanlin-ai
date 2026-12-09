@@ -1,0 +1,8 @@
+{
+  "scope": "Preparation metadata only",
+  "firstFailureBeforeWrites": true,
+  "reason": "A valid tracked SVG name contains interior !!. A leading slash makes interior exclamation marks literal in the exact sparse pattern; only leading ! is negation.",
+  "sourceBytesChanged": false,
+  "producerExecuted": false,
+  "materializationExecuted": false
+}
