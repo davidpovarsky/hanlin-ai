@@ -146,16 +146,67 @@ enum HanlinWorkflowExpressionEditing {
         }
     }
 
+    /// Compare stored text without Unicode normalization. Literal numbers keep
+    /// their original equality; validity remains the candidate validator's job.
+    private static func sameForCommit(_ left: HanlinWorkflowValue, _ right: HanlinWorkflowValue) -> Bool {
+        switch (left, right) {
+        case (.literal(let left), .literal(let right)):
+            return sameForCommit(left, right)
+        case (.reference(let left), .reference(let right)), (.template(let left), .template(let right)):
+            return left.utf8.elementsEqual(right.utf8)
+        case (.object(let left), .object(let right)):
+            guard left.count == right.count else { return false }
+            return left.allSatisfy { member in
+                guard let index = right.index(forKey: member.key) else { return false }
+                let other = right[index]
+                return member.key.utf8.elementsEqual(other.key.utf8)
+                    && sameForCommit(member.value, other.value)
+            }
+        case (.array(let left), .array(let right)):
+            return left.count == right.count && zip(left, right).allSatisfy { sameForCommit($0.0, $0.1) }
+        default: return false
+        }
+    }
+
+    private static func sameForCommit(_ left: HanlinWorkflowCondition, _ right: HanlinWorkflowCondition) -> Bool {
+        switch (left, right) {
+        case (.equals(let leftA, let leftB), .equals(let rightA, let rightB)):
+            return sameForCommit(leftA, rightA) && sameForCommit(leftB, rightB)
+        case (.exists(let left), .exists(let right)):
+            return left.utf8.elementsEqual(right.utf8)
+        case (.all(let left), .all(let right)), (.any(let left), .any(let right)):
+            return left.count == right.count && zip(left, right).allSatisfy { sameForCommit($0.0, $0.1) }
+        case (.not(let left), .not(let right)):
+            return sameForCommit(left, right)
+        default: return false
+        }
+    }
+
+    private static func sameForCommit(_ left: HanlinJSONValue, _ right: HanlinJSONValue) -> Bool {
+        switch (left, right) {
+        case (.string(let left), .string(let right)):
+            return left.utf8.elementsEqual(right.utf8)
+        case (.array(let left), .array(let right)):
+            return left.count == right.count && zip(left, right).allSatisfy { sameForCommit($0.0, $0.1) }
+        case (.object(let left), .object(let right)):
+            // HanlinObject keeps its members sorted by exact UTF-8 key bytes.
+            return left.count == right.count && zip(left, right).allSatisfy {
+                $0.0.key.utf8.elementsEqual($0.1.key.utf8) && sameForCommit($0.0.value, $0.1.value)
+            }
+        default: return left == right
+        }
+    }
+
     static func committing(_ candidate: HanlinWorkflowValue, expected: HanlinWorkflowValue,
                            current: HanlinWorkflowValue) throws -> HanlinWorkflowValue {
-        guard current == expected else { throw EditError.changedValue }
+        guard sameForCommit(current, expected) else { throw EditError.changedValue }
         try validate(candidate)
         return candidate
     }
 
     static func committing(_ candidate: HanlinWorkflowCondition, expected: HanlinWorkflowCondition,
                            current: HanlinWorkflowCondition) throws -> HanlinWorkflowCondition {
-        guard current == expected else { throw EditError.changedValue }
+        guard sameForCommit(current, expected) else { throw EditError.changedValue }
         try validate(candidate)
         return candidate
     }
