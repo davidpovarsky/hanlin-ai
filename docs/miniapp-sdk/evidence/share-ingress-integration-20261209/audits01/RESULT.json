@@ -1,0 +1,64 @@
+{
+  "utc": "2026-12-09T00:26:10.159056+00:00",
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--write"
+      ],
+      "exit": 0,
+      "seconds": 1.195699564064853,
+      "stdoutSHA256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-share-ingress-integration01/audits01/command1.stdout.log",
+      "stderr": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-share-ingress-integration01/audits01/command1.stderr.log"
+    },
+    {
+      "argv": [
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.8289808409754187,
+      "stdoutSHA256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-share-ingress-integration01/audits01/command2.stdout.log",
+      "stderr": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-share-ingress-integration01/audits01/command2.stderr.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "exit": 0,
+      "seconds": 12.044355867896229,
+      "stdoutSHA256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-share-ingress-integration01/audits01/command3.stdout.log",
+      "stderr": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-share-ingress-integration01/audits01/command3.stderr.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 11.442589187063277,
+      "stdoutSHA256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-share-ingress-integration01/audits01/command4.stdout.log",
+      "stderr": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-share-ingress-integration01/audits01/command4.stderr.log"
+    }
+  ],
+  "completed": true,
+  "allPassed": true
+}

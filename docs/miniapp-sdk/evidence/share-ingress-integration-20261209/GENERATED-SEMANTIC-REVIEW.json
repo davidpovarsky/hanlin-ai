@@ -1,0 +1,33 @@
+{
+  "utc": "2026-12-09T00:30:26.718449+00:00",
+  "changedRefs": [
+    "shareWrite",
+    "shareRead",
+    "shareReview",
+    "miniAppsBootstrap"
+  ],
+  "allOtherReachabilitySemanticFieldsExact": true,
+  "allSourceInventoryContractFieldsExact": true,
+  "sourceInventoryExports": 223,
+  "sourceInventorySources": 104,
+  "canonicalHostCells": 100,
+  "nativeAcceptance": "NOT_RUN",
+  "inputs": [
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "sha256": "0d25b2dbae23925d0bde7c8de85fdb1916f8356a5c20e9327f0f45d717bc48a6"
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "sha256": "fdf30deee84c5c55cddd96186c626c5ca61653fc7be67a86820227d20c4cbe73"
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "sha256": "06c5f37ac310969c878c4a0f8dbbc9bdfeebdf6a576f12615d9bac6e75b0d3ab"
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "sha256": "b6e5ecdefce014c0379c4dbde7c4de220b9367e3141d35625f4963af06167bbe"
+    }
+  ]
+}

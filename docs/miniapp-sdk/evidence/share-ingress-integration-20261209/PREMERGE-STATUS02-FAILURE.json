@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_506112c8d8ed",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796775456.0574827,
+    "started_at": "2026-12-09T00:17:36.091156+00:00",
+    "finished_at": "2026-12-09T00:17:44.388668+00:00",
+    "duration_s": 8.3,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 90,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_052fbed591b44f7283edb6789ae4ee4b/script.py\", line 6, in <module>\n    assert git('rev-parse','HEAD').strip()==base and git('status','--porcelain=v1',t=8)==''\n                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_052fbed591b44f7283edb6789ae4ee4b/script.py\", line 5, in git\n    q=subprocess.run(['git','-C',str(w),*a],env=env,capture_output=True,text=True,timeout=t);assert q.returncode==0,a[0]+': rc'+str(q.returncode);return q.stdout\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 550, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1209, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 2116, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/usr/lib/python3.12/subprocess.py\", line 1253, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['git', '-C', '/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3', 'status', '--porcelain=v1']' timed out after 8 seconds"
+  }
+}

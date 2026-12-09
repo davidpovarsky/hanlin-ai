@@ -1,0 +1,150 @@
+{
+  "utc": "2026-12-09T00:15:06.792791+00:00",
+  "status": "ISOLATED_SHARED_GIT_WORKTREE_READY",
+  "oldWorktree": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3",
+  "newWorktree": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+  "branch": "hanlin/shortcuts-sdk-ingress-20261209-3be487f3",
+  "head": "7b71827eaf285d8550cf5459d013105256fe314c",
+  "predecessorObservationSHA256": "6944b86c6ff4e9e9559a9fe1d974b24965e9195cc5e650ca07a15d60f7d73230",
+  "newSourceGitLogicalBytes": 747416560,
+  "newSourceGitBlobCount": 24404,
+  "statusClean": true,
+  "sharedGitObjectsReused": true,
+  "fullCloneCreated": false,
+  "existingSourceIndexAndModesUnchanged": true,
+  "oldChangesAreContentIdentical": true,
+  "physicalRows": [
+    {
+      "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source-run03/Scripts/SDK/native_artifacts.py",
+      "oldInode": 7888347,
+      "oldMode": 493,
+      "oldNlink": 53,
+      "newInode": 5358155,
+      "newMode": 436,
+      "newNlink": 1,
+      "newSHA256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334"
+    },
+    {
+      "path": "docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source/Scripts/SDK/native_artifacts.py",
+      "oldInode": 7888347,
+      "oldMode": 493,
+      "oldNlink": 53,
+      "newInode": 5358163,
+      "newMode": 436,
+      "newNlink": 1,
+      "newSHA256": "7aff0e079a3aa88bf68ff25323adae910fb15e43494754b4cf66caf412774334"
+    }
+  ],
+  "newWorktreeConfigOnly": true,
+  "plannedSevenPathsHaveNoConcurrentProductChange": true,
+  "records": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "elapsedSeconds": 0.005436012987047434,
+      "stdout": "7b71827eaf285d8550cf5459d013105256fe314c\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "-b",
+        "hanlin/shortcuts-sdk-ingress-20261209-3be487f3",
+        "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+        "7b71827eaf285d8550cf5459d013105256fe314c"
+      ],
+      "returncode": 0,
+      "elapsedSeconds": 0.7474417510675266,
+      "stdout": "",
+      "stderr": "Preparing worktree (new branch 'hanlin/shortcuts-sdk-ingress-20261209-3be487f3')\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+        "config",
+        "--worktree",
+        "core.sparseCheckout",
+        "false"
+      ],
+      "returncode": 0,
+      "elapsedSeconds": 0.01966301503125578,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+        "read-tree",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "elapsedSeconds": 0.3270269299391657,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+        "checkout-index",
+        "--all"
+      ],
+      "returncode": 0,
+      "elapsedSeconds": 8.239942783024162,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+        "status",
+        "--porcelain=v1"
+      ],
+      "returncode": 0,
+      "elapsedSeconds": 5.244221391971223,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+        "diff",
+        "--name-only",
+        "039c6292befba4dfcc2abd75f43dbca4bae4ce30",
+        "HEAD",
+        "--",
+        "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+        "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+        "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+        "AI_HLYTests/ShareInboxHostIntegrationTests.swift",
+        "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+        "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings"
+      ],
+      "returncode": 0,
+      "elapsedSeconds": 0.03920129407197237,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

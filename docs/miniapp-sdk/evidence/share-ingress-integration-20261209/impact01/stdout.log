@@ -1,0 +1,94 @@
+# Affected-Tests CI Validation Plan
+
+| Property | Value |
+| --- | --- |
+| **Event** | `workflow_dispatch` |
+| **Base SHA** | `7b71827eaf` (`7b71827eaf285d8550cf5459d013105256fe314c`) |
+| **Base SHA Resolution Method** | `explicit compare_base_sha input` |
+| **Head SHA** | `ba49ff02db` (`ba49ff02dbaec9f955fe913978530c53302e831c`) |
+| **Changed Files** | `80` |
+| **Required Build Type** | `Release Device IPA` |
+| **Simulator Required** | `true` |
+| **Device Build Required** | `true` |
+| **IPA Packaging Required** | `true` |
+| **Full Validation Override** | `false` |
+| **Estimated Duration** | `~71 min` |
+| **Estimated Savings** | `~109 min saved vs full run (~180 min)` |
+| **Simulator UI Filter** | `AI_HLYUITests/HanlinNativeA2UIChatUITests` |
+| **Simulator Unit Filter** | `AI_HLYTests/AgentRoundPresentationTests,AI_HLYTests/AgentRuntimeConversationAcceptanceTests,AI_HLYTests/AgentSkillsExposureTests,AI_HLYTests/AppleLocalProvidersTests,AI_HLYTests/CanonicalAdapterTests,AI_HLYTests/CanonicalShadowCoordinatorTests,AI_HLYTests/CanonicalToolAuthorityTests,AI_HLYTests/ChatCanonicalPresentationSurvivalTests,AI_HLYTests/ChatComposerSessionBridgeTests,AI_HLYTests/ClassicChatRestorationTests,AI_HLYTests/CompactChatRouteTests,AI_HLYTests/CompactRecentConversationsTests,AI_HLYTests/ComposerActionsParityTests,AI_HLYTests/EmbeddedResultResolverTests,AI_HLYTests/FoundationJSONShadowAdapterTests,AI_HLYTests/HanlinAppAgentSessionOwnerTests,AI_HLYTests/HanlinAppSplitOriginTests,AI_HLYTests/HanlinApplicationEmbeddingTests,AI_HLYTests/HanlinApplicationSystemIntegrationTests,AI_HLYTests/HanlinComposerDrawerRouteTests,AI_HLYTests/HanlinConversationProjectionTests,AI_HLYTests/HanlinLocalizationTests,AI_HLYTests/HanlinLocalizedControlTests,AI_HLYTests/HanlinMCPEmbeddingTests,AI_HLYTests/HanlinOriginalAssetTests,AI_HLYTests/HanlinScriptingAssistantProviderAdapterTests,AI_HLYTests/LegacyToolMigrationTests,AI_HLYTests/MasterScenarioSemanticAcceptanceTests,AI_HLYTests/ModelPopoverZoomOrderTests,AI_HLYTests/NativeComposerLineSizingTests,AI_HLYTests/OrganizerDockStateTests,AI_HLYTests/OriginalSourceNonRegressionTests,AI_HLYTests/PendingFirstTurnTests,AI_HLYTests/ProductionProviderConformanceTests,AI_HLYTests/ProductionSystemSkillsTests,AI_HLYTests/RuntimeToolContractTests,AI_HLYTests/ScriptingCanonicalAuthorityTests,AI_HLYTests/ShareInboxHostIntegrationTests,AI_HLYTests/SkillStoreAndImportTests,AI_HLYTests/VoiceRecordingLifecycleTests` |
+| **Simulator Configuration** | `Release` |
+| **Simulator Build Args** | `-only-testing:AI_HLYTests/AgentRoundPresentationTests -only-testing:AI_HLYTests/AgentRuntimeConversationAcceptanceTests -only-testing:AI_HLYTests/AgentSkillsExposureTests -only-testing:AI_HLYTests/AppleLocalProvidersTests -only-testing:AI_HLYTests/CanonicalAdapterTests -only-testing:AI_HLYTests/CanonicalShadowCoordinatorTests -only-testing:AI_HLYTests/CanonicalToolAuthorityTests -only-testing:AI_HLYTests/ChatCanonicalPresentationSurvivalTests -only-testing:AI_HLYTests/ChatComposerSessionBridgeTests -only-testing:AI_HLYTests/ClassicChatRestorationTests -only-testing:AI_HLYTests/CompactChatRouteTests -only-testing:AI_HLYTests/CompactRecentConversationsTests -only-testing:AI_HLYTests/ComposerActionsParityTests -only-testing:AI_HLYTests/EmbeddedResultResolverTests -only-testing:AI_HLYTests/FoundationJSONShadowAdapterTests -only-testing:AI_HLYTests/HanlinAppAgentSessionOwnerTests -only-testing:AI_HLYTests/HanlinAppSplitOriginTests -only-testing:AI_HLYTests/HanlinApplicationEmbeddingTests -only-testing:AI_HLYTests/HanlinApplicationSystemIntegrationTests -only-testing:AI_HLYTests/HanlinComposerDrawerRouteTests -only-testing:AI_HLYTests/HanlinConversationProjectionTests -only-testing:AI_HLYTests/HanlinLocalizationTests -only-testing:AI_HLYTests/HanlinLocalizedControlTests -only-testing:AI_HLYTests/HanlinMCPEmbeddingTests -only-testing:AI_HLYTests/HanlinOriginalAssetTests -only-testing:AI_HLYTests/HanlinScriptingAssistantProviderAdapterTests -only-testing:AI_HLYTests/LegacyToolMigrationTests -only-testing:AI_HLYTests/MasterScenarioSemanticAcceptanceTests -only-testing:AI_HLYTests/ModelPopoverZoomOrderTests -only-testing:AI_HLYTests/NativeComposerLineSizingTests -only-testing:AI_HLYTests/OrganizerDockStateTests -only-testing:AI_HLYTests/OriginalSourceNonRegressionTests -only-testing:AI_HLYTests/PendingFirstTurnTests -only-testing:AI_HLYTests/ProductionProviderConformanceTests -only-testing:AI_HLYTests/ProductionSystemSkillsTests -only-testing:AI_HLYTests/RuntimeToolContractTests -only-testing:AI_HLYTests/ScriptingCanonicalAuthorityTests -only-testing:AI_HLYTests/ShareInboxHostIntegrationTests -only-testing:AI_HLYTests/SkillStoreAndImportTests -only-testing:AI_HLYTests/VoiceRecordingLifecycleTests -only-testing:AI_HLYUITests/HanlinNativeA2UIChatUITests` |
+| **ScriptUI Fixture Staging** | `false` |
+
+### Changed Files
+- `AI_HLY/Downstream/SDK/HanlinApplicationScene.swift`
+- `AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift`
+- `AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift`
+- `AI_HLYTests/ShareInboxHostIntegrationTests.swift`
+- `Evidence/SharePackageIngress-20261208/CURRENT-SOURCE-BINDING.json` (no runtime impact)
+- `Evidence/SharePackageIngress-20261208/FutureMacFixture/PRIOR-ROOT-ACCEPTANCE.json` (no runtime impact)
+- `Evidence/SharePackageIngress-20261208/FutureMacFixture/RECIPE.json` (no runtime impact)
+- `Evidence/SharePackageIngress-20261208/FutureMacFixture/SOURCE-MANIFEST.json` (no runtime impact)
+- `Evidence/SharePackageIngress-20261208/FutureMacFixture/SOURCE-PACKET.tar.gz` (no runtime impact)
+- `Evidence/SharePackageIngress-20261208/History/IMMUTABLE01-MANIFEST.json` (no runtime impact)
+- `Evidence/SharePackageIngress-20261208/PUBLICATION-MANIFEST.json` (no runtime impact)
+- `Evidence/SharePackageIngress-20261208/Peer/API-AND-LOCALIZATION-READ.json` (no runtime impact)
+- `Evidence/SharePackageIngress-20261208/Peer/IMPORT-CORRECTION-CHECKS.json` (no runtime impact)
+- `Evidence/SharePackageIngress-20261208/Peer/INDEPENDENT-SOURCE-CHECKS.json` (no runtime impact)
+- `Evidence/SharePackageIngress-20261208/Peer/MANIFEST.json` (no runtime impact)
+- `Evidence/SharePackageIngress-20261208/Peer/ORIGINAL-PBX-MEMBERSHIP.json` (no runtime impact)
+- `Evidence/SharePackageIngress-20261208/Peer/REVIEW.json` (no runtime impact)
+- `Evidence/SharePackageIngress-20261208/README.md` (no runtime impact)
+- `Evidence/SharePackageIngress-20261208/SUCCESSOR03-CUSTODY.json` (no runtime impact)
+- `Evidence/SharePackageIngress-20261208/Source02/ARCH-01-HANDOFF.md` (no runtime impact)
+- *...and 60 more files*
+
+### Affected Logical Components
+- **`app_core`**: directly modified: AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift; directly modified: AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift
+- **`app_ui`**: consumes app_core
+- **`canonical_extension_sdk`**: directly modified: Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift
+- **`canonical_presentation_sdk`**: directly modified: Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings
+- **`canonical_product_split`**: directly modified: HanlinMiniAppsApp/HanlinMiniAppsApp.swift
+- **`ci_router`**: directly modified: Scripts/CI/affected-validation-map.json
+- **`hanlin_application_sdk`**: directly modified: AI_HLY/Downstream/SDK/HanlinApplicationScene.swift
+- **`hanlin_localization_sdk`**: directly modified: Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings
+- **`project_packaging`**: consumes canonical_extension_sdk
+- **`share_inbox_host_tests`**: directly modified: AI_HLYTests/ShareInboxHostIntegrationTests.swift; directly modified: Evidence/SharePackageIngress-20261208/Source02/original-source/33771/AI_HLYTests/ShareInboxHostIntegrationTests.swift
+
+### Selected Validation Groups & Tests
+- **`app_unit_tests`**
+  - *Reason*: component 'app_core' was affected (directly modified: AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift)
+  - *Reason*: component 'app_ui' was affected (consumes app_core)
+  - *Reason*: component 'canonical_extension_sdk' was affected (directly modified: Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift)
+  - *Reason*: component 'canonical_presentation_sdk' was affected (directly modified: Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings)
+  - *Reason*: component 'canonical_product_split' was affected (directly modified: HanlinMiniAppsApp/HanlinMiniAppsApp.swift)
+  - *Reason*: component 'hanlin_application_sdk' was affected (directly modified: AI_HLY/Downstream/SDK/HanlinApplicationScene.swift)
+  - *Reason*: component 'hanlin_localization_sdk' was affected (directly modified: Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings)
+  - *Reason*: component 'share_inbox_host_tests' was affected (directly modified: AI_HLYTests/ShareInboxHostIntegrationTests.swift)
+- **`ci_router`**
+  - *Reason*: component 'ci_router' was affected (directly modified: Scripts/CI/affected-validation-map.json)
+- **`device_build`**
+  - *Reason*: component 'canonical_extension_sdk' was affected (directly modified: Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift)
+  - *Reason*: component 'project_packaging' was affected (consumes canonical_extension_sdk)
+- **`ipa_packaging`**
+  - *Reason*: component 'project_packaging' was affected (consumes canonical_extension_sdk)
+- **`nativescript_dependencies`**
+  - *Reason*: prerequisite for 'device_build'
+- **`simulator_smoke_launch`**
+  - *Reason*: component 'app_ui' was affected (consumes app_core)
+- **`simulator_targeted_ui`**
+  - *Reason*: component 'canonical_presentation_sdk' was affected (directly modified: Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings)
+
+### Skipped Expensive Validations
+- **Phase 1 NativeScript runtime package**: `SKIPPED` -- not affected by changed files
+- **Phase 1 Scripting baseline verification**: `SKIPPED` -- not affected by changed files
+- **Phase 1 Scripting compiler acceptance**: `SKIPPED` -- not affected by changed files
+- **Phase 1 platform contracts compilation**: `SKIPPED` -- not affected by changed files
+- **RuntimeCore bundle pipeline**: `SKIPPED` -- not affected by changed files
+- **iPad Simulator MCP runtime acceptance**: `SKIPPED` -- not affected by changed files
+- **iPad Simulator Scripting acceptance**: `SKIPPED` -- not affected by changed files
+- **iPad Simulator Shell runtime acceptance**: `SKIPPED` -- not affected by changed files
+
+### Tests Not Required (Zero Impact from Changes)
+*86 test suites skipped because no direct or transitive dependencies changed.*
+

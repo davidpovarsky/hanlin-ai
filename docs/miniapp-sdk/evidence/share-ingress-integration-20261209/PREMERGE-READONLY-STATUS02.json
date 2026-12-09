@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-09T00:10:01.654543+00:00",
+  "reason": "Materially read-only route disables optional index refresh; no longer timeout or changed acceptance",
+  "argv": [
+    "git",
+    "-C",
+    "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3",
+    "status",
+    "--porcelain=v1"
+  ],
+  "GIT_OPTIONAL_LOCKS": "0",
+  "timeoutSeconds": 8,
+  "pid": 3332282,
+  "pgid": 3332282,
+  "returncode": 0,
+  "timedOut": false,
+  "elapsedSeconds": 6.5621269550174475,
+  "stdout": " M docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source-run03/Scripts/SDK/native_artifacts.py\n M docs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source/Scripts/SDK/native_artifacts.py\n",
+  "stderr": "",
+  "beforeIndexSHA256": "409ad96e664416e3f5e46e8be7bde1e84e1e15b568596e53b1b2d30a086a5b9e",
+  "afterIndexSHA256": "409ad96e664416e3f5e46e8be7bde1e84e1e15b568596e53b1b2d30a086a5b9e",
+  "indexLockExists": false
+}
