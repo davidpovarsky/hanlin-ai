@@ -1,0 +1,82 @@
+{
+  "files": [
+    {
+      "bytes": 3465,
+      "path": "README.md",
+      "sha256": "9bf962508aea465b9bb99fb6fc3175f3cf03a3e273d73a7a52e30c2263192ad4"
+    },
+    {
+      "bytes": 37764,
+      "path": "collect_py3_pip_source.py",
+      "sha256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df"
+    },
+    {
+      "bytes": 16773,
+      "path": "collector-delta.patch",
+      "sha256": "f0e8e2c1143a900a41a0e1acdc4c8d081b846f3a0db43c5ab1d57ee15ffc3c5e"
+    },
+    {
+      "bytes": 1667,
+      "path": "controlled-fixture-reuse.json",
+      "sha256": "95a954f45883b0c3b0588cea26d62e89e2ecd7f61e4ff83003450f11c34610c6"
+    },
+    {
+      "bytes": 1496,
+      "path": "main-reuse-delta.patch",
+      "sha256": "f87ded4e58918f25524787203e20d0173f99d072a9791bd068f407c689957b6a"
+    },
+    {
+      "bytes": 15426,
+      "path": "plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    {
+      "bytes": 784,
+      "path": "preparation.json",
+      "sha256": "f29c22debcdb7a68bb25ab958dbeb50a0bbf22213874eb49f5de4dbb5d5ee9a2"
+    },
+    {
+      "bytes": 2725,
+      "path": "reference-bindings.json",
+      "sha256": "dab07e065213c14ce413bedf3d807e496c7ef12c12c8d8cb5243ea082315e806"
+    },
+    {
+      "bytes": 7162,
+      "path": "reuse-analysis.json",
+      "sha256": "65616281629ef5033d76219d9add89e8b3e08f4c56a353f086fb875ea90cbe55"
+    },
+    {
+      "bytes": 3553,
+      "path": "root-fixed-redirect-policy.json",
+      "sha256": "1122e83ade56411279a4430e1df8d119a74a213c0853f4d31c924cd257a992a6"
+    },
+    {
+      "bytes": 8047,
+      "path": "source-bindings.json",
+      "sha256": "b144eb9db744365de21035a83ee05cf1e6fa567a65f4e731f3fd5f16f9cade9c"
+    },
+    {
+      "bytes": 8195,
+      "path": "source-scope.json",
+      "sha256": "93c1b81ada8999a641588fed49d4f992c0bb8c47d260bb6c1bc23d7e9986a4df"
+    },
+    {
+      "bytes": 379,
+      "path": "transport-reuse-delta.patch",
+      "sha256": "dc450eb2b2963e23cc7861e42df21f0945e964ae80f21aa6103bf571b659ec75"
+    },
+    {
+      "bytes": 2611,
+      "path": "transport-reuse.json",
+      "sha256": "7b0d6222567bfe603085c2f813526dd3f00db011f93acc1c690d52715466c944"
+    }
+  ],
+  "newCustodyRows": 0,
+  "payloadBytes": 110047,
+  "payloadFiles": 14,
+  "requests": 0,
+  "schema": 1,
+  "scope": "Pip strict exact redirect source-only revision; no actual operation or duplicated tests.",
+  "sourceBaseCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+  "testsExecuted": 0
+}

@@ -1,0 +1,195 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "alreadyAcceptedLocalInput": {
+    "acceptedHistoricalTranche": {
+      "after": 117,
+      "before": 114
+    },
+    "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+    "bytes": 14603,
+    "canonicalLedger": {
+      "bytes": 6661,
+      "gitBlobID": "115b950facb81ffb587ca1d5a2af41b3972ec93c",
+      "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "path": "docs/runtime/linux/npm-pip-local-results-20261209/ledger-delta.json",
+      "role": "priorLocalPipLedger",
+      "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+    },
+    "canonicalRootIntake": {
+      "bytes": 23422,
+      "gitBlobID": "66dd7bf9fdd10cd65ba66e18ae4ec8aef2da1bd9",
+      "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "path": "docs/runtime/linux/npm-pip-local-results-20261209/root-intake.json",
+      "role": "priorLocalPipIntake",
+      "sha256": "b28768be702e3711b9b5830e80600b86823a3261260384b0ee96a6c9a3f16e43"
+    },
+    "gitBlobID": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+    "identity": [
+      "py3-pip",
+      "certifi-cacert-2026.10.23.patch",
+      "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4"
+    ],
+    "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+    "retrievedOrRecountedByThisProfile": false,
+    "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c"
+  },
+  "archiveBodyReads": 0,
+  "author": "/root/mac2_inventory",
+  "baseline": {
+    "accepted235Authority": {
+      "bytes": 11089,
+      "gitBlobID": "2a1b467d09ddaeda0d80a76005e4e6a025f6d571",
+      "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+      "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+    },
+    "currentAccepted": 235,
+    "full235SetRecomputed": false,
+    "historicalPipSourceAccepted": 234,
+    "originalClosed234MembershipProofReused": {
+      "accepted": 234,
+      "alreadyAcceptedLocalInputIn234": true,
+      "alreadyClosedIndependent234SetSHA256": "a0aa9465c16650c1a1b483af66cff20ce19724f27834022b1544ef5f42082d35",
+      "currentGNU12Ledger": {
+        "bytes": 18239,
+        "gitBlobID": "542e607984339e330d2ccaf84631fd374fa88bd1",
+        "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+        "path": "docs/runtime/linux/gnu-remote12-results-20261209/ledger-delta.json",
+        "role": "current234Ledger",
+        "sha256": "28fedb266a6dbcb97131d86695f2699cf50b9b54a67ed25d415b07a2b3b8e3f8"
+      },
+      "currentRootIntake": {
+        "bytes": 15483,
+        "gitBlobID": "b961a31e5b9b2ec4fc52b77962c0ea32f1bb25ab",
+        "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+        "path": "docs/runtime/linux/gnu-remote12-results-20261209/root-intake.json",
+        "role": "current234Intake",
+        "sha256": "2707983dd5a9f615eff0200bbc0c06a4ff06b75295d913295c11a6883ac0a84f"
+      },
+      "newCustodyRows": 0,
+      "priorIndependentSetObservationSHA256": "35a407b0dc47b3def8037be4f1f3d4d62c5ac793d01f3b0bef5995fafa3709dc",
+      "selectedArchiveInRemaining32": true,
+      "sourceCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "total": 266,
+      "unresolved": 32
+    },
+    "pendingBashAndHDRSuccessfulCandidatesPromoted": false,
+    "priorFailureAddedRows": 0,
+    "priorFailureRootIntake": {
+      "bytes": 9635,
+      "gitBlobID": "9591e27c6736ee890920d092692c2c98d295f521",
+      "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+      "path": "docs/runtime/linux/py3-pip-archive-failure-20261209/root-intake.json",
+      "sha256": "a29605b7ae069cb3a6f5366909286a8a934aca8e676a852f95705300b05d783f"
+    },
+    "selectedDistinctFromSingleSQLiteAddition": true,
+    "total": 266,
+    "unresolved": 31
+  },
+  "completeCorrespondingSource": false,
+  "distributionAllowed": false,
+  "expectedRoot": "pip-26.2.1",
+  "fixedURLBinding": {
+    "exactOccurrences": 2,
+    "fixedURL": "https://github.com/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz",
+    "fixedValue": "26.2.1",
+    "genericResolverOrShellEvaluation": false,
+    "literalVariable": "pkgver",
+    "rawToken": "https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz"
+  },
+  "installedPackages": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT",
+      "name": "py3-pip",
+      "version": "26.2.1-r1"
+    },
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT",
+      "name": "py3-pip-pyc",
+      "version": "26.2.1-r1"
+    }
+  ],
+  "legalClearance": false,
+  "literalVersionDeclaration": "pkgver=26.2.1",
+  "localInputRefetchedAppliedOrRecounted": false,
+  "nativeExecutions": 0,
+  "newCustodyRows": 0,
+  "newOutputPresence": "NOT_PROBED",
+  "noticeInventoryComplete": false,
+  "originalFourteenHelpersByteAndASTEqual": true,
+  "originalPipSourcePeer": {
+    "bytes": 20883,
+    "gitBlobID": "48d13f819bb78aaee5c54d394a50b39c23ece239",
+    "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+    "path": "docs/runtime/linux/py3-pip-archive-source-20261209/source-review/closed/py3-pip-archive-source-review.json",
+    "sha256": "3aa68dc84af103094f6cdbf08cdd95ef345bdf77225d21322dec5378e0c44e2e"
+  },
+  "originalPipSourceScope": {
+    "bytes": 6153,
+    "gitBlobID": "9fe725c0465e36a256e10abd7f011fd5452e7263",
+    "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+    "path": "docs/runtime/linux/py3-pip-archive-source-20261209/source-scope.json",
+    "sha256": "7de2a961ec1107d548650078b549a67cb88170e8d3685cfd272de7fa8c08d1dd"
+  },
+  "priorFirstFailureImmutable": true,
+  "priorLocationValueUnknown": true,
+  "productAcceptance": false,
+  "rawBuilddirDeclaration": "builddir=\"$srcdir/pip-$pkgver\"",
+  "requests": 0,
+  "schema": 1,
+  "securityClearance": false,
+  "selectedRow": {
+    "declaredSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+    "filename": "pip-26.2.1.tar.gz",
+    "originPackage": "py3-pip"
+  },
+  "sourceBaseCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+  "sourceOnly": true,
+  "sourceToBinaryCorrespondenceEstablished": false,
+  "targetImports": 0,
+  "testsAuthored": 0,
+  "testsExecuted": 0,
+  "transportPolicy": {
+    "allowedNextLocations": [
+      "https://codeload.github.com/pypa/pip/tar.gz/refs/tags/26.2.1"
+    ],
+    "allowedRedirectStatus": 302,
+    "candidateNotObservedLocation": true,
+    "exactFixedHost": "codeload.github.com",
+    "exactFixedPath": "/pypa/pip/tar.gz/refs/tags/26.2.1",
+    "initialURL": "https://github.com/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz",
+    "maximumGETAttempts": 2,
+    "maximumLocationBytes": 8192,
+    "maximumRedirects": 1,
+    "noNormalizationResolverAlternateRetryOrDirectProbe": true,
+    "rootPolicy": {
+      "bytes": 3553,
+      "path": "root-fixed-redirect-policy.json",
+      "sha256": "1122e83ade56411279a4430e1df8d119a74a213c0853f4d31c924cd257a992a6"
+    },
+    "sharedTransportSeconds": 120
+  },
+  "unit": "UNIT7_PY3_PIP_STRICT_REDIRECT_SOURCE_R2",
+  "wholeInitialSourceDeclaration": "source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz\n\tcertifi-cacert-2026.10.23.patch\n\t\"",
+  "wholeLiteralChecksumUniverse": [
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 107,
+      "declaredSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+      "filename": "pip-26.2.1.tar.gz",
+      "filenameHintOnly": "archive_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 107,
+      "declaredSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+      "filename": "certifi-cacert-2026.10.23.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    }
+  ],
+  "wholeOriginalAuthenticatorByteAndASTEqual": true
+}

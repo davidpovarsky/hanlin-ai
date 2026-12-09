@@ -1,0 +1,69 @@
+{
+  "collectDelta": {
+    "bytes": 379,
+    "sha256": "dc450eb2b2963e23cc7861e42df21f0945e964ae80f21aa6103bf571b659ec75"
+  },
+  "collectHDR": {
+    "bytes": 10508,
+    "sha256": "f88094ac33e126cfbd15c6fba19507fbe699cc1cd88197d86a90d15d955c8cc2"
+  },
+  "collectPip": {
+    "bytes": 10501,
+    "sha256": "fa15cf08f74b8bff86b6505a55d9be6d932dadaa73f415a0334933154cd4cde1"
+  },
+  "fixedAllowedTargetTable": {
+    "https://codeload.github.com/pypa/pip/tar.gz/refs/tags/26.2.1": "/pypa/pip/tar.gz/refs/tags/26.2.1"
+  },
+  "limits": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 2,
+    "maximumInventoryBytes": 8388608,
+    "maximumLocationBytes": 8192,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 1,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "mainDelta": {
+    "bytes": 1496,
+    "sha256": "f87ded4e58918f25524787203e20d0173f99d072a9791bd068f407c689957b6a"
+  },
+  "mainHDR": {
+    "bytes": 5244,
+    "sha256": "467e29bee82ae706253d22146a00e0dd3720e8cf57ae1da7c0b01b0c8a4496f5"
+  },
+  "mainPip": {
+    "bytes": 5223,
+    "sha256": "dd0dcba60efadd15e92ac58ead94971f01864e63eaf2e6f3f782bbf0ae582da1"
+  },
+  "noActualOperationOrTests": true,
+  "priorHDRTableNotCarried": true,
+  "reviewedSource": {
+    "bytes": 38221,
+    "gitBlobID": "d8970b663d758c3f06255ff9781f2b24d0a76e62",
+    "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/collect_hdrhistogram_c_source.py",
+    "sha256": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9"
+  },
+  "reviewedSourcePeer": {
+    "bytes": 21577,
+    "gitBlobID": "c5d6710c7e7c93fce4badbb3afe86e3c5834c699",
+    "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/source-review/closed/hdrhistogram-c-redirect-source-review.json",
+    "sha256": "53f48d598b07953dab85ace764a813be9125794d46e161dff8070cb986a3aed5"
+  },
+  "rootCandidateNotPriorObservedLocation": true,
+  "schema": 1,
+  "scope": "No new transport implementation: byte-identical reviewed HDR transport region and literal-only collect/main profile adaptations."
+}
