@@ -1271,6 +1271,36 @@
       "status": "EXECUTED_PASS",
       "summarySHA256": "329e7a2a1b64e68f81c77ad76b8e1fc4a68c88f873207ad1acd809147880b082"
     },
+    "nodejsSingleTemplateActualCustody": {
+      "actualHTTP200Responses": 1,
+      "actualProfiles": 1,
+      "alternateRequests": 0,
+      "apiResponseBytes": 717,
+      "archiveHintsWithoutCustody": 32,
+      "capturePayloads": 9,
+      "decodedSourceBytes": 208,
+      "distributionAllowed": false,
+      "independentReview": "docs/runtime/linux/nodejs-template-results-20261209/result-review/closed/nodejs-template-result-review.json",
+      "independentReviewSHA256": "d34ccd08fcdc67e294f665a10fa1643c5bff73e8ca189ea58b3604ce8ee0aa72",
+      "legalClearance": false,
+      "observedAtUTC": "2026-12-09T05:10:07.345904+00:00",
+      "prior15NodeInputsNotRecounted": true,
+      "privateMarkerExcluded": 1,
+      "privateOuterRawRecordsExcluded": 6,
+      "publicExactSourceAndAPICaptures": 7,
+      "referencedCustodyAfter": 202,
+      "referencedCustodyBefore": 201,
+      "resultCommit": "97bd3c7a9e233c0073e2068cf8eb306232b823ad",
+      "resultManifestSHA256": "6f6bc45762231b0a05dd7aecca6539f8f4dc01d6efd38fd5094d23f4fc203f5c",
+      "retries": 0,
+      "rootIntake": "docs/runtime/linux/nodejs-template-results-20261209/root-intake.json",
+      "runtimeAcceptance": false,
+      "securityClearance": false,
+      "sourceAndSpecCanonicalReferences": 2,
+      "sourceToBinaryCorrespondence": false,
+      "totalLiteralRows": 266,
+      "unresolvedAfter": 64
+    },
     "nodejsSingleTemplateSourceQualified": {
       "G0Approved": false,
       "actualExecuted": false,
@@ -2070,6 +2100,20 @@
       "report": "publication-2048-20261208/README.md",
       "status": "PUBLISHED_HEAD_AND_EXACT_BODY_CONFIRMED"
     },
+    "publishedAdmission3c4": {
+      "closure": "docs/runtime/linux/publication-3c4-20261209/publication-closure.json",
+      "closureSHA256": "3e3f624aab997db4f556cfe524ceb4a796b0872ee3fc2394195eddda91dc815f",
+      "desktopCasesAtPublication": 17,
+      "draft": true,
+      "finishedUTC": "2026-12-09T04:34:23.495126+00:00",
+      "freshOwnerRefsRequiredBeforeNextPublication": true,
+      "head": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+      "laterResultsRetroactivelyIncluded": false,
+      "newCIOrRuntimeAcceptance": false,
+      "normalFastForward": true,
+      "readbackVerified": true,
+      "sourceRowsAtPublication": 201
+    },
     "publishedAdmission8a1": {
       "closure": "docs/runtime/linux/publication-8a1-20261209/publication-closure.json",
       "closureSHA256": "9b5d02a28258269c6ce47fed9969daa58bc3c9ca54231ccfd599db84c6d48392",
@@ -2329,7 +2373,7 @@
   "gates": [
     {
       "id": "G0",
-      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Exact recipes for40 origin groups/all56 installed APK identities are retained. Original frozen266-row/76-custody ledger remains unchanged; closed independently reviewed additive custody is201 referenced/65 unresolved. The32 archive filename hints without custody and complete corresponding-source, notices/toolchains, build correspondence, combined-work and Apple distribution acceptance remain open. The31 baselayout/ICU/guest-Node local inputs are actually authenticated and independently reviewed. The next53 local inputs are actually authenticated and independently reviewed with private outer records excluded. The next single Node.js template remains source preparation only.",
+      "reason": "No accepted combined-work distribution model or alternate rightsholder grant. Exact recipes for40 origin groups/all56 installed APK identities are retained. Original frozen266-row/76-custody ledger remains unchanged; closed independently reviewed additive custody is202 referenced/64 unresolved. The32 archive filename hints without custody and complete corresponding-source, notices/toolchains, build correspondence, combined-work and Apple distribution acceptance remain open. The31 baselayout/ICU/guest-Node local inputs are actually authenticated and independently reviewed. The next53 local inputs are actually authenticated and independently reviewed with private outer records excluded. The single Node.js template is actually authenticated and independently accepted; prior15 Node local inputs are not recounted and its archive remains missing.",
       "status": "BLOCKED",
       "tasks": [
         "1221274730156742"
@@ -2389,7 +2433,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T04:53:22.669436+00:00",
+  "observedAtUTC": "2026-12-09T05:10:07.345904+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,

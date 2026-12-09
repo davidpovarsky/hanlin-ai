@@ -1,0 +1,86 @@
+{
+  "allProductFlagsRemainFalse": true,
+  "auditedPublicationIncrement": {
+    "allUTF8AndNULFreeAsRecorded": true,
+    "allowedPrefixes": [
+      "docs/runtime/linux/"
+    ],
+    "bytes": 4894795,
+    "deletedPaths": 0,
+    "documentationOnlyAsRecorded": true,
+    "privateAncestorAbsentAsRecorded": true,
+    "textFiles": 514
+  },
+  "capturedOwnerRevisions": {
+    "Apple": "4ddb6e7da458f265681043c8bdaeb6c837de94fd",
+    "MiniApps": "724dfc83ec2b4212ee3152fe1b60621bba46fe85",
+    "release": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a"
+  },
+  "closedSourceReconciliation": {
+    "actualCLIExecution": false,
+    "captureFinishedUTC": "2026-12-09T04:29:52.092984+00:00",
+    "capturedRevision": "724dfc83ec2b4212ee3152fe1b60621bba46fe85",
+    "entireHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "entireHostTreeEqual": true,
+    "fetchesByThisClosure": 0,
+    "fullOriginalCommandPayloadSetRevalidatedByThisClosure": false,
+    "manifest": {
+      "bytes": 19192,
+      "logicalName": "reconciliation/manifest.json",
+      "sha256": "6d0e333a52ff31f45ba61c9f5b254a1836164f8ac7dbf8d9b5d30fb51ba23d3f"
+    },
+    "oldQualifiedRevision": "3717cb0f5717e52983e36635a51e740339785aa1",
+    "originalConditionalExactFetchCount": 1,
+    "report": {
+      "bytes": 26806,
+      "logicalName": "reconciliation/reconciliation.json",
+      "sha256": "6478d661dcddf365ee77c1c62029d62c9545fed3623180fce68438655037cec0"
+    },
+    "runtimeAcceptanceTransferred": false,
+    "sixSelectedSourceBytesEqual": true,
+    "sourceRestaging": false,
+    "status": "SOURCE_RECONCILIATION_CLOSED",
+    "testsExecuted": 0
+  },
+  "comparisonInterpretation": "The saved audit reports zero overlap against all 8,633 owned paths; this closure also reconciles the saved 595-path and 514-path publication sets. It does not query the current repository.",
+  "head": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+  "historicalCIReuse": {
+    "attempt": 1,
+    "newCICoverageClaimed": false,
+    "source": "Saved historical CI reuse receipt; no CI job queried or rerun.",
+    "unchangedExplicitConsumedFiles": 39,
+    "wholeRuntimeTreeEqualityClaimed": false
+  },
+  "inventoryScope": {
+    "R4SelectorCorrectionRetained": true,
+    "explicitInventoryInputsUnchanged": 5,
+    "newInventoryExecutionByThisClosure": false,
+    "originalExclusionsApplied": true,
+    "pathsAndBlobsUnchanged": 1935,
+    "sourceHead": "82b485c3a96feb708811d2b9c670e8979455ff87"
+  },
+  "limits": [
+    "The 39-file CI equality scope does not establish whole Runtime-tree equality or new CI coverage.",
+    "The closed reconciliation supplies source identity only; its historical test-scope statements remain historical.",
+    "Publication and source custody grant no device, product, security, legal, corresponding-source or distribution acceptance."
+  ],
+  "monitorPayloadSHA256Unchanged": true,
+  "ownedPathComparison": {
+    "baseline": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "current": "724dfc83ec2b4212ee3152fe1b60621bba46fe85",
+    "newOwnerChangesIntegrated": false,
+    "ownedPaths": 8633,
+    "ownerChangedPaths": 595,
+    "publicationPaths": 514,
+    "recomputedPublicationOverlap": 0,
+    "reportedAllOwnedOverlap": 0
+  },
+  "previousPublishedHead": "8a1b6d61a2cba0393b91bfa096ac7fe7fdc99bfb",
+  "protectedProductScopesEqualApp160": 5,
+  "savedAudit": {
+    "bytes": 221450,
+    "logicalName": "actual/publication-audit-g4-cohort.json",
+    "sha256": "dee198561ed69a836509f03bcca1a581b8902aa8efff37d7e813ec0c4d0d92f6"
+  },
+  "schema": 1
+}

@@ -1,0 +1,45 @@
+{
+  "disposition": "RETAINED_NODE1_EXECUTION_EVIDENCE_CONSISTENT",
+  "fileCount": 7,
+  "files": [
+    {
+      "bytes": 10473,
+      "path": "nodejs-template-result-review.json",
+      "sha256": "d34ccd08fcdc67e294f665a10fa1643c5bff73e8ca189ea58b3604ce8ee0aa72"
+    },
+    {
+      "bytes": 5555,
+      "path": "../safe-observations/01-frozen-result-intake.json",
+      "sha256": "393da575b45c19086bb118880b46988ab6898da3b14d6a695da8897b7563ea40"
+    },
+    {
+      "bytes": 11901,
+      "path": "../safe-observations/02-saved-record-identities.json",
+      "sha256": "1d1f348e562ecf1d3a115d4466d0960dfb87ab7f9a770f8ef4ce8507a9bb44c8"
+    },
+    {
+      "bytes": 3437,
+      "path": "../safe-observations/03-original-record-correspondence.json",
+      "sha256": "3ae9795eb0fc3ebfb7cda223cb647dbbd5fdd86e14e770d4ebd7a4bb1a9b063f"
+    },
+    {
+      "bytes": 2237,
+      "path": "../safe-observations/04-ledger-set-correspondence.json",
+      "sha256": "c67844142a568b65926493ea0ed20ada15ee33548bb32edddec22585a0c22d55"
+    },
+    {
+      "bytes": 698,
+      "path": "../safe-observations/05-public-projection-scope.json",
+      "sha256": "e184f4d138d1971ae58ab39ce013ce328a7821526a736f4c79a1cf3025e18335"
+    },
+    {
+      "bytes": 1301,
+      "path": "../safe-observations/06-reader-history.json",
+      "sha256": "f8f3a413e411172625f2eba5e4d4c1e215a35e15169905ace0ca388348b48ee5"
+    }
+  ],
+  "rawPrivatePayloadsIncluded": false,
+  "schema": 1,
+  "scope": "SAFE PUBLIC PEER ONLY. Preserve relative closed/../safe-observations layout. Excludes all private/ files and reader sources.",
+  "totalBytes": 35602
+}

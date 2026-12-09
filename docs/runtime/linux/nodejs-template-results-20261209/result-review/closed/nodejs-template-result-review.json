@@ -1,0 +1,261 @@
+{
+  "acceptanceLimits": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "buildInputCompletenessEstablished": false,
+    "completeCorrespondingSource": false,
+    "deviceAcceptance": false,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "noticeInventoryComplete": false,
+    "productAcceptance": false,
+    "rootIntakeOrPublicationPerformed": false,
+    "securityClearance": false,
+    "sourceToBinaryCorrespondence": false
+  },
+  "actualResult": {
+    "HTTPStatus": 200,
+    "alternateRequests": 0,
+    "collectorStderrBytes": 0,
+    "decodedBytes": 208,
+    "dispatchResult": {
+      "bytes": 1993,
+      "sha256": "ae49b27a2fa2ccad9010fc129ca1426718c231ee9f90dce6c8e1671485527430"
+    },
+    "failure": null,
+    "jobID": "job_6051ee1e8573",
+    "outerExitCode": 0,
+    "outerTimeout": false,
+    "redirects": 0,
+    "requestTraceLimit": "Count is supported by the original finite collector's saved receipts and source binding, not independent packet tracing.",
+    "requests": 1,
+    "responseBytes": 717,
+    "retries": 0,
+    "rootCloseout": {
+      "bytes": 1002,
+      "sha256": "37de7134fac22ef44b72f9ed7fed0b700f1b9d245ca8f7276519ca381b6a7974"
+    },
+    "signalActions": 0,
+    "sourceCustodyInputs": 1,
+    "summary": {
+      "bytes": 1953,
+      "sha256": "1f5aa37be9030fa95843e49999417c3578cc23329a58973e3e6ecc4dfd772249"
+    },
+    "summaryStatus": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+    "terminal": {
+      "bytes": 2461,
+      "sha256": "b69062bcff5f0d68c6863090c003e126fdeb42fcdf71a77620a8d810970336d3"
+    },
+    "terminalExitCode": 0,
+    "terminalOutputSemanticallyMatchesSavedDispatchResult": true,
+    "terminalOutputTruncated": false,
+    "terminalSucceeded": true,
+    "twoSavedCollectorEventsMatchSummary": true
+  },
+  "authenticatedFile": {
+    "aportsRevision": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+    "bytes": 208,
+    "checks": [
+      "Strict duplicate-free JSON and base64 decoding",
+      "Exact integer size, decoded bytes and SHA256",
+      "Git blob identity and exact query ref/commit/path",
+      "Every retained API identity header",
+      "Exact recipe-declared SHA512",
+      "Saved request/response/authentication/summary/ledger correspondence"
+    ],
+    "filename": "nodejs.pc.in",
+    "gitBlobID": "125775525018c58790a35c73739f72270eb5266c",
+    "lastFileChangingCommit": "303f071c61af39fef8efc1ce09e625ad26ea8af1",
+    "lastFileChangingCommitDistinctFromQueryRefAcceptedByCorrectAPIFieldMeaning": true,
+    "notClaimed": [
+      "signed source attestation",
+      "archive custody",
+      "source-to-binary correspondence"
+    ],
+    "origin": "nodejs",
+    "recipeSHA512": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+    "repositoryPath": "main/nodejs/nodejs.pc.in",
+    "sha256": "acf7d542e578e56417758890316854dd8d92cedbf85426e09cb076aeb0e7d538",
+    "sourceLiteralMapping": "Previously reviewed fixed mapping only: pkgname=nodejs; raw token $pkgname.pc.in; filename nodejs.pc.in. No recipe evaluation or generic expansion.",
+    "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fnodejs.pc.in?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+  },
+  "blockingFindings": [],
+  "custodyAndPrivacy": {
+    "allDeclaredPrivateIdentitiesMatched": 21,
+    "canonicalSourceSpecReferencesInsteadOfDuplicatePayloads": 2,
+    "exactPublicSourceAPICopiesIncludingManifest": 7,
+    "onlyPublicManifestListedFilesMayBeIntaken": true,
+    "originalCaptureManifestSHA256": "25cd582a5e1fa550adb89f806eb1fd77059cd0f7313e95477c42e47296dad48e",
+    "originalCapturePayloadsVerified": 9,
+    "privateCaptureMarker": 1,
+    "privateRawOuterFiles": 6,
+    "privateReviewManifest": {
+      "bytes": 2480,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-result-review-ff770f81/private/private-review-manifest.json",
+      "sha256": "01135ca5959890bb0e94b40863d459668432b8eba0b869666dfd7e2d4b4046b1"
+    },
+    "rawPIDPGIDArgvEnvironmentHostFieldsTerminalMarkerOrReaderPublishedByReviewer": false,
+    "safePublicScopeCheck": "Exact known raw fields/file identities excluded; private path/hash references and whitelisted projections retained. This is not a general secret-detection clearance."
+  },
+  "disposition": "RETAINED_NODE1_EXECUTION_EVIDENCE_CONSISTENT",
+  "executedInputs": {
+    "canonicalOriginalSourceAndSpecReferencesMatchSavedCopies": true,
+    "collector": {
+      "bytes": 33498,
+      "sha256": "48946f3832a048ebe86933e37094510c611409c78c4d7f712d425f899cc6b865"
+    },
+    "controllerCommit": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+    "dispatcherSource": {
+      "bytes": 4219,
+      "sha256": "59380dc67a8907fbf71886c790fceac954504479db5de5bdbe5725cf3c8ae7fe"
+    },
+    "exactOriginalArgvAndMinimalEnvironmentMatchedPrivately": true,
+    "rootAuthorization": {
+      "bytes": 2399,
+      "sha256": "045b8a41bc59eff4e6cb32d486978f2902a351c48b72d753210bbb718342718e"
+    },
+    "rootAuthorizationHistoricalNotExecutedLabelPreserved": true,
+    "sourceAndSpecRecordedUnchangedAfter": true,
+    "sourceReview": {
+      "bytes": 19366,
+      "sha256": "d9a901d1c79d8339d729ab2966594182ad8b1240e7601a6380b18cb4321f0add"
+    },
+    "spec": {
+      "bytes": 1753,
+      "sha256": "db4312b5835445558d86fb630e3723c2d5fb7efc2772a128192013bd69faea3e"
+    }
+  },
+  "finiteControlsAndCleanup": {
+    "KILLGraceSeconds": 5,
+    "SentinelSeconds": 660,
+    "TERMGraceSeconds": 10,
+    "campaignAndOuterSeconds": 600,
+    "closeoutReserveSeconds": 30,
+    "durationsAreCustodyTimingOnly": true,
+    "durationsAsOriginalNumericTokenStrings": {
+      "Sentinel": "0.83",
+      "collector": "0.42940716700000003",
+      "outer": "0.701013125",
+      "request": "0.322708667"
+    },
+    "maximumOwnedBytes": 67108864,
+    "newProcessProbes": 0,
+    "numericPIDProbeExit": 1,
+    "requestSeconds": 20,
+    "savedNormalLeaderReaped": true,
+    "savedOneLaterNumericPIDObservedAbsent": true,
+    "savedOwnedTmpEmpty": true,
+    "savedPIDMatchedOuterPrivately": true,
+    "scopeLimit": "A saved normal-leader reap and later numeric-PID absence are retained. No start-time-bound absence, arbitrary descendant clearance, current host clearance or independent peak-resource measurement is claimed.",
+    "workSeconds": 570
+  },
+  "ledgerReconciliation": {
+    "NodeAlreadyCustodied": 15,
+    "NodeArchiveStillUncollected": "node-v26.13.1.tar.gz",
+    "NodeFullChecksumUniverse": 17,
+    "NodeNewTemplate": 1,
+    "NodeRemaining": 1,
+    "accepted201LedgerSHA256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d",
+    "acceptedBaselineRoot": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+    "acceptedBefore": 201,
+    "actualLedgerAndPendingFieldsNotRewritten": true,
+    "all201KeysReconciled": true,
+    "archiveFilenameHintCountUnchanged": 32,
+    "canonicalActual53Keys": 53,
+    "conditionalAfterRootIntake": 202,
+    "conditionalRemaining": 64,
+    "newDistinctRows": 1,
+    "newTemplateKeyAbsentFrom201": true,
+    "originalRows": 266,
+    "prior15NotRecounted": true,
+    "priorSetsDisjoint": true,
+    "remainingBefore": 65,
+    "rootCanonicalPromotionByReviewer": false,
+    "savedPriorAcceptedKeys": 148
+  },
+  "observations": [
+    {
+      "bytes": 5555,
+      "path": "../safe-observations/01-frozen-result-intake.json",
+      "sha256": "393da575b45c19086bb118880b46988ab6898da3b14d6a695da8897b7563ea40"
+    },
+    {
+      "bytes": 11901,
+      "path": "../safe-observations/02-saved-record-identities.json",
+      "sha256": "1d1f348e562ecf1d3a115d4466d0960dfb87ab7f9a770f8ef4ce8507a9bb44c8"
+    },
+    {
+      "bytes": 3437,
+      "path": "../safe-observations/03-original-record-correspondence.json",
+      "sha256": "3ae9795eb0fc3ebfb7cda223cb647dbbd5fdd86e14e770d4ebd7a4bb1a9b063f"
+    },
+    {
+      "bytes": 2237,
+      "path": "../safe-observations/04-ledger-set-correspondence.json",
+      "sha256": "c67844142a568b65926493ea0ed20ada15ee33548bb32edddec22585a0c22d55"
+    },
+    {
+      "bytes": 698,
+      "path": "../safe-observations/05-public-projection-scope.json",
+      "sha256": "e184f4d138d1971ae58ab39ce013ce328a7821526a736f4c79a1cf3025e18335"
+    },
+    {
+      "bytes": 1301,
+      "path": "../safe-observations/06-reader-history.json",
+      "sha256": "f8f3a413e411172625f2eba5e4d4c1e215a35e15169905ace0ca388348b48ee5"
+    }
+  ],
+  "readerHistory": {
+    "actualOperationAffected": false,
+    "classification": "Optional author-validation schema key not copied into review checkpoint; failed before new output, corrected against same checkpoint",
+    "reviewerOnlyFailures": 1,
+    "safeObservation": "../safe-observations/06-reader-history.json",
+    "sourceOrWorkloadReplay": false
+  },
+  "reviewClosedUTC": "2026-12-09T05:07:23.396814+00:00",
+  "reviewScope": "Saved text and immutable Git correspondence for the one already completed Node template source-custody operation. This is an independent result review, not a new source audit or execution.",
+  "reviewer": "/root/upstream_gate",
+  "reviewerActions": {
+    "GitMutation": 0,
+    "archiveReads": 0,
+    "collectorImportsOrExecution": 0,
+    "deviceQueries": 0,
+    "immutableGitBlobReads": true,
+    "jobQueries": 0,
+    "processQueries": 0,
+    "requests": 0,
+    "runtimeBuilds": 0,
+    "savedTextReadsAndHashes": true,
+    "signatures": 0,
+    "sourceReaudit": false,
+    "tests": 0
+  },
+  "safeResultFreeze": {
+    "all18WorktreeGitBlobAndManifestIdentitiesMatch": true,
+    "allFileBytesIncludingManifest": 52973,
+    "closure": {
+      "bytes": 5080,
+      "sha256": "cfc64f356fb1a0a2afb5d087a9e7058b7f53daf839a13eb73ebca7180174d9ff"
+    },
+    "commit": "97bd3c7a9e233c0073e2068cf8eb306232b823ad",
+    "fileCountIncludingManifest": 18,
+    "historicalPendingFieldsPreserved": true,
+    "ledgerDelta": {
+      "bytes": 6097,
+      "sha256": "ca3ca21ed71f9b0bfba9dbe60e093c7938533a9c1243c74968d95b97805f209e"
+    },
+    "manifest": {
+      "bytes": 3269,
+      "sha256": "6f6bc45762231b0a05dd7aecca6539f8f4dc01d6efd38fd5094d23f4fc203f5c"
+    },
+    "outerProjection": {
+      "bytes": 5737,
+      "sha256": "4ff674d004133ad49dbecb591da538986f30e963665d57cfac9dafa70db00e55"
+    },
+    "parent": "05196b9e80ab58835b1232cb5db2c62870404142",
+    "path": "docs/runtime/linux/nodejs-template-results-20261209",
+    "privateRawGitAncestorExcluded": true
+  },
+  "schema": 1,
+  "type": "INDEPENDENT_RETAINED_NODE_TEMPLATE_RESULT_REVIEW"
+}

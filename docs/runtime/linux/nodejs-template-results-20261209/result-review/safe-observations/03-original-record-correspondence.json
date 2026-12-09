@@ -1,0 +1,81 @@
+{
+  "api": {
+    "allRetainedIdentityHeadersMatch": true,
+    "aportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+    "credentialsSent": false,
+    "decodedBytes": 208,
+    "decodedSHA256": "acf7d542e578e56417758890316854dd8d92cedbf85426e09cb076aeb0e7d538",
+    "exactSizeAndSHA256AndGitBlobAndRecipeSHA512Match": true,
+    "gitBlob": "125775525018c58790a35c73739f72270eb5266c",
+    "httpStatus": 200,
+    "lastFileChangingCommit": "303f071c61af39fef8efc1ce09e625ad26ea8af1",
+    "lastFileChangingCommitIsNotRequiredToEqualQueriedRevision": true,
+    "method": "GET",
+    "path": "main/nodejs/nodejs.pc.in",
+    "recipeSHA512": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+    "redirects": 0,
+    "requests": 1,
+    "responseBytes": 717,
+    "responseSHA256": "a1240c2a2d4a8ff5e3cec9f015da60d36d2387ac41a4a44595b24560be40bdce",
+    "retries": 0,
+    "strictBase64DecodedBytesMatch": true,
+    "strictJSONDuplicateKeysRejected": true,
+    "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fnodejs.pc.in?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+  },
+  "cleanup": {
+    "laterSavedNumericPIDProbeExit": 1,
+    "laterSavedProbeStreamsEmpty": true,
+    "newProcessProbeCount": 0,
+    "normalLeaderReaped": true,
+    "ownedTmpRecordedEmpty": true,
+    "savedNumericPIDMatchedOuterPrivately": true,
+    "startTimeBoundAbsenceOrDescendantOrHostClearanceClaimed": false
+  },
+  "exactDurationNumericTokensAsStrings": {
+    "collector": "0.42940716700000003",
+    "outer": "0.701013125",
+    "request": "0.322708667",
+    "sentinel": "0.83"
+  },
+  "execution": {
+    "collectorStderrBytes": 0,
+    "collectorStdoutEventCount": 2,
+    "failure": null,
+    "outerExitCode": 0,
+    "outerSignalActions": 0,
+    "outerTimedOut": false,
+    "sentinelExitCode": 0,
+    "sentinelSucceeded": true,
+    "summaryStatus": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+    "terminalJobID": "job_6051ee1e8573",
+    "terminalOutputSemanticallyEqualsSavedOuterResult": true
+  },
+  "finiteBounds": {
+    "actualTimesAreCustodyDurationsNotPerformanceMeasurements": true,
+    "campaignAndOuterSeconds": 600,
+    "closeoutReserveSeconds": 30,
+    "killGraceSeconds": 5,
+    "maximumOwnedBytes": 67108864,
+    "requestSeconds": 20,
+    "sentinelSeconds": 660,
+    "termGraceSeconds": 10,
+    "workSeconds": 570
+  },
+  "historicalPendingFieldsPreserved": true,
+  "newRequestsOrWorkloadExecutions": 0,
+  "rootCloseoutDispatchHashMeaning": "dispatch-result.json identity; distinct from dispatcher source SHA256",
+  "schema": 1,
+  "signedAttestationOrBinaryReproductionClaimed": false,
+  "sourceAndAuthorizations": {
+    "collectorSHA256": "48946f3832a048ebe86933e37094510c611409c78c4d7f712d425f899cc6b865",
+    "copiedSourceAndSpecUnchanged": true,
+    "dispatcherSourceSHA256": "59380dc67a8907fbf71886c790fceac954504479db5de5bdbe5725cf3c8ae7fe",
+    "exactOriginalArgvAndMinimalEnvironmentPrivatelyMatched": true,
+    "historicalAuthorizationStatePreserved": true,
+    "sourceCommit": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+    "sourcePeerSHA256": "d9a901d1c79d8339d729ab2966594182ad8b1240e7601a6380b18cb4321f0add",
+    "specSHA256": "db4312b5835445558d86fb630e3723c2d5fb7efc2772a128192013bd69faea3e",
+    "startAndResultSharedFieldsEqual": true
+  },
+  "type": "INDEPENDENT_SAVED_RECORD_CORRESPONDENCE"
+}

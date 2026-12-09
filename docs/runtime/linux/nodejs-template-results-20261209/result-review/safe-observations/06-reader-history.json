@@ -1,0 +1,27 @@
+{
+  "correction": "Removed the optional checkpoint lookup and used the same unchanged retained-record checkpoint. No original workload, job, request, process, source or binary capture was repeated.",
+  "failure": {
+    "classification": "OPTIONAL_CHECKPOINT_KEY_ABSENT",
+    "effectOnOriginalOperation": "NONE",
+    "exception": "KeyError",
+    "occurrence": "after original saved records parsed, before any new observation/output file was written by that display reader",
+    "operation": "Optional schema display of author private-validation.json",
+    "workloadReplay": false
+  },
+  "laterCorrespondenceChecks": "PASSED",
+  "newCollectorExecutions": 0,
+  "newJobQueries": 0,
+  "newProcessQueries": 0,
+  "newRequests": 0,
+  "newTests": 0,
+  "privateFailureRecord": {
+    "bytes": 771,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-template-result-review-ff770f81/private/reader-results/schema-read-failure-structured-response.json",
+    "sha256": "a20df47004e7b41876ab975a665ed8adafafe0fe7a4654cc80bd2facc9a86bf8"
+  },
+  "privateReadersPublished": false,
+  "rawStructuredResponseSerializationScope": "JSON serialization of the returned structured result, not a claim of transport-byte serialization",
+  "reviewerFailures": 1,
+  "schema": 1,
+  "type": "REVIEWER_ONLY_SAVED_TEXT_READER_HISTORY"
+}
