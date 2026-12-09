@@ -1,0 +1,49 @@
+{
+  "actualPathsCreatedOrProbed": false,
+  "atFutureExecutionOriginalBehavior": "Original outer copies the exact peer into its own execution directory, retaining the original independent-source-review.json filename.",
+  "baselineNode1": {
+    "bytes": 4219,
+    "gitBlob": "68fc7d1486d8dfd628f289ce654d6161649b94c5",
+    "label": "Node1",
+    "ref": "05196b9e80ab58835b1232cb5db2c62870404142:docs/runtime/linux/nodejs-template-source-20261209/outer-preparation/dispatch.py",
+    "sha256": "59380dc67a8907fbf71886c790fceac954504479db5de5bdbe5725cf3c8ae7fe"
+  },
+  "bounds": {
+    "KILLGraceSeconds": 5,
+    "SentinelSeconds": 660,
+    "TERMGraceSeconds": 10,
+    "collectorCloseoutReserveSeconds": 30,
+    "collectorWorkSeconds": 570,
+    "outerSeconds": 600
+  },
+  "capacityOrProcessProbe": false,
+  "collectorImportedOrExecuted": false,
+  "commandControlAndProcessGroupCleanupUnchanged": true,
+  "completeNonStringASTEqualToNode1": true,
+  "completeNonStringASTEqualToOriginalUNIT6": true,
+  "dispatchAuthorizedByThisPreparation": false,
+  "functionOrClassDefinitions": 0,
+  "importsEqual": true,
+  "literalChanges": 11,
+  "minimalEnvironmentAndNice19Unchanged": true,
+  "newControllerOrSchedulerOrHelperAdded": false,
+  "newDispatcher": {
+    "bytes": 4195,
+    "path": "dispatch.py",
+    "sha256": "c3af8730f85103d9ccba49c2d010a53e113805567a0ae4ae5c701b469f337ac6"
+  },
+  "originalUNIT6": {
+    "bytes": 4117,
+    "gitBlob": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+    "label": "UNIT6",
+    "ref": "e18bc0373c4f4316cf3165fa585e91613e584f52:docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+    "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+  },
+  "retryCount": 0,
+  "reviewDigestIsNewKEY18PeerNotPriorNodeApproval": true,
+  "reviewPathOperand": "Preserved source.parent / absolute-string operand. Path semantics select the fixed absolute reviewed peer path; no peer-body copy is made by preparation.",
+  "rootGitOrSourceWorktreeMutated": false,
+  "schema": 1,
+  "specCLI": "--expected-spec-sha256",
+  "status": "SOURCE_ONLY_PREPARED_NOT_EXECUTED"
+}

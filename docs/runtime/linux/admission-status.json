@@ -11,6 +11,28 @@
       "report": "go-additional-license-review-20261208/README.md",
       "status": "BOUNDED_TEXT_INVENTORY_COMPLETE"
     },
+    "alpineKey18SourceQualified": {
+      "G0Approved": false,
+      "actualExecuted": false,
+      "additiveMetadataErratum": "docs/runtime/linux/alpine-key18-source-20261209/source-review/observations/05-metadata-ordering-erratum.json",
+      "authorizationPending": true,
+      "distributionAllowed": false,
+      "keyTrustAcceptance": false,
+      "newCustodyRows": 0,
+      "observedAtUTC": "2026-12-09T05:27:53.988456+00:00",
+      "orderedLedgerEqualityRequired": true,
+      "originalChecksumUniverse": 18,
+      "outerSourceSHA256": "c3af8730f85103d9ccba49c2d010a53e113805567a0ae4ae5c701b469f337ac6",
+      "referencedCustodyUnchanged": 204,
+      "rootIntake": "docs/runtime/linux/alpine-key18-source-20261209/root-intake.json",
+      "selectedInputs": 18,
+      "sourceCommit": "6153e1a741a0dc55bfa33bed65071bbb2b92360c",
+      "sourceFiles": 16,
+      "sourceManifestSHA256": "4fc4200316ea3983a32e9068d78e6743ac7a4cb0723a6c029ffd1214415533ee",
+      "sourceOnly": true,
+      "sourceReviewSHA256": "8e3b964e7e1845c7cbc4f50fb6ee05928aec913ff4ddaf0aab09eec1546b6144",
+      "unresolvedUnchanged": 62
+    },
     "apkExactRecipeRecovery": {
       "actualRequests": 38,
       "combinedExactRecipeOrigins": 40,
@@ -2484,7 +2506,7 @@
     }
   ],
   "masterTask": "1221274717260888",
-  "observedAtUTC": "2026-12-09T05:26:53.301846+00:00",
+  "observedAtUTC": "2026-12-09T05:27:53.988456+00:00",
   "phase": "INTERNAL_POC_AND_ADMISSION",
   "productionDependencyAdded": false,
   "productionProviderRegistered": false,

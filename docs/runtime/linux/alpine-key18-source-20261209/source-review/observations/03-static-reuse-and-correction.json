@@ -1,0 +1,183 @@
+{
+  "capsUnchangedExceptProfileCount": true,
+  "collectorImportedOrExecuted": false,
+  "e175Correction": {
+    "bytes": 700,
+    "independentlyRegeneratedEqual": true,
+    "path": "source-correction.patch",
+    "sha256": "603047f7beb5aeb6ffcdb199fcae6ae1aaa4d994ac3eab5b3d6d4e2ad13f7f50"
+  },
+  "fullCollectorDelta": {
+    "bytes": 22961,
+    "independentlyRegeneratedEqual": true,
+    "path": "collector-delta.patch",
+    "sha256": "80b0716045606a4c6032bacabaf13b359a6aa271f76b7b6b1cdcf2456a2ff5d3"
+  },
+  "helpers": [
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 47,
+      "name": "DeadlineExceeded",
+      "sha256": "af2f6f9d5cefab3fd9acaee077f2116e86cc5981d49c01eeecfda404456be3fa"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 712,
+      "name": "EvidenceWriter",
+      "sha256": "0f3e1fea5c88e231b87c7af98d8e7f4cb8c80cab07cdf92b96cf54589bca945c"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 142,
+      "name": "NoRedirect",
+      "sha256": "7faa59d30df4e9bdbe63a0226ec8e3bbf951d0cd050d26f1bb65a028ba3a9466"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 40,
+      "name": "StopOperation",
+      "sha256": "c4ca6ab305f11a87bae402571d9f5388b08de436b47e53bb8758bcccf6abc52e"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 233,
+      "name": "arm",
+      "sha256": "d5ee2c5af88ca3ae2fe0183e23535374f9d519112c54e0fa2281c19c1c181446"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 4110,
+      "name": "authenticate_api",
+      "sha256": "15b25a67362b32df6e9c93724eaa1e03e56fa64887b19dae3f5bc7cf9a5cfad6"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 113,
+      "name": "cancellation_signal",
+      "sha256": "1aa4b1e2d24b6b6ff87dd231d6ded3d1426b72549fb224c21515eef52fc0634d"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 115,
+      "name": "deadline_signal",
+      "sha256": "11fe634ddbd2625e4f99a453212d259afdde253aaa5fc0bb004083e2b959877b"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 129,
+      "name": "encoded",
+      "sha256": "f6b494b44eb9a71d9d4cc957f84e0f7fb24e5a194a536683ca8599152319a385"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 477,
+      "name": "immutable_blob",
+      "sha256": "833ea8a0f752d993704c1a7267ffd94367a626e5e68db99d781520f46e9fb3e0"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 454,
+      "name": "main",
+      "sha256": "aa857831eba72051cd1abea2fa26a8ff8857612b1b6ea74f596f24375623b530"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 78,
+      "name": "now",
+      "sha256": "4947c8b7dae7be0e7963b915d710951c83b98a37e44432a37055d0bf3dd3eb9a"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 6707,
+      "name": "request_once",
+      "sha256": "bcd5eb55a4434a6688cc23a8c38007aa5537945545eda6492dd26c864e46ea93"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 77,
+      "name": "require",
+      "sha256": "58f700bcf0bca772fc436766c7f8f34c62de3a5be604a23a60d846a39d333c06"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 157,
+      "name": "save",
+      "sha256": "fdebc59f79ab662b3e5639b3e41837e222e43b80ec044d95afce781094c1b184"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 58,
+      "name": "sha",
+      "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 403,
+      "name": "unique_json",
+      "sha256": "6db88cfb164949094ef90ce7b765b5efe8c5047679195cedd580fc5978baa1f9"
+    },
+    {
+      "ASTEqual": true,
+      "byteEqual": true,
+      "bytes": 116,
+      "name": "url_for",
+      "sha256": "278f76ed663b7de71fa0cb3d627023a72659e438e34dc86124401849062b4761"
+    }
+  ],
+  "historicalCorrection": {
+    "fullNonStringASTEqual": true,
+    "oneASTStringChanged": [
+      [
+        "^[ \\\\t]*source[+]?=",
+        "^[ \\t]*source[+]?="
+      ]
+    ],
+    "other19FunctionsByteEqual": true
+  },
+  "importsEqual": true,
+  "manifestPayloadsMatched": 15,
+  "newFixedCount": 18,
+  "originalUnit2Ceiling": 30,
+  "runNonStringASTEqual": true,
+  "runStringChanges": [
+    {
+      "after": "ALL_18_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "before": "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+    },
+    {
+      "after": "Exact18-file completion required",
+      "before": "Exact14-file completion required"
+    },
+    {
+      "after": "ALL_18_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+      "before": "ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+    },
+    {
+      "after": "alpine-keys",
+      "before": "musl"
+    }
+  ],
+  "schema": 1,
+  "sourceCommit": "6153e1a741a0dc55bfa33bed65071bbb2b92360c",
+  "sourceSHA256": "9b2ed70d10eca8797efad14130d59b965a4bbdbe84049ae3136b7e9177b14bc4",
+  "specSHA256": "cc221cd6610e0b657ca07b5ed92fcf58f8e1bf63c08b92ef8d2278a298e0b091",
+  "tests": 0,
+  "topLevelEntrypointASTEqual": true
+}
