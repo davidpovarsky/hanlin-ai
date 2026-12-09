@@ -1,0 +1,284 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "accepted235Authority": {
+    "bytes": 11089,
+    "gitBlobID": "2a1b467d09ddaeda0d80a76005e4e6a025f6d571",
+    "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+    "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+    "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+  },
+  "actualCollectionAuthorized": false,
+  "alreadyAcceptedLocalInputsNotRecounted": [
+    {
+      "acceptedHistoricalTranche": {
+        "after": 117,
+        "before": 114
+      },
+      "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "bytes": 14603,
+      "canonicalLedger": {
+        "bytes": 6661,
+        "gitBlobID": "115b950facb81ffb587ca1d5a2af41b3972ec93c",
+        "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+        "path": "docs/runtime/linux/npm-pip-local-results-20261209/ledger-delta.json",
+        "role": "priorLocalPipLedger",
+        "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+      },
+      "canonicalRootIntake": {
+        "bytes": 23422,
+        "gitBlobID": "66dd7bf9fdd10cd65ba66e18ae4ec8aef2da1bd9",
+        "gitCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+        "path": "docs/runtime/linux/npm-pip-local-results-20261209/root-intake.json",
+        "role": "priorLocalPipIntake",
+        "sha256": "b28768be702e3711b9b5830e80600b86823a3261260384b0ee96a6c9a3f16e43"
+      },
+      "gitBlobID": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+      "identity": [
+        "py3-pip",
+        "certifi-cacert-2026.10.23.patch",
+        "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4"
+      ],
+      "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+      "retrievedOrRecountedByThisProfile": false,
+      "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c"
+    }
+  ],
+  "aportsRecipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+  "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+  "archiveFilename": "pip-26.2.1.tar.gz",
+  "archiveGitPAXRevisionAssertion": false,
+  "bounds": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 2,
+    "maximumInventoryBytes": 8388608,
+    "maximumLocationBytes": 8192,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 1,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "boundsAreProposedCapsNotMeasuredSizes": true,
+  "cleanup": "Byte-identical reviewed HDR in-process connection cleanup, bounded work/closeout and original owned anonymous tar cleanup. Original600/TERM10/KILL5 outer remains separately bound by root.",
+  "collectorSHA256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df",
+  "completeCorrespondingSource": false,
+  "deviceProbes": 0,
+  "distributionAllowed": false,
+  "excluded": [
+    "Additional redirects, nonexact or multiple Location values, generic resolution, whitespace/case normalization, credentials, alternate URLs or retries.",
+    "Archive requests, probes, target imports or test execution during preparation.",
+    "Certifi patch re-retrieval, application or recounting; recipe evaluation, source/package execution, build/runtime/security behavior.",
+    "Other package profiles, wider archive formats/caps, raw archive publication, signature/trust/key operations or product acceptance."
+  ],
+  "expectedArchiveBytes": null,
+  "expectedArchiveSHA256": null,
+  "expectedExpandedBytes": null,
+  "expectedRootDirectory": "pip-26.2.1",
+  "expectedSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+  "failureDisposition": "Preserve first outcome of this distinct r2 path. At most one exact302 follow is part of this fixed operation, never a retry or alternate. No request follows a second redirect or nonexact Location. The shared120-second budget is never reset.",
+  "fixedVersionSubstitutionOccurrences": 2,
+  "fixtureExecutionAuthorized": false,
+  "formatAndSizeQualification": "The original distinct r1 operation stopped on HTTP302 without following or preserving Location. This source uses only the root-chosen exact candidate. Actual r2 response, compressed/expanded sizes, archive root, notices and checksum success remain unobserved and may be refused by unchanged bounds.",
+  "futureDispatch": "Root must accept the distinct source and independent review, bind the unchanged original outer to its exact clean HEAD/plan, and make fresh resource admission before a separately authorized original operation. No outer or actual is executed by this preparation.",
+  "globalUnresolvedLocalRecipeInputsAtSourceTime": 0,
+  "historicalOriginalPipSourceAcceptedRows": 234,
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT",
+      "name": "py3-pip",
+      "version": "26.2.1-r1"
+    },
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT",
+      "name": "py3-pip-pyc",
+      "version": "26.2.1-r1"
+    }
+  ],
+  "ledgerReference": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "licenseClearance": false,
+  "nativeExecutions": 0,
+  "networkRequestsExecuted": 0,
+  "newCustodyRows": 0,
+  "noticeInventoryComplete": false,
+  "originalCustodyLineage": "Original pip authenticator and14 helpers are byte/AST unchanged. HDR strict-redirect collect is reused with only the pip success-label literal; its main is reused with the unit and two controller-filename literal substitutions. No target import or duplicated fixture suite.",
+  "originalFirstFailureReferences": {
+    "closure": {
+      "bytes": 2182,
+      "gitBlobID": "757ebe54a4eb67660f3410c961e7f82297e98228",
+      "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+      "path": "docs/runtime/linux/py3-pip-archive-failure-20261209/closure.json",
+      "sha256": "e9a472cbba91db5a3bb4cf378e1ba5704ec3081a9aae496b04bbab43167bff5f"
+    },
+    "ledgerDelta": {
+      "bytes": 3535,
+      "gitBlobID": "1cc05d06a9f116a0ea562faf8b4929b324ec8df9",
+      "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+      "path": "docs/runtime/linux/py3-pip-archive-failure-20261209/ledger-delta.json",
+      "sha256": "4c339f76203f0f448b0317c27dbf62062900928fbb98d256d2c0047b68cca0a1"
+    },
+    "rootIntake": {
+      "bytes": 9635,
+      "gitBlobID": "9591e27c6736ee890920d092692c2c98d295f521",
+      "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+      "path": "docs/runtime/linux/py3-pip-archive-failure-20261209/root-intake.json",
+      "sha256": "a29605b7ae069cb3a6f5366909286a8a934aca8e676a852f95705300b05d783f"
+    }
+  },
+  "originalFirstFailureSuperseded": false,
+  "originalPipCollector": {
+    "bytes": 30789,
+    "gitBlobID": "96eb11cfcd78a63399c12ef068f039dc4316e189",
+    "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+    "path": "docs/runtime/linux/py3-pip-archive-source-20261209/collect_py3_pip_source.py",
+    "sha256": "75475db751863f29a974374827e0add1df2f51ce102ddda3ffbe5b350f6254cb"
+  },
+  "originalPipPlan": {
+    "bytes": 9223,
+    "gitBlobID": "6589a6b410d57cb362531846b1f7eead1975caca",
+    "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+    "path": "docs/runtime/linux/py3-pip-archive-source-20261209/plan.json",
+    "sha256": "3456600361aae1ff1083318e6ef2399d95953ce9c4fdb0a3da5c86e47aacd457"
+  },
+  "originalPipSourceReview": {
+    "bytes": 20883,
+    "gitBlobID": "48d13f819bb78aaee5c54d394a50b39c23ece239",
+    "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+    "path": "docs/runtime/linux/py3-pip-archive-source-20261209/source-review/closed/py3-pip-archive-source-review.json",
+    "sha256": "3aa68dc84af103094f6cdbf08cdd95ef345bdf77225d21322dec5378e0c44e2e"
+  },
+  "originalPipSourceScope": {
+    "bytes": 6153,
+    "gitBlobID": "9fe725c0465e36a256e10abd7f011fd5452e7263",
+    "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+    "path": "docs/runtime/linux/py3-pip-archive-source-20261209/source-scope.json",
+    "sha256": "7de2a961ec1107d548650078b549a67cb88170e8d3685cfd272de7fa8c08d1dd"
+  },
+  "originalReviewedCollector": {
+    "bytes": 30028,
+    "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+    "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+  },
+  "originalSourceGitRevision": null,
+  "originalSourceVersion": "26.2.1",
+  "outerDirectoryPresenceAtPreparation": "NOT_PROBED",
+  "outputDirectory": "/Users/m1/builds/hanlin-linux-py3-pip-archive-ff770f81-r2",
+  "outputDirectoryPresenceAtPreparation": "NOT_PROBED",
+  "owner": "/root/mac2_inventory",
+  "packageInstallations": 0,
+  "pendingBashOrHDRCustodyAccepted": false,
+  "productAcceptance": false,
+  "proposedOuterDirectory": "/Users/m1/builds/hanlin-linux-py3-pip-archive-dispatch-ff770f81-r2",
+  "rawArchivePublishedToGit": false,
+  "rawBuilddirDeclaration": "builddir=\"$srcdir/pip-$pkgver\"",
+  "rawRecipeSourceDeclaration": "source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz\n\tcertifi-cacert-2026.10.23.patch\n\t\"",
+  "recipeEvidenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+  "redirectPolicy": {
+    "LocationValueNormalization": false,
+    "allowedNextLocations": [
+      "https://codeload.github.com/pypa/pip/tar.gz/refs/tags/26.2.1"
+    ],
+    "allowedRedirectStatus": 302,
+    "candidateNotObservedLocation": true,
+    "genericResolver": false,
+    "initialRecipeURLUnchanged": true,
+    "initialURL": "https://github.com/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz",
+    "maximumGETAttempts": 2,
+    "maximumLocationBytes": 8192,
+    "maximumRedirects": 1,
+    "privatePerHopTrace": true,
+    "rootPolicySHA256": "1122e83ade56411279a4430e1df8d119a74a213c0853f4d31c924cd257a992a6",
+    "secondRedirectAllowed": false,
+    "sharedTransportSeconds": 120
+  },
+  "referenceBindingsSHA256": "dab07e065213c14ce413bedf3d807e496c7ef12c12c8d8cb5243ea082315e806",
+  "remainingRecipeInputsMeaning": "Outside this single-archive profile, not a global unresolved-row count.",
+  "remainingRecipeInputsNotCollected": 1,
+  "requestCountSemantics": "At most two GET attempts, with at most one exact allowed 302 follow under the original shared120-second deadline; no retry or substitute initial URL.",
+  "resourceAdmission": "Future root admission only: original 96 MiB own storage plus 64 MiB free margin (160 MiB). No current host or actual output-path observation.",
+  "reusedControlledFixtureEvidence": {
+    "closure": {
+      "bytes": 5360,
+      "gitBlobID": "7910f7bb1f7172cf96e201093686a9df403cc884",
+      "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-controls-20261209/closure.json",
+      "sha256": "41473279deeb0bcb84ee6f77d91d4268ae4519630f148579572932c69f2bf6ec"
+    },
+    "originalHDRMethodsPassed": 17,
+    "peer": {
+      "bytes": 11529,
+      "gitBlobID": "2053dd849c8cc3471d6034699129415166cd0cc2",
+      "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-controls-20261209/result-review/closed/hdrhistogram-c-redirect-controls-result-review.json",
+      "sha256": "2dde0703a131602777692e9110bc9cbbf89d07acb3cf4d8b8b39a80115e51dcb"
+    },
+    "pipRealRequestOrCustodyEstablished": false,
+    "pipTestsAuthored": 0,
+    "pipTestsRun": 0
+  },
+  "reusedRedirectSourceReview": {
+    "bytes": 21577,
+    "gitBlobID": "c5d6710c7e7c93fce4badbb3afe86e3c5834c699",
+    "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/source-review/closed/hdrhistogram-c-redirect-source-review.json",
+    "sha256": "53f48d598b07953dab85ace764a813be9125794d46e161dff8070cb986a3aed5"
+  },
+  "reusedRedirectTransportSource": {
+    "bytes": 38221,
+    "gitBlobID": "d8970b663d758c3f06255ff9781f2b24d0a76e62",
+    "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/collect_hdrhistogram_c_source.py",
+    "sha256": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9"
+  },
+  "rootOwnsArchivalAndPublication": true,
+  "rootPolicyPath": "root-fixed-redirect-policy.json",
+  "rootPolicySHA256": "1122e83ade56411279a4430e1df8d119a74a213c0853f4d31c924cd257a992a6",
+  "schema": 1,
+  "securityClearance": false,
+  "signatureVerifications": 0,
+  "sourceBaseCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+  "sourceCodeExecuted": false,
+  "sourceQualification": [
+    "Reuse the closed original pip source/reference audit, full two-checksum universe, original version/URL/root and two installed package identities.",
+    "Keep the exact original recipe URL as the first request. Only a newly received single exact Location from an initial302 can permit the fixed codeload path.",
+    "The single allowed Location is a restrictive root-chosen candidate; it is not an observed prior Location, authenticated remote Git commit or promise of provider behavior.",
+    "Copy the already qualified HDR transport/control text with exact profile substitutions and retain the original pip authenticator/inspectors.",
+    "Reuse the already closed17 HDR controlled-fixture result as bounded logic evidence only. No new fixture code, test execution or actual pip request is authorized.",
+    "Retain the original8MiB compressed,64MiB expanded,96MiB owned, member, notice, work, closeout and original outer limits; any first refusal remains recorded.",
+    "The original pip302 failure and already accepted certifi patch remain unchanged; this new source revision adds zero custody."
+  ],
+  "sourceScopePath": "source-scope.json",
+  "sourceScopeSHA256": "93c1b81ada8999a641588fed49d4f992c0bb8c47d260bb6c1bc23d7e9986a4df",
+  "sourceTimeAcceptedRows": 235,
+  "sourceTimeTotalRows": 266,
+  "sourceTimeUnresolvedRows": 31,
+  "state": "FROZEN_SOURCE_PENDING_DISTINCT_INDEPENDENT_REVIEW_NO_OPERATION",
+  "staticLocalRecipeInputsNotCollected": 1,
+  "storageDesign": "Original single at-most8MiB retained final/error response and at-most64MiB anonymous expanded tar, with existing8MiB inventory and4MiB notice bounds. Initial302 body is not read. At most two bounded private hop records use existing header/metadata/storage limits. No member extraction.",
+  "targetImports": 0,
+  "testsAuthored": 0,
+  "testsExecuted": 0,
+  "unit": "UNIT7_PY3_PIP_STRICT_REDIRECT_SOURCE_R2",
+  "url": "https://github.com/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz",
+  "vendorPatchesApplied": false
+}

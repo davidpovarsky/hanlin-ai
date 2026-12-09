@@ -1,0 +1,239 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "actualAuthorized": false,
+    "distributionAllowed": false,
+    "productAcceptance": false,
+    "rootOwnsCanonicalRetentionAndDispatch": true,
+    "sourceCustodyAdded": 0,
+    "sourceOnly": true
+  },
+  "actions": {
+    "archiveReadsOrParses": 0,
+    "authenticatorCalls": 0,
+    "futurePathProbes": 0,
+    "requests": 0,
+    "resourceOrProcessQueries": 0,
+    "sourceOrCanonicalMutations": 0,
+    "targetExecution": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "collectorAndResourceBoundary": {
+    "allCollectorLimitsUnchangedByOuter": true,
+    "archiveContentsOrNoticeSuccessKnown": false,
+    "archiveFitObserved": false,
+    "archiveNoticePredicateUnchanged": true,
+    "boundCollectorCeilings": {
+      "closeoutSeconds": 30,
+      "compressedMiB": 8,
+      "expandedMiB": 64,
+      "freeMarginMiB": 64,
+      "individualNoticeKiB": 256,
+      "inventoryMiB": 8,
+      "maximumGETAttempts": 2,
+      "maximumMembers": 10000,
+      "maximumNotices": 32,
+      "maximumRedirects": 1,
+      "noticesMiB": 4,
+      "ownedMiB": 96,
+      "retries": 0,
+      "sharedRequestSeconds": 120,
+      "workSeconds": 570
+    },
+    "collectorSourceUnchanged": true,
+    "freshOwnerAndResourceAdmissionRequired": true,
+    "noAutomaticExecutionAfterAdaFailure": true,
+    "noNoticeExceptionInheritedFromAdaRetainedMode": true,
+    "rootArchiveFloorGiB": 18,
+    "rootFloorObservedOrSatisfiedByReview": false,
+    "sourceOnlyBindingIsNotOperationAuthorization": true
+  },
+  "conclusion": "NO_BLOCKING_SOURCE_FINDINGS",
+  "findings": [],
+  "historicalMetadata": {
+    "actualOperationDuringReview": false,
+    "closedProfilePeerGroupedNonblockingInheritedFindings": 0,
+    "disposition": "Existing source, plans and closed profile-peer qualifications remain exact. The wrapper binds reviewed runtime identities and does not rewrite historical or inherited non-runtime labels.",
+    "historicalPendingAndNOT_RUNFieldsPreserved": true,
+    "inheritedNonRuntimeErrataEntries": 0,
+    "sourceTimeCustody": {
+      "accepted": 237,
+      "added": 0,
+      "total": 266,
+      "unresolved": 29
+    }
+  },
+  "independentChecks": {
+    "actualClosedProfileReportReadOnlyHashedAndMatchesSavedReport": true,
+    "allAuthorLiteralJournalsRecomputedAndExact": true,
+    "allBoundInputAndManifestBytesMatched": true,
+    "allNonStringASTNodesUnchanged": true,
+    "allNonStringConstantsUnchanged": 24,
+    "allOtherStringSitesUnchanged": true,
+    "argvExpressionByteExact": true,
+    "changedStringASTSites": 13,
+    "environmentExpressionByteExact": true,
+    "fullReverseToImmediateTemplate": {
+      "bytes": 4463,
+      "sha256": "2a04376c9bf969d52a66c90dbffcc097bcc1597d1e3d5bb2bb91b7d2262402ba"
+    },
+    "fullReverseToOriginalUNIT7": {
+      "bytes": 4355,
+      "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+    },
+    "importsByteExact": true,
+    "noAdditionalExecutionOrAdmissionLogic": true,
+    "originalHelpersAddedOrChanged": 0,
+    "originalProcessSuffixByteExact": true,
+    "processSuffix": {
+      "bytes": 1530,
+      "sha256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba"
+    },
+    "recomputedBothUnifiedDeltasExact": true,
+    "sourceProfileDisposition": "NO_BLOCKING_SOURCE_FINDINGS",
+    "stringBindingClasses": 12
+  },
+  "lifecycle": {
+    "childWaitSeconds": 600,
+    "cleanupScope": "The original source records the child leader and conditionally signals its owned process group. This source review neither observes cleanup nor establishes host-wide or arbitrary-descendant absence.",
+    "externalBoundImplementedByOuter": false,
+    "externalRootInvocationSeconds": 660,
+    "externalScope": "660 seconds is the proposed external root invocation setting, not an additional deadline implemented inside this source. Root must bind it when separately authorizing an actual operation.",
+    "interpreter": "Original Xcode Python 3",
+    "killGraceSeconds": 5,
+    "minimalEnvironmentConstruction": "Byte-identical to both original templates; raw operational environment and argv are private.",
+    "newSessionAndOwnedProcessGroupCheckPreserved": true,
+    "nicePriority": 19,
+    "normalLeaderWaitAndExitDecisionPreserved": true,
+    "retries": 0,
+    "sourceAndPlanBeforeAndAfterChecksPreserved": true,
+    "stdoutAndStderrCaptureLogicPreserved": true,
+    "terminationGraceSeconds": 10
+  },
+  "literalBindingScope": {
+    "absoluteDeltaOperandProvedByPurePosixPathOnly": true,
+    "classes": [
+      "repository",
+      "collector-relative-path",
+      "expected-source-head",
+      "expected-collector-sha256",
+      "expected-plan-sha256",
+      "owned-output",
+      "owned-outer",
+      "closed-profile-peer-path",
+      "fixed-source-delta-path",
+      "closed-profile-peer-sha256",
+      "expected-source-delta-sha256",
+      "receipt-unit"
+    ],
+    "expectedHEADCollectorPlanDeltaMatchesExactProfileSource": true,
+    "explanation": "The source keeps the original review.parent / operand expression; the fixed absolute operand selects the qualified source collector-delta path. This was checked as a pure path expression without reading or probing any future output or dispatch directory.",
+    "originalPurePathOperatorPreserved": true,
+    "profilePeerIsActualClosedDigest": true,
+    "profilePeerSHA256BoundAtTwoSites": true,
+    "sourceCollectorRelativePathAgreesWithExactProfile": true,
+    "workOutputOuterAndReceiptUnitAgreeWithFrozenPlan": true
+  },
+  "privacy": {
+    "publicFields": "Exact source/peer/manifest identities, independently derived proof summaries and scope limitations only.",
+    "publicOriginalSourcePeerBundleDuplicated": false,
+    "rawDispatchSourceAndLiteralPathJournalPrivate": true,
+    "rawInvocationEnvironmentProcessMetadataPrivate": true
+  },
+  "profile": "simdjson",
+  "remainingPrerequisites": [
+    "Root independently reads this exact outer and peer, binds the external invocation, and admits current owner/resource constraints.",
+    "Any actual call must retain the original frozen source, plan, exact closed source peer and delta identities and the existing source cleanliness guards.",
+    "Result acceptance is separate; this static peer does not predict transport, archive fit, original notice selection or custody success."
+  ],
+  "reuse": {
+    "ancestralUNIT7": {
+      "bytes": 4355,
+      "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+    },
+    "closedImmediateMechanismPeer": {
+      "bytes": 11416,
+      "sha256": "1d43b0022c9e649d102272538bfbce97843bdb55d3e536d54f5080e124ed9a4c"
+    },
+    "earlierAdaFailure": "Preserved as a separate failed attempt. It is not authorization or an acceptance result for this profile.",
+    "immediateTemplate": {
+      "bytes": 4463,
+      "sha256": "2a04376c9bf969d52a66c90dbffcc097bcc1597d1e3d5bb2bb91b7d2262402ba"
+    },
+    "originalCollectorAuditRepeated": false,
+    "originalPositiveReferenceControls": {
+      "closedPeerBytes": 5727,
+      "closedPeerSHA256": "d350d4b938146e8b736ff0ee4124ba78d4464627bd24465491d27e4b852e46d6",
+      "repeated": false,
+      "scope": "Only the original four positive reference-authentication calls with their recorded REPO override are retained. This does not transfer main, transport, archive, fit or whole-collector acceptance."
+    },
+    "originalReferenceAuthenticationRepeated": false
+  },
+  "review": "Independent original UNIT7 Mac outer source binding review",
+  "reviewerEvidence": {
+    "originalAuthorIndex": {
+      "bytes": 15066,
+      "sha256": "a5a122159b27f55f9840a3c166c9018a844ad134db64caaf69418c84effa6004"
+    },
+    "sharedIndependentObservation": {
+      "bytes": 11650,
+      "sha256": "37196d9f56548dac38c4c0d080dc608ae2e3305ed9dc15e567d19395a77f57d7"
+    },
+    "sharedSavedSnapshot": {
+      "bytes": 661473,
+      "sha256": "12a2b9eaf187308743229d42d1b8f305c4fc2f0295f21002fc80a72581479319"
+    }
+  },
+  "reviewerHistory": {
+    "actualOrSourceFailureClaimed": false,
+    "readerOnlyStop": "The first independent journal comparison used indexes among string Constant nodes; the author journal indexes all Constant nodes. This representation mismatch stopped the private reader after the first inverse had matched. The failed reader/result were preserved, the selector was corrected, and the saved snapshot alone was used to finish. No target source correction, recapture, import or operation occurred."
+  },
+  "schema": 1,
+  "state": "CLOSED_SOURCE_ONLY_PEER",
+  "subject": {
+    "actualClosedProfilePeer": {
+      "bytes": 26114,
+      "sha256": "7bc9b4bca4c814dc6923f78ee9e0dc47dcdcc8d8b87c6a6038701196b2a0a6db"
+    },
+    "authorFreeze": {
+      "bytes": 4391,
+      "sha256": "e9f7057347fa37f737b5d3263a672e9e4ad8723d76dc5c69d8b93acca7239ae6"
+    },
+    "authorSafeBytes": 16389,
+    "authorSafeFiles": 8,
+    "authorSafeManifest": {
+      "bytes": 1215,
+      "sha256": "6ab6ed72b1992dd14272aeb850df250aaf985cdbb43498f6b4e7176dd024b083"
+    },
+    "collector": {
+      "bytes": 38069,
+      "gitBlobID": "b47d6b57889f049632be1c57bab16827e47d6b6b",
+      "sha256": "c4ca7db9a489afae5077aa6454a36d3b03212e9713971d0ec150d2d397103b3c"
+    },
+    "collectorDelta": {
+      "bytes": 1487,
+      "gitBlobID": "ab224f66ceb03dcc52676ab3fbee81ad3cb43f69",
+      "sha256": "ebf98d38b7a4e72f2a29391260bc7441efee5bf49db74852d54e722816816d6f"
+    },
+    "outer": {
+      "bytes": 4513,
+      "sha256": "1695b0396eca3201edc64d2bdcaf55fedb1344911df98c73fe2586beb4bb1b8b"
+    },
+    "plan": {
+      "bytes": 9159,
+      "gitBlobID": "0be515fc852c08e980a0ada313dc08f1f2bcfdcf",
+      "sha256": "6b6847622ac7ca54577caa9dcaeafa0e9ad5885f55414256dc1b5fc40bf1c717"
+    },
+    "sourceCommit": "76767faf7af824d3608bcf6cc14ac9d150fc0bd9",
+    "sourceManifest": {
+      "bytes": 3320,
+      "gitBlobID": "8b71eca19df6f36aad15f69bb7f9b13bcdf7d478",
+      "sha256": "657f0a17226415f67eda663c63d86b4839744fccdd9a6dedf986a3ace40010e7"
+    },
+    "sourceParent": "6d133a4a31109dbc8c38a442718dc8ddd51fd80c",
+    "sourcePrefix": "docs/runtime/linux/simdjson-mac-source-20261209"
+  }
+}
