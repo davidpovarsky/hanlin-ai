@@ -1,0 +1,104 @@
+{
+  "acceptedRowsAdded": 0,
+  "boundOuter": {
+    "bytes": 4566,
+    "privateLogicalPath": "private/dispatch.py",
+    "sha256": "833e6a3833cdf24dc3c1f6401c7d074aecf45617e4312989ff4901e338428273"
+  },
+  "currentRootSuppliedAccepted": 237,
+  "currentRootSuppliedUnresolved": 29,
+  "earlierFailedAttemptsAndTheirLabelsUnchanged": true,
+  "executionStatus": "NOT_RUN",
+  "finiteCollectorLimits": {
+    "additionalFreeMarginBytes": 67108864,
+    "futureCollectorSpaceFormulaBytes": 469762048,
+    "futureCollectorSpaceFormulaMiB": 448,
+    "liveCapacityObserved": false,
+    "maximumCompressedBytes": 33554432,
+    "maximumExpandedBytesIncludingHeadersAndPadding": 268435456,
+    "maximumOwnedStorageBytes": 402653184
+  },
+  "fixtureReuse": {
+    "noNewCapacityFitOrPipActualAcceptanceInferred": true,
+    "noNewTestAuthoredOrExecuted": true,
+    "previouslyClosedHDRMethods": 17
+  },
+  "historicalOriginalSourceAccepted": 234,
+  "historicalStrictRedirectSourceAccepted": 235,
+  "historicalStrictRedirectSourceUnresolved": 31,
+  "independentSourceReview": {
+    "actualCollectionAuthorized": false,
+    "bytes": 15413,
+    "canonicalPeerBundleCopied": false,
+    "disposition": "SOURCE_ONLY_NO_BLOCKING_FINDING_PENDING_ROOT_ADMISSION_AND_BOUND_DISPATCH",
+    "logicalName": "py3-pip-capacity-source-review.json",
+    "manifest": {
+      "bytes": 337,
+      "sha256": "45aa97e472adbb3be8bd031c8b80110973d630946135541f652d1dadf5ce8206"
+    },
+    "sha256": "d4d361036fe089ffa6898f49356be1c344b0997d8936b0a34074d6c23ec2a7c1"
+  },
+  "originalControlsPreserved": true,
+  "originalReviewedPipOuter": {
+    "bytes": 4527,
+    "sha256": "8e07bad1539df81635c25c805e292f44e9df42280304e5cb271b1b5435c25367"
+  },
+  "originalUNIT7Outer": {
+    "bytes": 4355,
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "pathBindingScope": "Exact source-owned repository and plan-declared r3 output/outer paths are private fixed bindings. No actual destination was probed or created.",
+  "preparedAtUTC": "2026-12-09T12:12:52.631281+00:00",
+  "rootOwnsFreshInputsAdmissionCoordinationDispatchAndPublication": true,
+  "schema": 1,
+  "sourceBaseCommit": "f16766024dbfb4da8f7339764966d3b7bbfc01f4",
+  "sourceCommit": "5e926ec4bea8472403915e2302eea936d12171a3",
+  "sourceReferences": {
+    "collect_py3_pip_source.py": {
+      "bytes": 37792,
+      "gitBlobID": "75283e2e16d0286ac3fce31953ab81780e79ca74",
+      "gitCommit": "5e926ec4bea8472403915e2302eea936d12171a3",
+      "logicalPath": "docs/runtime/linux/py3-pip-archive-capacity-source-20261209/collect_py3_pip_source.py",
+      "sha256": "d0a2deb7397e77f93b370369fe97f46d53ba682809da6fa4b05f14af8b6a3245"
+    },
+    "collector-delta.patch": {
+      "bytes": 1889,
+      "gitBlobID": "2ee6d4492805ed40d13286a6264ae18b5f13314b",
+      "gitCommit": "5e926ec4bea8472403915e2302eea936d12171a3",
+      "logicalPath": "docs/runtime/linux/py3-pip-archive-capacity-source-20261209/collector-delta.patch",
+      "sha256": "2bdaf6dce6adc76e42c2e41d0c5fea89d3c9178af472cede901cb75ecd1d4adb"
+    },
+    "manifest.json": {
+      "bytes": 2124,
+      "gitBlobID": "9248694c4fb068e95c4d68b1523ec4a5275b5ec7",
+      "gitCommit": "5e926ec4bea8472403915e2302eea936d12171a3",
+      "logicalPath": "docs/runtime/linux/py3-pip-archive-capacity-source-20261209/manifest.json",
+      "sha256": "8e434c28db81622607ace17fb0ee853364aab4dd4ad223164544d19a16480dde"
+    },
+    "plan.json": {
+      "bytes": 17392,
+      "gitBlobID": "d1d91fec7280d74a09af11b2378be5b15e4a4dcf",
+      "gitCommit": "5e926ec4bea8472403915e2302eea936d12171a3",
+      "logicalPath": "docs/runtime/linux/py3-pip-archive-capacity-source-20261209/plan.json",
+      "sha256": "5a8893b3247d7ad11cfa1bff13fd84f61991359f106cb1eca3b3f42972b5e174"
+    }
+  },
+  "state": "BOUND_SOURCE_PREPARATION_ONLY_ROOT_AUTHORIZATION_REQUIRED",
+  "timeBoundsSeconds": {
+    "collectorCloseoutReserve": 30,
+    "collectorWork": 570,
+    "killGrace": 5,
+    "outerWait": 600,
+    "requiredExternalSentinelTimeout": 660,
+    "sharedRequest": 120,
+    "terminationGrace": 10
+  },
+  "transportScope": {
+    "fixedPolicyAndFinalRecipeChecksumUnchangedFromFrozenSource": true,
+    "maximumGETAttempts": 2,
+    "maximumStrictExactFollows": 1,
+    "retries": 0,
+    "shared120SecondDeadline": true
+  },
+  "unit": "UNIT7_PY3_PIP_STRICT_REDIRECT_CAPACITY_SOURCE_R3"
+}

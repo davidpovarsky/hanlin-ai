@@ -1,0 +1,113 @@
+{
+  "actualOperationAuthorized": false,
+  "automaticCapLoopOrEscalation": false,
+  "automaticRetry": false,
+  "completionLogicUnchanged": "At the compressed cap without exact declared completion the original code still refuses. This proposal does not add a probing read, change chunked handling or infer EOF.",
+  "fitGuaranteed": false,
+  "historicalFixedPolicy": {
+    "bytes": 3553,
+    "copiedByteIdentically": true,
+    "currentProposalReplacesOnlyHistoricalCompressedExpandedOwnedValues": true,
+    "file": "root-fixed-redirect-policy.json",
+    "noNewDestinationOrTransportPolicy": true,
+    "oldCapacityFieldsRemainHistorical": true,
+    "sha256": "1122e83ade56411279a4430e1df8d119a74a213c0853f4d31c924cd257a992a6"
+  },
+  "newTestsForUnchangedLogicAuthored": false,
+  "rationale": "The saved chunked r2 response reached8MiB without proven completion.32MiB compressed and256MiB expanded are finite policy ceilings, not observed complete sizes, inferred compression ratios or promises of fit.",
+  "rootSelectedCapacityConstants": [
+    {
+      "after": "COMPRESSED_CAP = 32 * MIB",
+      "afterBytes": 33554432,
+      "afterMiB": 32,
+      "before": "COMPRESSED_CAP = 8 * MIB",
+      "beforeBytes": 8388608,
+      "beforeMiB": 8,
+      "name": "COMPRESSED_CAP"
+    },
+    {
+      "after": "EXPANDED_CAP = 256 * MIB",
+      "afterBytes": 268435456,
+      "afterMiB": 256,
+      "before": "EXPANDED_CAP = 64 * MIB",
+      "beforeBytes": 67108864,
+      "beforeMiB": 64,
+      "name": "EXPANDED_CAP"
+    },
+    {
+      "after": "STORAGE_CAP = 384 * MIB",
+      "afterBytes": 402653184,
+      "afterMiB": 384,
+      "before": "STORAGE_CAP = 96 * MIB",
+      "beforeBytes": 100663296,
+      "beforeMiB": 96,
+      "name": "STORAGE_CAP"
+    }
+  ],
+  "rootSeparateDecision": {
+    "collectorSpaceFormulaAloneIsNotAuthorization": true,
+    "currentCapacityObserved": false,
+    "freshCapacityAndOtherOwnerCoordinationRequired": true,
+    "freshInputAuthorizationRequired": true,
+    "originalOwnerResourcePoliciesRemain": true
+  },
+  "schema": 1,
+  "status": "SOURCE_ONLY_EXPLICIT_FINITE_PROPOSAL_NOT_ACTUAL_ADMISSION",
+  "storageArithmetic": {
+    "additionalFreeMarginBytes": 67108864,
+    "collectorOwnEnvelopePlusMarginBytes": 469762048,
+    "collectorOwnEnvelopePlusMarginMiB": 448,
+    "compressedMiB": 32,
+    "expandedMiB": 256,
+    "inventoryMiB": 8,
+    "listedStorageComponentsSumBytes": 314572800,
+    "listedStorageComponentsSumMiB": 300,
+    "noticeAggregateMiB": 4,
+    "originalAdditionalFreeMarginMiB": 64,
+    "ownedCapBytes": 402653184,
+    "ownedCapMiB": 384,
+    "remainingWithinOwnedCapBytes": 88080384,
+    "remainingWithinOwnedCapMiB": 84
+  },
+  "testsExecuted": 0,
+  "unchangedOtherBounds": {
+    "KILLGraceSeconds": 5,
+    "SentinelSeconds": 660,
+    "TERMGraceSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumArchivePathUTF8Bytes": 4096,
+    "maximumExactFollows": 1,
+    "maximumGETAttempts": 2,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumInventoryBytes": 8388608,
+    "maximumLocationBytes": 8192,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedOutputPaths": 100,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerSeconds": 600,
+    "retries": 0,
+    "sharedTransportSeconds": 120,
+    "workSeconds": 570
+  },
+  "unchangedTransport": {
+    "allowedNextLocations": [
+      "https://codeload.github.com/pypa/pip/tar.gz/refs/tags/26.2.1"
+    ],
+    "allowedStatus": 302,
+    "directTargetProbe": false,
+    "exactInitialURL": "https://github.com/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz",
+    "normalization": false,
+    "secondRedirect": false
+  },
+  "unknownRemainingBounds": [
+    "Complete response size and completion, future response status and exact redirect.",
+    "RecipeSHA512 outcome and actual gzip/tar/root validity.",
+    "Expanded bytes including all headers/padding and physical/logical member counts.",
+    "Original path/link/type checks,100 owned-path limit and4096-byte archive-path limit.",
+    "Notice count, per-file and aggregate notice sizes, inventory size.",
+    "Actual owned allocation, root capacity/other-owner admission and remaining shared/work deadlines."
+  ]
+}

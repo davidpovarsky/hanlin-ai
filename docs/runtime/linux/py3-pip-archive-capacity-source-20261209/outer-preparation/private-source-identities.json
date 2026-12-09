@@ -1,0 +1,25 @@
+{
+  "boundOuter": {
+    "bytes": 4566,
+    "logicalPath": "private/dispatch.py",
+    "sha256": "833e6a3833cdf24dc3c1f6401c7d074aecf45617e4312989ff4901e338428273"
+  },
+  "fullPipDelta": {
+    "bytes": 4210,
+    "logicalPath": "private/outer-delta.patch",
+    "sha256": "e7b5ff54d2dc4724f06fbef57b132d816c081095d13ee631cf863b116386ce05"
+  },
+  "fullUNIT7Delta": {
+    "bytes": 4031,
+    "logicalPath": "private/outer-unit7-delta.patch",
+    "sha256": "94e7d5934f5717e1205401f203a136f6b15cf140ce637aad2855145a61ca64e8"
+  },
+  "privateManifest": {
+    "bytes": 2534,
+    "sha256": "68675121779ec14bbbd0b5defd542490249f0f9b0802978e0bc8645b0c5c230f"
+  },
+  "privatePayloadBytes": 192798,
+  "privatePayloadFiles": 15,
+  "privateValuesCopiedToPublic": false,
+  "schema": 1
+}
