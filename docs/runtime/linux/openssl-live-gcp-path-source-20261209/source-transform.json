@@ -1,0 +1,37 @@
+{
+  "fullInverseExact": true,
+  "originalCollectorSHA256": "0c46cbce161d0b20f17ea178b562a8133712357a9ad803bea5f7d4991830753a",
+  "schema": 1,
+  "transformations": [
+    {
+      "after": "'/mnt/development/projects/hanlin-linux-openssl-live-gcp-path-source-ff770f81'",
+      "before": "'/Users/m1/builds/hanlin-linux-openssl-live-location-source-ff770f81'",
+      "label": "repository-path"
+    },
+    {
+      "after": "'docs/runtime/linux/openssl-live-gcp-path-source-20261209'",
+      "before": "'docs/runtime/linux/openssl-live-location-source-20261209'",
+      "label": "source-prefix"
+    },
+    {
+      "after": "'/mnt/development/projects/hanlin-linux-openssl-live-location-ff770f81-gcp-r1'",
+      "before": "'/Users/m1/builds/hanlin-linux-openssl-live-location-ff770f81-r1'",
+      "label": "output-path"
+    },
+    {
+      "after": "'UNIT7_OPENSSL_LIVE_LOCATION_GCP_PATH_SOURCE'",
+      "before": "'UNIT7_OPENSSL_LIVE_LOCATION_SOURCE'",
+      "label": "unit-identity"
+    },
+    {
+      "after": "SAVED_BINDING_RECORDS = {\n    'proposal': {\n        'path': '/Users/m1/builds/hanlin-linux-openssl-observed-location-assessment-ff770f81/private/03-exact-target-continuation-proposal.private.json',\n        'bytes': 2787,\n        'sha256': 'dcffed401260c70f7f0656fa6b821d37d4cfc95db52339304c58943538e93188'},\n    'trace': {\n        'path': '/Users/m1/builds/hanlin-linux-openssl-location-retention-ff770f81-r1/location-evidence.private.json',\n        'bytes': 1543,\n        'sha256': '5a2b9fe8d9a764423c5421c0e309cbaacbebea4b1cabee5cbe3717f01991f9d8'},\n    'receipt': {\n        'path': '/Users/m1/builds/hanlin-linux-openssl-location-retention-ff770f81-r1/receipt.json',\n        'bytes': 5526,\n        'sha256': '9430c16f8cf6cbc6e39d5c307fbc989ea2cfab7582c13cd21026c7e3142baf52'},\n    'closeout': {\n        'path': '/Users/m1/builds/hanlin-linux-openssl-location-retention-dispatch-ff770f81/root-closeout.json',\n        'bytes': 2754,\n        'sha256': '371b87ec03eed39814639c7232771b2bca62c0ac0c2516c978e1291249bae9d0'}}\n\n# Local storage paths are separate from immutable historical record identities.\nSAVED_BINDING_READ_PATHS = {'proposal': '/mnt/development/projects/hanlin-linux-openssl-live-baseline-ff770f81/proposal.original.json', 'trace': '/mnt/development/projects/hanlin-linux-openssl-live-baseline-ff770f81/trace.original.json', 'receipt': '/mnt/development/projects/hanlin-linux-openssl-live-baseline-ff770f81/receipt.original.json', 'closeout': '/mnt/development/projects/hanlin-linux-openssl-live-baseline-ff770f81/closeout.original.json'}\n",
+      "before": "SAVED_BINDING_RECORDS = {\n    'proposal': {\n        'path': '/Users/m1/builds/hanlin-linux-openssl-observed-location-assessment-ff770f81/private/03-exact-target-continuation-proposal.private.json',\n        'bytes': 2787,\n        'sha256': 'dcffed401260c70f7f0656fa6b821d37d4cfc95db52339304c58943538e93188'},\n    'trace': {\n        'path': '/Users/m1/builds/hanlin-linux-openssl-location-retention-ff770f81-r1/location-evidence.private.json',\n        'bytes': 1543,\n        'sha256': '5a2b9fe8d9a764423c5421c0e309cbaacbebea4b1cabee5cbe3717f01991f9d8'},\n    'receipt': {\n        'path': '/Users/m1/builds/hanlin-linux-openssl-location-retention-ff770f81-r1/receipt.json',\n        'bytes': 5526,\n        'sha256': '9430c16f8cf6cbc6e39d5c307fbc989ea2cfab7582c13cd21026c7e3142baf52'},\n    'closeout': {\n        'path': '/Users/m1/builds/hanlin-linux-openssl-location-retention-dispatch-ff770f81/root-closeout.json',\n        'bytes': 2754,\n        'sha256': '371b87ec03eed39814639c7232771b2bca62c0ac0c2516c978e1291249bae9d0'}}",
+      "label": "fixed-local-read-path-map"
+    },
+    {
+      "after": "    require(set(SAVED_BINDING_READ_PATHS) == set(SAVED_BINDING_RECORDS),\n            'fixed local binding read-path role set mismatch')\n    path = Path(SAVED_BINDING_READ_PATHS[role])",
+      "before": "    path = Path(identity['path'])",
+      "label": "local-read-selection-with-exact-role-set"
+    }
+  ]
+}

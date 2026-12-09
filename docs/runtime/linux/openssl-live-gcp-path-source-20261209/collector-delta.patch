@@ -1,0 +1,46 @@
+--- a/4c1f/collect_openssl_source.py
++++ b/gcp-path/collect_openssl_source.py
+@@ -20,9 +20,9 @@
+ import time
+ 
+ 
+-REPO = Path('/Users/m1/builds/hanlin-linux-openssl-live-location-source-ff770f81')
+-PREFIX = 'docs/runtime/linux/openssl-live-location-source-20261209'
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-openssl-live-location-ff770f81-r1')
++REPO = Path('/mnt/development/projects/hanlin-linux-openssl-live-gcp-path-source-ff770f81')
++PREFIX = 'docs/runtime/linux/openssl-live-gcp-path-source-20261209'
++OUTPUT = Path('/mnt/development/projects/hanlin-linux-openssl-live-location-ff770f81-gcp-r1')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+ REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/'
+@@ -80,6 +80,10 @@
+         'path': '/Users/m1/builds/hanlin-linux-openssl-location-retention-dispatch-ff770f81/root-closeout.json',
+         'bytes': 2754,
+         'sha256': '371b87ec03eed39814639c7232771b2bca62c0ac0c2516c978e1291249bae9d0'}}
++
++# Local storage paths are separate from immutable historical record identities.
++SAVED_BINDING_READ_PATHS = {'proposal': '/mnt/development/projects/hanlin-linux-openssl-live-baseline-ff770f81/proposal.original.json', 'trace': '/mnt/development/projects/hanlin-linux-openssl-live-baseline-ff770f81/trace.original.json', 'receipt': '/mnt/development/projects/hanlin-linux-openssl-live-baseline-ff770f81/receipt.original.json', 'closeout': '/mnt/development/projects/hanlin-linux-openssl-live-baseline-ff770f81/closeout.original.json'}
++
+ 
+ 
+ MAX_GET_ATTEMPTS = 2
+@@ -437,7 +441,9 @@
+ 
+ def read_saved_binding_record(role):
+     identity = SAVED_BINDING_RECORDS[role]
+-    path = Path(identity['path'])
++    require(set(SAVED_BINDING_READ_PATHS) == set(SAVED_BINDING_RECORDS),
++            'fixed local binding read-path role set mismatch')
++    path = Path(SAVED_BINDING_READ_PATHS[role])
+     require(stat.S_ISREG(path.lstat().st_mode), 'saved binding is not a regular nonsymlink file: ' + role)
+     with path.open('rb') as stream:
+         require(stat.S_ISREG(os.fstat(stream.fileno()).st_mode), 'saved binding opened a nonregular file: ' + role)
+@@ -936,7 +942,7 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_OPENSSL_LIVE_LOCATION_SOURCE', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_OPENSSL_LIVE_LOCATION_GCP_PATH_SOURCE', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,
