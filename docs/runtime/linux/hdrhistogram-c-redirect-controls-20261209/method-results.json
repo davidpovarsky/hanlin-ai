@@ -1,0 +1,75 @@
+{
+  "finalResult": "OK",
+  "methodCount": 17,
+  "methods": [
+    {
+      "name": "test_body_read_crossing_shared_deadline_cannot_accept_even_at_eof",
+      "observedOutcome": "ok"
+    },
+    {
+      "name": "test_declared_compressed_oversize_is_refused_before_body_read",
+      "observedOutcome": "ok"
+    },
+    {
+      "name": "test_digest_matching_fixture_with_wrong_root_is_refused_by_original_inspector",
+      "observedOutcome": "ok"
+    },
+    {
+      "name": "test_each_exact_allowed_location_reaches_final_digest_and_inspection",
+      "observedOutcome": "ok"
+    },
+    {
+      "name": "test_incomplete_declared_body_is_not_checksummed_or_inspected",
+      "observedOutcome": "ok"
+    },
+    {
+      "name": "test_location_over_cap_retains_only_bounded_identity",
+      "observedOutcome": "ok"
+    },
+    {
+      "name": "test_missing_duplicate_empty_and_nonascii_location_fields_fail_closed",
+      "observedOutcome": "ok"
+    },
+    {
+      "name": "test_nonexact_locations_are_refused_without_normalization_or_connection",
+      "observedOutcome": "ok"
+    },
+    {
+      "name": "test_original_header_limit_precedes_location_follow",
+      "observedOutcome": "ok"
+    },
+    {
+      "name": "test_original_url_direct_200_keeps_checksum_and_inspector",
+      "observedOutcome": "ok"
+    },
+    {
+      "name": "test_other_statuses_do_not_follow_and_keep_original_error_prefix_bound",
+      "observedOutcome": "ok"
+    },
+    {
+      "name": "test_recipe_digest_gate_precedes_rename_and_archive_inspection",
+      "observedOutcome": "ok"
+    },
+    {
+      "name": "test_second_redirect_is_refused_without_a_third_attempt",
+      "observedOutcome": "ok"
+    },
+    {
+      "name": "test_second_response_uses_remaining_budget_not_a_fresh_120_seconds",
+      "observedOutcome": "ok"
+    },
+    {
+      "name": "test_shared_deadline_expiry_before_second_connection_stops",
+      "observedOutcome": "ok"
+    },
+    {
+      "name": "test_transport_exception_is_retained_without_retry",
+      "observedOutcome": "ok"
+    },
+    {
+      "name": "test_unknown_length_never_reads_past_original_compressed_cap",
+      "observedOutcome": "ok"
+    }
+  ],
+  "unittestReportedSecondsToken": "0.099"
+}
