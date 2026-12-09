@@ -1,0 +1,168 @@
+{
+  "G0Approved": false,
+  "alternateURLs": 0,
+  "archive": {
+    "bytes": 810029,
+    "filename": "bzip2-1.0.8.tar.gz",
+    "privatePath": "/Users/m1/builds/hanlin-linux-bzip2-source-ff770f81-r1/bzip2-1.0.8.tar.gz",
+    "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+    "sha512": "083f5e675d73f3233c7930ebe20425a533feedeaaa9d8cc86831312a6581cefbe6ed0d08d2fa89be81082f2a5abdabca8b3c080bf97218a1bd59dc118a30b9f3"
+  },
+  "archiveGitRevisionAsserted": false,
+  "archiveGlobalPAXCommentObserved": null,
+  "archiveIdentityAtClosureIsDeclaredOriginalReceiptOnly": true,
+  "archiveMembersExtracted": 0,
+  "collector": {
+    "bytes": 30070,
+    "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/bzip2/collect_source.py",
+    "sha256": "daff528a9abec2d286aef21b8d3c8296407e437c4d8a987af743fab8a9198852"
+  },
+  "collectorElapsedSeconds": 1.1719435,
+  "completeCorrespondingSource": false,
+  "dispatcher": {
+    "bytes": 1947,
+    "path": "dispatch/dispatch-result.json",
+    "sha256": "442404adcb26e96ce054dcf71a2cffa2a61b70e2d36007496073bdb9b08985db"
+  },
+  "distributionAllowed": false,
+  "executionControllerCommit": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+  "expandedBytesIncludingHeadersAndPadding": 3143680,
+  "httpStatus": 200,
+  "installedPackages": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "bzip2-1.0.6",
+      "name": "libbz2",
+      "version": "1.0.8-r6"
+    }
+  ],
+  "jobID": "job_ea519ab9a893",
+  "legalClearance": false,
+  "linksRecordedWithoutFollowing": 0,
+  "logicalMembers": 56,
+  "newProcessOrJobQueryAtClosure": false,
+  "newRequestsOrCollectorExecutions": 0,
+  "noticeBytes": 9347,
+  "noticeCandidateCount": 2,
+  "noticeCandidates": [
+    {
+      "archivePath": "bzip2-1.0.8/LICENSE",
+      "bytes": 1896,
+      "retainedPath": "notice-text/0000.txt",
+      "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3"
+    },
+    {
+      "archivePath": "bzip2-1.0.8/README",
+      "bytes": 7451,
+      "retainedPath": "notice-text/0001.txt",
+      "sha256": "152f0da2867a1160a8f956628296ff45e766e492ad0d7054ffb8d981f7518782"
+    }
+  ],
+  "noticeInventoryComplete": false,
+  "outerElapsedSeconds": 1.4308307500000002,
+  "outerFinishedUTC": "2026-12-09T00:07:19.800631+00:00",
+  "outerStartedUTC": "2026-12-09T00:07:18.369608+00:00",
+  "peakOwnedAllocatedBytes": 3997696,
+  "physicalTar": {
+    "extensionHeaderCount": 0,
+    "physicalHeaderCountIncludingExtensions": 56
+  },
+  "plan": {
+    "bytes": 8166,
+    "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/bzip2/plan.json",
+    "sha256": "2df31441a2f594f0d441ed3fa31d802e20078b1e937235d0115eea2be2365171"
+  },
+  "position": 3,
+  "productAcceptance": false,
+  "profile": "bzip2",
+  "profileSourceCommit": "8ed5f6372fe27d7bb2a133411232e8a371f5e5a0",
+  "receipt": {
+    "bytes": 6830,
+    "path": "capture/receipt.json",
+    "sha256": "0f930976c82f549e74d139ff146b57d66d2d3764186e6d11e8f4ac644235b4fd"
+  },
+  "redirects": 0,
+  "remainingRecipeInputCount": 6,
+  "remainingRecipeInputsNotCollected": [
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "d0430ae96d7a2d4e658a101c84262ba11048e3e3110ae9d7855b36792abc7827c0daba3cdcdec629130a9d3beb128052de458242e494a35962e903e50eddfe45",
+      "filename": "bzip2-1.0.4-makefile-CFLAGS.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "2d9a306bc0f552a58916ebc702d32350a225103c487e070d2082121a54e07f1813d3228f43293cc80a4bee62053fd597294c99a1751b1685cd678f4e5c6a2fe7",
+      "filename": "bzip2-1.0.4-man-links.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "b6810c73428f17245e0d7c2decd00c88986cd8ad1cfe4982defe34bdab808d53870ed92cb513b2d00c15301747ceb6ca958fb0e0458d0663b7d8f7c524f7ba4e",
+      "filename": "bzip2-1.0.2-progress.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "aefcafaaadc7f19b20fe023e0bd161127b9f32e0cd364621f6e5c03e95fb976e7e69e354ec46673a554392519532a3bfe56d982a5cde608c10e0b18c3847a030",
+      "filename": "bzip2-1.0.3-no-test.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "dd624110ce06426d2990ad1de96f5b6a2790c599030fb8848e26b64aa847cf956806f7a539fe61c6005d99bfc135920fc704f274862d2557ab1861adb7391d45",
+      "filename": "saneso.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    },
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 67,
+      "declaredSHA512": "e17c6f8f88a89d38667a68cd1397c863663c7996a9f18481f3f6ed35902044220c01e5fe19f114159fceac068a4dd32c2ddc903f0d0901cdf722c841dd9f2b93",
+      "filename": "bzip2.pc.in",
+      "filenameHintOnly": "other_support_filename_hint"
+    }
+  ],
+  "requestCount": 1,
+  "requestFinishedUTC": "2026-12-09T00:07:19.728146+00:00",
+  "requestStartedUTC": "2026-12-09T00:07:18.838472+00:00",
+  "retries": 0,
+  "savedRootCloseout": {
+    "bytes": 250,
+    "path": "dispatch/root-closeout.json",
+    "record": {
+      "atUTC": "2026-12-09T00:08:24.415344+00:00",
+      "originalLeaderNormallyReaped": true,
+      "ownedPID": 60575,
+      "postTerminalPSExit": 1,
+      "postTerminalPSStderr": "",
+      "postTerminalPSStdout": "",
+      "signals": [],
+      "temporaryDirectoryEmpty": true
+    },
+    "sha256": "af45f0c4b094f7dfeb85bd466dfa2b431295ff8dac64dc64da0d21eecd138c2c"
+  },
+  "schema": 1,
+  "securityClearance": false,
+  "sourceAndPlanUnchanged": true,
+  "sourceExecutedOrPatchesApplied": false,
+  "sourceReviewCanonicalReference": {
+    "bytes": 20034,
+    "canonicalBundleReusedWithoutRecopy": true,
+    "gitCommit": "8cbc3965f77b04e43330cbd4781d49cc621987e7",
+    "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/source-review/closed/four-gzip-profile-source-review.json",
+    "sha256": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8"
+  },
+  "sourceVersion": "1.0.8",
+  "status": "ORIGINAL_SOURCE_CUSTODY_CLOSED",
+  "terminal": {
+    "bytes": 2416,
+    "path": "dispatch/sentinel-job.json",
+    "sha256": "45dd8f9389f627fd1b852f57f2fd1f8b001fe64690a0945b485aa8e968c2b4db"
+  },
+  "timingScope": "Source custody observations only; not engine benchmark evidence."
+}

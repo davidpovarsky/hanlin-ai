@@ -1,0 +1,211 @@
+{
+  "archiveGitRevisionAsserted": false,
+  "archiveGlobalPAXCommentObserved": null,
+  "archiveMembersExtracted": 0,
+  "controllerCommit": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+  "controllerSHA256": "c2a01cb0906d3874dbe595ad7d6954d2f23ff7c37ddbf2aaa7fc3f72ab2ae534",
+  "distributionAllowed": false,
+  "elapsedSeconds": 2.34468,
+  "expandedBytesIncludingHeadersAndPadding": 19742720,
+  "finalStorageObservation": {
+    "allocatedBytes": 5087232,
+    "logicalBytes": 4170664
+  },
+  "finishedUTC": "2026-12-09T00:08:38.180850+00:00",
+  "freeDiskBytesBefore": 16224284672,
+  "gzipStreamCRCAndLengthChecked": true,
+  "http": {
+    "entityBytesOnlyNotHTTPFraming": true,
+    "omittedHeaderNames": [
+      "Accept-Ranges",
+      "Connection",
+      "Server",
+      "Upgrade"
+    ],
+    "reason": "OK",
+    "redirectsFollowed": 0,
+    "safeHeaders": [
+      [
+        "Date",
+        "Wed, 09 Dec 2026 00:08:36 GMT"
+      ],
+      [
+        "Last-Modified",
+        "Sun, 15 Nov 2026 02:21:28 GMT"
+      ],
+      [
+        "ETag",
+        "\"14c267b-3a6d9a-6604751961a00\""
+      ],
+      [
+        "Content-Length",
+        "3829146"
+      ],
+      [
+        "Content-Type",
+        "application/x-tar"
+      ]
+    ],
+    "status": 200
+  },
+  "inventoryBytes": 288857,
+  "linksRecordedWithoutFollowing": 0,
+  "logicalMemberCount": 1299,
+  "maximumRequests": 1,
+  "nativeExecutions": 0,
+  "noticeBytes": 41003,
+  "noticeFiles": [
+    {
+      "archivePath": "ncurses-6.6-20261114/Ada95/package/debian/copyright",
+      "bytes": 3141,
+      "retainedPath": "notice-text/0000.txt",
+      "sha256": "84c16ad7e959cf47be61cbe541736a0d99f8c2b6f16cf0e301b75ce7059cbd4c"
+    },
+    {
+      "archivePath": "ncurses-6.6-20261114/package/debian-mingw64/copyright",
+      "bytes": 5272,
+      "retainedPath": "notice-text/0001.txt",
+      "sha256": "06ec2240345d458b57ccac0a9a608f3decb0764f4e4eae63156a3b95ba73c813"
+    },
+    {
+      "archivePath": "ncurses-6.6-20261114/package/debian-mingw/copyright",
+      "bytes": 5272,
+      "retainedPath": "notice-text/0002.txt",
+      "sha256": "06ec2240345d458b57ccac0a9a608f3decb0764f4e4eae63156a3b95ba73c813"
+    },
+    {
+      "archivePath": "ncurses-6.6-20261114/package/debian/copyright",
+      "bytes": 5272,
+      "retainedPath": "notice-text/0003.txt",
+      "sha256": "06ec2240345d458b57ccac0a9a608f3decb0764f4e4eae63156a3b95ba73c813"
+    },
+    {
+      "archivePath": "ncurses-6.6-20261114/README",
+      "bytes": 10336,
+      "retainedPath": "notice-text/0004.txt",
+      "sha256": "fee5a8239fa49140343b5408f891bfc008e3af45e41eeb8e79f397cb52ef42ed"
+    },
+    {
+      "archivePath": "ncurses-6.6-20261114/test/package/debian-mingw64/copyright",
+      "bytes": 3421,
+      "retainedPath": "notice-text/0005.txt",
+      "sha256": "b541099ff7201d84f42a7bce043b186080d3029c4161a4690d27b28ab61dabdb"
+    },
+    {
+      "archivePath": "ncurses-6.6-20261114/test/package/debian-mingw/copyright",
+      "bytes": 3421,
+      "retainedPath": "notice-text/0006.txt",
+      "sha256": "b541099ff7201d84f42a7bce043b186080d3029c4161a4690d27b28ab61dabdb"
+    },
+    {
+      "archivePath": "ncurses-6.6-20261114/test/package/debian/copyright",
+      "bytes": 3421,
+      "retainedPath": "notice-text/0007.txt",
+      "sha256": "b541099ff7201d84f42a7bce043b186080d3029c4161a4690d27b28ab61dabdb"
+    },
+    {
+      "archivePath": "ncurses-6.6-20261114/COPYING",
+      "bytes": 1447,
+      "retainedPath": "notice-text/0008.txt",
+      "sha256": "a85ca5bef8ce71f013bc5f4306c681881b248450f3b63722589891f0b69ea52d"
+    }
+  ],
+  "noticeInventoryComplete": false,
+  "noticeSelectionScope": "LICENSE/COPYING/NOTICE/COPYRIGHT basenames and root README; candidate text, not legal clearance",
+  "opensslVersion": "LibreSSL 2.8.3",
+  "outputCreatedByThisInvocation": true,
+  "packageInstallations": 0,
+  "peakStageStorageObservation": {
+    "allocatedBytes": 24829952,
+    "logicalBytes": 23913384
+  },
+  "physicalTar": {
+    "extensionHeaderCount": 2,
+    "physicalHeaderCountIncludingExtensions": 1301
+  },
+  "planSHA256": "06f55c30935f74738d9131768a1e6c8fd5dfb240a7573f3859f9d59f21e3de8f",
+  "preexistingMemberComparisons": 0,
+  "productAcceptance": false,
+  "pythonVersion": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "qualifiedArchive": {
+    "bytes": 3829146,
+    "filename": "ncurses-6.6-20261114.tgz",
+    "privatePath": "/Users/m1/builds/hanlin-linux-ncurses-source-ff770f81-r1/ncurses-6.6-20261114.tgz",
+    "sha256": "9d093abbd0389149a90c9329a490ee37fc7ff2711ae2271eea6f5aeb51feead0",
+    "sha512": "5bb8693961b049a3287d7b422f2021e6b754356507d024a7efd638b7ff46009551cc0d29bb5dcabb87cdd5521d44be9acdef99a0cd616358d3ce82561fa78cd8"
+  },
+  "receivedBodyIdentity": {
+    "bytes": 3829146,
+    "sha256": "9d093abbd0389149a90c9329a490ee37fc7ff2711ae2271eea6f5aeb51feead0",
+    "sha512": "5bb8693961b049a3287d7b422f2021e6b754356507d024a7efd638b7ff46009551cc0d29bb5dcabb87cdd5521d44be9acdef99a0cd616358d3ce82561fa78cd8"
+  },
+  "recipeArchiveSHA512Verified": true,
+  "referenceAuthentication": {
+    "aportsRevision": "ab3642382454a22a21319ef99ee271d18233b069",
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "e1b6ab22668312d3c41b55155a581e52590a6dece0cef5d823cdabfaf114e022",
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "X11",
+        "name": "libncursesw",
+        "version": "6.6_p20261114-r0"
+      },
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "X11",
+        "name": "libpanelw",
+        "version": "6.6_p20261114-r0"
+      },
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "X11",
+        "name": "ncurses-terminfo-base",
+        "version": "6.6_p20261114-r0"
+      }
+    ],
+    "literalSubstitution": {
+      "archiveVersion": "6.6-20261114",
+      "operation": "Apply the exact retained _pkgver=${pkgver/_p/-} to the one fixed literal, replacing its single _p with -.",
+      "pkgver": "6.6_p20261114",
+      "resultURL": "https://invisible-mirror.net/archives/ncurses/current/ncurses-6.6-20261114.tgz",
+      "shellEvaluated": false,
+      "sourceURLTemplate": "https://invisible-mirror.net/archives/ncurses/current/ncurses-$_pkgver.tgz"
+    },
+    "officialRecipeResponseSHA256": "4222575d121312bee7dce32ba64ae25245d6cb788186d2dbc72eb7f0d66c15f4",
+    "otherDeclaredInputCount": 1,
+    "otherDeclaredInputsNotCollected": [
+      {
+        "declaredSHA512": "201ef1876655101cedabc83a0ce46f75079b08f565ca8de4cf96fd69e41332a2d0597b77fe360dc58b10772586fa39bd52ac9ee670a912fef84840278356065a",
+        "filename": "cleanup-pkgconfig-ldflags.patch"
+      }
+    ],
+    "recipeGitBlobID": "22040a534041560838810d4cc04f37d09e280666",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "6.6-20261114",
+    "staticLocalInputCount": 1,
+    "vendorPatchesApplied": false
+  },
+  "requestCount": 1,
+  "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+  "requestFinishedUTC": "2026-12-09T00:08:38.034961+00:00",
+  "requestStartedUTC": "2026-12-09T00:08:36.056675+00:00",
+  "responseBodyComplete": true,
+  "retries": 0,
+  "schema": 1,
+  "signatureVerified": false,
+  "sourceCustodyQualified": true,
+  "sourceGitRevision": null,
+  "sourceVersion": "6.6-20261114",
+  "startedUTC": "2026-12-09T00:08:35.836186+00:00",
+  "status": "ORIGINAL_NCURSES_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+  "substitutions": 0,
+  "unit": "ORDINARY_NCURSES_ORIGINAL_SOURCE",
+  "url": "https://invisible-mirror.net/archives/ncurses/current/ncurses-6.6-20261114.tgz",
+  "workElapsedSeconds": 2.344458625,
+  "workFinishedUTC": "2026-12-09T00:08:38.180620+00:00"
+}
