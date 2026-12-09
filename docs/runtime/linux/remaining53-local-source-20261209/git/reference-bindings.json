@@ -1,0 +1,51 @@
+{
+  "collectorRechecks": [
+    "APKBUILD",
+    "lexical-declarations.json",
+    "authenticated-source.json"
+  ],
+  "documents": [
+    {
+      "bytes": 9624,
+      "gitBlobID": "4c92b895f1d5facd4cbc4d87328ce56158ca8234",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/13-git-main/APKBUILD",
+      "sha256": "a15eca3af0e6ae396dbff7e3ba96374f1225d889a3e45c91c3742da5fe07fc02"
+    },
+    {
+      "bytes": 7151,
+      "gitBlobID": "db1f5397abc6647ec428a7df6ec57559fc47fd27",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/13-git-main/lexical-declarations.json",
+      "sha256": "0bcb69a9bec9c3538228a91767fe9f5c2b09b989c8d819f84f2408ba553a6fb4"
+    },
+    {
+      "bytes": 1330,
+      "gitBlobID": "8c2c98171e97f5dd37fb24221d996088a3a5b470",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/13-git-main/authenticated-source.json",
+      "sha256": "dda96c877cb2a396ac317b39ab37c935be15af226d0d0c52d87444e59b61f344"
+    },
+    {
+      "bytes": 690,
+      "gitBlobID": "da00e08fd2e5256ac76f51ab6534559a938d28fb",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/13-git-main/request.json",
+      "sha256": "37f04a1b7c710baa72fcef37620d76fe7e4a6b01fd7af34ce314119f8f2bf940"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "preparationAlsoCompared": [
+    "request.json",
+    "original source ledger row identities",
+    "saved nine-delta cumulative custody chain and closed actual31 peer"
+  ],
+  "schema": 1,
+  "scope": "Immutable retained Git text only; no source download, archive payload read or recipe evaluation."
+}

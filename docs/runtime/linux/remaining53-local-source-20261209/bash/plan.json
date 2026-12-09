@@ -1,0 +1,221 @@
+{
+  "G0Approved": false,
+  "ancillaryRequests": 0,
+  "aportsRevision": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+  "archiveParsing": false,
+  "archiveRequests": 0,
+  "cleanupScope": "Original HTTP context and owned evidence closure; unchanged outer manages only its own child on timeout.",
+  "collectorDeltaSHA256": "889f8c3f5c220fd340f75e3b10f98744dae3a10c0bc77cdfc43d618705dbd745",
+  "collectorSHA256": "f33dca96a2f8c06b41bcbded12dd6be5e9d2fdeadf86016826b5afadcba9d062",
+  "completeCorrespondingSource": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "declaredLimitsAreCapsNotPredictedMeasurements": true,
+  "deferredFixedInputsInOtherProfile": [],
+  "dispatch": "Root binds a clean reviewed HEAD/spec/review into the original UNIT6 outer by identity/path strings only; nice19, credential-free allowlist,600s child,570s work plus30s closure.",
+  "distributionAllowed": false,
+  "excludedDeclaredInputs": [
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8",
+      "filename": "bash-5.3-1.tar.gz",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "66d0987f1a8951974c3a707a1980ef391a1f2a2938f0fa46adb77fcdcef6a3ca49e67182b9640ece3e59bb289e5b4a17eb870aa2a525a03e829a7be158d020a6",
+      "filename": "bash53-001",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "05caea1c1f5a3d27f2aa351c24f324f9d544ded89db4183ae2872e0283dde62dd6166ca4e780304398935b4aa3fb4db77ecf57acd0f0e295d279ffe40b772158",
+      "filename": "bash53-002",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "3d4004653cb3f2cba984e67b8e7ae54c19351e176b62bb415f88fdd482ae04be063dacf6303c8343ab6c8bf4f2388026c1742ac603a5cd5c330db22a4b76f4cb",
+      "filename": "bash53-003",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "d3c7c83ae0742f2a4e1bc96e8fdb3f05c8c0a7e631d3473922ac245f83194925ae443e761269fa6a519298b1123ee4008bcbcdaf9180dff0a0df7fbe5e029bbb",
+      "filename": "bash53-004",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "e81b43b084c1e9d59acd174d0792a93053780bdef61e7f4072d90b425d99a3fb7d35ef4c0ab79c4fb24bb6b38a8d9e99aad2fceac6efddf723a2cd123b32f0ea",
+      "filename": "bash53-005",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "f7e303405571635e20c26507c46f9ae0a61ea1328fa0492f2eba2095d398f799e62c1dbf0c07b440c290244f2c54186691ef4aaa2d65f2de101f9888386e2391",
+      "filename": "bash53-006",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "5f9419b34c759b92a29f25d97e5da3f02603b3138afc11523c7bd304139db0cd02ff82a093cf78a338a7f9d88cb50a880fa6a105be83f8ca85ea8ff7d5c5d80b",
+      "filename": "bash53-007",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "094b7dc2abe6fc41c62494c6b69640fbd8c6bd93e7cde0618504bb8589fc51fec2fb1686b2729c37e430d336d93ec174233d78f23c82026aca49a240a00477c1",
+      "filename": "bash53-008",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "07f37cee118e510ae58ea408f9d97b942017e1378532d4e3cd5a4d7405994ddadaba5d3ddb4bbda6b375760967faa51add7f46914ba919a27c14e7036f64f3be",
+      "filename": "bash53-009",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    }
+  ],
+  "expectedDownloadedByteSizes": null,
+  "failureDisposition": "Stop first access/rate/hash/path/size/format/deadline failure; no retry, remaining row or subsequent profile.",
+  "inputCount": 3,
+  "inputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "a9ff38b7a11c7a4935726dddcdde320a0d9616f50bae390f149e23d47bdf07a4c6e09ade2eea2dd9fa8dc449f3d1992a327e19cd57af1b8aad77b39d681c7dff",
+      "filename": "bashrc",
+      "path": "main/bash/bashrc",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbash%2Fbashrc?ref=052899da729dfcd14a202ddd63e5d5cc5e2fb533"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "9d8845491d0fe335bdd8e9a2bd98bda54bfed2ae3c35b2196c6d5a38bdf96c4d97572ba7d6b19ab605ef4e8f001f64cf3312f87dedebb9e37a95ad2c44e33cdb",
+      "filename": "bash-noinfo.patch",
+      "path": "main/bash/bash-noinfo.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbash%2Fbash-noinfo.patch?ref=052899da729dfcd14a202ddd63e5d5cc5e2fb533"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "9b44e2fc4a37fb97bdd75f1563a7b472c3f1260f2da5542f8f063b7647cf751006e70c683c573d0eea4c4bd64863b90997472f5fbc3f9c1ee775cd662b6eab31",
+      "filename": "profile-bashrc.sh",
+      "path": "main/bash/profile-bashrc.sh",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbash%2Fprofile-bashrc.sh?ref=052899da729dfcd14a202ddd63e5d5cc5e2fb533"
+    }
+  ],
+  "legalClearance": false,
+  "limits": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_requests": 3,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "maximumOriginalRequestCeiling": 30,
+  "minimumHostFreeBytes": 134217728,
+  "nativeBuildsOrGuestExecutions": 0,
+  "noLoadIdleOrOtherJobGate": true,
+  "originPackage": "bash",
+  "originalOuterBaseline": {
+    "bytes": 4117,
+    "gitBlobID": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+    "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+  },
+  "originalOuterConcreteBinding": "PENDING_NEW_SOURCE_FREEZE_AND_NEW_ATTRIBUTED_PEER_REVIEW",
+  "originalSourceAndResultFreezesChanged": false,
+  "outerRoot": "/Users/m1/builds/hanlin-linux-bash-local-inputs-dispatch-ff770f81",
+  "outputRoot": "/Users/m1/builds/hanlin-linux-bash-local-inputs-ff770f81-r1",
+  "ownedStorageBytes": 67108864,
+  "owner": "/root/mac2_inventory",
+  "patchApplication": false,
+  "priorActualResultPeer": {
+    "bundleRecopied": false,
+    "disposition": "ALL_31_ORIGINAL_LOCAL_INPUT_RECORDS_CONSISTENT",
+    "manifest": {
+      "bytes": 2361,
+      "path": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-result-review-ff770f81/closed/manifest.json",
+      "sha256": "57141ebe4baa05e31d8246bf4803e217f027d78477ca891143f2a304ecbb7798"
+    },
+    "newProfileApprovalClaimed": false,
+    "report": {
+      "bytes": 17259,
+      "path": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-result-review-ff770f81/closed/baselayout-icu-node-result-review.json",
+      "sha256": "71b484789a314f28b67129b3a8414104d96e991712232e5cfdaa984eb415aa2f"
+    },
+    "reviewedResultCommit": "b8b14d4c57571406a65121ca63f596809ca3d45e",
+    "reviewer": "/root/quality_upstream"
+  },
+  "productAcceptance": false,
+  "profile": "bash",
+  "qualification": "Require API ref/commit/path/base64/content SHA256/Git-blob and exact original recipe SHA512 before each row qualifies.",
+  "recipeReferenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+  "recipeSHA256": "12d7db1e062ad4e13c39f22bb0566d09d2c2bca90ed1368105dbac064c5717e1",
+  "requestsMadeDuringPreparation": 0,
+  "reuseBaseline": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "rootOwnsReplicationAndPublication": true,
+  "schema": 1,
+  "securityBehaviorTests": false,
+  "securityClearance": false,
+  "signatureOperations": 0,
+  "sourceBase": "b8b14d4c57571406a65121ca63f596809ca3d45e",
+  "sourceOrPatchEvaluation": false,
+  "sourceShellEvaluation": false,
+  "specificationSHA256": "7bd3caa7da35c377a783e7f20c6e1754f1bbdda4043fbdfa16d874d25785555a",
+  "state": "FROZEN_SOURCE_PENDING_INDEPENDENT_REVIEW_AND_ROOT_DISPATCH",
+  "stoppedAWKVulnerabilityReproducerExcluded": true,
+  "testsExecuted": 0,
+  "transport": "Original sequential HTTPS GitLab file API at the exact immutable revision; no redirects, proxies, credentials, retries or alternates.",
+  "unresolvedAfterPotentialCustody": [
+    "Target-selected source/build/toolchain obligations and complete notices remain unproven.",
+    "Corresponding-source distribution and legal/product acceptance remain open."
+  ],
+  "vulnerabilityReproduction": false
+}

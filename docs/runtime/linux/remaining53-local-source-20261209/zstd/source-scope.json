@@ -1,0 +1,110 @@
+{
+  "allOriginalChecksumRows": [
+    {
+      "declaredSHA512": "da2c039eae103c6c4d1be89601af5a097b46d1598d4b749fe10903b78c5eb797c820869eaa2ef4f4694e70d5f01a44621cd2a0a12050ef69b3e0e4b7e3fcc309",
+      "filename": "zstd-1.6.0.tar.gz"
+    },
+    {
+      "declaredSHA512": "0dd23197fb6a4b4b64473e5a550e99dd4524117816cb084576c0e799d3dc947697e1966064c49c37e570c74b04691ac8c425610f087370ec0fca4db997dea97b",
+      "filename": "fix-32bit-multithread-tests_patch"
+    }
+  ],
+  "aportsRevision": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+  "archivePayloadOperations": 0,
+  "completeCorrespondingSource": false,
+  "conditionalPkgnameEvaluated": false,
+  "conditionalRecipeScopeEvaluated": false,
+  "countsAreFilenameClassificationsOnly": true,
+  "deferredFixedInputsInOtherProfile": [],
+  "exactPkgnameDeclarations": null,
+  "exactRecipe": {
+    "bytes": 2820,
+    "gitBlobID": "cb44eab538e38ea1c42a46b0487c6dab7dce930d",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/38-zstd-main/APKBUILD",
+    "sha256": "418873670324cb2f912852991888a3b834d2cd3717050d9a861b1ce3ec9e28b4"
+  },
+  "excludedAppendedUpstreamPatches": [],
+  "excludedDeclaredInputs": [
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "da2c039eae103c6c4d1be89601af5a097b46d1598d4b749fe10903b78c5eb797c820869eaa2ef4f4694e70d5f01a44621cd2a0a12050ef69b3e0e4b7e3fcc309",
+      "filename": "zstd-1.6.0.tar.gz",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    }
+  ],
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "BSD-3-Clause OR GPL-2.0-or-later",
+      "name": "zstd-libs",
+      "version": "1.6.0-r1"
+    }
+  ],
+  "limits": [
+    "Literal checksum custody is not target-selected build-input or complete corresponding-source proof.",
+    "No source, shell, patch, control flow, build or security behavior is evaluated or executed.",
+    "Received original text headers/notices stay byte-exact; checksum custody is not redistribution approval."
+  ],
+  "literalSelectionProof": {
+    "excludedRawTokens": [
+      "zstd-$pkgver.tar.gz::https://github.com/facebook/zstd/archive/v$pkgver.tar.gz"
+    ],
+    "initialTokens": [
+      "zstd-$pkgver.tar.gz::https://github.com/facebook/zstd/archive/v$pkgver.tar.gz",
+      "fix-32bit-multithread-tests_patch"
+    ],
+    "runtimeSelection": "Fixed literal names only, guarded by whole raw-declaration equality; no runtime parser or dynamic source selection.",
+    "selectedFixedNames": [
+      "fix-32bit-multithread-tests_patch"
+    ],
+    "selectedTokensInExactOriginalOrder": true
+  },
+  "networkRequests": 0,
+  "noticeInventoryComplete": false,
+  "originPackage": "zstd",
+  "originalChecksumRowCount": 2,
+  "otherSupportFilenameCount": 1,
+  "patchFilenameCount": 0,
+  "profile": "zstd",
+  "rawControlFlowHintsNotEvaluated": [
+    {
+      "line": 39,
+      "raw": "\tcase \"$CARCH\" in"
+    },
+    {
+      "line": 52,
+      "raw": "\tif [ -z \"$BOOTSTRAP\" ]; then"
+    },
+    {
+      "line": 78,
+      "raw": "\tif $pgo; then"
+    }
+  ],
+  "rawInitialSourceDeclaration": "source=\"zstd-$pkgver.tar.gz::https://github.com/facebook/zstd/archive/v$pkgver.tar.gz\n\tfix-32bit-multithread-tests_patch\n\t\"",
+  "schema": 1,
+  "selectedLiteralLocalInputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "0dd23197fb6a4b4b64473e5a550e99dd4524117816cb084576c0e799d3dc947697e1966064c49c37e570c74b04691ac8c425610f087370ec0fca4db997dea97b",
+      "filename": "fix-32bit-multithread-tests_patch",
+      "path": "main/zstd/fix-32bit-multithread-tests_patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fzstd%2Ffix-32bit-multithread-tests_patch?ref=feb6f46f38c5a25cb9b9cebb594733e9edea6be1"
+    }
+  ],
+  "selectedLocalInputCount": 1,
+  "sourceDeclarationLines": {
+    "end": 25,
+    "start": 23
+  },
+  "sourceExecuted": false,
+  "sourceOrPatchBehaviorAnalyzed": false,
+  "status": "PREPARED_NOT_REQUESTED",
+  "stoppedAWKVulnerabilityReproducerExcluded": true,
+  "testsExecuted": 0
+}

@@ -1,0 +1,194 @@
+--- 8d0ae363524dfd3f16233b7bad224a4143b963a6:docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py
++++ docs/runtime/linux/remaining53-local-source-20261209/gcc-02/collect_support.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""One bounded exact-recipe musl local-input custody operation; never applies or executes source inputs."""
++"""One bounded exact-recipe gcc local-input custody operation; never applies or executes source inputs."""
+ import argparse
+ import base64
+ import datetime
+@@ -19,17 +19,17 @@
+ import urllib.request
+ 
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+-LEXICAL_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/lexical-declarations.json'
+-LEXICAL_SHA = 'd75b09a758aa874289447684a65376b0ebca8a0da4e3649b27266168d68e9298'
+-AUTHENTICATION_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/authenticated-source.json'
+-AUTHENTICATION_SHA = 'fe84e2687d7b94031c56dcb6efb9c48d49f411217935d9f36492ff6f26c0ed7a'
+-RECIPE_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/APKBUILD'
+-RECIPE_SHA = '51df115a8622098ea4123f83bed5738ca62254e149acedb8f1a1095599ccdc06'
+-RECIPE_BLOB = '797dcb613e7adfcb0536edf7c5f84585f8bf0d81'
+-APORTS_COMMIT = '68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac'
+-PREFIX = 'docs/runtime/linux/musl-local-inputs-unit6-20261208'
++LEXICAL_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/12-gcc-main/lexical-declarations.json'
++LEXICAL_SHA = 'a98a865fd85197122c29052d0ded8dca4aeadf6eebcbf7d6a1d6bd4fcf2390e1'
++AUTHENTICATION_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/12-gcc-main/authenticated-source.json'
++AUTHENTICATION_SHA = 'f284858c4d54987793f45cf7d07e1b7a810ff2f9777a8bd6e8354c4ab7cd36fe'
++RECIPE_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/12-gcc-main/APKBUILD'
++RECIPE_SHA = '1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680'
++RECIPE_BLOB = '8e27e6558695d60f8cdcf69076be611f94f50e93'
++APORTS_COMMIT = '21530a8b7b00b34c648a6b3744d461f32203a885'
++PREFIX = 'docs/runtime/linux/remaining53-local-source-20261209/gcc-02'
+ REPOSITORY = Path('/Users/m1/builds/hanlin-linux-ci-controls-ff770f81')
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1')
++OUTPUT = Path('/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-ff770f81-r1')
+ ORIGIN = 'https://gitlab.alpinelinux.org'
+ API_PREFIX = '/api/v4/projects/alpine%2Faports/repository/files/'
+ MAX_RESPONSE = 2 * 1024**2
+@@ -39,23 +39,24 @@
+ CAMPAIGN_SECONDS = 600
+ WORK_SECONDS = 570
+ REQUEST_SECONDS = 20
+-MAX_REQUESTS = 14
++MAX_REQUESTS = 15
+ WRITER = None
+ ALLOWED_FILES = frozenset((
+-    'handle-aux-at_base.patch',
+-    '0001-add-stub-for-pthread_mutexattr_setprioceiling.patch',
+-    '0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch',
+-    'fix-loongarch64-zero-len-extcontext.patch',
+-    'CVE-2026-6042.patch',
+-    'CVE-2026-40200.patch',
+-    'fstatat-null.patch',
+-    'adjust-paths.patch',
+-    'CVE-2026-107891.patch',
+-    'ldconfig',
+-    '__stack_chk_fail_local.c',
+-    'getconf.c',
+-    'getent.c',
+-    'iconv.c',
++    '0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch',
++    '0032-gdc-unconditionally-link-libgphobos-against-libucont.patch',
++    '0033-druntime-link-against-libucontext-on-all-platforms.patch',
++    '0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch',
++    '0035-libphobos-do-not-use-LFS64-symbols.patch',
++    '0036-libgo-fix-lfs64-use.patch',
++    '0037-loongarch-disable-multilib-support.patch',
++    '0038-static-PIE-ensure-static-reaches-the-linker.patch',
++    '0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch',
++    '0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch',
++    '0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch',
++    '0042-libsanitizer-struct_sock_fprog_sz.patch',
++    '0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch',
++    '0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch',
++    '0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch',
+ ))
+ SAFE_HEADER_NAMES = {
+     'date', 'content-type', 'content-length', 'content-encoding', 'etag', 'last-modified',
+@@ -166,7 +167,7 @@
+     raw = (directory / 'specification.json').read_bytes()
+     require(sha(raw) == args.expected_spec_sha256, 'Specification digest mismatch')
+     spec = unique_json(raw)
+-    require(spec['purpose'] == 'exact-musl-local-input-custody-unit6' and spec['schema'] == 1, 'Wrong unit')
++    require(spec['purpose'] == 'exact-gcc-02-local-input-custody-profile' and spec['schema'] == 1, 'Wrong unit')
+     require(spec['collector_sha256'] == sha(Path(__file__).read_bytes()), 'Collector digest mismatch')
+     lexical = unique_json(immutable_blob(LEXICAL_PATH, LEXICAL_SHA, 256 * 1024))
+     recipe = immutable_blob(RECIPE_PATH, RECIPE_SHA, 256 * 1024)
+@@ -174,56 +175,63 @@
+     require(hashlib.sha1(b'blob ' + str(len(recipe)).encode() + b'\0' + recipe).hexdigest() == RECIPE_BLOB,
+             'Retained recipe Git blob mismatch')
+     require(authentication['ref'] == authentication['commit_id'] == APORTS_COMMIT
+-            and authentication['file_path'] == 'main/musl/APKBUILD'
++            and authentication['file_path'] == 'main/gcc/APKBUILD'
+             and authentication['file_name'] == 'APKBUILD'
+             and authentication['content_sha256'] == authentication['decodedSHA256'] == RECIPE_SHA
+             and authentication['blob_id'] == authentication['computedGitBlob'] == RECIPE_BLOB
+             and authentication['size'] == authentication['decodedBytes'] == len(recipe),
+             'Original retained official recipe identity mismatch')
+     declarations = lexical['declarations']
+-    for name, expected in (('pkgname', 'musl'), ('pkgver', '1.2.6'), ('pkgrel', '7')):
++    pkgname_declarations = [d for d in declarations if d['name'] == 'pkgname']
++    require(pkgname_declarations == [{'endLine': 3, 'interpretation': 'LITERAL_ONLY_NO_SHELL_EVALUATION', 'literalValueIfUnambiguous': 'gcc', 'name': 'pkgname', 'rawAssignmentOrFirstLine': 'pkgname=gcc', 'scopeAnalysis': 'NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment', 'simpleLexicalCaptureComplete': True, 'startLine': 3}, {'endLine': 13, 'interpretation': 'COMPUTED_OR_UNRESOLVED_NOT_EVALUATED', 'literalValueIfUnambiguous': None, 'name': 'pkgname', 'rawAssignmentOrFirstLine': 'pkgname="$pkgname$_target"', 'scopeAnalysis': 'NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment', 'simpleLexicalCaptureComplete': True, 'startLine': 13}],
++            'Both exact original GCC pkgname declarations; no conditional evaluation or ignored declaration')
++    require(all(d['rawAssignmentOrFirstLine'] in recipe.decode('utf-8') for d in pkgname_declarations),
++            'Both declared GCC pkgname statements must be present in the retained original recipe')
++    for name, expected in (('pkgver', '15.2.0'), ('pkgrel', '9')):
+         values = [d['literalValueIfUnambiguous'] for d in declarations if d['name'] == name]
+         require(values == [expected], 'Exact retained literal package identity')
+     source = [d for d in declarations if d['name'] == 'source']
+     require(len(source) == 1 and source[0]['simpleLexicalCaptureComplete'], 'One complete retained source declaration')
+     raw_source = source[0]['rawAssignmentOrFirstLine']
+     require(raw_source in recipe.decode('utf-8'), 'Retained source declaration differs from raw recipe')
+-    lines = raw_source.splitlines()
+-    require(lines[0] == 'source="https://musl.libc.org/releases/musl-$pkgver.tar.gz'
+-            and lines[-1].strip() == '"', 'Original literal declaration boundaries')
+-    source_names = [line.strip() for line in lines[1:-1] if line.strip()]
++    require(raw_source == 'source="https://gcc.gnu.org/pub/gcc/releases/gcc-$_pkgbase/gcc-$_pkgbase.tar.xz\n\t0001-posix_memalign.patch\n\t0002-gcc-poison-system-directories.patch\n\t0003-specs-turn-on-Wl-z-now-by-default.patch\n\t0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch\n\t0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch\n\t0006-Enable-Wformat-and-Wformat-security-by-default.patch\n\t0007-Enable-Wtrampolines-by-default.patch\n\t0008-gcc-disable-SSP-on-ffreestanding-nostdlib-and-nodefa.patch\n\t0009-gcc-params-set-default-ssp-buffer-size-to-4.patch\n\t0010-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch\n\t0011-Don-t-declare-asprintf-if-defined-as-a-macro.patch\n\t0012-libiberty-copy-PIC-objects-during-build-process.patch\n\t0013-libgcc_s.patch\n\t0014-nopie.patch\n\t0015-ada-fix-shared-linking.patch\n\t0016-build-fix-CXXFLAGS_FOR_BUILD-passing.patch\n\t0017-add-fortify-headers-paths.patch\n\t0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch\n\t0019-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch\n\t0020-aarch64-disable-multilib-support.patch\n\t0021-s390x-disable-multilib-support.patch\n\t0022-ppc64-le-disable-multilib-support.patch\n\t0023-x86_64-disable-multilib-support.patch\n\t0024-riscv-disable-multilib-support.patch\n\t0025-always-build-libgcc_eh.a.patch\n\t0026-ada-libgnarl-remove-use-of-glibc-specific-pthread_rw.patch\n\t0027-ada-libgnarl-use-posix_openpt-instead-of-glibc-speci.patch\n\t0028-ada-libgnarl-adaint-fix-sched.h-inclusion-for-musl.patch\n\t0029-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch\n\t0030-configure-fix-detection-of-atomic-builtins-in-libato.patch\n\t0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch\n\t0032-gdc-unconditionally-link-libgphobos-against-libucont.patch\n\t0033-druntime-link-against-libucontext-on-all-platforms.patch\n\t0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch\n\t0035-libphobos-do-not-use-LFS64-symbols.patch\n\t0036-libgo-fix-lfs64-use.patch\n\t0037-loongarch-disable-multilib-support.patch\n\t0038-static-PIE-ensure-static-reaches-the-linker.patch\n\t0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch\n\t0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch\n\t0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch\n\t0042-libsanitizer-struct_sock_fprog_sz.patch\n\t0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch\n\n\t0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch\n\t0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch\n\t"',
++            'Exact complete initial declaration including excluded tokens; no evaluation')
++    source_names = ['0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch', '0032-gdc-unconditionally-link-libgphobos-against-libucont.patch', '0033-druntime-link-against-libucontext-on-all-platforms.patch', '0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch', '0035-libphobos-do-not-use-LFS64-symbols.patch', '0036-libgo-fix-lfs64-use.patch', '0037-loongarch-disable-multilib-support.patch', '0038-static-PIE-ensure-static-reaches-the-linker.patch', '0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch', '0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch', '0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch', '0042-libsanitizer-struct_sock_fprog_sz.patch', '0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch', '0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch', '0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch']
+     require(len(source_names) == MAX_REQUESTS and set(source_names) == ALLOWED_FILES,
+-            'Exact14 declared local names; no source URL or shell evaluation')
++            'Exact 15 declared initial local names; no source URL or shell evaluation')
+     pairs = re.findall(r'(?m)^([0-9a-f]{128})  ([^\s]+)\s*$', recipe.decode('utf-8'))
+     checksums = {}
+     for value, filename in pairs:
+         require(filename not in checksums, 'Duplicate recipe checksum filename')
+         checksums[filename] = value
+-    require(len(checksums) == 15 and set(checksums) == ALLOWED_FILES | {'musl-1.2.6.tar.gz'},
+-            'Exact original15 checksum rows; archive is excluded from this unit')
++    require(len(checksums) == 46 and set(checksums) == ALLOWED_FILES | {'gcc-15.2.0.tar.xz', '0001-posix_memalign.patch', '0002-gcc-poison-system-directories.patch', '0003-specs-turn-on-Wl-z-now-by-default.patch', '0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch', '0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch', '0006-Enable-Wformat-and-Wformat-security-by-default.patch', '0007-Enable-Wtrampolines-by-default.patch', '0008-gcc-disable-SSP-on-ffreestanding-nostdlib-and-nodefa.patch', '0009-gcc-params-set-default-ssp-buffer-size-to-4.patch', '0010-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch', '0011-Don-t-declare-asprintf-if-defined-as-a-macro.patch', '0012-libiberty-copy-PIC-objects-during-build-process.patch', '0013-libgcc_s.patch', '0014-nopie.patch', '0015-ada-fix-shared-linking.patch', '0016-build-fix-CXXFLAGS_FOR_BUILD-passing.patch', '0017-add-fortify-headers-paths.patch', '0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch', '0019-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch', '0020-aarch64-disable-multilib-support.patch', '0021-s390x-disable-multilib-support.patch', '0022-ppc64-le-disable-multilib-support.patch', '0023-x86_64-disable-multilib-support.patch', '0024-riscv-disable-multilib-support.patch', '0025-always-build-libgcc_eh.a.patch', '0026-ada-libgnarl-remove-use-of-glibc-specific-pthread_rw.patch', '0027-ada-libgnarl-use-posix_openpt-instead-of-glibc-speci.patch', '0028-ada-libgnarl-adaint-fix-sched.h-inclusion-for-musl.patch', '0029-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch', '0030-configure-fix-detection-of-atomic-builtins-in-libato.patch'},
++            'Exact original 46 checksum rows; fixed excluded declarations cannot be requested')
+     checksum_declarations = [d for d in declarations if d['name'] == 'sha512sums']
+     require(len(checksum_declarations) == 1
+             and checksum_declarations[0]['interpretation'] == 'LITERAL_ONLY_NO_SHELL_EVALUATION'
+             and re.findall(r'(?m)^([0-9a-f]{128})  ([^\s]+)\s*$',
+                            checksum_declarations[0]['literalValueIfUnambiguous']) == pairs,
+             'Original lexical checksum ledger differs from raw recipe')
+-    expected_inputs = [{'filename': name, 'path': 'main/musl/' + name,
+-                        'url': url_for('main/musl/' + name, APORTS_COMMIT),
++    expected_inputs = [{'filename': name, 'path': 'main/gcc/' + name,
++                        'url': url_for('main/gcc/' + name, APORTS_COMMIT),
+                         'expectedSHA512FromExactRecipe': checksums[name],
+                         'expectedBytes': None, 'expectedSHA256': None, 'status': 'NOT_REQUESTED'}
+                        for name in source_names]
+-    require(spec['inputs'] == expected_inputs, 'Exact frozen14-input scope, recipe order and original SHA512')
++    excluded_inputs = frozenset(('0001-posix_memalign.patch', '0002-gcc-poison-system-directories.patch', '0003-specs-turn-on-Wl-z-now-by-default.patch', '0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch', '0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch', '0006-Enable-Wformat-and-Wformat-security-by-default.patch', '0007-Enable-Wtrampolines-by-default.patch', '0008-gcc-disable-SSP-on-ffreestanding-nostdlib-and-nodefa.patch', '0009-gcc-params-set-default-ssp-buffer-size-to-4.patch', '0010-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch', '0011-Don-t-declare-asprintf-if-defined-as-a-macro.patch', '0012-libiberty-copy-PIC-objects-during-build-process.patch', '0013-libgcc_s.patch', '0014-nopie.patch', '0015-ada-fix-shared-linking.patch', '0016-build-fix-CXXFLAGS_FOR_BUILD-passing.patch', '0017-add-fortify-headers-paths.patch', '0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch', '0019-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch', '0020-aarch64-disable-multilib-support.patch', '0021-s390x-disable-multilib-support.patch', '0022-ppc64-le-disable-multilib-support.patch', '0023-x86_64-disable-multilib-support.patch', '0024-riscv-disable-multilib-support.patch', '0025-always-build-libgcc_eh.a.patch', '0026-ada-libgnarl-remove-use-of-glibc-specific-pthread_rw.patch', '0027-ada-libgnarl-use-posix_openpt-instead-of-glibc-speci.patch', '0028-ada-libgnarl-adaint-fix-sched.h-inclusion-for-musl.patch', '0029-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch', '0030-configure-fix-detection-of-atomic-builtins-in-libato.patch', 'gcc-15.2.0.tar.xz', 'https://gcc.gnu.org/pub/gcc/releases/gcc-$_pkgbase/gcc-$_pkgbase.tar.xz'))
++    require(all(row['filename'] not in excluded_inputs for row in spec['inputs']),
++            'Excluded remote/archive/variable tokens or checksum names cannot be requested')
++    require(spec['inputs'] == expected_inputs, 'Exact frozen 15-input scope, original literal order and SHA512')
+     seen = set()
+     for row in spec['inputs']:
+         filename = row['filename']
+         require(filename in ALLOWED_FILES and filename not in seen, 'Unsupported/duplicate support filename')
+         seen.add(filename)
+-        require(row['path'] == 'main/musl/' + filename and row['url'] == url_for(row['path'], APORTS_COMMIT),
++        require(row['path'] == 'main/gcc/' + filename and row['url'] == url_for(row['path'], APORTS_COMMIT),
+                 'Only exact official support-file API paths are allowed')
+         require(row['expectedSHA512FromExactRecipe'] == checksums.get(filename), 'Exact recipe SHA512 mismatch')
+         require(row['expectedBytes'] is None and row['expectedSHA256'] is None, 'Do not invent uncaptured file hashes')
+     require(seen == ALLOWED_FILES, 'Full frozen support set required')
+-    limits = {'maximum_requests': 14, 'maximum_response_bytes': MAX_RESPONSE,
++    limits = {'maximum_requests': 15, 'maximum_response_bytes': MAX_RESPONSE,
+               'maximum_decoded_bytes': MAX_DECODED, 'maximum_aggregate_response_bytes': MAX_AGGREGATE,
+               'maximum_aggregate_decoded_bytes': MAX_DECODED_AGGREGATE, 'request_seconds': REQUEST_SECONDS,
+               'campaign_seconds': CAMPAIGN_SECONDS, 'work_seconds': WORK_SECONDS, 'closeout_reserve_seconds': 30,
+@@ -437,7 +445,7 @@
+         for candidate in spec['inputs']:
+             require(time.monotonic() < deadline, 'Campaign work deadline reached before next request')
+             count += 1
+-            row = {'origin': 'musl', 'filename': candidate['filename'],
++            row = {'origin': 'gcc', 'filename': candidate['filename'],
+                    'expectedPath': candidate['path'], 'expectedAportsCommit': APORTS_COMMIT,
+                    'expectedRecipeSHA512': candidate['expectedSHA512FromExactRecipe'],
+                    'requestNumber': count, 'status': 'REQUEST_STARTED',
+@@ -455,9 +463,9 @@
+                               'requestsCompleted': count, 'aggregateResponseBytes': aggregate[0],
+                               'aggregateDecodedBytes': decoded_aggregate[0]}), flush=True)
+         require(count == MAX_REQUESTS and all(r['status'] == 'AUTHENTICATED_EXACT_RECIPE_SUPPORT_CONTENT' for r in rows),
+-                'Exact14-file completion required')
++                'Exact 15-file completion required')
+         require(time.monotonic() < deadline, 'Campaign deadline reached before acceptance')
+-        status = 'ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED'
++        status = 'ALL_15_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED'
+     except BaseException as error:
+         status = 'FAILED_STOPPED_NO_RETRY'
+         failure = {'type': type(error).__name__, 'message': str(error)}
+@@ -495,7 +503,7 @@
+                           'aggregateDecodedBytes': decoded_aggregate[0], 'failure': failure,
+                           'summarySHA256': sha((out / 'summary.json').read_bytes())}, sort_keys=True), flush=True)
+         signal.setitimer(signal.ITIMER_REAL, 0)
+-    return 0 if status == 'ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED' else 1
++    return 0 if status == 'ALL_15_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED' else 1
+ 
+ 
+ def main():

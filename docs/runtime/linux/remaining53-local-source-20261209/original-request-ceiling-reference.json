@@ -1,0 +1,29 @@
+{
+  "MAX_REQUESTS": 30,
+  "authorizedDeterministicAlternative": [
+    30,
+    15
+  ],
+  "countsByProfile": {
+    "ada": 1,
+    "bash": 3,
+    "gcc-01": 30,
+    "gcc-02": 15,
+    "git": 2,
+    "openssl": 1,
+    "zstd": 1
+  },
+  "limitsChangedToAccommodate45": false,
+  "noAncillaryHTTPRequestCodeIntroduced": true,
+  "originalRequestOnceGuardUnchanged": "require(number <= MAX_REQUESTS, 'Request count cap')",
+  "reference": {
+    "bytes": 27626,
+    "gitBlobID": "3066b01e423bd9a589ef5e109d3f23ff5f62b731",
+    "gitCommit": "0c3a0c42bc825216b8e31d8e82030d9dcd9fb2d7",
+    "path": "docs/runtime/linux/busybox-support-unit2-20261208/collect_support.py",
+    "sha256": "3b852f8217528f157f383b3537ca27d2a6a78f9690a264026fe396d81e4204d4"
+  },
+  "requestsMade": 0,
+  "schema": 1,
+  "singleGCC45ProfileRejected": true
+}
