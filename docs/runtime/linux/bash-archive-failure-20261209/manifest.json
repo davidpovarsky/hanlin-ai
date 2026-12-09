@@ -1,0 +1,80 @@
+{
+  "files": [
+    {
+      "bytes": 2333,
+      "path": "README.md",
+      "sha256": "985689c36cfe2ec581e9ce9a0e8620143b9dc7a9a8e788e45fa7c95e235c4892"
+    },
+    {
+      "bytes": 7663,
+      "path": "canonical-source-references.json",
+      "sha256": "e189e69bd7e797bfd594a4513b7ebc0cc142dceed25c3e172f634eae7f27c2c7"
+    },
+    {
+      "bytes": 1807,
+      "path": "capture/capture-manifest-projection.json",
+      "sha256": "b1cac74f5ea9958b319bb3a97f5abf8231ee6a668151b29054dbf99333809e54"
+    },
+    {
+      "bytes": 820,
+      "path": "capture/http-failure-projection.json",
+      "sha256": "478904c7e83017fba71616a93dc0a48090c4c11837352f9f99688ea85e6453de"
+    },
+    {
+      "bytes": 6776,
+      "path": "capture/receipt-projection.json",
+      "sha256": "b500f806f3082566fcd2d47a3364112c91d8044ae68c8c62415b967d21901b8d"
+    },
+    {
+      "bytes": 2564,
+      "path": "closure.json",
+      "sha256": "5618d93592de9fa355e048f34016615a83de8509305c1a2f6eefd8e6c97c0c64"
+    },
+    {
+      "bytes": 2389,
+      "path": "dispatch/authorization-projection.json",
+      "sha256": "ed36d460ed97389929bff0eff56627c2fc455211015f07971f509154461ea40a"
+    },
+    {
+      "bytes": 2158,
+      "path": "dispatch/cleanup-projection.json",
+      "sha256": "4790b8c8ce4325f90036c7254eb647b46d9ffada3ccb90b9dbaa8a63a1a26b3e"
+    },
+    {
+      "bytes": 1359,
+      "path": "dispatch/outer-projection.json",
+      "sha256": "75603aa32768fc555927f9caafa1f2bd7f00f2c3d581ac55d86879a5954516f7"
+    },
+    {
+      "bytes": 490,
+      "path": "dispatch/terminal-projection.json",
+      "sha256": "e31558c466a37e7efe8502d79bc79c378c3f5eceb3ebe47454ec5863925c7765"
+    },
+    {
+      "bytes": 4515,
+      "path": "ledger-delta.json",
+      "sha256": "ad376a8eb03ca2081e56c9b62e8b4565ac09f45fdf8b9b9cb5ecd34809bff994"
+    },
+    {
+      "bytes": 2420,
+      "path": "privacy-and-history.json",
+      "sha256": "71f6521475e0ffe202576bdf633060e45d9a2ef4360be0f7c77832c58206b089"
+    },
+    {
+      "bytes": 3237,
+      "path": "private-record-identities.json",
+      "sha256": "c1a4310e8979de909a4a757c12320eaef5dfafbed0786fd7de4b7e6084f1ad7c"
+    },
+    {
+      "bytes": 51308,
+      "path": "projection-correspondence.json",
+      "sha256": "fcf2a019a4d5db76b997aca561535d6aaf1a6f9141f9742d05b42f68e643b962"
+    }
+  ],
+  "newCustodyRows": 0,
+  "parentCommit": "97179508b6b738192e9e50b841e42739da28cfc1",
+  "payloadBytes": 89839,
+  "payloadFiles": 14,
+  "schema": 1,
+  "scope": "Safe saved first header-length failure projections; raw operational records private."
+}

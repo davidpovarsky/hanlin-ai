@@ -1,0 +1,68 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualOperation": {
+    "archiveParsed": false,
+    "archiveReceived": false,
+    "bodyArtifactCreated": false,
+    "bodyReadStarted": false,
+    "collectorDurationSeconds": 0.612791208,
+    "declaredHTTPContentLength": 11355854,
+    "declaredLengthIsNotReceivedBytes": true,
+    "failure": {
+      "message": "HTTP archive length outside cap",
+      "type": "Refusal"
+    },
+    "finishedUTC": "2026-12-09T09:08:32.247067+00:00",
+    "httpStatus": 200,
+    "originalCompressedCapBytes": 8388608,
+    "outerDurationSeconds": 0.84550425,
+    "outerExitCode": 1,
+    "recipeArchiveSHA512Verified": false,
+    "redirectsFollowed": 0,
+    "requestCount": 1,
+    "retainedArchiveBodyBytes": 0,
+    "retries": 0,
+    "startedUTC": "2026-12-09T09:08:31.280472+00:00",
+    "status": "FAILED",
+    "terminalDurationSeconds": 0.97,
+    "terminalExitCode": 1,
+    "zeroLengthBodyIdentityAsserted": false
+  },
+  "authorPerformedOriginalOperation": false,
+  "custody": {
+    "acceptedAfter": 235,
+    "acceptedBefore": 235,
+    "acceptedRowsAdded": 0,
+    "alreadyAcceptedOtherRowsNotRecounted": 12,
+    "archiveAccepted": false,
+    "unresolvedAfter": 31
+  },
+  "distributionAllowed": false,
+  "executedSourceCommit": "bb9a25389cda9de1ee6167d97613473215cbdf7a",
+  "firstOutcomePreserved": true,
+  "original8MiBSourceAndLimitsUnchanged": true,
+  "productAcceptance": false,
+  "resultParentCommit": "97179508b6b738192e9e50b841e42739da28cfc1",
+  "reviewStatus": "PENDING_INDEPENDENT_RESULT_REVIEW",
+  "rootOwnsIntakeAndPublication": true,
+  "savedCapture": {
+    "bodyOrArtifactPathProbedOrRead": false,
+    "bytes": 22100,
+    "files": 4,
+    "planAndReferenceBytesRetainedCanonically": true,
+    "publicExactArchiveNoticeCopies": 0,
+    "textFilesIndependentlyHashVerifiedByAuthor": 4
+  },
+  "schema": 1,
+  "scope": "Closed saved records only. One original HTTP200 was refused from declared Content-Length before body read or body artifact creation. No archive or checksum acceptance.",
+  "separateFutureSuccessorNotIncluded": true,
+  "sourceBinding": {
+    "collectorSHA256": "6c32986532225ed5c0ecb34f2116dae2270280d6795792bbff55f48e05effe7e",
+    "outerSourceSHA256": "eb1b8f92d69b526ad7b8bd05b691dceaed375a1c08381eb28a2cdf92cc5dadc9",
+    "planSHA256": "4a925dc6e928015a82cd1c0212aeeec18b180db353552a2cce28d5e9ec5a213f",
+    "sourcePeerSHA256": "a3d67065c4ae713edea6965786d2fec7ff88eddde3fd4d7d2fb5f6fbd0546efd"
+  },
+  "status": "FIRST_HEADER_LENGTH_FAILURE_RETAINED_NO_BODY_OR_ARCHIVE_ACCEPTANCE"
+}
