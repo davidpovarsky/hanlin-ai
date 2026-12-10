@@ -61,9 +61,18 @@ extension HanlinAppleCapabilityCatalog {
             if operation.matchesAudio || operation == .catalogInfo { required.append("catalog") }
             if operation == .createCatalog { required.append("references") }
             if operation == .sliceSignature { required += ["startSeconds", "durationSeconds"] }
+            var request = object(selected, required: required)
+            if operation.matchesAudio || operation == .catalogInfo {
+                request["if"] = [
+                    "properties": ["catalog": ["const": "custom"]],
+                    "required": ["catalog"]
+                ]
+                request["then"] = ["required": ["customCatalogBase64"]]
+                request["else"] = ["not": ["required": ["customCatalogBase64"]]]
+            }
             let title = titles[operation]!
             var entry = descriptor(operationID: "shazam." + operation.rawValue, family: "shazam", framework: "ShazamKit",
-                english: title.0, hebrew: title.1, request: object(selected, required: required), response: response,
+                english: title.0, hebrew: title.1, request: request, response: response,
                 swiftSymbol: "HanlinAppleShazamService.execute(_: HanlinShazamRequest, input: HanlinAppleResourceInput?) async throws -> HanlinShazamResult",
                 sourceFile: "HanlinAppleShazamService.swift", sideEffect: "read",
                 limitations: [
