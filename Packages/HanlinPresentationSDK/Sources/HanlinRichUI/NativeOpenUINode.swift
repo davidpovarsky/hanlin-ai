@@ -593,7 +593,10 @@ struct NativeOpenUINode: View {
                         guard source.isReady, let renderer = source.renderer, runtime.isReady,
                               runtime.rendererGeneration == renderer else { return }
                     } else {
-                        guard configuration.bundledPreviewImage?(item.object?["src"]?.string ?? "") != nil else { return }
+                        let imageID = item.object?["src"]?.string ?? ""
+                        let local = configuration.mediaPolicy == .bundledOnly
+                            ? configuration.bundledImages[imageID] : configuration.bundledPreviewImage?(imageID)
+                        guard local != nil else { return }
                     }
                     let entries = array("images").enumerated().map { offset, row in
                         HanlinPhotoInspectionEntry(id: String(offset),
@@ -855,7 +858,7 @@ struct NativeOpenUINode: View {
         return Text(value.displayText)
     }
     private func markdown(_ source: String) -> Text {
-        guard configuration.policy == .localPreview else { return Text(.init(source)) }
+        guard configuration.policy == .localPreview || configuration.mediaPolicy == .bundledOnly else { return Text(.init(source)) }
         return Text(Self.previewMarkdown(source))
     }
 
@@ -976,8 +979,10 @@ struct NativeOpenUINode: View {
     @ViewBuilder private func image(url: String, alt: String,
                                    previewIdentifier: String? = nil,
                                    openPreview: (@MainActor (Image) -> Void)? = nil) -> some View {
-        if configuration.policy == .localPreview {
-            if let local = configuration.bundledPreviewImage?(url) {
+        if configuration.mediaPolicy == .bundledOnly || configuration.policy == .localPreview {
+            let local = configuration.mediaPolicy == .bundledOnly
+                ? configuration.bundledImages[url] : configuration.bundledPreviewImage?(url)
+            if let local {
                 photoThumbnail(local, alt: alt, previewIdentifier: previewIdentifier, openPreview: openPreview)
             } else {
                 Text(alt).foregroundStyle(.secondary).accessibilityLabel(alt)
