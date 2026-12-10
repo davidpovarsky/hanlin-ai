@@ -1,0 +1,219 @@
+{
+  "acceptance": {
+    "archiveGitRevisionAsserted": false,
+    "distributionAllowed": false,
+    "productAcceptance": false,
+    "signatureVerified": false,
+    "sourceCustodyQualified": false,
+    "sourceGitRevision": null
+  },
+  "closureLimits": {
+    "continuousAbsenceOrExclusiveLeaseEstablished": false,
+    "hostWideAbsenceEstablished": false,
+    "knownOwnedScopeOnly": true,
+    "noSignalsDeliveredAccordingToRootCloseout": true,
+    "normalOuterReapAndEmptyActionListPreserved": true
+  },
+  "custodyAndExecutionLimits": {
+    "acceptedRowAdded": false,
+    "automaticRetryOrRedirectAuthorization": false,
+    "canonicalCountsReconstructed": false,
+    "legalNoticeCompletenessOrProductAcceptance": false,
+    "newCustodyRows": 0,
+    "newTargetRunNetworkArchiveOrProbePerformed": false,
+    "rootOwnsIndependentPeerIntakeAndAnyFutureActual": true,
+    "separateLibpslOutcomeUnchanged": true
+  },
+  "inputIdentities": [
+    {
+      "bytes": 4398,
+      "label": "receipt",
+      "sha256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7"
+    },
+    {
+      "bytes": 1977,
+      "label": "outer",
+      "sha256": "e52c37dd2e71c78ae68b4cf7cffe77b4015c2cecf96e746f80ccfa1e545525bf"
+    },
+    {
+      "bytes": 3976,
+      "label": "stdout",
+      "sha256": "05629465f82761af8bfe2051016cd49239b9eccff8c47270f5d31c2a5b5e8ea8"
+    },
+    {
+      "bytes": 0,
+      "label": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2445,
+      "label": "provider",
+      "sha256": "336473207fdecef6e204ff708b7de32b94537d414646066582e72256fe902f9d"
+    },
+    {
+      "bytes": 2152,
+      "label": "closeout",
+      "sha256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c"
+    }
+  ],
+  "originalResult": {
+    "elapsedSeconds": 0.512217505951412,
+    "failure": {
+      "message": "HTTP status refused without retry: 302",
+      "type": "Refusal"
+    },
+    "finishedUTC": "2026-12-10T03:40:07.862041+00:00",
+    "requestStartedUTC": "2026-12-10T03:40:07.603496+00:00",
+    "startedUTC": "2026-12-10T03:40:07.349884+00:00",
+    "status": "FAILED",
+    "workElapsedSeconds": 0.5116723550017923,
+    "workFinishedUTC": "2026-12-10T03:40:07.861505+00:00"
+  },
+  "outer": {
+    "actions": [],
+    "elapsedSeconds": 0.7181880390271544,
+    "exitCode": 1,
+    "finishedUTC": "2026-12-10T03:40:07.913632+00:00",
+    "killGraceSeconds": 5,
+    "outerProcessDeadlineSeconds": 600,
+    "ownedLeaderExited": true,
+    "planUnchangedAfter": true,
+    "retryCount": 0,
+    "sourceUnchangedAfter": true,
+    "startedUTC": "2026-12-10T03:40:07.195445+00:00",
+    "terminationGraceSeconds": 10
+  },
+  "profile": "c-ares",
+  "provider": {
+    "duration_s": 0.9,
+    "exit_code": 1,
+    "finished_at": "2026-12-10T03:40:07.931138+00:00",
+    "output_truncated": false,
+    "started_at": "2026-12-10T03:40:07.026549+00:00",
+    "status": "failed",
+    "timeout_s": 660
+  },
+  "recordType": "SAVED_ORIGINAL_C_ARES_HTTP302_FAILURE_SAFE_PROJECTION",
+  "recordedZeroOperations": {
+    "archiveMembersExtracted": 0,
+    "nativeExecutions": 0,
+    "packageInstallations": 0,
+    "substitutions": 0
+  },
+  "referenceRecord": {
+    "aportsRevision": "863067b6a03960f8a8c52f4b8f668f71601ea706",
+    "archiveRootObserved": false,
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "c15c4c8efe5fad0961f612cffb05f8ab8848ce1e3c108b65af25377b86807c40",
+    "expectedArchiveRoot": "c-ares-1.34.9",
+    "expectedRootPolicyBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "fixedBuilddirDeclaration": null,
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "c-ares",
+        "version": "1.34.9-r0"
+      }
+    ],
+    "officialRecipeResponseSHA256": "02f9ea6a4aeed247442def6543e9f0834a76a3980ff8de262c36add8bc813050",
+    "otherDeclaredInputCount": 0,
+    "otherDeclaredInputsNotCollected": [],
+    "recipeBuilddirDeclared": false,
+    "recipeGitBlobID": "f3effc25ea65407d517e69bcf6fd835722691425",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "1.34.9",
+    "staticLocalInputCount": 0,
+    "vendorPatchesApplied": false
+  },
+  "referenceRecordQualification": "Exact saved receipt declarations only. No recipe/reference body was reread, authenticated again, or treated as archive acceptance; the MIT expression is a declared recipe value.",
+  "resourceLimits": {
+    "currentCapacityOrFitEstablished": false,
+    "detail": "Saved admission and collector observations are time-specific snapshots. Any later free-space difference is not a continuous reservation or a fresh admission.",
+    "rawAdmissionAndStorageValuesRemainPrivate": true,
+    "resourceSnapshotIsContinuousQuota": false
+  },
+  "retainedBodyQualification": {
+    "archiveInspection": "NOT_REACHED; root-attributed closed HTTP-status refusal",
+    "archiveRootObserved": false,
+    "digestsDescribeOnlyRetainedEntity": true,
+    "expectedRootRemainsUnobservedPolicy": true,
+    "hashRecomputedFromBodyByThisAuthor": false,
+    "isRecipeArchive": false,
+    "kind": "EMPTY_HTTP302_RESPONSE_ENTITY",
+    "noticeInventoryComplete": false,
+    "recipeArchiveChecksumValidated": false
+  },
+  "retainedResponseBody": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sha512": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"
+  },
+  "rootCloseout": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "knownProcessScopeSamples": [
+      {
+        "atUTC": "2026-12-10T03:41:18.261416+00:00",
+        "knownLeaderPresent": false,
+        "knownProcessGroupPresent": false
+      },
+      {
+        "atUTC": "2026-12-10T03:41:19.261596+00:00",
+        "knownLeaderPresent": false,
+        "knownProcessGroupPresent": false
+      }
+    ],
+    "livenessProbe": "Signal0 existence checks only; no signal delivered, no foreign scope claim",
+    "newCustodyRows": 0,
+    "nextActualRequiresFreshAdmission": true,
+    "originalFailurePreserved": true,
+    "signalsDeliveredByRoot": 0,
+    "sourceAndPlanUnchanged": true,
+    "status": "CLOSED_TERMINAL_AND_KNOWN_PROCESS_SCOPE_ABSENT"
+  },
+  "rootRelease": {
+    "attribution": "Root instruction reports completion of the exact original scope release. This author did not query messages or resources.",
+    "complete": true,
+    "independentReleaseObservationPerformed": false
+  },
+  "schemaVersion": 1,
+  "source": {
+    "closedOriginalSourcePeerSHA256": "fee3d5576d18a3a287afc4534dc59544ba72b448d8b29d929eb1d74ae735ab03",
+    "controllerCommit": "9f7b9dc6d76f7022dc8b4b9c2073b66084aca6c2",
+    "controllerSHA256": "bae06be3ad9d1342bf0f28b0842641f4d21b2f7c41d3242221a1d5b10cb88889",
+    "planSHA256": "a448a3d90c2b7793125dd018f17f869b01a32978dc5b4fdd91aeb1f2b60afd3f",
+    "sourceVersion": "1.34.9",
+    "unit": "UNIT7_C_ARES_ORIGINAL_RELEASE_ARCHIVE_GCP_R1"
+  },
+  "sourceCommitForThisEvidence": null,
+  "state": "CLOSED_ACTUAL_FAILED_AUTHOR_VALIDATED_PENDING_DIFFERENT_AUTHOR_PEER_AND_ROOT_INTAKE",
+  "transport": {
+    "entityBytesOnlyNotHTTPFraming": true,
+    "errorBodyIsBoundedPrefix": false,
+    "httpStatus": 302,
+    "locationObservation": {
+      "destination": "UNKNOWN",
+      "fieldCount": "UNKNOWN",
+      "followPolicyChanged": false,
+      "meaning": "The saved omission list names Location; it does not retain a value or establish a field count.",
+      "omittedHeaderName": "Location",
+      "value": "UNKNOWN"
+    },
+    "maximumRequests": 1,
+    "method": {
+      "attribution": "Root's closed-actual handoff; no new request",
+      "value": "GET"
+    },
+    "redirectsFollowed": 0,
+    "requestCount": 1,
+    "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+    "responseReason": "Found",
+    "retries": 0
+  }
+}
