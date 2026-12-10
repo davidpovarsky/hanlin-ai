@@ -1,0 +1,101 @@
+{
+  "createdUTC": "2026-12-10T20:16:00.883201+00:00",
+  "kind": "ISOLATED_SOURCE_ASSEMBLY_NOT_PRODUCT_ADOPTION",
+  "repository": "davidpovarsky/hanlin-ai",
+  "canonicalBase": "5cdf5342f26f1a2aee6daa3d893b61001ab15d57",
+  "sourceCorrection": "c0bc29f1fea9b345129c35a8a5c95e88754f67ab",
+  "configurationAssemblySource": "ea6b8e166d2e65109abf5bf0bb221083b23ba7c7",
+  "branch": "qa/notebook-canonical-media-inspection-20261210-010da439",
+  "productionFiles": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/HanlinPhotoInspection.swift",
+      "gitBlob": "9fb03d6a9965f92cb17a30eeca21f326915fbc50",
+      "sha256": "0261a0f3406d4d306393055f6dd999c27509299572003db0368b1fdcff476634",
+      "bytes": 6504
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift",
+      "gitBlob": "c33e5cf814e667aff90bb170205724615ef43d38",
+      "sha256": "bb984ba1bd92419264970b157684fc567f0869b3e8b42bca35a7f7a73c1553c2",
+      "bytes": 59127
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIRendererConfiguration.swift",
+      "gitBlob": "6717509d04bdd191375898e53fee493f0d50cada",
+      "sha256": "87a0ea150c1e3b538de013537a27584c5c835b25895d103ea3757ecbd8b2b881",
+      "bytes": 5367
+    }
+  ],
+  "prerequisite": {
+    "originalCommit": "bb2ced27ca7f92c892569045b60ce1fbcdc023c5",
+    "configurationPath": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIRendererConfiguration.swift",
+    "canonicalPreimageGitBlob": "0f4178f7c97e201b9c5c39a242993977b343fd5c",
+    "originalParentGitBlob": "0f4178f7c97e201b9c5c39a242993977b343fd5c",
+    "admittedOriginalGitBlob": "6717509d04bdd191375898e53fee493f0d50cada",
+    "configurationOnlyPatchSHA256": "50b333ba5dd3b3481659959daf2c6a3b5f60a36b45656795e19c04cc04168dd5",
+    "appliedCleanly": true,
+    "resultExactOriginalBytes": true,
+    "wholeOriginalCommitAdopted": false,
+    "wholeOriginalCommitChangedPaths": [
+      "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinMarkdownView.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentView.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/NativeOpenUINode.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIRendererConfiguration.swift",
+      "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/image-placeholder.svg",
+      "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/index-bundled-media.html",
+      "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUILocalPreviewTests.swift"
+    ]
+  },
+  "review": {
+    "sourceCorrection": "GREEN /root/hanlin_torah on both frozen file hashes",
+    "configurationAssembly": "GREEN /root/hanlin_torah; exact admitted original configuration and unchanged two correction blobs",
+    "scopeOnly": "Source review; no compiler/native execution or product adoption"
+  },
+  "checks": {
+    "onlyExpectedThreeProductionPaths": true,
+    "declaredCorrectionDeltaReversesToCanonical": true,
+    "originalConfigurationPatchAppliesCleanly": true,
+    "diffWhitespace": "PASS",
+    "correctionRemoteAndGithubBlobReadback": "PASS",
+    "unitTestsExecuted": 0,
+    "compiler": "NOT_RUN",
+    "native": "NOT_RUN"
+  },
+  "preserved": [
+    "photoThumbnail and original image accessibility/inspection surfaces",
+    "gallery mount/source/renderer readiness guards",
+    "original live commit policy and guards",
+    "inherited inspector loaded/preview/HTTPS behavior",
+    "all native tests, package/pin files and resources",
+    "frozen6b original59 workspace and source"
+  ],
+  "pending": [
+    "Other original bb2 media/web production paths, generated resources and tests",
+    "Listener and React canonical integration with canonical generator, without copying6b generated output",
+    "Producer acceptance/version and relevant original native/UI gates",
+    "Notebook product adoption and factory/managed-host/shared-write acceptance"
+  ],
+  "noActivation": [
+    "No main/product merge or source pin change",
+    "No factory/shared writes or bundledOnly web route activation",
+    "Frozen original59 source6b is unchanged and provides no acceptance credit for this assembly"
+  ],
+  "requiredNativeCoverage": [
+    "bundledOnly admitted image displays and opens using original photoThumbnail/inspection",
+    "bundledOnly unadmitted gallery page remains local even when loaded image or preview resolver exists",
+    "bundledOnly localPreview gallery opens supplied image without invoking preview resolver",
+    "inherited live/localPreview behavior and stale gallery source/remount controls remain valid"
+  ],
+  "provenanceReceipts": {
+    "twoFileCandidateSHA256": "c1e77232319a7e3cccbc5bf1189acc7219ef52708a1a81bdb7fcdea7b92347da",
+    "twoFileSourceReceiptSHA256": "5e8ab2479c4e1485a768d6943487fbdcb37ffda8febe345bb238b297becca6de",
+    "sourceReviewSHA256": "1a180b45daa72cb16f520e379c2038f1f827e51777a547a1cfd19086219773f9",
+    "configurationCandidateSHA256": "114321abc2f9415662de4c30b918b0abc1d7b7b8d3729f94b7928bf80cbcdbdc"
+  },
+  "ownerHandoff": {
+    "a029": "msg-43670b8b90f54eb4bcb0b673d478dd59",
+    "coordinator2ce": "msg-d9016668895e4481a89ba1d9eff1ef95",
+    "producerAdoption": "No acceptance reply observed at source publication"
+  }
+}
