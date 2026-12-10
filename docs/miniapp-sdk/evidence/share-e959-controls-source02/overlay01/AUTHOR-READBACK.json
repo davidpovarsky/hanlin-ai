@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "status": "ALL_23_UNREFERENCED_GITHUB_BLOBS_READ_BACK_EXACT",
+  "repository": "davidpovarsky/hanlin-ai",
+  "overlayManifestGitBlob": "0426e74fff3fda95feffa8c506879902a7665cc6",
+  "overlayManifestSHA256": "4869fa1a31dcad478e2804cb9c22897282e9ba8b6ff3cd119df09278b33912f1",
+  "parentManifestSHA256": "030a5c8ca40a325a4fbdfbd879d3890d958778b94789751d4686b98bb87d0849",
+  "objects": [
+    {
+      "path": "CONTROL-MEMBER-MAP.json",
+      "bytes": 3216,
+      "sha256": "9ff4297c41129ed930fbec2d15738a91dc5a93a83d07bb74f381734a3bd1e5ce",
+      "gitBlob": "b00befc3c1eec9cc3edf256ae26ee44a082f0526",
+      "exactContentEqual": true
+    },
+    {
+      "path": "FUTURE-ORIGINAL-OBSERVER-CONTRACT.json",
+      "bytes": 3774,
+      "sha256": "5165cbe603d167ac68654f016c43735ff278a1a468022bef5c9d4cdbaa40d856",
+      "gitBlob": "ee2b499b2151359f7a7820bb89f79ee69310e909",
+      "exactContentEqual": true
+    },
+    {
+      "path": "IN-MEMORY-RECIPE.py",
+      "bytes": 2269,
+      "sha256": "08f79adb37562bf52f9369eb189c73ca8813a57d0a139d119ae134a69d72944c",
+      "gitBlob": "d50e8f2e2cfadb62daf6ea5ea686bd3912bd6ff4",
+      "exactContentEqual": true
+    },
+    {
+      "path": "Metadata/CONTROLLER-MANIFEST.json",
+      "bytes": 2106,
+      "sha256": "959eecc9abcf90a31942ccae188c3aee016d3b24929065d74cac6ad71253a85e",
+      "gitBlob": "b5a05c3fa0545481092b91cae2505bddc64ca6ad",
+      "exactContentEqual": true
+    },
+    {
+      "path": "OVERLAY-MANIFEST.json",
+      "bytes": 40089,
+      "sha256": "4869fa1a31dcad478e2804cb9c22897282e9ba8b6ff3cd119df09278b33912f1",
+      "gitBlob": "0426e74fff3fda95feffa8c506879902a7665cc6",
+      "exactContentEqual": true
+    },
+    {
+      "path": "OVERLAY-README.md",
+      "bytes": 2180,
+      "sha256": "0bc4506654c91db30e4233b1eb3fcf2ce131699bef9fdc258236f1f5115dc838",
+      "gitBlob": "fc7f0a3d3cfd67ed124af64a4b3322c505bb149b",
+      "exactContentEqual": true
+    },
+    {
+      "path": "Patches/activation.patch",
+      "bytes": 17523,
+      "sha256": "545e877eb35371fc5e6d3836e5fd2fca47404854d78f284d87545beb1099a12d",
+      "gitBlob": "31da252588d5259eac96d097de68ea6de85260dd",
+      "exactContentEqual": true
+    },
+    {
+      "path": "Patches/activationOverlay.patch",
+      "bytes": 28784,
+      "sha256": "59c86de7bc9c1a43b1b1b8bd149d6d80a8df4daae15e2a0498f7e9b400e52e96",
+      "gitBlob": "abed9b24c6fea81aa45a4e80c1d75f56dd82800b",
+      "exactContentEqual": true
+    },
+    {
+      "path": "Patches/binderGenerate.patch",
+      "bytes": 6761,
+      "sha256": "bd11cf19c9ed28b3979dcd03d5e5d5f31327ea36202d002c723487487bb2f421",
+      "gitBlob": "57559a4a04970449904e2c39f72a36357abe445d",
+      "exactContentEqual": true
+    },
+    {
+      "path": "Patches/binderOverlay.patch",
+      "bytes": 6752,
+      "sha256": "3d202ebb6770841f95c6a2f198bdd8a85f2a389e4a89693e1b9f45735f6d2773",
+      "gitBlob": "b4bcbde0bbaf7c2f69de83bbcf7efddc567d71dc",
+      "exactContentEqual": true
+    },
+    {
+      "path": "Patches/manual.patch",
+      "bytes": 20343,
+      "sha256": "977769bed1e6d1def96bcb6b57b22b3a06167cbcc7f8844c49305f5b93b9f36a",
+      "gitBlob": "69837620152a6cb5edaf06fb8a0f2bc777c175f9",
+      "exactContentEqual": true
+    },
+    {
+      "path": "Patches/materializer.patch",
+      "bytes": 21252,
+      "sha256": "888c05827826c4afa8d2c05ec44bb8979185161139d541751369c2c1942d5be9",
+      "gitBlob": "6713208df5160ed0654363f113826ae42ded4d0a",
+      "exactContentEqual": true
+    },
+    {
+      "path": "REVERSE-OPERATIONS.json",
+      "bytes": 275742,
+      "sha256": "7c677cfc64ce6423f4a9d3037f9ad6f7d6903391335ecc1ad1792191a7123d77",
+      "gitBlob": "09ff88274aadbac0876022ffc851884a982d127e",
+      "exactContentEqual": true
+    },
+    {
+      "path": "ROOT-AUTHORITY-TEMPLATES.json",
+      "bytes": 8508,
+      "sha256": "4b2f9b53982767a93ce58be783d34b6fd675b855bebe672f2de980fbf4d087af",
+      "gitBlob": "1ee3006825f4ee6edb7a8d1d342081af85c659d6",
+      "exactContentEqual": true
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 12353,
+      "sha256": "f62bf847d23033c9af42c8859649e62050497f4b42c34bdadabf5c76d1137381",
+      "gitBlob": "e41e7786e6123630eee13548b8c29fba4feecdba",
+      "exactContentEqual": true
+    },
+    {
+      "path": "Source/activation-generate/ACTIVATE.py",
+      "bytes": 28795,
+      "sha256": "b0951c240fe319c8d7c8d9222de31f0bde41ed7ed5a9322be239307b606894a6",
+      "gitBlob": "da08e95b87b5a7b5f3a4c49b55dad3dc1e478cde",
+      "exactContentEqual": true
+    },
+    {
+      "path": "Source/activation-generate/BIND-PROOF-DISPATCH.py",
+      "bytes": 6279,
+      "sha256": "8da3a9ab86f46808824d6f3bcdee519325a4ed04f7c54f25acc73370a73a0b0e",
+      "gitBlob": "72586a95747f353a191eff0034b1a925d0ca4ff7",
+      "exactContentEqual": true
+    },
+    {
+      "path": "Source/activation-overlay/ACTIVATE.py",
+      "bytes": 34968,
+      "sha256": "8afa54ee04faaac0c8cec512e10c485bfd8d54ded1fd5b2adb17ecba2fc74470",
+      "gitBlob": "4dd10828c9b94e7fd9136c04191240bb047c4c60",
+      "exactContentEqual": true
+    },
+    {
+      "path": "Source/activation-overlay/BIND-PROOF-DISPATCH.py",
+      "bytes": 6272,
+      "sha256": "5e890b65f41a9b528e543ae20653d8dcb8c60f5bc26203d4fff9e75f06563b24",
+      "gitBlob": "b7aa55c48be1f82455a0fd174280ac2c8efbfaa1",
+      "exactContentEqual": true
+    },
+    {
+      "path": "Source/manual/MANUAL-CONTEXT.py",
+      "bytes": 33826,
+      "sha256": "51fd7b467c081f8d90feb41943e19052d36cd52c81ecabfcf9ff499eb6799cc4",
+      "gitBlob": "6b38cd0d554deea4cc4689047952739409bbb0f5",
+      "exactContentEqual": true
+    },
+    {
+      "path": "Source/materializer/STAGE.py",
+      "bytes": 21812,
+      "sha256": "55ab0ded8a5b6a8f2f8b26325beae0c2be5c6753bcd79b3a6f96695a9311c207",
+      "gitBlob": "4ee6b458f02c231b7d165ee1a1cbe2e14ead62f9",
+      "exactContentEqual": true
+    },
+    {
+      "path": "STAGED-DATA-FOOTPRINT.json",
+      "bytes": 1275,
+      "sha256": "15e483789b8d1142cf7eb5a940a2702c20f80652f84f40f52944c681731cca07",
+      "gitBlob": "2b5258ede6257a385937820c2031b5599b7f1eea",
+      "exactContentEqual": true
+    },
+    {
+      "path": "SUCCESSOR-INVERSES.json",
+      "bytes": 94098,
+      "sha256": "57d2ad79a8c7e1ad37c257ffc5173165ebb185ef31e570a7c148b577f2347e6c",
+      "gitBlob": "48fc7f59966dcfdb8e7fd0b97fc905c2aa7d31cb",
+      "exactContentEqual": true
+    }
+  ],
+  "counts": {
+    "objects": 23,
+    "bytes": 678977,
+    "changedParentRows": 19,
+    "unchangedParentRows": 64
+  },
+  "verification": "Each create_blob SHA equals the in-memory Git object encoding hash; each fetch_blob content equals every original in-memory character without JSON reserialization of source or physical identities.",
+  "sourcePreservation": {
+    "currentControllerUnchanged": true,
+    "currentGuardianUnchanged": true,
+    "originalCASSpanBytes": 413,
+    "originalQualificationRootParserBytes": 304,
+    "completeOriginalSourceInverses": 17,
+    "completeParentRowsReversed": 19,
+    "parentInverseSpanGroups": 253
+  },
+  "mutations": {
+    "unreferencedGitHubBlobsOnly": true,
+    "GitRefs": 0,
+    "GitCommits": 0,
+    "GCPSourceFiles": 0,
+    "GCPGitObjects": 0,
+    "MacCalls": 0,
+    "payloadArchives": 0,
+    "runtimeDispatches": 0
+  },
+  "limits": {
+    "originalGCPDiskFloorUnchangedBytes": 5368709120,
+    "originalGCPRAMFloorUnchangedBytes": 1073741824,
+    "sourceNoticeHeld": "msg-993bf0cee4fc4f3eae70184dc1695f76",
+    "runtimeGrant": false
+  },
+  "declaredPrerequisites": {
+    "sourceIndependentPeer": "PENDING_SEPARATE_REVIEW",
+    "originalObserverFullVectorBindings": "SEPARATE_SOURCE_PREREQUISITE",
+    "allActualStageGenerationPIDsReceiptsAuthorities": "UNBOUND"
+  },
+  "bookkeeping": {
+    "initialBroadLiteralCounterStoppedBeforeConstruction": true,
+    "historicalDiagnosticSourceProtected": true,
+    "oversizedReadOnlyResponseTruncationRetained": true,
+    "readbackCompletedUsingBoundedChunks": true,
+    "operativeSourceExecuted": false
+  }
+}

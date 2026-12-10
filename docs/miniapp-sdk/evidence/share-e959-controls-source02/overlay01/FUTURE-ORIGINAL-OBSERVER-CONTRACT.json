@@ -1,0 +1,95 @@
+{
+  "status": "FUTURE_BINDING_CONTRACT_NOT_ACTUAL_OBSERVER_OR_RECEIPT",
+  "stage": {
+    "origin": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-native-stage01/root-independent-poststage01/OBSERVATION.json",
+      "bytes": 30679,
+      "sha256": "b94b3633fee3eb8ee8281c2cf01f38595382d205f45fefc3db123669dc192c64",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6664677,
+      "mtimeNS": 1796810791218041208
+    },
+    "sourceCommit": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+    "workspace": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3",
+    "status": "SDK_STAGE_KNOWN_SCOPE_CLOSED_AND_1267_INPUTS_VERIFIED",
+    "payloadRows": 1267,
+    "physicalFields": [
+      "path",
+      "bytes",
+      "sha256",
+      "mode",
+      "uid",
+      "nlink",
+      "device",
+      "inode",
+      "mtimeNS"
+    ],
+    "stableBeforeAfterKey": "all1267RowsStableBeforeAfter",
+    "inputRoots": [
+      "sdk",
+      "hanlin-fixture"
+    ],
+    "threeArchives": true,
+    "fullKnownUploadAndStagePIDPGIDBindings": true,
+    "twoOriginalPublicPsObservations": true,
+    "futureSourceSHA256": null,
+    "futureRootAcceptanceSHA256": null
+  },
+  "firstGeneration": {
+    "origin": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-generation-actual01/root-independent-closure01/stdout.json",
+      "bytes": 52109,
+      "sha256": "9ef7cefe2d2d8e1aa6847f079b273066cbf10bd90008a26ec0f2f31ece505d7e",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 5,
+      "device": 2049,
+      "inode": 6665672,
+      "mtimeNS": 1796815397559973282
+    },
+    "sourceCommit": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+    "workspace": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3",
+    "status": "SDK_GENERATOR_KNOWN_SCOPE_CLOSED_AND_OUTPUT_CUSTODY_VERIFIED",
+    "protectedSDKRows": 1271,
+    "externalEmptyLockRows": 1,
+    "fullProtectedRows": 1272,
+    "phaseFileCount": 7,
+    "originalSourceExactKey": "originalSource1257Exact",
+    "outputRoots": [
+      "sdk/Examples/ActionsLab/Generated/Host",
+      "sdk/Examples/ActionsLab/Generated/ComposeShare",
+      "sdk/Examples/ActionsLab/Generated/ComposeAction",
+      "sdk/Examples/ActionsLab/Generated/SpotlightPreview",
+      "sdk/Examples/ActionsLab/iTorahActionsLab.xcodeproj"
+    ],
+    "exactOriginalTemplateAndPlistCopies": 14,
+    "readOnlyOriginalCatalogVerifier": true,
+    "futureSourceSHA256": null,
+    "futureOutputAndPIDPGIDIdentities": null
+  },
+  "rootFirstGenerationAcceptance": {
+    "origin": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-generation-actual01/root-independent-closure01/ROOT-ACCEPTANCE.json",
+      "bytes": 2878,
+      "sha256": "fecf7eeec6e3351e5a8d2d7932217dbb6d2767688f359cb00b4deb8fb2dfbae0",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6665677,
+      "mtimeNS": 1796815488547743216
+    },
+    "status": "ACCEPTED_ORIGINAL_GENERATION_AND_PROJECT_SCOPE_ONLY",
+    "baselineSourceCommit": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+    "workspace": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3",
+    "sourceManifestSHA256": "a1ba4a041fe800acf4c52333139c652ad04d70529eaf78837b737890b38946b8",
+    "originalSourceKey": "originalSource1257Unchanged",
+    "physicalReceiptMatchesActualGenerationResult": true,
+    "generatedProjectScopeAcceptedRequired": true,
+    "futureHash": null
+  },
+  "boundary": "Original independent observers need reviewed namespace/member/output-limit bindings before any subsequent activation. This source cut does not invent an observer invocation, accepted identity, output count, native outcome or authority."
+}

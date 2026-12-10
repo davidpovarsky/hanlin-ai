@@ -1,0 +1,32 @@
+{
+  "status": "SOURCE_ONLY_ALLOCATION_MODEL_ACTUAL_RUNTIME_UNQUALIFIED",
+  "knownDataArchivesBytes": 17622203,
+  "knownArchiveAllocated4KiBModelBytes": 17625088,
+  "selectedFilesAllocated4KiBModelBytes": 41033728,
+  "currentControlExpandedBytes": 652858,
+  "currentControlExpandedAllocated4KiBModelBytes": 671744,
+  "newStageDirectoryCount": 237,
+  "directoryAllocated4KiBModelBytes": 970752,
+  "combinedControlArchiveExpandedMetadataAndAuthenticReceiptAllowanceBytes": 4194304,
+  "totalStageModelBytes": 63823872,
+  "stageCapBytes": 67108864,
+  "headroomBytes": 3284992,
+  "originalFileMemberCapUnchangedBytes": 8388608,
+  "largestInputBytes": 5413583,
+  "controlArchiveActualSHA256": null,
+  "controlArchiveActualBytes": null,
+  "actualAPFSAllocatedBytes": null,
+  "actualWallTimeSeconds": null,
+  "oldFootprintReference": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-generation-source01/FOOTPRINT02.json",
+    "bytes": 2118,
+    "sha256": "a529084a13c41d86c858b1a10c392831ab2979c02ff95563bd7a1ccfa465135c",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 2217454,
+    "mtimeNS": 1796871412731017044
+  },
+  "mustCheckActualSourceHashesAndRuntimeTotalCap": true
+}

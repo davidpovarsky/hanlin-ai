@@ -1,0 +1,264 @@
+--- Original/manual
++++ Source/manual/MANUAL-CONTEXT.py
+@@ -2,17 +2,17 @@
+ from pathlib import Path
+ import argparse, base64, datetime, hashlib, json, os, re, stat, subprocess, sys, types
+ 
+-ROOT=Path("/Users/m1/builds/shortcuts-actions-lab-b4c9891-3be487f3")
+-SOURCE=ROOT/"source"
+-UPLOAD=Path("/Users/m1/sentinelx/uploads/shortcuts-sdk-b4c9891-3be487f3/stage01")
++ROOT=Path("/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3")
++SOURCE=ROOT/"sdk"
++UPLOAD=Path("/Users/m1/sentinelx/uploads/shortcuts-share-e959-1f1-3be487f3/stage01")
+ OWNER="/root/miniapps_share"
+-SOURCE_COMMIT="b4c9891f9f941096a31b653615ef2a66c69a4a8d"
+-SOURCE_CLOSURE_SHA256="3d4f82f98da43ef39a335d926655998732bd44d2e34502a123c7e8ab702874fb"
++SOURCE_COMMIT="1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8"
++SOURCE_CLOSURE_SHA256="340bd7f900c4c0d51e771b3d421c13463c02f46caed0cf299ed3ab2701052a54"
+ HELPER_ROOT=Path("/Users/m1/.local/share/mac-storage")
+ HELPERS=(
+  {"path":"/Users/m1/.local/bin/mac-storage","bytes":120,"sha256":"7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530"},
+  {"path":str(HELPER_ROOT/"mac_storage.py"),"bytes":33379,"sha256":"612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9"},
+- {"path":str(HELPER_ROOT/"storage_pressure_v4.py"),"bytes":12061,"sha256":"565313b2f060b9babb3b12528442630b5a887da15b1304d6a50d13617fb1ca1c"},
++ {"path":str(HELPER_ROOT/"storage_pressure_v4.py"),"bytes":12258,"sha256":"6444822d29833c700ef25d8cc73c9afc474d589a6b66851bee5d1f237f3218c3"},
+  {"path":str(HELPER_ROOT/"storage_retire_v4.py"),"bytes":13112,"sha256":"7119ab0db1026d2537d855b16d807d01a6b8705549080dd605ef530ec33eb15a"},
+ )
+ PYTHON=Path("/opt/homebrew/opt/python@3.12/libexec/bin/python3")
+@@ -164,13 +164,13 @@
+  assert value["managerSHA256"]==HELPERS[1]["sha256"] and value["maintenanceExecuted"] is False and value["leaseWritten"] is False
+  assert value["nativeBuildAuthorized"] is False and value["nativeTestAuthorized"] is False
+  plan=value["plan"]
+- assert plan["workspace"]==str(SOURCE) and plan["project"]=="iTorahShortcutsKit" and plan["profile"]=="b4c-actions-iossim-debug-source5"
++ assert plan["workspace"]==str(SOURCE) and plan["project"]=="iTorahShortcutsKit" and plan["profile"]=="share-e959-1f1-actions-iossim-source5"
+  assert plan["workspace_lock_key"]==LOCK.name
+  assert re.fullmatch(r"[0-9a-f]{24}",plan["job_key"]) and re.fullmatch(r"[0-9a-f]{24}",plan["package_key"])
+  assert plan["derived"]=="/Users/m1/caches/managed/derived/"+plan["job_key"]
+  assert plan["sources"]=="/Users/m1/caches/managed/sources/"+plan["job_key"]
+  assert plan["packages"]=="/Users/m1/caches/managed/packages/"+plan["package_key"]
+- assert value["dependencyFiles"]==[{"path":str(SOURCE/"Package.swift"),"sha256":"4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e"}]
++ assert value["dependencyFiles"]==[{'path': '/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3/sdk/Package.swift', 'sha256': '4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e'}, {'path': '/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3/sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab/Vendor/HanlinSDK/Package.swift', 'sha256': 'ee6f3d280606a96678b2f3342b2e17920e4c05fa5eaada28160024c5a569be8b'}, {'path': '/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3/sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab/HanlinSDK.lock.json', 'sha256': 'f49f8f259228bfe5e2c23dde518b8e06ae69b58409974e1713a72bb7d64f023a'}]
+  assert value["planToolVersion"]==next(x["stdout"] for x in q["versions"] if x["argv"]==["/usr/bin/xcodebuild","-version"])
+  lock_row=value["lockIdentity"]
+  assert lock_row["path"]==str(LOCK) and lock_row["bytes"]==0 and lock_row["sha256"]==hashlib.sha256(b"").hexdigest()
+@@ -186,18 +186,21 @@
+ root=ROOT
+ controller=ROOT/"controller"
+ fixture=SOURCE
+-SOURCE_MANIFEST_SHA="9846b205ea7c3cf981bd504622af1c09c29fbb47d406100b7e0f5fe48762f29a"
+-CONTROL_MANIFEST_SHA="bbfd3da5f2e9ffaee8a972215fef0f7b990f88ed9f3ec346896a68963f38c32d"
+-CONFIG_SHA="11825c9966caaea64d367eb6ef69842bb712c4fba0c633844e874263526c5de4"
+-SOURCE_PACKET_SHA="ec5ec12ca86828d71610db13a4ba84467a10912865f44bda0c2c577ace425e35"
+-CONTROL_PACKET_SHA="88662fff0db7f9acb5d228fe61c89ccc6d583bebbb9b29f3b8318e7d8b1b8e26"
+-QUALIFICATION_SHA="73e8c764eef97d101f2d5ad5a640293a2c35ee265bf9bf6d8b03ed7c24fcb775"
++SOURCE_MANIFEST_SHA="a1ba4a041fe800acf4c52333139c652ad04d70529eaf78837b737890b38946b8"
++CONTROL_MANIFEST_SHA="959eecc9abcf90a31942ccae188c3aee016d3b24929065d74cac6ad71253a85e"
++CONFIG_SHA="6194c327fa3778789c2159ba0a06cac88f4dba4e43c1e410853911f9cae2969c"
++SOURCE_PACKET_SHA="f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff"
++PROFILE_PACKET_SHA="9b79d7e17d066fa132dbef83723d2e727c59b59fcd6c5ae19fed588958c0a8d5"
++CONTROL_PACKET_SHA=None
++CONTROL_PACKET_BYTES=None
++QUALIFICATION_SHA="6617fc666500920327283438ae1f2c4c59bf5f905abf58403ac41d118ceab46e"
++QUALIFICATION_BYTES=5523
+ RESULT_PATH=ROOT/"admission/MANUAL-CONTEXT.json"
+-CAP=16*1024**2
++CAP=64*1024**2
+ OS_MARGIN=4*1024**3
+ source_rows=[]
+ cfg={}
+-output_paths=("Examples/ActionsLab/Generated","Examples/ActionsLab/iTorahActionsLab.xcodeproj")
++output_paths=("sdk/Examples/ActionsLab/Generated/Host", "sdk/Examples/ActionsLab/Generated/ComposeShare", "sdk/Examples/ActionsLab/Generated/ComposeAction", "sdk/Examples/ActionsLab/Generated/SpotlightPreview", "sdk/Examples/ActionsLab/iTorahActionsLab.xcodeproj")
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ def probe():
+  p=subprocess.run([sys.executable,str(controller/"resource_probe.py"),str(root)],text=True,capture_output=True,timeout=4)
+@@ -208,22 +211,23 @@
+  allowed_dirs={Path(rel).parent.as_posix() for rel in expected}
+  for rel in list(allowed_dirs):allowed_dirs.update(p.as_posix() for p in Path(rel).parents)
+  observed=set()
+- for base,dirs,names in os.walk(fixture,followlinks=False):
+-  for name in dirs+names:
+-   p=Path(base)/name;info=p.lstat();rel=p.relative_to(fixture).as_posix()
+-   if p.is_symlink() or info.st_uid!=501:return False
+-   if p.resolve(strict=True)!=p:return False
+-   in_output=any(rel==prefix or rel.startswith(prefix+"/") for prefix in output_paths)
+-   if stat.S_ISDIR(info.st_mode):
+-    if not in_output and rel not in allowed_dirs:return False
+-   elif stat.S_ISREG(info.st_mode):
+-    if info.st_nlink!=1:return False
+-    if rel in expected:
+-     row=expected[rel]
+-     if stat.S_IMODE(info.st_mode)!=row["mode"] or info.st_size!=row["bytes"] or sha(p)!=row["sha256"]:return False
+-     observed.add(rel)
+-    elif not in_output:return False
+-   else:return False
++ for input_root in (root/"sdk",root/"hanlin-fixture"):
++  for base,dirs,names in os.walk(input_root,followlinks=False):
++   for name in dirs+names:
++    p=Path(base)/name;info=p.lstat();rel=p.relative_to(root).as_posix()
++    if p.is_symlink() or info.st_uid!=501:return False
++    if p.resolve(strict=True)!=p:return False
++    in_output=any(rel==prefix or rel.startswith(prefix+"/") for prefix in output_paths)
++    if stat.S_ISDIR(info.st_mode):
++     if not in_output and rel not in allowed_dirs:return False
++    elif stat.S_ISREG(info.st_mode):
++     if info.st_nlink!=1:return False
++     if rel in expected:
++      row=expected[rel]
++      if stat.S_IMODE(info.st_mode)!=row["mode"] or info.st_size!=row["bytes"] or sha(p)!=row["sha256"]:return False
++      observed.add(rel)
++     elif not in_output:return False
++    else:return False
+  return observed==set(expected) and sha(root/"SOURCE-MANIFEST.json")==cfg["sourceManifestSHA256"]
+ 
+ if __name__=="__main__":
+@@ -257,10 +261,12 @@
+   authority_raw,authority=root_authority(args.root_authority_base64,args.root_admission_sha256,
+    "SDK_ORIGINAL_MANUAL_CONTEXT_ONLY",args.peer_reserve_bytes,args.peer_ledger_reference)
+   assert authority["operationSourceSHA256"]==args.operation_source_sha256
++  assert re.fullmatch(r"[0-9a-f]{64}",QUALIFICATION_SHA or "") and type(QUALIFICATION_BYTES) is int and 0<QUALIFICATION_BYTES<=65536
++  assert re.fullmatch(r"[0-9a-f]{64}",CONTROL_PACKET_SHA or "") and type(CONTROL_PACKET_BYTES) is int and 0<CONTROL_PACKET_BYTES<=4*1024**2
+   assert authority["qualificationSHA256"]==QUALIFICATION_SHA
+   assert authority["sourceManifestSHA256"]==SOURCE_MANIFEST_SHA and authority["sourcePacketSHA256"]==SOURCE_PACKET_SHA
+   assert authority["controllerManifestSHA256"]==CONTROL_MANIFEST_SHA and authority["controllerPacketSHA256"]==CONTROL_PACKET_SHA
+-  assert authority["controllerConfigSHA256"]==CONFIG_SHA
++  assert authority["controllerConfigSHA256"]==CONFIG_SHA and authority["profilePacketSHA256"]==PROFILE_PACKET_SHA
+   assert authority["bodyDeadlineSeconds"]==30 and authority["outerSeconds"]==45 and authority["ownCapBytes"]==CAP
+   assert authority["resultPath"]==str(RESULT_PATH) and authority["resultMode"]==0o644
+   assert all(authority[key] is False for key in ("generationAuthorized","nativeBuildAuthorized","nativeTestAuthorized",
+@@ -271,55 +277,56 @@
+   receipt["currentPeerMinimumBytes"]=authority["minimumPeerReserveBytes"]
+   receipt["currentPeerLedgerSHA256"]=authority["currentPeerLedgerSHA256"]
+   receipt["hostname"]=authority["hostname"]
+-  for path in (ROOT,ROOT/"source",controller,ROOT/"admission",LOCK.parent):
++  for path in (ROOT,ROOT/"sdk",ROOT/"hanlin-fixture",controller,ROOT/"admission",LOCK.parent):
+    _directory(path,501)
+   assert not os.path.lexists(RESULT_PATH),"Existing manual-context receipt must not be overwritten"
+-  assert not os.path.lexists(ROOT/"execution-generate01")
+-  assert all(not os.path.lexists(SOURCE/path) for path in output_paths)
++  assert not os.path.lexists(ROOT/"execution-generate01") and not os.path.lexists(ROOT/"execution-overlay01")
++  assert all(not os.path.lexists(ROOT/path) for path in output_paths)
+ 
+   qualification_path=ROOT/"admission/INSTALLED-QUALIFICATION.json"
+-  qualification_raw=_raw_exact(qualification_path,{"bytes":5538,"sha256":QUALIFICATION_SHA,"mode":0o644},501)
++  qualification_raw=_raw_exact(qualification_path,{"bytes":QUALIFICATION_BYTES,"sha256":QUALIFICATION_SHA,"mode":0o644},501)
+   qualification=verify_qualification(qualification_raw,QUALIFICATION_SHA,authority["hostname"],False)
+   assert os.environ.get("DEVELOPER_DIR")==qualification["developerDir"],"Use the actual qualified developer directory"
+   receipt["qualificationSHA256"]=QUALIFICATION_SHA
+   receipt["qualificationRootAcceptanceSHA256"]=authority["qualificationRootAcceptanceSHA256"]
+   receipt["qualificationIndependentClosureSHA256"]=authority["qualificationIndependentClosureSHA256"]
+ 
+-  source_manifest_raw=_raw_exact(ROOT/"SOURCE-MANIFEST.json",{"bytes":15354,"sha256":SOURCE_MANIFEST_SHA,"mode":0o644},501)
++  source_manifest_raw=_raw_exact(ROOT/"SOURCE-MANIFEST.json",{"bytes":599897,"sha256":SOURCE_MANIFEST_SHA,"mode":0o644},501)
+   source_document=json.loads(source_manifest_raw)
+   assert source_document["baseCommit"]==SOURCE_COMMIT and source_document["sourceClosureSHA256"]==SOURCE_CLOSURE_SHA256
+-  assert source_document["counts"]=={"files":44,"sourceBytes":268818,"immutableFiles":44}
++  assert source_document["counts"]=={"files":1257,"sourceBytes":38073635,"immutableFiles":1257}
+   source_rows=source_document["files"]
+-  assert len(source_rows)==len({row["path"] for row in source_rows})==44
++  assert len(source_rows)==len({row["path"] for row in source_rows})==1257
+   assert all(row["mutableByOriginalGenerator"] is False for row in source_rows)
+   assert source_document["newOutputRootsOnly"]==list(output_paths)
+-  control_manifest_raw=_raw_exact(ROOT/"CONTROLLER-MANIFEST.json",{"bytes":1779,"sha256":CONTROL_MANIFEST_SHA,"mode":0o644},501)
++  control_manifest_raw=_raw_exact(ROOT/"CONTROLLER-MANIFEST.json",{"bytes":2106,"sha256":CONTROL_MANIFEST_SHA,"mode":0o644},501)
+   control_document=json.loads(control_manifest_raw)
+   assert control_document["sourceCommit"]==SOURCE_COMMIT and control_document["destination"]==str(ROOT)
+   assert control_document["sourceManifestSHA256"]==SOURCE_MANIFEST_SHA and control_document["sourcePacketSHA256"]==SOURCE_PACKET_SHA
+-  assert control_document["fileCount"]==len(control_document["files"])==6
++  assert control_document["fileCount"]==len(control_document["files"])==7
+   assert {row["path"] for row in control_document["files"]}=={
+    "controller/run_native.py","controller/phase_guard.py","controller/resource_probe.py","controller/qualification_contract.py",
+-   "controller/RUN_CONFIG.json",".storage-pin"}
++   "controller/RUN_CONFIG.json",".storage-pin","SOURCE-MANIFEST.json"}
+   for row in control_document["files"]:_resume_regular(ROOT/row["path"],row,501)
+   assert _raw_exact(ROOT/".storage-pin",{"bytes":len(PIN),"sha256":hashlib.sha256(PIN).hexdigest(),"mode":0o644},501)==PIN
+-  config_raw=_raw_exact(controller/"RUN_CONFIG.json",{"bytes":3244,"sha256":CONFIG_SHA,"mode":0o644},501)
++  config_raw=_raw_exact(controller/"RUN_CONFIG.json",{"bytes":3913,"sha256":CONFIG_SHA,"mode":0o644},501)
+   cfg=json.loads(config_raw)
+   assert cfg["sourceManifestSHA256"]==SOURCE_MANIFEST_SHA
+   assert cfg["owner"]==OWNER and cfg["sourceCommit"]==SOURCE_COMMIT
+-  assert cfg["phases"]=={"generate":{"authorized":False,"rootAdmissionSHA256":None,"peerLedgerReference":None,
+-   "minimumPeerReserveBytes":None,"currentPeerLedgerSHA256":None}}
++  assert cfg["phases"]=={phase:{"authorized":False,"rootAdmissionSHA256":None,"peerLedgerReference":None,
++   "minimumPeerReserveBytes":None,"currentPeerLedgerSHA256":None} for phase in ("generate","overlay")}
+   assert all(cfg[key] is False for key in ("nativeBuildAuthorized","nativeTestAuthorized","runtimeAuthorized",
+    "globalMaintenanceAuthorized","handwrittenLeaseAuthorized"))
+   assert all(value is None for key in ("acceptedStage","acceptedQualification","acceptedManualContext","acceptedGeneration")
+    for value in cfg[key].values())
+   assert cfg["currentNativeAllocationBytes"]==0
+   assert source_exact([])
+-  # Both retained archives and both staged actual proofs remain immutable.
++  # All three retained archives and both staged actual proofs remain immutable.
+   retained_archive_rows=[]
+   for path,row in (
+-   (ROOT/"SOURCE-PACKET.tar.gz",{"bytes":70413,"sha256":SOURCE_PACKET_SHA}),
+-   (ROOT/"CONTROLLER-PACKET.tar.gz",{"bytes":15263,"sha256":CONTROL_PACKET_SHA})):
++   (ROOT/"SHARE-HOST-SOURCES.tar.gz",{"bytes":85267,"sha256":SOURCE_PACKET_SHA}),
++   (ROOT/"HANLIN-SELECTED-PROFILE.tar.gz",{"bytes":17536936,"sha256":PROFILE_PACKET_SHA}),
++   (ROOT/"CONTROLLER-PACKET.tar.gz",{"bytes":CONTROL_PACKET_BYTES,"sha256":CONTROL_PACKET_SHA})):
+    info=path.lstat()
+    retained_archive_rows.append(_resume_regular(path,dict(row,mode=stat.S_IMODE(info.st_mode)),501))
+   receipt["retainedArchiveCurrentIdentities"]=retained_archive_rows
+@@ -329,8 +336,9 @@
+   stage=json.loads(stage_raw)
+   assert stage["status"]=="SDK_SOURCE_STAGED_GENERATION_NOT_STARTED"
+   assert stage["sourceManifestSHA256"]==SOURCE_MANIFEST_SHA and stage["sourcePacketSHA256"]==SOURCE_PACKET_SHA
++  assert stage["profilePacketSHA256"]==PROFILE_PACKET_SHA
+   assert stage["controlManifestSHA256"]==CONTROL_MANIFEST_SHA and stage["controlPacketSHA256"]==CONTROL_PACKET_SHA
+-  assert stage["controllerConfigSHA256"]==CONFIG_SHA and stage["verifiedWrittenFiles"]==54
++  assert stage["controllerConfigSHA256"]==CONFIG_SHA and stage["verifiedWrittenFiles"]==1267
+   assert stage["installedQualificationSHA256"]==QUALIFICATION_SHA
+   assert stage["rootAdmissionSHA256"]==authority["stageAuthoritySHA256"]
+   assert stage["compileExecuted"] is False and stage["testsExecuted"]==0 and stage["managerImported"] is False
+@@ -372,12 +380,12 @@
+   plan=manager.plan(argparse.Namespace(
+    workspace=str(SOURCE),
+    project="iTorahShortcutsKit",
+-   profile="b4c-actions-iossim-debug-source5",
+-   dependency_file=[str(SOURCE/"Package.swift")],
++   profile="share-e959-1f1-actions-iossim-source5",
++   dependency_file=['/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3/sdk/Package.swift', '/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3/sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab/Vendor/HanlinSDK/Package.swift', '/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3/sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab/HanlinSDK.lock.json'],
+   ))
+   receipt["planExecuted"]=True;receipt["plan"]=plan
+   assert plan["workspace"]==str(SOURCE) and plan["workspace_lock_key"]==LOCK.name
+-  assert plan["project"]=="iTorahShortcutsKit" and plan["profile"]=="b4c-actions-iossim-debug-source5"
++  assert plan["project"]=="iTorahShortcutsKit" and plan["profile"]=="share-e959-1f1-actions-iossim-source5"
+   if lock_policy["kind"]=="CREATE_ABSENT_ONLY":
+    assert not os.path.lexists(LOCK)
+    # Same fixed empty append-lock convention as run_build, with atomic absent-only/no-follow fencing.
+@@ -397,16 +405,16 @@
+    assert _resume_regular(LOCK,lock_identity,501)==lock_identity
+    assert source_exact([])
+    for row in control_document["files"]:_resume_regular(ROOT/row["path"],row,501)
+-   assert _raw_exact(ROOT/"CONTROLLER-MANIFEST.json",{"bytes":1779,"sha256":CONTROL_MANIFEST_SHA,"mode":0o644},501)==control_manifest_raw
+-   assert _raw_exact(qualification_path,{"bytes":5538,"sha256":QUALIFICATION_SHA,"mode":0o644},501)==qualification_raw
++   assert _raw_exact(ROOT/"CONTROLLER-MANIFEST.json",{"bytes":2106,"sha256":CONTROL_MANIFEST_SHA,"mode":0o644},501)==control_manifest_raw
++   assert _raw_exact(qualification_path,{"bytes":QUALIFICATION_BYTES,"sha256":QUALIFICATION_SHA,"mode":0o644},501)==qualification_raw
+    for row in retained_archive_rows:assert _resume_regular(Path(row["path"]),row,501)==row
+    assert manager.pinned(ROOT) and manager.pinned(SOURCE)
+    assert verify_qualification(qualification_raw,QUALIFICATION_SHA,authority["hostname"],False)==qualification
+    assert _raw_exact(stage_path,{"bytes":len(stage_raw),"sha256":authority["stageMaterializationSHA256"],"mode":0o644},501)==stage_raw
+    assert _raw_exact(stage_authority_path,{"bytes":len(stage_authority_raw),
+     "sha256":authority["stageAuthoritySHA256"],"mode":0o644},501)==stage_authority_raw
+-   assert not os.path.lexists(ROOT/"execution-generate01") and not os.path.lexists(RESULT_PATH)
+-   assert all(not os.path.lexists(SOURCE/path) for path in output_paths)
++   assert not os.path.lexists(ROOT/"execution-generate01") and not os.path.lexists(ROOT/"execution-overlay01") and not os.path.lexists(RESULT_PATH)
++   assert all(not os.path.lexists(ROOT/path) for path in output_paths)
+    post=probe();receipt["postflight"]=post
+    assert post["pressure"]==1 and post["availablePageEstimateBytes"]>=4*1024**3
+    assert post["swapouts"]==second["swapouts"] and post["concurrentDisappearedEntries"]==0
+@@ -418,13 +426,12 @@
+   receipt["lockIdentity"]=lock_identity
+   receipt["lockCreatedByThisOperation"]=lock_created
+   receipt["managerSHA256"]=HELPERS[1]["sha256"]
+-  receipt["dependencyFiles"]=[{"path":str(SOURCE/"Package.swift"),
+-   "sha256":"4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e"}]
++  receipt["dependencyFiles"]=[{'path': '/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3/sdk/Package.swift', 'sha256': '4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e'}, {'path': '/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3/sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab/Vendor/HanlinSDK/Package.swift', 'sha256': 'ee6f3d280606a96678b2f3342b2e17920e4c05fa5eaada28160024c5a569be8b'}, {'path': '/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3/sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab/HanlinSDK.lock.json', 'sha256': 'f49f8f259228bfe5e2c23dde518b8e06ae69b58409974e1713a72bb7d64f023a'}]
+   receipt["planToolVersion"]=next(x["stdout"] for x in qualification["versions"] if x["argv"]==["/usr/bin/xcodebuild","-version"])
+   receipt["planToolVersionProvenance"]="Accepted qualification; unchanged qualified entrypoint and developer directory. Original plan made its own bounded query; caller did not intercept its stdout."
+   receipt["workspacePinSHA256"]=hashlib.sha256(PIN).hexdigest()
+-  receipt["all44SourceRowsExact"]=True
+-  receipt["allFiveControlsAndPinExact"]=True
++  receipt["all1257SelectedInputRowsExact"]=True
++  receipt["allFiveControlsPinAndSourceManifestExact"]=True
+   receipt["frozenGenerationFlagsRemainFalse"]=True
+   assert time.monotonic()<deadline
+   receipt["status"]="SDK_ORIGINAL_MANUAL_CONTEXT_ACCEPTED_FOR_GENERATION_ONLY"

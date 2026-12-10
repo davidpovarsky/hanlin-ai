@@ -1,0 +1,809 @@
+{
+  "schemaVersion": 1,
+  "status": "UNREFERENCED_IMMUTABLE_SOURCE_OVERLAY_REQUIRES_PEER_AND_ROOT_REVIEW",
+  "owner": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "parentManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/MANIFEST.json",
+    "bytes": 15949,
+    "sha256": "030a5c8ca40a325a4fbdfbd879d3890d958778b94789751d4686b98bb87d0849"
+  },
+  "virtualProjectionOnly": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable02",
+  "GCPProjectionExists": false,
+  "changedParentRows": [
+    {
+      "path": "CONTROL-MEMBER-MAP.json",
+      "bytes": 3216,
+      "sha256": "9ff4297c41129ed930fbec2d15738a91dc5a93a83d07bb74f381734a3bd1e5ce",
+      "mode": 420,
+      "gitBlob": "b00befc3c1eec9cc3edf256ae26ee44a082f0526",
+      "parentBytes": 3216,
+      "parentSHA256": "e5becc91deea5faddd03e8b6b062621eb395c898f7c7017a7376cacd63637250",
+      "parentGitBlob": "dcc8f9f41273c589133186ed7cf430821e41f114"
+    },
+    {
+      "path": "FUTURE-ORIGINAL-OBSERVER-CONTRACT.json",
+      "bytes": 3774,
+      "sha256": "5165cbe603d167ac68654f016c43735ff278a1a468022bef5c9d4cdbaa40d856",
+      "mode": 420,
+      "gitBlob": "ee2b499b2151359f7a7820bb89f79ee69310e909",
+      "parentBytes": 3777,
+      "parentSHA256": "4f6719bcc22f748ccf97327e271f90d29851e1302d780a778ce7efeb3cee1e99",
+      "parentGitBlob": "8e1a671874b05cd06fd2f35fde2d170d3b459639"
+    },
+    {
+      "path": "Metadata/CONTROLLER-MANIFEST.json",
+      "bytes": 2106,
+      "sha256": "959eecc9abcf90a31942ccae188c3aee016d3b24929065d74cac6ad71253a85e",
+      "mode": 420,
+      "gitBlob": "b5a05c3fa0545481092b91cae2505bddc64ca6ad",
+      "parentBytes": 2066,
+      "parentSHA256": "48ae20a1b4aec50023cdfe60b38995d313efcd42245dfec1269ce0409c1f314a",
+      "parentGitBlob": "848e57b393f176b6c69127d57eafbe0558ec602f"
+    },
+    {
+      "path": "Patches/activation.patch",
+      "bytes": 17523,
+      "sha256": "545e877eb35371fc5e6d3836e5fd2fca47404854d78f284d87545beb1099a12d",
+      "mode": 420,
+      "gitBlob": "31da252588d5259eac96d097de68ea6de85260dd",
+      "parentBytes": 17523,
+      "parentSHA256": "91d18e7fe42d2d95ad7a5edddad1369394ba4d8757e87ea6577f80b012bd9370",
+      "parentGitBlob": "6a02b23b7873d59b02509fb7702b05e6c5b95d29"
+    },
+    {
+      "path": "Patches/activationOverlay.patch",
+      "bytes": 28784,
+      "sha256": "59c86de7bc9c1a43b1b1b8bd149d6d80a8df4daae15e2a0498f7e9b400e52e96",
+      "mode": 420,
+      "gitBlob": "abed9b24c6fea81aa45a4e80c1d75f56dd82800b",
+      "parentBytes": 28787,
+      "parentSHA256": "7fd1f7912b671c9f69bfc75ebacca715209e1ce67a38d3089f3eebd511ea0bab",
+      "parentGitBlob": "85e67cd1c545749a6b9195d05b502f4f12f8eac6"
+    },
+    {
+      "path": "Patches/binderGenerate.patch",
+      "bytes": 6761,
+      "sha256": "bd11cf19c9ed28b3979dcd03d5e5d5f31327ea36202d002c723487487bb2f421",
+      "mode": 420,
+      "gitBlob": "57559a4a04970449904e2c39f72a36357abe445d",
+      "parentBytes": 6761,
+      "parentSHA256": "7ea765fc25aae38d1d80d09f34e28569545f5c5612fac7e235ae836f842e7daf",
+      "parentGitBlob": "411502ca636834edcf7be5a3865ae05d062f4d1c"
+    },
+    {
+      "path": "Patches/binderOverlay.patch",
+      "bytes": 6752,
+      "sha256": "3d202ebb6770841f95c6a2f198bdd8a85f2a389e4a89693e1b9f45735f6d2773",
+      "mode": 420,
+      "gitBlob": "b4bcbde0bbaf7c2f69de83bbcf7efddc567d71dc",
+      "parentBytes": 6752,
+      "parentSHA256": "929eeee7c4e86bf2468f26e17dc551e3227b4c4505b2551926537ff99c939750",
+      "parentGitBlob": "a6109f12a867411f609d65ed6fd699489f20fff9"
+    },
+    {
+      "path": "Patches/manual.patch",
+      "bytes": 20343,
+      "sha256": "977769bed1e6d1def96bcb6b57b22b3a06167cbcc7f8844c49305f5b93b9f36a",
+      "mode": 420,
+      "gitBlob": "69837620152a6cb5edaf06fb8a0f2bc777c175f9",
+      "parentBytes": 20343,
+      "parentSHA256": "698308bb9669e8680de0ddf6221697dd378241343fe28beba8c3b13c2705cda7",
+      "parentGitBlob": "cbc37e772fb855ad34eb9e295eccce150b3d1afe"
+    },
+    {
+      "path": "Patches/materializer.patch",
+      "bytes": 21252,
+      "sha256": "888c05827826c4afa8d2c05ec44bb8979185161139d541751369c2c1942d5be9",
+      "mode": 420,
+      "gitBlob": "6713208df5160ed0654363f113826ae42ded4d0a",
+      "parentBytes": 21252,
+      "parentSHA256": "b862497b1146fc9741896c39795701bd5f08c8d976a66f01762d7a8acaceb717",
+      "parentGitBlob": "29c2a378a43527fc3811e8dceb008ebb8eb7992a"
+    },
+    {
+      "path": "REVERSE-OPERATIONS.json",
+      "bytes": 275742,
+      "sha256": "7c677cfc64ce6423f4a9d3037f9ad6f7d6903391335ecc1ad1792191a7123d77",
+      "mode": 420,
+      "gitBlob": "09ff88274aadbac0876022ffc851884a982d127e",
+      "parentBytes": 275745,
+      "parentSHA256": "61014df85db6c501d185d3cbddc77af311831c07a877df4de56cfb09be276aa1",
+      "parentGitBlob": "f726e126f78b4f99c6f0f6c650beb811c8247a84"
+    },
+    {
+      "path": "ROOT-AUTHORITY-TEMPLATES.json",
+      "bytes": 8508,
+      "sha256": "4b2f9b53982767a93ce58be783d34b6fd675b855bebe672f2de980fbf4d087af",
+      "mode": 420,
+      "gitBlob": "1ee3006825f4ee6edb7a8d1d342081af85c659d6",
+      "parentBytes": 8508,
+      "parentSHA256": "fbaf2b7b67e2e5de07fdfe3b50adb636ebdeafcbc9ba2bba6adc8a3ce0c76884",
+      "parentGitBlob": "245069b26b1c8b799bffe9dbcbf3c0ae517d0bd8"
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 12353,
+      "sha256": "f62bf847d23033c9af42c8859649e62050497f4b42c34bdadabf5c76d1137381",
+      "mode": 420,
+      "gitBlob": "e41e7786e6123630eee13548b8c29fba4feecdba",
+      "parentBytes": 12353,
+      "parentSHA256": "9e1d6336603614c02b258801d784a45e06af716600803bac96a04222204b8d8c",
+      "parentGitBlob": "cbf48723dda6a71f1d0fa21d39d744501d7c21a3"
+    },
+    {
+      "path": "STAGED-DATA-FOOTPRINT.json",
+      "bytes": 1275,
+      "sha256": "15e483789b8d1142cf7eb5a940a2702c20f80652f84f40f52944c681731cca07",
+      "mode": 420,
+      "gitBlob": "2b5258ede6257a385937820c2031b5599b7f1eea",
+      "parentBytes": 1275,
+      "parentSHA256": "6b9a128f53469cdc0cb738d868effca4cb66df2e7cc4046d750ea53f59fca946",
+      "parentGitBlob": "7128e4de77594ba822c83d358636733af91719e2"
+    },
+    {
+      "path": "Source/activation-generate/ACTIVATE.py",
+      "bytes": 28795,
+      "sha256": "b0951c240fe319c8d7c8d9222de31f0bde41ed7ed5a9322be239307b606894a6",
+      "mode": 420,
+      "gitBlob": "da08e95b87b5a7b5f3a4c49b55dad3dc1e478cde",
+      "parentBytes": 28795,
+      "parentSHA256": "598799305fa55cbb298de43c69d2b7af6884bd7d46c995ce9fee98940bd26acc",
+      "parentGitBlob": "d750eff539862665050f4783c4d0895df3b89117"
+    },
+    {
+      "path": "Source/activation-generate/BIND-PROOF-DISPATCH.py",
+      "bytes": 6279,
+      "sha256": "8da3a9ab86f46808824d6f3bcdee519325a4ed04f7c54f25acc73370a73a0b0e",
+      "mode": 420,
+      "gitBlob": "72586a95747f353a191eff0034b1a925d0ca4ff7",
+      "parentBytes": 6279,
+      "parentSHA256": "8d4d449a835cdb11c1aacf68e9d9dd8f3db0e5dd3776d638cbc3100fd849be16",
+      "parentGitBlob": "72288c96c3fac9e0b62d0928194137459b99f9ca"
+    },
+    {
+      "path": "Source/activation-overlay/ACTIVATE.py",
+      "bytes": 34968,
+      "sha256": "8afa54ee04faaac0c8cec512e10c485bfd8d54ded1fd5b2adb17ecba2fc74470",
+      "mode": 420,
+      "gitBlob": "4dd10828c9b94e7fd9136c04191240bb047c4c60",
+      "parentBytes": 34971,
+      "parentSHA256": "dc03a46d4675c673a2cf8c9e21fe56508fa49269c52caaaa4f8df38f0043813b",
+      "parentGitBlob": "37814a7ebb7f7799733f3bb6ac973fae739f585a"
+    },
+    {
+      "path": "Source/activation-overlay/BIND-PROOF-DISPATCH.py",
+      "bytes": 6272,
+      "sha256": "5e890b65f41a9b528e543ae20653d8dcb8c60f5bc26203d4fff9e75f06563b24",
+      "mode": 420,
+      "gitBlob": "b7aa55c48be1f82455a0fd174280ac2c8efbfaa1",
+      "parentBytes": 6272,
+      "parentSHA256": "fe101021f3a18c49a7e2b0be341c4d175dcb051d3f44ce8912a599223a80d456",
+      "parentGitBlob": "d3a49e3da91b37ae1b82ff6e60b860e4432185be"
+    },
+    {
+      "path": "Source/manual/MANUAL-CONTEXT.py",
+      "bytes": 33826,
+      "sha256": "51fd7b467c081f8d90feb41943e19052d36cd52c81ecabfcf9ff499eb6799cc4",
+      "mode": 420,
+      "gitBlob": "6b38cd0d554deea4cc4689047952739409bbb0f5",
+      "parentBytes": 33826,
+      "parentSHA256": "5295792eb551f59f7ae7c917dde8bc2e7bd87e327366874724dcede2ab0b4c19",
+      "parentGitBlob": "9dc9a98520d96b51c49120bd31525abb1e3afd52"
+    },
+    {
+      "path": "Source/materializer/STAGE.py",
+      "bytes": 21812,
+      "sha256": "55ab0ded8a5b6a8f2f8b26325beae0c2be5c6753bcd79b3a6f96695a9311c207",
+      "mode": 420,
+      "gitBlob": "4ee6b458f02c231b7d165ee1a1cbe2e14ead62f9",
+      "parentBytes": 21812,
+      "parentSHA256": "83d09205f0f4a4134881eb7b858b46ae4e688a1cf20d0f2865527cb464107cf6",
+      "parentGitBlob": "7ecb437daae4d5f56ef36b606b5fe35916abd5cb"
+    }
+  ],
+  "unchangedParentRows": [
+    {
+      "path": "DATA-BINDING-LEAVES.json",
+      "bytes": 2991,
+      "sha256": "184e3a581b5a168d28db4f2cecf416552dea9c962720d099f1cddc3cdfe0d05d",
+      "mode": 420,
+      "gitBlob": "331d96628eeaff2a446d64d91fe8089b61c7db79",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/DATA-BINDING-LEAVES.json"
+    },
+    {
+      "path": "DISPATCH-RECIPE.json",
+      "bytes": 14288,
+      "sha256": "2abc53f09c399b5fb617f58f63fc2023b7e7d9b0587117099748375615a941e6",
+      "mode": 420,
+      "gitBlob": "980ef12f363d472ef89e14fb196e02d71861f83e",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/DISPATCH-RECIPE.json"
+    },
+    {
+      "path": "Diagnostics/FINAL-KNOWN-REFERENCE-CHECK-FAILED.json",
+      "bytes": 1680,
+      "sha256": "95a3cd3eb072122a18661919b1982dcab78f8e17b1ff187a86437bd2e6634e3a",
+      "mode": 420,
+      "gitBlob": "1b4bc4de8b4c7604a8738f849742e4e231fddf4a",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Diagnostics/FINAL-KNOWN-REFERENCE-CHECK-FAILED.json"
+    },
+    {
+      "path": "Diagnostics/INITIAL-INVERSE-CHECK-PROVIDER.json",
+      "bytes": 1648,
+      "sha256": "890078a5c7d2306aa22b041f46857e0d351d11e1e8af7d0b0dcc1ca44b919757",
+      "mode": 420,
+      "gitBlob": "9f662a07c59f869dc95ba5f2ee4173de8b35c822",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Diagnostics/INITIAL-INVERSE-CHECK-PROVIDER.json"
+    },
+    {
+      "path": "Diagnostics/INITIAL-INVERSE-CHECK.py",
+      "bytes": 62173,
+      "sha256": "f311e10bdf05355ffee0814d38912010229e66548362d561531a93d9ab16ded9",
+      "mode": 420,
+      "gitBlob": "272f2afd31feb0156a245e7a2a260e364d54094a",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Diagnostics/INITIAL-INVERSE-CHECK.py"
+    },
+    {
+      "path": "Diagnostics/KNOWN-REFERENCE-CORRECTION.json",
+      "bytes": 578,
+      "sha256": "570e14dc451def7c044406fd1178544cd7a3e9cc985ccb955a3e9337cd78686c",
+      "mode": 420,
+      "gitBlob": "a1a9bb39e0aac4f2926844941ad05722ec74f965",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Diagnostics/KNOWN-REFERENCE-CORRECTION.json"
+    },
+    {
+      "path": "Diagnostics/KNOWN-REFERENCE-MANIFEST-JOIN.json",
+      "bytes": 36972,
+      "sha256": "193dc1f8b5dba3acd3e9ba0e30f4df741efde16505849dbc7e49f1ad6e5a4b67",
+      "mode": 420,
+      "gitBlob": "1a1462f47c5d73d453c1c9163e50b9a79989bc37",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Diagnostics/KNOWN-REFERENCE-MANIFEST-JOIN.json"
+    },
+    {
+      "path": "Diagnostics/KNOWN-REFERENCE-RELATIVE-PATH-LOOKUP-FAILED.json",
+      "bytes": 1388,
+      "sha256": "14de06d0dcbc03d5a985f208de4324205165c7ea0f16ce0fff92c710dfd48ac4",
+      "mode": 420,
+      "gitBlob": "8564d013fcd15110eb521fe6d4143f3d874021be",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Diagnostics/KNOWN-REFERENCE-RELATIVE-PATH-LOOKUP-FAILED.json"
+    },
+    {
+      "path": "Diagnostics/MANIFEST-METADATA-CORRECTION.json",
+      "bytes": 533,
+      "sha256": "270a747755de9c3e41143702f376d57dbdec991c6c840c89d6599bf5b2e55b02",
+      "mode": 420,
+      "gitBlob": "751237aea6672b4fbc6a47c77c584a446828b9cd",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Diagnostics/MANIFEST-METADATA-CORRECTION.json"
+    },
+    {
+      "path": "Diagnostics/READONLY-INVENTORY-LOOKUP-ERROR.json",
+      "bytes": 226,
+      "sha256": "0f7d3e01e5e75366ac6f4ba21713d55a0312455513ba5bbd813050c804c57326",
+      "mode": 420,
+      "gitBlob": "10e3012ff93bba5b9a3b24ef4c1a73b1f7920ff9",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Diagnostics/READONLY-INVENTORY-LOOKUP-ERROR.json"
+    },
+    {
+      "path": "Diagnostics/READONLY-INVENTORY-LOOKUP-RESOLVED.json",
+      "bytes": 2754,
+      "sha256": "26e8ffa9c8a280d0179200cdbb52a6e93d1a700685a58e0136b9dfafea7f0707",
+      "mode": 420,
+      "gitBlob": "8b5ed17e3c6436acdeae2ce3e36ed9ba4b7f52ae",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Diagnostics/READONLY-INVENTORY-LOOKUP-RESOLVED.json"
+    },
+    {
+      "path": "Metadata/.storage-pin",
+      "bytes": 291,
+      "sha256": "df2c409a16c6ed7eb623203aaed55b170ff9bb7111e137681c874928b367975e",
+      "mode": 420,
+      "gitBlob": "656fdac0d39dc93ce1c6a00fc1655c348ca4cf5b",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Metadata/.storage-pin"
+    },
+    {
+      "path": "Metadata/SOURCE-MANIFEST.json",
+      "bytes": 599897,
+      "sha256": "a1ba4a041fe800acf4c52333139c652ad04d70529eaf78837b737890b38946b8",
+      "mode": 420,
+      "gitBlob": "f6427e58364fb41fc9e2a7ece86b67f9c1a55f85",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Metadata/SOURCE-MANIFEST.json"
+    },
+    {
+      "path": "Original/BINDING-RECIPE.json",
+      "bytes": 2423,
+      "sha256": "d55738ecf1c6f01c5178086666459228478e0475f478b9339c8440e7df20c073",
+      "mode": 420,
+      "gitBlob": "50d228e3350fe98388f7f30a9ef647721b2f7b28",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Original/BINDING-RECIPE.json"
+    },
+    {
+      "path": "Original/DISPATCH-PROPOSAL.json",
+      "bytes": 3617,
+      "sha256": "ddb2940d42d85a157a289fbff2569cf23be53f23956fd9d72fe8800dc56ea278",
+      "mode": 420,
+      "gitBlob": "5d57b719eb93d055ebf07f783746ee07c130e79f",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Original/DISPATCH-PROPOSAL.json"
+    },
+    {
+      "path": "Original/activation.py",
+      "bytes": 27883,
+      "sha256": "53fa56146631231d48af75588855d121a894386c69c94b2fd5d5bb6b9a81a08f",
+      "mode": 420,
+      "gitBlob": "baabd3b85945c98cc02e83c0b9e84d5d7acff128",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Original/activation.py"
+    },
+    {
+      "path": "Original/binderGenerate.py",
+      "bytes": 6238,
+      "sha256": "80f81728357604093a98ecae6ef346c6b2ebb76b192aabda9521a97b0e788070",
+      "mode": 420,
+      "gitBlob": "e73baeb7f3d0dd11c5f021a3d9b3b24583c2c761",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Original/binderGenerate.py"
+    },
+    {
+      "path": "Original/config.json",
+      "bytes": 3244,
+      "sha256": "11825c9966caaea64d367eb6ef69842bb712c4fba0c633844e874263526c5de4",
+      "mode": 420,
+      "gitBlob": "18522f715e6e008b0b44f7007675c7ce993a534c",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Original/config.json"
+    },
+    {
+      "path": "Original/contract.py",
+      "bytes": 12680,
+      "sha256": "183349cc0fb6883b638a21f7fd37f493277abe9d5bc4be812a0e341af47f8f31",
+      "mode": 420,
+      "gitBlob": "1bcef6b66848fc748fc8881b9e4a344beffeb7c7",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Original/contract.py"
+    },
+    {
+      "path": "Original/controller.py",
+      "bytes": 22894,
+      "sha256": "2401ab0891d951c60803185497fa1d71f892beb90afd350e465aae686858a14f",
+      "mode": 420,
+      "gitBlob": "3fc8a0a00a7ccd5a1c0e23b03ff4613fab18d99c",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Original/controller.py"
+    },
+    {
+      "path": "Original/guardian.py",
+      "bytes": 5455,
+      "sha256": "641a975d5b29ff9dc8758b0e8d7c3ff3ffe9895197b3220fc7df0358a99f128a",
+      "mode": 420,
+      "gitBlob": "1fc608c11e3b95e762569ca0ff9ec8f4fb4bfe74",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Original/guardian.py"
+    },
+    {
+      "path": "Original/launch.py",
+      "bytes": 3917,
+      "sha256": "ed3cd205412ab9cb28659863faf43fe4c5624ef54ad3b848386c2cd46ec723c3",
+      "mode": 420,
+      "gitBlob": "001a37b32399c9a1459e5e68ba58edeef15c2501",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Original/launch.py"
+    },
+    {
+      "path": "Original/manual.py",
+      "bytes": 31470,
+      "sha256": "e3afa79da7bdecf98a5b366bbcce47351cb4cf0fb1828d57c1c221689c91fb33",
+      "mode": 420,
+      "gitBlob": "8f187febb0125b5ccb462be95671886a6f8046b0",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Original/manual.py"
+    },
+    {
+      "path": "Original/materializer.py",
+      "bytes": 19039,
+      "sha256": "10e837f108657fc7132bff6844230e0e0aad14ecaeb595f16688049bd4362034",
+      "mode": 420,
+      "gitBlob": "4e7dae6d71aba574ecdab01211950516d6d37c37",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Original/materializer.py"
+    },
+    {
+      "path": "Original/prefixGenerate.py",
+      "bytes": 1159,
+      "sha256": "13e48ff93ba52556a73062517c4e379c14e6d722e4b39a3f1ea1e83a2f5978ba",
+      "mode": 420,
+      "gitBlob": "46d5f8d7c85038e3aff02f3ee96bc7affd2a6f89",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Original/prefixGenerate.py"
+    },
+    {
+      "path": "Original/probe.py",
+      "bytes": 1490,
+      "sha256": "dc80bb642ba9ba95b39bc4d3d05cdde0ae544c5d9782ebf64a3e220ae1fc4572",
+      "mode": 420,
+      "gitBlob": "16a5d2d0d005e87fec7716070a246e08f52ca823",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Original/probe.py"
+    },
+    {
+      "path": "Original/qualifier.py",
+      "bytes": 14472,
+      "sha256": "8258ed83341e39c8ebe36213badab66670f9a27a42056a814ce4ad2fc76f9cda",
+      "mode": 420,
+      "gitBlob": "69dd90626a6ab757a79135baa3b03bebf7fe1e30",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Original/qualifier.py"
+    },
+    {
+      "path": "Original/uploader.py",
+      "bytes": 4760,
+      "sha256": "d8a1aa48147a047bdc88ded29652598ca7cfe53a49978993ade4833669eee272",
+      "mode": 420,
+      "gitBlob": "9390382b575708bc083420545843bd6b5c6bfb9e",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Original/uploader.py"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 9091,
+      "sha256": "b5344bb7780732e9c3b8dd3163775c823423aae5bd4a267521b2e34f8b70b087",
+      "mode": 420,
+      "gitBlob": "45eab8c517bfa7eb95db1123c33e4ed189a514c2",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/PLAN.json"
+    },
+    {
+      "path": "PREFLIGHT-FREEZE.json",
+      "bytes": 1022,
+      "sha256": "04c6b06ff9092543eb104172b3cc0c19c87ca29a02aae981ccf089bd8cb014ec",
+      "mode": 420,
+      "gitBlob": "31b9855b6a8ee87ff2eaff3bf43c61bda1dbe42e",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/PREFLIGHT-FREEZE.json"
+    },
+    {
+      "path": "PRIMARY-REFERENCES.json",
+      "bytes": 11654,
+      "sha256": "cd4b47e1b399308e0c3138c9f809e5572108e607495753d9030a935f9b27252a",
+      "mode": 420,
+      "gitBlob": "95fd9a9fd74e7d4ae59a9f193bcd5704e22f7015",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/PRIMARY-REFERENCES.json"
+    },
+    {
+      "path": "PROOF-FOOTPRINT.json",
+      "bytes": 2907,
+      "sha256": "aa6b23cdfb0a0cc4ac4a3272da46b7a7c52d96d544f9341bdfa2b76eef0703a0",
+      "mode": 420,
+      "gitBlob": "af33e7e28f6a8fa3868d9e62bd3b5c60e8d27e2f",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/PROOF-FOOTPRINT.json"
+    },
+    {
+      "path": "Patches/config.patch",
+      "bytes": 4238,
+      "sha256": "086c13020007d8396674797f744edc837633fa2344532c5a28be46437b7ea60c",
+      "mode": 420,
+      "gitBlob": "66b99eef2564570b654c44bc0e425be2a27c378b",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Patches/config.patch"
+    },
+    {
+      "path": "Patches/contract.patch",
+      "bytes": 3722,
+      "sha256": "7268ba3800d385a32e08de590cb9a90470ce78bdad578e6b19300786998727e1",
+      "mode": 420,
+      "gitBlob": "8e0979efd28329b8bb74f04a48d9fe29e10991b5",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Patches/contract.patch"
+    },
+    {
+      "path": "Patches/controller.patch",
+      "bytes": 21450,
+      "sha256": "c8035ded9a20163176f961df3a26fa0f51d1a71e41a61f4eb7e1bdfa2b9ff594",
+      "mode": 420,
+      "gitBlob": "373aa9cb1e7f802fd37a01b4a1e7e033206fa948",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Patches/controller.patch"
+    },
+    {
+      "path": "Patches/guardian.patch",
+      "bytes": 936,
+      "sha256": "3d40f14cd7f343765367674d0c36a07db10d57115cf2beac7243be24812a4211",
+      "mode": 420,
+      "gitBlob": "7b8bd1576193de0119b03c81d1a5d62afcf9d490",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Patches/guardian.patch"
+    },
+    {
+      "path": "Patches/launch.patch",
+      "bytes": 5695,
+      "sha256": "b1f395ba685e6b890e8f39016e737cabc3d0ae7f0cd7bfe7bf6636c2d88fe883",
+      "mode": 420,
+      "gitBlob": "2e05659c247a50079389bab10eaba9feec07359d",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Patches/launch.patch"
+    },
+    {
+      "path": "Patches/launchOverlay.patch",
+      "bytes": 5700,
+      "sha256": "465e47c2f8caaedf57863749f6cf6aeab0a9c85824d7553a53962d06876b44fe",
+      "mode": 420,
+      "gitBlob": "25ad87e93abbe7cf9719738967d1c49d040c62d6",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Patches/launchOverlay.patch"
+    },
+    {
+      "path": "Patches/prefixGenerate.patch",
+      "bytes": 489,
+      "sha256": "c80cf8d2c605a18231ae1e61699340af4e736d461b0bc1adeae2aaaa2a7abfd3",
+      "mode": 420,
+      "gitBlob": "76f4867122892bd37bcbaade51f3daace7583f93",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Patches/prefixGenerate.patch"
+    },
+    {
+      "path": "Patches/prefixOverlay.patch",
+      "bytes": 487,
+      "sha256": "546a02a7af4c24e76d0d2d740f60e097a03f9a4e68cc6c221a20d5550b683d74",
+      "mode": 420,
+      "gitBlob": "9e26bda86fae22acab6eaed93856d4caafd58586",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Patches/prefixOverlay.patch"
+    },
+    {
+      "path": "Patches/probe.patch",
+      "bytes": 412,
+      "sha256": "f535cca122a36b64893bb49419cd190f01b99110ff4259bc3304af119c2a8f5a",
+      "mode": 420,
+      "gitBlob": "8098f42d8c430490b6bb3ac73d891af3b450ee21",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Patches/probe.patch"
+    },
+    {
+      "path": "Patches/qualifier.patch",
+      "bytes": 3711,
+      "sha256": "db3c03df8760615b56b438fa38ad98cfd231d11749b408f8ca875f7e4059edd0",
+      "mode": 420,
+      "gitBlob": "8bd260f081b1b692a09b1430f73b7e4929e58ea7",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Patches/qualifier.patch"
+    },
+    {
+      "path": "Patches/uploader.patch",
+      "bytes": 5656,
+      "sha256": "411725ffddae67a3b0bab6b1b098108c422cfef76396fe6fbaa71f99df15930d",
+      "mode": 420,
+      "gitBlob": "38f6f7aaa1a94aa81ef3b7ab7ebbc4affe009d0d",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Patches/uploader.patch"
+    },
+    {
+      "path": "Proof/ORIGINAL-CONTROL-SPANS.json",
+      "bytes": 8828,
+      "sha256": "eda835573e98f8ae3c983ec205a5fea1a3e83d8a1ddc3dd62ca257167be33a9f",
+      "mode": 420,
+      "gitBlob": "baeb726611bea215c45936d2212e70d229e84014",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Proof/ORIGINAL-CONTROL-SPANS.json"
+    },
+    {
+      "path": "Proof/SOURCE-ASSEMBLY.py",
+      "bytes": 238551,
+      "sha256": "8d92a1cf433aa60ec72d508c4c7934e933704fcd78541e93a0d656344747cfec",
+      "mode": 420,
+      "gitBlob": "c58f575def87bd55a2e9593868b5803ab21a1c5f",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Proof/SOURCE-ASSEMBLY.py"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4517,
+      "sha256": "523e6ae787074087c065ccbef240e0077eb9955e85137ee5518a7e6cc16025a3",
+      "mode": 420,
+      "gitBlob": "57c1fbe9346113b05f2685a2fd2db711cc7b7114",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/README.md"
+    },
+    {
+      "path": "Readset/ACTUAL-MAC2-QUALIFICATION.json",
+      "bytes": 5523,
+      "sha256": "6617fc666500920327283438ae1f2c4c59bf5f905abf58403ac41d118ceab46e",
+      "mode": 420,
+      "gitBlob": "bfd758cc5c7fe87c01537270f9e0a2ab76f9c588",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Readset/ACTUAL-MAC2-QUALIFICATION.json"
+    },
+    {
+      "path": "Readset/FAILED-MAC2-QUALIFICATION01.json",
+      "bytes": 663,
+      "sha256": "895d0693620d8fdff94f8c43a24e2c27e21ec926cc732dc2e7e45d1464e4ef61",
+      "mode": 420,
+      "gitBlob": "0fc9b3b701a4c1a6ddecfdf4da73e0cc50514adc",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Readset/FAILED-MAC2-QUALIFICATION01.json"
+    },
+    {
+      "path": "Readset/ROOT-MAC2-HELPER-SOURCE-REVIEW.json",
+      "bytes": 684,
+      "sha256": "005d993e30335dfda4a05c641f7719989a4ce4ebdd8015d166b88f81440ee1df",
+      "mode": 420,
+      "gitBlob": "08a860d13bdd57d8fb1a460579328d448c57e578",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Readset/ROOT-MAC2-HELPER-SOURCE-REVIEW.json"
+    },
+    {
+      "path": "Readset/ROOT-MAC2-QUALIFICATION-DESCRIPTIVE-REVIEW.json",
+      "bytes": 1296,
+      "sha256": "d66aae539d36e64e2a3fa63bc9d77d8dd1c24a6a21026a71a1a408af74717ae1",
+      "mode": 420,
+      "gitBlob": "ebb37be2807adbaabc48368224dddb7bc04e196c",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Readset/ROOT-MAC2-QUALIFICATION-DESCRIPTIVE-REVIEW.json"
+    },
+    {
+      "path": "Readset/ROOT-MAC2-QUALIFICATION-ORIGINAL-SCHEMA.json",
+      "bytes": 1582,
+      "sha256": "cf9e7c4f2cd5588ffb20726763079636b7faed2b96e82ed654bd7ca95e9b5371",
+      "mode": 420,
+      "gitBlob": "c66c0d4693771fb8d34959f257a5e7f91b170f4d",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Readset/ROOT-MAC2-QUALIFICATION-ORIGINAL-SCHEMA.json"
+    },
+    {
+      "path": "Source/activation-generate/BINDING-INPUTS.TEMPLATE.json",
+      "bytes": 535,
+      "sha256": "07b814815443ec691a93c475c1252232fe12b3e80cdc97d5455dff01b007b537",
+      "mode": 420,
+      "gitBlob": "510e9557fa96e91ecf35349f69ee2423ca8916b9",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Source/activation-generate/BINDING-INPUTS.TEMPLATE.json"
+    },
+    {
+      "path": "Source/activation-generate/PROOF-STDIN-PREFIX.TEMPLATE.py",
+      "bytes": 1160,
+      "sha256": "fd6556e8f80a66bb4a2cc5a9f5905faa2d7a415b2efa0e29b17d12c420a6d062",
+      "mode": 420,
+      "gitBlob": "b898c563738d55135f9ac4644a4f748b5056b268",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Source/activation-generate/PROOF-STDIN-PREFIX.TEMPLATE.py"
+    },
+    {
+      "path": "Source/activation-overlay/BINDING-INPUTS.TEMPLATE.json",
+      "bytes": 535,
+      "sha256": "07b814815443ec691a93c475c1252232fe12b3e80cdc97d5455dff01b007b537",
+      "mode": 420,
+      "gitBlob": "510e9557fa96e91ecf35349f69ee2423ca8916b9",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Source/activation-overlay/BINDING-INPUTS.TEMPLATE.json"
+    },
+    {
+      "path": "Source/activation-overlay/PROOF-STDIN-PREFIX.TEMPLATE.py",
+      "bytes": 1160,
+      "sha256": "9393b4b8e571694c0ae486fbb5cf592d332e3cbd9ba0b99a453d1f9f10aff251",
+      "mode": 420,
+      "gitBlob": "b2fbdc64c9267bd5505d3c39966b19662d08a92d",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Source/activation-overlay/PROOF-STDIN-PREFIX.TEMPLATE.py"
+    },
+    {
+      "path": "Source/controller/RUN_CONFIG.json",
+      "bytes": 3913,
+      "sha256": "6194c327fa3778789c2159ba0a06cac88f4dba4e43c1e410853911f9cae2969c",
+      "mode": 420,
+      "gitBlob": "57fa93880fd1668783cb8684830d91af03b3bd80",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Source/controller/RUN_CONFIG.json"
+    },
+    {
+      "path": "Source/controller/phase_guard.py",
+      "bytes": 5460,
+      "sha256": "7d288188173bb9f2e32647da8262b5b444a2e1a93a8f6a8ea2370d5dc56853cb",
+      "mode": 420,
+      "gitBlob": "0e97126af85fa2f85c169e3c8f69e7456653e586",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Source/controller/phase_guard.py"
+    },
+    {
+      "path": "Source/controller/qualification_contract.py",
+      "bytes": 13171,
+      "sha256": "f2fd3e1d7a4c47ccbd37055274c6cc5d8e5e17ccffd6f6357890cf4aea9f653f",
+      "mode": 420,
+      "gitBlob": "3616acbe363f84e80427542597d0151086850c1b",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Source/controller/qualification_contract.py"
+    },
+    {
+      "path": "Source/controller/resource_probe.py",
+      "bytes": 1485,
+      "sha256": "3de08c12a1a14193a2b4bf26b7f893db551b5a79ed52d75de53073d54fb5c728",
+      "mode": 420,
+      "gitBlob": "0f0712f56a2a49963c1d5ab916ed2d08b28d768b",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Source/controller/resource_probe.py"
+    },
+    {
+      "path": "Source/controller/run_native.py",
+      "bytes": 26535,
+      "sha256": "5a043e94ae67ce85a3dbef2b1e8382871ecc1815c19a4f47b432663a3291060e",
+      "mode": 420,
+      "gitBlob": "494b50b5206c0111eb3c73515569f2cf345a4bb6",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Source/controller/run_native.py"
+    },
+    {
+      "path": "Source/launch-generate/GENERATOR-LAUNCH-IDENTITY.TEMPLATE.py",
+      "bytes": 2325,
+      "sha256": "66504ee109ee2b0b8ca17f533c8bbb32efd3e0fd7b64325a19cccf5e79d744a5",
+      "mode": 420,
+      "gitBlob": "8b3fc41b38eff70174dbf94dc526fad4971114fd",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Source/launch-generate/GENERATOR-LAUNCH-IDENTITY.TEMPLATE.py"
+    },
+    {
+      "path": "Source/launch-overlay/GENERATOR-LAUNCH-IDENTITY.TEMPLATE.py",
+      "bytes": 2324,
+      "sha256": "eabba22f4e5b804e11ba7ad1cdd7214761a22c7cecc039f818211004ad9e339d",
+      "mode": 420,
+      "gitBlob": "28d14a1ca65164fe1c171159845d2ee4e4fbd281",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Source/launch-overlay/GENERATOR-LAUNCH-IDENTITY.TEMPLATE.py"
+    },
+    {
+      "path": "Source/qualification/QUALIFY.py",
+      "bytes": 14963,
+      "sha256": "6354b446da199628a7d6cd0891d58cfeea1cd57189035d602701d14b565342ef",
+      "mode": 420,
+      "gitBlob": "8a327e8c06896f5dff9f80c30cefeac0804bf0cf",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Source/qualification/QUALIFY.py"
+    },
+    {
+      "path": "Source/uploader/UPLOAD.py",
+      "bytes": 5105,
+      "sha256": "af66bdade912210e1fcfe885b84187a35d0b73a5c28e27a2bf82404499b21019",
+      "mode": 420,
+      "gitBlob": "07be62ddb42b992938b804698ae6805160dc79f1",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Source/uploader/UPLOAD.py"
+    }
+  ],
+  "resolvedParentRowCount": 83,
+  "changedParentRowCount": 19,
+  "unchangedParentRowCount": 64,
+  "supplementalRows": [
+    {
+      "path": "IN-MEMORY-RECIPE.py",
+      "bytes": 2269,
+      "sha256": "08f79adb37562bf52f9369eb189c73ca8813a57d0a139d119ae134a69d72944c",
+      "mode": 420,
+      "gitBlob": "d50e8f2e2cfadb62daf6ea5ea686bd3912bd6ff4"
+    },
+    {
+      "path": "OVERLAY-README.md",
+      "bytes": 2180,
+      "sha256": "0bc4506654c91db30e4233b1eb3fcf2ce131699bef9fdc258236f1f5115dc838",
+      "mode": 420,
+      "gitBlob": "fc7f0a3d3cfd67ed124af64a4b3322c505bb149b"
+    },
+    {
+      "path": "SUCCESSOR-INVERSES.json",
+      "bytes": 94098,
+      "sha256": "57d2ad79a8c7e1ad37c257ffc5173165ebb185ef31e570a7c148b577f2347e6c",
+      "mode": 420,
+      "gitBlob": "48fc7f59966dcfdb8e7fd0b97fc905c2aa7d31cb"
+    }
+  ],
+  "payloadCountExcludingManifest": 22,
+  "payloadBytesExcludingManifest": 638888,
+  "oldBlockedReview": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "dea1b10f0250adace054e0521552896f50245de8",
+    "bytes": 10307,
+    "sha256": "36923888677881910c4069824b0d28d36dfe9193176d321468836f3955ffb386",
+    "historicalEmittedSHA256": "ccb45ed31f50fc08ef0f26d58672114e9c3a68d746f55e883fd19e410778d8ce"
+  },
+  "substantiveChanges": [
+    "CONTROL manifest explicit globalMaintenanceAuthorized false",
+    "Overlay consumer and future contract use original generator observer success label"
+  ],
+  "originalConstruction": {
+    "sourceSHA256": "8d92a1cf433aa60ec72d508c4c7934e933704fcd78541e93a0d656344747cfec",
+    "startChar": 395,
+    "endChar": 235327,
+    "literalTransforms": [
+      {
+        "old": "F=C/'immutable01'",
+        "new": "F=C/'immutable02'",
+        "count": 1
+      },
+      {
+        "old": "'checkAuthorized':False,'files':control_rows",
+        "new": "'checkAuthorized':False,'globalMaintenanceAuthorized':False,'files':control_rows",
+        "count": 1
+      },
+      {
+        "old": "SDK_ORIGINAL_GENERATION_KNOWN_SCOPE_CLOSED_AND_CUSTODY_VERIFIED",
+        "new": "SDK_GENERATOR_KNOWN_SCOPE_CLOSED_AND_OUTPUT_CUSTODY_VERIFIED",
+        "count": 2
+      }
+    ],
+    "historicalDiagnosticsUnchanged": true,
+    "publicationTailNotExecuted": true
+  },
+  "originalControlSpans": {
+    "controllerOriginalStartReadSignalReapClosureSpan": {
+      "bytes": 2628,
+      "sha256": "5c6d11485176eabec092a099de9861c8738e4ed532b2bb5227a8202fc4ac1a14"
+    },
+    "originalCASCompareBackupExclusiveNextReplaceSpan": {
+      "bytes": 413,
+      "sha256": "3df902fd92ac86212c50ad5cbe7814acb788b50bf000b6e557cd93620aaaab34"
+    },
+    "guardianOriginalBodyAndFinalCleanup": {
+      "bytes": 4655,
+      "sha256": "0d21b32d6788ebfc2f7810b5bafdb0dc650b6b0389f550c175e2648a8366f448"
+    },
+    "originalQualificationRootParser": {
+      "bytes": 304,
+      "sha256": "6ab05e2f550ee06487bce6bb28edbd9cc85b28bbd8ca2e839dbaed3a587acab4"
+    }
+  },
+  "futureObserverBindingsSeparate": true,
+  "futureActualIDsRemainNull": true,
+  "sourceScopeNoticeHeld": "msg-993bf0cee4fc4f3eae70184dc1695f76",
+  "GCPFilesWritten": 0,
+  "GitObjectsWrittenOnGCP": 0,
+  "MacCalls": 0,
+  "payloadArchivesWritten": 0,
+  "runtimeDispatches": 0,
+  "refsOrCommitsCreated": 0
+}

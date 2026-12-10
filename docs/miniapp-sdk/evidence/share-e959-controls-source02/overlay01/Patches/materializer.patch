@@ -1,0 +1,278 @@
+--- Original/materializer
++++ Source/materializer/STAGE.py
+@@ -1,17 +1,21 @@
+-"""Original absent-only standalone SDK44 materializer and inert generation controls; no generator or manager invocation."""
++"""Original absent-only selected Share fixture materializer and inert two-phase generation controls; no generator or manager invocation."""
+ import argparse, base64, datetime, hashlib, json, os, pathlib, re, signal, stat, subprocess, sys, tarfile, time
+ 
+-ROOT = pathlib.Path('/Users/m1/builds/shortcuts-actions-lab-b4c9891-3be487f3')
+-UPLOAD = pathlib.Path('/Users/m1/sentinelx/uploads/shortcuts-sdk-b4c9891-3be487f3/stage01/SOURCE-PACKET.tar.gz')
++ROOT = pathlib.Path('/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3')
++UPLOAD = pathlib.Path('/Users/m1/sentinelx/uploads/shortcuts-share-e959-1f1-3be487f3/stage01/SHARE-HOST-SOURCES.tar.gz')
++PROFILE_UPLOAD = UPLOAD.parent / 'HANLIN-SELECTED-PROFILE.tar.gz'
+ CONTROL_UPLOAD = UPLOAD.parent / 'CONTROLLER-PACKET.tar.gz'
+-RETAINED = ROOT / 'SOURCE-PACKET.tar.gz'
++RETAINED = ROOT / 'SHARE-HOST-SOURCES.tar.gz'
++PROFILE_RETAINED = ROOT / 'HANLIN-SELECTED-PROFILE.tar.gz'
+ CONTROL_RETAINED = ROOT / 'CONTROLLER-PACKET.tar.gz'
+-ARCHIVE_SHA = 'ec5ec12ca86828d71610db13a4ba84467a10912865f44bda0c2c577ace425e35'
+-CONTROL_ARCHIVE_SHA = '88662fff0db7f9acb5d228fe61c89ccc6d583bebbb9b29f3b8318e7d8b1b8e26'
+-MANIFEST_SHA = '9846b205ea7c3cf981bd504622af1c09c29fbb47d406100b7e0f5fe48762f29a'
+-CONTROL_MANIFEST_SHA = 'bbfd3da5f2e9ffaee8a972215fef0f7b990f88ed9f3ec346896a68963f38c32d'
+-CONFIG_SHA = '11825c9966caaea64d367eb6ef69842bb712c4fba0c633844e874263526c5de4'
+-CAP = 16 * 1024**2
++ARCHIVE_SHA = 'f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff'
++PROFILE_ARCHIVE_SHA = '9b79d7e17d066fa132dbef83723d2e727c59b59fcd6c5ae19fed588958c0a8d5'
++CONTROL_ARCHIVE_SHA = None
++CONTROL_ARCHIVE_BYTES = None
++MANIFEST_SHA = 'a1ba4a041fe800acf4c52333139c652ad04d70529eaf78837b737890b38946b8'
++CONTROL_MANIFEST_SHA = '959eecc9abcf90a31942ccae188c3aee016d3b24929065d74cac6ad71253a85e'
++CONFIG_SHA = '6194c327fa3778789c2159ba0a06cac88f4dba4e43c1e410853911f9cae2969c'
++CAP = 64 * 1024**2
+ OS_MARGIN = 4 * 1024**3
+ ap = argparse.ArgumentParser()
+ ap.add_argument('--root-admission-sha256', required=True)
+@@ -68,7 +72,7 @@
+     value = scope_bytes()
+     peak = max(peak, value)
+     if value > CAP:
+-        raise RuntimeError('OWN_STAGE_16_MIB_CAP')
++        raise RuntimeError('OWN_STAGE_64_MIB_CAP')
+     return value
+ 
+ def deadline(signum, frame):
+@@ -76,8 +80,8 @@
+ 
+ signal.signal(signal.SIGALRM, deadline)
+ signal.alarm(30)
+-result = {'scope': 'SDK_ORIGINAL44_SOURCE_AND_INERT_GENERATION_CONTROL_MATERIALIZATION_ONLY',
+-          'sourceCommit': 'b4c9891f9f941096a31b653615ef2a66c69a4a8d',
++result = {'scope': 'SDK_SELECTED_SHARE_SOURCE_AND_INERT_GENERATION_CONTROL_MATERIALIZATION_ONLY',
++          'sourceCommit': '1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8',
+           'owner': '/root/miniapps_share', 'agentID': 'agent-9c293c1cf55e4140a146da3aff2a16c1',
+           'conversationID': 'conv-3be487f363704f81bcec61339386b15f',
+           'rootAdmissionSHA256': args.root_admission_sha256,
+@@ -93,23 +97,29 @@
+     for path in [ROOT.parent, pathlib.Path('/Users/m1')]:
+         assert path.is_dir() and not path.is_symlink() and path.resolve() == path and path.stat().st_uid == 501
+     assert UPLOAD.parent.resolve() == UPLOAD.parent and UPLOAD.parent.stat().st_uid == 501
+-    assert {p.name for p in UPLOAD.parent.iterdir()} == {UPLOAD.name, CONTROL_UPLOAD.name}
++    assert {p.name for p in UPLOAD.parent.iterdir()} == {UPLOAD.name, PROFILE_UPLOAD.name, CONTROL_UPLOAD.name}
+     info = UPLOAD.lstat()
+     assert stat.S_ISREG(info.st_mode) and not UPLOAD.is_symlink() and info.st_uid == 501 and info.st_nlink == 1
+-    assert info.st_size == 70413 and sha(UPLOAD.read_bytes()) == ARCHIVE_SHA
++    assert info.st_size == 85267 and sha(UPLOAD.read_bytes()) == ARCHIVE_SHA
++    profile_info = PROFILE_UPLOAD.lstat()
++    assert stat.S_ISREG(profile_info.st_mode) and not PROFILE_UPLOAD.is_symlink() and profile_info.st_uid == 501 and profile_info.st_nlink == 1
++    assert profile_info.st_size == 17536936 and sha(PROFILE_UPLOAD.read_bytes()) == PROFILE_ARCHIVE_SHA
+     control_info = CONTROL_UPLOAD.lstat()
+     assert stat.S_ISREG(control_info.st_mode) and not CONTROL_UPLOAD.is_symlink() and control_info.st_uid == 501 and control_info.st_nlink == 1
+-    assert control_info.st_size == 15263 and sha(CONTROL_UPLOAD.read_bytes()) == CONTROL_ARCHIVE_SHA
+-    assert control_info.st_dev == info.st_dev
++    assert type(CONTROL_ARCHIVE_BYTES) is int and 0 < CONTROL_ARCHIVE_BYTES <= 4 * 1024**2
++    assert re.fullmatch(r'[0-9a-f]{64}', CONTROL_ARCHIVE_SHA or '')
++    assert control_info.st_size == CONTROL_ARCHIVE_BYTES and sha(CONTROL_UPLOAD.read_bytes()) == CONTROL_ARCHIVE_SHA
++    assert control_info.st_dev == profile_info.st_dev == info.st_dev
+     assert info.st_dev == ROOT.parent.stat().st_dev, 'Archive move must remain on the same filesystem'
+     with tarfile.open(CONTROL_UPLOAD, 'r:gz') as archive:
+         contract_bytes = archive.extractfile('controller/qualification_contract.py').read()
+-    assert len(contract_bytes) == 12680 and sha(contract_bytes) == '183349cc0fb6883b638a21f7fd37f493277abe9d5bc4be812a0e341af47f8f31'
++    assert len(contract_bytes) == 13171 and sha(contract_bytes) == 'f2fd3e1d7a4c47ccbd37055274c6cc5d8e5e17ccffd6f6357890cf4aea9f653f'
+     contract = {'__name__': 'sdk_qualified_stage_contract', '__file__': str(CONTROL_UPLOAD)}
+     exec(compile(contract_bytes, str(CONTROL_UPLOAD) + ':qualification_contract.py', 'exec'), contract)
+     authority_raw, authority = contract['root_authority'](args.root_authority_base64, args.root_admission_sha256,
+-        'SDK_ORIGINAL44_STAGE_ONLY', PEER, args.peer_ledger_reference)
++        'SDK_SELECTED_SHARE_STAGE_ONLY', PEER, args.peer_ledger_reference)
+     assert authority['sourceManifestSHA256'] == MANIFEST_SHA and authority['sourcePacketSHA256'] == ARCHIVE_SHA
++    assert authority['profilePacketSHA256'] == PROFILE_ARCHIVE_SHA
+     assert authority['controllerPacketSHA256'] == CONTROL_ARCHIVE_SHA and authority['controllerConfigSHA256'] == CONFIG_SHA
+     assert re.fullmatch(r'[0-9a-f]{64}', authority['qualificationRootAcceptanceSHA256'] or '')
+     qualification_raw = base64.b64decode(args.qualification_base64, validate=True)
+@@ -132,60 +142,71 @@
+     assert first['swapouts'] == second['swapouts']
+     assert min(first['freeBytes'], second['freeBytes']) >= PEER + OS_MARGIN + CAP
+     check_cap()
+-    with tarfile.open(UPLOAD, 'r:gz') as archive:
+-        members = archive.getmembers()
+-        names = [m.name for m in members]
+-        assert len(names) == len(set(names)) == len({x.casefold() for x in names}) == 45
+-        for member in members:
+-            path = pathlib.PurePosixPath(member.name)
+-            assert member.isfile() and not member.issym() and not member.islnk()
+-            assert not path.is_absolute() and '..' not in path.parts and path.as_posix() == member.name
+-            assert member.mode in (0o644, 0o755) and 0 <= member.size < 8 * 1024**2
++    with tarfile.open(CONTROL_UPLOAD, 'r:gz') as archive:
+         manifest_bytes = archive.extractfile('SOURCE-MANIFEST.json').read()
+-        assert len(manifest_bytes) == 15354 and sha(manifest_bytes) == MANIFEST_SHA
+-        source_manifest = json.loads(manifest_bytes)
+-        assert source_manifest['baseCommit'] == result['sourceCommit']
+-        assert source_manifest['sourceClosureSHA256'] == '3d4f82f98da43ef39a335d926655998732bd44d2e34502a123c7e8ab702874fb'
+-        assert source_manifest['actualGeneration'] is False
+-        source_rows = source_manifest['files']
+-        assert len(source_rows) == source_manifest['counts']['files'] == 44
+-        assert source_manifest['newOutputRootsOnly'] == ['Examples/ActionsLab/Generated', 'Examples/ActionsLab/iTorahActionsLab.xcodeproj']
+-        assert all(row['mutableByOriginalGenerator'] is False for row in source_rows)
+-        expected = {'source/' + row['path']: {**row, 'path': 'source/' + row['path']} for row in source_rows}
+-        assert len(expected) == 44 and set(names) == set(expected) | {'SOURCE-MANIFEST.json'}
+-        assert sum(row['bytes'] for row in source_rows) == source_manifest['counts']['sourceBytes'] == 268818
+-        assert sum(member.size for member in members) == 284172
+-        expected['SOURCE-MANIFEST.json'] = {'path': 'SOURCE-MANIFEST.json', 'bytes': 15354, 'sha256': MANIFEST_SHA, 'mode': 0o644}
+-        blobs = {}
+-        for member in members:
+-            b = archive.extractfile(member).read()
+-            row = expected[member.name]
+-            assert len(b) == member.size == row['bytes'] and sha(b) == row['sha256'] and member.mode == row['mode']
+-            blobs[member.name] = b
++    assert len(manifest_bytes) == 599897 and sha(manifest_bytes) == MANIFEST_SHA
++    source_manifest = json.loads(manifest_bytes)
++    assert source_manifest['baseCommit'] == result['sourceCommit'] and source_manifest['hanlinCommit'] == 'e959c3d227f2e078b1d9618e76f80221d9eac81f'
++    assert source_manifest['sourceClosureSHA256'] == '340bd7f900c4c0d51e771b3d421c13463c02f46caed0cf299ed3ab2701052a54'
++    assert source_manifest['actualGeneration'] is False
++    source_rows = source_manifest['files']
++    assert len(source_rows) == source_manifest['counts']['files'] == 1257
++    assert source_manifest['newOutputRootsOnly'] == ['sdk/Examples/ActionsLab/Generated/Host', 'sdk/Examples/ActionsLab/Generated/ComposeShare', 'sdk/Examples/ActionsLab/Generated/ComposeAction', 'sdk/Examples/ActionsLab/Generated/SpotlightPreview', 'sdk/Examples/ActionsLab/iTorahActionsLab.xcodeproj']
++    assert source_manifest['inputRootsOnly'] == ['sdk', 'hanlin-fixture']
++    assert source_manifest['protectedPreparedSubtree'] == 'sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab'
++    assert all(row['mutableByOriginalGenerator'] is False for row in source_rows)
++    assert all(not (row['path'] == prefix or row['path'].startswith(prefix + '/')) for row in source_rows for prefix in source_manifest['newOutputRootsOnly'])
++    expected = {row['path']: row for row in source_rows}
++    assert len(expected) == len({name.casefold() for name in expected}) == 1257
++    assert sum(row['bytes'] for row in source_rows) == source_manifest['counts']['sourceBytes'] == 38073635
++    host_rows = [row for row in source_rows if row['role'] not in ('installed-selected-target-source', 'accepted-installed-profile-or-receipt')]
++    profile_rows = [row for row in source_rows if row['role'] in ('installed-selected-target-source', 'accepted-installed-profile-or-receipt')]
++    assert len(host_rows) == 53 and len(profile_rows) == 1204
++    blobs = {}
++    for archive_path, selected_rows, count, byte_count in ((UPLOAD, host_rows, 53, 346357), (PROFILE_UPLOAD, profile_rows, 1204, 37727278)):
++        with tarfile.open(archive_path, 'r:gz') as archive:
++            members = archive.getmembers()
++            names = [m.name for m in members]
++            assert len(names) == len(set(names)) == len({x.casefold() for x in names}) == count
++            for member in members:
++                path = pathlib.PurePosixPath(member.name)
++                assert member.isfile() and not member.issym() and not member.islnk()
++                assert not path.is_absolute() and '..' not in path.parts and path.as_posix() == member.name
++                assert member.mode in (0o644, 0o755) and 0 <= member.size < 8 * 1024**2
++            selected = {row['path']: row for row in selected_rows}
++            assert len(selected) == count and set(names) == set(selected)
++            assert sum(row['bytes'] for row in selected_rows) == sum(member.size for member in members) == byte_count
++            for member in members:
++                b = archive.extractfile(member).read()
++                row = selected[member.name]
++                assert len(b) == member.size == row['bytes'] and sha(b) == row['sha256'] and member.mode == row['mode']
++                assert member.name not in blobs
++                blobs[member.name] = b
++    assert set(blobs) == set(expected)
+     with tarfile.open(CONTROL_UPLOAD, 'r:gz') as archive:
+         members = archive.getmembers()
+         names = [m.name for m in members]
+-        assert len(names) == len(set(names)) == len({x.casefold() for x in names}) == 7
++        assert len(names) == len(set(names)) == len({x.casefold() for x in names}) == 8
+         for member in members:
+             path = pathlib.PurePosixPath(member.name)
+             assert member.isfile() and not member.issym() and not member.islnk()
+             assert not path.is_absolute() and '..' not in path.parts and path.as_posix() == member.name
+             assert member.mode == 0o644 and 0 <= member.size < 8 * 1024**2
+         control_manifest_bytes = archive.extractfile('CONTROLLER-MANIFEST.json').read()
+-        assert len(control_manifest_bytes) == 1779 and sha(control_manifest_bytes) == CONTROL_MANIFEST_SHA
++        assert len(control_manifest_bytes) == 2106 and sha(control_manifest_bytes) == CONTROL_MANIFEST_SHA
+         control_manifest = json.loads(control_manifest_bytes)
+         assert control_manifest['owner'] == result['owner'] and control_manifest['sourceCommit'] == result['sourceCommit']
+         assert control_manifest['destination'] == str(ROOT) and control_manifest['sourceManifestSHA256'] == MANIFEST_SHA
+-        assert control_manifest['sourcePacketSHA256'] == ARCHIVE_SHA and control_manifest['sourceClosureSHA256'] == '3d4f82f98da43ef39a335d926655998732bd44d2e34502a123c7e8ab702874fb'
++        assert control_manifest['sourcePacketSHA256'] == ARCHIVE_SHA and control_manifest['profilePacketSHA256'] == PROFILE_ARCHIVE_SHA and control_manifest['sourceClosureSHA256'] == '340bd7f900c4c0d51e771b3d421c13463c02f46caed0cf299ed3ab2701052a54'
+         assert all(control_manifest[k] is False for k in ['nativeBuildAuthorized', 'nativeTestAuthorized', 'generationAuthorized', 'checkAuthorized'])
+         controls = control_manifest['files']
+-        assert len(controls) == control_manifest['fileCount'] == 6
+-        assert {row['path'] for row in controls} == {'controller/run_native.py', 'controller/phase_guard.py', 'controller/resource_probe.py', 'controller/qualification_contract.py', 'controller/RUN_CONFIG.json', '.storage-pin'}
++        assert len(controls) == control_manifest['fileCount'] == 7
++        assert {row['path'] for row in controls} == {'controller/run_native.py', 'controller/phase_guard.py', 'controller/resource_probe.py', 'controller/qualification_contract.py', 'controller/RUN_CONFIG.json', '.storage-pin', 'SOURCE-MANIFEST.json'}
+         control_expected = {row['path']: row for row in controls}
+-        assert len(control_expected) == 6 and set(names) == set(control_expected) | {'CONTROLLER-MANIFEST.json'}
+-        assert sum(row['bytes'] for row in controls) == control_manifest['totalBytes'] == 46062
+-        assert sum(member.size for member in members) == 47841
+-        control_expected['CONTROLLER-MANIFEST.json'] = {'path': 'CONTROLLER-MANIFEST.json', 'bytes': 1779, 'sha256': CONTROL_MANIFEST_SHA, 'mode': 0o644}
++        assert len(control_expected) == 7 and set(names) == set(control_expected) | {'CONTROLLER-MANIFEST.json'}
++        assert sum(row['bytes'] for row in controls) == control_manifest['totalBytes'] == 650752
++        assert sum(member.size for member in members) == 652858
++        control_expected['CONTROLLER-MANIFEST.json'] = {'path': 'CONTROLLER-MANIFEST.json', 'bytes': 2106, 'sha256': CONTROL_MANIFEST_SHA, 'mode': 0o644}
+         assert not (set(expected) & set(control_expected))
+         for member in members:
+             b = archive.extractfile(member).read()
+@@ -193,7 +214,7 @@
+             assert len(b) == member.size == row['bytes'] and sha(b) == row['sha256'] and member.mode == row['mode']
+             blobs[member.name] = b
+         expected.update(control_expected)
+-    assert len(expected) == len(blobs) == 52
++    assert len(expected) == len(blobs) == 1265
+     # These two immutable actual proofs are supplied by Root, not fabricated by this packet.
+     for name, b in [('admission/INSTALLED-QUALIFICATION.json', qualification_raw), ('admission/STAGE-AUTHORITY.json', authority_raw)]:
+         assert name not in expected and 0 < len(b) <= 65536
+@@ -201,15 +222,16 @@
+         blobs[name] = b
+     assert blobs['.storage-pin'] == contract['PIN']
+     blobs = {'.storage-pin': blobs['.storage-pin'], **{name: b for name, b in blobs.items() if name != '.storage-pin'}}
+-    assert len(expected) == len(blobs) == 54
++    assert len(expected) == len(blobs) == 1267
+     rows = list(expected.values())
+     assert sha(blobs['controller/RUN_CONFIG.json']) == CONFIG_SHA
+     cfg = json.loads(blobs['controller/RUN_CONFIG.json'])
+     assert cfg['sourceCommit'] == result['sourceCommit'] and cfg['owner'] == result['owner']
+     assert cfg['sourceManifestSHA256'] == MANIFEST_SHA and cfg['sourcePacketSHA256'] == ARCHIVE_SHA
+-    assert cfg['sourceClosureSHA256'] == '3d4f82f98da43ef39a335d926655998732bd44d2e34502a123c7e8ab702874fb'
++    assert cfg['profilePacketSHA256'] == PROFILE_ARCHIVE_SHA and cfg['hanlinCommit'] == 'e959c3d227f2e078b1d9618e76f80221d9eac81f'
++    assert cfg['sourceClosureSHA256'] == '340bd7f900c4c0d51e771b3d421c13463c02f46caed0cf299ed3ab2701052a54'
+     assert all(cfg[k] is False for k in ['nativeBuildAuthorized', 'nativeTestAuthorized', 'runtimeAuthorized'])
+-    assert set(cfg['phases']) == {'generate'}
++    assert set(cfg['phases']) == {'generate', 'overlay'}
+     for phase in cfg['phases'].values():
+         assert phase == {'authorized': False, 'rootAdmissionSHA256': None, 'peerLedgerReference': None, 'minimumPeerReserveBytes': None, 'currentPeerLedgerSHA256': None}
+     assert all(value is None for value in cfg['acceptedStage'].values())
+@@ -230,6 +252,10 @@
+     os.rename(UPLOAD, RETAINED)
+     moved = True
+     assert sha(RETAINED.read_bytes()) == ARCHIVE_SHA and not os.path.lexists(UPLOAD)
++    assert not os.path.lexists(PROFILE_RETAINED)
++    os.rename(PROFILE_UPLOAD, PROFILE_RETAINED)
++    assert sha(PROFILE_RETAINED.read_bytes()) == PROFILE_ARCHIVE_SHA and not os.path.lexists(PROFILE_UPLOAD)
++    result['profileArchiveMovedIntoOwnedRoot'] = True
+     assert not os.path.lexists(CONTROL_RETAINED)
+     os.rename(CONTROL_UPLOAD, CONTROL_RETAINED)
+     assert sha(CONTROL_RETAINED.read_bytes()) == CONTROL_ARCHIVE_SHA and not os.path.lexists(CONTROL_UPLOAD)
+@@ -250,20 +276,21 @@
+         assert path.stat().st_size == row['bytes'] and sha(path.read_bytes()) == row['sha256']
+         assert stat.S_IMODE(path.stat().st_mode) == row['mode']
+     actual = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file()}
+-    assert actual == set(blobs) | {RETAINED.name, CONTROL_RETAINED.name}
+-    assert sha(RETAINED.read_bytes()) == ARCHIVE_SHA and sha(CONTROL_RETAINED.read_bytes()) == CONTROL_ARCHIVE_SHA
+-    assert (ROOT / 'source').is_dir() and not (ROOT / 'source').is_symlink()
+-    assert not os.path.lexists(ROOT / 'execution-generate01')
+-    assert all(not os.path.lexists(ROOT / 'source' / path) for path in cfg['newGeneratedOutputRoots'])
++    assert actual == set(blobs) | {RETAINED.name, PROFILE_RETAINED.name, CONTROL_RETAINED.name}
++    assert sha(RETAINED.read_bytes()) == ARCHIVE_SHA and sha(PROFILE_RETAINED.read_bytes()) == PROFILE_ARCHIVE_SHA and sha(CONTROL_RETAINED.read_bytes()) == CONTROL_ARCHIVE_SHA
++    assert all((ROOT / name).is_dir() and not (ROOT / name).is_symlink() for name in ('sdk', 'hanlin-fixture'))
++    assert not os.path.lexists(ROOT / 'execution-generate01') and not os.path.lexists(ROOT / 'execution-overlay01')
++    assert all(not os.path.lexists(ROOT / path) for path in cfg['newGeneratedOutputRoots'])
+     assert not os.path.lexists(ROOT / 'admission/MANUAL-CONTEXT.json')
+     contract['verify_qualification'](qualification_raw, authority['qualificationSHA256'], authority['hostname'], False)
+     assert json.loads((ROOT / 'controller/RUN_CONFIG.json').read_text()) == cfg
+     result['sourcePacketSHA256'] = ARCHIVE_SHA
++    result['profilePacketSHA256'] = PROFILE_ARCHIVE_SHA
+     result['sourceManifestSHA256'] = MANIFEST_SHA
+     result['controlPacketSHA256'] = CONTROL_ARCHIVE_SHA
+     result['controlManifestSHA256'] = CONTROL_MANIFEST_SHA
+-    result['all44OriginalInputRowsExact'] = True
+-    result['allFiveControllerAndOnePinRowsExact'] = True
++    result['all1257SelectedInputRowsExact'] = True
++    result['allFiveControlsPinAndSourceManifestRowsExact'] = True
+     result['frozenPhaseFlagsRemainFalse'] = True
+     result['generatedOutputRootsRemainAbsent'] = True
+     result['newGeneratedOutputRoots'] = cfg['newGeneratedOutputRoots']
+@@ -289,7 +316,7 @@
+     result['observedPeakAllocatedBytes'] = peak
+     result['allocatedBytesBeforeReceipt'] = scope_bytes()
+     result['controllerConfigSHA256'] = CONFIG_SHA
+-    result['sourceDirectoryMaterialized'] = (ROOT / 'source').is_dir()
++    result['sourceDirectoryMaterialized'] = (ROOT / 'sdk').is_dir()
+     if created:
+         out = ROOT / 'MATERIALIZATION.json'
+         b = (json.dumps(result, indent=2) + '\n').encode()

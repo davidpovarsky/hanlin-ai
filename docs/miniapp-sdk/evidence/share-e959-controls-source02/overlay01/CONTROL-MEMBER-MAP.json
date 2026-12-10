@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "EXACT_EIGHT_CONTROL_MEMBERS_ARCHIVE_NOT_MATERIALIZED",
+  "archiveName": "CONTROLLER-PACKET.tar.gz",
+  "archiveSHA256": null,
+  "archiveBytes": null,
+  "members": [
+    {
+      "path": ".storage-pin",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable02/Metadata/.storage-pin",
+      "bytes": 291,
+      "sha256": "df2c409a16c6ed7eb623203aaed55b170ff9bb7111e137681c874928b367975e",
+      "mode": 420
+    },
+    {
+      "path": "CONTROLLER-MANIFEST.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable02/Metadata/CONTROLLER-MANIFEST.json",
+      "bytes": 2106,
+      "sha256": "959eecc9abcf90a31942ccae188c3aee016d3b24929065d74cac6ad71253a85e",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable02/Metadata/SOURCE-MANIFEST.json",
+      "bytes": 599897,
+      "sha256": "a1ba4a041fe800acf4c52333139c652ad04d70529eaf78837b737890b38946b8",
+      "mode": 420
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable02/Source/controller/RUN_CONFIG.json",
+      "bytes": 3913,
+      "sha256": "6194c327fa3778789c2159ba0a06cac88f4dba4e43c1e410853911f9cae2969c",
+      "mode": 420
+    },
+    {
+      "path": "controller/phase_guard.py",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable02/Source/controller/phase_guard.py",
+      "bytes": 5460,
+      "sha256": "7d288188173bb9f2e32647da8262b5b444a2e1a93a8f6a8ea2370d5dc56853cb",
+      "mode": 420
+    },
+    {
+      "path": "controller/qualification_contract.py",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable02/Source/controller/qualification_contract.py",
+      "bytes": 13171,
+      "sha256": "f2fd3e1d7a4c47ccbd37055274c6cc5d8e5e17ccffd6f6357890cf4aea9f653f",
+      "mode": 420
+    },
+    {
+      "path": "controller/resource_probe.py",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable02/Source/controller/resource_probe.py",
+      "bytes": 1485,
+      "sha256": "3de08c12a1a14193a2b4bf26b7f893db551b5a79ed52d75de53073d54fb5c728",
+      "mode": 420
+    },
+    {
+      "path": "controller/run_native.py",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable02/Source/controller/run_native.py",
+      "bytes": 26535,
+      "sha256": "5a043e94ae67ce85a3dbef2b1e8382871ecc1815c19a4f47b432663a3291060e",
+      "mode": 420
+    }
+  ],
+  "expandedBytes": 652858,
+  "archiveLimitBytes": 4194304
+}

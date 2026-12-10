@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_AND_DATA_ONLY_NO_OPERATIONAL_INVOCATION",
+  "roles": {
+    "uploader": {
+      "path": "Source/uploader/UPLOAD.py",
+      "bytes": 5105,
+      "sha256": "af66bdade912210e1fcfe885b84187a35d0b73a5c28e27a2bf82404499b21019",
+      "originalSHA256": "d8a1aa48147a047bdc88ded29652598ca7cfe53a49978993ade4833669eee272",
+      "inverseGroups": 12
+    },
+    "materializer": {
+      "path": "Source/materializer/STAGE.py",
+      "bytes": 21812,
+      "sha256": "55ab0ded8a5b6a8f2f8b26325beae0c2be5c6753bcd79b3a6f96695a9311c207",
+      "originalSHA256": "10e837f108657fc7132bff6844230e0e0aad14ecaeb595f16688049bd4362034",
+      "inverseGroups": 46
+    },
+    "controller": {
+      "path": "Source/controller/run_native.py",
+      "bytes": 26535,
+      "sha256": "5a043e94ae67ce85a3dbef2b1e8382871ecc1815c19a4f47b432663a3291060e",
+      "originalSHA256": "2401ab0891d951c60803185497fa1d71f892beb90afd350e465aae686858a14f",
+      "inverseGroups": 20
+    },
+    "contract": {
+      "path": "Source/controller/qualification_contract.py",
+      "bytes": 13171,
+      "sha256": "f2fd3e1d7a4c47ccbd37055274c6cc5d8e5e17ccffd6f6357890cf4aea9f653f",
+      "originalSHA256": "183349cc0fb6883b638a21f7fd37f493277abe9d5bc4be812a0e341af47f8f31",
+      "inverseGroups": 8
+    },
+    "guardian": {
+      "path": "Source/controller/phase_guard.py",
+      "bytes": 5460,
+      "sha256": "7d288188173bb9f2e32647da8262b5b444a2e1a93a8f6a8ea2370d5dc56853cb",
+      "originalSHA256": "641a975d5b29ff9dc8758b0e8d7c3ff3ffe9895197b3220fc7df0358a99f128a",
+      "inverseGroups": 3
+    },
+    "probe": {
+      "path": "Source/controller/resource_probe.py",
+      "bytes": 1485,
+      "sha256": "3de08c12a1a14193a2b4bf26b7f893db551b5a79ed52d75de53073d54fb5c728",
+      "originalSHA256": "dc80bb642ba9ba95b39bc4d3d05cdde0ae544c5d9782ebf64a3e220ae1fc4572",
+      "inverseGroups": 1
+    },
+    "config": {
+      "path": "Source/controller/RUN_CONFIG.json",
+      "bytes": 3913,
+      "sha256": "6194c327fa3778789c2159ba0a06cac88f4dba4e43c1e410853911f9cae2969c",
+      "originalSHA256": "11825c9966caaea64d367eb6ef69842bb712c4fba0c633844e874263526c5de4",
+      "inverseGroups": 1
+    },
+    "manual": {
+      "path": "Source/manual/MANUAL-CONTEXT.py",
+      "bytes": 33826,
+      "sha256": "51fd7b467c081f8d90feb41943e19052d36cd52c81ecabfcf9ff499eb6799cc4",
+      "originalSHA256": "e3afa79da7bdecf98a5b366bbcce47351cb4cf0fb1828d57c1c221689c91fb33",
+      "inverseGroups": 34
+    },
+    "qualifier": {
+      "path": "Source/qualification/QUALIFY.py",
+      "bytes": 14963,
+      "sha256": "6354b446da199628a7d6cd0891d58cfeea1cd57189035d602701d14b565342ef",
+      "originalSHA256": "8258ed83341e39c8ebe36213badab66670f9a27a42056a814ce4ad2fc76f9cda",
+      "inverseGroups": 1
+    },
+    "activation": {
+      "path": "Source/activation-generate/ACTIVATE.py",
+      "bytes": 28795,
+      "sha256": "b0951c240fe319c8d7c8d9222de31f0bde41ed7ed5a9322be239307b606894a6",
+      "originalSHA256": "53fa56146631231d48af75588855d121a894386c69c94b2fd5d5bb6b9a81a08f",
+      "inverseGroups": 42
+    },
+    "launch": {
+      "path": "Source/launch-generate/GENERATOR-LAUNCH-IDENTITY.TEMPLATE.py",
+      "bytes": 2325,
+      "sha256": "66504ee109ee2b0b8ca17f533c8bbb32efd3e0fd7b64325a19cccf5e79d744a5",
+      "originalSHA256": "ed3cd205412ab9cb28659863faf43fe4c5624ef54ad3b848386c2cd46ec723c3",
+      "inverseGroups": 10
+    },
+    "activationOverlay": {
+      "path": "Source/activation-overlay/ACTIVATE.py",
+      "bytes": 34968,
+      "sha256": "8afa54ee04faaac0c8cec512e10c485bfd8d54ded1fd5b2adb17ecba2fc74470",
+      "originalSHA256": "53fa56146631231d48af75588855d121a894386c69c94b2fd5d5bb6b9a81a08f",
+      "inverseGroups": 68
+    },
+    "launchOverlay": {
+      "path": "Source/launch-overlay/GENERATOR-LAUNCH-IDENTITY.TEMPLATE.py",
+      "bytes": 2324,
+      "sha256": "eabba22f4e5b804e11ba7ad1cdd7214761a22c7cecc039f818211004ad9e339d",
+      "originalSHA256": "ed3cd205412ab9cb28659863faf43fe4c5624ef54ad3b848386c2cd46ec723c3",
+      "inverseGroups": 11
+    },
+    "prefixGenerate": {
+      "path": "Source/activation-generate/PROOF-STDIN-PREFIX.TEMPLATE.py",
+      "bytes": 1160,
+      "sha256": "fd6556e8f80a66bb4a2cc5a9f5905faa2d7a415b2efa0e29b17d12c420a6d062",
+      "originalSHA256": "13e48ff93ba52556a73062517c4e379c14e6d722e4b39a3f1ea1e83a2f5978ba",
+      "inverseGroups": 1
+    },
+    "binderGenerate": {
+      "path": "Source/activation-generate/BIND-PROOF-DISPATCH.py",
+      "bytes": 6279,
+      "sha256": "8da3a9ab86f46808824d6f3bcdee519325a4ed04f7c54f25acc73370a73a0b0e",
+      "originalSHA256": "80f81728357604093a98ecae6ef346c6b2ebb76b192aabda9521a97b0e788070",
+      "inverseGroups": 14
+    },
+    "prefixOverlay": {
+      "path": "Source/activation-overlay/PROOF-STDIN-PREFIX.TEMPLATE.py",
+      "bytes": 1160,
+      "sha256": "9393b4b8e571694c0ae486fbb5cf592d332e3cbd9ba0b99a453d1f9f10aff251",
+      "originalSHA256": "13e48ff93ba52556a73062517c4e379c14e6d722e4b39a3f1ea1e83a2f5978ba",
+      "inverseGroups": 1
+    },
+    "binderOverlay": {
+      "path": "Source/activation-overlay/BIND-PROOF-DISPATCH.py",
+      "bytes": 6272,
+      "sha256": "5e890b65f41a9b528e543ae20653d8dcb8c60f5bc26203d4fff9e75f06563b24",
+      "originalSHA256": "80f81728357604093a98ecae6ef346c6b2ebb76b192aabda9521a97b0e788070",
+      "inverseGroups": 14
+    }
+  },
+  "allSourcesASTOrJSONParsed": true,
+  "allWholeOriginalInversesExact": true,
+  "originalDefinitions": {
+    "uploader": {
+      "total": 4,
+      "unchanged": [
+        "utc",
+        "call",
+        "sample"
+      ],
+      "changed": [
+        "upload_main"
+      ]
+    },
+    "materializer": {
+      "total": 8,
+      "unchanged": [
+        "utc",
+        "sha",
+        "call",
+        "sample",
+        "allocated",
+        "scope_bytes",
+        "deadline"
+      ],
+      "changed": [
+        "check_cap"
+      ]
+    },
+    "controller": {
+      "total": 5,
+      "unchanged": [
+        "now",
+        "clock",
+        "sha"
+      ],
+      "changed": [
+        "source_exact",
+        "output_records"
+      ]
+    },
+    "contract": {
+      "total": 9,
+      "unchanged": [
+        "_resume_regular",
+        "_raw_exact",
+        "_directory",
+        "_tool",
+        "root_authority",
+        "observe_qualification",
+        "verify_qualification",
+        "load_original_manager"
+      ],
+      "changed": [
+        "verify_manual_context"
+      ]
+    },
+    "guardian": {
+      "total": 6,
+      "unchanged": [
+        "clock",
+        "now",
+        "emit",
+        "group_state",
+        "send",
+        "stop_requested"
+      ],
+      "changed": []
+    },
+    "probe": {
+      "total": 2,
+      "unchanged": [
+        "traversal_error",
+        "get"
+      ],
+      "changed": []
+    },
+    "manual": {
+      "total": 12,
+      "unchanged": [
+        "_resume_regular",
+        "_raw_exact",
+        "_directory",
+        "_tool",
+        "root_authority",
+        "observe_qualification",
+        "verify_qualification",
+        "load_original_manager",
+        "sha",
+        "probe"
+      ],
+      "changed": [
+        "verify_manual_context",
+        "source_exact"
+      ]
+    },
+    "qualifier": {
+      "total": 9,
+      "unchanged": [
+        "_resume_regular",
+        "_raw_exact",
+        "_directory",
+        "_tool",
+        "root_authority",
+        "observe_qualification",
+        "verify_qualification",
+        "load_original_manager"
+      ],
+      "changed": [
+        "verify_manual_context"
+      ]
+    },
+    "activation": {
+      "total": 11,
+      "unchanged": [
+        "_resume_regular",
+        "_raw_exact",
+        "_directory",
+        "root_authority",
+        "verify_qualification",
+        "exact_b64",
+        "path_leaf",
+        "stable_protected"
+      ],
+      "changed": [
+        "verify_manual_context",
+        "proofs_exact",
+        "protected_rows"
+      ]
+    },
+    "launch": {
+      "total": 0,
+      "unchanged": [],
+      "changed": []
+    },
+    "activationOverlay": {
+      "total": 11,
+      "unchanged": [
+        "_resume_regular",
+        "_raw_exact",
+        "_directory",
+        "root_authority",
+        "verify_qualification",
+        "exact_b64",
+        "path_leaf",
+        "stable_protected"
+      ],
+      "changed": [
+        "verify_manual_context",
+        "proofs_exact",
+        "protected_rows"
+      ]
+    },
+    "launchOverlay": {
+      "total": 0,
+      "unchanged": [],
+      "changed": []
+    },
+    "prefixGenerate": {
+      "total": 0,
+      "unchanged": [],
+      "changed": []
+    },
+    "binderGenerate": {
+      "total": 0,
+      "unchanged": [],
+      "changed": []
+    },
+    "prefixOverlay": {
+      "total": 0,
+      "unchanged": [],
+      "changed": []
+    },
+    "binderOverlay": {
+      "total": 0,
+      "unchanged": [],
+      "changed": []
+    }
+  },
+  "candidateImports": 0,
+  "testsExecuted": 0,
+  "MacCalls": 0,
+  "archivesWritten": 0,
+  "generatorsExecuted": 0,
+  "exactControlSpans": {
+    "controllerOriginalStartReadSignalReapClosureSpan": {
+      "bytes": 2628,
+      "sha256": "5c6d11485176eabec092a099de9861c8738e4ed532b2bb5227a8202fc4ac1a14"
+    },
+    "originalCASCompareBackupExclusiveNextReplaceSpan": {
+      "bytes": 413,
+      "sha256": "3df902fd92ac86212c50ad5cbe7814acb788b50bf000b6e557cd93620aaaab34"
+    },
+    "guardianOriginalBodyAndFinalCleanup": {
+      "bytes": 4655,
+      "sha256": "0d21b32d6788ebfc2f7810b5bafdb0dc650b6b0389f550c175e2648a8366f448"
+    },
+    "originalQualificationRootParser": {
+      "bytes": 304,
+      "sha256": "6ab05e2f550ee06487bce6bb28edbd9cc85b28bbd8ca2e839dbaed3a587acab4"
+    }
+  },
+  "counts": {
+    "sourceMembers": 1257,
+    "hostMembers": 53,
+    "profileMembers": 1204,
+    "controlArchiveMembers": 8,
+    "materializedPayloads": 1267,
+    "protectedBeforeManual": 1270,
+    "protectedWithManual": 1271,
+    "protectedWithOwnLock": 1272
+  },
+  "constraints": {
+    "onlyFiveOutputRoots": [
+      "sdk/Examples/ActionsLab/Generated/Host",
+      "sdk/Examples/ActionsLab/Generated/ComposeShare",
+      "sdk/Examples/ActionsLab/Generated/ComposeAction",
+      "sdk/Examples/ActionsLab/Generated/SpotlightPreview",
+      "sdk/Examples/ActionsLab/iTorahActionsLab.xcodeproj"
+    ],
+    "protectedPreparedSubtree": "sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab",
+    "rootInputSubtrees": [
+      "sdk",
+      "hanlin-fixture"
+    ],
+    "sourceDataBytes": 38073635,
+    "controlExpandedBytes": 652858,
+    "inertConfigBothPhasesFalse": true,
+    "allNativeFalse": true,
+    "largestSelectedInputBytes": 5413583,
+    "originalPerMemberCapBytes": 8388608,
+    "acceptedMac2HelperSourceReviewSHA256": "005d993e30335dfda4a05c641f7719989a4ce4ebdd8015d166b88f81440ee1df",
+    "noUnsupportedOriginalGitModeAnnotation": true
+  },
+  "acceptedQualification": {
+    "receipt": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-e959-mac2-installed-qualification02/transport-recovery01/INSTALLED-QUALIFICATION.json",
+      "bytes": 5523,
+      "sha256": "6617fc666500920327283438ae1f2c4c59bf5f905abf58403ac41d118ceab46e",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 2476250,
+      "mtimeNS": 1796879609502767103
+    },
+    "originalSchemaRootAcceptance": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-e959-mac2-installed-qualification02/transport-recovery01/ROOT-ACCEPTANCE-ORIGINAL-SCHEMA.json",
+      "bytes": 1582,
+      "sha256": "cf9e7c4f2cd5588ffb20726763079636b7faed2b96e82ed654bd7ca95e9b5371",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 2476564,
+      "mtimeNS": 1796880127190506475
+    },
+    "additionalDescriptiveRootReview": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-e959-mac2-installed-qualification02/transport-recovery01/ROOT-ACCEPTANCE.json",
+      "bytes": 1296,
+      "sha256": "d66aae539d36e64e2a3fa63bc9d77d8dd1c24a6a21026a71a1a408af74717ae1",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 2476307,
+      "mtimeNS": 1796879752347037759
+    },
+    "originalParserUnchanged": true,
+    "sourceQualifierSHA256": "6354b446da199628a7d6cd0891d58cfeea1cd57189035d602701d14b565342ef",
+    "futureRuntimeAuthorized": false
+  }
+}

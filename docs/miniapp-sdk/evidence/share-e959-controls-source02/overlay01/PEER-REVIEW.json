@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "scope": "INDEPENDENT_TWO_JOIN_SHARE_APPLE_CONTROLS_SOURCE_OVERLAY_REVIEW",
+  "status": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "reviewer": {
+    "agent": "/root/shortcuts_source",
+    "agentId": "agent-14daa35ad629433db81cee0c1ee427f6",
+    "conversation": "conv-3be487f363704f81bcec61339386b15f"
+  },
+  "repository": "davidpovarsky/hanlin-ai",
+  "subject": {
+    "overlayManifest": {
+      "gitBlob": "0426e74fff3fda95feffa8c506879902a7665cc6",
+      "bytes": 40089,
+      "sha256": "4869fa1a31dcad478e2804cb9c22897282e9ba8b6ff3cd119df09278b33912f1"
+    },
+    "parentManifest": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/MANIFEST.json",
+      "bytes": 15949,
+      "sha256": "030a5c8ca40a325a4fbdfbd879d3890d958778b94789751d4686b98bb87d0849"
+    },
+    "objectsInReviewedOverlay": 23,
+    "totalObjectBytes": 678977,
+    "changedParentRows": 19,
+    "unchangedParentRows": 64,
+    "resolvedParentRows": 83,
+    "supplementalRows": 3,
+    "virtualProjection": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable02",
+    "virtualProjectionAbsentAtReview": true,
+    "unchangedRows": "References to the existing authenticated parent files; this review does not claim 64 newly uploaded GitHub objects."
+  },
+  "priorReview": {
+    "gitBlob": "dea1b10f0250adace054e0521552896f50245de8",
+    "bytes": 10307,
+    "sha256": "36923888677881910c4069824b0d28d36dfe9193176d321468836f3955ffb386",
+    "status": "BLOCKED_BY_TWO_CONFIRMED_CONSUMER_SCHEMA_MISMATCHES",
+    "historicalEmittedReviewSHA256": "ccb45ed31f50fc08ef0f26d58672114e9c3a68d746f55e883fd19e410778d8ce",
+    "preservedUnchanged": true
+  },
+  "resolution": [
+    {
+      "id": "F1",
+      "status": "RESOLVED_IN_REVIEWED_BLOB",
+      "path": "Metadata/CONTROLLER-MANIFEST.json",
+      "gitBlob": "b5a05c3fa0545481092b91cae2505bddc64ca6ad",
+      "sha256": "959eecc9abcf90a31942ccae188c3aee016d3b24929065d74cac6ad71253a85e",
+      "oldBytes": 2066,
+      "newBytes": 2106,
+      "change": "Exactly one 40-byte line adds globalMaintenanceAuthorized: false. Removing it restores the entire parent body; every other JSON leaf is equal. All four existing execution booleans also remain false."
+    },
+    {
+      "id": "F2",
+      "status": "RESOLVED_IN_REVIEWED_BLOBS",
+      "paths": [
+        "Source/activation-overlay/ACTIVATE.py",
+        "FUTURE-ORIGINAL-OBSERVER-CONTRACT.json"
+      ],
+      "gitBlobs": [
+        "4dd10828c9b94e7fd9136c04191240bb047c4c60",
+        "ee2b499b2151359f7a7820bb89f79ee69310e909"
+      ],
+      "requiredExactStatus": "SDK_GENERATOR_KNOWN_SCOPE_CLOSED_AND_OUTPUT_CUSTODY_VERIFIED",
+      "change": "The two expected-label literals now match the actual original 39c775 observer status and historical 9ef7 result. No observer success/failure behavior was edited."
+    }
+  ],
+  "independentChecks": {
+    "actualBlobBodies": "All 23 reviewed objects were fetched through the existing GitHub connector. Each complete body matched its declared byte count, SHA256 and independently computed Git blob SHA1.",
+    "parentMapping": "The 19 changed and 64 unchanged paths are disjoint, casefold unique and resolve exactly to all 83 parent manifest paths. Original bytes/modes/SHA256 and the new map's original Git blob IDs were checked. The original MF030a remains exact.",
+    "wholeParentInverses": {
+      "gitBlob": "48fc7f59966dcfdb8e7fd0b97fc905c2aa7d31cb",
+      "bytes": 94098,
+      "sha256": "57d2ad79a8c7e1ad37c257ffc5173165ebb185ef31e570a7c148b577f2347e6c",
+      "rows": 19,
+      "byteOffsetGroups": 253,
+      "result": "Every entire changed row restores its parent byte-for-byte.",
+      "groupsByRow": [
+        {
+          "path": "CONTROL-MEMBER-MAP.json",
+          "groups": 9
+        },
+        {
+          "path": "FUTURE-ORIGINAL-OBSERVER-CONTRACT.json",
+          "groups": 1
+        },
+        {
+          "path": "Metadata/CONTROLLER-MANIFEST.json",
+          "groups": 1
+        },
+        {
+          "path": "Patches/activation.patch",
+          "groups": 1
+        },
+        {
+          "path": "Patches/activationOverlay.patch",
+          "groups": 2
+        },
+        {
+          "path": "Patches/binderGenerate.patch",
+          "groups": 1
+        },
+        {
+          "path": "Patches/binderOverlay.patch",
+          "groups": 1
+        },
+        {
+          "path": "Patches/manual.patch",
+          "groups": 3
+        },
+        {
+          "path": "Patches/materializer.patch",
+          "groups": 3
+        },
+        {
+          "path": "REVERSE-OPERATIONS.json",
+          "groups": 211
+        },
+        {
+          "path": "ROOT-AUTHORITY-TEMPLATES.json",
+          "groups": 1
+        },
+        {
+          "path": "SOURCE-CHECKS.json",
+          "groups": 7
+        },
+        {
+          "path": "STAGED-DATA-FOOTPRINT.json",
+          "groups": 1
+        },
+        {
+          "path": "Source/activation-generate/ACTIVATE.py",
+          "groups": 1
+        },
+        {
+          "path": "Source/activation-generate/BIND-PROOF-DISPATCH.py",
+          "groups": 1
+        },
+        {
+          "path": "Source/activation-overlay/ACTIVATE.py",
+          "groups": 2
+        },
+        {
+          "path": "Source/activation-overlay/BIND-PROOF-DISPATCH.py",
+          "groups": 1
+        },
+        {
+          "path": "Source/manual/MANUAL-CONTEXT.py",
+          "groups": 3
+        },
+        {
+          "path": "Source/materializer/STAGE.py",
+          "groups": 3
+        }
+      ]
+    },
+    "originalInverseChain": {
+      "gitBlob": "09ff88274aadbac0876022ffc851884a982d127e",
+      "bytes": 275742,
+      "sha256": "7c677cfc64ce6423f4a9d3037f9ad6f7d6903391335ecc1ad1792191a7123d77",
+      "changedRoles": [
+        {
+          "role": "materializer",
+          "groups": 46,
+          "originalSHA256": "10e837f108657fc7132bff6844230e0e0aad14ecaeb595f16688049bd4362034"
+        },
+        {
+          "role": "manual",
+          "groups": 34,
+          "originalSHA256": "e3afa79da7bdecf98a5b366bbcce47351cb4cf0fb1828d57c1c221689c91fb33"
+        },
+        {
+          "role": "activation",
+          "groups": 42,
+          "originalSHA256": "53fa56146631231d48af75588855d121a894386c69c94b2fd5d5bb6b9a81a08f"
+        },
+        {
+          "role": "activationOverlay",
+          "groups": 68,
+          "originalSHA256": "53fa56146631231d48af75588855d121a894386c69c94b2fd5d5bb6b9a81a08f"
+        },
+        {
+          "role": "binderGenerate",
+          "groups": 14,
+          "originalSHA256": "80f81728357604093a98ecae6ef346c6b2ebb76b192aabda9521a97b0e788070"
+        },
+        {
+          "role": "binderOverlay",
+          "groups": 14,
+          "originalSHA256": "80f81728357604093a98ecae6ef346c6b2ebb76b192aabda9521a97b0e788070"
+        }
+      ],
+      "changedRoleGroups": 218,
+      "result": "All six changed source roles restore their complete original files. All 11 unchanged role records compare exactly as parsed JSON, including literal/hash/offset fields; unchanged original-role inverses were not replayed."
+    },
+    "derivedPatches": "All six changed patch files were independently regenerated from the actual original source and new body using the original unified-diff format; every patch byte matched.",
+    "sourceCheckTable": "All 17 source identities in the successor SOURCE-CHECKS map join the resolved bodies.",
+    "controlMembers": "Eight exact members sum to 652858 bytes, exactly 40 bytes above the parent. All member paths refer to the explicitly absent virtual immutable02 projection; no current physical projection or archive is claimed.",
+    "authorityTemplates": "All six existing Root templates remain authorized:false with peer ledger/minimum/reference null. The sole changed authority leaf is the mechanically derived manual controller-manifest hash.",
+    "footprint": "Only currentControlExpandedBytes changes by 40. Its 4 KiB allocation model remains 671744; stage model63823872 and margin3284992 are unchanged, with actual APFS allocation/timing still unqualified.",
+    "construction": "The 2269-byte recipe was read and parsed, not executed. Its parent assembly hash, exact range and three declared literal transforms were checked. Historical diagnostics and publication-tail exclusion remain explicit."
+  },
+  "preservation": {
+    "sourceManifestSHA256": "a1ba4a041fe800acf4c52333139c652ad04d70529eaf78837b737890b38946b8",
+    "sourceInputs": 1257,
+    "sourceBytes": 38073635,
+    "stagedRows": 1267,
+    "protectedSDKRows": 1271,
+    "externalEmptyLockRows": 1,
+    "protectedRows": 1272,
+    "sourceRoots": [
+      "sdk",
+      "hanlin-fixture"
+    ],
+    "controllerSpanSHA256": "5c6d11485176eabec092a099de9861c8738e4ed532b2bb5227a8202fc4ac1a14",
+    "guardianSpanSHA256": "0d21b32d6788ebfc2f7810b5bafdb0dc650b6b0389f550c175e2648a8366f448",
+    "CASSpanSHA256": "3df902fd92ac86212c50ad5cbe7814acb788b50bf000b6e557cd93620aaaab34",
+    "qualificationRootParserSHA256": "6ab05e2f550ee06487bce6bb28edbd9cc85b28bbd8ca2e839dbaed3a587acab4",
+    "criticalSpanBasis": "Previously independently checked original spans are preserved by the exact successor deltas; no controller/guardian/CAS/parser logic change occurs.",
+    "actualQualificationSHA256": "6617fc666500920327283438ae1f2c4c59bf5f905abf58403ac41d118ceab46e",
+    "actualQualificationRootSHA256": "cf9e7c4f2cd5588ffb20726763079636b7faed2b96e82ed654bd7ca95e9b5371",
+    "allExistingControlLimitsUnchanged": true,
+    "allFutureRuntimeIdentifiersAndGrantsStillUnbound": true
+  },
+  "separateObserverPrerequisite": {
+    "status": "NOT_SATISFIED_BY_THIS_SOURCE_OVERLAY",
+    "originalStageSource": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-native-poststage-observer-source01/OBSERVE.py",
+      "bytes": 32519,
+      "sha256": "4232dfa570e42935af753fa177835d0697c48631ef753b28bc8861a5376329cd"
+    },
+    "originalGenerationSource": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-post-generation-observer-source01/OBSERVE.py",
+      "bytes": 43419,
+      "sha256": "39c7752605cecd4b3109ee55e4aff10f6c82966897ec2476687a48dcebac08ac"
+    },
+    "readScope": "Both original observer source files were read completely without import or invocation.",
+    "fullRowBinding": "Stage must bind 1257 selected rows +7 control rows +control manifest/qualification/authority =1267 unique rows. SOURCE-MANIFEST is already among the seven controls and must occur once. Generation preserves1271 SDK/protocol rows plus the one existing empty lock, with all original physical fields and casefold uniqueness.",
+    "oldInputLimits": "Generation read_receipt has a65536-byte RESULT limit; verify_generation_custody separately caps each of seven phase leaves at65536. supplied_receipt also caps the prior CAS proof at65536, along with three genuinely small roles.",
+    "provenResultLowerBound": {
+      "kind": "sourceFiles subobject only; not a fabricated full runtime result",
+      "rows": 1257,
+      "compactBytes": 515652,
+      "compactSHA256": "2d3ecd441837f016c003ffb7c55dd5b4bbd50bf56adc324b5b6abddbf0f90257",
+      "indentTwoBytes": 598623,
+      "indentTwoSHA256": "0b13d8801964f895dd65bb2e1186478100dd5d125842431ad5ae7f792533e477"
+    },
+    "outputLimits": "Both originals cap output at262144. Retained complete physical models are751103 and721514 bytes. Their additional131072-byte allowances fit the proposed1048576-byte proof envelopes; those data-only adaptations still require their own exact source review.",
+    "retainedSmallRoles": "Authority, qualification, manual context, terminal, seven-file physical intake and Root acceptance remain bounded small records unless concrete separate evidence establishes otherwise. A full-vector need does not justify a blanket unlimited reader.",
+    "controlPreservation": "Stable regular/no-follow/UID/nlink/hash/mtime readers; two original public ps observations;0.3-second separation;3-second ps cap;30-second body/45-second outer route; error/status behavior and private-spec metadata-only rule must remain.",
+    "nativeAdmission": false
+  },
+  "providerEvidence": [
+    {
+      "job": "script_job_c3d56b38f9874251a3991e83507d6f30",
+      "scope": "F1 exact line and JSON inverse",
+      "returncode": 0
+    },
+    {
+      "job": "script_job_6b295cd1e90d4cca8c78c06174e912df",
+      "scope": "first three source blob deltas",
+      "returncode": 0
+    },
+    {
+      "job": "script_job_a4a0b2cecba346e7a7a4ccfb26d13968",
+      "scope": "remaining operative and future-contract deltas",
+      "returncode": 0
+    },
+    {
+      "job": "script_job_ad966f2226274a82b383a29c6cb36a9c",
+      "scope": "six changed original inverse chains only",
+      "returncode": 0
+    },
+    {
+      "job": "script_job_3abd5b0703a041739ea4de56894c5769",
+      "scope": "23 blobs,83-row map,253 complete-row inverse groups,patches and derived leaves",
+      "returncode": 0,
+      "atUTC": "2026-12-10T06:30:54.746868+00:00"
+    },
+    {
+      "job": "script_job_3beb0e4894b14f5daadc73c8295b989d",
+      "scope": "full-proof model references and RESULT sourceFiles lower bound",
+      "returncode": 0
+    }
+  ],
+  "diagnostics": [
+    {
+      "kind": "read-only retrieval",
+      "detail": "One activationOverlay.patch fetch promise rejected without a diagnostic message captured in the summary. One bounded read-only follow-up fetched the exact declared body. No source or producer retry occurred."
+    }
+  ],
+  "executionBoundary": {
+    "GCPProjectFilesWritten": 0,
+    "GitObjectsWrittenOnGCP": 0,
+    "sourceOrIndexMutation": false,
+    "reviewSavedOnGCP": false,
+    "candidateImports": 0,
+    "candidateInvocations": 0,
+    "assemblerInvocationsByReviewer": 0,
+    "archivesCreated": 0,
+    "transfers": 0,
+    "MacCalls": 0,
+    "generatorRuns": 0,
+    "nativeBuilds": 0,
+    "tests": 0,
+    "sourceWriteGateUnchanged": "5 GiB free disk /1 GiB available RAM; no capacity re-probe or gate relaxation by this review",
+    "futureRootAuthorityIssued": false,
+    "onlyReviewPublication": "Root-authorized unreferenced immutable GitHub blob; no refs/trees/commits by reviewer",
+    "localLiveActivityDonorStillPaused": true
+  },
+  "issuedAtUTC": "2026-12-10T06:33:33.598760+00:00"
+}

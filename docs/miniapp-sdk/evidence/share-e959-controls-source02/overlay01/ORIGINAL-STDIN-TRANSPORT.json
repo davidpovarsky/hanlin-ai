@@ -1,0 +1,55 @@
+{
+  "status": "READ_ONLY_ORIGINAL_STDIN_TRANSPORT_CONFIRMED",
+  "dispatch": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-native-stage01/UPLOAD-DISPATCH.sh",
+    "bytes": 146439,
+    "sha256": "052fbd4d438ea73bf90cae2466a49a8d451eb82eb030916777812a7fc3dd53cf"
+  },
+  "payload": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-native-stage01/UPLOAD-PAYLOAD.json",
+    "bytes": 141510,
+    "sha256": "e2b7d2fa3200a015dc4c186f5d974fa664d23b5c4aa507728565e31ca6f77cdc"
+  },
+  "uploader": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-native-stage01/UPLOAD.py",
+    "bytes": 4760,
+    "sha256": "d8a1aa48147a047bdc88ded29652598ca7cfe53a49978993ade4833669eee272"
+  },
+  "shellPrologueLines": [
+    "exec /opt/homebrew/opt/python@3.12/libexec/bin/python3 -S -B -u - <<'SDK_FIXED_TWO_ARCHIVES_UPLOAD'"
+  ],
+  "payloadAssignmentShape": "payload=__import__('json').loads('{\"authorityBase6<exact JSON string literal>",
+  "payloadLiteralBytes": 141510,
+  "payloadLiteralSHA256": "e2b7d2fa3200a015dc4c186f5d974fa664d23b5c4aa507728565e31ca6f77cdc",
+  "externalPayloadJSONValueExact": true,
+  "uploaderAppendedByteExact": true,
+  "shellEpilogue": "\nSDK_FIXED_TWO_ARCHIVES_UPLOAD\n",
+  "payloadKeys": [
+    "authorityBase64",
+    "authoritySHA256",
+    "contractBase64",
+    "files",
+    "peerLedgerReference",
+    "peerReserveBytes",
+    "qualificationBase64"
+  ],
+  "files": [
+    {
+      "name": "SOURCE-PACKET.tar.gz",
+      "bytes": 70413,
+      "sha256": "ec5ec12ca86828d71610db13a4ba84467a10912865f44bda0c2c577ace425e35",
+      "base64Characters": 93884
+    },
+    {
+      "name": "CONTROLLER-PACKET.tar.gz",
+      "bytes": 15263,
+      "sha256": "88662fff0db7f9acb5d228fe61c89ccc6d583bebbb9b29f3b8318e7d8b1b8e26",
+      "base64Characters": 20352
+    }
+  ],
+  "packetSourceReadOnMac": false,
+  "base64DecodedBeforeWrites": true,
+  "noNewTransportEngineNeededForPayloadValue": true,
+  "newLargeTransportRuntimeOrEndpointLimitQualified": false,
+  "execution": false
+}
