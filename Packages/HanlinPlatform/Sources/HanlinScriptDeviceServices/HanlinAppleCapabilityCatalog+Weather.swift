@@ -133,7 +133,7 @@ extension HanlinAppleCapabilityCatalog {
             operationResponse["$defs"] = reachableDefinitions(in: operationResponse, definitions: definitions)
             var requestSchema = object(request, required: required)
             switch operation {
-            case .dailySummary, .hourlyStatistics, .dailyStatistics, .monthlyStatistics:
+            case .hourly, .daily, .dailySummary, .hourlyStatistics, .dailyStatistics, .monthlyStatistics:
                 requestSchema["dependentRequired"] = ["startDate": ["endDate"], "endDate": ["startDate"]]
             default: break
             }
