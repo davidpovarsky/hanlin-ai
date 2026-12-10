@@ -176,8 +176,14 @@ public actor HanlinMiniAppDataStore {
                 if values.isSymbolicLink == true { enumerator.skipDescendants(); continue }
                 if values.isRegularFile == true {
                     let areaRootPath = areaRoot.path(percentEncoded: false)
-                    let prefixCount = areaRootPath.hasSuffix("/") ? areaRootPath.count : areaRootPath.count + 1
-                    result.append(String(item.path(percentEncoded: false).dropFirst(prefixCount)))
+                    let prefix = areaRootPath.hasSuffix("/") ? areaRootPath : areaRootPath + "/"
+                    let itemPath = item.path(percentEncoded: false)
+                    // A leading combining scalar can share the slash's Character.
+                    // File paths need an exact prefix and suffix in UTF-8 instead.
+                    guard itemPath.utf8.starts(with: prefix.utf8) else {
+                        throw HanlinMiniAppDataError.invalidPath(item.lastPathComponent)
+                    }
+                    result.append(String(decoding: itemPath.utf8.dropFirst(prefix.utf8.count), as: UTF8.self))
                 }
             }
             return result.sorted()
@@ -216,7 +222,7 @@ public actor HanlinMiniAppDataStore {
         checked = checked.standardizedFileURL
         let basePath = base.path(percentEncoded: false)
         let prefix = basePath.hasSuffix("/") ? basePath : basePath + "/"
-        guard checked.path(percentEncoded: false).hasPrefix(prefix) else {
+        guard checked.path(percentEncoded: false).utf8.starts(with: prefix.utf8) else {
             throw HanlinMiniAppDataError.invalidPath(path)
         }
         return checked
