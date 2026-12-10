@@ -7,6 +7,7 @@ The local lease records this controller, not a mac-storage-launched build.
 from __future__ import annotations
 
 import argparse
+import copy
 import datetime
 import fcntl
 import hashlib
@@ -185,6 +186,154 @@ def build_context(request, admission, baseline, request_reference):
             "temporaryRoot": temporary, "environment": environment, "allocationRoots": roots,
             "baseline": baseline, "admission": admission, "requestReference": request_reference,
             "continuationData": continuation}
+
+
+
+def monitor_probe_record(row, argv, controller_pid):
+    """Exclude only this completed observation process, never historical PID numbers."""
+    ending = row.get("termination", {})
+    native.require(row.get("argv") == argv and type(row.get("pid")) is int
+            and row["pid"] > 1 and row.get("pgid") == row["pid"]
+            and row["pid"] != controller_pid and row.get("exitCode") == 0
+            and row.get("processExitCode") == 0 and row.get("timedOut") is False
+            and ending.get("exit_code") == 0 and ending.get("signal_sent") is False
+            and ending.get("forced_kill") is False
+            and ending.get("owned_process_group") == row["pid"]
+            and ending.get("owned_process_group_empty") is True
+            and ending.get("owned_group_status") == "CONFIRMED_EMPTY",
+            "Observation utility lacks natural-zero owned closure")
+    return {"pid": row["pid"], "pgid": row["pgid"], "argv": argv,
+            "stdout": row["stdout"], "stdoutSHA256": row["stdoutSHA256"],
+            "stderr": row["stderr"], "stderrSHA256": row["stderrSHA256"],
+            "termination": copy.deepcopy(ending)}
+
+def owned_pid_snapshot(text, controller_pid, controller_pgid, probe_pid,
+                       native_pgid=None, native_running=False):
+    """Select controller, current native group and their observed PPID descendants."""
+    native.require(isinstance(text, str) and len(text.encode()) <= 8 * 1024 ** 2,
+            "PID/PPID/PGID inventory is absent or oversized")
+    native.require(type(controller_pid) is int and controller_pid > 0
+            and type(controller_pgid) is int and controller_pgid > 0
+            and type(probe_pid) is int and probe_pid > 0 and probe_pid != controller_pid,
+            "Actual controller/observation identity is required")
+    native.require(native_pgid is None or type(native_pgid) is int and native_pgid > 0,
+            "Malformed actual native group")
+    native.require(type(native_running) is bool and (not native_running or native_pgid is not None),
+            "Live native state requires its actual owned group")
+    table = {}
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        fields = line.split()
+        native.require(len(fields) == 3 and all(re.fullmatch(r"[0-9]+", value) for value in fields),
+                "Malformed PID/PPID/PGID inventory row")
+        pid, parent, group = map(int, fields)
+        native.require(pid not in table and (pid > 0 or pid == parent == group == 0),
+                "Duplicate or invalid PID identity")
+        table[pid] = (parent, group)
+    native.require(controller_pid in table and table[controller_pid][1] == controller_pgid,
+            "Actual controller is missing or changed in PID inventory")
+    native.require(table.get(probe_pid) == (controller_pid, probe_pid)
+            and sum(group == probe_pid for _, group in table.values()) == 1,
+            "Identity utility scope is not its exact childless observation process")
+    # The exact ps row is removed only after monitor_probe_record proved its closure.
+    # A later sample receives its own record; PID reuse is never globally excluded.
+    del table[probe_pid]
+    if native_running:
+        native.require(native_pgid in table and table[native_pgid][1] == native_pgid,
+                "Live original native leader is missing or changed")
+    selected = {controller_pid}
+    if native_pgid is not None:
+        selected.update(pid for pid, (_, group) in table.items() if group == native_pgid)
+    while True:
+        added = {pid for pid, (parent, _) in table.items() if parent in selected}
+        if added <= selected:
+            break
+        selected |= added
+    native.require(all(pid > 0 for pid in selected), "Invalid owned descendant identity")
+    return {pid: table[pid] for pid in sorted(selected)}
+
+def parse_owned_rss(text, expected, controller_pid):
+    native.require(isinstance(text, str) and len(text.encode()) <= 8 * 1024 ** 2
+            and isinstance(expected, dict) and controller_pid in expected,
+            "Owned RSS output or authenticated snapshot is absent")
+    observed = {}
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        fields = line.split()
+        native.require(len(fields) == 4 and all(re.fullmatch(r"[0-9]+", value) for value in fields),
+                "Malformed targeted PID/PPID/PGID/RSS row")
+        pid, parent, group, rss_kib = map(int, fields)
+        native.require(pid in expected and pid not in observed and (parent, group) == expected[pid],
+                "Targeted RSS identity is extra, duplicated or changed")
+        observed[pid] = {"pid": pid, "ppid": parent, "pgid": group, "rssBytes": rss_kib * 1024}
+    native.require(controller_pid in observed and observed[controller_pid]["rssBytes"] > 0,
+            "Live controller RSS is missing or unproved")
+    return sum(row["rssBytes"] for row in observed.values()), [observed[pid] for pid in sorted(observed)]
+
+def confirm_owned_membership(before, after, rss_rows, controller_pid):
+    native.require(controller_pid in before and controller_pid in after
+            and after[controller_pid] == before[controller_pid],
+            "Actual controller membership is missing or changed")
+    native.require(set(after).issubset(before) and all(after[pid] == before[pid] for pid in after),
+            "Owned descendant membership grew or changed during RSS observation")
+    measured = {row["pid"] for row in rss_rows}
+    native.require(controller_pid in measured and measured.issubset(before),
+            "RSS membership is missing the controller or is extra")
+    absent = []
+    for pid in sorted((set(before) - set(after)) | (set(before) - measured)):
+        native.require(pid != controller_pid, "Controller absence cannot qualify an RSS observation")
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            absent.append({"pid": pid, "signal": 0, "observation": "ProcessLookupError",
+                           "positivelyAbsent": True})
+        except OSError as error:
+            raise RuntimeError("Missing owned PID absence is unknown: " + str(pid)) from error
+        else:
+            raise RuntimeError("Missing or regrouped owned PID still exists: " + str(pid))
+    return absent
+
+def owned_rss_observation(capture, controller_pid, controller_pgid, native_process, deadline=None):
+    """Use <=20s total work for identities, owned RSS and a final membership join."""
+    began = time.monotonic()
+    until = min(began + 20, deadline) if deadline is not None else began + 20
+    native.require(until - began > 10, "RSS observation lacks its finite identity/recheck reserve")
+    identity_argv = ["/bin/ps", "-axo", "pid=,ppid=,pgid="]
+    text, probe = capture(identity_argv, min(5, until - time.monotonic() - 5))
+    native_pgid = native_process.pid if native_process is not None else None
+    native_running = native_process is not None and native_process.poll() is None
+    expected = owned_pid_snapshot(text, controller_pid, controller_pgid, probe["pid"],
+                                  native_pgid, native_running)
+    remaining = until - time.monotonic()
+    native.require(remaining > 5, "RSS observation cannot retain its final membership check")
+    pids = ",".join(str(pid) for pid in expected)
+    native.require(len(pids) <= 32768, "Targeted PID argument exceeds finite command scope")
+    rss_limit = min(15, remaining - 5)
+    text, rss_probe = capture(["/bin/ps", "-p", pids, "-o", "pid=,ppid=,pgid=,rss="], rss_limit)
+    total, rows = parse_owned_rss(text, expected, controller_pid)
+    remaining = until - time.monotonic()
+    native.require(remaining > 0, "RSS observation expired before membership recheck")
+    membership_limit = min(5, remaining)
+    text, final_probe = capture(identity_argv, membership_limit)
+    still_running = native_process is not None and native_process.poll() is None
+    after = owned_pid_snapshot(text, controller_pid, controller_pgid, final_probe["pid"],
+                               native_pgid, still_running)
+    absent = confirm_owned_membership(expected, after, rows, controller_pid)
+    elapsed = time.monotonic() - began
+    native.require(time.monotonic() <= until and elapsed <= 20, "RSS observation exceeded its finite work budget")
+    identities = lambda value: [{"pid": pid, "ppid": pair[0], "pgid": pair[1]}
+                                for pid, pair in value.items()]
+    return total, {"method": "PID_PPID_PGID_ONLY_THEN_OWNED_RSS_AND_MEMBERSHIP_RECHECK",
+        "budgetSeconds": 20, "elapsedSeconds": elapsed, "targetedRSSLimitSeconds": rss_limit,
+        "membershipRecheckLimitSeconds": membership_limit, "controllerPID": controller_pid,
+        "controllerPGID": controller_pgid, "nativePGID": native_pgid,
+        "selectedIdentities": identities(expected), "finalIdentities": identities(after),
+        "actualRSSRows": rows, "confirmedExitedPIDs": absent,
+        "completedObservationUtilities": [probe, rss_probe, final_probe],
+        "unknownRSSAccepted": False, "historicalPIDExclusions": False,
+        "scope": "controller/current native group and PPID descendants; only each completed ps observation is excluded"}
 
 
 class LocalGaugeRunner(gauge.GaugeRunner):
@@ -399,37 +548,32 @@ class LocalGaugeRunner(gauge.GaugeRunner):
         free = self.free()
         floor = budget["peerGrowthBytes"] + budget["osMarginBytes"]
         native.require(free >= floor, "Actual local free space crossed the protected peer/OS floor")
-        remaining = min(self.remaining(cleanup=cleanup), (deadline - time.monotonic()) if deadline else 30)
+        remaining = min(self.remaining(cleanup=cleanup),
+                        deadline - time.monotonic() if deadline else 30)
         native.require(remaining > 25, "Observation would consume native deadline")
         pressure = int(self.utility(["/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level"],
-                                    seconds=min(5, remaining - 20), cleanup=cleanup))
-        raw = self.utility(["/bin/ps", "-axo", "pid=,ppid=,pgid=,rss="],
-                           seconds=min(20, remaining - 20), cleanup=cleanup).decode()
-        table = []
-        for line in raw.splitlines():
-            fields = line.split()
-            native.require(len(fields) == 4 and all(x.isdigit() for x in fields), "Incomplete process/RSS observation")
-            table.append(tuple(map(int, fields)))
-        native.require(any(row[0] == os.getpid() for row in table), "RSS observation omitted this controller")
-        pids = {os.getpid()}
-        if process:
-            pids.add(process.pid)
-        while True:
-            added = {pid for pid, parent, group, _ in table if parent in pids or (process and group == process.pid)}
-            if added <= pids:
-                break
-            pids |= added
-        rss = sum(kib * 1024 for pid, _, _, kib in table if pid in pids)
+            seconds=min(5, remaining - 20), cleanup=cleanup))
+        def capture(argv, seconds):
+            raw = self.utility(argv, seconds=seconds, cleanup=cleanup)
+            row = self.data["localUtilities"][-1]
+            probe = monitor_probe_record(row, argv, os.getpid())
+            native.require(Path(row["stderr"]).stat().st_size == 0, "RSS observation emitted diagnostics")
+            return raw.decode(), probe
+        rss, evidence = owned_rss_observation(capture, os.getpid(), os.getpgrp(), process, deadline)
         cap = budget["maxRSSBytes"]
-        row = {"at": native.now(), "stage": self.stage, "freeBytes": free, "protectedFloorBytes": floor,
-               "pressure": pressure, "aggregateRSSBytes": rss, "maxRSSBytes": cap, "observedOwnedPIDs": sorted(pids)}
+        row = {"at": native.now(), "stage": self.stage, "freeBytes": free,
+               "protectedFloorBytes": floor, "pressure": pressure,
+               "aggregateRSSBytes": rss, "maxRSSBytes": cap,
+               "observedOwnedPIDs": [value["pid"] for value in evidence["selectedIdentities"]],
+               "ownedRSSObservation": evidence}
         self.data["resourceSamples"].append(row)
         self.save()
         native.require(pressure < 4 and rss <= cap, "Actual aggregate RSS/pressure exceeds local admission")
         if allocation:
             row["allocation"] = self.allocation(deadline=deadline)
             self.save()
-            native.require(row["allocation"]["chargedNewBytes"] <= budget["ownNewBytes"], "Local incremental allocation exceeded")
+            native.require(row["allocation"]["chargedNewBytes"] <= budget["ownNewBytes"],
+                    "Local incremental allocation exceeded")
         return row
 
     def disk_admission(self, stage, label):

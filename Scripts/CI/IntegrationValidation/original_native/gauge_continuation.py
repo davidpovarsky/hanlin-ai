@@ -341,8 +341,8 @@ def run_test_only(runner):
         native.require(row["bytes"] > 0, "Retained selected binary is empty")
     owner = copy.deepcopy(data["ready"]["owner"])
     owner.update(createdByThisAttempt=False, createdByOriginalPreparation=True,
-                 creationProof=data["spec"]["deviceReady"], creationRunID=data["ready"]["runID"],
-                 creationRunAttempt=data["ready"]["runAttempt"],
+                 creationProof=data["spec"]["deviceReady"], creationRunID=data["ready"]["owner"]["runID"],
+                 creationRunAttempt=data["ready"]["owner"]["runAttempt"],
                  runID=runner.run_id, runAttempt=runner.attempt, source=runner.data["source"])
     runner.owner = owner
     runner.data["ownedSimulator"] = owner
