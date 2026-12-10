@@ -48,6 +48,11 @@ on:
         required: true
         default: false
         type: boolean
+      testflight_hold_before_upload:
+        description: With testflight_upload, retain the signed candidate after all release gates without uploading
+        required: false
+        default: false
+        type: boolean
       testflight_existing_build_number:
         description: Existing uploaded build to distribute without rebuilding (requires testflight_upload)
         required: false
@@ -3919,6 +3924,7 @@ jobs:
     uses: ./.github/workflows/testflight.yml
     with:
       upload_to_testflight: true
+      hold_before_upload: ${{ inputs.testflight_hold_before_upload }}
       skip_simulator_tests: ${{ inputs.target_validation_group == 'testflight_device_upload' }}
       existing_build_number: ${{ inputs.testflight_existing_build_number }}
       audience_source_build: ${{ inputs.testflight_audience_source_build }}
