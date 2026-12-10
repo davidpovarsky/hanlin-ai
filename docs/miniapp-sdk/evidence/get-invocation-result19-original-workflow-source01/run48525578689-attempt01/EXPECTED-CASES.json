@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "methodCount": 10,
+  "expectedExpandedCases": 19,
+  "actualRuntimeExecuted": false,
+  "cases": [
+    {
+      "ordinal": 1,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier",
+      "argument": "no arguments",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 2,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "originalReceiptReturnsNativeBytesOrLosslessJSON",
+      "argument": "string: שלום MiniApps\\nשורה שנייה — exact input",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 3,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "originalReceiptReturnsNativeBytesOrLosslessJSON",
+      "argument": "data bytes: [0,255,128,10,42]",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 4,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "originalReceiptReturnsNativeBytesOrLosslessJSON",
+      "argument": "object: integer=Int64.max, boolean=true, nothing=null, nested=[עברית,-42]",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 5,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "originalReceiptReturnsNativeBytesOrLosslessJSON",
+      "argument": "array: [9007199254740993,false,null]",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 6,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded",
+      "argument": "no arguments",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 7,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults",
+      "argument": "no arguments",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 8,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "terminalFailuresNeverExposeAValue",
+      "argument": "failed",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 9,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "terminalFailuresNeverExposeAValue",
+      "argument": "stale",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 10,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "terminalFailuresNeverExposeAValue",
+      "argument": "expired",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 11,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "terminalFailuresNeverExposeAValue",
+      "argument": "deferred",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 12,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "terminalFailuresNeverExposeAValue",
+      "argument": "needsForeground",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 13,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes",
+      "argument": "no arguments",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 14,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback",
+      "argument": "no arguments",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 15,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry",
+      "argument": "no arguments",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 16,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation",
+      "argument": "no arguments",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 17,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+      "argument": "text",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 18,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+      "argument": "data",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    },
+    {
+      "ordinal": 19,
+      "suite": "HanlinGetInvocationResultTests",
+      "method": "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+      "argument": "json",
+      "identityKind": "source-derived expected argument case; not an observed test-result display name",
+      "actualStatus": "NOT_RUN",
+      "actualTestEvent": null,
+      "reason": "Selected workflow job ended cancelled with no assigned runner and no executed steps."
+    }
+  ]
+}

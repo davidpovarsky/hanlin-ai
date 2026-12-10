@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "status": "ROOT_ACCEPTED_ORIGINAL_FAILED_RUN_AND_LATER_CAUSE_EVIDENCE",
+  "owner": "/root",
+  "atUTC": "2026-12-10T12:19:55.599475+00:00",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceHead": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+  "runID": 48525578689,
+  "runAttempt": 1,
+  "selectedJobID": 149079338079,
+  "objects": 27,
+  "totalBytes": 174980,
+  "all27CompleteGitBodiesRehashed": true,
+  "originalRootFilesReadAndCompared": [
+    "/dev/shm/hanlin-get-result19-ci-3be487f3/ROOT-WORKFLOW-REVIEW.json",
+    "/dev/shm/hanlin-get-result19-ci-3be487f3/DISPATCH-PRECHECK.json",
+    "/dev/shm/hanlin-get-result19-ci-3be487f3/DISPATCH-INTENT.json",
+    "/dev/shm/hanlin-get-result19-ci-3be487f3/DISPATCH-PAYLOAD.json",
+    "/dev/shm/hanlin-get-result19-ci-3be487f3/DISPATCH-RESPONSE.json"
+  ],
+  "workflowConclusion": "failure",
+  "selectedJobConclusion": "cancelled",
+  "all30JobsZeroSteps": true,
+  "other29JobsSkipped": true,
+  "sourceMethods": 10,
+  "expectedCases": 19,
+  "all19ActualStatus": "NOT_RUN",
+  "cause": "HOSTED_RUNNER_ACQUISITION_FAILURE_BEFORE_EXECUTION",
+  "exactAnnotationSHA256": "ecb43691ce7cb7fd8f5149b405febad6a9e29035159d3bb3e711473e15b0d800",
+  "historicalUnknownCausePreserved": true,
+  "laterCauseSeparateAddendum": true,
+  "compilerOrTestFailureClaim": false,
+  "testOrWorkflowRetry": false,
+  "sourceOrWorkflowMutation": false,
+  "manifest": "bcb30f9e7d721ed14a18bba1944526888ffdcee5",
+  "causeManifest": "3dcc64faedb522f8e61fe9cee80e6ad1476bb0d4",
+  "rows": [
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "Root/ROOT-WORKFLOW-REVIEW.json",
+      "gitBlob": "8c0434b2a358f3a16e60d63141e638f978aab55a",
+      "bytes": 5287,
+      "sha256": "be2a9c83d040088a26548f1868b5d04a08f115a626001ee7efd34e7c78472774"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "Root/DISPATCH-PRECHECK.json",
+      "gitBlob": "bdad2d6d511ddc44bc93c6d35c48e772d15f4d01",
+      "bytes": 1380,
+      "sha256": "71c80ba0802e3f7b71a21f2b0328bd1310fd083f45284af64cbde3eb5014dbed"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "Root/DISPATCH-INTENT.json",
+      "gitBlob": "a0862786c13b44edd0ba17605ab33e96780aea8d",
+      "bytes": 719,
+      "sha256": "8248e0a7de965a0da285d798830afa6b2713d772540046e0dc8b2db5e811a4f6"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "Root/DISPATCH-PAYLOAD.json",
+      "gitBlob": "4661ce955fd6a7fc09fca8d220323e59c114996d",
+      "bytes": 1078,
+      "sha256": "93e1d4ee6e07e362a971e8e7931cd6142f5f3622e088879609d146afed2aefc2"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "Root/DISPATCH-RESPONSE.json",
+      "gitBlob": "bf01bd4563052791b8c3827dd870b2af265ff5a9",
+      "bytes": 2065,
+      "sha256": "4bb229f9d089112d6f84b48d7ebbf45380f69bde5da092b47124a4320e5eb42c"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "API/RUN-DISCOVERY.original.json",
+      "gitBlob": "c07fc78ad5005f65b283a5e4034a1e996c9fad93",
+      "bytes": 14515,
+      "sha256": "4df785d21eaf7178c4368bb3d2f54a7129fef254056eac175573837b3479cfc9"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "API/JOBS-QUEUED.original.json",
+      "gitBlob": "bf848ad509212095a38571a0bd356b2bd65215b2",
+      "bytes": 29488,
+      "sha256": "0c02fb0ab9aa194713f7163933694398b80188725333cd507af14ad376e5789e"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "Root/AUTHORITY-NOTICE.normalized.json",
+      "gitBlob": "da844a7d6341eb76d3b8ba5998d85c2cc32c8eaf",
+      "bytes": 2175,
+      "sha256": "b1045b334c7df74c19d0841fe9e25bdf4613d814111dd701e5f4e6d3e40022a8"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "QUEUED-CHECKPOINT.json",
+      "gitBlob": "91cee67cbad72f69fc914b4eed1733c54b6da151",
+      "bytes": 6756,
+      "sha256": "274333f3907eb6a4d0f6fd8a7a34e0169e1b517dbb099816a3ecd2c073bf2383"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "API/RUN-TERMINAL.original.json",
+      "gitBlob": "af0e2f873e296ec7cffcb2dfe49f99d532c2c11e",
+      "bytes": 14487,
+      "sha256": "6fd7ef58a14cd8cd8cdc6b7322c26e43f64c49f9d4a4352be8a88d88949570df"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "API/JOBS-TERMINAL.original.json",
+      "gitBlob": "c254e247cc1cf8a78835e0dfc733b791fd70abab",
+      "bytes": 29506,
+      "sha256": "b87ce51ad3871b521836226a0ef7b70be5581745b396c5b67689af38a43e50a6"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "API/OWN-BRANCH-RUNS-TERMINAL.original.json",
+      "gitBlob": "879619cc4a8d6f3150c37191b51404d88025e1f3",
+      "bytes": 14523,
+      "sha256": "0b8c0bce9d7424150961e6d6e50953863e9d947d8a25324462cc215ca1841c2d"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "API/JOB-LOG-LOOKUP.normalized.json",
+      "gitBlob": "c90aaa52a051da559e089d32cbd99085cacfc360",
+      "bytes": 482,
+      "sha256": "697ecb4d1c7aae58564109ca19808cb9e25c804c695938743cba9a47fb7fd8a4"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "API/CHECK-RUN-LOOKUP.normalized.json",
+      "gitBlob": "00c134afa690837f8fb8d7e345e49f23196ca20d",
+      "bytes": 299,
+      "sha256": "55f8ccb33e938b29f0996f25a290d346ca9653484709329826252719ec7fe538"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "RESULT.json",
+      "gitBlob": "9115a4a52debf517f079e756001819a9f57cbc26",
+      "bytes": 5206,
+      "sha256": "eabc30f0b4e2895632aff02bfe16fecf1070a901f099d240f40da4161dc62347"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "EXPECTED-CASES.json",
+      "gitBlob": "5014b153abea487234b7ecc4aa0d0e865e79c8a0",
+      "bytes": 9031,
+      "sha256": "a5ea58b45170557aa6811d73a2499716e768452b501574ab1765853736fa57d5"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "README.md",
+      "gitBlob": "b5b58987212391e1385ef3e9598bd085461bb915",
+      "bytes": 3614,
+      "sha256": "0e0f6722242a2fa8c0ac8acbc1f01284924b65cd643b8d30e15039dd4ac96476"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "COPY-MAP.json",
+      "gitBlob": "de6e98f54826673a18814aa8d9c85924ef6220e0",
+      "bytes": 8147,
+      "sha256": "4a4b8b7796db2220dea267a8d796ae4fa1f23f39c21c01a2bb454075de3fd33f"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01/cause01",
+      "relativePath": "ANNOTATIONS.original.json",
+      "gitBlob": "845d169dda1b1fca183da8bf9be076b4dac1c4cd",
+      "bytes": 345,
+      "sha256": "ecb43691ce7cb7fd8f5149b405febad6a9e29035159d3bb3e711473e15b0d800"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01/cause01",
+      "relativePath": "READ-RECEIPT.original.json",
+      "gitBlob": "d3a53dace6d13f084aeee493aa12fab2e3869064",
+      "bytes": 907,
+      "sha256": "e073da5e046b34f4507880fd3676e2c77c5a8ce549108cfd6abbe279a5720cea"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01/cause01",
+      "relativePath": "ANNOTATION-READ.py",
+      "gitBlob": "848a676871627a59c6a4cd6de21c46283550f160",
+      "bytes": 849,
+      "sha256": "29d3a5d887f32a375c9e8fd3711c5363de165ce16041e241939cf23e46de99f4"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01/cause01",
+      "relativePath": "CAUSE-ADDENDUM.json",
+      "gitBlob": "bbc5428f76756dd0369c680a41b388c3edb52fe9",
+      "bytes": 2768,
+      "sha256": "b0c8138a1d9b23ac8778a9e4574bff501d876d3ef1078d24c26dbf5f9d6fd6d1"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01/cause01",
+      "relativePath": "COPY-MAP.json",
+      "gitBlob": "4b0e20ea1fb1770b99eece757d08ba702384ca7e",
+      "bytes": 1860,
+      "sha256": "4c15e4aeb84fd6660f5d4e5ed30c27864efa319aaae6f22ed57e9cca6d017340"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01/cause01",
+      "relativePath": "READBACK.json",
+      "gitBlob": "7b8bc025addc8c015a602d4af8785646b8dcca8a",
+      "bytes": 2357,
+      "sha256": "95794b5c9569d636b4f73ae26df2db82ec43a53c72499b439d71b66bf9934a68"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "MANIFEST.json",
+      "gitBlob": "bcb30f9e7d721ed14a18bba1944526888ffdcee5",
+      "bytes": 8604,
+      "sha256": "0963433d2038bedca401d94a32d32c7465428792f33aa03fd0ee97fd8dc3f854"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+      "relativePath": "READBACK.json",
+      "gitBlob": "888e4e0257ba1a9cf0b39dbed61c7ddf45e3c64f",
+      "bytes": 6311,
+      "sha256": "1ac466abc5319caf20e589bd60884fbb64836ae209dd39a7346a1535e9902687"
+    },
+    {
+      "prefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01/cause01",
+      "relativePath": "MANIFEST.json",
+      "gitBlob": "3dcc64faedb522f8e61fe9cee80e6ad1476bb0d4",
+      "bytes": 2221,
+      "sha256": "172b1b63a5727f933d046284d770f2260f1daf8caa502f60c03a9e041b800b6a"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "accepted": true,
+  "ambiguous": false,
+  "finishedAtUTC": "2026-12-10T10:29:49.286850+00:00",
+  "intent": {
+    "bytes": 719,
+    "path": "/dev/shm/hanlin-get-result19-ci-3be487f3/DISPATCH-INTENT.json",
+    "sha256": "8248e0a7de965a0da285d798830afa6b2713d772540046e0dc8b2db5e811a4f6"
+  },
+  "nativeOutcome": "NOT_RUN",
+  "payload": {
+    "bytes": 1078,
+    "path": "/dev/shm/hanlin-get-result19-ci-3be487f3/DISPATCH-PAYLOAD.json",
+    "sha256": "93e1d4ee6e07e362a971e8e7931cd6142f5f3622e088879609d146afed2aefc2"
+  },
+  "returncode": 0,
+  "startedAtUTC": "2026-12-10T10:29:47.547900+00:00",
+  "stderr": "",
+  "stdout": "HTTP/2.0 204 No Content\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Expose-Headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning\r\nContent-Security-Policy: default-src 'none'\r\nDate: Thu, 10 Dec 2026 10:29:49 GMT\r\nDeprecation: Tue, 10 Mar 2026 00:00:00 GMT\r\nLink: <https://docs.github.com/en/rest/about-the-rest-api/api-versions>; rel=\"deprecation\"; type=\"text/html\"\r\nReferrer-Policy: origin-when-cross-origin, strict-origin-when-cross-origin\r\nServer: github.com\r\nStrict-Transport-Security: max-age=31536000; includeSubdomains; preload\r\nSunset: Fri, 10 Mar 2028 00:00:00 GMT\r\nVary: Accept-Encoding, Accept, X-Requested-With\r\nX-Accepted-Oauth-Scopes: \r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: deny\r\nX-Github-Api-Version-Selected: 2022-11-28\r\nX-Github-Edge-Region: iad\r\nX-Github-Media-Type: github.v3; format=json\r\nX-Github-Request-Id: A93C:114E4:11E5A66:3317DDE:6B1A7F1B\r\nX-Oauth-Client-Id: 178c6fc778ccc68e1d6a\r\nX-Oauth-Scopes: gist, read:org, repo, workflow\r\nX-Ratelimit-Limit: 5000\r\nX-Ratelimit-Remaining: 4861\r\nX-Ratelimit-Reset: 1796901800\r\nX-Ratelimit-Resource: core\r\nX-Ratelimit-Used: 139\r\nX-Xss-Protection: 0\r\n\r\n"
+}

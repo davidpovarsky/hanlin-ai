@@ -1,0 +1,202 @@
+{
+  "callee": {
+    "bodyAt4bcEqualsF271": true,
+    "bytes": 10010,
+    "gitBlob": "cdd1819fe94aa9630d5fe17fd4fd981d33fa1312",
+    "path": ".github/workflows/validate-scripting-runtime.yml",
+    "sha256": "395ea6430af04b1ca8c66386af45073a1b0abc4d0c6ed20a1c46b30854fe0016"
+  },
+  "caller": {
+    "bodyAt4bcEqualsF271": true,
+    "bytes": 229248,
+    "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+    "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+  },
+  "concurrencyGroup": "Build iOS 26 Unsigned IPA-refs/heads/feature/sdk-canonical-test-selection-20261210-3be487f3-validation",
+  "dispatchExecuted": false,
+  "expectedCases": 19,
+  "head": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+  "inputs": {
+    "code_fence_webkit_validation_only": false,
+    "compare_base_sha": "",
+    "composer_expected_sha": "",
+    "composer_validation_only": false,
+    "diagnostics_capture_validation_only": false,
+    "exact_test_selector": "",
+    "fast_validation_only": false,
+    "force_clean_build": false,
+    "full_validation": false,
+    "markdown_renderer_validation_only": false,
+    "measure_warm_rebuild": false,
+    "nativescript_metadata_validation_only": false,
+    "nativescript_poc_only": false,
+    "phase1_validation_only": false,
+    "runtime_bundle_artifact_run_id": "",
+    "runtime_bundle_only": false,
+    "runtime_job_foundation_only": false,
+    "runtime_publish_release": true,
+    "runtime_reuse_artifacts_run_id": "",
+    "scripting_package_test_filter": "HanlinGetInvocationResultTests",
+    "simulator_e2e_only": false,
+    "target_validation_group": "",
+    "testflight_audience_source_build": "",
+    "testflight_existing_build_number": "",
+    "testflight_upload": false
+  },
+  "jobs": [
+    {
+      "conditionExact": true,
+      "job": "verify-scaleway-release",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "chat-regression-native",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "simulator-environment-probe",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "chat-motion-product",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "a2ui-media-replay-ui",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "inspect-existing-native-result",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "skill-format-app-resolution",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "composer-native-host-diagnostic",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "composer-sdk-eligibility-diagnostic",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "composer-metadata-only",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "original-platform-native",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "agent-sdk-proof",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "presentation-sdk-proof",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "agent-sdk-lock-resolution",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "simulator-parity-ui",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "focused-integration-tests",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "focused-composer-tests",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "focused-nativescript-metadata-tests",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "plan-affected-validation",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "validate-hanlin-platform-phase1",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "validate-runtime-bundle",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "build-ios26-unsigned-ipa",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "full-app-simulator-smoke",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "verify-provider-conformance",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "focused-markdown-renderer-tests",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "focused-code-fence-webkit-tests",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "focused-diagnostics-capture-tests",
+      "selected": false
+    },
+    {
+      "conditionExact": true,
+      "job": "focused-scripting-package-tests",
+      "selected": true
+    },
+    {
+      "conditionExact": true,
+      "job": "upload-chavrusachat-to-testflight",
+      "selected": false
+    }
+  ],
+  "status": "ROOT_EXISTING_WORKFLOW_SELECTION_SOURCE_CLEAR_NOT_DISPATCHED",
+  "test": {
+    "bytes": 17735,
+    "gitBlob": "1a356c89162be71dc7d9c258c87b5b7cd4c6f8c0",
+    "sha256": "7ac6224546a1df516500c273f5d2e867eef7af139f1dcd46b56c5e084d8afed8"
+  },
+  "testsExecuted": 0,
+  "utc": "2026-12-10T10:27:01.731428+00:00",
+  "workflowID": 310046367
+}

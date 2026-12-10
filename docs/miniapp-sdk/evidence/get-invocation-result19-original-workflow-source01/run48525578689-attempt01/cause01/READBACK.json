@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "kind": "get19-cause-addendum-readback",
+  "manifest": {
+    "relativePath": "MANIFEST.json",
+    "origin": {
+      "kind": "immutable-payload-manifest"
+    },
+    "bytes": 2221,
+    "sha256": "172b1b63a5727f933d046284d770f2260f1daf8caa502f60c03a9e041b800b6a",
+    "gitBlob": "3dcc64faedb522f8e61fe9cee80e6ad1476bb0d4"
+  },
+  "copyMap": {
+    "relativePath": "COPY-MAP.json",
+    "origin": {
+      "kind": "derived-provenance-map"
+    },
+    "bytes": 1860,
+    "sha256": "4c15e4aeb84fd6660f5d4e5ed30c27864efa319aaae6f22ed57e9cca6d017340",
+    "gitBlob": "4b0e20ea1fb1770b99eece757d08ba702384ca7e"
+  },
+  "verifiedFiles": 6,
+  "verifiedBytes": 8950,
+  "fullRawReadbacksExact": true,
+  "rows": [
+    {
+      "relativePath": "ANNOTATIONS.original.json",
+      "gitBlob": "845d169dda1b1fca183da8bf9be076b4dac1c4cd",
+      "sha256": "ecb43691ce7cb7fd8f5149b405febad6a9e29035159d3bb3e711473e15b0d800",
+      "bytes": 345,
+      "exact": true
+    },
+    {
+      "relativePath": "READ-RECEIPT.original.json",
+      "gitBlob": "d3a53dace6d13f084aeee493aa12fab2e3869064",
+      "sha256": "e073da5e046b34f4507880fd3676e2c77c5a8ce549108cfd6abbe279a5720cea",
+      "bytes": 907,
+      "exact": true
+    },
+    {
+      "relativePath": "ANNOTATION-READ.py",
+      "gitBlob": "848a676871627a59c6a4cd6de21c46283550f160",
+      "sha256": "29d3a5d887f32a375c9e8fd3711c5363de165ce16041e241939cf23e46de99f4",
+      "bytes": 849,
+      "exact": true
+    },
+    {
+      "relativePath": "CAUSE-ADDENDUM.json",
+      "gitBlob": "bbc5428f76756dd0369c680a41b388c3edb52fe9",
+      "sha256": "b0c8138a1d9b23ac8778a9e4574bff501d876d3ef1078d24c26dbf5f9d6fd6d1",
+      "bytes": 2768,
+      "exact": true
+    },
+    {
+      "relativePath": "COPY-MAP.json",
+      "gitBlob": "4b0e20ea1fb1770b99eece757d08ba702384ca7e",
+      "sha256": "4c15e4aeb84fd6660f5d4e5ed30c27864efa319aaae6f22ed57e9cca6d017340",
+      "bytes": 1860,
+      "exact": true
+    },
+    {
+      "relativePath": "MANIFEST.json",
+      "gitBlob": "3dcc64faedb522f8e61fe9cee80e6ad1476bb0d4",
+      "sha256": "172b1b63a5727f933d046284d770f2260f1daf8caa502f60c03a9e041b800b6a",
+      "bytes": 2221,
+      "exact": true
+    }
+  ],
+  "previousAttemptPacketUnchanged": true,
+  "classification": "HOSTED_RUNNER_ACQUISITION_FAILURE_BEFORE_EXECUTION",
+  "get19": "NOT_RUN",
+  "refsOrCommitsWritten": false
+}

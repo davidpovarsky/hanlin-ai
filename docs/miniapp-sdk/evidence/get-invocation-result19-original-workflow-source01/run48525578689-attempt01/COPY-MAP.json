@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "kind": "get19-original-workflow-exact-copy-map",
+  "repository": "davidpovarsky/hanlin-ai",
+  "proposedPrefix": "docs/miniapp-sdk/evidence/get-invocation-result19-original-workflow-source01/run48525578689-attempt01",
+  "recordSemantics": "Each row identifies exact published UTF-8 bytes and original file/API/derived provenance. Normalized records are labeled; no wire-byte claim. This map excludes itself.",
+  "payloadCount": 17,
+  "payloadBytes": 140611,
+  "rows": [
+    {
+      "relativePath": "Root/ROOT-WORKFLOW-REVIEW.json",
+      "origin": {
+        "kind": "exact-existing-file",
+        "path": "/dev/shm/hanlin-get-result19-ci-3be487f3/ROOT-WORKFLOW-REVIEW.json",
+        "bytes": 5287,
+        "sha256": "be2a9c83d040088a26548f1868b5d04a08f115a626001ee7efd34e7c78472774"
+      },
+      "bytes": 5287,
+      "sha256": "be2a9c83d040088a26548f1868b5d04a08f115a626001ee7efd34e7c78472774",
+      "gitBlob": "8c0434b2a358f3a16e60d63141e638f978aab55a"
+    },
+    {
+      "relativePath": "Root/DISPATCH-PRECHECK.json",
+      "origin": {
+        "kind": "exact-existing-file",
+        "path": "/dev/shm/hanlin-get-result19-ci-3be487f3/DISPATCH-PRECHECK.json",
+        "bytes": 1380,
+        "sha256": "71c80ba0802e3f7b71a21f2b0328bd1310fd083f45284af64cbde3eb5014dbed"
+      },
+      "bytes": 1380,
+      "sha256": "71c80ba0802e3f7b71a21f2b0328bd1310fd083f45284af64cbde3eb5014dbed",
+      "gitBlob": "bdad2d6d511ddc44bc93c6d35c48e772d15f4d01"
+    },
+    {
+      "relativePath": "Root/DISPATCH-INTENT.json",
+      "origin": {
+        "kind": "exact-existing-file",
+        "path": "/dev/shm/hanlin-get-result19-ci-3be487f3/DISPATCH-INTENT.json",
+        "bytes": 719,
+        "sha256": "8248e0a7de965a0da285d798830afa6b2713d772540046e0dc8b2db5e811a4f6"
+      },
+      "bytes": 719,
+      "sha256": "8248e0a7de965a0da285d798830afa6b2713d772540046e0dc8b2db5e811a4f6",
+      "gitBlob": "a0862786c13b44edd0ba17605ab33e96780aea8d"
+    },
+    {
+      "relativePath": "Root/DISPATCH-PAYLOAD.json",
+      "origin": {
+        "kind": "exact-existing-file",
+        "path": "/dev/shm/hanlin-get-result19-ci-3be487f3/DISPATCH-PAYLOAD.json",
+        "bytes": 1078,
+        "sha256": "93e1d4ee6e07e362a971e8e7931cd6142f5f3622e088879609d146afed2aefc2"
+      },
+      "bytes": 1078,
+      "sha256": "93e1d4ee6e07e362a971e8e7931cd6142f5f3622e088879609d146afed2aefc2",
+      "gitBlob": "4661ce955fd6a7fc09fca8d220323e59c114996d"
+    },
+    {
+      "relativePath": "Root/DISPATCH-RESPONSE.json",
+      "origin": {
+        "kind": "exact-existing-file",
+        "path": "/dev/shm/hanlin-get-result19-ci-3be487f3/DISPATCH-RESPONSE.json",
+        "bytes": 2065,
+        "sha256": "4bb229f9d089112d6f84b48d7ebbf45380f69bde5da092b47124a4320e5eb42c"
+      },
+      "bytes": 2065,
+      "sha256": "4bb229f9d089112d6f84b48d7ebbf45380f69bde5da092b47124a4320e5eb42c",
+      "gitBlob": "bf01bd4563052791b8c3827dd870b2af265ff5a9"
+    },
+    {
+      "relativePath": "API/RUN-DISCOVERY.original.json",
+      "origin": {
+        "kind": "connector-returned-decoded-API-body",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs?branch=feature%2Fsdk-canonical-test-selection-20261210-3be487f3&per_page=20",
+        "wireBytesClaimed": false
+      },
+      "bytes": 14515,
+      "sha256": "4df785d21eaf7178c4368bb3d2f54a7129fef254056eac175573837b3479cfc9",
+      "gitBlob": "c07fc78ad5005f65b283a5e4034a1e996c9fad93"
+    },
+    {
+      "relativePath": "API/JOBS-QUEUED.original.json",
+      "origin": {
+        "kind": "connector-returned-decoded-API-body",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48525578689/jobs?per_page=100",
+        "wireBytesClaimed": false
+      },
+      "bytes": 29488,
+      "sha256": "0c02fb0ab9aa194713f7163933694398b80188725333cd507af14ad376e5789e",
+      "gitBlob": "bf848ad509212095a38571a0bd356b2bd65215b2"
+    },
+    {
+      "relativePath": "Root/AUTHORITY-NOTICE.normalized.json",
+      "origin": {
+        "kind": "canonical-inbox-record-normalized",
+        "id": "msg-f96f7a3a1850404fbf3d9267f2014eee",
+        "wireBytesClaimed": false
+      },
+      "bytes": 2175,
+      "sha256": "b1045b334c7df74c19d0841fe9e25bdf4613d814111dd701e5f4e6d3e40022a8",
+      "gitBlob": "da844a7d6341eb76d3b8ba5998d85c2cc32c8eaf"
+    },
+    {
+      "relativePath": "QUEUED-CHECKPOINT.json",
+      "origin": {
+        "kind": "exact-existing-Git-blob",
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "91cee67cbad72f69fc914b4eed1733c54b6da151"
+      },
+      "bytes": 6756,
+      "sha256": "274333f3907eb6a4d0f6fd8a7a34e0169e1b517dbb099816a3ecd2c073bf2383",
+      "gitBlob": "91cee67cbad72f69fc914b4eed1733c54b6da151"
+    },
+    {
+      "relativePath": "API/RUN-TERMINAL.original.json",
+      "origin": {
+        "kind": "connector-returned-decoded-API-body",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48525578689",
+        "wireBytesClaimed": false
+      },
+      "bytes": 14487,
+      "sha256": "6fd7ef58a14cd8cd8cdc6b7322c26e43f64c49f9d4a4352be8a88d88949570df",
+      "gitBlob": "af0e2f873e296ec7cffcb2dfe49f99d532c2c11e"
+    },
+    {
+      "relativePath": "API/JOBS-TERMINAL.original.json",
+      "origin": {
+        "kind": "connector-returned-decoded-API-body",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48525578689/jobs?per_page=100",
+        "wireBytesClaimed": false
+      },
+      "bytes": 29506,
+      "sha256": "b87ce51ad3871b521836226a0ef7b70be5581745b396c5b67689af38a43e50a6",
+      "gitBlob": "c254e247cc1cf8a78835e0dfc733b791fd70abab"
+    },
+    {
+      "relativePath": "API/OWN-BRANCH-RUNS-TERMINAL.original.json",
+      "origin": {
+        "kind": "connector-returned-decoded-API-body",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs?branch=feature%2Fsdk-canonical-test-selection-20261210-3be487f3&per_page=20",
+        "wireBytesClaimed": false
+      },
+      "bytes": 14523,
+      "sha256": "0b8c0bce9d7424150961e6d6e50953863e9d947d8a25324462cc215ca1841c2d",
+      "gitBlob": "879619cc4a8d6f3150c37191b51404d88025e1f3"
+    },
+    {
+      "relativePath": "API/JOB-LOG-LOOKUP.normalized.json",
+      "origin": {
+        "kind": "normalized-connector-error",
+        "operation": "fetch_workflow_job_logs",
+        "repo": "davidpovarsky/hanlin-ai",
+        "jobID": 149079338079,
+        "wireBytesClaimed": false
+      },
+      "bytes": 482,
+      "sha256": "697ecb4d1c7aae58564109ca19808cb9e25c804c695938743cba9a47fb7fd8a4",
+      "gitBlob": "c90aaa52a051da559e089d32cbd99085cacfc360"
+    },
+    {
+      "relativePath": "API/CHECK-RUN-LOOKUP.normalized.json",
+      "origin": {
+        "kind": "normalized-connector-error",
+        "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/check-runs/149079338079",
+        "wireBytesClaimed": false
+      },
+      "bytes": 299,
+      "sha256": "55f8ccb33e938b29f0996f25a290d346ca9653484709329826252719ec7fe538",
+      "gitBlob": "00c134afa690837f8fb8d7e345e49f23196ca20d"
+    },
+    {
+      "relativePath": "RESULT.json",
+      "origin": {
+        "kind": "derived-saved-evidence-classification",
+        "runID": 48525578689
+      },
+      "bytes": 5206,
+      "sha256": "eabc30f0b4e2895632aff02bfe16fecf1070a901f099d240f40da4161dc62347",
+      "gitBlob": "9115a4a52debf517f079e756001819a9f57cbc26"
+    },
+    {
+      "relativePath": "EXPECTED-CASES.json",
+      "origin": {
+        "kind": "source-derived-expectations-with-terminal-status",
+        "sourcePlanGitBlob": "de60e96a7ac1f87bd33291191abcb1c2cea0172c",
+        "testGitBlob": "1a356c89162be71dc7d9c258c87b5b7cd4c6f8c0"
+      },
+      "bytes": 9031,
+      "sha256": "a5ea58b45170557aa6811d73a2499716e768452b501574ab1765853736fa57d5",
+      "gitBlob": "5014b153abea487234b7ecc4aa0d0e865e79c8a0"
+    },
+    {
+      "relativePath": "README.md",
+      "origin": {
+        "kind": "authored-evidence-explanation"
+      },
+      "bytes": 3614,
+      "sha256": "0e0f6722242a2fa8c0ac8acbc1f01284924b65cd643b8d30e15039dd4ac96476",
+      "gitBlob": "b5b58987212391e1385ef3e9598bd085461bb915"
+    }
+  ]
+}

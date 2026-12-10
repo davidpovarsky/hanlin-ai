@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "kind": "get19-hosted-runner-acquisition-cause-addendum",
+  "repository": "davidpovarsky/hanlin-ai",
+  "runID": 48525578689,
+  "jobID": 149079338079,
+  "runAttempt": 1,
+  "head": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+  "previousPacket": {
+    "manifest": {
+      "relativePath": "MANIFEST.json",
+      "origin": {
+        "kind": "immutable-payload-manifest"
+      },
+      "bytes": 8604,
+      "sha256": "0963433d2038bedca401d94a32d32c7465428792f33aa03fd0ee97fd8dc3f854",
+      "gitBlob": "bcb30f9e7d721ed14a18bba1944526888ffdcee5"
+    },
+    "readback": {
+      "bytes": 6311,
+      "sha256": "1ac466abc5319caf20e589bd60884fbb64836ae209dd39a7346a1535e9902687",
+      "gitBlob": "888e4e0257ba1a9cf0b39dbed61c7ddf45e3c64f"
+    },
+    "preservedUnchanged": true,
+    "previousCause": "UNKNOWN at initial evidence freeze"
+  },
+  "primaryDiagnostic": {
+    "endpoint": "repos/davidpovarsky/hanlin-ai/check-runs/149079338079/annotations",
+    "readStartedAtUTC": "2026-12-10T10:53:40.620871+00:00",
+    "readFinishedAtUTC": "2026-12-10T10:53:41.050687+00:00",
+    "returncode": 0,
+    "elapsedSeconds": 0.4298147449735552,
+    "stdoutBytes": 345,
+    "stdoutSHA256": "ecb43691ce7cb7fd8f5149b405febad6a9e29035159d3bb3e711473e15b0d800",
+    "stderrBytes": 0,
+    "childMaxRSSKiB": 43524,
+    "annotation": {
+      "path": ".github",
+      "blob_href": "https://github.com/davidpovarsky/hanlin-ai/blob/4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "raw_details": ""
+    }
+  },
+  "conclusion": {
+    "classification": "HOSTED_RUNNER_ACQUISITION_FAILURE_BEFORE_EXECUTION",
+    "workflowConclusion": "failure",
+    "selectedJobConclusion": "cancelled",
+    "assignedRunnerObserved": false,
+    "executedSteps": 0,
+    "compile": "NOT_RUN",
+    "runtimeTests": "NOT_RUN",
+    "expectedMethods": 10,
+    "expectedExpandedCases": 19,
+    "observedPassingCases": 0,
+    "observedFailingTestCases": 0,
+    "interpretation": "GitHub's exact failure annotation establishes that its hosted runner was not acquired after multiple attempts. No compiler, package-resolver or test assertion failure was observed."
+  },
+  "boundaries": {
+    "retryAuthorized": false,
+    "observerPostOrCancel": false,
+    "macAccess": false,
+    "sourceEdits": false,
+    "refsOrCommitsWritten": false,
+    "oldFailurePreserved": true,
+    "nextRoute": "Root is coordinating the original managed Mac1 SwiftPM runtime-test controller. This addendum does not admit it or repurpose the Xcode-only manager."
+  }
+}

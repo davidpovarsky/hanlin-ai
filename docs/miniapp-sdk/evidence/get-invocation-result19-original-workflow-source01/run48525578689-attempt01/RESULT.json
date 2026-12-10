@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "kind": "get-result19-original-workflow-actual-outcome",
+  "repository": "davidpovarsky/hanlin-ai",
+  "classification": "WORKFLOW_FAILED_BEFORE_SELECTED_JOB_EXECUTION; GET19_NOT_RUN",
+  "observedAtUTC": "2026-12-10T10:48:25Z",
+  "authority": {
+    "notice": "msg-f96f7a3a1850404fbf3d9267f2014eee",
+    "rootDispatcher": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+    "observer": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+    "authorizedPosts": 1,
+    "observerPosts": 0,
+    "observerRetries": 0,
+    "observerCancellationRequests": 0,
+    "observerMacCalls": 0
+  },
+  "workflow": {
+    "id": 310046367,
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "runID": 48525578689,
+    "runAttempt": 1,
+    "event": "workflow_dispatch",
+    "ref": "feature/sdk-canonical-test-selection-20261210-3be487f3",
+    "head": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+    "createdAtUTC": "2026-12-10T10:29:48Z",
+    "updatedAtUTC": "2026-12-10T10:44:52Z",
+    "status": "completed",
+    "conclusion": "failure",
+    "url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48525578689"
+  },
+  "selectedJob": {
+    "id": 149079338079,
+    "name": "focused-scripting-package-tests / Compile and test isolated Scripting runtime",
+    "labels": [
+      "xcode-27"
+    ],
+    "createdAtUTC": "2026-12-10T10:29:51Z",
+    "apiStartedAtUTC": "2026-12-10T10:29:51Z",
+    "completedAtUTC": "2026-12-10T10:44:52Z",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "runnerID": 0,
+    "runnerName": "",
+    "runnerGroupID": 0,
+    "runnerGroupName": "",
+    "steps": [],
+    "interpretation": "API started_at exists despite queued observations; empty steps and absent runner identity do not establish that a command or compiler started."
+  },
+  "jobGraph": {
+    "records": 30,
+    "selectedRuntimeCancelled": 1,
+    "skipped": 29,
+    "totalSteps": 0,
+    "allRunHeadAndAttemptExact": true,
+    "originalCallerTopLevelJobs": 29,
+    "expandedFoundationSibling": "skipped"
+  },
+  "dispatchJoin": {
+    "all25InputKeysAndValuesMatchPlan": true,
+    "branchRunCountObserved": 1,
+    "branchAttemptObserved": 1,
+    "originalHTTP204Accepted": true,
+    "plan": {
+      "bytes": 42097,
+      "sha256": "9ea06109831706e87675ede392e2f74f65d146767213ead0d91516fb2fdcc739",
+      "gitBlob": "de60e96a7ac1f87bd33291191abcb1c2cea0172c"
+    },
+    "compileRiskAddendum": {
+      "bytes": 20457,
+      "sha256": "f7350df79b908d1c42d94fc95837266c3b87b5b2df6de60f34f60ed4d6a6ac48",
+      "gitBlob": "eb9814137921b612d4c3d776f37b63d9187628f1"
+    }
+  },
+  "source": {
+    "acceptedProductSource": "f271a27f702837f5e2f0f3ea831f8c7431495fd2",
+    "dispatchedProofHead": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+    "testPath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+    "testGitBlob": "1a356c89162be71dc7d9c258c87b5b7cd4c6f8c0",
+    "testBytes": 17735,
+    "testSHA256": "7ac6224546a1df516500c273f5d2e867eef7af139f1dcd46b56c5e084d8afed8"
+  },
+  "actualAcceptance": {
+    "compile": "NOT_RUN",
+    "runtimeTests": "NOT_RUN",
+    "expectedMethodCount": 10,
+    "expectedExpandedCases": 19,
+    "observedPassingCases": 0,
+    "observedFailingTestCases": 0,
+    "notRunCases": 19,
+    "testResultsAreNotWorkflowConclusion": true,
+    "actualCompiler": null,
+    "actualSDK": null,
+    "actualHostIdentity": null,
+    "actualCommandLogs": null
+  },
+  "diagnostic": {
+    "jobLogLookup": {
+      "errorCode": "NOT_FOUND",
+      "http": 404,
+      "returnedCode": "BlobNotFound",
+      "bodyAvailable": false
+    },
+    "checkRecordLookup": {
+      "connectorErrorCode": "INVALID_ARGUMENT",
+      "http": 400,
+      "reason": "GitHub fetch endpoint not allowed by connector",
+      "notAnAbsenceClaim": true
+    },
+    "cancellationActor": null,
+    "cancellationReason": null,
+    "reasonStatus": "UNKNOWN; exact check output/annotations requested from Root's existing authenticated read-only route, with no rerun requested."
+  },
+  "historicalPreservation": {
+    "queuedCheckpoint": {
+      "bytes": 6756,
+      "sha256": "274333f3907eb6a4d0f6fd8a7a34e0169e1b517dbb099816a3ecd2c073bf2383",
+      "gitBlob": "91cee67cbad72f69fc914b4eed1733c54b6da151"
+    },
+    "portableGraph15Installer18": "unchanged accepted source-specific evidence; no replay and no native credit",
+    "oldNativeTypecheck": "runtimeTestsExecuted=0 remains separate",
+    "sourceAndWorkflowEdits": false,
+    "gitRefOrCommitWrites": false,
+    "GCPProjectWrites": false
+  },
+  "metadataDiagnostics": [
+    {
+      "kind": "dispatch-input-key-order",
+      "description": "Initial whole-object JSON.stringify equality was order-sensitive because Root's dispatch JSON sorts keys. Field membership and values are the comparison; neither original body was altered."
+    },
+    {
+      "kind": "workflow-specific-run-list-GET",
+      "description": "Original collection request was rejected by connector URL allowlist; the existing repository run-list GET returned the single actual run."
+    }
+  ],
+  "nextBoundary": "No automatic retry, alternative selector, new workflow, cache action or native claim follows. Root owns any later coordination or admission."
+}
