@@ -223,13 +223,13 @@
     },
     {
       "repository": "everettjf/scriptwidget",
-      "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+      "commit": "efeb501bbcc001c5e0db7fbefa16ad699cebc33b",
       "upstream": "Shared/ScriptWidgetRuntime/Widget/Component/Elements/ScriptWidgetElementTagGauge.swift",
-      "upstreamBlob": "19533fb8da6946e83a0ceab8c9d1959c9c52c07d",
+      "upstreamBlob": "5ee69c50f1c6a95e380e5c44932a16a61d5665fd",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift",
-      "localSHA256": "f6b9151db2099ee7e17a32155a6c96402144ed6a6c09929d6e0ce62fb65107d8",
+      "localSHA256": "0bd15e9071ed8932b7b9218e49728b8eebd620aad0727c7c4132a7d2e6023ee1",
       "byteIdentical": false,
-      "adaptation": "Swift 6 MainActor isolation; reject nonfinite/negative values and angles, zero/negative thickness and invalid fractional sections before native Int/ClosedRange geometry. Original valid builder and source ABI preserved; native negative/positive raster regression added."
+      "adaptation": "Swift 6 MainActor isolation; reject nonfinite/negative values and angles, zero/negative thickness and invalid fractional sections before native Int/ClosedRange geometry. Original valid builder and source ABI preserved; native negative/positive raster regression added. Latest original numeric-or-string system Gauge parser retained; host finite/nonnegative rejection runs before SwiftUI instead of the upstream nonfinite fallback."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2386,13 +2386,13 @@
     },
     {
       "repository": "everettjf/scriptwidget",
-      "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+      "commit": "efeb501bbcc001c5e0db7fbefa16ad699cebc33b",
       "upstream": "Shared/ScriptWidgetRuntime/Widget/Runtime/ScriptWidgetRuntime.swift",
-      "upstreamBlob": "1504079272e64447a0cba422492ab6a8313c80c9",
+      "upstreamBlob": "2cc15eea81b024a75e3e52d3cc2010e7d62a739a",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
-      "localSHA256": "d60e840bb8bfa5f8ed637eaaacb8d881167b440aa1b8b4ff11a5bdf115ef6e2f",
+      "localSHA256": "5410ac382999c253f229bf0c96eb4d3b95a735315bb1f08efc6f4b0e76b805d8",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration 97f6adb621; local services, callbacks and caller-selected execution limits remain in the original implementation."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration 97f6adb621; local services, callbacks and caller-selected execution limits remain in the original implementation. Latest original lazy $settings resolver is retained together with the existing execution-session-bound XML parser."
     },
     {
       "repository": "everettjf/scriptwidget",
@@ -2406,13 +2406,13 @@
     },
     {
       "repository": "everettjf/scriptwidget",
-      "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+      "commit": "efeb501bbcc001c5e0db7fbefa16ad699cebc33b",
       "upstream": "Shared/ScriptWidgetRuntime/Common/ScriptManager.swift",
-      "upstreamBlob": "1f5c8257450a152370d9296b8de15dcb5fcf850a",
+      "upstreamBlob": "be49b2207a93d6eaa0989034e8531f11259b9d53",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptManager.swift",
-      "localSHA256": "3f02e5259e3deb5c41858ba9a4f0392ef640827b251f90de206a4e19bd7aa277",
+      "localSHA256": "78d3cb2f3e062b8afdf450f8a687e2a8d8e0cd2c4804640c26f45f381061a268",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration 97f6adb621; local services, callbacks and caller-selected execution limits remain in the original implementation."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Host adaptations configure product storage, native bundle resources, the existing ZIPFoundation archive backend, and externally prepared JavaScript sessions. Original OS providers and JSExport contracts are retained. Trailing-space normalization preserves native source behavior. Approved Hanlin integration 97f6adb621; local services, callbacks and caller-selected execution limits remain in the original implementation. Latest original throwing readScriptList implementations are retained in ScriptManager and DefaultScriptPackageRepository with their original protocol/default adapter; whitespace-only merge conflict resolved without changing storage validation."
     },
     {
       "repository": "everettjf/scriptwidget",
