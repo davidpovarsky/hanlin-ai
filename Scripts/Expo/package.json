@@ -14,34 +14,34 @@
     "typecheck:nativeapi-probe": "node prepare-types.mjs && tsc6 --noEmit -p ../../Fixtures/ExpoNativeAPIProbe/tsconfig.json"
   },
   "dependencies": {
-    "@expo/ui": "58.0.29",
+    "@expo/ui": "58.1.1",
     "@hanlin/expo-native-api": "file:../../Packages/HanlinExpoNativeAPIJS",
     "@hanlin/expo-ui": "file:../../Packages/HanlinExpoUI",
     "@nativescript/react-native": "9.1.2",
-    "expo": "58.0.26",
+    "expo": "58.1.2",
     "expo-asset": "58.0.21",
     "expo-brownfield": "58.0.20",
-    "expo-modules-core": "58.1.0",
-    "expo-modules-jsi": "58.0.23",
+    "expo-modules-core": "58.2.1",
+    "expo-modules-jsi": "58.0.24",
     "react": "19.3.0",
-    "react-native": "0.88.1",
+    "react-native": "0.88.2",
     "react-native-worklets": "0.13.0",
-    "expo-widgets": "58.0.29"
+    "expo-widgets": "58.0.32"
   },
   "devDependencies": {
     "@babel/core": "^7.26.0",
     "@react-native-community/cli": "^20.2.0",
-    "@react-native/codegen": "0.88.1",
-    "@react-native/metro-config": "0.88.1",
+    "@react-native/codegen": "0.88.2",
+    "@react-native/metro-config": "0.88.2",
     "@types/react": "19.3.3",
-    "babel-preset-expo": "58.0.26",
+    "babel-preset-expo": "58.0.29",
     "esbuild": "^0.25.0",
     "typescript": "npm:@typescript/typescript6@6.0.2"
   },
   "overrides": {
-    "react-native": "0.88.1",
+    "react-native": "0.88.2",
     "react": "19.3.0",
     "react-native-worklets": "0.13.0",
-    "expo-modules-jsi": "58.0.23"
+    "expo-modules-jsi": "58.0.24"
   }
 }
