@@ -1,0 +1,100 @@
+--- closed-nghttp2-hosted/collect_nghttp2_source.py
++++ nghttp2-location-diagnostic/collect_nghttp2_source.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""One explicitly authorized original source-custody request; never extracts files."""
++"""One explicitly authorized nghttp2 primary-header diagnostic; no body read or custody."""
+ import argparse
+ import base64
+ import datetime
+@@ -21,8 +21,8 @@
+ 
+ 
+ REPO = Path('/home/runner/work/hanlin-ai/hanlin-ai')
+-PREFIX = 'docs/runtime/linux/nghttp2-source-ci-20261210'
+-OUTPUT = Path('/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-execution-ff770f81-r1')
++PREFIX = 'docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210'
++OUTPUT = Path('/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-location-diagnostic-ci-execution-ff770f81-r1')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+ REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/24-nghttp2-main/'
+@@ -46,6 +46,7 @@
+ TOTAL_SECONDS = 600
+ WORK_SECONDS = 570
+ REQUEST_SECONDS = 120
++LOCATION_CAP = 8 * 1024
+ XZ_DECODER_MEMORY_CAP = 64 * MIB
+ XZ_CODEC_POLICY = {'allowedIntegrityChecks': ['CRC32', 'CRC64', 'SHA256'],
+  'alternateCodecOrAutomaticFallback': False,
+@@ -493,9 +494,52 @@
+                            'safeHeaders': [[k, v] for k, v in headers if k.lower() in SAFE_HEADERS],
+                            'omittedHeaderNames': sorted({k for k, v in headers if k.lower() not in SAFE_HEADERS}),
+                            'redirectsFollowed': 0, 'entityBytesOnlyNotHTTPFraming': True}
++        # Retain Location evidence privately; it never selects a request target.
++        location_values = [v for k, v in headers if k.lower() == 'location']
++        location_bytes = [value.encode('utf-8') for value in location_values]
++        location_identities = [
++            {'index': index, 'bytes': len(value), 'sha256': sha(value)}
++            for index, value in enumerate(location_bytes)]
++        location_trace = {
++            'schema': 1, 'privateOnly': True, 'responseStatus': response.status,
++            'locationFieldCount': len(location_values),
++            'maximumLocationValueBytes': LOCATION_CAP,
++            'valueEncoding': 'UTF-8 of each unchanged HTTPResponse.getheaders() value; not HTTP wire bytes',
++            'fieldIdentities': location_identities, 'completeValueRetained': False,
++            'destinationParsedNormalizedOrContacted': False,
++            'redirectsFollowed': 0, 'priorLocationValueInferred': False}
++        if not location_values:
++            location_trace['outcome'] = 'NO_LOCATION_FIELD'
++        elif len(location_values) != 1:
++            location_trace['outcome'] = 'MULTIPLE_LOCATION_FIELDS_VALUES_NOT_RETAINED'
++        elif len(location_bytes[0]) > LOCATION_CAP:
++            location_trace['outcome'] = 'SINGLE_LOCATION_EXCEEDS_CAP_VALUE_NOT_RETAINED'
++        else:
++            location_trace['outcome'] = 'SINGLE_COMPLETE_LOCATION_VALUE_RETAINED'
++            location_trace['completeValueRetained'] = True
++            location_trace['privateLocationValue'] = location_values[0]
++        receipt['locationEvidenceIdentity'] = dict(
++            write_json(OUTPUT / 'location-evidence.private.json', location_trace),
++            logicalName='location-evidence.private.json', privateOnly=True)
++        receipt['locationEvidenceSummary'] = {
++            key: location_trace[key]
++            for key in ('responseStatus', 'locationFieldCount', 'maximumLocationValueBytes',
++                        'outcome', 'completeValueRetained')}
++        if len(location_identities) == 1:
++            receipt['locationEvidenceSummary']['singleFieldIdentity'] = location_identities[0]
+         lengths = [v for k, v in headers if k.lower() == 'content-length']
+         require(len(lengths) <= 1, 'ambiguous HTTP content length')
+         length = int(lengths[0]) if lengths else None
++        # This fixed operation ends at primary response metadata, including HTTP200.
++        # The original archive/body branch below remains unchanged and unreachable.
++        receipt['locationDiagnosticComplete'] = True
++        receipt['diagnosticScope'] = 'ORIGINAL_NGHTTP2_PRIMARY_RESPONSE_HEADERS_ONLY'
++        receipt['responseBodyReadCalls'] = 0
++        receipt['archiveCollectionAttempted'] = False
++        receipt['sourceCustodyQualified'] = False
++        receipt['requestFinishedUTC'] = utc()
++        receipt['status'] = 'LOCATION_HEADER_DIAGNOSTIC_COMPLETE_NONACCEPTING'
++        return
+         if response.status != 200:
+             with raw.open('xb') as stream:
+                 stream.write(response.read(65536))
+@@ -545,7 +589,7 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_NGHTTP2_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_NGHTTP2_PRIMARY_LOCATION_DIAGNOSTIC_HOSTED_R1', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,
+@@ -581,6 +625,9 @@
+         require(plan['xzCodecPolicy'] == XZ_CODEC_POLICY
+                 and XZ_DECODER_MEMORY_CAP == 64 * MIB,
+                 'fixed XZ codec policy mismatch')
++        require(plan['primaryLocationDiagnosticOnly'] is True
++                and plan['maximumLocationValueBytes'] == LOCATION_CAP,
++                'fixed primary Location diagnostic plan mismatch')
+         receipt['controllerSHA256'] = sha(script.read_bytes())
+         receipt['planSHA256'] = sha(plan_bytes)
+         receipt['pythonVersion'] = sys.version

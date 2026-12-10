@@ -1,0 +1,149 @@
+{
+  "actual": "NOT_RUN",
+  "admission": false,
+  "baseCollector": {
+    "bytes": 34875,
+    "sha256": "4c07e0ecb67ab3aaa083cf6e44e8ea28f494bec2eb3868289b96c0164524ca5c"
+  },
+  "basePlan": {
+    "bytes": 12124,
+    "sha256": "be99e3cc7a048980346c1381868b0fdec196233593857c9b07d4a2b1b255f629"
+  },
+  "baseReferences": {
+    "bytes": 2848,
+    "sha256": "780d542f318c71ef4e51227c30decd71c5bcdbb11998b08529e1d11c7b788b94"
+  },
+  "closedBaseHostedPeer": {
+    "bytes": 15842,
+    "sha256": "e8df6c1f26068770758f9da7f8b64c97f7737070e6a17ef4aa38a0a4b09065de"
+  },
+  "diagnosticDonor": {
+    "authorReuseProof": {
+      "bytes": 6430,
+      "sha256": "ba15950b436d85d568dd39f41767772df10577b47aadff82841a8a9cefd45f28"
+    },
+    "collector": {
+      "bytes": 33877,
+      "sha256": "8a6dd1b3e988a49ce2198a4962e208b12ce9e521523fc9401b1fa1df876ba30e"
+    },
+    "entry": {
+      "bytes": 2137,
+      "sha256": "57ab4810e9fadfb021721c3dcb2d071ccf43c2a08d9a7a84c694a39816c3611b"
+    },
+    "lineage": {
+      "bytes": 1984,
+      "sha256": "bb44c171acb7635575bdd4d25bce68a052c82797d506cb60c01bda1aa3e929e3"
+    },
+    "plan": {
+      "bytes": 14176,
+      "sha256": "9fed0cb47303bd120e84d7e314abdb25154e79cbb85e15f45babf76dc7ef15da"
+    },
+    "policy": {
+      "bytes": 1986,
+      "sha256": "2bd860f8a22dc58b79479be0ddd26dfb37d850ab5a47a263f182f7167f8ef123"
+    },
+    "recoveryFreeze": {
+      "bytes": 1655,
+      "sha256": "1ec6a5768e7e695f6a7c504d0e7749d1138f1e13d3768ba22d0e9e2dc78f25c4"
+    }
+  },
+  "newDestinationOrSignedTimePolicy": false,
+  "newSourcePeer": "PENDING_DIFFERENT_AUTHOR",
+  "noBodyOrCodecOperation": true,
+  "originalCAresHistoricalLineage": {
+    "allFutureDiagnosticSourceOutputAndOuterPathsUnprobed": true,
+    "closedLibpslDiagnosticPattern": {
+      "donorBlock": {
+        "bytes": 2118,
+        "sha256": "79a1c24a1c109da0239fa4a483d6fb080423360fe602bfde04a6378184312a15"
+      },
+      "donorCollector": {
+        "bytes": 33152,
+        "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d"
+      },
+      "donorCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+      "libpslCollector": {
+        "bytes": 33889,
+        "sha256": "2ceac05511c5b34faa6a2203aabdddfe90e2bd90dea805a29166e461992783f2"
+      },
+      "libpslFreeze": {
+        "bytes": 3398,
+        "sha256": "dda182902790fee4fc27a647b1b3d91b7f6684b22eb35f7cc0f357c191f1fa01"
+      },
+      "libpslPeer": {
+        "bytes": 11371,
+        "sha256": "c297276cfd1bedf55eb59e6bdc4855f630f0f2c2593e46c290c10da7387b00c8"
+      },
+      "libpslPeerManifest": {
+        "bytes": 223,
+        "sha256": "d4d97a6f0b5e3c6f95e207aa536183ea94d291eb31364f923ec025c2edc8f931"
+      }
+    },
+    "commit": null,
+    "currentCanonicalNotReadOrMutated": true,
+    "currentCount": "238/266/28",
+    "custodyDelta": 0,
+    "newDestinationPolicy": false,
+    "newSignedTimePolicy": false,
+    "originalCAresCollector": {
+      "bytes": 30898,
+      "sha256": "bae06be3ad9d1342bf0f28b0842641f4d21b2f7c41d3242221a1d5b10cb88889"
+    },
+    "originalCAresCommit": "9f7b9dc6d76f7022dc8b4b9c2073b66084aca6c2",
+    "originalFailurePreserved": true,
+    "previousFailedReceipt": {
+      "bytes": 4398,
+      "sha256": "04097c9d004385eff85cf3afebe944fab03f264e32a60c50f6bb0e3ea25916c7"
+    },
+    "previousRootCloseout": {
+      "bytes": 2152,
+      "sha256": "2c8196cdf35ba745f204f65ca139e9e53c5fec8976f550a5b441cac1437f996c"
+    },
+    "rootSourceDecision": "Prepare one distinct C-ares primary Location diagnostic, no follow/retry/application-body read/archive acceptance; source authoring only. Root owns later Git, independent peer, outer, admission and actual.",
+    "schemaVersion": 1,
+    "sourceBaseCommit": null,
+    "state": "DISTINCT_SOURCE_ONLY"
+  },
+  "originalDiagnosticPeer": {
+    "bindingEstablished": false,
+    "bodyRecovered": false,
+    "qualification": "No exact C-ares diagnostic peer body exists in the six recovered originals. The lineage names an older Libpsl peer by identity only; no newly read C-ares approval is claimed."
+  },
+  "originalFailureAndHistoricalCountsUnchanged": true,
+  "originalNghttp2PlanPrivateExact": {
+    "bytes": 12124,
+    "sha256": "be99e3cc7a048980346c1381868b0fdec196233593857c9b07d4a2b1b255f629"
+  },
+  "outer": "NOT_AUTHORED",
+  "priorNghttp2ActualFailureMetadata": "Not read or inferred in this source task; existing failure artifacts remain unchanged.",
+  "recoveryHistory": {
+    "decision": {
+      "bytes": 343,
+      "sha256": "db3eb1d59868ac62d34ec96003c4b67782af44a82306a08a85912a03816ade8b"
+    },
+    "initialOrdinaryProviderInternalError": {
+      "bytes": 124,
+      "sha256": "fce2554faa9349d30feb8dd8e455774a671cd1c6a4dd5b06e44527817925b8ce"
+    },
+    "oneIdenticalOrdinaryReadThenSucceeded": true,
+    "permissionWorkaround": false,
+    "sixExactBodiesRecovered": true
+  },
+  "rootCompositionPermission": true,
+  "rootOwnsPeerReviewPublicationFinalOuterWorkflowAdmissionAndActual": true,
+  "rootSelectedDiagnosticContext": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "accepted": 242,
+    "newRows": 0,
+    "sourceS4": "deb24fea009211b1a038a1e2128d40b61bda8ec9",
+    "total": 266,
+    "unresolved": 24
+  },
+  "schema": 1,
+  "sourceBaseCommit": null,
+  "sourceCommit": null,
+  "state": "SOURCE_ONLY_ORIGINAL_DIAGNOSTIC_COMPOSITION_NOT_RUN",
+  "workflow": "NOT_AUTHORED"
+}
