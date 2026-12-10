@@ -411,9 +411,15 @@ struct HanlinQuoteAndClipboardTests {
         #expect(board.string == large.plainText)
         #expect(large.rtfData() == nil)
         #expect(board.data(forPasteboardType: UTType.html.identifier) != nil)
-        // UIKit may synthesize RTF from the supplied HTML on read. Check the
-        // new contents, not the absence of an OS-generated representation.
-        if let data = board.data(forPasteboardType: UTType.rtf.identifier) {
+        // Inspect the representations actually stored by copy. Requesting a
+        // missing RTF type asks UIKit to convert HTML instead of reading it.
+        let storedItems = board.items
+        #expect(storedItems.count == 1)
+        let storedItem = try #require(storedItems.first)
+        #expect(storedItem[UTType.utf8PlainText.identifier] != nil)
+        #expect(board.data(forPasteboardType: UTType.html.identifier) == Data(large.html.utf8))
+        #expect(storedItem[UTType.rtf.identifier] == nil)
+        if let data = storedItem[UTType.rtf.identifier] as? Data {
             let restored = try NSAttributedString(data: data,
                 options: [.documentType: NSAttributedString.DocumentType.rtf], documentAttributes: nil)
             #expect(restored.string == large.plainText || restored.string == large.plainText + "\n")
