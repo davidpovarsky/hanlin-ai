@@ -1,0 +1,48 @@
+{
+  "base": "985c6e15a7d370ca88bc6f1822d080862cefdd0e",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-expo-publication-loader-3be487f3",
+  "ownedBranch": "fix/expo-publication-loader-20261210-3be487f3",
+  "baselineCommand": [
+    "/opt/nodejs/bin/node",
+    "--test",
+    "Packages/HanlinExpoUI/tests/host-services-publication.test.mjs"
+  ],
+  "candidateCommand": [
+    "/opt/nodejs/bin/node",
+    "--test",
+    "Packages/HanlinExpoUI/tests/host-services-publication.test.mjs"
+  ],
+  "nodePath": "/opt/nodejs/bin/node",
+  "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+  "dependencyInputs": [],
+  "runtimeInputPaths": [
+    "Packages/HanlinExpoUI/tests/host-services-publication.test.mjs",
+    "Packages/HanlinExpoUI/src/host-services.ts",
+    "Packages/HanlinExpoUI/src/apple-services.ts",
+    "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+    "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+    "Packages/HanlinExpoUI/src/system-surfaces.ts",
+    "Packages/HanlinExpoUI/package.json"
+  ],
+  "sourceOnlyTypeInput": "system-surfaces.ts is type-only in the facade; preserved for exact public source context.",
+  "originalHarnessSHA256": "6a3afe9ee3704d052d7337828763c80eea5c765d50bd217574836df5124b4a57",
+  "baselineExpected": "Source hypothesis only: missing ./apple-services resolution may prevent module loading. Actual outcome must be retained before deciding the one-line fix.",
+  "conditionalCandidate": "Only after the matching actual missing-module baseline: add one next() resolver branch for ./apple-services.ts; preserve all original assertions and all production bytes.",
+  "assertions": "One original named test checks prepared publication request/receipt and the distinct positional legacy transport. No OS-rendering or Apple backend acceptance.",
+  "resourcePlan": {
+    "ownedDiskBytes": 268435456,
+    "ramForecastBytes": 1073741824,
+    "maximumOutputBytesEach": 8388608,
+    "minimumFreeBytes": 5368709120,
+    "minimumMemAvailableBytes": 1073741824,
+    "commandDeadlineSeconds": 60,
+    "termDrainSeconds": 5,
+    "killDrainSeconds": 2,
+    "providerOuterSeconds": 180
+  },
+  "phasePolicy": "Source16MiB/128MiB remains until a separate authentic256MiB/1GiB notice and fresh peers/gates. One baseline and one conditionally fixed dedicated-suite candidate; no retry or prior30 replay.",
+  "generatedArtifacts": "None: the original NativeScript generator does not consume this test or the Expo facade; direct package TS is used.",
+  "production": "Unchanged accepted985c facade f3a0. Apple module real, no new hook stub.",
+  "native": "NOT_RUN",
+  "scopeNotice": "msg-da8a16e5e0d741ff8bad60d241abe5c0"
+}

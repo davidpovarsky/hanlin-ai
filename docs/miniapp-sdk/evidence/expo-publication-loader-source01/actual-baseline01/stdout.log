@@ -1,0 +1,35 @@
+node:internal/modules/esm/resolve:272
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/mnt/development/projects/worktrees/hanlin-expo-publication-loader-3be487f3/Packages/HanlinExpoUI/src/apple-services' imported from /mnt/development/projects/worktrees/hanlin-expo-publication-loader-3be487f3/Packages/HanlinExpoUI/src/host-services.ts
+    at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+    at moduleResolve (node:internal/modules/esm/resolve:879:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolve (file:///mnt/development/projects/worktrees/hanlin-expo-publication-loader-3be487f3/Packages/HanlinExpoUI/tests/host-services-publication.test.mjs:25:12)
+    at nextStep (node:internal/modules/customization_hooks:189:26)
+    at resolveWithHooks (node:internal/modules/customization_hooks:417:10)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:751:16) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///mnt/development/projects/worktrees/hanlin-expo-publication-loader-3be487f3/Packages/HanlinExpoUI/src/apple-services'
+}
+
+Node.js v24.22.0
+✖ Packages/HanlinExpoUI/tests/host-services-publication.test.mjs (367.126353ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 393.926061
+
+✖ failing tests:
+
+test at Packages/HanlinExpoUI/tests/host-services-publication.test.mjs:1:1
+✖ Packages/HanlinExpoUI/tests/host-services-publication.test.mjs (367.126353ms)
+  'test failed'

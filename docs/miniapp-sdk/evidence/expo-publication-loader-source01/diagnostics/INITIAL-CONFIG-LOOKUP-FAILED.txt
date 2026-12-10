@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_175507e25ca04709af94f1adc51edc04/script.py", line 24, in <module>
+    localConfig=git(W,'config','--show-origin','--get-regexp','^(core\\.hooksPath|commit\\.gpgsign|tag\\.gpgsign|core\\.fsmonitor|core\\.untrackedCache)$')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_175507e25ca04709af94f1adc51edc04/script.py", line 7, in git
+    p=subprocess.run(G+['-C',str(w),*a],capture_output=True,timeout=15,env=dict(os.environ,GIT_OPTIONAL_LOCKS='0'));assert p.returncode==0,(a,p.stderr.decode());return p.stdout
+                                                                                                                           ^^^^^^^^^^^^^^^
+AssertionError: (('config', '--show-origin', '--get-regexp', '^(core\\.hooksPath|commit\\.gpgsign|tag\\.gpgsign|core\\.fsmonitor|core\\.untrackedCache)$'), '')

@@ -1,0 +1,90 @@
+{
+  "phase": "candidate",
+  "base": "985c6e15a7d370ca88bc6f1822d080862cefdd0e",
+  "rows": [
+    {
+      "path": "Packages/HanlinExpoUI/tests/host-services-publication.test.mjs",
+      "bytes": 3484,
+      "sha256": "ca50823307d0a3a37de3e77cc67e9e607b364a3e5009ed2d6fd18353891b0cf5",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 4025002,
+      "device": 2049,
+      "mtimeNs": 1796871242174948330
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "bytes": 11054,
+      "sha256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 4024997,
+      "device": 2049,
+      "mtimeNs": 1796870851102744492
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/apple-services.ts",
+      "bytes": 8503,
+      "sha256": "18136082255e0f14aea33fafebe0f3f58946cba15e91442ad2704ed22b4bfc1b",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 4024996,
+      "device": 2049,
+      "mtimeNs": 1796870851102320962
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "bytes": 5153,
+      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 4024998,
+      "device": 2049,
+      "mtimeNs": 1796870851102744492
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "bytes": 6692,
+      "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 4024999,
+      "device": 2049,
+      "mtimeNs": 1796870851102783182
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
+      "bytes": 3491,
+      "sha256": "7a0ff824ab5bb6c3a4cae705022bf0103d15caa17ed72500aeb5a28cd117c432",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 4025000,
+      "device": 2049,
+      "mtimeNs": 1796870851102783182
+    },
+    {
+      "path": "Packages/HanlinExpoUI/package.json",
+      "bytes": 457,
+      "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 4024994,
+      "device": 2049,
+      "mtimeNs": 1796870851102201313
+    }
+  ],
+  "authoredSourceSHA256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d",
+  "authoredTestSHA256": "ca50823307d0a3a37de3e77cc67e9e607b364a3e5009ed2d6fd18353891b0cf5",
+  "testChanged": true,
+  "testExecution": "NOT_RUN",
+  "onlyDelta": "One existing resolve hook branch mapping ./apple-services to the actual ./apple-services.ts. All original assertions and production source bytes preserved.",
+  "baselineResultSHA256": "872a671ba2c06f371d712cec53adae7e2de7a8c3ef0fd1cf8565fe57370a7b64",
+  "baselineClosureSHA256": "05d6b04434d5aa05f7a873e9292fadf3d4667ac2fab1383faa01589ae7fb0932"
+}

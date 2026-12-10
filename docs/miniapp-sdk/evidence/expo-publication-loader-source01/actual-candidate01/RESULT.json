@@ -1,0 +1,33 @@
+{
+  "command": [
+    "/opt/nodejs/bin/node",
+    "--test",
+    "Packages/HanlinExpoUI/tests/host-services-publication.test.mjs"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-expo-publication-loader-3be487f3",
+  "authoredFreezeSHA256": "05991ff1c43f4b7d4b3615a17a0411385eb7dc9aea70d5ae8fdcd9efb410a3d3",
+  "sourceSHA256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d",
+  "testSHA256": "ca50823307d0a3a37de3e77cc67e9e607b364a3e5009ed2d6fd18353891b0cf5",
+  "originalHarnessSHA256": "6a3afe9ee3704d052d7337828763c80eea5c765d50bd217574836df5124b4a57",
+  "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+  "at": "2026-12-10T02:55:16.135676+00:00",
+  "freeBytes": 8943816704,
+  "memAvailableBytes": 7496851456,
+  "deadlineSeconds": 60,
+  "drainSeconds": 5,
+  "pid": 4152258,
+  "pgid": 4152258,
+  "exit": 0,
+  "elapsedSeconds": 0.3158597541041672,
+  "timedOut": false,
+  "signals": [],
+  "closure": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "postTestSHA256": "ca50823307d0a3a37de3e77cc67e9e607b364a3e5009ed2d6fd18353891b0cf5",
+  "stdoutSHA256": "757971f2ff964db4620c9283ad67687d090870f71820e3edee02d18036e1888d",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "atEnd": "2026-12-10T02:55:16.452135+00:00",
+  "claim": "Original dedicated publication assertions after one resolver mapping to the real apple-services.ts module. Accepted985c production facade unchanged. No generator/native execution."
+}

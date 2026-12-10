@@ -1,0 +1,194 @@
+{
+  "atUTC": "2026-12-10T03:18:43.444977+00:00",
+  "status": "INDEPENDENT_SOURCE_AND_ACTUAL_OUTCOME_JOINS_EXACT",
+  "base": "985c6e15a7d370ca88bc6f1822d080862cefdd0e",
+  "sourceInverse": {
+    "originalBytes": 3397,
+    "candidateBytes": 3484,
+    "insertedBytes": 87,
+    "offset": 1332,
+    "wholeOriginalRecovered": true,
+    "allOriginalAssertionsAndHooksPreserved": true,
+    "newAppleStub": false
+  },
+  "originalFixedGitInputs": [
+    {
+      "path": "Packages/HanlinExpoUI/tests/host-services-publication.test.mjs",
+      "base": "985c6e15a7d370ca88bc6f1822d080862cefdd0e",
+      "bytes": 3397,
+      "sha256": "6a3afe9ee3704d052d7337828763c80eea5c765d50bd217574836df5124b4a57"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "base": "985c6e15a7d370ca88bc6f1822d080862cefdd0e",
+      "bytes": 11054,
+      "sha256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/apple-services.ts",
+      "base": "985c6e15a7d370ca88bc6f1822d080862cefdd0e",
+      "bytes": 8503,
+      "sha256": "18136082255e0f14aea33fafebe0f3f58946cba15e91442ad2704ed22b4bfc1b"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "base": "985c6e15a7d370ca88bc6f1822d080862cefdd0e",
+      "bytes": 5153,
+      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "base": "985c6e15a7d370ca88bc6f1822d080862cefdd0e",
+      "bytes": 6692,
+      "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
+      "base": "985c6e15a7d370ca88bc6f1822d080862cefdd0e",
+      "bytes": 3491,
+      "sha256": "7a0ff824ab5bb6c3a4cae705022bf0103d15caa17ed72500aeb5a28cd117c432"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/package.json",
+      "base": "985c6e15a7d370ca88bc6f1822d080862cefdd0e",
+      "bytes": 457,
+      "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568"
+    }
+  ],
+  "driverReversalChecks": [
+    {
+      "source": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/DRIVER-BASELINE.py",
+        "bytes": 3242,
+        "sha256": "ec8ab7ad54c2e47d802c615e9de5d3708c5f6d45019280dff42db6e9f8ac7d65"
+      },
+      "original": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/Original/DRIVER-BASELINE.py",
+        "bytes": 3335,
+        "sha256": "77c99094881c0b7494c9650db4133827ddc5ae304d7fec1e1a00ebfd6cd7c826"
+      },
+      "wholeInverseExact": true,
+      "operationCount": 46,
+      "processLoop": {
+        "originalSHA256": "db4d02177f25b4f178932377c14832c4b5538daebfaf440d2c8996492fced0e3",
+        "currentSHA256": "79f333a76842429b65437dc59e4af9ad40d24403fdaf4b4e9d745771d5b961da",
+        "onlyCwdRebound": true
+      }
+    },
+    {
+      "source": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/DRIVER-CANDIDATE.py",
+        "bytes": 3244,
+        "sha256": "dbc357c5a1b79e81b085fb7124c9a15584d5112e1168bdc3ff7dace15db1b853"
+      },
+      "original": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/Original/DRIVER-CANDIDATE.py",
+        "bytes": 3421,
+        "sha256": "b161f5834c705d048abce6bb9c0c7518068215b88ebfdfc074c7b8f4f9b3f20e"
+      },
+      "wholeInverseExact": true,
+      "operationCount": 43,
+      "processLoop": {
+        "originalSHA256": "d9ad143f883a945ecca8dd62349159f6ae742ca4b9fc743c40bb2875806d5834",
+        "currentSHA256": "b4c4c377b2d1b5dd4ce1a9bb3745758978b79c89e14ce72b8b8ed4c3899a0782",
+        "onlyCwdRebound": true
+      }
+    },
+    {
+      "source": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/CLOSE.py",
+        "bytes": 4074,
+        "sha256": "207722e49067a63f46dacf4a41b4c2e93dbd3093e044e385281c201b0180769a"
+      },
+      "original": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/Original/CLOSE.py",
+        "bytes": 3994,
+        "sha256": "4971f00af3b8af2efa9f301063ddbf3deadcb49c582ae714ed53b121ca14d8fa"
+      },
+      "wholeInverseExact": true,
+      "operationCount": 21,
+      "processLoop": null
+    }
+  ],
+  "actualCases": [
+    {
+      "phase": "baseline",
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-baseline01/RESULT.json",
+        "bytes": 1509,
+        "sha256": "872a671ba2c06f371d712cec53adae7e2de7a8c3ef0fd1cf8565fe57370a7b64"
+      },
+      "stdout": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-baseline01/stdout.log",
+        "bytes": 1773,
+        "sha256": "1fd6fc62588ef909c963af872a2660fce7f6ed7de5c2e1ae7a9824d7ada63327"
+      },
+      "provider": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-baseline01/PROVIDER-TERMINAL.json",
+        "bytes": 4060,
+        "sha256": "070a0f8de8a35ae00a66b110fe722eaf712638106f54401848e628e73a796088"
+      },
+      "closure": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-baseline01/PAIRED-CLOSURE.json",
+        "bytes": 1284,
+        "sha256": "05d6b04434d5aa05f7a873e9292fadf3d4667ac2fab1383faa01589ae7fb0932"
+      },
+      "nodeExit": 1,
+      "providerOuterExit": 0,
+      "pid": 4149978,
+      "pgid": 4149978,
+      "elapsedSeconds": 0.5199007029877976,
+      "timedOut": false,
+      "signals": [],
+      "pairedIdentityRows": 29,
+      "historicalKnownScopeOnly": true
+    },
+    {
+      "phase": "candidate",
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-candidate01/RESULT.json",
+        "bytes": 1506,
+        "sha256": "d37fdfa3dc3efa7fb72c7b415384a85ecbef22e806ad26db4e7ec635712a7593"
+      },
+      "stdout": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-candidate01/stdout.log",
+        "bytes": 798,
+        "sha256": "757971f2ff964db4620c9283ad67687d090870f71820e3edee02d18036e1888d"
+      },
+      "provider": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-candidate01/PROVIDER-TERMINAL.json",
+        "bytes": 3106,
+        "sha256": "76cea3a9dc511990e5cc0f79d73205bea74b9f28ebae5fafbb179c2116f955ff"
+      },
+      "closure": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-candidate01/PAIRED-CLOSURE.json",
+        "bytes": 1352,
+        "sha256": "b73889a6bd0dd22f18f70072d471522e2cfe14711c76b18952c70b219cb2a218"
+      },
+      "nodeExit": 0,
+      "providerOuterExit": 0,
+      "pid": 4152258,
+      "pgid": 4152258,
+      "elapsedSeconds": 0.3158597541041672,
+      "timedOut": false,
+      "signals": [],
+      "pairedIdentityRows": 29,
+      "historicalKnownScopeOnly": true
+    }
+  ],
+  "currentAuthorSevenInputsThreeToolsSixMetadataExact": true,
+  "historicalProtected13NotRelabeledAsCurrent": true,
+  "prior30Source": {
+    "path": "Scripts/Expo/Tests/host-services.test.mjs",
+    "bytes": 15217,
+    "sha256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3",
+    "sameAsAccepted985cAndPriorLiveWorktree": true,
+    "rerun": false
+  },
+  "actualChangedPaths": [
+    "Packages/HanlinExpoUI/tests/host-services-publication.test.mjs"
+  ],
+  "stagedPaths": [],
+  "native": "NOT_RUN",
+  "reviewerExecution": "Only metadata/byte reads and constrained Git; no Node/tests/import/generator/compiler/Mac."
+}
