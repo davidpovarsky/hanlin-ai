@@ -107,7 +107,11 @@ extension HanlinAppleCapabilityCatalog {
             case .gazetteerLookup: required = ["text"]
             case .contextualModels, .requestContextualAssets: break
             }
-            var request = object(properties.filter { operation.requestKeys.contains($0.key) }, required: required)
+            var requestProperties = properties.filter { operation.requestKeys.contains($0.key) }
+            if [.embeddingVector, .embeddingDistance, .embeddingNeighbors].contains(operation) {
+                requestProperties["text"] = nonempty
+            }
+            var request = object(requestProperties, required: required)
             request["$defs"] = definitions
             let choices: [String]
             switch operation {
