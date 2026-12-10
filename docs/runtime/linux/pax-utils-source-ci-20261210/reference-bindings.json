@@ -1,0 +1,55 @@
+{
+  "documents": [
+    {
+      "bytes": 1571,
+      "gitBlobID": "c06e49c648056caf964a15fdd4a1d3bbbdb3480f",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/28-pax-utils-main/APKBUILD",
+      "sha256": "8731be0854ad4a44a34ceeb48adc769b3fa7c7cde001bc240601c5263367affa"
+    },
+    {
+      "bytes": 2529,
+      "gitBlobID": "9eea1306745eadd8e9b19a58d5ccf465da523460",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/28-pax-utils-main/response.body",
+      "sha256": "6021b335418545b6b99d53ae1b6a5e3c6d2c9bef3979873b8d2d8dd77859057f"
+    },
+    {
+      "bytes": 1925,
+      "gitBlobID": "9435970f3a063a0fbb0c5c07dae49ba7c4992272",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/28-pax-utils-main/response-receipt.json",
+      "sha256": "1962170ffd50a4de64df955b3e93e20c2c6c4cfcb04f94f416c57f551694d646"
+    },
+    {
+      "bytes": 711,
+      "gitBlobID": "cd0cfc54e6bb33ae8dd8356aecb153f027e1c1c6",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/28-pax-utils-main/request.json",
+      "sha256": "b6657858bc545a2fef9c3bc3ed2cd5adc332a5412d5d034dd14568e9367eec93"
+    },
+    {
+      "bytes": 1342,
+      "gitBlobID": "7bb42ad6f07ac3a9b2eaaaa8c642617d22297e9f",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/28-pax-utils-main/authenticated-source.json",
+      "sha256": "2d413155de1e96417ea89dfa99744e11dc47cef234bcee4da2a0e305cdc77826"
+    },
+    {
+      "bytes": 5876,
+      "gitBlobID": "24942536918d7c8b23ae3b6f466fe692774db8cb",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/28-pax-utils-main/lexical-declarations.json",
+      "sha256": "ef14d06242d6bc26d4d2d3c4e580d2f72b6b554020d7d0a903031620c00a81ba"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "schema": 1,
+  "scope": "Seven exact original pax-utils recipe/API and installed-ledger blobs. Exact saved bytes are retained; this source author did not execute the target authenticator."
+}
