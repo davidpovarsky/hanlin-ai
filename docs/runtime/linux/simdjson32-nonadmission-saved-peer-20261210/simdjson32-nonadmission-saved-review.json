@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "kind": "IndependentSavedMetadataPeerOfNarrowNegativeAdmissionDecision",
+  "state": "CLOSED_NO_BLOCKING_FINDINGS",
+  "decision": "Saved known RAM subset and exact scoped replacements support the recorded non-admission. This peer grants no operation.",
+  "scope": "Two fixed saved JSON originals; original named membership and policy reused by their closed identities.",
+  "reviewedOriginals": [
+    {
+      "role": "Root non-admission decision",
+      "bytes": 15708,
+      "sha256": "40d58cecd8c9d00c257138a68c664c98395a77bd4711fd6af69b127e2d0f4045"
+    },
+    {
+      "role": "Earlier saved coordination containing exact Shortcuts replacement",
+      "bytes": 28155,
+      "sha256": "099093c0e244507e1b190bc2a215296f27a6990ad04578c76a243e894270f913"
+    }
+  ],
+  "reusedClosedAuthorities": [
+    {
+      "role": "Twelve-row membership reconciliation",
+      "bytes": 19785,
+      "sha256": "4259002d2acb3ed8ccf31cd96f9e989e83741e29a92f1ec2d47f70f236cdd9f1",
+      "auditRepeated": false
+    },
+    {
+      "role": "Original simdjson32 admission policy",
+      "bytes": 4442,
+      "sha256": "e9afaef05635260d0d9059c7ea6b553169388996bcca84e1d59cdebc6722d13e",
+      "auditRepeated": false
+    }
+  ],
+  "arithmetic": {
+    "terms": [
+      {
+        "label": "Historical set with Pinkha-only adjustment applied once; unknown children retained",
+        "MiB": 3328
+      },
+      {
+        "label": "Cloud replacement increment: 1024 minus 128",
+        "MiB": 896
+      },
+      {
+        "label": "Shortcuts GCP root replacement increment: 512 minus 256",
+        "MiB": 256
+      },
+      {
+        "label": "Original OS RAM reserve",
+        "MiB": 2048
+      },
+      {
+        "label": "Simdjson32 candidate RAM forecast",
+        "MiB": 1024
+      }
+    ],
+    "unitBytes": 1048576,
+    "requiredKnownSubsetMiB": 7552,
+    "requiredKnownSubsetBytes": 7918845952,
+    "savedMemAvailableSamplesBytes": [
+      6924115968,
+      6858014720
+    ],
+    "minimumSavedMemAvailableBytes": 6858014720,
+    "positiveShortfallBytes": 1060831232,
+    "integerArithmeticMatched": true,
+    "rootStandingAndOtherUnjoinedAdditionalForecastsExcluded": true,
+    "notAnExhaustiveCurrentLedger": true
+  },
+  "scopedReplacementChecks": [
+    {
+      "scope": "Cloud Y5",
+      "messageID": "msg-d6bfc0fbabc8446b97499fb57f96b882",
+      "commitMessageID": "msg-164361e78dea48499c592d354cff93fe",
+      "oldRAMMiB": 128,
+      "newRAMMiB": 1024,
+      "deltaRAMMiB": 896,
+      "explicitHoldRetained": true,
+      "fullHandbackNotYetDeclared": true,
+      "countedAsReplacementOnce": true
+    },
+    {
+      "scope": "Shortcuts GCP root only",
+      "messageID": "msg-b61124d84fad45a6becc4047d24ac801",
+      "oldRAMMiB": 256,
+      "newRAMMiB": 512,
+      "deltaRAMMiB": 256,
+      "otherAgents16_128Unchanged": true,
+      "countedAsReplacementOnce": true
+    }
+  ],
+  "policyPreservation": {
+    "OSDiskMiB": 2048,
+    "OSRAMMiB": 2048,
+    "candidateOwnDiskMiBIncludingMargin": 192,
+    "candidateRAMMiB": 1024,
+    "rootInclusiveStandingDiskMiB": 64,
+    "rootInclusiveStandingRAMMiB": 256,
+    "originalOuterSeconds": 600,
+    "TERMSeconds": 10,
+    "KILLSeconds": 5,
+    "externalSeconds": 660,
+    "later512MiBDiskReserveNotSubstituted": true
+  },
+  "savedTimeScope": {
+    "samplesUTC": [
+      "2026-12-10T10:35:09.692984+00:00",
+      "2026-12-10T10:35:10.694653+00:00"
+    ],
+    "decisionRecordedUTC": "2026-12-10T10:38:03.911438+00:00",
+    "continuousMonitoringClaim": false,
+    "freshHostReadByReviewer": false
+  },
+  "limits": {
+    "resultIsNonAdmissionOnly": true,
+    "actualExecutedAccordingToSavedDecision": false,
+    "noCurrentDiskFitConclusion": true,
+    "noQuotaOrMeasuredPeakClaim": true,
+    "noOwnerForecastLoweredOrReleased": true,
+    "unknownAdditionalForecastsPreserved": true,
+    "noRuntimeOrSourceAcceptanceTransferred": true,
+    "noFutureAdmissionImplied": true,
+    "standaloneEmbeddedObservationNotFetched": true,
+    "currentRootAttributedCustody": {
+      "accepted": 240,
+      "total": 266,
+      "remaining": 26,
+      "newRows": 0
+    },
+    "gates": {
+      "G0": "OPEN",
+      "G1": "OPEN",
+      "G6": "OPEN"
+    }
+  },
+  "privacy": {
+    "operationalPathsAndRawBodies": "Private exact inputs only",
+    "PIDsArgvEnvironmentAndPrivateURLs": "Not projected"
+  },
+  "reviewerOperations": {
+    "savedMetadataReads": 2,
+    "liveHostResourceProcessOrInboxQueries": 0,
+    "GitNetworkTargetOrArchiveOperations": 0,
+    "targetImportsTests": 0,
+    "canonicalMutations": 0
+  },
+  "blockingFindings": [],
+  "rootSoleAdmissionAndActualAuthority": true
+}
