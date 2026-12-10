@@ -1,0 +1,191 @@
+{
+  "addedExistingPatternDefinitions": [
+    "bind_retained_input",
+    "collect_retained"
+  ],
+  "allOriginalImportsIdentical": true,
+  "allOriginalNonpathGlobalsExact": true,
+  "allOtherOriginalPayloadLengthAndHashPathPreserved": true,
+  "archiveReads": 0,
+  "authorOnlyStop": {
+    "cause": "The first unit-string replacement matched both the preserved prior receipt policy and active receipt; author stopped before candidate writes. Scoped initializer replacement completed without changing prior input identity.",
+    "count": 1,
+    "originalScriptAndReturnRetainedPrivately": true,
+    "targetAction": false
+  },
+  "binderFunctionChange": "Only the exact original prior request count 2→1; embedded policy separately specializes all original identities.",
+  "candidate": {
+    "bytes": 41253,
+    "sha256": "dd2194c4821fe5a7f596595f2339c97dc49dfb2eeda69c5343602d84d7cc9a70"
+  },
+  "candidatePlan": {
+    "bytes": 9658,
+    "sha256": "6066fae78fa01e6632f2327b31b3794b22f868d321dcc451c5139a3ceca11ba5"
+  },
+  "changedOriginalDefinitions": [
+    "inspect_archive",
+    "main"
+  ],
+  "countModeDoesNotDecodeSelectedPayload": true,
+  "countModeStoresNoNoticeBufferOrFile": true,
+  "failureReceiptPreservedExact": {
+    "bytes": 5230,
+    "sha256": "eae19fd1146d5c8f7407d3c5b8356a65eb15a3d663ef8f8889ba38fcc2c2eace"
+  },
+  "fullInverse": {
+    "bytes": 30335,
+    "sha256": "2acf85476333203911ede437bad4e67b249c11606ee37f05f4e467ed6738245a"
+  },
+  "gitCommands": 0,
+  "kind": "STATIC_SOURCE_ONLY_TRANSFORM_PROOF",
+  "localCollectorFullInverse": {
+    "bytes": 2816,
+    "sha256": "826907200bb7bcc60409616b1aaf505678525df7d6f785475c8aa8e2e47ee75e"
+  },
+  "mainRuntimePlanKeys": [
+    "expectedSHA512",
+    "noticeCandidateCountPolicy",
+    "outputDirectory",
+    "referenceBindingsSHA256",
+    "retainedLocalInspection",
+    "url"
+  ],
+  "normalAcceptanceGuardBodiesRetained": true,
+  "normalAndDiagnosticDispositionSeparate": true,
+  "normalInspectorDefaultCountOnly": false,
+  "normalModeStaticReduction": {
+    "method": "Set only the explicit internal mode to false in inert AST, remove its two unused counter initializations, and remove the added keyword-only argument.",
+    "originalNormalModePerFileAggregateStrictDecodeRetentionNonemptyGuardsUnchanged": true,
+    "reducedInspectorASTExactlyOriginal": true,
+    "sourceExecuted": false
+  },
+  "originalAuthenticatorExact": true,
+  "originalLocalBinderBaseline": {
+    "bytes": 46452,
+    "sha256": "50c12cf9da236e3c8000a1dd21252a3321c6ece32890e791c8c5bf7a6f86dc25"
+  },
+  "originalLocalLifecyclePreserved": true,
+  "originalMainFirstFailureAndFinallySuffix": {
+    "bytes": 1296,
+    "exact": true,
+    "sha256": "ffdc51ef253ad93753bbdc72aa9a0ea3e1816a42704111153a86825fe398c83f"
+  },
+  "originalNetworkCollectorExactButUnreachableFromMain": true,
+  "originalNpm": {
+    "bytes": 30335,
+    "sha256": "2acf85476333203911ede437bad4e67b249c11606ee37f05f4e467ed6738245a"
+  },
+  "originalPayloadLengthAndHashLoop": {
+    "bytes": 664,
+    "countModeNoticeBufferIsNone": true,
+    "exact": true,
+    "noSelectedPayloadDecodeOrRetentionInCountMode": true,
+    "sha256": "a5fcf18b52a6d5d0a837d3177bc27d1d09d63d6adfbabfa159da1b4197107c37"
+  },
+  "originalPhysicalParserExact": true,
+  "originalSelectorASTExact": true,
+  "parseIsSourceASTOnly": true,
+  "referenceBindings": {
+    "bytes": 2771,
+    "sha256": "b67c07a8c987777e151f73e6705fad51b618248e4e27a2f329e4808baf0f41f7"
+  },
+  "requests": 0,
+  "runtimePlanBindings": {
+    "expectedSHA512": {
+      "equalToEmbeddedSource": true
+    },
+    "noticeCandidateCountPolicy": {
+      "equalToEmbeddedSource": true
+    },
+    "outputDirectory": {
+      "equalToEmbeddedSource": true
+    },
+    "referenceBindingsSHA256": {
+      "equalToEmbeddedSource": true
+    },
+    "retainedLocalInspection": {
+      "equalToEmbeddedSource": true
+    },
+    "url": {
+      "equalToEmbeddedSource": true
+    }
+  },
+  "schema": 1,
+  "sourceCommit": null,
+  "targetImports": 0,
+  "testExecutions": 0,
+  "transformCount": 21,
+  "unchangedDefinitionCount": 14,
+  "unchangedDefinitions": [
+    {
+      "bytes": 86,
+      "name": "require",
+      "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+    },
+    {
+      "bytes": 79,
+      "name": "utc",
+      "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+    },
+    {
+      "bytes": 59,
+      "name": "sha",
+      "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+    },
+    {
+      "bytes": 107,
+      "name": "git_blob",
+      "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+    },
+    {
+      "bytes": 284,
+      "name": "git",
+      "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+    },
+    {
+      "bytes": 480,
+      "name": "read_blob",
+      "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+    },
+    {
+      "bytes": 444,
+      "name": "digest_file",
+      "sha256": "ddcb11c8a16a971379a5ba1adb3eea3755a8f6ce5705c6be71251c90ef3fa866"
+    },
+    {
+      "bytes": 306,
+      "name": "write_json",
+      "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+    },
+    {
+      "bytes": 810,
+      "name": "storage_observation",
+      "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+    },
+    {
+      "bytes": 521,
+      "name": "safe_name",
+      "sha256": "5cb8b780b0d7d82dfa922a1cf062b4a0048338783f16a24dce82df8b7ee2c990"
+    },
+    {
+      "bytes": 457,
+      "name": "safe_link",
+      "sha256": "91d751a45610b93b7d4496aade39f4ec73d232fbce4680fe2ab12620f7c0475a"
+    },
+    {
+      "bytes": 1719,
+      "name": "physical_tar_inventory",
+      "sha256": "6236d7c6eb19be22420cc5d1201122fb7b79be508689dae7f9c9c00cef95e11d"
+    },
+    {
+      "bytes": 7695,
+      "name": "authenticate_references",
+      "sha256": "dd44d69131f860a97ca9c0fceb68171d0d26c284afc06db6838e09a952c2f430"
+    },
+    {
+      "bytes": 4708,
+      "name": "collect",
+      "sha256": "d55aeef6f6d4822e18b48c3c6067c932daffca75caa61dd9fc9c2c44897399ca"
+    }
+  ]
+}

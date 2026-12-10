@@ -1,0 +1,101 @@
+{
+  "actualState": "NOT_RUN",
+  "argvTemplate": [
+    "ORIGINAL_UNIT7_OUTER_SELECTED_PYTHON3",
+    "/Users/m1/builds/hanlin-linux-npm-notice-count-source-ff770f81/docs/runtime/linux/npm-notice-count-source-20261210/collect_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "ROOT_FROZEN_COMMIT_REQUIRED",
+    "--expected-plan-sha256",
+    "6066fae78fa01e6632f2327b31b3794b22f868d321dcc451c5139a3ceca11ba5"
+  ],
+  "collectorIdentity": {
+    "bytes": 41253,
+    "sha256": "dd2194c4821fe5a7f596595f2339c97dc49dfb2eeda69c5343602d84d7cc9a70"
+  },
+  "deadlines": {
+    "closeoutReserveSeconds": 30,
+    "collectorTotalSeconds": 600,
+    "externalSeconds": 660,
+    "originalOuterKILLGraceSeconds": 5,
+    "originalOuterTERMGraceSeconds": 10,
+    "originalOuterWaitSeconds": 600,
+    "workSeconds": 570
+  },
+  "entryRequiresFileBackedCommittedSource": true,
+  "futureOuterNamespace": "/Users/m1/builds/hanlin-linux-npm-notice-count-dispatch-ff770f81-r1",
+  "futureOutput": "/Users/m1/builds/hanlin-linux-npm-notice-count-execution-ff770f81-r1",
+  "futurePathsCreatedOrProbed": false,
+  "interpreterEnvironmentAndOuter": "Root must bind the existing original Mac UNIT7 outer and its original interpreter/environment. No outer source is produced or changed in this preparation.",
+  "kind": "SOURCE_ONLY_ENTRY_CONTRACT_NOT_AN_EXECUTION_AUTHORIZATION",
+  "newCustodyRows": 0,
+  "newDispatcherAuthored": false,
+  "operation": "One local count-only diagnostic; zero GET, redirects and retries.",
+  "originalParserArguments": [
+    "--execute-authorized-once",
+    "--expected-commit",
+    "--expected-plan-sha256"
+  ],
+  "planIdentity": {
+    "bytes": 9658,
+    "sha256": "6066fae78fa01e6632f2327b31b3794b22f868d321dcc451c5139a3ceca11ba5"
+  },
+  "plannedCollectorPath": "/Users/m1/builds/hanlin-linux-npm-notice-count-source-ff770f81/docs/runtime/linux/npm-notice-count-source-20261210/collect_source.py",
+  "plannedPrefix": "docs/runtime/linux/npm-notice-count-source-20261210",
+  "plannedRepository": "/Users/m1/builds/hanlin-linux-npm-notice-count-source-ff770f81",
+  "referenceBindingsIdentity": {
+    "bytes": 2771,
+    "sha256": "b67c07a8c987777e151f73e6705fad51b618248e4e27a2f329e4808baf0f41f7"
+  },
+  "requiredInputs": {
+    "archive": {
+      "bytes": 3072353,
+      "filename": "npm-12.2.3.tgz",
+      "path": "/Users/m1/builds/hanlin-linux-npm-archive-ff770f81-r1/npm-12.2.3.tgz",
+      "sha256": "fa0711dd513fa1386bbad3962a292cb813461cb57dedf07d6eb7efe76dffe897",
+      "sha512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5"
+    },
+    "copyOrRenameOriginalArchive": false,
+    "legalClearance": false,
+    "maximumNewGETAttempts": 0,
+    "maximumNewRedirects": 0,
+    "maximumRetries": 0,
+    "mode": "SINGLE_FIXED_RETAINED_NPM_ARCHIVE_NOTICE_CANDIDATE_COUNT_ONLY",
+    "newCustodyRows": 0,
+    "originalFailureRemainsUnmodified": true,
+    "priorFailure": {
+      "message": "aggregate notice retention cap exceeded",
+      "type": "Refusal"
+    },
+    "priorReceipt": {
+      "bytes": 5230,
+      "controllerCommit": "b54f5613428022e24e0e7e80e4c987b63d719162",
+      "controllerSHA256": "2acf85476333203911ede437bad4e67b249c11606ee37f05f4e467ed6738245a",
+      "path": "/Users/m1/builds/hanlin-linux-npm-archive-ff770f81-r1/receipt.json",
+      "planSHA256": "fd74487bfa3a19274927cc1f514a79374ad6deeaae3e711aea4e440788349a25",
+      "sha256": "eae19fd1146d5c8f7407d3c5b8356a65eb15a3d663ef8f8889ba38fcc2c2eace",
+      "unit": "NPM_ORIGINAL_REGISTRY_SOURCE"
+    },
+    "readOnlyOriginalInput": true,
+    "sourceCustodyQualified": false
+  },
+  "requiredRootCommit": "PENDING_ROOT_ISOLATED_SOURCE_COMMIT",
+  "resultChecksForRoot": [
+    "Original process and physical closure, separate from collector status.",
+    "Collector exit zero and diagnosticComplete true.",
+    "Original before/after retained input identities equal.",
+    "Original gzip/physical/logical/paths/links/metadata/storage guard completion.",
+    "Filename-selected traversal complete with recorded candidate count and sumDeclaredMemberBytes.",
+    "requestCount=0, redirectsFollowed=0, retries=0.",
+    "sourceCustodyQualified=false, newCustodyRows=0, noticePayloadFilesRetained=0, noticePayloadBytesRetained=0, noticePayloadsDecodedAsUTF8=0."
+  ],
+  "schema": 1,
+  "sourceBaseCommit": null,
+  "sourceCommit": null,
+  "sourceTextExecWithoutExactFileAndGitBindingsPermitted": false,
+  "threeCommittedRuntimeFiles": [
+    "collect_source.py",
+    "plan.json",
+    "reference-bindings.json"
+  ]
+}

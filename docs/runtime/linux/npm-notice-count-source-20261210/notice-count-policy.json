@@ -1,0 +1,23 @@
+{
+  "activeModeDecodesLicenseText": false,
+  "activeModeRetainsNoticePayload": false,
+  "byteBound": "The original physical/decompression and payload-length guards bound declared member sizes; this is not an acceptance allowance.",
+  "countBound": "The unchanged 10000 logical-member cap bounds candidate metadata rows.",
+  "diagnosticCallsRequireExplicitCountOnlyTrue": true,
+  "legalClearance": false,
+  "memberPayloadStreamsStillReadAndHashedByOriginalLengthGuards": true,
+  "mode": "METADATA_ONLY_FILENAME_SELECTED_CANDIDATE_COUNT_AND_DECLARED_SIZE_SUM",
+  "newCustodyRows": 0,
+  "normalInspectionDefaultCountOnly": false,
+  "noticeInventoryComplete": false,
+  "originalAcceptanceLimits": {
+    "noticeAggregateBytes": 4194304,
+    "noticeFiles": 32,
+    "noticePerFileBytes": 262144
+  },
+  "originalAcceptanceLimitsChanged": false,
+  "originalPhysicalLogicalMemberGzipPathLinkSparseDuplicateAndStorageGuardsPreserved": true,
+  "reportedBytesAreSumOfDeclaredMemberSizes": true,
+  "selector": "The exact original NPM filename selector, including package/README.",
+  "sourceCustodyQualified": false
+}
