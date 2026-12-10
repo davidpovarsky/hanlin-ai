@@ -3,36 +3,38 @@ import Foundation
 /// Package-relative path rules shared by archive import and native presentation compilation.
 public enum HanlinPackagePath {
     public static func normalizedRelativePath(_ value: String) -> String? {
-        var path = value.replacingOccurrences(of: "\\", with: "/")
-        while path.hasPrefix("./") {
+        // Filesystem separators are ASCII bytes, not extended grapheme clusters.
+        let normalizedSeparators = value.utf8.map { $0 == 0x5C ? UInt8(0x2F) : $0 }
+        var path = normalizedSeparators[...]
+        while path.starts(with: [0x2E, 0x2F]) {
             path.removeFirst(2)
         }
-        if path.hasSuffix("/") {
+        if path.last == 0x2F {
             path.removeLast()
         }
         guard !path.isEmpty,
-              !path.hasPrefix("/"),
-              !path.contains("\0"),
-              !hasDrivePrefix(path)
+              path.first != 0x2F,
+              !path.contains(0),
+              !hasDrivePrefix(String(decoding: path, as: UTF8.self))
         else {
             return nil
         }
-        let rawComponents = path.split(separator: "/", omittingEmptySubsequences: false)
+        let rawComponents = path.split(separator: 0x2F, omittingEmptySubsequences: false)
         var stack: [String] = []
         for component in rawComponents {
             if component.isEmpty {
                 return nil
             }
-            if component == "." {
+            if component.elementsEqual([0x2E]) {
                 continue
             }
-            if component == ".." {
+            if component.elementsEqual([0x2E, 0x2E]) {
                 guard !stack.isEmpty else {
                     return nil
                 }
                 stack.removeLast()
             } else {
-                stack.append(String(component))
+                stack.append(String(decoding: component, as: UTF8.self))
             }
         }
         guard !stack.isEmpty else { return nil }
