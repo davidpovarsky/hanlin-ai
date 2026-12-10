@@ -553,13 +553,84 @@ class LocalGaugeRunner(gauge.GaugeRunner):
         native.require(remaining > 25, "Observation would consume native deadline")
         pressure = int(self.utility(["/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level"],
             seconds=min(5, remaining - 20), cleanup=cleanup))
+        observation_started = time.monotonic()
+        observation_until = min(observation_started + 20,
+                                observation_started + self.remaining(cleanup=cleanup),
+                                deadline if deadline is not None else float("inf"))
+        observation_batch = {"at": native.now(), "budgetSeconds": 20,
+                             "deadlineMonotonic": observation_until, "status": "RUNNING", "attempts": []}
+        self.data.setdefault("ownedRSSObservationAttempts", []).append(observation_batch)
         def capture(argv, seconds):
             raw = self.utility(argv, seconds=seconds, cleanup=cleanup)
             row = self.data["localUtilities"][-1]
             probe = monitor_probe_record(row, argv, os.getpid())
+            attempt["completedObservationUtilities"].append(probe)
             native.require(Path(row["stderr"]).stat().st_size == 0, "RSS observation emitted diagnostics")
-            return raw.decode(), probe
-        rss, evidence = owned_rss_observation(capture, os.getpid(), os.getpgrp(), process, deadline)
+            output = raw.decode()
+            if argv == ["/bin/ps", "-axo", "pid=,ppid=,pgid="]:
+                selected = owned_pid_snapshot(output, os.getpid(), os.getpgrp(), probe["pid"],
+                    process.pid if process is not None else None,
+                    process is not None and process.poll() is None)
+                identities = [{"pid": pid, "ppid": pair[0], "pgid": pair[1]}
+                              for pid, pair in selected.items()]
+                attempt["ownedIdentitySnapshots"].append({"probe": probe, "identities": identities})
+                # Retain original closure liability even when this sample's membership changes.
+                self.known_groups.update(pair[1] for pid, pair in selected.items()
+                                         if pid != os.getpid() and pair[1] != os.getpgrp())
+            elif argv[:2] == ["/bin/ps", "-p"]:
+                native.require(len(attempt["ownedIdentitySnapshots"]) == 1,
+                               "Targeted RSS lacks its one authenticated initial snapshot")
+                expected = {row["pid"]: (row["ppid"], row["pgid"])
+                            for row in attempt["ownedIdentitySnapshots"][0]["identities"]}
+                _, attempt["actualRSSRows"] = parse_owned_rss(output, expected, os.getpid())
+            self.save()
+            return output, probe
+        while True:
+            attempt = {"attempt": len(observation_batch["attempts"]) + 1, "startedAt": native.now(),
+                       "status": "RUNNING", "ownedIdentitySnapshots": [], "completedObservationUtilities": []}
+            observation_batch["attempts"].append(attempt)
+            try:
+                rss, evidence = owned_rss_observation(capture, os.getpid(), os.getpgrp(), process,
+                                                     deadline=observation_until)
+                native.require(time.monotonic() <= observation_until, "Owned RSS shared observation deadline expired")
+            except BaseException as error:
+                retry = (type(error) is RuntimeError
+                         and str(error) == "Owned descendant membership grew or changed during RSS observation"
+                         and observation_until - time.monotonic() > 10)
+                if retry:
+                    try:
+                        native.require(len(attempt["ownedIdentitySnapshots"]) == 2
+                                       and "actualRSSRows" in attempt,
+                                       "Retry lacks authenticated membership/RSS evidence")
+                        before, after = ({row["pid"]: (row["ppid"], row["pgid"])
+                                          for row in snapshot["identities"]}
+                                         for snapshot in attempt["ownedIdentitySnapshots"])
+                        # This subset checks old-PID absence only; it never qualifies the changed sample.
+                        unchanged_old_after = {pid: pair for pid, pair in after.items()
+                                               if pid in before and pair == before[pid]}
+                        attempt["retryConfirmedExitedPIDs"] = confirm_owned_membership(
+                            before, unchanged_old_after, attempt["actualRSSRows"], os.getpid())
+                        retry = observation_until - time.monotonic() > 10
+                    except BaseException as refusal:
+                        attempt.update(status="REJECTED", finishedAt=native.now(), error=repr(error),
+                                       retryWithinSameDeadline=False, retryRefusal=repr(refusal))
+                        observation_batch["status"] = "FAILED"
+                        self.save()
+                        raise
+                attempt.update(status="REJECTED", finishedAt=native.now(), error=repr(error),
+                               retryWithinSameDeadline=retry)
+                if not retry:
+                    observation_batch["status"] = "FAILED"
+                self.save()
+                if retry:
+                    continue
+                raise
+            attempt.update(status="STABLE", finishedAt=native.now())
+            observation_batch.update(status="STABLE", elapsedSeconds=time.monotonic() - observation_started)
+            evidence["attemptCount"] = len(observation_batch["attempts"])
+            evidence["sharedDeadlineMonotonic"] = observation_until
+            self.save()
+            break
         cap = budget["maxRSSBytes"]
         row = {"at": native.now(), "stage": self.stage, "freeBytes": free,
                "protectedFloorBytes": floor, "pressure": pressure,
