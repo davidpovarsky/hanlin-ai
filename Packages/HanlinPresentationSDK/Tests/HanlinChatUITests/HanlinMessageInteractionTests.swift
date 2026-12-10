@@ -3,6 +3,10 @@ import SwiftUI
 import Testing
 @testable import HanlinChatUI
 import HanlinPresentationKit
+#if canImport(UIKit)
+import UIKit
+import UniformTypeIdentifiers
+#endif
 
 @Suite("Shared original message preview geometry")
 struct HanlinMessagePreviewMetricsTests {
@@ -320,6 +324,100 @@ struct HanlinQuoteAndClipboardTests {
         let selection = HanlinRenderedMessageClipboard.selection("**literal** <&>")
         #expect(selection.plainText == "**literal** <&>")
         #expect(selection.html.contains("&lt;&amp;&gt;"))
+    }
+
+    @Test func nativeRTFMatchesRenderedTextAndRetainsFormatting() async throws {
+        let source = """
+        # כותרת
+
+        ***Bold italic*** and ~~strike~~.
+
+        1. **First**
+        2. Second
+
+        | Name | Value |
+        | --- | --- |
+        | Alpha | 42 |
+
+        ```swift
+        let a = 42
+        ```
+
+        עברית 👩🏽‍💻 and [Link](https://example.com/).
+
+        ```openui-lang renderTarget=swiftui
+        root = Secret("not clipboard")
+        ```
+        """
+        let result = await HanlinRenderedMessageClipboard.payload(markdown: source, identity: identity)
+        let data = try #require(result.rtfData())
+        let decoded = try NSAttributedString(data: data,
+            options: [.documentType: NSAttributedString.DocumentType.rtf], documentAttributes: nil)
+        #expect(decoded.string == result.plainText)
+        #expect(!decoded.string.contains("not clipboard"))
+        #expect(!decoded.string.contains("***"))
+        #expect(result.html.contains("<table"))
+        func attributes(_ substring: String) throws -> [NSAttributedString.Key: Any] {
+            let range = (decoded.string as NSString).range(of: substring)
+            try #require(range.location != NSNotFound)
+            return decoded.attributes(at: range.location, effectiveRange: nil)
+        }
+        let heading = try #require(try attributes("כותרת")[.font] as? UIFont)
+        let body = try #require(try attributes("and")[.font] as? UIFont)
+        let emphasis = try #require(try attributes("Bold italic")[.font] as? UIFont)
+        let code = try #require(try attributes("let a = 42")[.font] as? UIFont)
+        #expect(heading.pointSize > body.pointSize)
+        #expect(emphasis.fontDescriptor.symbolicTraits.contains(.traitBold))
+        #expect(emphasis.fontDescriptor.symbolicTraits.contains(.traitItalic))
+        #expect(code.fontDescriptor.symbolicTraits.contains(.traitMonoSpace))
+        #expect((try attributes("strike")[.strikethroughStyle] as? NSNumber)?.intValue == 1)
+    }
+
+    @Test func nativeRTFSelectionAndRichPartsPreserveExactLiteralText() async throws {
+        let text = "  **literal** 👩🏽‍💻 <&>  "
+        let selected = HanlinRenderedMessageClipboard.selection(text)
+        let selectedRTF = try #require(selected.rtfData())
+        let decoded = try NSAttributedString(data: selectedRTF,
+            options: [.documentType: NSAttributedString.DocumentType.rtf], documentAttributes: nil)
+        #expect(decoded.string == text)
+        let tooLarge = HanlinRenderedMessageClipboard.selection(String(repeating: "a",
+            count: 256 * 1024 + 1))
+        #expect(tooLarge.rtfData() == nil)
+        #expect(!tooLarge.html.isEmpty)
+        let source = "Before\n\n```openui-lang renderTarget=swiftui\nroot = Secret()\n```\n\nAfter"
+        let parts = OpenUIInlineParts.split(source, identity: identity, catalogs: [], isStreaming: false)
+        let rich = try #require(parts.first { if case .openUI = $0.payload { return true }; return false })
+        let result = await HanlinRenderedMessageClipboard.payload(parts: parts,
+            renderedRichText: [rich.id: "Displayed value: 42"])
+        let data = try #require(result.rtfData())
+        let restored = try NSAttributedString(data: data,
+            options: [.documentType: NSAttributedString.DocumentType.rtf], documentAttributes: nil)
+        #expect(restored.string == "Before\n\nDisplayed value: 42\n\nAfter")
+        #expect(!restored.string.contains("Secret()"))
+    }
+
+    @Test func nativePasteboardPublishesOneItemAndFallsBackForLargeText() throws {
+        let name = UIPasteboard.Name("hanlin.clipboard.qa." + UUID().uuidString)
+        let board = try #require(UIPasteboard(name: name, create: true))
+        defer { UIPasteboard.remove(withName: name) }
+        let payload = HanlinRenderedMessageClipboard.selection("עברית 👩🏽‍💻")
+        #expect(HanlinRenderedMessageClipboard.copy(payload, to: board))
+        #expect(board.numberOfItems == 1)
+        #expect(board.string == payload.plainText)
+        #expect(board.data(forPasteboardType: UTType.rtf.identifier) != nil)
+        #expect(board.data(forPasteboardType: UTType.html.identifier) == Data(payload.html.utf8))
+        let large = HanlinRenderedMessageClipboard.selection(String(repeating: "x", count: 256 * 1024 + 1))
+        #expect(HanlinRenderedMessageClipboard.copy(large, to: board))
+        #expect(board.string == large.plainText)
+        #expect(large.rtfData() == nil)
+        #expect(board.data(forPasteboardType: UTType.html.identifier) != nil)
+        // UIKit may synthesize RTF from the supplied HTML on read. Check the
+        // new contents, not the absence of an OS-generated representation.
+        if let data = board.data(forPasteboardType: UTType.rtf.identifier) {
+            let restored = try NSAttributedString(data: data,
+                options: [.documentType: NSAttributedString.DocumentType.rtf], documentAttributes: nil)
+            #expect(restored.string == large.plainText || restored.string == large.plainText + "\n")
+        }
     }
 
     @Test func quoteOnlyAppearsInAssistantMenu() {
