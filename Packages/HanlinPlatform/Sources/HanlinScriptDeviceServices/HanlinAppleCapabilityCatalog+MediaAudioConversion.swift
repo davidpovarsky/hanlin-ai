@@ -83,6 +83,7 @@ extension HanlinAppleCapabilityCatalog {
             var requestFields = fields.filter { operation.requestKeys.contains($0.key) }
             requestFields["operation"] = ["type": "string", "const": operation.rawValue]
             var request = object(requestFields, required: ["operation", "targetFormat", "container"])
+            request["not"] = ["required": ["channelMap", "downmix"]]
             request["$defs"] = definitions
             var response = object([
                 "operation": ["type": "string", "const": operation.rawValue],
