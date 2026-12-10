@@ -181,6 +181,14 @@ extension HanlinAppleCapabilityCatalog {
             if operation == .extractFrames { required.append("times") }
             if operation == .compose { required.append("clips") }
             var request = object(fields, required: required); request["$defs"] = definitions
+            if fields["metadata"] != nil {
+                request["if"] = [
+                    "properties": ["metadataPolicy": ["enum": ["replace", "merge"]]],
+                    "required": ["metadataPolicy"]
+                ]
+                request["then"] = ["required": ["metadata"]]
+                request["else"] = ["not": ["required": ["metadata"]]]
+            }
             let title = titles[operation]!
             var entry = descriptor(operationID: "media." + operation.rawValue, family: "media",
                 framework: "AVFoundation", english: title.0, hebrew: title.1, request: request, response: response,
