@@ -406,24 +406,23 @@ struct HanlinQuoteAndClipboardTests {
         #expect(board.string == payload.plainText)
         #expect(board.data(forPasteboardType: UTType.rtf.identifier) != nil)
         #expect(board.data(forPasteboardType: UTType.html.identifier) == Data(payload.html.utf8))
+        let publishedRTF = try #require(board.data(forPasteboardType: UTType.rtf.identifier))
+        let restored = try NSAttributedString(data: publishedRTF,
+            options: [.documentType: NSAttributedString.DocumentType.rtf], documentAttributes: nil)
+        #expect(restored.string == payload.plainText || restored.string == payload.plainText + "\n")
         let large = HanlinRenderedMessageClipboard.selection(String(repeating: "x", count: 256 * 1024 + 1))
         #expect(HanlinRenderedMessageClipboard.copy(large, to: board))
         #expect(board.string == large.plainText)
         #expect(large.rtfData() == nil)
         #expect(board.data(forPasteboardType: UTType.html.identifier) != nil)
-        // Inspect the representations actually stored by copy. Requesting a
-        // missing RTF type asks UIKit to convert HTML instead of reading it.
-        let storedItems = board.items
-        #expect(storedItems.count == 1)
-        let storedItem = try #require(storedItems.first)
-        #expect(storedItem[UTType.utf8PlainText.identifier] != nil)
+        // Query type metadata, then read only representations supplied by copy.
+        // UIKit can coerce HTML when reading all items or requesting absent RTF.
+        let publishedTypes = board.types
+        #expect(board.numberOfItems == 1)
+        #expect(publishedTypes.contains(UTType.utf8PlainText.identifier))
+        #expect(publishedTypes.contains(UTType.html.identifier))
+        #expect(board.data(forPasteboardType: UTType.utf8PlainText.identifier) == Data(large.plainText.utf8))
         #expect(board.data(forPasteboardType: UTType.html.identifier) == Data(large.html.utf8))
-        #expect(storedItem[UTType.rtf.identifier] == nil)
-        if let data = storedItem[UTType.rtf.identifier] as? Data {
-            let restored = try NSAttributedString(data: data,
-                options: [.documentType: NSAttributedString.DocumentType.rtf], documentAttributes: nil)
-            #expect(restored.string == large.plainText || restored.string == large.plainText + "\n")
-        }
     }
 
     @Test func quoteOnlyAppearsInAssistantMenu() {
