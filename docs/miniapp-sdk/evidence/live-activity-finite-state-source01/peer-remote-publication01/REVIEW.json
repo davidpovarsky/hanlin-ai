@@ -1,0 +1,125 @@
+{
+  "schema": "INDEPENDENT_LIVE_ACTIVITY_REMOTE_PUBLICATION_REVIEW_1",
+  "reviewer": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "status": "REMOTE_DONOR_AND_UNREFERENCED_INTEGRATION_TREE_EXACT",
+  "recordedAtUTC": "2026-12-10T06:15:25.598858+00:00",
+  "repository": "davidpovarsky/hanlin-ai",
+  "donor": {
+    "commit": "fa5c49514548e28ce51153309d73f0ff41729b61",
+    "tree": "6cfbec2b12296613fd4d05db6fcbfcd574ee9020",
+    "parents": [
+      "a27b3c930e099874c70561170d7415625a9d578c"
+    ],
+    "branch": "refs/heads/fix/live-activity-finite-state-donor-20261210-3be487f3",
+    "branchReadbackExact": true,
+    "changedPaths": 81,
+    "modifiedProducts": 13,
+    "addedProofs": 68,
+    "productBytes": 101275,
+    "proofBytes": 652037,
+    "distinctProofBlobs": 63,
+    "allModes": "100644",
+    "allExpectedPathsBlobsModesSizesExact": true,
+    "noExtraRemovedOrRenamedPaths": true
+  },
+  "sourceAuthority": {
+    "vectorSHA256": "71e9e74c2b2e837fc5f8ed31eeee3fff8b35c941387df21cfa016c397ca2055e",
+    "finalManifestSHA256": "b8d3c7924fd4a02354070a84861db04b2bd6d19bbf28a7cb094328f346b7b26d",
+    "finalAuthorPayloads": 157,
+    "selectedAuthorProofFiles": 65,
+    "selectedAuthorProofBytes": 639292,
+    "sourcePeerFiles": 3,
+    "sourcePeerReviewSHA256": "8bdd3c6603f07a48a732dbe10c95c41721489854b0c78482061dd0af0e67799b",
+    "savedOutcomeAddendum": {
+      "status": "EMITTED_ONLY",
+      "bytes": 5701,
+      "sha256": "d0d1ef05cd3a4ee6c0220c8645752486d62179ba5a639afeb638b154b4d4f5df"
+    }
+  },
+  "integration": {
+    "status": "UNREFERENCED_TREE_ONLY_AT_REVIEW",
+    "tree": "36a9d293fa03ecc900ed0a77251f59a07abed786",
+    "proposedParents": [
+      "ba29c1c90191cd3801e6a815681273b05d98d2ec",
+      "fa5c49514548e28ce51153309d73f0ff41729b61"
+    ],
+    "actualCommit": null,
+    "againstBa29": {
+      "changedPaths": 82,
+      "modifiedProducts": 14,
+      "addedProofs": 68
+    },
+    "againstDonor": {
+      "changedPaths": 25,
+      "retainedBa29ProofAdditions": 24,
+      "retainedProofBytes": 362729,
+      "modifiedTest": 1
+    },
+    "all13TestedProductsUnchangedFromDonor": true,
+    "all24Ba29ProofBlobsModesSizesExact": true,
+    "noExtraChangeRemovalRenameOrTypeTransition": true,
+    "getResult": {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "bytes": 17735,
+      "sha256": "7ac6224546a1df516500c273f5d2e867eef7af139f1dcd46b56c5e084d8afed8",
+      "gitBlob": "1a356c89162be71dc7d9c258c87b5b7cd4c6f8c0",
+      "sourceDonor": "75233a41de85008afe2e41598d7ebf64ec509fa9",
+      "authoredMethods": 10,
+      "authoredCases": 19,
+      "runtime": "NOT_RUN"
+    }
+  },
+  "observedPublicRefs": [
+    {
+      "ref": "refs/heads/hanlin/miniapp-response-contract-20261208-3be487f3",
+      "sha": "ba29c1c90191cd3801e6a815681273b05d98d2ec"
+    },
+    {
+      "ref": "refs/heads/hanlin/shortcuts-sdk-ingress-20261209-3be487f3",
+      "sha": "ba29c1c90191cd3801e6a815681273b05d98d2ec"
+    }
+  ],
+  "method": [
+    "Re-read the selected 65 author bodies against fixed b8d3 and the three unchanged source-peer hashes; compute Git blob identifiers from exact raw bytes. Rejoined all 13 frozen authored/generated source bytes to fixed71e9.",
+    "Read actual GitHub Git Data commit and donor branch. Complete a27-to-donor comparison contains exactly81 paths with expected status. Read exact nonrecursive trees and join every expected leaf blob, byte count, type and mode.",
+    "Structurally compared integration tree36a9 with donor6cfbec and ba29 tree dc55a1daf5afbc46af1907413101e70978072164, pruning only identical tree IDs. All 78 fetched tree objects were complete and untruncated. Exactly25 and82 changed leaves respectively; independently joined old24 proof leaves from actual a27-to-ba29 comparison."
+  ],
+  "savedTestEvidence": {
+    "baselineNativeScript": {
+      "pass": 2,
+      "fail": 19
+    },
+    "baselineExpo": {
+      "pass": 2,
+      "fail": 19
+    },
+    "candidateNativeScript": {
+      "pass": 23,
+      "fail": 0
+    },
+    "candidateExpo": {
+      "pass": 51,
+      "fail": 0
+    },
+    "originalGeneratorCheck": {
+      "pass": 19,
+      "fail": 0
+    },
+    "separateCommandsNotCombinedSuite": true,
+    "newExecution": false,
+    "native": "NOT_RUN"
+  },
+  "ownerRequest": {
+    "id": "msg-2548bf9852544e07b6ff2c8710ae3a1d",
+    "status": "PENDING_NO_DIRECT_REPLY_IN_CURRENT40",
+    "checkedAtUTC": "2026-12-10T06:15:25.598858+00:00",
+    "latestOwnerBroadcast": "msg-ac007e67cf2d452db8a183d5a67f45cc",
+    "broadcastScope": "Separate Hanlin UI admission; no GetResult19 owner/suite/coverage answer"
+  },
+  "limits": [
+    "No integration commit or public-ref advance is claimed by this review. Proposed parent order requires actual commit readback after Root creates it.",
+    "Historical source and proof bodies remain byte-exact, including original failure/index-drift diagnostics and historical NOT_RUN or not-yet-committed fields.",
+    "No GCP artifact writes, source/index/ref/config mutation, test/compiler/generator replay, native allocation, Mac calls or publication action by the reviewer."
+  ],
+  "findings": []
+}

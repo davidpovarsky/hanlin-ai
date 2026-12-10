@@ -1,0 +1,67 @@
+{
+  "schema": "LIVE_ACTIVITY_REMOTE_INTEGRATION_GRAPH_ADDENDUM_1",
+  "reviewer": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "observedAtUTC": "2026-12-10 06:21:15 UTC",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "ACTUAL_INTEGRATION_GRAPH_REFS_AND_PR_EXACT",
+  "preservedReview": {
+    "gitBlob": "12850479e7c55d5392a340e1635d02ab9accc022",
+    "bytes": 5137,
+    "sha256": "bce27d8132217d1c7735218baf7288252a4e41c1378c71f6fd3566d89bb9f93c",
+    "readbackByteExact": true,
+    "historicalTreeReviewUnchanged": true
+  },
+  "integration": {
+    "commit": "fd3a1b5c74f81c6425b6f4eeae989dcfef67c887",
+    "tree": "36a9d293fa03ecc900ed0a77251f59a07abed786",
+    "parents": [
+      "ba29c1c90191cd3801e6a815681273b05d98d2ec",
+      "fa5c49514548e28ce51153309d73f0ff41729b61"
+    ],
+    "treeAlreadyReviewed": true,
+    "treeWalkRepeated": false
+  },
+  "refs": [
+    {
+      "ref": "refs/heads/hanlin/miniapp-response-contract-20261208-3be487f3",
+      "sha": "fd3a1b5c74f81c6425b6f4eeae989dcfef67c887"
+    },
+    {
+      "ref": "refs/heads/hanlin/shortcuts-sdk-ingress-20261209-3be487f3",
+      "sha": "fd3a1b5c74f81c6425b6f4eeae989dcfef67c887"
+    }
+  ],
+  "updateMechanism": {
+    "source": "Root handoff",
+    "mode": "sequential expected-head nonforce updates",
+    "atomic": false,
+    "reviewerPerformedRefUpdate": false
+  },
+  "pullRequest": {
+    "number": 47,
+    "url": "https://github.com/davidpovarsky/hanlin-ai/pull/47",
+    "state": "open",
+    "draft": true,
+    "head": "fd3a1b5c74f81c6425b6f4eeae989dcfef67c887",
+    "base": "95c90952ba69ecacea5617266016484dbbdc0613",
+    "bodyCharacters": 29431
+  },
+  "retainedOutcomeBoundary": {
+    "nativeScriptCandidatePass": 23,
+    "expoCandidatePass": 51,
+    "originalGeneratorCheckPass": 19,
+    "commandsRemainSeparate": true,
+    "getResultMethods": 10,
+    "getResultCases": 19,
+    "getResultRuntime": "NOT_RUN",
+    "newTestsRun": false
+  },
+  "blobDisposition": "Unreferenced proof blob only; Root owns anchoring.",
+  "mutationsByReviewer": {
+    "githubBlobsOnly": true,
+    "gcpArtifactWrites": false,
+    "gitRefOrCommitChanges": false,
+    "macActions": false
+  },
+  "findings": []
+}

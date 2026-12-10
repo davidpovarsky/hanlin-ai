@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "scope": "INDEPENDENT_SOURCE_REVIEW_SHARE_E959_APPLE_CONTROLS_IMMUTABLE01",
+  "status": "BLOCKED_BY_TWO_CONFIRMED_CONSUMER_SCHEMA_MISMATCHES",
+  "reviewer": {
+    "agent": "/root/shortcuts_source",
+    "agentId": "agent-14daa35ad629433db81cee0c1ee427f6",
+    "conversation": "conv-3be487f363704f81bcec61339386b15f"
+  },
+  "issuance": {
+    "kind": "new dated review of retained completed independent checks",
+    "oldBodyReproduced": false,
+    "reason": "The original canonical body was emitted before context restoration and is not available in the restored tool store. This record has its own bytes and hashes; it does not claim byte identity with that earlier emission.",
+    "historicalEmittedReview": {
+      "createdAtUTC": "2026-12-10T05:54:48.765986+00:00",
+      "bytes": 9859,
+      "sha256": "ccb45ed31f50fc08ef0f26d58672114e9c3a68d746f55e883fd19e410778d8ce",
+      "filesystemArtifactCreated": false
+    },
+    "publication": "Root-authorized unreferenced GitHub blob only; no GCP file, ref, tree or commit write"
+  },
+  "subject": {
+    "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01",
+    "manifest": {
+      "path": "MANIFEST.json",
+      "bytes": 15949,
+      "sha256": "030a5c8ca40a325a4fbdfbd879d3890d958778b94789751d4686b98bb87d0849"
+    },
+    "payloads": 83,
+    "payloadBytes": 1843958,
+    "operativeSources": 17,
+    "originalSources": 13,
+    "wholeFileInverseGroups": 287
+  },
+  "basis": {
+    "completedChecksAreHistorical": true,
+    "repeatExecutionRequested": false,
+    "providerRecords": [
+      {
+        "job": "script_job_d4518cb2f5854b4aa247c2bdab6c08f5",
+        "scope": "original observer source authentication",
+        "returncode": 0
+      },
+      {
+        "job": "script_job_db1d2aa27f1e49e0a8781990e895c8c8",
+        "scope": "83 payloads, 13 original sources, 287 whole-file inverses and critical spans",
+        "returncode": 0
+      },
+      {
+        "job": "script_job_d5d5387a8d2d4e28adba1271bfc339a3",
+        "scope": "1257 source rows, 25 primary references, qualification parser and sizing arithmetic",
+        "returncode": 0
+      },
+      {
+        "job": "script_job_b61ed97058b34b8dac847d47f6aa7c86",
+        "scope": "independent full physical-vector proof models",
+        "returncode": 0
+      }
+    ]
+  },
+  "completedChecks": [
+    "All 83 manifest payload byte counts, SHA256 values, modes and membership were verified.",
+    "All 17 operative sources were read in full; all 13 retained original source copies and their recorded physical identities were joined.",
+    "All 287 inverse groups were applied in reverse using exact recorded offsets and before/after hashes; every complete derivative restored its original source bytes.",
+    "Python AST and JSON parsing were source-only. No candidate source was imported or invoked.",
+    "All 25 primary references were rehashed, including the actual Mac2 qualification and original-schema Root acceptance copies.",
+    "All 1257 ordered source rows joined the original source-transfer inventory, remained immutable, and were casefold unique. Total source bytes are 38073635.",
+    "All eight control members, 1267 staged rows and 1271 protected SDK rows plus one external empty-lock row were retained without truncation.",
+    "The original controller, guardian, CAS and qualification-Root parser critical spans were byte-exact.",
+    "The phase boundary remains strict: inert staging, independent observation, manual own-lock context, generation activation, original generation, generation observation, separate overlay activation, then only future Root native admission.",
+    "The private phase-spec body remains metadata-only; source review grants no access to its body."
+  ],
+  "criticalSpans": [
+    {
+      "role": "controller",
+      "bytes": 2628,
+      "sha256": "5c6d11485176eabec092a099de9861c8738e4ed532b2bb5227a8202fc4ac1a14"
+    },
+    {
+      "role": "guardian",
+      "bytes": 4655,
+      "sha256": "0d21b32d6788ebfc2f7810b5bafdb0dc650b6b0389f550c175e2648a8366f448"
+    },
+    {
+      "role": "CAS",
+      "bytes": 413,
+      "sha256": "3df902fd92ac86212c50ad5cbe7814acb788b50bf000b6e557cd93620aaaab34"
+    },
+    {
+      "role": "qualificationRootParser",
+      "bytes": 304,
+      "sha256": "6ab05e2f550ee06487bce6bb28edbd9cc85b28bbd8ca2e839dbaed3a587acab4"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocking consumer schema mismatch",
+      "subject": "Metadata/CONTROLLER-MANIFEST.json",
+      "subjectSHA256": "48ae20a1b4aec50023cdfe60b38995d313efcd42245dfec1269ce0409c1f314a",
+      "subjectBytes": 2066,
+      "consumer": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-native-poststage-observer-source01/OBSERVE.py",
+      "consumerSHA256": "4232dfa570e42935af753fa177835d0697c48631ef753b28bc8861a5376329cd",
+      "function": "payload_contract",
+      "line": 236,
+      "actual": "The control manifest omits globalMaintenanceAuthorized.",
+      "required": "The original consumer indexes globalMaintenanceAuthorized and requires it to be exactly False along with its four other authorization booleans.",
+      "correctionBoundary": "Add the explicit false field in a separate immutable successor and update mechanically derived references. RUN_CONFIG's separate false field is insufficient. Preserve the original observer assertion and the old manifest."
+    },
+    {
+      "id": "F2",
+      "severity": "blocking exact status-label mismatch",
+      "subjects": [
+        "Source/activation-overlay/ACTIVATE.py",
+        "FUTURE-ORIGINAL-OBSERVER-CONTRACT.json"
+      ],
+      "activationSHA256": "dc03a46d4675c673a2cf8c9e21fe56508fa49269c52caaaa4f8df38f0043813b",
+      "consumer": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-post-generation-observer-source01/OBSERVE.py",
+      "consumerSHA256": "39c7752605cecd4b3109ee55e4aff10f6c82966897ec2476687a48dcebac08ac",
+      "actual": "SDK_ORIGINAL_GENERATION_KNOWN_SCOPE_CLOSED_AND_CUSTODY_VERIFIED",
+      "required": "SDK_GENERATOR_KNOWN_SCOPE_CLOSED_AND_OUTPUT_CUSTODY_VERIFIED",
+      "evidence": "The original observer success and exit branches use the required literal; historical authentic stdout 9ef7 uses the same literal.",
+      "correctionBoundary": "Replace exactly the two expected-label literals in a separate successor and derive its hashes/inverses. Preserve the original observer status and failure behavior."
+    }
+  ],
+  "proofSizing": {
+    "kind": "source-level model, not actual Apple identity or runtime result",
+    "stageFullPhysicalModelBytes": 751103,
+    "generationFullPhysicalModelBytes": 721514,
+    "reservedMarginBytesEach": 131072,
+    "fullProofCapBytesEach": 1048576,
+    "stageModelWithMargin": 882175,
+    "generationModelWithMargin": 852586,
+    "stageCapRemaining": 166401,
+    "generationCapRemaining": 195990,
+    "encodedGenerationBundleMaximumBytes": 1764024,
+    "generationAggregateCapBytes": 2097152,
+    "encodedOverlayBundleMaximumBytes": 3249512,
+    "overlayAggregateCapBytes": 4194304,
+    "stageAllocationModelBytes": 63823872,
+    "stageOwnCapBytes": 67108864,
+    "stageAllocationMarginBytes": 3284992,
+    "modelIdentityDigits": "Unsigned 64-bit maximum placeholders; no current inode/dev/mtime values invented",
+    "limitations": "Actual APFS allocation, the full repeated-walk cost, 30-second staging duration and runtime output lengths remain unqualified."
+  },
+  "actualQualification": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-e959-mac2-installed-qualification02/transport-recovery01/INSTALLED-QUALIFICATION.json",
+    "bytes": 5523,
+    "sha256": "6617fc666500920327283438ae1f2c4c59bf5f905abf58403ac41d118ceab46e",
+    "rootAcceptanceSHA256": "cf9e7c4f2cd5588ffb20726763079636b7faed2b96e82ed654bd7ca95e9b5371",
+    "scope": "Existing read-only qualification only; not staging, generation or native admission"
+  },
+  "requiredSeparatePrerequisites": [
+    "Review the exact two-join successor and whole inverses before resolving F1/F2.",
+    "Bind the original poststage and post-generation observers to all 1257 source / 1267 staged / 1272 protected rows with complete physical identities.",
+    "Justify explicit data-only receipt/output-size changes wherever original 64 KiB receipt readers or 256 KiB observer output limits cannot hold the retained full vectors; preserve stable readers, public process inspection, paired closure, timing and failure semantics.",
+    "Retain original Root-owned runtime, archive, staging and native admission fields as null/false until actual separately authorized gates and receipts exist."
+  ],
+  "preservedControls": {
+    "uploadSeconds": 30,
+    "uploadOuterSeconds": 45,
+    "stageManualSeconds": 30,
+    "stageManualOuterSeconds": 45,
+    "activationSeconds": 15,
+    "activationOuterSeconds": 45,
+    "generationGuardianSeconds": 60,
+    "generationTermAtSeconds": 57,
+    "generationKillAtSeconds": 60,
+    "generationOuterSeconds": 100,
+    "minimumOSMarginGiB": 4,
+    "minimumAvailableRAMGiBBefore": 4,
+    "minimumAvailableRAMGiBDuring": 3,
+    "pressure": 1,
+    "allowedSwapGrowth": 0,
+    "resourceLimitsChangedByReview": false
+  },
+  "diagnostics": [
+    {
+      "kind": "reviewer-only display error",
+      "detail": "A JavaScript display used a cached reversal projection as though it were the full roles object. A bounded read of the original JSON corrected that assumption; no candidate, original, inverse or execution source changed."
+    },
+    {
+      "kind": "historical identity precision",
+      "detail": "Historical generation stdout 9ef7 records nlink 5. The copied bytes were unchanged; this is not a new Mac physical-identity claim."
+    }
+  ],
+  "limitations": {
+    "noThirdScopedBlockerFound": true,
+    "sourceOnly": true,
+    "controlsExecuted": false,
+    "archiveCreated": false,
+    "transferPerformed": false,
+    "macCalled": false,
+    "generatorRun": false,
+    "testsRun": false,
+    "nativeRun": false,
+    "rootAuthorityIssuedByReviewer": false,
+    "filesystemReviewArtifactCreated": false,
+    "oldPacketChanged": false
+  },
+  "issuedAtUTC": "2026-12-10T06:18:51.861078+00:00"
+}
