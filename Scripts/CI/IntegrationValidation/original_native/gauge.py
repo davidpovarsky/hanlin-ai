@@ -187,9 +187,9 @@ def raster_inventory(directory, names):
 
 
 class GaugeRunner(native.Runner):
-    def __init__(self, lane, contract):
+    def __init__(self, lane, contract, *, execution_context=None):
         self.prepared = False
-        super().__init__(lane, contract, contract_sha256=CONTRACT_SHA256)
+        super().__init__(lane, contract, contract_sha256=CONTRACT_SHA256, execution_context=execution_context)
         self.data["gaugeAdapterSHA256"] = native.sha_file(Path(__file__))
         self.save()
 
@@ -228,7 +228,7 @@ class GaugeRunner(native.Runner):
                          "Scripts/CI/IntegrationValidation/original_native/gauge.py",
                          "Scripts/CI/IntegrationValidation/original_native/gauge_contract.json",
                          ".github/workflows/build-ios26-unsigned-ipa.yml", ".github/workflows/testflight.yml",
-                         spec["resolver"], spec["refresh"], "Scripts/SDK/generate_manifest.py")
+                         spec["resolver"], spec["refresh"], "Scripts/SDK/generate_manifest.py") + self.execution_source_paths()
         self.execution_context = {path: native.sha_file(self.input_file(path)) for path in context_paths}
         for name in ("resolver", "refresh"):
             native.require(self.execution_context[spec[name]] == spec[name + "SHA256"],
@@ -238,7 +238,7 @@ class GaugeRunner(native.Runner):
         node = self.phase("gauge-original-node-version", ["node", "--version"], 30,
                           cwd=self.root, preparation=True)
         native.require(Path(node["log"]).read_text().strip() == spec["nodeVersion"], "Original Node version differs")
-        cache = Path(os.environ["RUNNER_TEMP"]).resolve() / ("hanlin-gauge-upstreams-" + self.run_id + "-" + self.attempt)
+        cache = self.temporary_root() / ("hanlin-gauge-upstreams-" + self.run_id + "-" + self.attempt)
         native.require(not cache.exists(), "Gauge resolver cache is not fresh")
         report_path = self.proof / "upstream-resolution.json"
         phase = self.phase("gauge-original-upstream-resolution", ["node", spec["resolver"], "--apply",
