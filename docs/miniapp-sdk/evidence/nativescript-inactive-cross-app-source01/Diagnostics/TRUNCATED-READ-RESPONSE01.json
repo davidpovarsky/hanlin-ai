@@ -1,0 +1,6 @@
+{
+  "kind": "REVIEWER_TOOL_OUTPUT_TRUNCATION",
+  "operation": "Parse the metadata source-read response as JSON in functions.exec",
+  "message": "SyntaxError: Bad control character in string literal in JSON at position 68565 (line 1 column 68566)",
+  "meaning": "The remote read/copy script returned natural0 and saved originals. Sentinel marked middle output truncation. No test/compiler/source product mutation occurred. Read the already saved bounded original files; do not repeat absent-only writes."
+}

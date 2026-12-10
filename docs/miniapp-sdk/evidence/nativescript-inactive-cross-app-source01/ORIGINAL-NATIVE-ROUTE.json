@@ -1,0 +1,65 @@
+{
+  "status": "EXISTING_SOURCE_ROUTE_ONLY_NOT_DISPATCH_AUTHORITY",
+  "fixedSourceCommit": "9826e2040421b638be306217111fd7c9381225ed",
+  "map": {
+    "source": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-prepared-widget-finite-props-source01/readset01/Scripts/CI/affected-validation-map.json",
+      "bytes": 192084,
+      "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba"
+    },
+    "component": "unified_host_services",
+    "patterns": [
+      "AI_HLY/Downstream/HostServices/**",
+      "AI_HLYTests/HanlinUnifiedHostServices*"
+    ],
+    "group": "unified_host_services",
+    "originalGroupSelectors": "AI_HLYTests/HanlinUnifiedHostServicesTests,AI_HLYTests/HanlinUnifiedHostServicesAgentAcceptanceTests,AI_HLYTests/HanlinUnifiedHostServicesE2ETests"
+  },
+  "workflow": {
+    "source": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-prepared-widget-finite-props-source01/readset01/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+    },
+    "job": "full-app-simulator-smoke",
+    "runnerLabel": "xcode-27",
+    "outerTimeoutMinutes": 240,
+    "project": "AI_HLY.xcodeproj",
+    "scheme": "AI_HLY",
+    "configuration": "Existing planner/workflow configuration remains unchanged.",
+    "buildRequirement": "Original complete app-hosted build-for-testing and current manifest prepare/seal/admit; a standalone Linux Swift compile is not a replacement.",
+    "unitInvocation": "Original xcodebuild test-without-building -xctestrun current-admitted-manifest with exact -only-testing selector, owned simulator destination and result bundle.",
+    "parallelTestingEnabled": false,
+    "testTimeoutsEnabled": true,
+    "ordinaryMaximumExecutionAllowanceSeconds": 300
+  },
+  "nativeControls": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-prepared-widget-finite-props-source01/readset01/Scripts/CI/current_unit_xctestrun.py",
+      "bytes": 21135,
+      "sha256": "271a7dedf2a7026f49efdbf7d5e7f0492d88d6ee90aee36d859a33f2221147a6"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-prepared-widget-finite-props-source01/readset01/Scripts/CI/simulator_test_allowance.py",
+      "bytes": 670,
+      "sha256": "f2ce6df6635099b9b71f64ded12617a67b62f267f1e5502eecd0de8d49afc857"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-prepared-widget-finite-props-source01/readset01/Scripts/CI/verify_selected_tests.py",
+      "bytes": 2000,
+      "sha256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5"
+    }
+  ],
+  "authoredSwiftTestingTimeLimitMinutes": 1,
+  "focusedSelector": "AI_HLYTests/HanlinUnifiedHostServicesTests/invalidatedNativeCrossAppSessionCompletesNewRequestsOnceWithoutDispatching()",
+  "normalizedSelector": "AI_HLYTests/HanlinUnifiedHostServicesTests/invalidatedNativeCrossAppSessionCompletesNewRequestsOnceWithoutDispatching",
+  "wholeClassSelector": "AI_HLYTests/HanlinUnifiedHostServicesTests",
+  "resultRequirement": "Original xcresult test-node verifier must find actual selected test cases. Build/admission/exit code alone is not a test result.",
+  "remainingNativePrerequisites": [
+    "Root-selected exact current baseline and candidate source checkouts/commits, each with the same test bytes.",
+    "Actual Apple compiler/dependency/app-host/native source integrity, owned simulator/cache/output namespaces and current resource admission.",
+    "Unchanged original controller/process and workflow limits; this source packet introduces no native resource allocation or runner."
+  ],
+  "executed": false,
+  "nativeOwner": "/root"
+}

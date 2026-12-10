@@ -1,0 +1,45 @@
+{
+  "status": "TWO_GIT_COMMANDS_NATURAL_ZERO_POST_READBACK_EXPECTATION_FAILED",
+  "cause": "The post-command reader assumed an index exists after --no-checkout plus sparse init. The actual index is absent until the original later set/read-tree steps.",
+  "commandsRepeated": false,
+  "worktree": "/mnt/development/projects/worktrees/hanlin-nativescript-inactive-cross-app-3be487f3",
+  "admin": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-nativescript-inactive-cross-app-3be487f3",
+  "allocations": {
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-prepared-widget-finite-props-source01": 1216512,
+    "/mnt/development/projects/worktrees/hanlin-nativescript-inactive-cross-app-3be487f3": 8192,
+    "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-nativescript-inactive-cross-app-3be487f3": 36864
+  },
+  "indexExists": false,
+  "HEAD": {
+    "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-nativescript-inactive-cross-app-3be487f3/HEAD",
+    "bytes": 70,
+    "sha256": "91faa898b5a05ef92002ef923bb9e2325d031c2d531c69f274fafd18ad41cb61",
+    "mode": "0o664",
+    "device": 2049,
+    "inode": 4722777,
+    "mtimeNS": 1796870805703076948,
+    "nlink": 1
+  },
+  "sparse": {
+    "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-nativescript-inactive-cross-app-3be487f3/info/sparse-checkout",
+    "bytes": 8,
+    "sha256": "6c3928915f72024a4fb10aca277d079059b914f3415476b49d5ca76db00fb8e4",
+    "mode": "0o664",
+    "device": 2049,
+    "inode": 4722778,
+    "mtimeNS": 1796870805747150218,
+    "nlink": 1
+  },
+  "configWorktree": {
+    "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-nativescript-inactive-cross-app-3be487f3/config.worktree",
+    "bytes": 58,
+    "sha256": "97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13",
+    "mode": "0o664",
+    "device": 2049,
+    "inode": 4722775,
+    "mtimeNS": 1796870805746081406,
+    "nlink": 1
+  },
+  "protectedMetadataExact": true,
+  "sourceOrTestExecution": false
+}
