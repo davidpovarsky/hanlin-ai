@@ -1,0 +1,62 @@
+{
+  "baseSHA": "4c82825f28eb539fa2ce22885dc9ac5c72aa935d",
+  "branch": "fix/notebook-original-react-readiness-20261210-010da439",
+  "agent": "/root/ui_upstream",
+  "conversation": "conv-010da43911c748439d4d1c5e92a92114",
+  "compiler": {
+    "node": "v24.22.0",
+    "npm": "11.19.1",
+    "esbuild": "0.28.2",
+    "os": "Linux-7.0.0-1018-gcp-x86_64-with-glibc2.39"
+  },
+  "lockSHA256": "be4f037a6b2030605906d348606b18687d65034c0bae43c51e2022800397e3d9",
+  "generatorSHA256": "f3d03ab24a61f3d7ee5f968b8afce91d721694e8abbcc0f218fbafeb5117c7e1",
+  "originalBridgeSHA256": "d2e94533b32b3093b6de901c85b68eb82988b0b6a7934faaebb4ba3052833901",
+  "generatedBridgeSHA256": "492f94004438d5b7d1d05f0ef0ef61af043227c847eec8e156784a889e4dc59d",
+  "originalManifestChangedOnlyBridgeSHA256": true,
+  "installedVersions": {
+    "@openuidev/lang-core": "1.1.1",
+    "@openuidev/react-lang": "1.1.1",
+    "@openuidev/react-ui": "0.18.9",
+    "@openuidev/react-headless": "0.18.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zustand": "4.5.7",
+    "zod": "4.6.7"
+  },
+  "files": {
+    "Scripts/OpenUI/bridge.jsx": "23ef1a6611458e53e827647a718a742371c8f8bf3cf1c52a161de7f7a70a4a6a",
+    "Scripts/OpenUI/bridge-lifecycle.test.mjs": "649c5ec2831ee0069449b6aa3c92dfe8f7aaee3525d77d651e89c473ae9b3bfe",
+    "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js": "492f94004438d5b7d1d05f0ef0ef61af043227c847eec8e156784a889e4dc59d",
+    "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/catalog-manifest.json": "70616c5e01c97ab87e0ec905137578f5c3c05f19ec7477812d0a2390cc54f8d0"
+  },
+  "results": {
+    "beforeRegression": {
+      "pass": 0,
+      "fail": 8,
+      "skip": 0
+    },
+    "afterRegression": {
+      "pass": 8,
+      "fail": 0,
+      "skip": 0
+    },
+    "affectedOriginalJS": {
+      "pass": 51,
+      "fail": 0,
+      "skip": 0
+    }
+  },
+  "scope": "JavaScript protocol regression with controlled WK endpoint, ResizeObserver, DOM geometry and React mount. Actual shipping bridge and original interpreter. Not React/browser/native layout acceptance.",
+  "remaining": "Combined original native59 affected acceptance and mounted14 owned by root; no product pin change.",
+  "evidence": {
+    "after-regression.tap": "78087cc5d04fea4cb35d840fae6e6ccbc6f53930a60001bf7c18117bf18b4c36",
+    "original-generator.log": "f60750d3cee3076a4b096d0bafcc4167ef56c4096ddf9669138ebb71b7a668d5",
+    "BASE-INPUTS.json": "3c1486f7ebb334648dd995f32da5e3b3df3732fb76f5c1e74e12370c5f163747",
+    "before-regression.tap": "d2d9d6931ca9910d312986201384703047c1b5e03a0b5172bdfbe6ddc75e1cf6",
+    "TEST-INPUT.json": "7ce15eb09e15c8510874a68755d12d9aeb6d51034b1a1d92f6620355ea53b46a",
+    "npm-ci.log": "00b72649db6d976a60fd4e715ad0a0773bcaca46091316d8723f13684b7b4423",
+    "original-affected-tests.tap": "5153f0803cb3b84ec73b650abd3a1f27e569ad91246f71e9cdf959c6556de5b6",
+    "AFFECTED-TEST-RUN.json": "5aadb44de94e3f15c652fa395853410ff9aefa2d5943addfd824751f8578e250"
+  }
+}

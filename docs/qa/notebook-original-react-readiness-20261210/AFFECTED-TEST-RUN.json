@@ -1,0 +1,14 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "native-input-order.test.mjs",
+    "native-preview.test.mjs",
+    "bridge.test.mjs",
+    "invocation-metadata.test.mjs"
+  ],
+  "returnCode": 0,
+  "durationSeconds": 23.857482793042436,
+  "node": "v24.22.0"
+}

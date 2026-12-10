@@ -1,0 +1,204 @@
+✖ an initial resize before document admission emits neither height nor a late error (12696.619151ms)
+ℹ initial resize messages: [{"kind":"ready"},{"kind":"height","height":82},{"kind":"error","message":"Error: Presentation closed"}]
+✖ an admitted React generation still publishes measured height and subsequent resizes (34.587518ms)
+✖ height delivery follows target and generation replacement and ignores an old update (55.42729ms)
+✖ a resize after disposal stays silent and a fresh document can measure after admission (63.233075ms)
+✖ a delayed height rejection cannot report on react replacement (27.50154ms)
+✖ a delayed height rejection cannot report on swiftui replacement (49.724775ms)
+✖ a delayed height rejection cannot report on disposed replacement (41.546895ms)
+✖ a current React height rejection remains visible with its original generation (36.657658ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13574.547217
+
+✖ failing tests:
+
+test at bridge-lifecycle.test.mjs:65:1
+✖ an initial resize before document admission emits neither height nor a late error (12696.619151ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+        kind: 'ready'
+      },
+  +   {
+  +     height: 82,
+  +     kind: 'height'
+  +   },
+  +   {
+  +     kind: 'error',
+  +     message: 'Error: Presentation closed'
+  +   }
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/hanlin-notebook-bridge-010da439/Scripts/OpenUI/bridge-lifecycle.test.mjs:75:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { kind: 'ready' }, { kind: 'height', height: 82 }, { kind: 'error', message: 'Error: Presentation closed' } ],
+    expected: [ { kind: 'ready' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at bridge-lifecycle.test.mjs:79:1
+✖ an admitted React generation still publishes measured height and subsequent resizes (34.587518ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+  -     generation: 1,
+        height: 82,
+        kind: 'height'
+      },
+      {
+  -     generation: 1,
+        height: 146,
+        kind: 'height'
+      }
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/hanlin-notebook-bridge-010da439/Scripts/OpenUI/bridge-lifecycle.test.mjs:88:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { kind: 'height', height: 82 }, { kind: 'height', height: 146 } ],
+    expected: [ { kind: 'height', generation: 1, height: 82 }, { kind: 'height', generation: 1, height: 146 } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at bridge-lifecycle.test.mjs:96:1
+✖ height delivery follows target and generation replacement and ignores an old update (55.42729ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   undefined,
+  +   undefined,
+  +   undefined
+  -   1,
+  -   3,
+  -   3
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/hanlin-notebook-bridge-010da439/Scripts/OpenUI/bridge-lifecycle.test.mjs:108:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ undefined, undefined, undefined ],
+    expected: [ 1, 3, 3 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at bridge-lifecycle.test.mjs:112:1
+✖ a resize after disposal stays silent and a fresh document can measure after admission (63.233075ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     height: 82,
+  +     kind: 'height'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/hanlin-notebook-bridge-010da439/Scripts/OpenUI/bridge-lifecycle.test.mjs:120:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { kind: 'height', height: 82 } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at bridge-lifecycle.test.mjs:134:3
+✖ a delayed height rejection cannot report on react replacement (27.50154ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/hanlin-notebook-bridge-010da439/Scripts/OpenUI/bridge-lifecycle.test.mjs:147:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bridge-lifecycle.test.mjs:134:3
+✖ a delayed height rejection cannot report on swiftui replacement (49.724775ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/hanlin-notebook-bridge-010da439/Scripts/OpenUI/bridge-lifecycle.test.mjs:147:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bridge-lifecycle.test.mjs:134:3
+✖ a delayed height rejection cannot report on disposed replacement (41.546895ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/hanlin-notebook-bridge-010da439/Scripts/OpenUI/bridge-lifecycle.test.mjs:147:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at bridge-lifecycle.test.mjs:152:1
+✖ a current React height rejection remains visible with its original generation (36.657658ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+  -     generation: 1,
+        kind: 'error',
+        message: 'Error: Current measurement denied'
+      }
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/hanlin-notebook-bridge-010da439/Scripts/OpenUI/bridge-lifecycle.test.mjs:159:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { kind: 'error', message: 'Error: Current measurement denied' } ],
+    expected: [ { kind: 'error', generation: 1, message: 'Error: Current measurement denied' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+STDERR

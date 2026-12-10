@@ -1,0 +1,320 @@
+TAP version 13
+# Subtest: upstream bindings update separate controls and summary programs in both directions
+ok 1 - upstream bindings update separate controls and summary programs in both directions
+  ---
+  duration_ms: 210.074049
+  type: 'test'
+  ...
+# Subtest: local actions use upstream plans; ToAssistant retains form state
+ok 2 - local actions use upstream plans; ToAssistant retains form state
+  ---
+  duration_ms: 149.865322
+  type: 'test'
+  ...
+# Subtest: partial streaming does not dispatch queries or actions
+ok 3 - partial streaming does not dispatch queries or actions
+  ---
+  duration_ms: 22.725114
+  type: 'test'
+  ...
+# Subtest: the host handles original Query without a new network transport
+ok 4 - the host handles original Query without a new network transport
+  ---
+  duration_ms: 25.043736
+  type: 'test'
+  ...
+# Subtest: the original required-field validator prevents submission until the user repairs the form
+ok 5 - the original required-field validator prevents submission until the user repairs the form
+  ---
+  duration_ms: 34.497689
+  type: 'test'
+  ...
+# Subtest: native list item actions preserve the original action and item title
+ok 6 - native list item actions preserve the original action and item title
+  ---
+  duration_ms: 18.466473
+  type: 'test'
+  ...
+# Subtest: original DatePicker range values survive native edits, JSON persistence and React rehydration
+ok 7 - original DatePicker range values survive native edits, JSON persistence and React rehydration
+  ---
+  duration_ms: 23.806869
+  type: 'test'
+  ...
+# Subtest: bundled bridge.js uses automatic JSX runtime without unbound createElement in render
+ok 8 - bundled bridge.js uses automatic JSX runtime without unbound createElement in render
+  ---
+  duration_ms: 67.280872
+  type: 'test'
+  ...
+# ORIGINAL_INVOCATION_FIXTURE {"output":"original.mjs","coreInputs":["node_modules/@openuidev/lang-core/dist/index.mjs"],"sourceInputCount":3756}
+# ORIGINAL_INVOCATION_FIXTURE {"output":"bridge-tests.mjs","coreInputs":["node_modules/@openuidev/lang-core/dist/index.mjs"],"sourceInputCount":3757}
+# Subtest: upstream bindings update separate controls and summary programs in both directions
+ok 9 - upstream bindings update separate controls and summary programs in both directions
+  ---
+  duration_ms: 141.942546
+  type: 'test'
+  ...
+# Subtest: local actions use upstream plans; ToAssistant retains form state
+ok 10 - local actions use upstream plans; ToAssistant retains form state
+  ---
+  duration_ms: 27.683102
+  type: 'test'
+  ...
+# Subtest: partial streaming does not dispatch queries or actions
+ok 11 - partial streaming does not dispatch queries or actions
+  ---
+  duration_ms: 43.913951
+  type: 'test'
+  ...
+# Subtest: the host handles original Query without a new network transport
+ok 12 - the host handles original Query without a new network transport
+  ---
+  duration_ms: 18.310979
+  type: 'test'
+  ...
+# Subtest: the original required-field validator prevents submission until the user repairs the form
+ok 13 - the original required-field validator prevents submission until the user repairs the form
+  ---
+  duration_ms: 23.290061
+  type: 'test'
+  ...
+# Subtest: native list item actions preserve the original action and item title
+ok 14 - native list item actions preserve the original action and item title
+  ---
+  duration_ms: 12.07978
+  type: 'test'
+  ...
+# Subtest: original DatePicker range values survive native edits, JSON persistence and React rehydration
+ok 15 - original DatePicker range values survive native edits, JSON persistence and React rehydration
+  ---
+  duration_ms: 14.571478
+  type: 'test'
+  ...
+# Subtest: bundled bridge.js uses automatic JSX runtime without unbound createElement in render
+ok 16 - bundled bridge.js uses automatic JSX runtime without unbound createElement in render
+  ---
+  duration_ms: 71.137032
+  type: 'test'
+  ...
+# Subtest: original cache and in-flight redraw retain one invocation; successful refresh creates another
+ok 17 - original cache and in-flight redraw retain one invocation; successful refresh creates another
+  ---
+  duration_ms: 12.938748
+  type: 'test'
+  ...
+# Subtest: explicit failed-query retry retains its receipt context; key changes are new invocations
+ok 18 - explicit failed-query retry retains its receipt context; key changes are new invocations
+  ---
+  duration_ms: 11.161822
+  type: 'test'
+  ...
+# Subtest: original mutation guard blocks double submission; new explicit clicks never inherit an uncertain invocation
+ok 19 - original mutation guard blocks double submission; new explicit clicks never inherit an uncertain invocation
+  ---
+  duration_ms: 7.038433
+  type: 'test'
+  ...
+# Subtest: actual parsed query dependencies remain query intent while an original Mutation awaits
+ok 20 - actual parsed query dependencies remain query intent while an original Mutation awaits
+  ---
+  duration_ms: 73.567588
+  type: 'test'
+  ...
+# Subtest: original refresh timer has query provenance during a pending action
+ok 21 - original refresh timer has query provenance during a pending action
+  ---
+  duration_ms: 5.648034
+  type: 'test'
+  ...
+# Subtest: replaced generation cannot dispatch or accept an old original invocation
+ok 22 - replaced generation cannot dispatch or accept an old original invocation
+  ---
+  duration_ms: 6.611171
+  type: 'test'
+  ...
+# Subtest: unextended original providers retain two positional arguments and unchanged results
+ok 23 - unextended original providers retain two positional arguments and unchanged results
+  ---
+  duration_ms: 1.792221
+  type: 'test'
+  ...
+# Subtest: maintained amendment rejects module drift and parses the exact original React forwarding extension
+ok 24 - maintained amendment rejects module drift and parses the exact original React forwarding extension
+  ---
+  duration_ms: 116.466664
+  type: 'test'
+  ...
+# Subtest: a delayed Swift snapshot cannot roll back a newer native Input edit
+ok 25 - a delayed Swift snapshot cannot roll back a newer native Input edit
+  ---
+  duration_ms: 14097.617914
+  type: 'test'
+  ...
+# Subtest: burst ASCII, Hebrew and composed Unicode survive delayed echoes and duplicate commands
+ok 26 - burst ASCII, Hebrew and composed Unicode survive delayed echoes and duplicate commands
+  ---
+  duration_ms: 317.700936
+  type: 'test'
+  ...
+# Subtest: latest state includes both fields and a current host echo can add a sibling value
+ok 27 - latest state includes both fields and a current host echo can add a sibling value
+  ---
+  duration_ms: 126.06204
+  type: 'test'
+  ...
+# Subtest: a new state-store/source generation deliberately replaces state and fences old work
+ok 28 - a new state-store/source generation deliberately replaces state and fences old work
+  ---
+  duration_ms: 297.06613
+  type: 'test'
+  ...
+# Subtest: a rejected action from a replaced generation cannot report an error on the new content
+ok 29 - a rejected action from a replaced generation cannot report an error on the new content
+  ---
+  duration_ms: 418.633577
+  type: 'test'
+  ...
+# Subtest: immediate Save waits for the full native snapshot to reach the host
+ok 30 - immediate Save waits for the full native snapshot to reach the host
+  ---
+  duration_ms: 438.304946
+  type: 'test'
+  ...
+# Subtest: replacement during a pending Save cannot acknowledge the old generation
+ok 31 - replacement during a pending Save cannot acknowledge the old generation
+  ---
+  duration_ms: 110.047564
+  type: 'test'
+  ...
+# Subtest: host rejection of an input snapshot cannot produce a successful Save
+ok 32 - host rejection of an input snapshot cannot produce a successful Save
+  ---
+  duration_ms: 178.957886
+  type: 'test'
+  ...
+# Subtest: an immediate action sees the full field state only after its host acknowledgement
+ok 33 - an immediate action sees the full field state only after its host acknowledgement
+  ---
+  duration_ms: 115.036162
+  type: 'test'
+  ...
+# Subtest: preview never acquires Query data on initial render, field edits, Set, Reset or rehydration
+ok 34 - preview never acquires Query data on initial render, field edits, Set, Reset or rehydration
+  ---
+  duration_ms: 161.230137
+  type: 'test'
+  ...
+# Subtest: live default still acquires the original Query and refreshes after a bound field edit
+ok 35 - live default still acquires the original Query and refreshes after a bound field edit
+  ---
+  duration_ms: 39.995351
+  type: 'test'
+  ...
+# Subtest: preview rejects a composed Set + OpenUrl before its first local step
+ok 36 - preview rejects a composed Set + OpenUrl before its first local step
+  ---
+  duration_ms: 15.061766
+  type: 'test'
+  ...
+# Subtest: preview rejects a composed Set + query Run before its first local step
+ok 37 - preview rejects a composed Set + query Run before its first local step
+  ---
+  duration_ms: 14.926212
+  type: 'test'
+  ...
+# Subtest: preview rejects a composed Set + mutation Run before its first local step
+ok 38 - preview rejects a composed Set + mutation Run before its first local step
+  ---
+  duration_ms: 14.206438
+  type: 'test'
+  ...
+# Subtest: unknown upstream step diagnostics prevent an earlier Set even when the composer drops that step
+ok 39 - unknown upstream step diagnostics prevent an earlier Set even when the composer drops that step
+  ---
+  duration_ms: 15.943754
+  type: 'test'
+  ...
+# Subtest: an actual upstream custom action cannot execute or permit an earlier Set in preview
+ok 40 - an actual upstream custom action cannot execute or permit an earlier Set in preview
+  ---
+  duration_ms: 15.607014
+  type: 'test'
+  ...
+# Subtest: live keeps the original custom action, URL action and composed local mutation behavior
+ok 41 - live keeps the original custom action, URL action and composed local mutation behavior
+  ---
+  duration_ms: 12.250205
+  type: 'test'
+  ...
+# Subtest: preview denies explicit null, unknown legacy action and empty evaluated plan while retaining omitted-action semantics
+ok 42 - preview denies explicit null, unknown legacy action and empty evaluated plan while retaining omitted-action semantics
+  ---
+  duration_ms: 41.684366
+  type: 'test'
+  ...
+# Subtest: no preview callback disables explicit and implicit prompts but leaves native fields and Set/Reset usable
+ok 43 - no preview callback disables explicit and implicit prompts but leaves native fields and Set/Reset usable
+  ---
+  duration_ms: 14.838003
+  type: 'test'
+  ...
+# Subtest: preview keeps original form validation and one canonical ToAssistant event with message, context and latest state
+ok 44 - preview keeps original form validation and one canonical ToAssistant event with message, context and latest state
+  ---
+  duration_ms: 12.532673
+  type: 'test'
+  ...
+# Subtest: original ListItem metadata disables only external actions in a shared native collection
+ok 45 - original ListItem metadata disables only external actions in a shared native collection
+  ---
+  duration_ms: 10.068951
+  type: 'test'
+  ...
+# Subtest: shipping bridge transmits preview policy to original runtime and suppresses tools and URL actions
+ok 46 - shipping bridge transmits preview policy to original runtime and suppresses tools and URL actions
+  ---
+  duration_ms: 123.884936
+  type: 'test'
+  ...
+# Subtest: policy replacement retires a live pending action before its state acknowledgement can reach the host
+ok 47 - policy replacement retires a live pending action before its state acknowledgement can reach the host
+  ---
+  duration_ms: 52.666453
+  type: 'test'
+  ...
+# Subtest: callback availability rebuilds native controls and cannot fall back to a production action
+ok 48 - callback availability rebuilds native controls and cannot fall back to a production action
+  ---
+  duration_ms: 49.542032
+  type: 'test'
+  ...
+# Subtest: strict preview rejects React and an unknown trusted policy before mounting either renderer
+ok 49 - strict preview rejects React and an unknown trusted policy before mounting either renderer
+  ---
+  duration_ms: 63.516264
+  type: 'test'
+  ...
+# Subtest: frozen Home editor fixture keeps its real native input and canonical local draft action
+ok 50 - frozen Home editor fixture keeps its real native input and canonical local draft action
+  ---
+  duration_ms: 9.711535
+  type: 'test'
+  ...
+# Subtest: retiring the original runtime stops a composed action after an already-started live callback returns
+ok 51 - retiring the original runtime stops a composed action after an already-started live callback returns
+  ---
+  duration_ms: 7.373003
+  type: 'test'
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23778.290613
+
+STDERR

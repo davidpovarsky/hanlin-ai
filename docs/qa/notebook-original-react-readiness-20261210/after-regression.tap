@@ -1,0 +1,19 @@
+✔ an initial resize before document admission emits neither height nor a late error (10930.930056ms)
+ℹ initial resize messages: [{"kind":"ready"}]
+✔ an admitted React generation still publishes measured height and subsequent resizes (33.973702ms)
+✔ height delivery follows target and generation replacement and ignores an old update (53.946482ms)
+✔ a resize after disposal stays silent and a fresh document can measure after admission (58.149705ms)
+✔ a delayed height rejection cannot report on react replacement (26.118656ms)
+✔ a delayed height rejection cannot report on swiftui replacement (41.161372ms)
+✔ a delayed height rejection cannot report on disposed replacement (33.778473ms)
+✔ a current React height rejection remains visible with its original generation (99.061849ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11653.497018
+
+STDERR
