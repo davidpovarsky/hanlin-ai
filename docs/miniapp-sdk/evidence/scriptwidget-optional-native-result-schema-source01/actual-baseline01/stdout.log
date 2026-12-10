@@ -1,0 +1,82 @@
+✔ generated API inventory agrees with actual installed native exports and original catalog provenance (972.354555ms)
+▶ unrefined optional synchronous native results require an explicit result schema
+  ✖ String? cannot become a non-optional result (46.400535ms)
+  ✖ String! cannot become a non-optional result (32.547503ms)
+  ✖ [String]? cannot become a non-optional result (28.523254ms)
+  ✖ [AnyHashable: Any]! cannot become a non-optional result (90.751443ms)
+  ✔ non-optional primitives retain the original fallback (562.308778ms)
+✖ unrefined optional synchronous native results require an explicit result schema (926.49582ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 2
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2497.324549
+
+✖ failing tests:
+
+test at Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:360:15
+✖ String? cannot become a non-optional result (46.400535ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/Repository/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:363:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/Repository/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:360:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Missing original native optional result schema: \$weather\.newlyAddedNativeResult/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:360:15
+✖ String! cannot become a non-optional result (32.547503ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/Repository/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:363:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/Repository/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:360:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Missing original native optional result schema: \$weather\.newlyAddedNativeResult/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:360:15
+✖ [String]? cannot become a non-optional result (28.523254ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/Repository/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:363:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/Repository/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:360:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Missing original native optional result schema: \$weather\.newlyAddedNativeResult/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:360:15
+✖ [AnyHashable: Any]! cannot become a non-optional result (90.751443ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/Repository/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:363:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/Repository/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:360:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /Missing original native optional result schema: \$weather\.newlyAddedNativeResult/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

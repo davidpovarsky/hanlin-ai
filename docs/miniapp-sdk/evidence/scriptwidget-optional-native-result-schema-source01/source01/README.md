@@ -1,0 +1,11 @@
+# Optional synchronous native result schemas
+
+Source-only candidate at Hanlin ea02c10eac5ea3dbf374be573404c968febe2771. The existing generator's primitive fallback removes `?`/`!` before deriving a type. For a new synchronous native method with neither a semantic refinement nor an original catalog result, that silently loses absence information. The 119-byte insertion rejects that unsupported schema before writing generated outputs. Existing refinement/catalog/Promise priority, primitive conversion and parameter optionality are unchanged.
+
+Only the existing generator and test module change. The complete 22,232-byte old test file is retained. One appended parent covers four optional native signature variants and a nonoptional String control through the original strict TypeScript helper. These are synthetic signature drift fixtures; no new public native method is introduced. Current generated output files remain the canonical ea02 bytes.
+
+The frozen plan selects the existing inventory check and this new parent. Expected baseline: 2 PASS/5 FAIL of 7 reported outcomes (four rejection assertions plus the parent); expected candidate: 7 PASS. Outcomes remain NOT_RUN. This does not authorize or imply the full 16-method module, Apple runtime, SDK graph or native UI acceptance. No passed cohort is replayed here.
+
+Full original copied fixture directories are retained in the fixed Git vector, not reduced to the previous 59-file reader set. Tool/dependency identity has been read and rechecked against the previous 112-row raw record, including exact nanoseconds. The original 60s/TERM5/KILL2 loop, 8MiB files, original 5GiB/1GiB host gates and no new Node AS limit remain. The proposed 256MiB/1GiB runtime envelope is separate from the current inclusive 16MiB/128MiB metadata scope. Actual source physical freezes, runtime notice, Root phase authorities and paired observer binding remain future prerequisites.
+
+The read-only qualification's first attempt used an unqualified RUN.py filename and failed before any write or invocation. It is preserved. The actual retained original driver was then read from actual-candidate01/DRIVER.py. No runtime/source failure was repaired or replayed.

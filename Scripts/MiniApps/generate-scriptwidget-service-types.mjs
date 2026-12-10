@@ -109,6 +109,7 @@ export async function generateScriptWidgetServiceTypes({root = repositoryRoot, o
       if (valueType) usedResults.add(id);
       else if (metadata && 'value' in metadata) valueType = widen(metadata.value);
       else if (async) throw new Error('Missing original native result schema: ' + id);
+      else if (/[?!]\s*$/.test(swiftReturn)) throw new Error('Missing original native optional result schema: ' + id);
       else valueType = primitive(swiftReturn);
       const returnType = async ? 'ScriptWidgetNativePromise<' + valueType + '>' : valueType;
       const parametersText = signatureParameters.map(parameter => parameter.name + (parameter.optional ? '?' : '') + ': ' + parameter.type).join(', ');

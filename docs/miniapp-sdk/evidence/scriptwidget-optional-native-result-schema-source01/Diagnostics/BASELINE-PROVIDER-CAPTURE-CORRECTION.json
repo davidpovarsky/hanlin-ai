@@ -1,0 +1,9 @@
+{
+  "kind": "metadata-only recorder correction",
+  "originalFailure": "Python SyntaxError before any program execution: generic placeholder replacement matched PROVIDER-TERMINAL filename",
+  "correction": "Bind exact payload strings through data-only JSON parsing; no test/controller/source modification",
+  "confirmedDestinationsAbsent": true,
+  "actualBaselineResultSHA256": "e477576c1c27c1f8ddaa763cf5993c72c3b599a949a061eaeb07690e943009d3",
+  "baselineReplayed": false,
+  "candidateAuthorized": false
+}

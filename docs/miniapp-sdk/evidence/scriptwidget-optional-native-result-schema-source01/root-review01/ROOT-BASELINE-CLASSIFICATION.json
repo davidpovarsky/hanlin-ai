@@ -1,0 +1,24 @@
+{
+  "atUTC": "2026-12-10T14:51:35.184023+00:00",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "sourceRootReviewSHA256": "41adb57650e22daf9a077aeb4663d0286a1e1be99110e0a39fdd83adc9d1f1cd",
+  "phase": "baseline",
+  "classification": "EXPECTED_GENUINE_FAILURE",
+  "raw": {
+    "RESULT.json": "e477576c1c27c1f8ddaa763cf5993c72c3b599a949a061eaeb07690e943009d3",
+    "stdout.log": "2c7feeb1b01c50f1dd03eb6d6c1b25ef64ad80cf9f006c464d67d19c9d1247c2",
+    "PROVIDER-TERMINAL.json": "1a77929ca5ec6f3935c7c0b91498f3d9db2cacf4f29c40b65b63916f9d7cde9a",
+    "PAIRED-CLOSURE.json": "4cdb839862797e02853e04bd90410e3de3bd7b39d6b84d83cff43d6853cdbe59"
+  },
+  "nodeCounts": {
+    "tests": 7,
+    "pass": 2,
+    "fail": 5,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "semantics": "Two top-level tests and five children: original inventory and primitive control pass; four newly authored optional-rejection cases and their parent fail. This demonstrates a future schema drift gap, not a failure of a currently catalogued native method.",
+  "closure": "Original paired known-process closure and all246 identities exact; no hostwide idle claim.",
+  "candidateAdmission": "Exactly one original candidate phase may be bound after its canonical finite resource notice, fresh original gates and source freeze. Only reviewed generator799cdec2 replaces original43a35a50; same testdcf2f912 and132 remaining inputs retained. Reviewed RUN/CLOSE,60s TERM5 KILL2/outer180,256MiB disk and1GiB RAM unchanged. No baseline replay, full suite, Swift, Mac or ref action.",
+  "native": "NOT_RUN"
+}

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "base": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "ownershipNotice": "msg-9747c0633e8e4a87b942d1f899d5187b",
+  "sourceOnlyNow": true,
+  "phases": {
+    "baseline": {
+      "baselineCommand": [
+        "/opt/nodejs/bin/node",
+        "--test",
+        "--test-name-pattern=^(generated API inventory agrees with actual installed native exports and original catalog provenance|unrefined optional synchronous native results require an explicit result schema)$",
+        "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+      ],
+      "freeze": "BASELINE-SOURCE-FREEZE.json",
+      "nodePath": "/opt/nodejs/bin/node",
+      "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "compilerPath": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-6.0.3/lib/typescript.js",
+      "compilerSHA256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+      "sameBaselineCandidateTestSHA256": "dcf2f912b06df84ed2194d27b066f813551065c3173ad7f9bbae83dd87908caf",
+      "generatorSHA256": "43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a",
+      "resourcePlan": {
+        "minimumMemAvailableBytes": 1073741824,
+        "minimumFreeBytes": 5368709120,
+        "forecastDiskBytes": 268435456,
+        "forecastRAMBytes": 1073741824,
+        "childTimeoutSeconds": 60,
+        "termGraceSeconds": 5,
+        "killDrainSeconds": 2,
+        "outerTimeoutSeconds": 180,
+        "perFileBytes": 8388608,
+        "newNodeASLimit": false
+      },
+      "claim": "Expected genuine failure of four new optional-result rejection cases against the unchanged original generator; parent failure counted separately. No current native/API failure or Apple execution claimed.",
+      "executionAuthorized": false,
+      "runtimeNotice": null
+    },
+    "candidate": {
+      "baselineCommand": [
+        "/opt/nodejs/bin/node",
+        "--test",
+        "--test-name-pattern=^(generated API inventory agrees with actual installed native exports and original catalog provenance|unrefined optional synchronous native results require an explicit result schema)$",
+        "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+      ],
+      "freeze": "CANDIDATE-SOURCE-FREEZE.json",
+      "nodePath": "/opt/nodejs/bin/node",
+      "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "compilerPath": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-6.0.3/lib/typescript.js",
+      "compilerSHA256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+      "sameBaselineCandidateTestSHA256": "dcf2f912b06df84ed2194d27b066f813551065c3173ad7f9bbae83dd87908caf",
+      "generatorSHA256": "799cdec2b936be3084478484e0096499646f32563bd61d370b85b06598434ab2",
+      "resourcePlan": {
+        "minimumMemAvailableBytes": 1073741824,
+        "minimumFreeBytes": 5368709120,
+        "forecastDiskBytes": 268435456,
+        "forecastRAMBytes": 1073741824,
+        "childTimeoutSeconds": 60,
+        "termGraceSeconds": 5,
+        "killDrainSeconds": 2,
+        "outerTimeoutSeconds": 180,
+        "perFileBytes": 8388608,
+        "newNodeASLimit": false
+      },
+      "claim": "One focused original Node test command: inventory check plus new optional-result parent/five subcases. Current generated outputs must remain exact. Native NOT_RUN.",
+      "executionAuthorized": false,
+      "runtimeNotice": null
+    }
+  },
+  "selection": {
+    "oldTopLevelTests": 15,
+    "oldReadJSONSubcases": 3,
+    "newTopLevelTests": 1,
+    "newOptionalDriftSubcases": 4,
+    "newPrimitiveControlSubcases": 1,
+    "selectedTopLevelTests": 2,
+    "selectedNestedSubcases": 5,
+    "expectedReportedOutcomes": 7,
+    "baselineExpected": {
+      "pass": 2,
+      "fail": 5,
+      "reason": "Four missed-rejection assertions plus their failed parent; inventory and primitive control pass."
+    },
+    "candidateExpected": {
+      "pass": 7,
+      "fail": 0
+    },
+    "fullModuleExecuted": false
+  },
+  "sequencing": "Stage unchanged original generator plus exactly the candidate test after future explicit Root runtime admission. Run baseline once, retain failures/provider and separate paired known-process/source custody, then await independent Root classification and separate candidate grant. Candidate applies only the accepted119-byte generator insertion and records a new exact physical source freeze. No automatic rerun.",
+  "originalFixtureCopy": {
+    "paths": [
+      "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget",
+      "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "Scripts/MiniApps/native-presentations.d.ts",
+      "Scripts/MiniApps/scriptwidget"
+    ],
+    "directoryRows": 130,
+    "directoryBytes": 4405910,
+    "copyMechanism": "Unchanged original fs/promises cp calls, original temporary namespace and finally rm; appended test copies those same full existing directories and files. No stubs or replacement compiler."
+  },
+  "staging": {
+    "namespace": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01",
+    "repository": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/Repository",
+    "tmpdir": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/Tmp",
+    "actualSourcePhysicalVector": null,
+    "existingIndexOrRefChanges": false,
+    "absentOnly": true,
+    "toolAndDependencyQualification": "DEPENDENCY-QUALIFICATION.json;112 rows of original raw DEPENDENCIES.json currently match exactly. Recheck immediately before future stage and Popen.",
+    "evidenceNamespaceDisposition": "May contain only this source/evidence packet; Repository and Tmp remain absent until separate admitted source staging. Each actual phase directory is absent-only."
+  },
+  "runtimeNoticeBinding": {
+    "pendingLiteral": "PENDING_CANONICAL_RUNTIME_NOTICE_NOT_AUTHORIZED",
+    "actualNotice": null,
+    "execute": false,
+    "mustBind": "Future canonical Root phase grant and resource notice must replace the pending literal, with driver/plan/source/dependency hashes and exact physical vector bound in actual authority. This source template is not admitted."
+  },
+  "closure": "Exact original CLOSE.py derivative is included: only owned namespace and allowed phase list change. Preserve provider/result/raw-log joins, both recorded child/controller PID/PGID observations, all134source+112dependency identities,256MiB allocation and empty TMPDIR. No current closure is claimed; Root reviews before any dispatch.",
+  "exclusions": [
+    "No standalone generator CLI outside these original test calls.",
+    "No replay of old full15 methods or completed readJSON cohort.",
+    "No package installation, new compiler, Mac, native, Git ref/worktree/config mutations.",
+    "No SDK/native graph or shipping acceptance."
+  ]
+}

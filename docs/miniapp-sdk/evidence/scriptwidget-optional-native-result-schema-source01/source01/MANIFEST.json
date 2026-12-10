@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "kind": "OPTIONAL_NATIVE_SYNCHRONOUS_RESULT_SOURCE_AND_INERT_RUNTIME_PACKET",
+  "base": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "sourceOnly": true,
+  "native": "NOT_RUN",
+  "rows": [
+    {
+      "path": "AUTHORITY-PENDING.json",
+      "bytes": 246,
+      "sha256": "935505231147b691c4fe782f9609760345c9d1fce4d263b627a27c768aedc504",
+      "gitBlob": "9b8e3af622f8319520d34a1f6cd0c0defe79a801",
+      "mode": "0644"
+    },
+    {
+      "path": "CLOSE-INVERSE.json",
+      "bytes": 796,
+      "sha256": "d7d6e2c9adc6b5e6d2479a7a1d30abdbd74241ed768f3d8c7be72d4600db97a8",
+      "gitBlob": "54749fac0c3a61bf6645cca44a97051410d221f3",
+      "mode": "0644"
+    },
+    {
+      "path": "CLOSE.py",
+      "bytes": 3538,
+      "sha256": "e93773760466eabf90bf7dbb72e222129648637e1aea6eba16f9c88dee8fc03c",
+      "gitBlob": "fb7feb84c08da8ab9d127f0758aac21fd6631cc5",
+      "mode": "0644"
+    },
+    {
+      "path": "CONTROL-CHECKS.json",
+      "bytes": 1136,
+      "sha256": "5c019bef81234e114b0735fe9fcf48bc2fa43c35381f3211a3892f1d6d5fcdb0",
+      "gitBlob": "220787f4ec0d3a0c3ae7b87fa615e0729a74b91d",
+      "mode": "0644"
+    },
+    {
+      "path": "CURRENT-GENERATED-OUTPUTS.json",
+      "bytes": 737,
+      "sha256": "d5487f0e9ab66c62063002ba32b56a01753fe3327a0e2d913606aa6e04478942",
+      "gitBlob": "247e06989f5d525523ccf9402cf5999ce0662101",
+      "mode": "0644"
+    },
+    {
+      "path": "DEPENDENCIES.json",
+      "bytes": 45154,
+      "sha256": "d6c63886066ebe5ead77e2fe7f985c88e54b05e0aa3df63d12728adb0edd228e",
+      "gitBlob": "ade89e26e5ac353263a78c98df215663066cc90d",
+      "mode": "0644"
+    },
+    {
+      "path": "DEPENDENCY-QUALIFICATION.json",
+      "bytes": 1725,
+      "sha256": "f4615f01a8755c686387b87e6b4efb4b5e8ea912cabed083ed3e98675c6294af",
+      "gitBlob": "ff81f24a321d6f4f3e8985a6839b7f6ef9d549fd",
+      "mode": "0644"
+    },
+    {
+      "path": "Diagnostics/IN-MEMORY-PACKET-HELPER-FAILURE.json",
+      "bytes": 309,
+      "sha256": "538de11e01b57347bf3321f76368c9ee0c991aa63405b52c0aa42505fc0bf1c8",
+      "gitBlob": "344da0db2f02d3362fd012fdac6c06470bd17888",
+      "mode": "0644"
+    },
+    {
+      "path": "Diagnostics/ORIGINAL-DRIVER-LOCATOR-FAILURE.json",
+      "bytes": 2907,
+      "sha256": "099652c98585c260fd32a00c0027a31829f445f33e04ee3a3887fa46796faa5b",
+      "gitBlob": "b3dcd36ea2aa587304cbdfc12be4c00b03fd194b",
+      "mode": "0644"
+    },
+    {
+      "path": "FIXTURE-GIT-INPUTS.json",
+      "bytes": 106695,
+      "sha256": "56f59b82837ce5ca4a488beed54d4c9da70cdd65b27c89309afe4083ed434f11",
+      "gitBlob": "90a967cd845dcf7a4120a13f595a0e3000d1fe08",
+      "mode": "0644"
+    },
+    {
+      "path": "OWNERSHIP-NOTICE.json",
+      "bytes": 1122,
+      "sha256": "820d2a7c84ec788a5521e6eff08baddde2e8cbed46c76b9811ce2801072e9d67",
+      "gitBlob": "e61ba4ebe5ab61192c99d6103c811269164afd46",
+      "mode": "0644"
+    },
+    {
+      "path": "Original/CLOSE.py",
+      "bytes": 3540,
+      "sha256": "892df8582008ea1e4659f91832b1af69721555869c16318c08c3143dfe605857",
+      "gitBlob": "45fc5cbdcd2dc369179f927855f3fe33ad7a04b2",
+      "mode": "0644"
+    },
+    {
+      "path": "Original/RUN.py",
+      "bytes": 4854,
+      "sha256": "b46b9b8757ef4b919bb0963605a48de0ef335e39649ff299da4085cb7363a765",
+      "gitBlob": "1661381a523755efc993560579ea69f4c39ac49f",
+      "mode": "0644"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 7186,
+      "sha256": "224e73e914c89173935b07fac2ca154d9122b2dc6fd6d173feae4b0a716b2bec",
+      "gitBlob": "478f625016ece03c799a289d273a5b6e0fc22e73",
+      "mode": "0644"
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 3091,
+      "sha256": "f86cb42288a06a5e4acad4141b1226ce8ef85fa286445d4398d86b7df6a587c0",
+      "gitBlob": "a5a4e2587ce207feba20051c72b6e7a9729a7fed",
+      "mode": "0644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2201,
+      "sha256": "5abf2f3772ced46e0a0242dc1655b285ccc020c7fec394d6072399c8fbc1a786",
+      "gitBlob": "1165c29505f5e0e74727a2b0358601bffe306769",
+      "mode": "0644"
+    },
+    {
+      "path": "RUN-INVERSE.json",
+      "bytes": 1008,
+      "sha256": "361e92de506c242398783e076c83bcb1b82f309661e9e3de647cf049a8bba5b6",
+      "gitBlob": "40bf745f458ccc18ec6d042ce073d3f3e916f730",
+      "mode": "0644"
+    },
+    {
+      "path": "RUN.py",
+      "bytes": 4863,
+      "sha256": "91bdad3560ba90d5ec5311654be8c056d05a389968852d6c4f0d34e52c1f621f",
+      "gitBlob": "6cfb4268179b351f577933bc7d3fbff73f350f23",
+      "mode": "0644"
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 2265,
+      "sha256": "6970b42e483d0c9676ccb1f96aae186d39f63e38f39e82e109d89cdb67d33225",
+      "gitBlob": "f9a540715fa55fdf7c2c194c81f6d7a76ad74a03",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "bytes": 24255,
+      "sha256": "dcf2f912b06df84ed2194d27b066f813551065c3173ad7f9bbae83dd87908caf",
+      "gitBlob": "960c90c91f9cded2be9812ae0cd1d13eb1fd3cf2",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "bytes": 16651,
+      "sha256": "799cdec2b936be3084478484e0096499646f32563bd61d370b85b06598434ab2",
+      "gitBlob": "1654aee4c0d32d0b4bf6964420b1a4eac19c9c6e",
+      "mode": "0644"
+    },
+    {
+      "path": "WHOLE-INVERSES.json",
+      "bytes": 3869,
+      "sha256": "cd5d3bba47cc4d46f2de0d8bab563918012f69f8a777812dbeacdc6e83b3d993",
+      "gitBlob": "91acd63df6dc3c6255cf67c53721e48446cf97ac",
+      "mode": "0644"
+    },
+    {
+      "path": "peer-source01/REVIEW.json",
+      "bytes": 7811,
+      "sha256": "6da5fd5eee39a97f83c852efc876efd71b8a0266ff749ba339426564bf596844",
+      "gitBlob": "3d1f42742be8cc300e7573d03ace0f38ce8667bd",
+      "mode": "0644"
+    }
+  ],
+  "payloadCount": 23,
+  "payloadBytes": 245959
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "scope": "Post-runtime metadata-only publication diagnostics",
+  "actualRuntimeUnchanged": true,
+  "originalRecorderFailure": "Preserved separately in BASELINE-PROVIDER-CAPTURE-* files.",
+  "calls": [
+    {
+      "purpose": "read-only final metadata schema",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_script_run`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "purpose": "bounded read fallback",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_read`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "purpose": "bounded Root-candidate read fallback",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_read`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "purpose": "computed source-manifest Git identity before actual upload",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"404\"}"
+            }
+          ],
+          "structuredContent": {
+            "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"404\"}",
+            "error_code": "NOT_FOUND",
+            "error_data": {
+              "message": "Not Found",
+              "documentation_url": "https://docs.github.com/rest/git/blobs#get-a-blob",
+              "status": "404"
+            }
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "purpose": "bounded Root-candidate read after parent observed healthy route",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_read`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "purpose": "local metadata hash helper availability only",
+      "result": "CreateProcess rejected before starting: exec-server rejected request (-32603): No such file or directory (os error 2); no local file or process was created."
+    }
+  ],
+  "resolution": "No runtime or ambiguous mutation was repeated. Parent used the original bounded metadata read route and created fourteen exact raw Git blobs. Author fetched and rehashed their original byte strings. Remaining retained strings were uploaded byte-exact and fetched back. No physical-vector JSON was reconstructed or parse/reserialized through JavaScript Number.",
+  "sourceManifestActualGit": "f2f84e51c5c6d1d59e8b230bb408cb44b11203ec",
+  "all14ParentRawBodiesVerified": true,
+  "metadataHashing": "Pure in-memory digests matched byte length, SHA-256 and Git object SHA-1 for all twenty earlier independently hashed author objects before use."
+}

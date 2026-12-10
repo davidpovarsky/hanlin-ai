@@ -1,0 +1,603 @@
+{
+  "schemaVersion": 1,
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "proofPrefix": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/",
+  "products": [
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "bytes": 16651,
+      "sha256": "799cdec2b936be3084478484e0096499646f32563bd61d370b85b06598434ab2",
+      "gitBlob": "1654aee4c0d32d0b4bf6964420b1a4eac19c9c6e",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/Source/Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "bytes": 24255,
+      "sha256": "dcf2f912b06df84ed2194d27b066f813551065c3173ad7f9bbae83dd87908caf",
+      "gitBlob": "960c90c91f9cded2be9812ae0cd1d13eb1fd3cf2",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/Source/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "gitMode": "100644"
+    }
+  ],
+  "copies": [
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/PRODUCT.patch",
+      "bytes": 3091,
+      "sha256": "f86cb42288a06a5e4acad4141b1226ce8ef85fa286445d4398d86b7df6a587c0",
+      "gitBlob": "a5a4e2587ce207feba20051c72b6e7a9729a7fed",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/PRODUCT.patch",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/WHOLE-INVERSES.json",
+      "bytes": 3869,
+      "sha256": "cd5d3bba47cc4d46f2de0d8bab563918012f69f8a777812dbeacdc6e83b3d993",
+      "gitBlob": "91acd63df6dc3c6255cf67c53721e48446cf97ac",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/WHOLE-INVERSES.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/SOURCE-CHECKS.json",
+      "bytes": 2265,
+      "sha256": "6970b42e483d0c9676ccb1f96aae186d39f63e38f39e82e109d89cdb67d33225",
+      "gitBlob": "f9a540715fa55fdf7c2c194c81f6d7a76ad74a03",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/SOURCE-CHECKS.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/PLAN.json",
+      "bytes": 7186,
+      "sha256": "224e73e914c89173935b07fac2ca154d9122b2dc6fd6d173feae4b0a716b2bec",
+      "gitBlob": "478f625016ece03c799a289d273a5b6e0fc22e73",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/PLAN.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/RUN.py",
+      "bytes": 4863,
+      "sha256": "91bdad3560ba90d5ec5311654be8c056d05a389968852d6c4f0d34e52c1f621f",
+      "gitBlob": "6cfb4268179b351f577933bc7d3fbff73f350f23",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/RUN.py",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/Original/RUN.py",
+      "bytes": 4854,
+      "sha256": "b46b9b8757ef4b919bb0963605a48de0ef335e39649ff299da4085cb7363a765",
+      "gitBlob": "1661381a523755efc993560579ea69f4c39ac49f",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/Original/RUN.py",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/RUN-INVERSE.json",
+      "bytes": 1008,
+      "sha256": "361e92de506c242398783e076c83bcb1b82f309661e9e3de647cf049a8bba5b6",
+      "gitBlob": "40bf745f458ccc18ec6d042ce073d3f3e916f730",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/RUN-INVERSE.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/DEPENDENCIES.json",
+      "bytes": 45154,
+      "sha256": "d6c63886066ebe5ead77e2fe7f985c88e54b05e0aa3df63d12728adb0edd228e",
+      "gitBlob": "ade89e26e5ac353263a78c98df215663066cc90d",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/DEPENDENCIES.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/DEPENDENCY-QUALIFICATION.json",
+      "bytes": 1725,
+      "sha256": "f4615f01a8755c686387b87e6b4efb4b5e8ea912cabed083ed3e98675c6294af",
+      "gitBlob": "ff81f24a321d6f4f3e8985a6839b7f6ef9d549fd",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/DEPENDENCY-QUALIFICATION.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/Diagnostics/ORIGINAL-DRIVER-LOCATOR-FAILURE.json",
+      "bytes": 2907,
+      "sha256": "099652c98585c260fd32a00c0027a31829f445f33e04ee3a3887fa46796faa5b",
+      "gitBlob": "b3dcd36ea2aa587304cbdfc12be4c00b03fd194b",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/Diagnostics/ORIGINAL-DRIVER-LOCATOR-FAILURE.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/Diagnostics/IN-MEMORY-PACKET-HELPER-FAILURE.json",
+      "bytes": 309,
+      "sha256": "538de11e01b57347bf3321f76368c9ee0c991aa63405b52c0aa42505fc0bf1c8",
+      "gitBlob": "344da0db2f02d3362fd012fdac6c06470bd17888",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/Diagnostics/IN-MEMORY-PACKET-HELPER-FAILURE.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/OWNERSHIP-NOTICE.json",
+      "bytes": 1122,
+      "sha256": "820d2a7c84ec788a5521e6eff08baddde2e8cbed46c76b9811ce2801072e9d67",
+      "gitBlob": "e61ba4ebe5ab61192c99d6103c811269164afd46",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/OWNERSHIP-NOTICE.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/AUTHORITY-PENDING.json",
+      "bytes": 246,
+      "sha256": "935505231147b691c4fe782f9609760345c9d1fce4d263b627a27c768aedc504",
+      "gitBlob": "9b8e3af622f8319520d34a1f6cd0c0defe79a801",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/AUTHORITY-PENDING.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/README.md",
+      "bytes": 2201,
+      "sha256": "5abf2f3772ced46e0a0242dc1655b285ccc020c7fec394d6072399c8fbc1a786",
+      "gitBlob": "1165c29505f5e0e74727a2b0358601bffe306769",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/README.md",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/CLOSE.py",
+      "bytes": 3538,
+      "sha256": "e93773760466eabf90bf7dbb72e222129648637e1aea6eba16f9c88dee8fc03c",
+      "gitBlob": "fb7feb84c08da8ab9d127f0758aac21fd6631cc5",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/CLOSE.py",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/Original/CLOSE.py",
+      "bytes": 3540,
+      "sha256": "892df8582008ea1e4659f91832b1af69721555869c16318c08c3143dfe605857",
+      "gitBlob": "45fc5cbdcd2dc369179f927855f3fe33ad7a04b2",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/Original/CLOSE.py",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/CLOSE-INVERSE.json",
+      "bytes": 796,
+      "sha256": "d7d6e2c9adc6b5e6d2479a7a1d30abdbd74241ed768f3d8c7be72d4600db97a8",
+      "gitBlob": "54749fac0c3a61bf6645cca44a97051410d221f3",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/CLOSE-INVERSE.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/peer-source01/REVIEW.json",
+      "bytes": 7811,
+      "sha256": "6da5fd5eee39a97f83c852efc876efd71b8a0266ff749ba339426564bf596844",
+      "gitBlob": "3d1f42742be8cc300e7573d03ace0f38ce8667bd",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/peer-source01/REVIEW.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/MANIFEST.json",
+      "bytes": 5836,
+      "sha256": "98e79ddb9a70aa6d4110484b9480f161c7031fd15e59c0c379866271e534a491",
+      "gitBlob": "f2f84e51c5c6d1d59e8b230bb408cb44b11203ec",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/MANIFEST.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/FIXTURE-GIT-INPUTS.json",
+      "bytes": 106695,
+      "sha256": "56f59b82837ce5ca4a488beed54d4c9da70cdd65b27c89309afe4083ed434f11",
+      "gitBlob": "90a967cd845dcf7a4120a13f595a0e3000d1fe08",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/FIXTURE-GIT-INPUTS.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/CURRENT-GENERATED-OUTPUTS.json",
+      "bytes": 737,
+      "sha256": "d5487f0e9ab66c62063002ba32b56a01753fe3327a0e2d913606aa6e04478942",
+      "gitBlob": "247e06989f5d525523ccf9402cf5999ce0662101",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/CURRENT-GENERATED-OUTPUTS.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/CONTROL-CHECKS.json",
+      "bytes": 1136,
+      "sha256": "5c019bef81234e114b0735fe9fcf48bc2fa43c35381f3211a3892f1d6d5fcdb0",
+      "gitBlob": "220787f4ec0d3a0c3ae7b87fa615e0729a74b91d",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/CONTROL-CHECKS.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/READBACK.json",
+      "bytes": 993,
+      "sha256": "89952c15cc8d70b6ed25734b926e19369d3063295709d5aedd8f75e0044f90c5",
+      "gitBlob": "f7e922b19f6761c6a15f9988fd849caafa23eca3",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/READBACK.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/BASELINE-SOURCE-FREEZE.json",
+      "bytes": 51642,
+      "sha256": "003e5e7d339d4bbc98e9cfa0704eb4edac65683989ae3b878b3caccf25c93b1d",
+      "gitBlob": "0a140ba4e8b85287af83d964d812cd22c3ea4d68",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/BASELINE-SOURCE-FREEZE.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/CANDIDATE-SOURCE-FREEZE.json",
+      "bytes": 51742,
+      "sha256": "f6bc2290f791baca56c41160490f2c338bdf51230cb36a4fcdebd0ad78f56db8",
+      "gitBlob": "363b51d8ab1470df59037fd663b8b54712f47f85",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/CANDIDATE-SOURCE-FREEZE.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/root-review01/ROOT-SOURCE-CONTROL-REVIEW.json",
+      "bytes": 1451,
+      "sha256": "41adb57650e22daf9a077aeb4663d0286a1e1be99110e0a39fdd83adc9d1f1cd",
+      "gitBlob": "cc57339df443c25557498e9692b166941ab90574",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/root-review01/ROOT-SOURCE-CONTROL-REVIEW.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/root-review01/ROOT-BASELINE-CLASSIFICATION.json",
+      "bytes": 1571,
+      "sha256": "149d1af5c40a54e3354c8fbd3c44b56ad3f9ae423ff889cc174343c1604b9bb0",
+      "gitBlob": "3de92f2e80d90087dc72c8f44e28f1cb2a48550c",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/root-review01/ROOT-BASELINE-CLASSIFICATION.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/root-review01/ROOT-CANDIDATE-REVIEW.json",
+      "bytes": 2181,
+      "sha256": "43f8ad6f681b980f2c72cae19d2d08d00e9df2f7ea82447bc731bf61a6dc6c80",
+      "gitBlob": "538d2f8e0f36d79f5e6c4e3d92023d0599251b41",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/root-review01/ROOT-CANDIDATE-REVIEW.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-baseline01/RESULT.json",
+      "bytes": 2299,
+      "sha256": "e477576c1c27c1f8ddaa763cf5993c72c3b599a949a061eaeb07690e943009d3",
+      "gitBlob": "e304e52ac94b0f1aa2a5ce591c0fec24fdb4f284",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/actual-baseline01/RESULT.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-baseline01/PAIRED-CLOSURE.json",
+      "bytes": 1467,
+      "sha256": "4cdb839862797e02853e04bd90410e3de3bd7b39d6b84d83cff43d6853cdbe59",
+      "gitBlob": "7179cda064a4b04ad6ddd988e2a25444fb05abae",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/actual-baseline01/PAIRED-CLOSURE.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-candidate01/RESULT.json",
+      "bytes": 2260,
+      "sha256": "0f7977f38f6c64172506d131644f44cad49421afa3f3e1019590ab19be0d9a3a",
+      "gitBlob": "d49936e0d17a7410248d1e7a2ebe4bdc99f181ab",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/actual-candidate01/RESULT.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-candidate01/PAIRED-CLOSURE.json",
+      "bytes": 1468,
+      "sha256": "4368a53f6029e04852507fd3bcecc58d90bab9b2319ed5682e6c8de70f06d1c6",
+      "gitBlob": "5d577b748b361fe610363ceedb17fe40c3ee685d",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/actual-candidate01/PAIRED-CLOSURE.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-baseline01/DRIVER.py",
+      "bytes": 4852,
+      "sha256": "557205e1e75613a06d8624b9c0de20c17556d72f886414a2ccb5a8d30df9b033",
+      "gitBlob": "7c079997c0888838bf3568ac590540d7b074823b",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/actual-baseline01/DRIVER.py",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-baseline01/stdout.log",
+      "bytes": 5299,
+      "sha256": "2c7feeb1b01c50f1dd03eb6d6c1b25ef64ad80cf9f006c464d67d19c9d1247c2",
+      "gitBlob": "cb991f2e8ebb046cc4d2be2c480889af8be7f056",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/actual-baseline01/stdout.log",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-baseline01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/actual-baseline01/stderr.log",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-baseline01/PROVIDER-TERMINAL.json",
+      "bytes": 8515,
+      "sha256": "1a77929ca5ec6f3935c7c0b91498f3d9db2cacf4f29c40b65b63916f9d7cde9a",
+      "gitBlob": "4e294fccfc2ea02d33ca4704275adee2f53de674",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/actual-baseline01/PROVIDER-TERMINAL.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-baseline01/CLOSE-PROVIDER.json",
+      "bytes": 2219,
+      "sha256": "e907136635adcf61f050e86f6751038c7a7e73f2bc87a6679c7f388bcd84393d",
+      "gitBlob": "ceda9f0aac7c7cd4570bebea040c7cb3b3e38612",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/actual-baseline01/CLOSE-PROVIDER.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-baseline01/DISPATCH.json",
+      "bytes": 751,
+      "sha256": "83f0ffa67467083f8ce062016a8db4e6e96fc1ada267e6f0d71c55650ce8d079",
+      "gitBlob": "d38f355f9aee9c736d8824a1aa7702415710197f",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/actual-baseline01/DISPATCH.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/stage-baseline01/PROVIDER-TERMINAL.json",
+      "bytes": 2478,
+      "sha256": "830475d17367ea8afb5a8c97f1cb95475c69b760121d444e8c8ee2b8582d24dd",
+      "gitBlob": "632d17f630179f402c09f688114579c029b31227",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/stage-baseline01/PROVIDER-TERMINAL.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/stage-baseline01/STAGE.py",
+      "bytes": 10769,
+      "sha256": "f4d268406ca35d85be05aa0f9f84582459c7f994d5ec209618881c0f7995b548",
+      "gitBlob": "9347e5d019a8b99977dec7c6ac0804ea204a186e",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/stage-baseline01/STAGE.py",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/Coordination/BASELINE-NOTICE.original.json",
+      "bytes": 1533,
+      "sha256": "91073b2aef33cf893da3d27a5f09bcb1e9e557cc5f13c3793b404f6870501b7a",
+      "gitBlob": "df4480382699cfbc5a1d1badbd2606c60350729a",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/runtime-admission01/NOTICE.original.json",
+      "originKind": "exact-retained-string-written-and-readback-by-stage",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/Coordination/BASELINE-RELEASE-PROVIDER.json",
+      "bytes": 2296,
+      "sha256": "537909f490e14fca51c7d4a302f3602a53338fb6594358b6433229d2aef01f4d",
+      "gitBlob": "71bc8b99411985e016b2bf0b5363559b9b5871fc",
+      "origin": {
+        "kind": "original-provider-text",
+        "command": [
+          "sudo",
+          "sh",
+          "-c",
+          "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+          "sh",
+          "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7b567ef8c5e7403ea8a487878f571d9c/sentinelx_env.sh",
+          "",
+          "python3",
+          "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7b567ef8c5e7403ea8a487878f571d9c/script.py"
+        ],
+        "receipt": {
+          "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/runtime-admission01/BASELINE-RELEASE.json",
+          "bytes": 1338,
+          "sha256": "767f0634fcdc739ce4fbfdcec291e0da6e0a9e67c4fd01f19a13d060aef7e388",
+          "notice": "msg-d9975a0acd444d3c90e06ef426ed9a73"
+        }
+      },
+      "originKind": "provider-response",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-candidate01/DRIVER.py",
+      "bytes": 4852,
+      "sha256": "1ad276da6f61cfbacc9ab68ae4012c588abb5caa15c2d198c176b273d1a945fe",
+      "gitBlob": "de0382c6ca54e7c5a5ee0dcf50a93f500ad4e7a9",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/actual-candidate01/DRIVER.py",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-candidate01/stdout.log",
+      "bytes": 761,
+      "sha256": "a3046997a2e82245789d81e14443d4a606432a896dc31b10665a1accf02f5342",
+      "gitBlob": "2dbb56f4dffbcb83740378e62130bd863c2081d9",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/actual-candidate01/stdout.log",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-candidate01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/actual-candidate01/stderr.log",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-candidate01/PROVIDER-TERMINAL.json",
+      "bytes": 3763,
+      "sha256": "3adfd51b095ea568983ecbd69c196b9888878e55356570024dc0e94d1f8b30b5",
+      "gitBlob": "92318deb565192c89e2f4f50a5f5bb5bbcc989b8",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/actual-candidate01/PROVIDER-TERMINAL.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-candidate01/CLOSE-PROVIDER.json",
+      "bytes": 2222,
+      "sha256": "fac01ba24edd7d6f30e8266f7bb9cbcea39b41734cf57ee51ff71b7f3b8ae169",
+      "gitBlob": "4a2faee53dac9e1542af26abc215e1ca4ff217a7",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/actual-candidate01/CLOSE-PROVIDER.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-candidate01/DISPATCH.json",
+      "bytes": 751,
+      "sha256": "451d979c562fdcc060c22679ec21c80038c97a5f8300f3a2292410098399740b",
+      "gitBlob": "1720f19c7e9338f07650348c6530c8ed27aca5d6",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/actual-candidate01/DISPATCH.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/stage-candidate01/PROVIDER-TERMINAL.json",
+      "bytes": 2477,
+      "sha256": "34b1770de4ecac6bb0ef4526656b09ff77eaaea9f84549d9366dad3483126286",
+      "gitBlob": "3aca697cc80bd041ef49b9213b992d3e0a397ca4",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/stage-candidate01/PROVIDER-TERMINAL.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/stage-candidate01/STAGE.py",
+      "bytes": 8528,
+      "sha256": "0bc845b1a739f76f615d9d94dad4e6c756c563903ea3b2b2d78577394382005c",
+      "gitBlob": "ec7fe07973aacdb76a8cd9f2d3837b238d1cae78",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/stage-candidate01/STAGE.py",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/Coordination/CANDIDATE-NOTICE.original.json",
+      "bytes": 1497,
+      "sha256": "2a7248dfc41e9ba4844dee9391866ff630c43045582ab3fa64a411c4ae7669fc",
+      "gitBlob": "84b66ec0859794f3aa3b197e30a633e9342a37bf",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/runtime-admission02/NOTICE.original.json",
+      "originKind": "exact-retained-string-written-and-readback-by-stage",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/Coordination/CANDIDATE-RELEASE-PROVIDER.json",
+      "bytes": 2178,
+      "sha256": "ae3bf7e131405f2b49b9e764d3be588078dc06b6c34bdb4ec5d8385b04b56079",
+      "gitBlob": "38428c1fe486518ce82756f5eb35f420991b4e02",
+      "origin": {
+        "kind": "original-provider-text",
+        "command": [
+          "sudo",
+          "sh",
+          "-c",
+          "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+          "sh",
+          "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_22c151c277c44db59cdf88ddf05ddfcd/sentinelx_env.sh",
+          "",
+          "python3",
+          "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_22c151c277c44db59cdf88ddf05ddfcd/script.py"
+        ],
+        "receipt": {
+          "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/runtime-admission02/CANDIDATE-RELEASE.json",
+          "bytes": 1220,
+          "sha256": "63af6561a6e258ed61e5d44e000463f4581eb3599fe20451402efa37d9b4a48f",
+          "notice": "msg-473bdffe93394e14a17640c51dc96e68"
+        }
+      },
+      "originKind": "provider-response",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/Diagnostics/BASELINE-PROVIDER-CAPTURE-SYNTAX-FAILURE.py",
+      "bytes": 13775,
+      "sha256": "3d3d6831d2dea8c8065c279d4ed6508064f6564ab636b8808c8a7ae4935c6726",
+      "gitBlob": "da54c71a7c10ca3fad5f7f0b468fcd456b3d5fe5",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/Diagnostics/BASELINE-PROVIDER-CAPTURE-SYNTAX-FAILURE.py",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/Diagnostics/BASELINE-PROVIDER-CAPTURE-SYNTAX-FAILURE.json",
+      "bytes": 2447,
+      "sha256": "7e86c4cc43fa5d08046eb119e7753b536eb3b209b5c9e10904d294adc41caa49",
+      "gitBlob": "3c8b6efeab2a62f5fa6c5a942fea41ccce90619e",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/Diagnostics/BASELINE-PROVIDER-CAPTURE-SYNTAX-FAILURE.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/Diagnostics/BASELINE-PROVIDER-CAPTURE-ABSENCE.json",
+      "bytes": 1049,
+      "sha256": "329a8bf54a9102fe21da33000be199233cec9868090b94726f0341d5a1852e74",
+      "gitBlob": "f1a13324fe77729c161dd5082046605d4aafa3ea",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/Diagnostics/BASELINE-PROVIDER-CAPTURE-ABSENCE.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/Diagnostics/BASELINE-PROVIDER-CAPTURE-CORRECTION.json",
+      "bytes": 507,
+      "sha256": "a72fbfc781b2627b24d7cf602b4337fa6b27787bb57b3dec76f027c2f115b1ee",
+      "gitBlob": "f4d8eef04a400ce8b991a9f252eace22e6a0761a",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/Diagnostics/BASELINE-PROVIDER-CAPTURE-CORRECTION.json",
+      "originKind": "byte-exact-origin",
+      "gitMode": "100644"
+    }
+  ],
+  "originCopyCount": 56,
+  "sourcePayloadCoverage": {
+    "originalManifestPayloads": 23,
+    "copiedUnderSource01": 21,
+    "canonicalProductReferences": 2,
+    "allOriginalPayloadBodiesPreserved": true
+  },
+  "rawJSONPolicy": "Original file/provider text retained byte-exact. Physical-vector integers are hashed as raw strings and never parse/reserialized through JavaScript Number.",
+  "retainedReferences": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/STAGING-SOURCE-READBACK.json",
+      "bytes": 67239,
+      "sha256": "dc9d4338f55ecdb9be11526cf3d75932ed5c7a3e433f6206fa3eb63cbbf6ba79"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/BASELINE-HANDOFF.json",
+      "bytes": 5124,
+      "sha256": "ad3ce549ce01dbef2ed5b12892519b79b4574b1d4a2acf0cb59914251f7087d7"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/CANDIDATE-HANDOFF.json",
+      "bytes": 4150,
+      "sha256": "fc89a29f89ba17da6d13e3733f7e0143ee9dc19c27507d0a37324ffd00a774df"
+    }
+  ],
+  "generatedMetadataPaths": [
+    "README.md",
+    "REPORT.json",
+    "COPY-MAP.json",
+    "Diagnostics/FINAL-PUBLICATION-TRANSPORT.json",
+    "MANIFEST.json",
+    "READBACK.json"
+  ],
+  "publicationScope": "Unreferenced immutable Git blobs only from author; Root alone owns commits/refs/integration.",
+  "verification": "Every computed object ID must be joined to actual Git create/fetch; final READBACK records completed remote verification."
+}

@@ -1,0 +1,46 @@
+{
+  "atUTC": "2026-12-10T14:56:56.373663+00:00",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "status": "FOCUSED_CANDIDATE_PASS_WITH_GENUINE_BASELINE_FAILURE_RETAINED",
+  "base": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "sourceRootReviewSHA256": "41adb57650e22daf9a077aeb4663d0286a1e1be99110e0a39fdd83adc9d1f1cd",
+  "baselineRootClassificationSHA256": "149d1af5c40a54e3354c8fbd3c44b56ad3f9ae423ff889cc174343c1604b9bb0",
+  "raw": {
+    "RESULT.json": "0f7977f38f6c64172506d131644f44cad49421afa3f3e1019590ab19be0d9a3a",
+    "stdout.log": "a3046997a2e82245789d81e14443d4a606432a896dc31b10665a1accf02f5342",
+    "PROVIDER-TERMINAL.json": "3adfd51b095ea568983ecbd69c196b9888878e55356570024dc0e94d1f8b30b5",
+    "PAIRED-CLOSURE.json": "4368a53f6029e04852507fd3bcecc58d90bab9b2319ed5682e6c8de70f06d1c6"
+  },
+  "nodeCounts": {
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "accounting": "Two top-level tests plus five child cases; not seven independent native contracts.",
+  "sameFocusedCommandAndTools": true,
+  "sameTestBytes": true,
+  "onlyOneSourceChangedBetweenPhases": "generator119-byte optional schema guard",
+  "other133SourcePhysicalIdentitiesUnchanged": true,
+  "currentGeneratedOutputs": [
+    {
+      "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+      "bytes": 74136,
+      "sha256": "ddfb2187e1a4c4525855c02ecfa71b05517911162c9eb689a89e974ca336c34b"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+      "bytes": 21547,
+      "sha256": "5de58350873214f2e345bddff6689cba1aa24021063327b6747f789ff11a40b8"
+    }
+  ],
+  "knownProcessClosureAnd246InputIdentities": "Exact in both original independent closure observations",
+  "publicationScope": "Two previously reviewed product files and matching immutable proof only; final Git parent/ref and source peer still required.",
+  "limits": [
+    "Current native outputs unchanged; guard protects future unrefined optional additions.",
+    "Original15-module suite and old readJSON cohort not rerun or promoted.",
+    "No Swift, Mac, Shortcuts, Share, Snippet, physical-device or release acceptance."
+  ],
+  "native": "NOT_RUN"
+}

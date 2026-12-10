@@ -342,3 +342,34 @@ test('file JSON reads preserve native undefined results', async t => {
       assert.ok(errors.some(error => error.code === 2322 && error.line === line), JSON.stringify(errors));
   });
 });
+
+test('unrefined optional synchronous native results require an explicit result schema', async t => {
+  const temporary = await mkdtemp(path.join(os.tmpdir(), 'scriptwidget-optional-result-drift-'));
+  try {
+    for (const relative of ['Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal',
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget',
+      'Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift',
+      'Scripts/MiniApps/native-presentations.d.ts',
+      'Scripts/MiniApps/scriptwidget']) {
+      await cp(path.join(root, relative), path.join(temporary, relative), {recursive: true});
+    }
+    const file = path.join(temporary, 'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeWeather.swift');
+    const source = await readFile(file, 'utf8');
+    const output = path.join(temporary, 'Scripts/MiniApps/scriptwidget');
+    for (const swiftType of ['String?', 'String!', '[String]?', '[AnyHashable: Any]!']) {
+      await t.test(swiftType + ' cannot become a non-optional result', async () => {
+        await writeFile(file, source.replace('static func forecast(',
+          'static func newlyAddedNativeResult() -> ' + swiftType + '\n    static func forecast('));
+        await assert.rejects(generateScriptWidgetServiceTypes({root: temporary, output}),
+          /Missing original native optional result schema: \$weather\.newlyAddedNativeResult/);
+      });
+    }
+    await t.test('non-optional primitives retain the original fallback', async () => {
+      await writeFile(file, source.replace('static func forecast(',
+        'static func newlyAddedNativeResult() -> String\n    static func forecast('));
+      await generateScriptWidgetServiceTypes({root: temporary, output});
+      assert.deepEqual(await diagnostics(
+        'const result: string = $weather.newlyAddedNativeResult();\nvoid result;', output), []);
+    });
+  } finally { await rm(temporary, {recursive: true, force: true}); }
+});
