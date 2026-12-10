@@ -41,6 +41,19 @@ public struct HanlinToolRoutingTable: Codable, Hashable, Sendable {
     public let revision: HanlinCatalogRevision
     public let routes: [HanlinToolRoute]
 
+    private enum CodingKeys: String, CodingKey {
+        case revision
+        case routes
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        try self.init(
+            revision: container.decode(HanlinCatalogRevision.self, forKey: .revision),
+            routes: container.decode([HanlinToolRoute].self, forKey: .routes)
+        )
+    }
+
     public init(revision: HanlinCatalogRevision, routes: [HanlinToolRoute]) throws {
         var aliases: Set<String> = []
         guard routes.allSatisfy({ aliases.insert($0.alias).inserted }) else {
