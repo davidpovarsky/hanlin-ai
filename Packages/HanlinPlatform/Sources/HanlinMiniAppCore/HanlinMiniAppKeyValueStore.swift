@@ -146,8 +146,8 @@ public final class HanlinMiniAppKeyValueStore: @unchecked Sendable {
                     for raw in values.keys.sorted() {
                         let key: String
                         let value: Value
-                        if let data = values[raw] as? Data, raw.hasPrefix("__hanlin_data__:") {
-                            key = String(raw.dropFirst("__hanlin_data__:".count))
+                        if let data = values[raw] as? Data, raw.utf8.starts(with: "__hanlin_data__:".utf8) {
+                            key = String(decoding: raw.utf8.dropFirst("__hanlin_data__:".utf8.count), as: UTF8.self)
                             value = Value(kind: .data, content: data.base64EncodedString())
                         } else if let string = values[raw] as? String {
                             key = raw
