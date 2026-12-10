@@ -63,6 +63,28 @@ public struct HanlinJSONSchemaDocument: Codable, Hashable, Sendable {
     public let sourceProviderInstanceID: HanlinProviderInstanceID?
     public let findings: [HanlinSchemaFinding]
 
+    private enum CodingKeys: String, CodingKey {
+        case dialect
+        case root
+        case contentHash
+        case sourceProviderInstanceID
+        case findings
+    }
+
+    public init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        try self.init(
+            dialect: values.decode(HanlinSchemaDialect.self, forKey: .dialect),
+            root: values.decode(HanlinJSONValue.self, forKey: .root),
+            contentHash: values.decodeIfPresent(String.self, forKey: .contentHash),
+            sourceProviderInstanceID: values.decodeIfPresent(
+                HanlinProviderInstanceID.self,
+                forKey: .sourceProviderInstanceID
+            ),
+            findings: values.decode([HanlinSchemaFinding].self, forKey: .findings)
+        )
+    }
+
     public init(
         dialect: HanlinSchemaDialect,
         root: HanlinJSONValue,
