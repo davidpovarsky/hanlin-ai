@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_ONLY_ORIGINAL_OBSERVER_BINDINGS_RUNTIME_UNBOUND",
+  "scope": "Share SDK1f1/Hanlin e959 Mac2 original poststage and first-generation observer data bindings",
+  "repository": "davidpovarsky/hanlin-ai",
+  "files": [
+    {
+      "path": "BINDING-CONTRACT.json",
+      "bytes": 18772,
+      "sha256": "bd1c29af8b57aa8e688094d4ca0831251b500df5232b08de56c828055527625a",
+      "gitMode": "100644",
+      "gitBlob": "70ba8bbfaf5a9f3ecade3a976704be5fbbdb15de"
+    },
+    {
+      "path": "Dispatch/post-generation.DISPATCH-TEMPLATE.sh",
+      "bytes": 46201,
+      "sha256": "67f0b9ed676432ba7ecebfa6c29336303f8257e527c25948c267d6e2fd08eca2",
+      "gitMode": "100644",
+      "gitBlob": "4e244549dc61085295c0544009a1a1af5f80b81c"
+    },
+    {
+      "path": "Dispatch/poststage.DISPATCH-TEMPLATE.sh",
+      "bytes": 33526,
+      "sha256": "445e6fa4b6234a421ccbfebc95aee6cf058a67b2e139233080e2f0e82ffbf3cd",
+      "gitMode": "100644",
+      "gitBlob": "5d5b0873837ec344fdbc23e272f5199c09a5d9a9"
+    },
+    {
+      "path": "Patches/post-generation.patch",
+      "bytes": 27184,
+      "sha256": "9aa1746d8654788f4ffc7d77b10b69e9047af4d691c080b205a87df59ac17c56",
+      "gitMode": "100644",
+      "gitBlob": "d31b380c65a21e6087ba7d5c37a0e10f51093cc3"
+    },
+    {
+      "path": "Patches/poststage.patch",
+      "bytes": 24068,
+      "sha256": "4abc75974195c811521620dac3ec10cb641019294f03d76c35e5ca336a94c692",
+      "gitMode": "100644",
+      "gitBlob": "e1a06057464d6e33a5e5a48d0529ba4972f84648"
+    },
+    {
+      "path": "Proof/DATA-ASSEMBLY.py",
+      "bytes": 40017,
+      "sha256": "69cc169042edfc8cc5e9cacdefff2ea9a6555cf805977e840d6a8a76c9454190",
+      "gitMode": "100644",
+      "gitBlob": "fd211d3dad22cd1ed789350d108ff3e7f1a1e7c1"
+    },
+    {
+      "path": "Proof/REVERSE-OPERATIONS.json",
+      "bytes": 216356,
+      "sha256": "317055101b6f7114b0866ab3053c1f74b483800e798af444b2888007a54d648d",
+      "gitMode": "100644",
+      "gitBlob": "8d1de1a1696185779b37f99eb453ac9511df4ecd"
+    },
+    {
+      "path": "Proof/ROW-AND-LIMIT-JOIN.json",
+      "bytes": 3769,
+      "sha256": "cdbb3d202929f61a488f9ddd04faeefe5aa8eb5d64e334e897e2839f873eb8cc",
+      "gitMode": "100644",
+      "gitBlob": "873dd632090c088409aa8a44c73138c9ceaa4574"
+    },
+    {
+      "path": "Proof/SOURCE-CHECKS.json",
+      "bytes": 15101,
+      "sha256": "814ed63a20f6a6b6e0c884a78f456e7e425b84b9905e1c10affa68d3c75b9b2c",
+      "gitMode": "100644",
+      "gitBlob": "0c78df34126df1ef42cfbb244e015487cb684a2f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2665,
+      "sha256": "11c598311a7f0e0a46a12bc4f553ff6c9ac643cd161c2f67cdf52fc21f672e49",
+      "gitMode": "100644",
+      "gitBlob": "427071d67cc5d9aebc9787fb8d2f925eb472de3a"
+    },
+    {
+      "path": "Source/post-generation/OBSERVE.py",
+      "bytes": 44002,
+      "sha256": "714811cd507122f970576ec5952996210059903efe00586b0da5c67e737ff700",
+      "gitMode": "100644",
+      "gitBlob": "66c4f2eb36d9ff68188c8f85c0fdca539095a0e5"
+    },
+    {
+      "path": "Source/post-generation/PRIOR-OBSERVATION-STDIN-PREFIX.TEMPLATE.py",
+      "bytes": 1245,
+      "sha256": "e67c8ccba16eea832729a49950f20796649cfe26561bcce66812b8491cf12e12",
+      "gitMode": "100644",
+      "gitBlob": "8b6a69d241d9ee4e0709f0fb679855e119a529ed"
+    },
+    {
+      "path": "Source/poststage/OBSERVE.py",
+      "bytes": 33042,
+      "sha256": "9f5753f0abaf8f898d9cae8041585098272d3e1f63ef5e58e728e515a26defe7",
+      "gitMode": "100644",
+      "gitBlob": "14dee4418c1cc4b143379b2969ab3f0fac5ca6c2"
+    }
+  ],
+  "payloadCount": 13,
+  "payloadBytes": 505948,
+  "sourceOriginals": {
+    "poststage": "4232dfa570e42935af753fa177835d0697c48631ef753b28bc8861a5376329cd",
+    "firstGeneration": "39c7752605cecd4b3109ee55e4aff10f6c82966897ec2476687a48dcebac08ac"
+  },
+  "controlOverlayGitBlob": "0426e74fff3fda95feffa8c506879902a7665cc6",
+  "controlOverlaySHA256": "4869fa1a31dcad478e2804cb9c22897282e9ba8b6ff3cd119df09278b33912f1",
+  "sourceInverseGroups": 106,
+  "prefixInverseGroups": 2,
+  "dispatchInverseGroups": 3,
+  "runtimeGrants": false,
+  "futureActualProcessIdentities": null,
+  "actualObserverInvocation": null,
+  "outputRelayPrerequisite": "Root-owned separately reviewed bounded tmpfs capture; not included as an executed transport",
+  "GCPProjectFilesWritten": 0,
+  "MacCalls": 0,
+  "GitRefsOrCommitsWritten": 0
+}

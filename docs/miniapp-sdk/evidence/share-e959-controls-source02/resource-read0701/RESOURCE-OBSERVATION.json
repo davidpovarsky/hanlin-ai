@@ -1,0 +1,39 @@
+{
+  "status": "CURRENT_MAC2_READ_ONLY_RESOURCE_AND_NAMESPACE_OBSERVATION",
+  "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "uid": 501,
+  "first": {
+    "utc": "2026-12-10T07:01:10.472203+00:00",
+    "freeBytes": 27236892672,
+    "pressure": 1,
+    "availableBytes": 3226451968,
+    "swapouts": 26246742,
+    "pageSize": 16384,
+    "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5341.\nPages active:                                 279465.\nPages inactive:                               191586.\nPages speculative:                              1220.\nPages throttled:                                   0.\nPages wired down:                             371853.\nPages purgeable:                                4248.\n\"Translation faults\":                    30525301700.\nPages copy-on-write:                       836578672.\nPages zero filled:                       17023546859.\nPages reactivated:                        1222417591.\nPages purged:                               88578831.\nFile-backed pages:                             99063.\nAnonymous pages:                              373208.\nPages stored in compressor:                   525138.\nPages occupied by compressor:                 165583.\nDecompressions:                           1320834274.\nCompressions:                             1895152748.\nPageins:                                  1439144815.\nPageouts:                                    3945428.\nSwapins:                                    21547857.\nSwapouts:                                   26246742.\n"
+  },
+  "second": {
+    "utc": "2026-12-10T07:01:11.494644+00:00",
+    "freeBytes": 27236884480,
+    "pressure": 1,
+    "availableBytes": 3251388416,
+    "swapouts": 26246742,
+    "pageSize": 16384,
+    "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     6062.\nPages active:                                 278152.\nPages inactive:                               192387.\nPages speculative:                              1226.\nPages throttled:                                   0.\nPages wired down:                             371718.\nPages purgeable:                                3478.\n\"Translation faults\":                    30525318535.\nPages copy-on-write:                       836579430.\nPages zero filled:                       17023549134.\nPages reactivated:                        1222417591.\nPages purged:                               88579599.\nFile-backed pages:                             99078.\nAnonymous pages:                              372687.\nPages stored in compressor:                   524830.\nPages occupied by compressor:                 165503.\nDecompressions:                           1320834580.\nCompressions:                             1895152748.\nPageins:                                  1439144818.\nPageouts:                                    3945428.\nSwapins:                                    21547857.\nSwapouts:                                   26246742.\n"
+  },
+  "paths": [
+    {
+      "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3",
+      "exists": false
+    },
+    {
+      "path": "/Users/m1/sentinelx/uploads/shortcuts-share-e959-1f1-3be487f3/stage01",
+      "exists": false
+    }
+  ],
+  "nativeProcessRows": [],
+  "nativeProcessRowsCount": 0,
+  "truncatedProcessRows": false,
+  "tests": 0,
+  "writes": 0,
+  "admissionIssued": false
+}

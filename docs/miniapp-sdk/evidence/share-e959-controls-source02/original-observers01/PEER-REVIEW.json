@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "status": "NO_BLOCKING_SCOPED_SOURCE_FINDING_RUNTIME_PREREQUISITES_OPEN",
+  "reviewer": "/root/shortcuts_source",
+  "reviewedAtUTC": "2026-12-10 07:04:29 UTC",
+  "scope": "Independent read-only peer of original poststage and first-generation observer derivatives, their exact inverses, full ordered source/custody vectors and explicit stdin bindings.",
+  "repository": "davidpovarsky/hanlin-ai",
+  "subject": {
+    "manifestGitBlob": "94c2d8584c8bd40212d3e0e2be015695f90fe502",
+    "manifestSHA256": "deb911ccd5d71dd97400710365a6cebd6c3cd0fb9b94ae41acd4810e58b98281",
+    "manifestBytes": 4378,
+    "payloads": 13,
+    "payloadBytes": 505948,
+    "objectsIncludingManifest": 14,
+    "bytesIncludingManifest": 510326,
+    "poststage": {
+      "gitBlob": "14dee4418c1cc4b143379b2969ab3f0fac5ca6c2",
+      "bytes": 33042,
+      "sha256": "9f5753f0abaf8f898d9cae8041585098272d3e1f63ef5e58e728e515a26defe7"
+    },
+    "firstGeneration": {
+      "gitBlob": "66c4f2eb36d9ff68188c8f85c0fdca539095a0e5",
+      "bytes": 44002,
+      "sha256": "714811cd507122f970576ec5952996210059903efe00586b0da5c67e737ff700"
+    },
+    "authorReadback": {
+      "gitBlob": "7d1809ef2fa960ddf54d52403e023e3bfe7ba7da",
+      "bytes": 7340,
+      "sha256": "c09b489a0f51806e0072cbb20c46f8ed07308b97e87893ed7addb22c9a547a04"
+    }
+  },
+  "reviewBoundary": {
+    "completeOriginalObserversAndCandidateDiffsRead": true,
+    "completeBindingContractAndDataAssemblyRead": true,
+    "allThirteenPayloadLengthsSHA256AndGitBlobIDsIndependentlyRecomputed": true,
+    "originalReferenceContentRowsFreshlyRehashed": 8,
+    "originalReferenceReadStabilityChecked": true,
+    "originalReferenceChecksAreContentAndReadStabilityNotNewMacPhysicalCustody": true,
+    "candidateImported": false,
+    "candidateInvoked": false,
+    "observerInvocations": 0,
+    "MacCalls": 0,
+    "tests": 0,
+    "GCPProjectOrIndexWrites": 0,
+    "sourceOrWorktreeWrites": 0,
+    "GitRefsOrCommitsWritten": 0,
+    "reviewerDurability": "One unreferenced GitHub review blob only under Root's existing authority.",
+    "metadataScope": "msg-078bce736c884ac2adaf8700445ebb12; inclusive original per-agent16MiB/128MiB source scope, no additional concurrent reservation."
+  },
+  "exactOriginals": {
+    "observerSources": [
+      {
+        "role": "stage",
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-native-poststage-observer-source01/OBSERVE.py",
+        "bytes": 32519,
+        "sha256": "4232dfa570e42935af753fa177835d0697c48631ef753b28bc8861a5376329cd"
+      },
+      {
+        "role": "generation",
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-post-generation-observer-source01/OBSERVE.py",
+        "bytes": 43419,
+        "sha256": "39c7752605cecd4b3109ee55e4aff10f6c82966897ec2476687a48dcebac08ac"
+      }
+    ],
+    "otherSixContentOrigins": {
+      "binding": "Proof/SOURCE-CHECKS.json",
+      "gitBlob": "0c78df34126df1ef42cfbb244e015487cb684a2f",
+      "sha256": "814ed63a20f6a6b6e0c884a78f456e7e425b84b9905e1c10affa68d3c75b9b2c",
+      "freshlyRehashedRoles": [
+        "contract",
+        "controller",
+        "activation",
+        "config",
+        "sourceManifest",
+        "controlManifest"
+      ]
+    }
+  },
+  "wholeSourceReconstruction": [
+    {
+      "role": "stage",
+      "groups": 60,
+      "restoredBytes": 32519,
+      "restoredSHA256": "4232dfa570e42935af753fa177835d0697c48631ef753b28bc8861a5376329cd",
+      "exactWhole": true
+    },
+    {
+      "role": "generation",
+      "groups": 46,
+      "restoredBytes": 43419,
+      "restoredSHA256": "39c7752605cecd4b3109ee55e4aff10f6c82966897ec2476687a48dcebac08ac",
+      "exactWhole": true
+    }
+  ],
+  "prefixAndDispatchReconstruction": {
+    "prefix": {
+      "groups": 2,
+      "originalBytes": 1160,
+      "originalSHA256": "fd6556e8f80a66bb4a2cc5a9f5905faa2d7a415b2efa0e29b17d12c420a6d062"
+    },
+    "dispatches": [
+      {
+        "role": "stage",
+        "groups": 1,
+        "originalBytes": 33003,
+        "originalSHA256": "d6049c647575db73b203e8dd8f1badf78c972e5b9bc3253db4adeeabd3f6ef59",
+        "candidateSHA256": "445e6fa4b6234a421ccbfebc95aee6cf058a67b2e139233080e2f0e82ffbf3cd",
+        "embeddedReviewedBodyExact": true
+      },
+      {
+        "role": "generation",
+        "groups": 2,
+        "originalBytes": 44384,
+        "originalSHA256": "5b728406d75014dbad2e507eb2818cbbb3d65992ab2b206062e2a9a0254a23a4",
+        "candidateSHA256": "67f0b9ed676432ba7ecebfa6c29336303f8257e527c25948c267d6e2fd08eca2",
+        "embeddedReviewedBodyExact": true
+      }
+    ],
+    "allSourceEmbeddingsExact": true,
+    "allFutureArgumentsUnbound": true
+  },
+  "originalProtocol": {
+    "CLI": [
+      {
+        "role": "stage",
+        "bytes": 527,
+        "sha256": "6fbb21da8e4535e59ce94898b59cc9623295b7ca4ced93c98cf44abde3757d83",
+        "arguments": 7
+      },
+      {
+        "role": "generation",
+        "bytes": 899,
+        "sha256": "df9e2ce7ad78b9956bd00dd293a43e5674feef999bcec3345cbe93ff22cfc5c9",
+        "arguments": 12
+      }
+    ],
+    "bodySeconds": 30,
+    "outerSeconds": 45,
+    "publicPSTimeoutSeconds": 3,
+    "pairedObservations": 2,
+    "spacingSeconds": 0.3,
+    "processFunctionAndStableReaderBytesUnchanged": true,
+    "directCurrentFunctionComparisons": [
+      {
+        "name": "sha",
+        "referenceRole": "controller",
+        "exactBytes": true,
+        "normalizedSHA256": "211687e957210045234c1f025ec57ce90117a48448194c8aec5ea70cbec66ce5"
+      },
+      {
+        "name": "source_exact",
+        "referenceRole": "controller",
+        "exactBytes": true,
+        "normalizedSHA256": "aa52a0a6ba76014dbb53ea01e248573f642c38600e51cd7c61bc973f9138e0ae"
+      },
+      {
+        "name": "output_records",
+        "referenceRole": "controller",
+        "exactBytes": true,
+        "normalizedSHA256": "a7320fbd3e734ebad5229eb3264c20238bfbe9d7a19727187a95b3ff140a7256"
+      },
+      {
+        "name": "protected_rows",
+        "referenceRole": "activation",
+        "exactBytes": true,
+        "normalizedSHA256": "0b30e2da46ea70f4a053f2313ec4fc7edb35a0b82166a9a5b29092a596091dca"
+      },
+      {
+        "name": "stable_protected",
+        "referenceRole": "activation",
+        "exactBytes": true,
+        "normalizedSHA256": "046777cc3f9110e0bb85cb4a11a6ce7a3143d41974a2aa4e7b77f23783f958b1"
+      },
+      {
+        "name": "verify_manual_context",
+        "referenceRole": "activation",
+        "exactBytes": true,
+        "normalizedSHA256": "4dd3f060959058ede3a23b4e1b1463c505eaa09631128fd88d9a582484a98a0a"
+      }
+    ],
+    "lexicalFunctionComparison": {
+      "stage": {
+        "definitions": 20,
+        "byteExact": 13,
+        "changed": 7
+      },
+      "generation": {
+        "definitions": 25,
+        "byteExact": 16,
+        "changed": 9
+      },
+      "definitionCountsIncludeNestedFunctions": true
+    },
+    "constraints": [
+      "Process selection, paired public ps, no-signal behavior and stable readers remain exact. No arbitrary descendants or observer-own closure is claimed.",
+      "Generation terminal binding retains authenticated controller/guardian/child, dispatch/stdout, natural outcome and known-scope joins.",
+      "Private spec remains metadata-only. Historical Mac2 qualification does not imply current resource admission."
+    ]
+  },
+  "fullSourceAndPhysicalBinding": {
+    "selectedFiles": 1257,
+    "selectedBytes": 38073635,
+    "sourceManifestSHA256": "a1ba4a041fe800acf4c52333139c652ad04d70529eaf78837b737890b38946b8",
+    "controlManifestGitBlob": "b5a05c3fa0545481092b91cae2505bddc64ca6ad",
+    "controlManifestSHA256": "959eecc9abcf90a31942ccae188c3aee016d3b24929065d74cac6ad71253a85e",
+    "orderedVectors": [
+      {
+        "role": "stage",
+        "rows": 1267,
+        "casefoldDistinct": 1267,
+        "sourceManifestOccurrences": 1,
+        "orderedRowsSHA256": "6bc7f03d583ffbea89b0dda3b79e803c455f3891ac0c8ac220368aa0560069fc",
+        "sourceRowsPrefixExact": true
+      },
+      {
+        "role": "generation",
+        "rows": 1271,
+        "casefoldDistinct": 1271,
+        "sourceManifestOccurrences": 1,
+        "orderedRowsSHA256": "d5e76446bc5ff26b513bb43cf7439e46ccb4f25b1058f6d96732438b2493c248",
+        "sourceRowsPrefixExact": true
+      }
+    ],
+    "additionalEmptyLockLast": 1,
+    "fullGenerationRows": 1272,
+    "stageNamespaceLeaves": 1271,
+    "stageDirectoryModelCount": 237,
+    "sourceManifestOccursExactlyOnceInEachVector": true,
+    "allSourceRowsImmutableAndCasefoldDistinct": true,
+    "fullRowsPreservedInObserverOutput": true,
+    "rowsCompacted": false,
+    "basis": "SOURCE is ROOT/sdk. Every selected source, generated-output and protected-row path is ROOT-relative. Both sdk and hanlin-fixture are traversed by the exact accepted source verifier.",
+    "fiveOutputRoots": [
+      "sdk/Examples/ActionsLab/Generated/Host",
+      "sdk/Examples/ActionsLab/Generated/ComposeShare",
+      "sdk/Examples/ActionsLab/Generated/ComposeAction",
+      "sdk/Examples/ActionsLab/Generated/SpotlightPreview",
+      "sdk/Examples/ActionsLab/iTorahActionsLab.xcodeproj"
+    ],
+    "preparedSubtree": "sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab",
+    "preparedSubtreeRetainedOutsideFiveOutputRoots": true,
+    "originalTemplateAndPlistComparisons": 14,
+    "originalReadOnlyLocalizationPrefixPreserved": true,
+    "orderedStableProtectedFunctionExactToAcceptedActivation": true,
+    "noFuturePhysicalIdentityOrPIDInvented": true
+  },
+  "dataBounds": {
+    "eachObserverOutputBytes": 1048576,
+    "generationResultReadBytes": 1048576,
+    "generationResultSeparatePhaseLeafBytes": 1048576,
+    "priorCASObservationBytes": 1048576,
+    "allOtherSuppliedReceiptsBytes": 65536,
+    "otherSixPhaseLeavesBytes": 65536,
+    "sourceFilesSubobjectOnly": {
+      "bytes": 598623,
+      "sha256": "0b13d8801964f895dd65bb2e1186478100dd5d125842431ad5ae7f792533e477",
+      "isFullRuntimeResult": false
+    },
+    "retainedFullSchemaModels": {
+      "stageBytes": 751103,
+      "generationBytes": 721514,
+      "additionalAllowanceEach": 131072,
+      "stageModelPlusAllowance": 882175,
+      "generationModelPlusAllowance": 852586,
+      "source": "PROOF-FOOTPRINT.json aa6b23cdfb0a0cc4ac4a3272da46b7a7c52d96d544f9341bdfa2b76eef0703a0"
+    },
+    "rationale": "The original64KiB RESULT/prior-observation envelope cannot carry the unchanged1257-row records. Only these authenticated full-vector roles and observer output are expanded. The remaining receipt and phase limits stay exact.",
+    "actualRuntimeOutputSizeElapsedTimeAndRSSQualified": false,
+    "repeatedMaximumWidthIntegerModelIsNotCompressionBound": true
+  },
+  "stdinTransport": {
+    "prefixGitBlob": "8b6a69d241d9ee4e0709f0fb679855e119a529ed",
+    "prefixSHA256": "e67c8ccba16eea832729a49950f20796649cfe26561bcce66812b8491cf12e12",
+    "prefixBytes": 1245,
+    "exactOriginalPrefixInverseGroups": 2,
+    "fullPriorObservationRawLimit": 1048576,
+    "modeledBoundStdinCeilingBytes": 1459735,
+    "boundStdinMaximumBytes": 2097152,
+    "kernelArgvMaximumBytes": 131072,
+    "behavior": "The existing prefix validates exact raw length/hash and removes only the short transport hash pair before injecting the original --prior-observation-base64 argument in memory. It performs no file or process operation. Both original observer parsers remain byte-exact.",
+    "actualBoundArgvAndStdinStillRequirePreDispatchMeasurement": true
+  },
+  "openExecutionPrerequisites": [
+    "Every named source, authority, archive, receipt, ledger and process identity remains an actual future binding. Null fields are not wildcards. Preserve whole data inverses and authenticate exact bound source bytes before dispatch.",
+    "The generation observer requires a separately bound original post-CAS observer, actual complete1272-row custody, independent known-scope closure and Root acceptance. This packet does not supply or execute that prerequisite.",
+    "Root's raw stdout/stderr capture wrapper must be separately corrected and reviewed before any observer dispatch; current800d is not cleared by this source verdict.",
+    "Full raw output must be retained before provider return and durably anchored from stable bounded reads before any next-operation acceptance. A compressed model or truncated Sentinel response is insufficient.",
+    "Original current same-host resource, installed-helper/tool identity, authority and process gates remain Root's admission responsibility. This review grants no Mac, generation, native build or test action.",
+    "First generation explicitly retains the second overlay phase as false/null. No later-phase or project semantic acceptance follows from known-scope closure."
+  ],
+  "separateCaptureReview": {
+    "proposedWrapperGitBlob": "800d2c17262cc186aeff1a63e7821c7fd03a4f10",
+    "status": "BLOCKED_FOR_REPAIR_NOT_PART_OF_OBSERVER_CLEARANCE",
+    "findings": [
+      "Capture limits are forecast-only; raw FDs and identity().read() lack enforcement.",
+      "Killing/reaping sudo alone does not close possible ssh descendants or their raw FDs; pre-closure hashing can fail without a final small terminal.",
+      "Root also identified kill()+communicate() pending-stdin risk. The actual local POSIX subprocess.run source confirms kill()+wait()."
+    ],
+    "stdlib": {
+      "path": "/usr/lib/python3.12/subprocess.py",
+      "bytes": 88725,
+      "sha256": "baa9f9138d8d20df6284f67e7d2e790f847f65e2c5370de322d54cccd737f2d9",
+      "runFunctionSHA256": "1655b4f416d29a0c6038a909f4247cbe1d1980cc2ab47f1a1680a9a9e7edd5f0",
+      "invoked": false
+    },
+    "lineage": "Original stage recipe6b128 requires raw GCP custody, but no outer collector source was retained. Root's a186 archive relay readback demonstrates storage/chunking only. The explicit new observer transport remains separate."
+  },
+  "diagnostics": {
+    "reviewer": [
+      {
+        "providerScript": "script_job_12e540e4dd4d490f8f5f1a5655ad62dd",
+        "error": "AssertionError: sha",
+        "correction": "Lexical-qualified reviewer function keys distinguish nested/global sha; candidate unchanged."
+      },
+      {
+        "error": "inv.sources.map is not a function",
+        "correction": "Read the role-keyed inverse object; all106 groups then restored exact originals."
+      },
+      {
+        "error": "Truncated reviewer display of large inverse bodies",
+        "correction": "Full bytes retained; independent complete hash and whole-inverse checks supplied evidence. Display truncation was never acceptance."
+      }
+    ],
+    "authorReadbackRetains": "Original extra-newline extraction assertion, metadata newline/NUL serialization diagnostic and pre-call quote parse error remain recorded in7d1809. None is promoted to an observer execution.",
+    "noRuntimeFailureOrTestResultInvented": true
+  },
+  "evidenceOperations": {
+    "stageSourceComparison": {
+      "providerScript": "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f3cca2fd58f548a8b69d40267f06e4de/script.py",
+      "returncode": 0
+    },
+    "generationSourceComparison": {
+      "providerScript": "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d628e77332bd4a718236dc1e3da677a5/script.py",
+      "returncode": 0
+    },
+    "acceptedVerifierComparisons": {
+      "providerScript": "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_12268965f2754b8ba3c03b86cd72a3d9/script.py",
+      "returncode": 0
+    },
+    "fullOrderedRowReconstruction": {
+      "providerScript": "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5f2c630f28d449788a09d050f05d1db9/script.py",
+      "returncode": 0
+    }
+  },
+  "finalConclusion": "The exact observer packet94c2 is source-clear for its narrow derivative and data contracts. Runtime admission remains held on the enumerated original prerequisites and the separate raw-capture correction."
+}

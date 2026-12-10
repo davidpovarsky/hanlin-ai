@@ -1,0 +1,286 @@
+--- Original/poststage/OBSERVE.py
++++ Source/poststage/OBSERVE.py
+@@ -3,17 +3,17 @@
+ from pathlib import Path
+ import argparse, base64, datetime, hashlib, json, os, re, stat, subprocess, sys, types
+ 
+-ROOT=Path("/Users/m1/builds/shortcuts-actions-lab-b4c9891-3be487f3")
+-SOURCE=ROOT/"source"
+-UPLOAD=Path("/Users/m1/sentinelx/uploads/shortcuts-sdk-b4c9891-3be487f3/stage01")
++ROOT=Path("/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3")
++SOURCE=ROOT/"sdk"
++UPLOAD=Path("/Users/m1/sentinelx/uploads/shortcuts-share-e959-1f1-3be487f3/stage01")
+ OWNER="/root/miniapps_share"
+-SOURCE_COMMIT="b4c9891f9f941096a31b653615ef2a66c69a4a8d"
+-SOURCE_CLOSURE_SHA256="3d4f82f98da43ef39a335d926655998732bd44d2e34502a123c7e8ab702874fb"
++SOURCE_COMMIT="1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8"
++SOURCE_CLOSURE_SHA256="340bd7f900c4c0d51e771b3d421c13463c02f46caed0cf299ed3ab2701052a54"
+ HELPER_ROOT=Path("/Users/m1/.local/share/mac-storage")
+ HELPERS=(
+  {"path":"/Users/m1/.local/bin/mac-storage","bytes":120,"sha256":"7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530"},
+  {"path":str(HELPER_ROOT/"mac_storage.py"),"bytes":33379,"sha256":"612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9"},
+- {"path":str(HELPER_ROOT/"storage_pressure_v4.py"),"bytes":12061,"sha256":"565313b2f060b9babb3b12528442630b5a887da15b1304d6a50d13617fb1ca1c"},
++ {"path":str(HELPER_ROOT/"storage_pressure_v4.py"),"bytes":12258,"sha256":"6444822d29833c700ef25d8cc73c9afc474d589a6b66851bee5d1f237f3218c3"},
+  {"path":str(HELPER_ROOT/"storage_retire_v4.py"),"bytes":13112,"sha256":"7119ab0db1026d2537d855b16d807d01a6b8705549080dd605ef530ec33eb15a"},
+ )
+ PYTHON=Path("/opt/homebrew/opt/python@3.12/libexec/bin/python3")
+@@ -28,27 +28,28 @@
+ 
+ BODY_SECONDS = 30
+ PS_SECONDS = 3
+-OUTPUT_LIMIT = 256 * 1024
+-HOSTNAME = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+-STAGE_SOURCE_SHA = "10e837f108657fc7132bff6844230e0e0aad14ecaeb595f16688049bd4362034"
+-UPLOAD_SOURCE_SHA = "d8a1aa48147a047bdc88ded29652598ca7cfe53a49978993ade4833669eee272"
+-AUTHORITY_SHA = "75af79d1e7c94b42691f591ed483663277b69b7f6624d4dbccdfbf92274a5d78"
+-AUTHORITY_BYTES = 1704
+-LEDGER_SHA = "fe7f95876dbeabe5346272e375e70a94ffe1bf58c3377422eeea3d8c89e84dc2"
+-LEDGER_REFERENCE = "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-native-stage01/ROOT-PEER-LEDGER.json#sha256=" + LEDGER_SHA
+-QUALIFICATION_SHA = "73e8c764eef97d101f2d5ad5a640293a2c35ee265bf9bf6d8b03ed7c24fcb775"
+-QUALIFICATION_ROOT_SHA = "df8831ece955e7716c2ce4de9964d91d61c329165efa6443625f1f41859d61bf"
+-QUALIFIER_KNOWN_CLOSURE_SHA = "cd5e10f1772efaf30584eefd46f28e66edadc88f4ccc1ca0f9ceae4d8fbd3889"
+-SOURCE_MANIFEST_ROW = {"path":"SOURCE-MANIFEST.json","bytes":15354,"sha256":"9846b205ea7c3cf981bd504622af1c09c29fbb47d406100b7e0f5fe48762f29a","mode":0o644}
+-CONTROL_MANIFEST_ROW = {"path":"CONTROLLER-MANIFEST.json","bytes":1779,"sha256":"bbfd3da5f2e9ffaee8a972215fef0f7b990f88ed9f3ec346896a68963f38c32d","mode":0o644}
+-QUALIFICATION_ROW = {"path":"admission/INSTALLED-QUALIFICATION.json","bytes":5538,"sha256":QUALIFICATION_SHA,"mode":0o644}
++OUTPUT_LIMIT = 1024 * 1024
++HOSTNAME = 'b9c3396a-d75c-4700-870e-9cb7387c97ae'
++STAGE_SOURCE_SHA = None
++UPLOAD_SOURCE_SHA = None
++AUTHORITY_SHA = None
++AUTHORITY_BYTES = None
++LEDGER_SHA = None
++LEDGER_REFERENCE = None
++QUALIFICATION_SHA = '6617fc666500920327283438ae1f2c4c59bf5f905abf58403ac41d118ceab46e'
++QUALIFICATION_ROOT_SHA = 'cf9e7c4f2cd5588ffb20726763079636b7faed2b96e82ed654bd7ca95e9b5371'
++QUALIFIER_KNOWN_CLOSURE_SHA = 'a81e48b7d48d4da7212c70228ff265014e3f2ce7733bed258f43ebd596768b0d'
++SOURCE_MANIFEST_ROW = {"path":"SOURCE-MANIFEST.json","bytes":599897,"sha256":"a1ba4a041fe800acf4c52333139c652ad04d70529eaf78837b737890b38946b8","mode":0o644}
++CONTROL_MANIFEST_ROW = {"path":"CONTROLLER-MANIFEST.json","bytes":2106,"sha256":"959eecc9abcf90a31942ccae188c3aee016d3b24929065d74cac6ad71253a85e","mode":0o644}
++QUALIFICATION_ROW = {"path":"admission/INSTALLED-QUALIFICATION.json","bytes":5523,"sha256":'6617fc666500920327283438ae1f2c4c59bf5f905abf58403ac41d118ceab46e',"mode":0o644}
+ AUTHORITY_ROW = {"path":"admission/STAGE-AUTHORITY.json","bytes":AUTHORITY_BYTES,"sha256":AUTHORITY_SHA,"mode":0o644}
+-CONFIG_SHA = "11825c9966caaea64d367eb6ef69842bb712c4fba0c633844e874263526c5de4"
+-PIN_SHA = "3a7e2d98645bb5b034f12653cce52134e4f5e039fa35f4ba16e674ea20a900e4"
+-ARCHIVE_ROWS = (
+- {"path":"SOURCE-PACKET.tar.gz","bytes":70413,"sha256":"ec5ec12ca86828d71610db13a4ba84467a10912865f44bda0c2c577ace425e35","mode":0o644},
+- {"path":"CONTROLLER-PACKET.tar.gz","bytes":15263,"sha256":"88662fff0db7f9acb5d228fe61c89ccc6d583bebbb9b29f3b8318e7d8b1b8e26","mode":0o644},
+-)
++CONFIG_SHA = '6194c327fa3778789c2159ba0a06cac88f4dba4e43c1e410853911f9cae2969c'
++PIN_SHA = 'df2c409a16c6ed7eb623203aaed55b170ff9bb7111e137681c874928b367975e'
++ARCHIVE_ROWS = tuple([
++ {"path":"SHARE-HOST-SOURCES.tar.gz","bytes":85267,"sha256":"f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff","mode":0o644},
++ {"path":"HANLIN-SELECTED-PROFILE.tar.gz","bytes":17536936,"sha256":"9b79d7e17d066fa132dbef83723d2e727c59b59fcd6c5ae19fed588958c0a8d5","mode":0o644},
++ {"path":"CONTROLLER-PACKET.tar.gz","bytes":None,"sha256":None,"mode":0o644},
++])
+ 
+ def _resume_regular(path,row,uid):
+  path=Path(path)
+@@ -169,7 +170,7 @@
+     return value, {"bytes": len(raw), "sha256": expected_sha, "origin": "Root-supplied exact upload stdout JSON"}
+ 
+ def bind_identities(materialization, uploaded, args):
+-    assert materialization["scope"] == "SDK_ORIGINAL44_SOURCE_AND_INERT_GENERATION_CONTROL_MATERIALIZATION_ONLY"
++    assert materialization["scope"] == "SDK_SELECTED_SHARE_SOURCE_AND_INERT_GENERATION_CONTROL_MATERIALIZATION_ONLY"
+     assert materialization["sourceCommit"] == SOURCE_COMMIT and materialization["owner"] == OWNER
+     assert materialization["agentID"] == "agent-9c293c1cf55e4140a146da3aff2a16c1"
+     assert materialization["conversationID"] == "conv-3be487f363704f81bcec61339386b15f"
+@@ -178,7 +179,7 @@
+     assert materialization["peerLedgerReference"] == LEDGER_REFERENCE
+     assert materialization["archiveSHA256"] == ARCHIVE_ROWS[0]["sha256"]
+     assert materialization["controllerConfigSHA256"] == CONFIG_SHA
+-    assert uploaded["scope"] == "SDK_FIXED_TWO_ARCHIVE_UPLOAD_ONLY"
++    assert uploaded["scope"] == "SDK_FIXED_THREE_ARCHIVE_UPLOAD_ONLY"
+     assert uploaded["rootStageAuthoritySHA256"] == AUTHORITY_SHA
+     assert uploaded["stageExecuted"] is False and uploaded["generatorExecuted"] is False and uploaded["tests"] == 0
+     expected = ((materialization, args.stage_pid, args.stage_pgid),
+@@ -226,19 +227,19 @@
+     control = json.loads(control_raw)
+     assert source["baseCommit"] == SOURCE_COMMIT and source["owner"] == OWNER
+     assert source["sourceClosureSHA256"] == SOURCE_CLOSURE_SHA256 and source["actualGeneration"] is False
+-    assert source["counts"] == {"files":44, "sourceBytes":268818, "immutableFiles":44}
+-    assert source["newOutputRootsOnly"] == ["Examples/ActionsLab/Generated", "Examples/ActionsLab/iTorahActionsLab.xcodeproj"]
+-    assert len(source["files"]) == 44 and all(x["mutableByOriginalGenerator"] is False for x in source["files"])
++    assert source["counts"] == {"files":1257, "sourceBytes":38073635, "immutableFiles":1257}
++    assert source["newOutputRootsOnly"] == ['sdk/Examples/ActionsLab/Generated/Host', 'sdk/Examples/ActionsLab/Generated/ComposeShare', 'sdk/Examples/ActionsLab/Generated/ComposeAction', 'sdk/Examples/ActionsLab/Generated/SpotlightPreview', 'sdk/Examples/ActionsLab/iTorahActionsLab.xcodeproj']
++    assert len(source["files"]) == 1257 and all(x["mutableByOriginalGenerator"] is False for x in source["files"])
+     assert control["sourceCommit"] == SOURCE_COMMIT and control["owner"] == OWNER and control["destination"] == str(ROOT)
+     assert control["sourceClosureSHA256"] == SOURCE_CLOSURE_SHA256
+     assert control["sourceManifestSHA256"] == SOURCE_MANIFEST_ROW["sha256"] and control["sourcePacketSHA256"] == ARCHIVE_ROWS[0]["sha256"]
+-    assert control["fileCount"] == len(control["files"]) == 6 and control["totalBytes"] == 46062
++    assert control["fileCount"] == len(control["files"]) == 7 and control["totalBytes"] == 650752
+     assert all(control[key] is False for key in ("nativeBuildAuthorized", "nativeTestAuthorized", "generationAuthorized", "checkAuthorized", "globalMaintenanceAuthorized"))
+-    rows = [{**row, "path":"source/" + row["path"]} for row in source["files"]] + control["files"]
+-    rows += [SOURCE_MANIFEST_ROW, CONTROL_MANIFEST_ROW, QUALIFICATION_ROW, AUTHORITY_ROW]
+-    assert len(rows) == 54 and len({x["path"] for x in rows}) == 54
+-    assert len({x["path"].casefold() for x in rows}) == 54
+-    assert sum(x["bytes"] for x in source["files"]) == 268818 and sum(x["bytes"] for x in control["files"]) == 46062
++    rows = [dict(row) for row in source["files"]] + control["files"]
++    rows += [CONTROL_MANIFEST_ROW, QUALIFICATION_ROW, AUTHORITY_ROW]
++    assert len(rows) == 1267 and len({x["path"] for x in rows}) == 1267
++    assert len({x["path"].casefold() for x in rows}) == 1267
++    assert sum(x["bytes"] for x in source["files"]) == 38073635 and sum(x["bytes"] for x in control["files"]) == 650752
+     for row in rows:
+         relative_path(row["path"])
+         assert type(row["bytes"]) is int and 0 <= row["bytes"] < 8 * 1024**2
+@@ -248,14 +249,14 @@
+ 
+ def inert_config(rows, source):
+     row = next(x for x in rows if x["path"] == "controller/RUN_CONFIG.json")
+-    assert row["bytes"] == 3244 and row["sha256"] == CONFIG_SHA and row["mode"] == 0o644
++    assert row["bytes"] == 3913 and row["sha256"] == CONFIG_SHA and row["mode"] == 0o644
+     cfg = json.loads(_raw_exact(ROOT / row["path"], row, 501))
+     assert cfg["sourceCommit"] == SOURCE_COMMIT and cfg["owner"] == OWNER and cfg["nativeDispatcher"] == "/root"
+     assert cfg["sourceManifestSHA256"] == SOURCE_MANIFEST_ROW["sha256"] and cfg["sourcePacketSHA256"] == ARCHIVE_ROWS[0]["sha256"]
+     assert cfg["sourceClosureSHA256"] == SOURCE_CLOSURE_SHA256
+     assert cfg["actualHost"] is None and cfg["currentNativeAllocationBytes"] == 0
+     assert all(cfg[key] is False for key in ("nativeBuildAuthorized", "nativeTestAuthorized", "runtimeAuthorized", "globalMaintenanceAuthorized", "handwrittenLeaseAuthorized"))
+-    assert cfg["phases"] == {"generate":{"authorized":False,"rootAdmissionSHA256":None,"peerLedgerReference":None,"minimumPeerReserveBytes":None,"currentPeerLedgerSHA256":None}}
++    assert cfg["phases"] == {"generate":{"authorized":False,"rootAdmissionSHA256":None,"peerLedgerReference":None,"minimumPeerReserveBytes":None,"currentPeerLedgerSHA256":None},"overlay":{"authorized":False,"rootAdmissionSHA256":None,"peerLedgerReference":None,"minimumPeerReserveBytes":None,"currentPeerLedgerSHA256":None}}
+     assert all(all(value is None for value in cfg[key].values()) for key in ("acceptedStage", "acceptedGeneration", "acceptedQualification", "acceptedManualContext"))
+     assert cfg["newGeneratedOutputRoots"] == source["newOutputRootsOnly"]
+     assert cfg["hostSwiftMode"] == "5.0" and cfg["packageSwiftMode"] == "v5" and cfg["historicalSwift6Acceptance"] is False
+@@ -263,19 +264,19 @@
+     for item in cfg["controllerFiles"]:
+         expected = next(x for x in rows if x["path"] == "controller/" + item["path"])
+         assert all(item[key] == expected[key] for key in ("bytes", "sha256", "mode"))
+-    assert sha(PIN) == PIN_SHA and len(PIN) == 299
++    assert sha(PIN) == PIN_SHA and len(PIN) == 291
+     pin = next(x for x in rows if x["path"] == ".storage-pin")
+     assert pin["sha256"] == PIN_SHA and _raw_exact(ROOT / ".storage-pin", pin, 501) == PIN
+-    absent = [ROOT / "execution-generate01", ROOT / "admission/MANUAL-CONTEXT.json"]
+-    absent += [SOURCE / name for name in cfg["newGeneratedOutputRoots"]]
++    absent = [ROOT / "execution-generate01", ROOT / "execution-overlay01", ROOT / "admission/MANUAL-CONTEXT.json"]
++    absent += [ROOT / name for name in cfg["newGeneratedOutputRoots"]]
+     assert all(not os.path.lexists(path) for path in absent), "generation/manual-context paths must remain absent"
+     return {"configSHA256": CONFIG_SHA, "ownPinSHA256": PIN_SHA, "allGrantsFalseAndAcceptedNull": True,
+             "absentPaths": [str(x) for x in absent], "currentHostProfileOnly": "5.0/v5"}
+ 
+ def archive_custody(uploaded):
+-    assert uploaded["status"] == "TWO_EXACT_SDK_ARCHIVES_UPLOADED_STAGE_NOT_STARTED"
++    assert uploaded["status"] == "THREE_EXACT_SHARE_ARCHIVES_UPLOADED_STAGE_NOT_STARTED"
+     written = uploaded["written"]
+-    assert len(written) == 2 and {x["path"] for x in written} == {str(UPLOAD / x["path"]) for x in ARCHIVE_ROWS}
++    assert len(written) == 3 and {x["path"] for x in written} == {str(UPLOAD / x["path"]) for x in ARCHIVE_ROWS}
+     out = []
+     fields = ("bytes", "sha256", "mode", "uid", "nlink", "device", "inode", "mtimeNS")
+     for row in ARCHIVE_ROWS:
+@@ -288,11 +289,11 @@
+         out.append(now)
+     _directory(UPLOAD, 501)
+     assert list(UPLOAD.iterdir()) == [], "original upload namespace must contain no retained archive or extra leaf"
+-    return {"archives": out, "bothOriginalUploadIdentitiesPreservedAfterRename": True, "uploadDirectoryEmpty": True}
++    return {"archives": out, "allThreeOriginalUploadIdentitiesPreservedAfterRename": True, "uploadDirectoryEmpty": True}
+ 
+ def namespace_inventory(rows, materialization_row):
+     expected = {row["path"] for row in rows} | {row["path"] for row in ARCHIVE_ROWS} | {"MATERIALIZATION.json"}
+-    assert len(expected) == 57
++    assert len(expected) == 1271
+     children = {"": set()}
+     for name in expected:
+         parts = relative_path(name).parts
+@@ -309,44 +310,45 @@
+     allocated = sum((ROOT / name).lstat().st_blocks * 512 for name in expected)
+     allocated += sum((ROOT / name).lstat().st_blocks * 512 for name in children)
+     allocated += UPLOAD.lstat().st_blocks * 512
+-    assert allocated <= 16 * 1024**2, "original stage own cap"
++    assert allocated <= 64 * 1024**2, "original stage own cap"
+     assert _resume_regular(ROOT / "MATERIALIZATION.json", materialization_row, 501) == materialization_row
+-    return {"fileCount": 57, "payloadCount": 54, "retainedArchiveCount": 2, "materializationCount": 1,
++    return {"fileCount": 1271, "payloadCount": 1267, "retainedArchiveCount": 3, "materializationCount": 1,
+             "directoryCount": len(directory_rows), "directories": directory_rows,
+-            "currentAllocatedStageScopeBytes": allocated, "ownStageCapBytes": 16 * 1024**2,
++            "currentAllocatedStageScopeBytes": allocated, "ownStageCapBytes": 64 * 1024**2,
+             "noAdditionalEntries": True}
+ 
+ def original_stage_outcome(materialization, uploaded, authority):
+     assert materialization["status"] == "SDK_SOURCE_STAGED_GENERATION_NOT_STARTED"
+     assert materialization["sourcePacketSHA256"] == ARCHIVE_ROWS[0]["sha256"] and materialization["sourceManifestSHA256"] == SOURCE_MANIFEST_ROW["sha256"]
+-    assert materialization["controlPacketSHA256"] == ARCHIVE_ROWS[1]["sha256"] and materialization["controlManifestSHA256"] == CONTROL_MANIFEST_ROW["sha256"]
++    assert materialization["controlPacketSHA256"] == ARCHIVE_ROWS[2]["sha256"] and materialization["controlManifestSHA256"] == CONTROL_MANIFEST_ROW["sha256"]
++    assert materialization["profilePacketSHA256"] == ARCHIVE_ROWS[1]["sha256"]
+     assert materialization["payloadInventoryBinding"] == {"sourceManifestSHA256":SOURCE_MANIFEST_ROW["sha256"],"controllerManifestSHA256":CONTROL_MANIFEST_ROW["sha256"]}
+     assert materialization["installedQualificationSHA256"] == QUALIFICATION_SHA and materialization["qualificationRootAcceptanceSHA256"] == QUALIFICATION_ROOT_SHA
+     assert materialization["currentPeerMinimumBytes"] == authority["minimumPeerReserveBytes"]
+     assert materialization["currentPeerLedgerSHA256"] == authority["currentPeerLedgerSHA256"] == LEDGER_SHA
+     assert materialization["hostname"] == authority["hostname"] == HOSTNAME
+-    assert materialization["stageCapBytes"] == 16 * 1024**2 and materialization["osMarginBytes"] == 4 * 1024**3
++    assert materialization["stageCapBytes"] == 64 * 1024**2 and materialization["osMarginBytes"] == 4 * 1024**3
+     assert type(materialization["peerReserveBytes"]) is int and materialization["peerReserveBytes"] >= authority["minimumPeerReserveBytes"]
+-    assert materialization["payloadRowsExactCount"] == materialization["verifiedWrittenFiles"] == 54
+-    assert all(materialization[key] is True for key in ("all44OriginalInputRowsExact", "allFiveControllerAndOnePinRowsExact", "frozenPhaseFlagsRemainFalse", "generatedOutputRootsRemainAbsent", "targetCreated", "archiveMovedIntoOwnedRoot", "sourceDirectoryMaterialized"))
++    assert materialization["payloadRowsExactCount"] == materialization["verifiedWrittenFiles"] == 1267
++    assert all(materialization[key] is True for key in ("all1257SelectedInputRowsExact", "allFiveControlsPinAndSourceManifestRowsExact", "frozenPhaseFlagsRemainFalse", "generatedOutputRootsRemainAbsent", "targetCreated", "archiveMovedIntoOwnedRoot", "profileArchiveMovedIntoOwnedRoot", "sourceDirectoryMaterialized"))
+     assert all(materialization[key] is False for key in ("install", "resolve", "compileExecuted", "deviceAction", "installAuthorized", "managerImported", "maintenanceExecuted", "leaseWritten"))
+     assert materialization["gitInvocations"] == materialization["testsExecuted"] == 0
+-    assert materialization["newGeneratedOutputRoots"] == ["Examples/ActionsLab/Generated", "Examples/ActionsLab/iTorahActionsLab.xcodeproj"]
+-    assert 0 <= materialization["observedPeakAllocatedBytes"] <= 16 * 1024**2
+-    assert 0 <= materialization["allocatedBytesBeforeReceipt"] <= 16 * 1024**2
+-    for receipt, first_name, second_name, post_name in ((materialization, "first", "second", "postflight"), (uploaded["preflight"], "first", "second", None)):
++    assert materialization["newGeneratedOutputRoots"] == ['sdk/Examples/ActionsLab/Generated/Host', 'sdk/Examples/ActionsLab/Generated/ComposeShare', 'sdk/Examples/ActionsLab/Generated/ComposeAction', 'sdk/Examples/ActionsLab/Generated/SpotlightPreview', 'sdk/Examples/ActionsLab/iTorahActionsLab.xcodeproj']
++    assert 0 <= materialization["observedPeakAllocatedBytes"] <= 64 * 1024**2
++    assert 0 <= materialization["allocatedBytesBeforeReceipt"] <= 64 * 1024**2
++    for receipt, first_name, second_name, post_name, own_cap in ((materialization, "first", "second", "postflight", 64 * 1024**2), (uploaded["preflight"], "first", "second", None, 32 * 1024**2)):
+         first, second = receipt[first_name], receipt[second_name]
+         assert first["pressure"] == second["pressure"] == 1
+         assert min(first["availableBytes"], second["availableBytes"]) >= 4 * 1024**3
+         assert first["swapouts"] == second["swapouts"]
+-        assert min(first["freeBytes"], second["freeBytes"]) >= materialization["peerReserveBytes"] + 4 * 1024**3 + 16 * 1024**2
++        assert min(first["freeBytes"], second["freeBytes"]) >= materialization["peerReserveBytes"] + 4 * 1024**3 + own_cap
+         post = receipt[post_name] if post_name is not None else uploaded["postflight"]
+         assert post["pressure"] == 1 and post["availableBytes"] >= 4 * 1024**3
+         assert post["swapouts"] == second["swapouts"]
+         assert post["freeBytes"] >= materialization["peerReserveBytes"] + 4 * 1024**3
+-    assert 0 <= uploaded["ownAllocatedBytes"] <= 16 * 1024**2
++    assert 0 <= uploaded["ownAllocatedBytes"] <= 32 * 1024**2
+     return {"originalSuccessStatus": True, "originalResourcePredicatesRecorded": True,
+-            "currentResourceProbeClaim": False, "verifiedWrittenFiles": 54,
++            "currentResourceProbeClaim": False, "verifiedWrittenFiles": 1267,
+             "generationStarted": False, "nativeAcceptance": False}
+ 
+ def main():
+@@ -422,10 +424,11 @@
+             authority_raw = _raw_exact(ROOT / AUTHORITY_ROW["path"], AUTHORITY_ROW, 501)
+             if materialization is not None:
+                 _, authority = root_authority(base64.b64encode(authority_raw).decode(), AUTHORITY_SHA,
+-                    "SDK_ORIGINAL44_STAGE_ONLY", materialization["peerReserveBytes"], LEDGER_REFERENCE)
++                    "SDK_SELECTED_SHARE_STAGE_ONLY", materialization["peerReserveBytes"], LEDGER_REFERENCE)
+                 assert authority["currentPeerLedgerSHA256"] == LEDGER_SHA
+                 assert authority["sourceManifestSHA256"] == SOURCE_MANIFEST_ROW["sha256"] and authority["sourcePacketSHA256"] == ARCHIVE_ROWS[0]["sha256"]
+-                assert authority["controllerPacketSHA256"] == ARCHIVE_ROWS[1]["sha256"] and authority["controllerConfigSHA256"] == CONFIG_SHA
++                assert authority["controllerPacketSHA256"] == ARCHIVE_ROWS[2]["sha256"] and authority["controllerConfigSHA256"] == CONFIG_SHA
++                assert authority["profilePacketSHA256"] == ARCHIVE_ROWS[1]["sha256"]
+                 assert authority["qualificationSHA256"] == QUALIFICATION_SHA and authority["qualificationRootAcceptanceSHA256"] == QUALIFICATION_ROOT_SHA
+                 qraw = _raw_exact(ROOT / QUALIFICATION_ROW["path"], QUALIFICATION_ROW, 501)
+                 qualification = step("qualificationRead", lambda: verify_qualification(qraw, QUALIFICATION_SHA, HOSTNAME, False))
+@@ -441,13 +444,13 @@
+             if first is not None:
+                 second = step("payloadRowsAfter", lambda: [_resume_regular(ROOT / row["path"], row, 501) for row in rows])
+                 record.pop("payloadRowsAfter", None)
+-                assert second == first, "54 source/controller/admission identities changed during observation"
+-                record["all54RowsStableBeforeAfter"] = True
++                assert second == first, "1267 source/controller/admission identities changed during observation"
++                record["all1267RowsStableBeforeAfter"] = True
+         required = ("inertConfig", "currentQualification", "archiveCustody", "originalStageOutcome", "namespaceInventory")
+-        record["stagePostconditionsQualified"] = (record.get("all54RowsStableBeforeAfter") is True
+-            and len(record.get("payloadRows", [])) == 54 and all(key in record for key in required) and not record["errors"])
++        record["stagePostconditionsQualified"] = (record.get("all1267RowsStableBeforeAfter") is True
++            and len(record.get("payloadRows", [])) == 1267 and all(key in record for key in required) and not record["errors"])
+         if record["knownScopeClosed"] and record["stagePostconditionsQualified"]:
+-            record["status"] = "SDK_STAGE_KNOWN_SCOPE_CLOSED_AND_54_INPUTS_VERIFIED"
++            record["status"] = "SDK_STAGE_KNOWN_SCOPE_CLOSED_AND_1267_INPUTS_VERIFIED"
+         elif record["knownScopeClosed"]:
+             record["status"] = "SDK_STAGE_KNOWN_SCOPE_CLOSED_INPUTS_NOT_ACCEPTED"
+     except Exception as exc:
+@@ -456,12 +459,12 @@
+         signal.alarm(0)
+         record["finishedAtUTC"] = utc()
+         record["elapsedSeconds"] = time.monotonic() - began
+-        record["scope"] = "Authenticated recorded upload/stage PID and PGID pairs plus exact SDK command scope. All 54 immutable payloads, two retained archives and materialization receipt only. No arbitrary descendants, generation, manager or native acceptance."
++        record["scope"] = "Authenticated recorded upload/stage PID and PGID pairs plus exact SDK command scope. All 1267 immutable payloads, three retained archives and materialization receipt only. No arbitrary descendants, generation, manager or native acceptance."
+         raw = (json.dumps(record, indent=2) + "\n").encode()
+         assert len(raw) <= OUTPUT_LIMIT, "bounded SDK observation output"
+         sys.stdout.buffer.write(raw)
+         sys.stdout.buffer.flush()
+-    return 0 if record["status"] == "SDK_STAGE_KNOWN_SCOPE_CLOSED_AND_54_INPUTS_VERIFIED" else 1
++    return 0 if record["status"] == "SDK_STAGE_KNOWN_SCOPE_CLOSED_AND_1267_INPUTS_VERIFIED" else 1
+ 
+ if __name__ == "__main__":
+     raise SystemExit(main())

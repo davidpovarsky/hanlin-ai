@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "status": "STATIC_COMPLETE_ROW_AND_ORDER_JOIN_NOT_PHYSICAL_OBSERVATION",
+  "sourceManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Metadata/SOURCE-MANIFEST.json",
+    "bytes": 599897,
+    "sha256": "a1ba4a041fe800acf4c52333139c652ad04d70529eaf78837b737890b38946b8",
+    "mode": 420
+  },
+  "controlManifestSuccessor": {
+    "bytes": 2106,
+    "sha256": "959eecc9abcf90a31942ccae188c3aee016d3b24929065d74cac6ad71253a85e",
+    "gitBlob": "b5a05c3fa0545481092b91cae2505bddc64ca6ad"
+  },
+  "selected": {
+    "count": 1257,
+    "bytes": 38073635,
+    "allImmutable": true,
+    "orderedRowsSHA256": "af3c1cb78b0b703cddc3984b0c9afac703e40c4641270b54bf217c2201179ad9"
+  },
+  "stage": {
+    "sourceRows": 1257,
+    "controlRowsIncludingSourceManifest": 7,
+    "additionalRows": 3,
+    "payloadRows": 1267,
+    "distinctCasefoldPaths": 1267,
+    "sourceManifestOccurrences": 1,
+    "orderedRowsTemplateSHA256": "6bc7f03d583ffbea89b0dda3b79e803c455f3891ac0c8ac220368aa0560069fc",
+    "namespaceLeavesIncludingThreeArchivesAndReceipt": 1271,
+    "directoryCount": 237
+  },
+  "generation": {
+    "sourceRows": 1257,
+    "nonConfigControlRowsExcludingSourceManifest": 5,
+    "laterFixedRows": 8,
+    "manualRow": 1,
+    "protectedSDKRows": 1271,
+    "externalEmptyLockRows": 1,
+    "fullProtectedRows": 1272,
+    "sourceManifestOccurrences": 1,
+    "orderedRowsTemplateSHA256": "d5e76446bc5ff26b513bb43cf7439e46ccb4f25b1058f6d96732438b2493c248",
+    "functionIdenticalToCurrentActivation": true
+  },
+  "pathBasis": {
+    "ROOT": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3",
+    "SOURCE": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3/sdk",
+    "allManifestAndGeneratedPaths": "ROOT-relative",
+    "privateLockBasis": "SHA256(str(SOURCE))[:24] original"
+  },
+  "outputRoots": [
+    "sdk/Examples/ActionsLab/Generated/Host",
+    "sdk/Examples/ActionsLab/Generated/ComposeShare",
+    "sdk/Examples/ActionsLab/Generated/ComposeAction",
+    "sdk/Examples/ActionsLab/Generated/SpotlightPreview",
+    "sdk/Examples/ActionsLab/iTorahActionsLab.xcodeproj"
+  ],
+  "protectedPreparedSubtree": "sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab",
+  "templateCopies": 14,
+  "phaseLeaves": 7,
+  "actualDirectoryInodesAndPIDs": null,
+  "fullRowsInRuntimeOutput": true,
+  "rowsCompacted": false,
+  "sourceFilesObjectAlone": {
+    "bytes": 598623,
+    "sha256": "0b13d8801964f895dd65bb2e1186478100dd5d125842431ad5ae7f792533e477",
+    "actualFullResult": false
+  },
+  "dataLimits": {
+    "stageMaterializationReceipt": 65536,
+    "uploadReceipt": 65536,
+    "generationResult": 1048576,
+    "generationResultPhaseLeaf": 1048576,
+    "otherSixPhaseLeaves": 65536,
+    "priorCASObservation": 1048576,
+    "otherSuppliedRoles": 65536,
+    "stageObserverOutput": 1048576,
+    "generationObserverOutput": 1048576
+  },
+  "retainedFullSchemaModels": {
+    "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/PROOF-FOOTPRINT.json",
+    "sha256": "aa6b23cdfb0a0cc4ac4a3272da46b7a7c52d96d544f9341bdfa2b76eef0703a0",
+    "stage": 751103,
+    "generation": 721514,
+    "additionalAllowanceEach": 131072,
+    "maximumEach": 1048576
+  },
+  "smallRolesNotBroadened": [
+    "Root authorities",
+    "generation terminal",
+    "generation stdout launch/envelope",
+    "phase physical intake",
+    "Root prior acceptance",
+    "qualification",
+    "manual context",
+    "stage materialization",
+    "upload stdout"
+  ],
+  "limitsAreNotRuntimeAdmission": true,
+  "noFuturePhysicalIdentityInvented": true,
+  "generationOutputSizeAndElapsedTimeNotQualified": true
+}
