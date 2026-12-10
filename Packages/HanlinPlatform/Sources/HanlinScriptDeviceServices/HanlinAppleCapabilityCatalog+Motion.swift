@@ -126,9 +126,14 @@ extension HanlinAppleCapabilityCatalog {
             }
             var request = properties.filter { operation.requestKeys.contains($0.key) }
             request["operation"] = ["type": "string", "const": operation.rawValue]
+            var requestSchema = object(request, required: ["operation"] + required)
+            if operation == .capture {
+                requestSchema["if"] = ["required": ["referenceFrame"]]
+                requestSchema["then"] = ["properties": ["sensor": ["const": HanlinMotionSensor.deviceMotion.rawValue]]]
+            }
             let accessesData = operation == .capture || operation == .queryPedometer
             var entry = descriptor(operationID: "motion." + operation.rawValue, family: "motion", framework: "CoreMotion",
-                english: title.0, hebrew: title.1, request: object(request, required: ["operation"] + required), response: response,
+                english: title.0, hebrew: title.1, request: requestSchema, response: response,
                 swiftSymbol: "HanlinAppleMotionService.execute(_: HanlinMotionRequest, progress: ProgressHandler?) async throws -> HanlinMotionResult",
                 sourceFile: "HanlinAppleMotionService.swift", sideEffect: accessesData ? "readSensitiveData" : "read",
                 usageDescriptions: accessesData ? ["NSMotionUsageDescription"] : [], requiresPermission: accessesData,
