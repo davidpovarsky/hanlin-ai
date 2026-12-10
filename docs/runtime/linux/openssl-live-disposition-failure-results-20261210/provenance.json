@@ -1,0 +1,1780 @@
+{
+  "allOriginalBytesRetained": true,
+  "allPrivateOriginalNumericTokenCount": 134,
+  "checks": {
+    "allSixSavedRecordIdentitiesVerified": true,
+    "archiveBodiesOrReferenceBodiesRead": 0,
+    "diagnosisIsAttributedNotRecomputedFromSignedTokens": true,
+    "originalExitStatusAndNoSignalsAgree": true,
+    "originalNumericFieldsPreservedWithoutJSOrFloatReserialization": true,
+    "outerAndCloseoutBindExactStreams": true,
+    "providerTerminalIndependentlyRead": false,
+    "rawReceiptAndStdoutAreDistinctSerializations": true,
+    "savedKnownClosureRowsEmptyTwice": true,
+    "sourceCommitCollectorAndPlanAgreeAcrossReceiptOuterAndDiagnosis": true,
+    "stdoutAllReceiptFieldsAndOriginalNumberTokensEqual": true,
+    "stdoutOnlyExtraField": "receiptIdentity",
+    "stdoutReceiptIdentityMatchesExactSavedBytes": true
+  },
+  "derivedMappingCount": 2,
+  "derivedMappings": [
+    {
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/recordedHopCount",
+      "rule": "length of the saved hop-summary array; asserted equal to1 and to the recorded request count",
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries",
+      "type": "number",
+      "value": "1"
+    },
+    {
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedClosureCount",
+      "rule": "length of saved known-leader/group observation array; both recorded row arrays asserted empty",
+      "source": "root-closeout",
+      "sourcePointer": "/knownLeaderAndGroupAbsentTwice",
+      "type": "number",
+      "value": "2"
+    }
+  ],
+  "destination": {
+    "bytes": 10740,
+    "path": "outcome.json",
+    "sha256": "8aad8352742ff35a078356f67d81ac68f310b0957ea24ef9fe5d0b71ef2b96f6"
+  },
+  "directMappingCount": 162,
+  "directMappings": [
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/schema",
+      "numericToken": {
+        "destinationEndByteExclusive": 4023,
+        "destinationStartByte": 4022,
+        "endByteExclusive": 6488,
+        "rawToken": "1",
+        "startByte": 6487
+      },
+      "source": "receipt",
+      "sourcePointer": "/schema",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/unit",
+      "source": "receipt",
+      "sourcePointer": "/unit",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/status",
+      "source": "receipt",
+      "sourcePointer": "/status",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/controllerCommit",
+      "source": "receipt",
+      "sourcePointer": "/controllerCommit",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/controllerSHA256",
+      "source": "receipt",
+      "sourcePointer": "/controllerSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/planSHA256",
+      "source": "receipt",
+      "sourcePointer": "/planSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/sourceVersion",
+      "source": "receipt",
+      "sourcePointer": "/sourceVersion",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/startedUTC",
+      "source": "receipt",
+      "sourcePointer": "/startedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/workFinishedUTC",
+      "source": "receipt",
+      "sourcePointer": "/workFinishedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/finishedUTC",
+      "source": "receipt",
+      "sourcePointer": "/finishedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/workElapsedSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 4339,
+        "destinationStartByte": 4322,
+        "endByteExclusive": 6912,
+        "rawToken": "0.435759105021134",
+        "startByte": 6895
+      },
+      "source": "receipt",
+      "sourcePointer": "/workElapsedSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/elapsedSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 3332,
+        "destinationStartByte": 3314,
+        "endByteExclusive": 299,
+        "rawToken": "0.4367559590609744",
+        "startByte": 281
+      },
+      "source": "receipt",
+      "sourcePointer": "/elapsedSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/requestCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 3816,
+        "destinationStartByte": 3815,
+        "endByteExclusive": 6228,
+        "rawToken": "1",
+        "startByte": 6227
+      },
+      "source": "receipt",
+      "sourcePointer": "/requestCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/maximumRequests",
+      "numericToken": {
+        "destinationEndByteExclusive": 3546,
+        "destinationStartByte": 3545,
+        "endByteExclusive": 3635,
+        "rawToken": "2",
+        "startByte": 3634
+      },
+      "source": "receipt",
+      "sourcePointer": "/maximumRequests",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/maximumRedirects",
+      "numericToken": {
+        "destinationEndByteExclusive": 3520,
+        "destinationStartByte": 3519,
+        "endByteExclusive": 3611,
+        "rawToken": "1",
+        "startByte": 3610
+      },
+      "source": "receipt",
+      "sourcePointer": "/maximumRedirects",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/redirectsFollowed",
+      "numericToken": {
+        "destinationEndByteExclusive": 3793,
+        "destinationStartByte": 3792,
+        "endByteExclusive": 3992,
+        "rawToken": "0",
+        "startByte": 3991
+      },
+      "source": "receipt",
+      "sourcePointer": "/redirectsFollowed",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/retries",
+      "numericToken": {
+        "destinationEndByteExclusive": 4006,
+        "destinationStartByte": 4005,
+        "endByteExclusive": 6473,
+        "rawToken": "0",
+        "startByte": 6472
+      },
+      "source": "receipt",
+      "sourcePointer": "/retries",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/requestCountSemantics",
+      "source": "receipt",
+      "sourcePointer": "/requestCountSemantics",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/archiveMembersExtracted",
+      "numericToken": {
+        "destinationEndByteExclusive": 3096,
+        "destinationStartByte": 3095,
+        "endByteExclusive": 71,
+        "rawToken": "0",
+        "startByte": 70
+      },
+      "source": "receipt",
+      "sourcePointer": "/archiveMembersExtracted",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/packageInstallations",
+      "numericToken": {
+        "destinationEndByteExclusive": 3647,
+        "destinationStartByte": 3646,
+        "endByteExclusive": 3780,
+        "rawToken": "0",
+        "startByte": 3779
+      },
+      "source": "receipt",
+      "sourcePointer": "/packageInstallations",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/nativeExecutions",
+      "numericToken": {
+        "destinationEndByteExclusive": 3573,
+        "destinationStartByte": 3572,
+        "endByteExclusive": 3660,
+        "rawToken": "0",
+        "startByte": 3659
+      },
+      "source": "receipt",
+      "sourcePointer": "/nativeExecutions",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/signatureVerified",
+      "source": "receipt",
+      "sourcePointer": "/signatureVerified",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/sourceGitRevision",
+      "source": "receipt",
+      "sourcePointer": "/sourceGitRevision",
+      "type": "null"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/archiveGitRevisionAsserted",
+      "source": "receipt",
+      "sourcePointer": "/archiveGitRevisionAsserted",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/sourceCustodyQualified",
+      "source": "receipt",
+      "sourcePointer": "/sourceCustodyQualified",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/productAcceptance",
+      "source": "receipt",
+      "sourcePointer": "/productAcceptance",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/distributionAllowed",
+      "source": "receipt",
+      "sourcePointer": "/distributionAllowed",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/outputCreatedByThisInvocation",
+      "source": "receipt",
+      "sourcePointer": "/outputCreatedByThisInvocation",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/failure/message",
+      "source": "receipt",
+      "sourcePointer": "/failure/message",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/receipt/failure/type",
+      "source": "receipt",
+      "sourcePointer": "/failure/type",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/alreadyAcceptedLocalInputRecounted",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/alreadyAcceptedLocalInputRecounted",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/aportsRevision",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/aportsRevision",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/archiveRootObserved",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/archiveRootObserved",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/auxiliaryABIVariableEvaluated",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/auxiliaryABIVariableEvaluated",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/buildInputCompletenessEstablished",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/buildInputCompletenessEstablished",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/conditionalRecipeScopeEvaluated",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/conditionalRecipeScopeEvaluated",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/exactRecipeSHA256",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/exactRecipeSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/expectedArchiveRoot",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/expectedArchiveRoot",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/installedPackagesInClosedLedger/0/architecture",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/architecture",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/installedPackagesInClosedLedger/0/declaredLicenseExpression",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/declaredLicenseExpression",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/installedPackagesInClosedLedger/0/name",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/name",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/installedPackagesInClosedLedger/0/version",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/0/version",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/installedPackagesInClosedLedger/1/architecture",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/1/architecture",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/installedPackagesInClosedLedger/1/declaredLicenseExpression",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/1/declaredLicenseExpression",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/installedPackagesInClosedLedger/1/name",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/1/name",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/installedPackagesInClosedLedger/1/version",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/installedPackagesInClosedLedger/1/version",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/officialRecipeResponseSHA256",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/officialRecipeResponseSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/otherDeclaredInputCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 6678,
+        "destinationStartByte": 6677,
+        "endByteExclusive": 5583,
+        "rawToken": "1",
+        "startByte": 5582
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/otherDeclaredInputCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/otherDeclaredInputsNotCollected/0/declaredSHA512",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/otherDeclaredInputsNotCollected/0/declaredSHA512",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/otherDeclaredInputsNotCollected/0/filename",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/otherDeclaredInputsNotCollected/0/filename",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/otherInputsNotCollectedMeansThisProfileOnly",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/otherInputsNotCollectedMeansThisProfileOnly",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/recipeGitBlobID",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/recipeGitBlobID",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/referenceDocuments",
+      "numericToken": {
+        "destinationEndByteExclusive": 7086,
+        "destinationStartByte": 7085,
+        "endByteExclusive": 5991,
+        "rawToken": "7",
+        "startByte": 5990
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/referenceDocuments",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/shellEvaluated",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/shellEvaluated",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/signatureVerificationPerformed",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/signatureVerificationPerformed",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/sourceGitRevisionAsserted",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/sourceGitRevisionAsserted",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/sourceVersion",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/sourceVersion",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/staticLocalInputCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 7263,
+        "destinationStartByte": 7262,
+        "endByteExclusive": 6168,
+        "rawToken": "1",
+        "startByte": 6167
+      },
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/staticLocalInputCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedReferenceAuthentication/vendorPatchesApplied",
+      "source": "receipt",
+      "sourcePointer": "/referenceAuthentication/vendorPatchesApplied",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedBaselineQualification/basis",
+      "source": "receipt",
+      "sourcePointer": "/liveLocationPolicyBaseline/basis",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedBaselineQualification/expiredSavedTargetWillNotBeRequested",
+      "source": "receipt",
+      "sourcePointer": "/liveLocationPolicyBaseline/expiredSavedTargetWillNotBeRequested",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedBaselineQualification/oldProposalIsNotNewAuthorization",
+      "source": "receipt",
+      "sourcePointer": "/liveLocationPolicyBaseline/oldProposalIsNotNewAuthorization",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedBaselineQualification/signatureVerified",
+      "source": "receipt",
+      "sourcePointer": "/liveLocationPolicyBaseline/signatureVerified",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedBaselineQualification/privateRecordIdentities/closeout/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 4685,
+        "destinationStartByte": 4681,
+        "endByteExclusive": 2813,
+        "rawToken": "2754",
+        "startByte": 2809
+      },
+      "source": "receipt",
+      "sourcePointer": "/liveLocationPolicyBaseline/privateRecordIdentities/closeout/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedBaselineQualification/privateRecordIdentities/closeout/sha256",
+      "source": "receipt",
+      "sourcePointer": "/liveLocationPolicyBaseline/privateRecordIdentities/closeout/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedBaselineQualification/privateRecordIdentities/proposal/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 4822,
+        "destinationStartByte": 4818,
+        "endByteExclusive": 2950,
+        "rawToken": "2787",
+        "startByte": 2946
+      },
+      "source": "receipt",
+      "sourcePointer": "/liveLocationPolicyBaseline/privateRecordIdentities/proposal/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedBaselineQualification/privateRecordIdentities/proposal/sha256",
+      "source": "receipt",
+      "sourcePointer": "/liveLocationPolicyBaseline/privateRecordIdentities/proposal/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedBaselineQualification/privateRecordIdentities/receipt/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 4958,
+        "destinationStartByte": 4954,
+        "endByteExclusive": 3086,
+        "rawToken": "5526",
+        "startByte": 3082
+      },
+      "source": "receipt",
+      "sourcePointer": "/liveLocationPolicyBaseline/privateRecordIdentities/receipt/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedBaselineQualification/privateRecordIdentities/receipt/sha256",
+      "source": "receipt",
+      "sourcePointer": "/liveLocationPolicyBaseline/privateRecordIdentities/receipt/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedBaselineQualification/privateRecordIdentities/trace/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 5092,
+        "destinationStartByte": 5088,
+        "endByteExclusive": 3220,
+        "rawToken": "1543",
+        "startByte": 3216
+      },
+      "source": "receipt",
+      "sourcePointer": "/liveLocationPolicyBaseline/privateRecordIdentities/trace/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedBaselineQualification/privateRecordIdentities/trace/sha256",
+      "source": "receipt",
+      "sourcePointer": "/liveLocationPolicyBaseline/privateRecordIdentities/trace/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedBaselineQualification/savedAssetPathBytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 5223,
+        "destinationStartByte": 5221,
+        "endByteExclusive": 3351,
+        "rawToken": "77",
+        "startByte": 3349
+      },
+      "source": "receipt",
+      "sourcePointer": "/liveLocationPolicyBaseline/savedAssetPathBytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedBaselineQualification/savedAssetPathSHA256",
+      "source": "receipt",
+      "sourcePointer": "/liveLocationPolicyBaseline/savedAssetPathSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedBaselineQualification/savedCompleteLocationSHA256",
+      "source": "receipt",
+      "sourcePointer": "/liveLocationPolicyBaseline/savedCompleteLocationSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/http/status",
+      "numericToken": {
+        "destinationEndByteExclusive": 10700,
+        "destinationStartByte": 10697,
+        "endByteExclusive": 1333,
+        "rawToken": "302",
+        "startByte": 1330
+      },
+      "source": "receipt",
+      "sourcePointer": "/http/status",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/http/redirectsFollowed",
+      "numericToken": {
+        "destinationEndByteExclusive": 10679,
+        "destinationStartByte": 10678,
+        "endByteExclusive": 1022,
+        "rawToken": "0",
+        "startByte": 1021
+      },
+      "source": "receipt",
+      "sourcePointer": "/http/redirectsFollowed",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/http/entityBytesOnlyNotHTTPFraming",
+      "source": "receipt",
+      "sourcePointer": "/http/entityBytesOnlyNotHTTPFraming",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/index",
+      "numericToken": {
+        "destinationEndByteExclusive": 9886,
+        "destinationStartByte": 9885,
+        "endByteExclusive": 1653,
+        "rawToken": "0",
+        "startByte": 1652
+      },
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/index",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/status",
+      "numericToken": {
+        "destinationEndByteExclusive": 10576,
+        "destinationStartByte": 10573,
+        "endByteExclusive": 2315,
+        "rawToken": "302",
+        "startByte": 2312
+      },
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/status",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/responseReceived",
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/responseReceived",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/requestStartedUTC",
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/requestStartedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/responseReceivedUTC",
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/responseReceivedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/finishedUTC",
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/finishedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/elapsedSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 9680,
+        "destinationStartByte": 9661,
+        "endByteExclusive": 1455,
+        "rawToken": "0.26415633293800056",
+        "startByte": 1436
+      },
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/elapsedSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/decision",
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/decision",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/failureType",
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/failureType",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/locationFieldCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 10197,
+        "destinationStartByte": 10196,
+        "endByteExclusive": 1948,
+        "rawToken": "1",
+        "startByte": 1947
+      },
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/locationFieldCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/locationBytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 9916,
+        "destinationStartByte": 9913,
+        "endByteExclusive": 1681,
+        "rawToken": "922",
+        "startByte": 1678
+      },
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/locationBytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/locationSHA256",
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/locationSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/locationEvidenceIdentity/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 9979,
+        "destinationStartByte": 9975,
+        "endByteExclusive": 1740,
+        "rawToken": "1254",
+        "startByte": 1736
+      },
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/locationEvidenceIdentity/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/locationEvidenceIdentity/logicalName",
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/locationEvidenceIdentity/logicalName",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/locationEvidenceIdentity/privateOnly",
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/locationEvidenceIdentity/privateOnly",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/locationEvidenceIdentity/sha256",
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/locationEvidenceIdentity/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/headersSHA256",
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/headersSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/transport/hops/0/requestURLSHA256",
+      "source": "receipt",
+      "sourcePointer": "/httpHopSummaries/0/requestURLSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/schema",
+      "numericToken": {
+        "destinationEndByteExclusive": 2817,
+        "destinationStartByte": 2816,
+        "endByteExclusive": 1834,
+        "rawToken": "1",
+        "startByte": 1833
+      },
+      "source": "outer",
+      "sourcePointer": "/schema",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/unit",
+      "source": "outer",
+      "sourcePointer": "/unit",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/expectedCommit",
+      "source": "outer",
+      "sourcePointer": "/expectedCommit",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/collectorSHA256",
+      "source": "outer",
+      "sourcePointer": "/collectorSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/planSHA256",
+      "source": "outer",
+      "sourcePointer": "/planSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/rootReviewSHA256",
+      "source": "outer",
+      "sourcePointer": "/rootReviewSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/sourceUnchangedAfter",
+      "source": "outer",
+      "sourcePointer": "/sourceUnchangedAfter",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/planUnchangedAfter",
+      "source": "outer",
+      "sourcePointer": "/planUnchangedAfter",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/startedUTC",
+      "source": "outer",
+      "sourcePointer": "/startedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/finishedUTC",
+      "source": "outer",
+      "sourcePointer": "/finishedUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/elapsedSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 2331,
+        "destinationStartByte": 2313,
+        "endByteExclusive": 955,
+        "rawToken": "0.6192940960172564",
+        "startByte": 937
+      },
+      "source": "outer",
+      "sourcePointer": "/elapsedSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/exitCode",
+      "numericToken": {
+        "destinationEndByteExclusive": 2350,
+        "destinationStartByte": 2349,
+        "endByteExclusive": 1350,
+        "rawToken": "1",
+        "startByte": 1349
+      },
+      "source": "outer",
+      "sourcePointer": "/exitCode",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/ownedLeaderExited",
+      "source": "outer",
+      "sourcePointer": "/ownedLeaderExited",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/retryCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 2708,
+        "destinationStartByte": 2707,
+        "endByteExclusive": 1729,
+        "rawToken": "0",
+        "startByte": 1728
+      },
+      "source": "outer",
+      "sourcePointer": "/retryCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/outerProcessDeadlineSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 2538,
+        "destinationStartByte": 2535,
+        "endByteExclusive": 1530,
+        "rawToken": "600",
+        "startByte": 1527
+      },
+      "source": "outer",
+      "sourcePointer": "/outerProcessDeadlineSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/terminationGraceSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 2940,
+        "destinationStartByte": 2938,
+        "endByteExclusive": 1951,
+        "rawToken": "10",
+        "startByte": 1949
+      },
+      "source": "outer",
+      "sourcePointer": "/terminationGraceSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/killGraceSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 2498,
+        "destinationStartByte": 2497,
+        "endByteExclusive": 1492,
+        "rawToken": "5",
+        "startByte": 1491
+      },
+      "source": "outer",
+      "sourcePointer": "/killGraceSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/actions",
+      "source": "outer",
+      "sourcePointer": "/actions",
+      "type": "empty-array"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/collector.stdout/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 2108,
+        "destinationStartByte": 2104,
+        "endByteExclusive": 648,
+        "rawToken": "6148",
+        "startByte": 644
+      },
+      "source": "outer",
+      "sourcePointer": "/collector.stdout/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/collector.stdout/sha256",
+      "source": "outer",
+      "sourcePointer": "/collector.stdout/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/collector.stderr/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 1971,
+        "destinationStartByte": 1970,
+        "endByteExclusive": 519,
+        "rawToken": "0",
+        "startByte": 518
+      },
+      "source": "outer",
+      "sourcePointer": "/collector.stderr/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/outer/collector.stderr/sha256",
+      "source": "outer",
+      "sourcePointer": "/collector.stderr/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/schema",
+      "numericToken": {
+        "destinationEndByteExclusive": 7565,
+        "destinationStartByte": 7564,
+        "endByteExclusive": 1057,
+        "rawToken": "1",
+        "startByte": 1056
+      },
+      "source": "root-closeout",
+      "sourcePointer": "/schema",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/status",
+      "source": "root-closeout",
+      "sourcePointer": "/status",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/exitCode",
+      "numericToken": {
+        "destinationEndByteExclusive": 7341,
+        "destinationStartByte": 7340,
+        "endByteExclusive": 43,
+        "rawToken": "1",
+        "startByte": 42
+      },
+      "source": "root-closeout",
+      "sourcePointer": "/exitCode",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/signalsDelivered",
+      "numericToken": {
+        "destinationEndByteExclusive": 7812,
+        "destinationStartByte": 7811,
+        "endByteExclusive": 1300,
+        "rawToken": "0",
+        "startByte": 1299
+      },
+      "source": "root-closeout",
+      "sourcePointer": "/signalsDelivered",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/sourceUnchangedAfter",
+      "source": "root-closeout",
+      "sourcePointer": "/sourceUnchangedAfter",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/planUnchangedAfter",
+      "source": "root-closeout",
+      "sourcePointer": "/planUnchangedAfter",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/providerDurationSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 7450,
+        "destinationStartByte": 7446,
+        "endByteExclusive": 920,
+        "rawToken": "0.86",
+        "startByte": 916
+      },
+      "source": "root-closeout",
+      "sourcePointer": "/providerDurationSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/providerTerminalSHA256",
+      "source": "root-closeout",
+      "sourcePointer": "/providerTerminalSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/operationReceiptStatus",
+      "source": "root-closeout",
+      "sourcePointer": "/operationReceiptStatus",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/sourceCustodyQualified",
+      "source": "root-closeout",
+      "sourcePointer": "/sourceCustodyQualified",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/rootCloseout/scope",
+      "source": "root-closeout",
+      "sourcePointer": "/scope",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedClosureObservations/0/atUTC",
+      "source": "root-closeout",
+      "sourcePointer": "/knownLeaderAndGroupAbsentTwice/0/atUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedClosureObservations/0/recordedRows",
+      "source": "root-closeout",
+      "sourcePointer": "/knownLeaderAndGroupAbsentTwice/0/knownPIDOrGroupRows",
+      "type": "empty-array"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedClosureObservations/1/atUTC",
+      "source": "root-closeout",
+      "sourcePointer": "/knownLeaderAndGroupAbsentTwice/1/atUTC",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/recordedClosureObservations/1/recordedRows",
+      "source": "root-closeout",
+      "sourcePointer": "/knownLeaderAndGroupAbsentTwice/1/knownPIDOrGroupRows",
+      "type": "empty-array"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/interval/failingInterval",
+      "source": "diagnosis",
+      "sourcePointer": "/exactIntervalFinding/failingInterval",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/interval/observedSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 1144,
+        "destinationStartByte": 1140,
+        "endByteExclusive": 2381,
+        "rawToken": "3612",
+        "startByte": 2377
+      },
+      "source": "diagnosis",
+      "sourcePointer": "/exactIntervalFinding/observedSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/interval/maximumSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 1113,
+        "destinationStartByte": 1109,
+        "endByteExclusive": 2409,
+        "rawToken": "3604",
+        "startByte": 2405
+      },
+      "source": "diagnosis",
+      "sourcePointer": "/exactIntervalFinding/maximumSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/interval/excessSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 922,
+        "destinationStartByte": 921,
+        "endByteExclusive": 2433,
+        "rawToken": "8",
+        "startByte": 2432
+      },
+      "source": "diagnosis",
+      "sourcePointer": "/exactIntervalFinding/excessSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/interval/jwtIntervalSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 1050,
+        "destinationStartByte": 1046,
+        "endByteExclusive": 2465,
+        "rawToken": "1800",
+        "startByte": 2461
+      },
+      "source": "diagnosis",
+      "sourcePointer": "/exactIntervalFinding/jwtIntervalSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/interval/jwtMaximumSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 1083,
+        "destinationStartByte": 1079,
+        "endByteExclusive": 2496,
+        "rawToken": "1800",
+        "startByte": 2492
+      },
+      "source": "diagnosis",
+      "sourcePointer": "/exactIntervalFinding/jwtMaximumSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/interval/jwtIntervalPasses",
+      "source": "diagnosis",
+      "sourcePointer": "/exactIntervalFinding/jwtIntervalPasses",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/interval/declaredOrderingPasses",
+      "source": "diagnosis",
+      "sourcePointer": "/exactIntervalFinding/declaredOrderingPasses",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/interval/ordering",
+      "source": "diagnosis",
+      "sourcePointer": "/exactIntervalFinding/ordering",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/interval/claimsCryptographicallyAuthenticated",
+      "source": "diagnosis",
+      "sourcePointer": "/exactIntervalFinding/claimsCryptographicallyAuthenticated",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/clock/actualLiveClockGuardReached",
+      "source": "diagnosis",
+      "sourcePointer": "/clockScope/actualLiveClockGuardReached",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/clock/reason",
+      "source": "diagnosis",
+      "sourcePointer": "/clockScope/reason",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/clock/actualInstantaneousNowAndMonotonicRemainingRecorded",
+      "source": "diagnosis",
+      "sourcePointer": "/clockScope/actualInstantaneousNowAndMonotonicRemainingRecorded",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/clock/sourceGuard",
+      "source": "diagnosis",
+      "sourcePointer": "/clockScope/sourceGuard",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/clock/clockSkewAllowanceAdded",
+      "source": "diagnosis",
+      "sourcePointer": "/clockScope/clockSkewAllowanceAdded",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/source/function",
+      "source": "diagnosis",
+      "sourcePointer": "/sourceCondition/function",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/source/sourceSHA256",
+      "source": "diagnosis",
+      "sourcePointer": "/sourceCondition/sourceSHA256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/source/condition",
+      "source": "diagnosis",
+      "sourcePointer": "/sourceCondition/condition",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/source/oldSavedBasisEquality",
+      "source": "diagnosis",
+      "sourcePointer": "/sourceCondition/oldSavedBasisEquality",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/source/oldSavedBasisSeconds",
+      "numericToken": {
+        "destinationEndByteExclusive": 1795,
+        "destinationStartByte": 1791,
+        "endByteExclusive": 6562,
+        "rawToken": "3604",
+        "startByte": 6558
+      },
+      "source": "diagnosis",
+      "sourcePointer": "/sourceCondition/oldSavedBasisSeconds",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/recordedLocation/bytes",
+      "numericToken": {
+        "destinationEndByteExclusive": 1251,
+        "destinationStartByte": 1248,
+        "endByteExclusive": 2057,
+        "rawToken": "922",
+        "startByte": 2054
+      },
+      "source": "diagnosis",
+      "sourcePointer": "/locationEvidence/bytes",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/recordedLocation/sha256",
+      "source": "diagnosis",
+      "sourcePointer": "/locationEvidence/sha256",
+      "type": "string"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/recordedLocation/fieldCount",
+      "numericToken": {
+        "destinationEndByteExclusive": 1334,
+        "destinationStartByte": 1333,
+        "endByteExclusive": 2160,
+        "rawToken": "1",
+        "startByte": 2159
+      },
+      "source": "diagnosis",
+      "sourcePointer": "/locationEvidence/fieldCount",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/recordedLocation/rawValueRetainedOnlyPrivately",
+      "source": "diagnosis",
+      "sourcePointer": "/locationEvidence/rawValueRetainedOnlyPrivately",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/failureDiagnosis/recordedLocation/completeValueAgreesAcrossBothBoundTraceFiles",
+      "source": "diagnosis",
+      "sourcePointer": "/locationEvidence/completeValueAgreesAcrossBothBoundTraceFiles",
+      "type": "boolean"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/custody/acceptedCustody",
+      "numericToken": {
+        "destinationEndByteExclusive": 43,
+        "destinationStartByte": 40,
+        "endByteExclusive": 26,
+        "rawToken": "238",
+        "startByte": 23
+      },
+      "source": "root-closeout",
+      "sourcePointer": "/acceptedCustody",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/custody/totalCustody",
+      "numericToken": {
+        "destinationEndByteExclusive": 172,
+        "destinationStartByte": 169,
+        "endByteExclusive": 1934,
+        "rawToken": "266",
+        "startByte": 1931
+      },
+      "source": "root-closeout",
+      "sourcePointer": "/totalCustody",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/custody/remainingCustody",
+      "numericToken": {
+        "destinationEndByteExclusive": 110,
+        "destinationStartByte": 108,
+        "endByteExclusive": 1042,
+        "rawToken": "28",
+        "startByte": 1040
+      },
+      "source": "root-closeout",
+      "sourcePointer": "/remainingCustody",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/custody/newCustodyRowsAcceptedByRoot",
+      "numericToken": {
+        "destinationEndByteExclusive": 82,
+        "destinationStartByte": 81,
+        "endByteExclusive": 345,
+        "rawToken": "0",
+        "startByte": 344
+      },
+      "source": "root-closeout",
+      "sourcePointer": "/newCustodyRowsAcceptedByRoot",
+      "type": "number"
+    },
+    {
+      "comparison": "exact typed value",
+      "destinationFile": "outcome.json",
+      "destinationPointer": "/custody/sourceCustodyQualified",
+      "source": "root-closeout",
+      "sourcePointer": "/sourceCustodyQualified",
+      "type": "boolean"
+    }
+  ],
+  "futureSourceBoundary": "The later SAS3612 source successor is not an actual in this cohort; it does not alter the prior3604 refusal.",
+  "numericTokenConvention": "Original UTF8 byte offsets, zero-based start inclusive/end exclusive. Original numeric lexemes are emitted unchanged. Destination offsets use the same convention.",
+  "originalSafeProjectionLineage": {
+    "method": "Reuse exact Num/token-span/typed-equality/original-token serializer helpers. Only the fixed input set and explicit safe field projection are new.",
+    "reader": {
+      "bytes": 24288,
+      "sha256": "569622b87b7cb94c58ddace4c4479490c469fcfebb6af3a7c8809befbd68a53d"
+    },
+    "unchangedContiguousHelperRegion": {
+      "bytes": 3347,
+      "sha256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1"
+    },
+    "unchangedHelperCount": 13
+  },
+  "privateOmissions": [
+    "Raw signed Location, query, JWT and signature values",
+    "Raw response headers",
+    "Absolute operational paths",
+    "PIDs and process-group identifiers",
+    "argv and environment",
+    "provider/job identifiers and original streams",
+    "local resource observations and interpreter build strings",
+    "absolute token-time claims from the prior diagnosis"
+  ],
+  "providerTerminalQualification": "Only the exact identity and duration recorded in root-closeout are projected. Terminal contents were not independently opened, and no live job query occurred.",
+  "publicExactNumericTokenCount": 52,
+  "schema": 1,
+  "sourceRecords": [
+    {
+      "bytes": 6972,
+      "kind": "original actual saved JSON text",
+      "label": "receipt",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "db12e52813c6cbf4b9b59e6c14f4ea4ca58b554377691776346ec9cd7fe18002"
+    },
+    {
+      "bytes": 1937,
+      "kind": "original actual saved JSON text",
+      "label": "root-closeout",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "6eacc4bb6173c8c103d5c5bda8b4acee640b65f550e0f816bff8dcbf32f8b3ba"
+    },
+    {
+      "bytes": 9423,
+      "kind": "closed saved diagnosis JSON",
+      "label": "diagnosis",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "51656bc437a544b67adba48bab4d55e1ae5d7d7abd230a61eedbfe4913197b4d"
+    },
+    {
+      "bytes": 2014,
+      "kind": "original actual saved JSON text",
+      "label": "outer",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "e8e7775609ed0571bb8511f58dc65607d21e57a4b52aa88cb652914373cc9feb"
+    },
+    {
+      "bytes": 6148,
+      "kind": "original actual saved JSON text",
+      "label": "stdout",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "ecc0891da74f2f32284d63ad94b162dd2a469a8cd349bfd73ef9da52ca75d740"
+    },
+    {
+      "bytes": 0,
+      "kind": "empty stderr text",
+      "label": "stderr",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "state": "EXACT_SAVED_RECORD_PROJECTION_CORRESPONDENCE"
+}

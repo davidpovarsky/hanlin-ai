@@ -1,0 +1,266 @@
+{
+  "actionBoundary": {
+    "GitCommands": 0,
+    "actualDispatches": 0,
+    "archiveBodyReadsHashesOrParses": 0,
+    "authenticatorCalls": 0,
+    "authorMetadataStops": 0,
+    "networkRequests": 0,
+    "originalSourcesAndResultsMutated": false,
+    "providerLocatorResolution": "One bounded listing of the exact already-closed authorization evidence directory located the saved provider JSON by the root-bound hash. No other directory or live job query was used.",
+    "resourceProcessDeviceOrFutureOutputProbes": 0,
+    "rootSoleCanonicalIntakeAndActualAuthority": true,
+    "savedJSONAndTextReadsOnly": true,
+    "targetImports": 0,
+    "testsOrTargetValidators": 0
+  },
+  "checks": {
+    "allSevenSavedRecordIdentitiesVerified": true,
+    "archiveBodiesOrReferenceBodiesRead": 0,
+    "diagnosisIsAttributedNotRecomputedFromSignedTokens": true,
+    "originalExitStatusAndNoSignalsAgree": true,
+    "originalNumericFieldsPreservedWithoutJSOrFloatReserialization": true,
+    "outerAndCloseoutBindExactStreams": true,
+    "providerDurationAndExitCodeMatchRootCloseout": true,
+    "providerEmbeddedAndSavedOuterRawSerializationsRemainDistinct": true,
+    "providerEmbeddedOuterAllFieldsAndNumericSpellingsEqual": true,
+    "providerTerminalExactBytesRetainedAndHashBoundByRootCloseout": true,
+    "rawReceiptAndStdoutAreDistinctSerializations": true,
+    "savedKnownClosureRowsEmptyTwice": true,
+    "sourceCommitCollectorAndPlanAgreeAcrossReceiptOuterAndDiagnosis": true,
+    "stdoutAllReceiptFieldsAndOriginalNumberTokensEqual": true,
+    "stdoutOnlyExtraField": "receiptIdentity",
+    "stdoutReceiptIdentityMatchesExactSavedBytes": true
+  },
+  "custodyAndHistory": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "SAS3612FailedActualIncluded": true,
+    "acceptedSetReconstructed": false,
+    "automaticRetryAuthorized": false,
+    "basis": "Direct original root-closeout fields mapped into outcome.json.",
+    "canonicalFilesWritten": false,
+    "earlier3604ActualRemainsSeparate": true,
+    "legalProductNativeDistributionOrMergePromotion": false,
+    "newPolicyOrMaximumProposed": false,
+    "newRowsAccepted": 0,
+    "oldFAILEDAndNOT_RUNSourceRecordsUnchanged": true,
+    "recordedAccepted": 238,
+    "recordedRemaining": 28,
+    "recordedTotal": 266,
+    "rootIntakeStillPendingForThisSafeCohort": true
+  },
+  "disposition": "NO_BLOCKING_SAVED_RECORD_OR_PROJECTION_INCONSISTENCY",
+  "exactElapsedLexemes": [
+    {
+      "lexeme": "0.81",
+      "pointer": "/job/duration_s",
+      "scope": "Original provider duration",
+      "source": "provider-terminal"
+    },
+    {
+      "lexeme": "0.81",
+      "pointer": "/providerDurationSeconds",
+      "scope": "Root-attributed provider duration, exactly equal to provider",
+      "source": "root-closeout"
+    },
+    {
+      "lexeme": "0.6235191479790956",
+      "pointer": "/elapsedSeconds",
+      "scope": "Original outer elapsed time",
+      "source": "outer"
+    },
+    {
+      "lexeme": "0.41687669698148966",
+      "pointer": "/elapsedSeconds",
+      "scope": "Original collector elapsed time",
+      "source": "receipt"
+    },
+    {
+      "lexeme": "0.415836316999048",
+      "pointer": "/workElapsedSeconds",
+      "scope": "Original collector work elapsed time",
+      "source": "receipt"
+    },
+    {
+      "lexeme": "0.23901751905214041",
+      "pointer": "/httpHopSummaries/0/elapsedSeconds",
+      "scope": "Original first-hop elapsed time",
+      "source": "receipt"
+    }
+  ],
+  "exactSavedRecords": [
+    {
+      "bytes": 6969,
+      "kind": "original actual saved JSON text",
+      "label": "receipt",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "88c1873c3b4d7e767cb60ec19767a26714caf1609dee7f89c225510dd5296453"
+    },
+    {
+      "bytes": 1998,
+      "kind": "original actual saved JSON text",
+      "label": "outer",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "98d656d09df4067097691c48bd1232850ed58faf9988effaf4fca4bbfea538f7"
+    },
+    {
+      "bytes": 6145,
+      "kind": "original actual saved JSON text",
+      "label": "stdout",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "3f21d9cb30987681ae831e8a53be69c3dded4fdb5ba7687e710e9c32ce0e73d2"
+    },
+    {
+      "bytes": 0,
+      "kind": "empty stderr text",
+      "label": "stderr",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1928,
+      "kind": "original actual saved JSON text",
+      "label": "root-closeout",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "2b6b5cfff6165b3a5a13875f85fbfadb7478ced508874d44038117ddb41596e7"
+    },
+    {
+      "bytes": 2468,
+      "kind": "original actual saved JSON text",
+      "label": "provider-terminal",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "9025307d1f08bbab9a8692ac459cdb16c0165d27efa1190cbeeaeb1c5b69d587"
+    },
+    {
+      "bytes": 7967,
+      "kind": "closed saved diagnosis JSON",
+      "label": "diagnosis",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "3491b2334732e27c3ca0ac5b438d9482e3b28e1b37877f164edc43ce2a86df27"
+    }
+  ],
+  "findings": [],
+  "losslessCorrespondence": {
+    "allOriginalScalarTypesAndMappedNumberSpellingsChecked": true,
+    "derivedCounts": "One saved hop and two saved closure observations; these fixed array-length derivations are explicit.",
+    "derivedMappings": 2,
+    "directTypedMappings": 198,
+    "originalReceiptStdoutRelationship": "All receipt fields and numeric spellings agree with stdout; stdout adds only receiptIdentity. Their raw bytes are distinct and retained separately.",
+    "outcome": {
+      "bytes": 13522,
+      "path": "outcome.json",
+      "sha256": "7c7a755bb1e316d15955408ed2d14171ce0ecfe174e7c990f6bd8992981e3fe4"
+    },
+    "privateOriginalJSONNumericTokens": 141,
+    "privateProof": {
+      "bytes": 23787,
+      "path": "private/03-projection-validation.private.json",
+      "sha256": "5a1308e6069976b0160f0558866529971add8a753c3f1cbb8083e96593e2a16a"
+    },
+    "provenance": {
+      "bytes": 75318,
+      "path": "provenance.json",
+      "sha256": "7698623340bfb1523f3783d5483eb493091f949246e41e7fd2920c3e47098f9c"
+    },
+    "providerEmbeddedOuterNumericTokensMatched": 11,
+    "providerTerminal": "Exact source hash and typed joins are qualified from the saved terminal. Embedded JSON is parsed only for correspondence with saved outer; no live provider query or target operation occurred.",
+    "publicMappedOriginalNumericTokens": 65,
+    "spanConvention": "UTF8 byte offsets, zero-based start inclusive/end exclusive, recorded for sources and public mapped numeric tokens."
+  },
+  "originalProjectionMethod": {
+    "additionalUnchangedMappingHelpers": [
+      "copy_tree",
+      "pick",
+      "resolve"
+    ],
+    "helperRegion": {
+      "bytes": 3347,
+      "sha256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1"
+    },
+    "immediateProjector": {
+      "bytes": 23856,
+      "sha256": "54a562b8ae3d17d47cad363a5bf61a7e77081cb4e99fc2641befa1eb83f92f8e"
+    },
+    "method": "Exact Num/token-span/typed-equality/original-token serializer and mapping helper reuse; fixed input identities, current diagnosis schema, provider correspondence and report bindings are adapted.",
+    "originalReader": {
+      "bytes": 24288,
+      "sha256": "569622b87b7cb94c58ddace4c4479490c469fcfebb6af3a7c8809befbd68a53d"
+    },
+    "targetOrOldProjectionOperationReplayed": false,
+    "unchangedDefinitions": 13,
+    "unchangedFinalizerHelpers": [
+      "ident",
+      "save",
+      "serial"
+    ]
+  },
+  "outcomeSummary": {
+    "archiveAndAcceptance": "No archive acquisition, checksum or inspection success is established. Saved sourceCustodyQualified, productAcceptance, distributionAllowed and signatureVerified remain false; extractions, installations and native executions are zero.",
+    "clockScope": "The source refused in release_time_claims before require_live_location_window. The live clock/remaining-budget check was NOT_REACHED. Saved response-timestamp arithmetic is not an executed clock pass.",
+    "closure": "The outer records its owned leader exited, an empty action list and zero retries. Root recorded zero signals and two empty known-leader/group observations. No new process observation, host-wide absence or unknown-descendant claim is made.",
+    "existingLocalInput": "The recorded reference result states that the already-accepted local input was not recounted. No recipe/reference body was reread.",
+    "failure": "Refusal: declared time interval bounds refused.",
+    "intervalFinding": "The closed diagnosis identifies a3621-second returned SAS key interval against the active3612 ceiling, exceeding it by9. The JWT interval1800 and declared ordering passed their earlier predicates. Historical baseline3604 remains a separate exact value.",
+    "policyBoundary": "The3612 successor is the source of this failed actual. Earlier3604 refusal and all source-only history remain unchanged. No replacement maximum, source change, automatic retune, request or retry is proposed.",
+    "privateSignedEvidence": "The complete922-byte Location and both bound trace identities are represented by bytes/hash only. Raw URL, query, signature, JWT and header values remain private in their original evidence.",
+    "providerJoin": "The exact provider terminal hash matches root closeout. Provider exit and duration agree; its embedded outer output matches every typed field and original numeric spelling of the separately saved outer. Both raw serializations stay distinct and private.",
+    "savedArithmeticScope": "The attributed decimal strings0.997978 after nbf,1799.002022 until earliest expiry and1679.002022 after a conservative120-second reserve remain saved-diagnosis arithmetic only. Absolute signed timestamp claims are omitted from this cohort.",
+    "sourceAndPlan": "The outer and root closeout record unchanged source and plan after the operation. These endpoint facts do not assert an exclusive lease or intermediate immutability.",
+    "stderr": "Saved stderr is exactly zero bytes, a text-stream fact only.",
+    "transport": "The actual receipt records one GET, one302 response, zero follows and zero retries. Maximum-two-request policy is a ceiling, not an actual two-request claim."
+  },
+  "publicPrivacyBoundary": {
+    "artifactCohortCommit": null,
+    "excluded": [
+      "Raw signed Location, query, JWT and signature values",
+      "Raw response headers",
+      "Absolute operational paths",
+      "PIDs and process-group identifiers",
+      "argv and environment",
+      "provider/job identifiers and original streams",
+      "local resource observations and interpreter build strings",
+      "absolute token-time claims from the closed diagnosis"
+    ],
+    "included": "Explicit safe scalar facts, source identities, exact selected numeric tokens and typed source correspondence.",
+    "rawActualOrDiagnosisSerializationPublished": false,
+    "rawArchiveBodyOrNoticePayloadIncluded": false,
+    "retainedInputPaths": "Operational paths occur only in private input/custody maps."
+  },
+  "reviewRole": "Qualification of already-closed actual records and authorship of their explicit safe projection. The prior time-bound diagnosis is attributed and reused without repeating signed-claim decoding or source analysis.",
+  "savedRecordTotals": {
+    "JSONDocuments": 6,
+    "byteIdenticalPrivateRetention": true,
+    "bytes": 27475,
+    "files": 7,
+    "originalRawJSONReserialized": false,
+    "providerEmbeddedJSONStringsComparedToOuter": 1,
+    "signedTraceBodiesReopenedForThisProjection": false,
+    "sourceOfCopies": "Exact closed receipt, outer, stdout, stderr, provider terminal, root closeout and prior diagnosis, each checked against its fixed saved identity.",
+    "zeroByteStderrTexts": 1
+  },
+  "schema": 1,
+  "state": "CLOSED_SAVED_RESULT_AND_SAFE_PROJECTION_REVIEW_PENDING_ROOT_INTAKE",
+  "subject": {
+    "closedSourcePeer": {
+      "bytes": 17297,
+      "sha256": "8f8824c738bda8165f18cd33d65919f17b5c25e59046bb031893a9b2545d60f1"
+    },
+    "cohortCommit": null,
+    "collector": {
+      "bytes": 62138,
+      "sha256": "555c1c0e7828ef2bb64a008597e3f606d6e06310cde9042dca4528be169fa755"
+    },
+    "exitCodeSource": "Root closeout, outer and provider carry exact JSON token1.",
+    "operation": "Original OpenSSL live-SAS3612 GCP attempt",
+    "plan": {
+      "bytes": 32553,
+      "sha256": "c8cfbb1c40815ad1983a25ad83758e028f33cd14dc6a6062b02db40f4bbed581"
+    },
+    "recordedOutcome": "FAILED",
+    "sourceCommit": "95546899297d149b0b6f82dd5aac3c01fec8888d",
+    "sourceReviewReusedWithoutTargetAuditOrExecution": true
+  },
+  "timingQualification": "Exact original lexemes are retained. These are different recorded scopes, not rounded substitutions or a reconstructed runtime timeline."
+}
