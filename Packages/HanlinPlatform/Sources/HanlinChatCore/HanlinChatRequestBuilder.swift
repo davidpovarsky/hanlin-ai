@@ -128,7 +128,7 @@ public struct HanlinChatRequestBuilder: Sendable {
             "max_tokens": maxTokens
         ]
 
-        if configuration.temperature > 0 {
+        if configuration.temperature >= 0 {
             requestBody["temperature"] = configuration.temperature
         }
         if configuration.topP > 0 {
@@ -311,7 +311,7 @@ public struct HanlinChatRequestBuilder: Sendable {
                 body["system"] = systemParts.joined(separator: "\n\n")
             }
         }
-        if configuration.temperature > 0 {
+        if configuration.temperature >= 0 {
             body["temperature"] = configuration.temperature
         }
         if configuration.topP > 0 {
@@ -428,7 +428,7 @@ public struct HanlinChatRequestBuilder: Sendable {
         if configuration.maxTokens > 0 {
             genConfig["maxOutputTokens"] = configuration.maxTokens
         }
-        if configuration.temperature > 0 {
+        if configuration.temperature >= 0 {
             genConfig["temperature"] = configuration.temperature
         }
         if configuration.topP > 0 {
