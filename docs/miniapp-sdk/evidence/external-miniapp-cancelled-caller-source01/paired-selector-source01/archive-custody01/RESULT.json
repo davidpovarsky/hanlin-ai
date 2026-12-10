@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "kind": "CLOSED_CANONICAL_GIT_EVIDENCE_ARCHIVE",
+  "status": "VERIFIED_PUT_FRESH_GET_AND_ALL_38_CONTENTS",
+  "source": "/Users/m1/sentinelx/uploads/itorah-shortcuts-kit/conv-3be487f3/c67-selector-archive-01/paired-selector-closed-c67.json",
+  "destination": "/Users/m1/builds/itorah-shortcuts-archive-c67-3be487f3-r1",
+  "controllerPID": 4606,
+  "controllerPGID": 4606,
+  "startUTC": "2026-12-10T19:50:36.036510+00:00",
+  "helperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "sourceBefore": {
+    "device": 16777232,
+    "inode": 144152186,
+    "size": 343725,
+    "mtimeNS": "1796932166776671813",
+    "ctimeNS": "1796932166778015642",
+    "uid": 501,
+    "gid": 20,
+    "mode": "0o644"
+  },
+  "sourceVerification": {
+    "files": 38,
+    "uniqueGitBlobs": 37,
+    "payloadBytes": 305637,
+    "exactIndex": true,
+    "contentOnly": true
+  },
+  "sourceGitBlob": "36224c5fd1d8554abb1c88a935f66cb7aa01ad45",
+  "remote": "dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3/c67-selector-pair-20261210-r1/paired-selector-closed-c67.json",
+  "runtimeNotice": "msg-4ebb0f65479140c1a3fa9b2a5982d032",
+  "freeBytesBefore": 10724057088,
+  "planningOnly": {
+    "newDiskBytes": 8388608,
+    "ramBytes": 268435456
+  },
+  "nativeExecution": false,
+  "put": {
+    "schema": 1,
+    "at": "2026-12-10T19:50:45.758336+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_OFFLOAD_OK",
+    "source": "/Users/m1/sentinelx/uploads/itorah-shortcuts-kit/conv-3be487f3/c67-selector-archive-01/paired-selector-closed-c67.json",
+    "remote": "dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3/c67-selector-pair-20261210-r1/paired-selector-closed-c67.json",
+    "bytes": 343725,
+    "sha256": "6b72b77bd76634bfe387081bbb8beb73e63ab8b68ac06d48ded72bde2c47b1b9",
+    "local_deleted": false
+  },
+  "get": {
+    "schema": 1,
+    "at": "2026-12-10T19:50:49.789430+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_RESTORE_OK",
+    "remote": "dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3/c67-selector-pair-20261210-r1/paired-selector-closed-c67.json",
+    "destination": "/Users/m1/builds/itorah-shortcuts-archive-c67-3be487f3-r1/restored/paired-selector-closed-c67.json",
+    "bytes": 343725,
+    "sha256": "6b72b77bd76634bfe387081bbb8beb73e63ab8b68ac06d48ded72bde2c47b1b9"
+  },
+  "restoredVerification": {
+    "files": 38,
+    "uniqueGitBlobs": 37,
+    "payloadBytes": 305637,
+    "exactIndex": true,
+    "contentOnly": true
+  },
+  "restoredIdentity": {
+    "device": 16777232,
+    "inode": 144152601,
+    "size": 343725,
+    "mtimeNS": "1796932166776000000",
+    "ctimeNS": "1796932249790150639",
+    "uid": 501,
+    "gid": 20,
+    "mode": "0o644"
+  },
+  "sourceAfter": {
+    "device": 16777232,
+    "inode": 144152186,
+    "size": 343725,
+    "mtimeNS": "1796932166776671813",
+    "ctimeNS": "1796932166778015642",
+    "uid": 501,
+    "gid": 20,
+    "mode": "0o644"
+  },
+  "sourceUnchanged": true,
+  "restoredExactBytes": true,
+  "localDeleted": false,
+  "endUTC": "2026-12-10T19:50:49.803603+00:00",
+  "steps": [
+    {
+      "action": "put",
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "put",
+        "--category",
+        "evidence",
+        "--subpath",
+        "iTorahShortcutsKit/conv-3be487f3/c67-selector-pair-20261210-r1",
+        "--source",
+        "/Users/m1/sentinelx/uploads/itorah-shortcuts-kit/conv-3be487f3/c67-selector-archive-01/paired-selector-closed-c67.json"
+      ],
+      "startUTC": "2026-12-10T19:50:36.037017+00:00",
+      "endUTC": "2026-12-10T19:50:45.772423+00:00",
+      "elapsedSeconds": 9.735522834000001,
+      "pid": 4607,
+      "pgid": 4607,
+      "exit": 0,
+      "timedOut": false,
+      "signals": [],
+      "stdout": "{\"schema\": 1, \"at\": \"2026-12-10T19:50:45.758336+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_OFFLOAD_OK\", \"source\": \"/Users/m1/sentinelx/uploads/itorah-shortcuts-kit/conv-3be487f3/c67-selector-archive-01/paired-selector-closed-c67.json\", \"remote\": \"dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3/c67-selector-pair-20261210-r1/paired-selector-closed-c67.json\", \"bytes\": 343725, \"sha256\": \"6b72b77bd76634bfe387081bbb8beb73e63ab8b68ac06d48ded72bde2c47b1b9\", \"local_deleted\": false}\n",
+      "stderr": "2026/12/10 20:50:36 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/10 20:50:41 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n",
+      "postExit": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    },
+    {
+      "action": "get",
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "get",
+        "--remote",
+        "evidence/iTorahShortcutsKit/conv-3be487f3/c67-selector-pair-20261210-r1/paired-selector-closed-c67.json",
+        "--sha256",
+        "6b72b77bd76634bfe387081bbb8beb73e63ab8b68ac06d48ded72bde2c47b1b9",
+        "--dest",
+        "/Users/m1/builds/itorah-shortcuts-archive-c67-3be487f3-r1/restored/paired-selector-closed-c67.json"
+      ],
+      "startUTC": "2026-12-10T19:50:45.774737+00:00",
+      "endUTC": "2026-12-10T19:50:49.797469+00:00",
+      "elapsedSeconds": 4.022792750000001,
+      "pid": 4726,
+      "pgid": 4726,
+      "exit": 0,
+      "timedOut": false,
+      "signals": [],
+      "stdout": "{\"schema\": 1, \"at\": \"2026-12-10T19:50:49.789430+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_RESTORE_OK\", \"remote\": \"dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3/c67-selector-pair-20261210-r1/paired-selector-closed-c67.json\", \"destination\": \"/Users/m1/builds/itorah-shortcuts-archive-c67-3be487f3-r1/restored/paired-selector-closed-c67.json\", \"bytes\": 343725, \"sha256\": \"6b72b77bd76634bfe387081bbb8beb73e63ab8b68ac06d48ded72bde2c47b1b9\"}\n",
+      "stderr": "2026/12/10 20:50:45 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n",
+      "postExit": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    }
+  ],
+  "helperUnchanged": true,
+  "childMaximumRSSBytes": 80363520
+}

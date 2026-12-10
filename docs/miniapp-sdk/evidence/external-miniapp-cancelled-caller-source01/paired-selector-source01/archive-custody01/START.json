@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "CLOSED_CANONICAL_GIT_EVIDENCE_ARCHIVE",
+  "status": "STARTED",
+  "source": "/Users/m1/sentinelx/uploads/itorah-shortcuts-kit/conv-3be487f3/c67-selector-archive-01/paired-selector-closed-c67.json",
+  "destination": "/Users/m1/builds/itorah-shortcuts-archive-c67-3be487f3-r1",
+  "controllerPID": 4606,
+  "controllerPGID": 4606,
+  "startUTC": "2026-12-10T19:50:36.036510+00:00",
+  "helperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "sourceBefore": {
+    "device": 16777232,
+    "inode": 144152186,
+    "size": 343725,
+    "mtimeNS": "1796932166776671813",
+    "ctimeNS": "1796932166778015642",
+    "uid": 501,
+    "gid": 20,
+    "mode": "0o644"
+  },
+  "sourceVerification": {
+    "files": 38,
+    "uniqueGitBlobs": 37,
+    "payloadBytes": 305637,
+    "exactIndex": true,
+    "contentOnly": true
+  },
+  "sourceGitBlob": "36224c5fd1d8554abb1c88a935f66cb7aa01ad45",
+  "remote": "dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3/c67-selector-pair-20261210-r1/paired-selector-closed-c67.json",
+  "runtimeNotice": "msg-4ebb0f65479140c1a3fa9b2a5982d032",
+  "freeBytesBefore": 10724057088,
+  "planningOnly": {
+    "newDiskBytes": 8388608,
+    "ramBytes": 268435456
+  },
+  "nativeExecution": false
+}

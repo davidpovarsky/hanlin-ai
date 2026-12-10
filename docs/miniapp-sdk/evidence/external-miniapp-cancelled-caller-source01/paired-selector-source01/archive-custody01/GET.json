@@ -1,0 +1,28 @@
+{
+  "action": "get",
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/.local/bin/archive-object.py",
+    "get",
+    "--remote",
+    "evidence/iTorahShortcutsKit/conv-3be487f3/c67-selector-pair-20261210-r1/paired-selector-closed-c67.json",
+    "--sha256",
+    "6b72b77bd76634bfe387081bbb8beb73e63ab8b68ac06d48ded72bde2c47b1b9",
+    "--dest",
+    "/Users/m1/builds/itorah-shortcuts-archive-c67-3be487f3-r1/restored/paired-selector-closed-c67.json"
+  ],
+  "startUTC": "2026-12-10T19:50:45.774737+00:00",
+  "endUTC": "2026-12-10T19:50:49.797469+00:00",
+  "elapsedSeconds": 4.022792750000001,
+  "pid": 4726,
+  "pgid": 4726,
+  "exit": 0,
+  "timedOut": false,
+  "signals": [],
+  "stdout": "{\"schema\": 1, \"at\": \"2026-12-10T19:50:49.789430+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_RESTORE_OK\", \"remote\": \"dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3/c67-selector-pair-20261210-r1/paired-selector-closed-c67.json\", \"destination\": \"/Users/m1/builds/itorah-shortcuts-archive-c67-3be487f3-r1/restored/paired-selector-closed-c67.json\", \"bytes\": 343725, \"sha256\": \"6b72b77bd76634bfe387081bbb8beb73e63ab8b68ac06d48ded72bde2c47b1b9\"}\n",
+  "stderr": "2026/12/10 20:50:45 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n",
+  "postExit": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  }
+}
