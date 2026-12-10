@@ -184,6 +184,13 @@ extension HanlinAppleCapabilityCatalog {
                     "then": ["not": ["required": ["sensitivity"]]]])
                 schema["allOf"] = rules
             }
+            if operation.isPCMOperation {
+                var rules = schema["allOf"] as? [[String: Any]] ?? []
+                rules.append(["properties": ["pcmFormat": ["properties": [
+                    "sampleRate": ["type": "integer", "minimum": 1, "maximum": Int32.max]
+                ]]]])
+                schema["allOf"] = rules
+            }
             let title = names[operation]!
             let mutation = operation.mayChangeSystemState
             var entry = descriptor(operationID: "speech." + operation.rawValue, family: "speech", framework: "Speech",
