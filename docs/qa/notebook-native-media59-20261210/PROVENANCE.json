@@ -1,0 +1,75 @@
+{
+  "checkpointAtUTC": "2026-12-10T17:18:38.366121+00:00",
+  "compiledSourceSHA": "6b32cc043d3742effa757b25cbf348e525796258",
+  "historicalOriginalSourceSHA": "4c82825f28eb539fa2ce22885dc9ac5c72aa935d",
+  "historicalOriginalNative": {
+    "passed": 38,
+    "failed": 21,
+    "methods": 36,
+    "invocations": 59
+  },
+  "currentCandidateNativeMac1": {
+    "executed": 0,
+    "status": "NOT_RUN"
+  },
+  "currentCandidateNativeMac2": "PREPARED_NOT_LAUNCHED",
+  "runnerReviewAgent": "agent-88a69ae0cc6047bd8404054444404ce7",
+  "runnerReview": "GREEN v3, no execution by reviewer",
+  "records": [
+    {
+      "file": "README.md",
+      "bytes": 5890,
+      "sha256": "061d25ac86f55b107fabe7e2e142136028565c361a765e8cadb1b5093e267933"
+    },
+    {
+      "file": "build03-result.json",
+      "bytes": 6351,
+      "sha256": "e64592334bc3c3de483afc232dc6fbd3ff174f39a2b28a5a1b10281b94ef9e24"
+    },
+    {
+      "file": "historical-reconciliation.json",
+      "bytes": 1565,
+      "sha256": "e5d5c78ab6377b3d639d42900fad023f57d7ac76c584027f4da6ab633b4527cd"
+    },
+    {
+      "file": "mac1-native01-closure.json",
+      "bytes": 1113,
+      "sha256": "aa878952733e9e2a6266ff152e907841df73f8da805567c0c9bf3a6910ad9122"
+    },
+    {
+      "file": "mac1-native01-result.json",
+      "bytes": 5747,
+      "sha256": "1c8294fe26ba60f59c46c6a341ac3d9fdc25a7a98de2b2f8b13b1eacb4a22835"
+    },
+    {
+      "file": "mac2-developer-authorization.json",
+      "bytes": 619,
+      "sha256": "7606901e411da255ae9a3ff6b50feca528701ec771feb4f653b60698784a81fd"
+    },
+    {
+      "file": "mac2-transfer-intake.json",
+      "bytes": 3855,
+      "sha256": "e8c981f32cfbb6a3d9e0b60d3a236fce1f9f7b189172768e1eadeb3171ab7370"
+    },
+    {
+      "file": "original-build-descriptor.json",
+      "bytes": 3730,
+      "sha256": "de53c61d56d74495764577f2ae754c156862d188b40335ef5dfd43e0726904fc"
+    },
+    {
+      "file": "reconcile_native59.py",
+      "bytes": 8945,
+      "sha256": "ef4add02d20f444f4bd1d6194f33536ce698efb0b4d28d6f3d02c39ecb6da4d2"
+    },
+    {
+      "file": "rehost-plan.json",
+      "bytes": 28250,
+      "sha256": "e1f2463def78344a8a788414eb7dcb92383db794fbc2a0ca19b4bd759c2498f7"
+    },
+    {
+      "file": "run_native59_mac2.py",
+      "bytes": 18455,
+      "sha256": "3da8c584d3df2713829943a805e3c595af001cb245c963d4e719faa7cc50fd76"
+    }
+  ]
+}

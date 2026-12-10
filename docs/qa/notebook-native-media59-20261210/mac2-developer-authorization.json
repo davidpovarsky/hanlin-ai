@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-10T16:36:30.630557+00:00",
+  "scope": "Normal Apple developer-tool authorization for already-admin/_developer m1; no signature, SIP, TCC database, sandbox or debugger policy bypass",
+  "uid": 0,
+  "commands": [
+    {
+      "command": [
+        "/usr/sbin/DevToolsSecurity",
+        "-enable"
+      ],
+      "exitCode": 0,
+      "stdout": "Developer mode is now enabled.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/sbin/DevToolsSecurity",
+        "-status"
+      ],
+      "exitCode": 0,
+      "stdout": "Developer mode is currently enabled.\n",
+      "stderr": ""
+    }
+  ]
+}

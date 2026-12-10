@@ -1,0 +1,302 @@
+{
+  "recordedAt": "2026-12-10T16:39:19.956020+00:00",
+  "status": "PREPARED_METADATA_ONLY_NO_PRODUCTS_COPY_NO_NATIVE_RUN",
+  "sourceSHA": "6b32cc043d3742effa757b25cbf348e525796258",
+  "buildReceipt": {
+    "path": "/Users/m1/builds/notebook-media-010da439/evidence-native-b59-03/RESULT-BUILD.json",
+    "bytes": 6351,
+    "sha256": "e64592334bc3c3de483afc232dc6fbd3ff174f39a2b28a5a1b10281b94ef9e24",
+    "state": "BUILT_FOR_TESTING",
+    "sourceSHA": "6b32cc043d3742effa757b25cbf348e525796258",
+    "signatures": "PASS"
+  },
+  "sourceManifest": {
+    "path": "/Users/m1/builds/notebook-media-010da439/inputs/SOURCE.json",
+    "bytes": 425386,
+    "sha256": "2645e3418b434f5c45165f1cf2dcbae9fb05300dce977ffe242ac37b67f4956a",
+    "sourceSHA": "6b32cc043d3742effa757b25cbf348e525796258",
+    "files": 1645,
+    "firstRecord": {
+      "path": "AGENTS.md",
+      "bytes": 14136,
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+      "mode": "100644"
+    }
+  },
+  "originalDescriptor": {
+    "path": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/HanlinMediaPolicyNativeHost_iphonesimulator27.2-arm64.xctestrun",
+    "bytes": 4614,
+    "sha256": "f874942dc866e7efaa72f970a78ea50df3cebdff32c83bdb71b622e6695a06fc",
+    "retainedCopy": "/mnt/development/projects/evidence/notebook-debugger-admission-010da439/ORIGINAL-f874942dc866e7ef.xctestrun"
+  },
+  "derivedDescriptor": {
+    "preparedFile": "/mnt/development/projects/evidence/notebook-debugger-admission-010da439/HanlinMediaPolicyNativeHost_iphonesimulator27.2-arm64.mac2-execution.xctestrun",
+    "requiredMac2Path": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/HanlinMediaPolicyNativeHost_iphonesimulator27.2-arm64.mac2-execution.xctestrun",
+    "bytes": 4614,
+    "sha256": "214572c582e31f43efa39cd71a099556947e209a55f2d7d0fed332bed5b63f4f",
+    "changedSemanticKey": [
+      "HanlinMediaPolicyNativeTests",
+      "TestingEnvironmentVariables",
+      "DYLD_INSERT_LIBRARIES"
+    ],
+    "oldValue": "__TESTHOST__/Frameworks/libXCTestBundleInject.dylib:/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib:/usr/lib/libRPAC.dylib",
+    "newValue": "__TESTHOST__/Frameworks/libXCTestBundleInject.dylib:/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.2aItPV/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib:/usr/lib/libRPAC.dylib",
+    "onlyReplacement": {
+      "oldPath": "/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib",
+      "newPath": "/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.2aItPV/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib"
+    },
+    "byteDifferences": 6,
+    "parsedSingleFieldDifferenceVerified": true,
+    "mustRemainSiblingOfOriginal": true,
+    "originalProductsManifestExcludesThisAddedExecutionFile": true
+  },
+  "completeProducts": {
+    "root": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products",
+    "entries": 754,
+    "regularFiles": 597,
+    "logicalBytes": 208150713,
+    "allocatedBytes": 209866752,
+    "symlinks": 0,
+    "manifest": "/mnt/development/projects/evidence/notebook-debugger-admission-010da439/PRODUCTS-MANIFEST-20261210T1631Z.json",
+    "manifestSHA256": "78c99c20a92cdb055de7442a0c0102ea9dbe10eb01a52952b53a56fdac4c0fe9",
+    "appRegularFiles": 270,
+    "appLogicalBytes": 102836025
+  },
+  "platformProof": {
+    "checkerMac1": {
+      "path": "/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib",
+      "bytes": 338880,
+      "sha256": "1ab99e516a208f4ce91fcde55af17ee83a4aedfc9687ec1eeade456943ea32e8",
+      "archs": {
+        "exit": 0,
+        "output": "arm64\n"
+      },
+      "signature": {
+        "exit": 0,
+        "output": "/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib: valid on disk\n/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib: satisfies its Designated Requirement\n"
+      }
+    },
+    "checkerMac2": {
+      "path": "/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.2aItPV/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib",
+      "bytes": 338880,
+      "sha256": "1ab99e516a208f4ce91fcde55af17ee83a4aedfc9687ec1eeade456943ea32e8",
+      "magic": "cffaedfe",
+      "cputype": 16777228,
+      "filetype": 6,
+      "signature": {
+        "exit": 0,
+        "output": "/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.2aItPV/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib: valid on disk\n/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.2aItPV/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib: satisfies its Designated Requirement\n"
+      }
+    },
+    "mac2Runtime": {
+      "BuildID": "0ED37BFC-A77E-11F1-9905-06A7AB4B7BC9",
+      "ProductBuildVersion": "24A434",
+      "ProductCopyright": "1983-2026 Apple Inc.",
+      "ProductName": "iPhone OS",
+      "ProductVersion": "27.0",
+      "SystemImageID": "CEC159F8-68AC-44DA-B998-362DB9F32575"
+    },
+    "mac2SDK": {
+      "utc": "2026-12-10T16:36:49.073917+00:00",
+      "developer": "/Applications/Xcode_27.2.app/Contents/Developer",
+      "libraries": [
+        {
+          "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/XCTest",
+          "exists": true,
+          "realpath": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/XCTest",
+          "bytes": 207504,
+          "sha256": "554b036dae70edafc34eacfbea12b5c12dc1bb4e99a6f52a18407e445996fc21",
+          "magic": "cafebabe"
+        },
+        {
+          "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Testing",
+          "exists": true,
+          "realpath": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Testing",
+          "bytes": 7094480,
+          "sha256": "7e6ce52b24b132d28088e8ebb9c5d623c378ed5262584fbf74aa40bf8c361f6e",
+          "magic": "cafebabe"
+        },
+        {
+          "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib",
+          "exists": true,
+          "realpath": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib",
+          "bytes": 2153680,
+          "sha256": "a0400b0cb934d90672deb7d66c9ce49792d2ebb8f8deabb3526e3c4c5240c13b",
+          "magic": "cafebabe"
+        },
+        {
+          "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib",
+          "exists": true,
+          "realpath": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib",
+          "bytes": 140496,
+          "sha256": "7f03d7fcdc70d1506622815b5ae81b9fff7a4cf4f7cae41c8f47592e8ff5eb5b",
+          "magic": "cafebabe"
+        }
+      ],
+      "rpac": {
+        "path": "/usr/lib/libRPAC.dylib",
+        "bytes": 1970368,
+        "sha256": "6ccee4cec1782339a971bed8930f795dbd758b1323f0a78219effec1da29f992"
+      }
+    },
+    "app": {
+      "utc": "2026-12-10T16:33:23.172473+00:00",
+      "signatureChecks": [
+        {
+          "path": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app",
+          "mode": "verify",
+          "exit": 0,
+          "output": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app: valid on disk\n/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app: satisfies its Designated Requirement\n"
+        },
+        {
+          "path": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app",
+          "mode": "display",
+          "exit": 0,
+          "output": "Executable=/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/HanlinMediaPolicyNativeHost\nIdentifier=com.itorah.hanlin.media-policy-native\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=318 flags=0x2(adhoc) hashes=3+3 location=embedded\nVersionPlatform=7\nVersionMin=1769472\nVersionSDK=1769984\nHash type=sha256 size=32\nCandidateCDHash sha256=2c523cd4f97cb7b033586ff2e7de39ca54bbaf33\nCandidateCDHashFull sha256=2c523cd4f97cb7b033586ff2e7de39ca54bbaf336c761d20fd3ae6994020f9bb\nHash choices=sha256\nCMSDigest=2c523cd4f97cb7b033586ff2e7de39ca54bbaf336c761d20fd3ae6994020f9bb\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=16384\nExecutable Segment flags=0x1\nPage size=16384\nCDHash=2c523cd4f97cb7b033586ff2e7de39ca54bbaf33\nSignature=adhoc\nInfo.plist entries=23\nTeamIdentifier=not set\nSealed Resources version=2 rules=10 files=266\nInternal requirements count=0 size=12\nTotal signatures=1\nChosen signature=1\n"
+        },
+        {
+          "path": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/PlugIns/HanlinMediaPolicyNativeTests.xctest",
+          "mode": "verify",
+          "exit": 0,
+          "output": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/PlugIns/HanlinMediaPolicyNativeTests.xctest: valid on disk\n/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/PlugIns/HanlinMediaPolicyNativeTests.xctest: satisfies its Designated Requirement\n"
+        },
+        {
+          "path": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/PlugIns/HanlinMediaPolicyNativeTests.xctest",
+          "mode": "display",
+          "exit": 0,
+          "output": "Executable=/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/PlugIns/HanlinMediaPolicyNativeTests.xctest/HanlinMediaPolicyNativeTests\nIdentifier=com.itorah.hanlin.media-policy-native.tests\nFormat=bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=85732 flags=0x2(adhoc) hashes=2672+3 location=embedded\nVersionPlatform=7\nVersionMin=1769472\nVersionSDK=1769984\nHash type=sha256 size=32\nCandidateCDHash sha256=b3ec1029a632aaa035268f4f7a6a6d71a7bc5833\nCandidateCDHashFull sha256=b3ec1029a632aaa035268f4f7a6a6d71a7bc583372d3c477306438e4fb6d51ef\nHash choices=sha256\nCMSDigest=b3ec1029a632aaa035268f4f7a6a6d71a7bc583372d3c477306438e4fb6d51ef\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=18366464\nExecutable Segment flags=0x0\nPage size=16384\nCDHash=b3ec1029a632aaa035268f4f7a6a6d71a7bc5833\nSignature=adhoc\nInfo.plist entries=18\nTeamIdentifier=not set\nSealed Resources version=2 rules=10 files=258\nInternal requirements count=0 size=12\nTotal signatures=1\nChosen signature=1\n"
+        }
+      ],
+      "runtimeMachO": [
+        {
+          "path": "Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/HanlinMediaPolicyNativeHost",
+          "filetype": 2,
+          "cputype": 16777228,
+          "sha256": "cc64fba07472d00faa1bfe2fad3cd7c26fe86be0b61608787f652ef590ecec0c",
+          "archs": "arm64\n",
+          "archsExit": 0,
+          "dependencies": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/HanlinMediaPolicyNativeHost:\n\t@rpath/HanlinMediaPolicyNativeHost.debug.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n",
+          "dependenciesExit": 0,
+          "loadCommands": "      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 27.0\n      sdk 27.2\n   ntools 1\n     tool 3\n          cmd LC_RPATH\n      cmdsize 32\n         path @executable_path (offset 12)\nLoad command 17\n      cmd LC_FUNCTION_STARTS\n  cmdsize 16\n  dataoff 34528",
+          "loadCommandsExit": 0
+        },
+        {
+          "path": "Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/HanlinMediaPolicyNativeHost.debug.dylib",
+          "filetype": 6,
+          "cputype": 16777228,
+          "sha256": "c54e3a631264dea2fff922c1767c447c4070e058f6e6f03a35e3f5f103ba4715",
+          "archs": "arm64\n",
+          "archsExit": 0,
+          "dependencies": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/HanlinMediaPolicyNativeHost.debug.dylib:\n\t@rpath/HanlinMediaPolicyNativeHost.debug.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5027.1.8, weak)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n\t/System/Library/Frameworks/SwiftUI.framework/SwiftUI (compatibility version 1.0.0, current version 8.1.13)\n\t/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 9127.1.13, weak)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreAudio.dylib (compatibility version 1.0.0, current version 482.208.0, weak)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftCoreImage.dylib (compatibility version 1.0.0, current version 3.0.0, weak)\n\t/usr/lib/swift/libswiftCoreLocation.dylib (compatibility version 1.0.0, current version 57.0.0, weak)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4, weak)\n\t/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 383.1.2, weak)\n\t/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0, weak)\n\t/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 5.0.0, weak)\n\t/usr/lib/swift/libswiftSpatial.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 919.1.13, weak)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1090.40.3, weak)\n\t/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 25.0.0, weak)\n",
+          "dependenciesExit": 0,
+          "loadCommands": "      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 27.0\n      sdk 27.2\n   ntools 1\n     tool 3",
+          "loadCommandsExit": 0
+        },
+        {
+          "path": "Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/PlugIns/HanlinMediaPolicyNativeTests.xctest/HanlinMediaPolicyNativeTests",
+          "filetype": 8,
+          "cputype": 16777228,
+          "sha256": "229dff5d0c7846bc8800ffb9917ddf912dd56384f5d9db1883e67bed74234034",
+          "archs": "arm64\n",
+          "archsExit": 0,
+          "dependencies": ".0.0, current version 8.1.9)\n\t/System/Library/Frameworks/Combine.framework/Combine (compatibility version 1.0.0, current version 3023.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (compatibility version 150.0.0, current version 5027.1.8)\n\t/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics (compatibility version 64.0.0, current version 2050.1.6)\n\t/System/Library/Frameworks/CoreImage.framework/CoreImage (compatibility version 1.0.0, current version 7.0.0)\n\t/System/Library/Frameworks/CoreText.framework/CoreText (compatibility version 1.0.0, current version 910.0.0)\n\t/System/Library/Frameworks/CoreTransferable.framework/CoreTransferable (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/CryptoKit.framework/CryptoKit (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/DeveloperToolsSupport.framework/DeveloperToolsSupport (compatibility version 1.0.0, current version 24.20.2)\n\t/System/Library/Frameworks/ImageIO.framework/ImageIO (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/JavaScriptCore.framework/JavaScriptCore (compatibility version 1.0.0, current version 625.2.8)\n\t/System/Library/Frameworks/MapKit.framework/MapKit (compatibility version 1.0.0, current version 14.0.0)\n\t/System/Library/Frameworks/PhotosUI.framework/PhotosUI (compatibility version 1.0.0, current version 916.57.154)\n\t/System/Library/Frameworks/QuartzCore.framework/QuartzCore (compatibility version 1.2.0, current version 1223.10.19)\n\t/System/Library/Frameworks/SwiftUI.framework/SwiftUI (compatibility version 1.0.0, current version 8.1.13)\n\t/System/Library/Frameworks/Symbols.framework/Symbols (compatibility version 1.0.0, current version 207.0.0)\n\t/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 9127.1.13)\n\t/System/Library/Frameworks/WebKit.framework/WebKit (compatibility version 1.0.0, current version 625.2.8)\n\t/System/Library/Frameworks/_LocationEssentials.framework/_LocationEssentials (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/_MapKit_SwiftUI.framework/_MapKit_SwiftUI (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/_PhotosUI_SwiftUI.framework/_PhotosUI_SwiftUI (compatibility version 1.0.0, current version 916.57.154)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2200.32.0)\n\t/usr/lib/swift/libswiftAVFoundation.dylib (compatibility version 1.0.0, current version 2475.13.1, weak)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreAudio.dylib (compatibility version 1.0.0, current version 482.208.0, weak)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0)\n\t/usr/lib/swift/libswiftCoreImage.dylib (compatibility version 1.0.0, current version 3.0.0, weak)\n\t/usr/lib/swift/libswiftCoreLocation.dylib (compatibility version 1.0.0, current version 57.0.0, weak)\n\t/usr/lib/swift/libswiftCoreMIDI.dylib (compatibility version 1.0.0, current version 6.0.0, weak)\n\t/usr/lib/swift/libswiftDarwin.dylib (compatibility version 1.0.0, current version 428.40.1)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1605.40.4)\n\t/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 383.1.2, weak)\n\t/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 973.1.0)\n\t/usr/lib/swift/libswiftObservation.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 5.0.0, weak)\n\t/usr/lib/swift/libswiftRegexBuilder.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftSpatial.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftSynchronization.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 919.1.13)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 167.0.2, weak)\n\t/usr/lib/swift/libswift_Builtin_float.dylib (compatibility version 0.0.0, current version 0.0.0, weak)\n\t/usr/lib/swift/libswift_Concurrency.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswift_DarwinFoundation1.dylib (compatibility version 1.0.0, current version 428.40.1)\n\t/usr/lib/swift/libswift_StringProcessing.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1090.40.3, weak)\n\t/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 25.0.0, weak)\n\t@rpath/Testing.framework/Testing (compatibility version 1.0.0, current version 1.0.0)\n",
+          "dependenciesExit": 0,
+          "loadCommands": "      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 27.0\n      sdk 27.2\n   ntools 1\n     tool 3\n          cmd LC_RPATH\n      cmdsize 32\n         path @loader_path (offset 12)\nLoad command 66\n          cmd LC_RPATH\n      cmdsize 128\n         path /Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/PackageFrameworks (offset 12)\nLoad command 67\n          cmd LC_RPATH\n      cmdsize 40\n         path @loader_path/Frameworks (offset 12)\nLoad command 68\n          cmd LC_RPATH\n      cmdsize 40\n         path @executable_path/Frameworks (offset 12)\nLoad command 69\n      cmd LC_FUNCTION_STARTS\n  cmdsize 16\n  dataoff 19960376",
+          "loadCommandsExit": 0
+        },
+        {
+          "path": "Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/__preview.dylib",
+          "filetype": 6,
+          "cputype": 16777228,
+          "sha256": "3a9ef7112e5c7fdadc3c9e08e9bce9953e3926a7dc785eda668aa69cf2e59980",
+          "archs": "arm64\n",
+          "archsExit": 0,
+          "dependencies": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/__preview.dylib:\n\t@rpath/HanlinMediaPolicyNativeHost.debug.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n",
+          "dependenciesExit": 0,
+          "loadCommands": "      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 27.0\n      sdk 27.2\n   ntools 1\n     tool 3",
+          "loadCommandsExit": 0
+        }
+      ],
+      "bundleMetadata": [
+        {
+          "path": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app",
+          "values": {
+            "CFBundleIdentifier": "com.itorah.hanlin.media-policy-native",
+            "CFBundleExecutable": "HanlinMediaPolicyNativeHost",
+            "CFBundlePackageType": "APPL",
+            "MinimumOSVersion": "27.0",
+            "DTPlatformName": "iphonesimulator",
+            "DTSDKName": "iphonesimulator27.2",
+            "DTXcodeBuild": "27B52"
+          }
+        },
+        {
+          "path": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/PlugIns/HanlinMediaPolicyNativeTests.xctest",
+          "values": {
+            "CFBundleIdentifier": "com.itorah.hanlin.media-policy-native.tests",
+            "CFBundleExecutable": "HanlinMediaPolicyNativeTests",
+            "CFBundlePackageType": "BNDL",
+            "MinimumOSVersion": "27.0",
+            "DTPlatformName": "iphonesimulator",
+            "DTSDKName": "iphonesimulator27.2",
+            "DTXcodeBuild": "27B52"
+          }
+        }
+      ]
+    },
+    "source": {
+      "path": "/Users/m1/builds/notebook-media-010da439/inputs/SOURCE.json",
+      "bytes": 425386,
+      "sha256": "2645e3418b434f5c45165f1cf2dcbae9fb05300dce977ffe242ac37b67f4956a",
+      "sourceSHA": "6b32cc043d3742effa757b25cbf348e525796258",
+      "files": 1645,
+      "firstRecord": {
+        "path": "AGENTS.md",
+        "bytes": 14136,
+        "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+        "mode": "100644"
+      }
+    },
+    "build": {
+      "path": "/Users/m1/builds/notebook-media-010da439/evidence-native-b59-03/RESULT-BUILD.json",
+      "bytes": 6351,
+      "sha256": "e64592334bc3c3de483afc232dc6fbd3ff174f39a2b28a5a1b10281b94ef9e24",
+      "state": "BUILT_FOR_TESTING",
+      "sourceSHA": "6b32cc043d3742effa757b25cbf348e525796258",
+      "signatures": "PASS"
+    }
+  },
+  "externalReferences": [
+    {
+      "kind": "Apple runtime MainThreadChecker",
+      "disposition": "Relocate exact one field only to byte-identical signed arm64 checker at same iOS27.0/24A434 runtime. Recheck target hash/path before execution."
+    },
+    {
+      "kind": "Apple Xcode27.2 testing frameworks",
+      "disposition": "XCTest.framework, Testing.framework, libXCTestSwiftSupport.dylib and original libXCTestBundleInject.dylib exist on Mac2; actual file hashes retained in platformProof.mac2SDK. __PLATFORMS__ uses selected original Xcode27.2/27B52."
+    },
+    {
+      "kind": "Xcode-staged bundle injection",
+      "path": "__TESTHOST__/Frameworks/libXCTestBundleInject.dylib",
+      "disposition": "Not present in original signed pre-launch Products app. Keep original Xcode test launch/staging behavior and its environment unchanged; target SDK source exists. Do not manually alter/sign the copied app."
+    },
+    {
+      "kind": "System library",
+      "path": "/usr/lib/libRPAC.dylib",
+      "disposition": "Exists on Mac2; original environment retained; SHA retained."
+    },
+    {
+      "kind": "Absolute original product rpath",
+      "path": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/PackageFrameworks",
+      "disposition": "Existing empty directory is in complete Products set; preserve same absolute path."
+    }
+  ],
+  "constraints": [
+    "No copied Products or source yet; only plan/descriptor artifacts prepared on GCP.",
+    "Preserve original descriptor f874942 and build receipt e645923 byte-for-byte.",
+    "Copy full Products with modes and all empty directories; compare every597file hash/mode against manifest before TWB; derived descriptor is separately accounted.",
+    "Verify same source1645 manifest and unchanged six original test sources on intake; no new BFT is required by this relocation plan.",
+    "Revalidate Mac2 concrete runtime checker path/hash, Xcode version, normal signatures, ownership and capacity at actual launch.",
+    "This qualifies execution metadata and artifact portability; not a native test PASS."
+  ]
+}

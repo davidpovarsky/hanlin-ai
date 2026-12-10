@@ -1,0 +1,56 @@
+{
+  "status": "STAGED_VERIFIED_NO_NATIVE_LAUNCH",
+  "at": "2026-12-10T16:51:38.071260+00:00",
+  "elapsedSeconds": 12.309,
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "uid": 501,
+  "root": "/Users/m1/builds/notebook-media-010da439",
+  "products": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products",
+  "sourceSHA": "6b32cc043d3742effa757b25cbf348e525796258",
+  "sourceFiles": 1645,
+  "sourceGitManifestSHA256": "2645e3418b434f5c45165f1cf2dcbae9fb05300dce977ffe242ac37b67f4956a",
+  "sourceFilesystemManifestSHA256": "61fd93e89315b4b9951dec284f86c6eb340da62b4bde4713ba7170970f11565a",
+  "sourceActualModeCounts": {
+    "0664": 1634,
+    "0644": 11
+  },
+  "originalProductsFiles": 597,
+  "originalProductsEntries": 754,
+  "fullProductsManifestSHA256": "78c99c20a92cdb055de7442a0c0102ea9dbe10eb01a52952b53a56fdac4c0fe9",
+  "mainOriginalAppRecords": 270,
+  "mainOriginalAppManifestSHA256": "6a90c2575bfee2a0984ec06c7c8c679d96a2160a71f30a42e43c7029af42cfe9",
+  "strictCodeSign": [
+    {
+      "path": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app",
+      "exit": 0,
+      "output": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app: valid on disk\n/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app: satisfies its Designated Requirement\n"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/PlugIns/HanlinMediaPolicyNativeTests.xctest",
+      "exit": 0,
+      "output": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/PlugIns/HanlinMediaPolicyNativeTests.xctest: valid on disk\n/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/Debug-iphonesimulator/HanlinMediaPolicyNativeHost.app/PlugIns/HanlinMediaPolicyNativeTests.xctest: satisfies its Designated Requirement\n"
+    }
+  ],
+  "originalDescriptorSHA256": "f874942dc866e7efaa72f970a78ea50df3cebdff32c83bdb71b622e6695a06fc",
+  "derivedDescriptorPath": "/Users/m1/caches/managed/derived/fc8805f9473794315dfac5ee/Build/Products/HanlinMediaPolicyNativeHost_iphonesimulator27.2-arm64.mac2-execution.xctestrun",
+  "derivedDescriptorSHA256": "214572c582e31f43efa39cd71a099556947e209a55f2d7d0fed332bed5b63f4f",
+  "descriptorOnlyOneFieldChanged": true,
+  "checkerPath": "/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.2aItPV/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib",
+  "checkerSHA256": "1ab99e516a208f4ce91fcde55af17ee83a4aedfc9687ec1eeade456943ea32e8",
+  "originalBuildReceiptSHA256": "e64592334bc3c3de483afc232dc6fbd3ff174f39a2b28a5a1b10281b94ef9e24",
+  "helperPath": "/Users/m1/builds/notebook-media-010da439/tools/submit_gui_job.py",
+  "helperSHA256": "14a1b02176d8cfeaab8f7cad00691ac52f6c89ff1a9c0334a29745b8780c95ca",
+  "planPath": "/Users/m1/builds/notebook-media-010da439/inputs/MAC2-REHOST-PLAN.json",
+  "planSHA256": "e1f2463def78344a8a788414eb7dcb92383db794fbc2a0ca19b4bd759c2498f7",
+  "packetHashes": {
+    "ROOT-AND-PRODUCTS02.tar.gz": "6efbd37f19fbc3d29233d04f04b93e86a65fcb0a24edce5459da9d5221d9c433",
+    "SUPPLEMENTAL.tar.gz": "7d0ace97e61d7c890679ed8e7b628eec6b86f0e80ab907c93bb281a01a10ec3c"
+  },
+  "allExtractedRecords": 2446,
+  "allExtractedFiles": 2286,
+  "allHashesAndModesVerified": true,
+  "gcpPacketRecordsSHA256": "73e2efeb06166c585dc453f345dcb3243d11dd17d0dd520919b3ed07fef26050",
+  "nativeLaunched": false,
+  "simulatorCreatedOrBooted": false,
+  "freeAfterBytes": 41936265216
+}

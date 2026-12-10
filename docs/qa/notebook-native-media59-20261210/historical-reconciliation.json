@@ -1,0 +1,29 @@
+{
+  "status": "FAIL_NATIVE_EXPECTATIONS",
+  "observedAtUTC": "2026-12-10T16:35:21.170840+00:00",
+  "sourceSHA": "4c82825f28eb539fa2ce22885dc9ac5c72aa935d",
+  "expectedIdentityOriginSourceSHA": "4c82825f28eb539fa2ce22885dc9ac5c72aa935d",
+  "identityAndCompletenessReconciliation": "PASS",
+  "expectedMethods": 36,
+  "expectedInvocations": 59,
+  "actualMethods": 36,
+  "actualInvocations": 59,
+  "passedInvocations": 38,
+  "failedInvocations": 21,
+  "otherInvocationOutcomes": {},
+  "passedMethods": 25,
+  "failedMethods": 11,
+  "errors": [],
+  "testProcessExitCode": 65,
+  "testTimedOut": false,
+  "rawExecutionNativeStatus": "NOT_RUN",
+  "rawStatusQualification": "Counts and outcomes are reconciled from actual xcresult plus process receipt; an initial raw placeholder is not treated as test execution evidence.",
+  "inputsSHA256": {
+    "expectedArguments": "e649d51898a63e501165f6be15d7d393be6d32f2f36cf88105d72bf985125b4a",
+    "actualTests": "619d9629fe5da80d2bbffe0ab13dceaa98657ac52df4badbf68f21bf499872eb",
+    "actualSummary": "49733edcd76980e8bb41220777ab4b5f826bd3805cc99addd1e11620c9f67036",
+    "actualExecution": "92d827e310bcc9855ca07613abb9259cbaa779c0c039f58690fa79fca9676818"
+  },
+  "scope": "Native invocation identity/outcome reconciliation only. Build signatures, full source and Product hashes, simulator ownership, visual review and physical closure remain separately required. No product activation or release is authorized by this report alone.",
+  "actualLedgerSHA256": "9ceab6ec8ef0f2d0b7b6d31d13ac77604a60b47de7ef97e2c03e82472b9265c3"
+}
