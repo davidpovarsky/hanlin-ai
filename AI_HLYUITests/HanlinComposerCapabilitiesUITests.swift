@@ -69,7 +69,18 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
     }
 
     func testChildActionSearchFindsItsOriginalMiniAppAndKeepsSelectedAction() throws {
-        let input = launch()
+        try assertChildActionSearch(language: "en", locale: "en_US",
+                                    actionTitle: "Search Texts", confirmationTitle: "Use these settings")
+    }
+
+    func testHebrewChildActionSearchFindsItsOriginalMiniAppAndKeepsSelectedAction() throws {
+        try assertChildActionSearch(language: "he", locale: "he_IL",
+                                    actionTitle: "חיפוש טקסטים", confirmationTitle: "שימוש בהגדרות האלה")
+    }
+
+    private func assertChildActionSearch(language: String, locale: String,
+                                        actionTitle: String, confirmationTitle: String) throws {
+        let input = launch(language: language, locale: locale)
         clear(input)
         let draft = "Sefaria action draft שלום 🌍 " + UUID().uuidString
         input.typeText(draft)
@@ -91,21 +102,23 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         tapInBubble(parent)
         let action = app.buttons["hanlin-capability-action-" + reference + "-sefaria_search"].firstMatch
         XCTAssertTrue(action.waitForExistence(timeout: 5))
-        XCTAssertEqual(action.label, "Search Texts")
+        XCTAssertEqual(action.label, actionTitle)
         action.tap()
 
         XCTAssertTrue(configurationDone.waitForExistence(timeout: 5))
+        XCTAssertEqual(configurationDone.label, confirmationTitle)
         let limit = app.textFields["hanlin-capability-input-limit"].firstMatch
         revealInBubble(limit)
         expectValue("5", in: limit)
         XCTAssertFalse(app.navigationBars["Sefaria"].exists,
                        "Selecting the assistant action must keep the real chat composer open")
+        XCTAssertFalse(app.navigationBars["ספריא"].exists)
         tapInBubble(configurationDone)
         closeBubble()
         expectValue(draft, in: input)
         let chip = editChip(reference: reference)
         XCTAssertTrue(chip.waitForExistence(timeout: 5))
-        XCTAssertTrue(chip.label.contains("Search Texts"), chip.label)
+        XCTAssertTrue(chip.label.contains(actionTitle), chip.label)
         XCTAssertTrue(input.exists && input.isHittable)
         let selectedIdentifier = chip.identifier
         let editPrefix = "hanlin-capability-edit-"
@@ -117,6 +130,7 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
 
         chip.tap()
         XCTAssertTrue(configurationDone.waitForExistence(timeout: 5))
+        XCTAssertEqual(configurationDone.label, confirmationTitle)
         revealInBubble(limit)
         expectValue("5", in: limit)
         tapInBubble(configurationDone)
@@ -124,15 +138,20 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         expectValue(draft, in: input)
         XCTAssertEqual(chip.identifier, selectedIdentifier,
                        "Editing must retain the same provider-scoped attachment")
-        XCTAssertTrue(chip.label.contains("Search Texts"), chip.label)
+        XCTAssertTrue(chip.label.contains(actionTitle), chip.label)
         let remove = app.buttons["hanlin-capability-remove-" + attachmentID.uuidString].firstMatch
         XCTAssertTrue(remove.waitForExistence(timeout: 5))
         let removeButtons = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH 'hanlin-capability-remove-'"))
         XCTAssertEqual(removeButtons.count, 1,
                        "The child action must remain one attachment to its original parent")
+        assertComposerDirection(language: language, input: input)
+        let accessibility = XCTAttachment(string: app.debugDescription)
+        accessibility.name = "production-sefaria-child-action-" + language + "-accessibility"
+        accessibility.lifetime = .keepAlways
+        add(accessibility)
         let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        screenshot.name = "production-sefaria-child-action-retained"
+        screenshot.name = "production-sefaria-child-action-retained-" + language
         screenshot.lifetime = .keepAlways
         add(screenshot)
         XCTAssertTrue(remove.isHittable)
@@ -145,16 +164,35 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
     }
 
     func testMentionChildActionSearchPreservesDraftAndCaret() throws {
-        try assertChildActionSuggestionPreservesDraftAndCaret(trigger: "@", evidenceName: "mention")
+        try assertChildActionSuggestionPreservesDraftAndCaret(trigger: "@", evidenceName: "mention",
+            language: "en", locale: "en_US", actionTitle: "Search Texts",
+            confirmationTitle: "Use these settings")
+    }
+
+    func testHebrewMentionChildActionSearchPreservesDraftAndCaret() throws {
+        try assertChildActionSuggestionPreservesDraftAndCaret(trigger: "@", evidenceName: "mention",
+            language: "he", locale: "he_IL", actionTitle: "חיפוש טקסטים",
+            confirmationTitle: "שימוש בהגדרות האלה")
     }
 
     func testSlashChildActionSearchPreservesDraftAndCaret() throws {
-        try assertChildActionSuggestionPreservesDraftAndCaret(trigger: "/", evidenceName: "slash")
+        try assertChildActionSuggestionPreservesDraftAndCaret(trigger: "/", evidenceName: "slash",
+            language: "en", locale: "en_US", actionTitle: "Search Texts",
+            confirmationTitle: "Use these settings")
+    }
+
+    func testHebrewSlashChildActionSearchPreservesDraftAndCaret() throws {
+        try assertChildActionSuggestionPreservesDraftAndCaret(trigger: "/", evidenceName: "slash",
+            language: "he", locale: "he_IL", actionTitle: "חיפוש טקסטים",
+            confirmationTitle: "שימוש בהגדרות האלה")
     }
 
     private func assertChildActionSuggestionPreservesDraftAndCaret(trigger: String,
-                                                                   evidenceName: String) throws {
-        let input = launch()
+                                                                   evidenceName: String,
+                                                                   language: String, locale: String,
+                                                                   actionTitle: String,
+                                                                   confirmationTitle: String) throws {
+        let input = launch(language: language, locale: locale)
         clear(input)
         let prefix = "Prefix שלום 🌍 "
         let suffix = " suffix"
@@ -169,25 +207,28 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         suggestion.tap()
         expectValue(prefix + suffix, in: input)
         XCTAssertTrue(configurationDone.waitForExistence(timeout: 5))
+        XCTAssertEqual(configurationDone.label, confirmationTitle)
 
         // Suggestions retain the parent's original automatic-action semantics.
         // Select the real child explicitly in the existing native configuration.
         let actionPicker = app.buttons["hanlin-capability-action"].firstMatch
         tapInBubble(actionPicker)
-        let action = app.buttons["Search Texts"].firstMatch
+        let action = app.buttons[actionTitle].firstMatch
         XCTAssertTrue(action.waitForExistence(timeout: 5))
+        XCTAssertEqual(action.label, actionTitle)
         action.tap()
         let limit = app.textFields["hanlin-capability-input-limit"].firstMatch
         revealInBubble(limit)
         expectValue("5", in: limit)
         XCTAssertFalse(app.navigationBars["Sefaria"].exists,
                        "Selecting a child action must not open the foreground MiniApp")
+        XCTAssertFalse(app.navigationBars["ספריא"].exists)
         tapInBubble(configurationDone)
         closeBubble()
         expectValue(prefix + suffix, in: input)
         let chip = editChip(reference: reference)
         XCTAssertTrue(chip.waitForExistence(timeout: 5))
-        XCTAssertTrue(chip.label.contains("Search Texts"), chip.label)
+        XCTAssertTrue(chip.label.contains(actionTitle), chip.label)
         let selectedIdentifier = chip.identifier
         let editPrefix = "hanlin-capability-edit-"
         let editSuffix = "-" + reference
@@ -200,7 +241,7 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         expectValue(prefix + "כאן" + suffix, in: input)
         XCTAssertEqual(chip.identifier, selectedIdentifier,
                        "Continuing the draft must keep the same provider-scoped attachment")
-        XCTAssertTrue(chip.label.contains("Search Texts"), chip.label)
+        XCTAssertTrue(chip.label.contains(actionTitle), chip.label)
         let remove = app.buttons["hanlin-capability-remove-" + attachmentID.uuidString].firstMatch
         XCTAssertTrue(remove.waitForExistence(timeout: 5))
         let removeButtons = app.buttons.matching(NSPredicate(
@@ -208,8 +249,13 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         XCTAssertEqual(removeButtons.count, 1)
         XCTAssertEqual(toolActivities.count, activityCount,
                        "Query selection and configuration must not add assistant tool activity")
+        assertComposerDirection(language: language, input: input)
+        let accessibility = XCTAttachment(string: app.debugDescription)
+        accessibility.name = "production-sefaria-" + evidenceName + "-" + language + "-accessibility"
+        accessibility.lifetime = .keepAlways
+        add(accessibility)
         let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        screenshot.name = "production-sefaria-" + evidenceName + "-child-action-retained"
+        screenshot.name = "production-sefaria-" + evidenceName + "-child-action-retained-" + language
         screenshot.lifetime = .keepAlways
         add(screenshot)
         XCTAssertTrue(remove.isHittable)
@@ -219,6 +265,30 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
         expectValue(prefix + "כאן" + suffix, in: input)
         XCTAssertEqual(toolActivities.count, activityCount,
                        "Removing the attachment must not execute the action or send the draft")
+    }
+
+    /// Observe the mounted controls, not the requested launch arguments: the
+    /// action-center launcher must follow the actual leading edge in each locale.
+    private func assertComposerDirection(language: String, input: XCUIElement) {
+        if let cohort = ProcessInfo.processInfo.environment["HANLIN_SIM_ACCEPTANCE_LOCALE"] {
+            XCTAssertEqual(cohort, language, "The selected case must match its actual locale cohort")
+        }
+        let launcher = app.buttons["hanlin-composer-general-menu"].firstMatch
+        XCTAssertTrue(launcher.waitForExistence(timeout: 5))
+        let settled = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            guard launcher.exists, input.exists, launcher.isHittable, input.isHittable else { return false }
+            let launcherFrame = launcher.frame
+            let inputFrame = input.frame
+            guard [launcherFrame.minX, launcherFrame.minY, launcherFrame.width, launcherFrame.height,
+                   inputFrame.minX, inputFrame.minY, inputFrame.width, inputFrame.height].allSatisfy(\.isFinite),
+                  launcherFrame.width > 0, launcherFrame.height > 0,
+                  inputFrame.width > 0, inputFrame.height > 0 else { return false }
+            return language == "he"
+                ? launcherFrame.midX > inputFrame.midX
+                : launcherFrame.midX < inputFrame.midX
+        }, object: launcher)
+        XCTAssertEqual(XCTWaiter.wait(for: [settled], timeout: 10), .completed,
+                       "Observed \(language) launcher \(launcher.frame) and editor \(input.frame) must follow the locale direction")
     }
 
     func testMentionAndSlashPreserveHebrewTextAtTheRealCaretAndInsertTheSameIdentity() throws {

@@ -373,6 +373,177 @@
         "AI_HLY/AI_HLY.swift",
         "AI_HLY/ChatView.swift"
       ]
+    },
+    {
+      "selector": "AI_HLYUITests/HanlinComposerCapabilitiesUITests/testChildActionSearchFindsItsOriginalMiniAppAndKeepsSelectedAction",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "en"
+      ],
+      "coverage_tags": [
+        "forms",
+        "keyboard",
+        "gestures",
+        "draft_retention",
+        "capability_selection"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/Views/Components/ChatViewBottom.swift",
+        "AI_HLY/Downstream/ChatInput/HanlinComposerCapabilities.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/Assistant/NativeAppSefariaTools.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinCapabilityPicker.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinCapabilityConfigurationView.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinMorphComposer.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/HanlinComposerCapabilitiesUITests/testHebrewChildActionSearchFindsItsOriginalMiniAppAndKeepsSelectedAction",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "he"
+      ],
+      "coverage_tags": [
+        "forms",
+        "keyboard",
+        "gestures",
+        "draft_retention",
+        "capability_selection",
+        "rtl"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/Views/Components/ChatViewBottom.swift",
+        "AI_HLY/Downstream/ChatInput/HanlinComposerCapabilities.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/Assistant/NativeAppSefariaTools.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinCapabilityPicker.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinCapabilityConfigurationView.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinMorphComposer.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/HanlinComposerCapabilitiesUITests/testMentionChildActionSearchPreservesDraftAndCaret",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "en"
+      ],
+      "coverage_tags": [
+        "forms",
+        "keyboard",
+        "gestures",
+        "draft_retention",
+        "capability_selection"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/Views/Components/ChatViewBottom.swift",
+        "AI_HLY/Downstream/ChatInput/HanlinComposerCapabilities.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/Assistant/NativeAppSefariaTools.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinCapabilityPicker.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinCapabilityConfigurationView.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinMorphComposer.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/HanlinComposerCapabilitiesUITests/testHebrewMentionChildActionSearchPreservesDraftAndCaret",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "he"
+      ],
+      "coverage_tags": [
+        "forms",
+        "keyboard",
+        "gestures",
+        "draft_retention",
+        "capability_selection",
+        "rtl"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/Views/Components/ChatViewBottom.swift",
+        "AI_HLY/Downstream/ChatInput/HanlinComposerCapabilities.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/Assistant/NativeAppSefariaTools.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinCapabilityPicker.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinCapabilityConfigurationView.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinMorphComposer.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/HanlinComposerCapabilitiesUITests/testSlashChildActionSearchPreservesDraftAndCaret",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "en"
+      ],
+      "coverage_tags": [
+        "forms",
+        "keyboard",
+        "gestures",
+        "draft_retention",
+        "capability_selection"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/Views/Components/ChatViewBottom.swift",
+        "AI_HLY/Downstream/ChatInput/HanlinComposerCapabilities.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/Assistant/NativeAppSefariaTools.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinCapabilityPicker.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinCapabilityConfigurationView.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinMorphComposer.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings"
+      ]
+    },
+    {
+      "selector": "AI_HLYUITests/HanlinComposerCapabilitiesUITests/testHebrewSlashChildActionSearchPreservesDraftAndCaret",
+      "device_families": [
+        "iPhone",
+        "iPad"
+      ],
+      "locales": [
+        "he"
+      ],
+      "coverage_tags": [
+        "forms",
+        "keyboard",
+        "gestures",
+        "draft_retention",
+        "capability_selection",
+        "rtl"
+      ],
+      "fixture_paths": [
+        "AI_HLY/Downstream/AgentDiagnostics/AgentRuntimeUIAcceptanceProvider.swift",
+        "AI_HLY/AI_HLY.swift",
+        "AI_HLY/Views/Components/ChatViewBottom.swift",
+        "AI_HLY/Downstream/ChatInput/HanlinComposerCapabilities.swift",
+        "AI_HLY/NativeAppPlatform/BuiltinApps/Sefaria/Assistant/NativeAppSefariaTools.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinCapabilityPicker.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinCapabilityConfigurationView.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/Composer/HanlinMorphComposer.swift",
+        "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings"
+      ]
     }
   ]
 }
