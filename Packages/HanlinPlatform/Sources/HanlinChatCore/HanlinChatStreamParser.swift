@@ -257,7 +257,7 @@ public final class HanlinChatStreamParser: @unchecked Sendable {
     /// Parses a multi-line SSE chunk into an array of events.
     public func parse(chunk: String) -> [HanlinChatStreamEvent] {
         var events: [HanlinChatStreamEvent] = []
-        let lines = chunk.components(separatedBy: "\n")
+        let lines = chunk.components(separatedBy: CharacterSet(charactersIn: "\r\n"))
         for line in lines {
             if let event = parse(line: line) {
                 events.append(event)
