@@ -1,0 +1,1034 @@
+{
+  "base": "a27b3c930e099874c70561170d7415625a9d578c",
+  "sourceManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/source-manifest01/MANIFEST.json",
+    "bytes": 17747,
+    "sha256": "f37b8f85a526b70e45021e8fc72c30d326c575916a31bec116e7076a77c6005f"
+  },
+  "phases": [
+    {
+      "phase": "baseline-ns",
+      "command": [
+        "/opt/nodejs/bin/node",
+        "--test",
+        "--test-name-pattern",
+        "^Live Activity state",
+        "Scripts/NativeScript/Tests/live-activities.test.mjs"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+      "providerJob": "job_2e8fad611929",
+      "providerWrapperExit": 0,
+      "commandExit": 1,
+      "elapsedSeconds": 0.31776828703004867,
+      "pid": 43304,
+      "pgid": 43304,
+      "sourceSHA256": "e64c0e329a07c8fc6ba14bcb3de0c52b9c574d54eb9e80069b1f49c8e8690b44",
+      "testSHA256": "3a53424361f3ef73460af6873718e30f161494b4ca3b69ccbeb53539a0c84c2a",
+      "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "compilerSHA256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+      "counts": {
+        "tests": 21,
+        "pass": 2,
+        "fail": 19,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "outcomes": [
+        {
+          "status": "FAIL",
+          "name": "start: NaN: direct",
+          "reportedDurationMS": "5.946839"
+        },
+        {
+          "status": "FAIL",
+          "name": "start: NaN: nested",
+          "reportedDurationMS": "0.866846"
+        },
+        {
+          "status": "FAIL",
+          "name": "start: positive infinity: direct",
+          "reportedDurationMS": "0.78521"
+        },
+        {
+          "status": "FAIL",
+          "name": "start: positive infinity: nested",
+          "reportedDurationMS": "0.804394"
+        },
+        {
+          "status": "FAIL",
+          "name": "start: negative infinity: direct",
+          "reportedDurationMS": "0.643054"
+        },
+        {
+          "status": "FAIL",
+          "name": "start: negative infinity: nested",
+          "reportedDurationMS": "0.59566"
+        },
+        {
+          "status": "FAIL",
+          "name": "update: NaN: direct",
+          "reportedDurationMS": "0.695422"
+        },
+        {
+          "status": "FAIL",
+          "name": "update: NaN: nested",
+          "reportedDurationMS": "1.299785"
+        },
+        {
+          "status": "FAIL",
+          "name": "update: positive infinity: direct",
+          "reportedDurationMS": "0.798148"
+        },
+        {
+          "status": "FAIL",
+          "name": "update: positive infinity: nested",
+          "reportedDurationMS": "0.842794"
+        },
+        {
+          "status": "FAIL",
+          "name": "update: negative infinity: direct",
+          "reportedDurationMS": "0.427582"
+        },
+        {
+          "status": "FAIL",
+          "name": "update: negative infinity: nested",
+          "reportedDurationMS": "0.498766"
+        },
+        {
+          "status": "FAIL",
+          "name": "end: NaN: direct",
+          "reportedDurationMS": "0.582655"
+        },
+        {
+          "status": "FAIL",
+          "name": "end: NaN: nested",
+          "reportedDurationMS": "0.342564"
+        },
+        {
+          "status": "FAIL",
+          "name": "end: positive infinity: direct",
+          "reportedDurationMS": "0.605447"
+        },
+        {
+          "status": "FAIL",
+          "name": "end: positive infinity: nested",
+          "reportedDurationMS": "0.332264"
+        },
+        {
+          "status": "FAIL",
+          "name": "end: negative infinity: direct",
+          "reportedDurationMS": "0.576338"
+        },
+        {
+          "status": "FAIL",
+          "name": "end: negative infinity: nested",
+          "reportedDurationMS": "0.612207"
+        },
+        {
+          "status": "FAIL",
+          "name": "Live Activity state rejects non-finite JSON before native dispatch",
+          "reportedDurationMS": "27.274586"
+        },
+        {
+          "status": "PASS",
+          "name": "Live Activity state preserves null and finite values with complete native receipts",
+          "reportedDurationMS": "1.813406"
+        },
+        {
+          "status": "PASS",
+          "name": "Live Activity state preserves native failures without retrying",
+          "reportedDurationMS": "1.1395"
+        }
+      ],
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-baseline-ns01/RESULT.json",
+        "bytes": 1625,
+        "sha256": "510411f6a1a4418870d4cf1c93af5a4eccf7f36dd7ca0f567763d8582432d53e"
+      },
+      "stdout": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-baseline-ns01/stdout.log",
+        "bytes": 26561,
+        "sha256": "78606b8bd8e0039c4cdabb5f1b33324bba3fb0cc414a7105e715737c9bef7e5a"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-baseline-ns01/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "provider": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-baseline-ns01/PROVIDER-TERMINAL.json",
+        "bytes": 30637,
+        "sha256": "40e0172e64589a2027607b4dfbffd231e6020e2eda07903cc44b415a7820b262"
+      },
+      "pairedClosure": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-baseline-ns01/PAIRED-CLOSURE.json",
+        "bytes": 1325,
+        "sha256": "ed66b076a041b377ec9b6ab916217066e493b6ed2c9df9bb48652638a18552d9"
+      },
+      "timedOut": false,
+      "signals": [],
+      "native": "NOT_RUN"
+    },
+    {
+      "phase": "baseline-expo",
+      "command": [
+        "/opt/nodejs/bin/node",
+        "--test",
+        "--test-name-pattern",
+        "^Live Activity state",
+        "Tests/host-services.test.mjs"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/Expo",
+      "providerJob": "job_29c08879f888",
+      "providerWrapperExit": 0,
+      "commandExit": 1,
+      "elapsedSeconds": 4.332192975911312,
+      "pid": 43835,
+      "pgid": 43835,
+      "sourceSHA256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d",
+      "testSHA256": "96dc6fdc6e128498d00352034106f6930d6eb09545b00c80d5ac3125e6dca945",
+      "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "compilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "counts": {
+        "tests": 21,
+        "pass": 2,
+        "fail": 19,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "outcomes": [
+        {
+          "status": "FAIL",
+          "name": "start: NaN: direct",
+          "reportedDurationMS": "622.269125"
+        },
+        {
+          "status": "FAIL",
+          "name": "start: NaN: nested",
+          "reportedDurationMS": "192.725799"
+        },
+        {
+          "status": "FAIL",
+          "name": "start: positive infinity: direct",
+          "reportedDurationMS": "150.769916"
+        },
+        {
+          "status": "FAIL",
+          "name": "start: positive infinity: nested",
+          "reportedDurationMS": "217.355764"
+        },
+        {
+          "status": "FAIL",
+          "name": "start: negative infinity: direct",
+          "reportedDurationMS": "143.540125"
+        },
+        {
+          "status": "FAIL",
+          "name": "start: negative infinity: nested",
+          "reportedDurationMS": "134.447862"
+        },
+        {
+          "status": "FAIL",
+          "name": "update: NaN: direct",
+          "reportedDurationMS": "106.62627"
+        },
+        {
+          "status": "FAIL",
+          "name": "update: NaN: nested",
+          "reportedDurationMS": "91.625348"
+        },
+        {
+          "status": "FAIL",
+          "name": "update: positive infinity: direct",
+          "reportedDurationMS": "52.501715"
+        },
+        {
+          "status": "FAIL",
+          "name": "update: positive infinity: nested",
+          "reportedDurationMS": "64.100799"
+        },
+        {
+          "status": "FAIL",
+          "name": "update: negative infinity: direct",
+          "reportedDurationMS": "44.857369"
+        },
+        {
+          "status": "FAIL",
+          "name": "update: negative infinity: nested",
+          "reportedDurationMS": "73.946411"
+        },
+        {
+          "status": "FAIL",
+          "name": "end: NaN: direct",
+          "reportedDurationMS": "78.952952"
+        },
+        {
+          "status": "FAIL",
+          "name": "end: NaN: nested",
+          "reportedDurationMS": "84.374022"
+        },
+        {
+          "status": "FAIL",
+          "name": "end: positive infinity: direct",
+          "reportedDurationMS": "72.710818"
+        },
+        {
+          "status": "FAIL",
+          "name": "end: positive infinity: nested",
+          "reportedDurationMS": "61.654163"
+        },
+        {
+          "status": "FAIL",
+          "name": "end: negative infinity: direct",
+          "reportedDurationMS": "61.710046"
+        },
+        {
+          "status": "FAIL",
+          "name": "end: negative infinity: nested",
+          "reportedDurationMS": "106.736838"
+        },
+        {
+          "status": "FAIL",
+          "name": "Live Activity state rejects non-finite JSON before native dispatch",
+          "reportedDurationMS": "2374.4476"
+        },
+        {
+          "status": "PASS",
+          "name": "Live Activity state preserves null and finite values with complete native receipts",
+          "reportedDurationMS": "51.553182"
+        },
+        {
+          "status": "PASS",
+          "name": "Live Activity state preserves native failures without retrying",
+          "reportedDurationMS": "55.036411"
+        }
+      ],
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-baseline-expo01/RESULT.json",
+        "bytes": 1599,
+        "sha256": "9f113072a6bb7960efdfc5065dc19dd5515f526bd98935966a6c362ba79c57c6"
+      },
+      "stdout": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-baseline-expo01/stdout.log",
+        "bytes": 23416,
+        "sha256": "c22c740a6e9776f21000f4cb3748c56bf69dcddc9cd063db89a1108f202406ae"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-baseline-expo01/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "provider": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-baseline-expo01/PROVIDER-TERMINAL.json",
+        "bytes": 27392,
+        "sha256": "2cf15f6b316c3b01c3633a60b168c4c4b40d42bf37691ea2c56d1f1850dcc6e9"
+      },
+      "pairedClosure": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-baseline-expo01/PAIRED-CLOSURE.json",
+        "bytes": 1327,
+        "sha256": "2edaa5e4b9424f91442007a1d4a0c8a3ebe7e785f16d6c03ca5ff09459c41e8a"
+      },
+      "timedOut": false,
+      "signals": [],
+      "native": "NOT_RUN"
+    },
+    {
+      "phase": "generator-write",
+      "command": [
+        "/opt/nodejs/bin/node",
+        "Scripts/NativeScript/build-host-services.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+        "--write"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+      "providerJob": "job_ecb8731a6320",
+      "providerWrapperExit": 0,
+      "commandExit": 0,
+      "elapsedSeconds": 11.095703696948476,
+      "pid": 47568,
+      "pgid": 47568,
+      "sourceSHA256": "c4c9290215382ccc08a70796735663482cdda34b3f7c8c6b8f73084bd55ebd44",
+      "testSHA256": "3a53424361f3ef73460af6873718e30f161494b4ca3b69ccbeb53539a0c84c2a",
+      "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "compilerSHA256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+      "counts": null,
+      "outcomes": [],
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-generator-write01/RESULT.json",
+        "bytes": 1699,
+        "sha256": "2d386e8d4c12065dc37f79732ef7f1f8a6983f251e94371df42bf1efa5be7020"
+      },
+      "stdout": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-generator-write01/stdout.log",
+        "bytes": 112,
+        "sha256": "7f655f532fc99ed42bc980f3062eea39147697d1bf6d6a3cfd8aeaeabf55e6d3"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-generator-write01/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "provider": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-generator-write01/PROVIDER-TERMINAL.json",
+        "bytes": 4046,
+        "sha256": "970d32c5d321f2cefb5241b2269e9b84925e59f76e08de89c4aa8af1510205c4"
+      },
+      "pairedClosure": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-generator-write01/PAIRED-CLOSURE.json",
+        "bytes": 2676,
+        "sha256": "6f5fcf6b3776a73194b1a9d9c090b9d604ffee573dc29f6a393eb3703a4e1a84"
+      },
+      "timedOut": false,
+      "signals": [],
+      "native": "NOT_RUN"
+    },
+    {
+      "phase": "candidate-check",
+      "command": [
+        "/opt/nodejs/bin/node",
+        "Scripts/NativeScript/build-host-services.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+        "--check"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+      "providerJob": "job_0c810511cdd5",
+      "providerWrapperExit": 0,
+      "commandExit": 0,
+      "elapsedSeconds": 15.504835957079194,
+      "pid": 51103,
+      "pgid": 51103,
+      "sourceSHA256": "c4c9290215382ccc08a70796735663482cdda34b3f7c8c6b8f73084bd55ebd44",
+      "testSHA256": "3a53424361f3ef73460af6873718e30f161494b4ca3b69ccbeb53539a0c84c2a",
+      "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "compilerSHA256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+      "counts": {
+        "tests": 19,
+        "pass": 19,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "outcomes": [
+        {
+          "status": "PASS",
+          "name": "workspace facade retains its native provider and does not retry an acknowledged publication",
+          "reportedDurationMS": "6.1619"
+        },
+        {
+          "status": "PASS",
+          "name": "bound action handlers retain their provider across overlapping async results",
+          "reportedDurationMS": "1.522413"
+        },
+        {
+          "status": "PASS",
+          "name": "malformed input and synchronous or asynchronous handler failures return one owned error",
+          "reportedDurationMS": "0.952756"
+        },
+        {
+          "status": "PASS",
+          "name": "untyped invalid output is rejected at the existing native JSON boundary",
+          "reportedDurationMS": "0.331188"
+        },
+        {
+          "status": "PASS",
+          "name": "non-string handler error messages fail once and retain the provider for the next request",
+          "reportedDurationMS": "0.787668"
+        },
+        {
+          "status": "PASS",
+          "name": "unprintable handler rejections fail once while ordinary strings and later requests remain usable",
+          "reportedDurationMS": "0.763304"
+        },
+        {
+          "status": "PASS",
+          "name": "root NaN",
+          "reportedDurationMS": "0.634335"
+        },
+        {
+          "status": "PASS",
+          "name": "root positive Infinity",
+          "reportedDurationMS": "1.459237"
+        },
+        {
+          "status": "PASS",
+          "name": "root negative Infinity",
+          "reportedDurationMS": "0.405864"
+        },
+        {
+          "status": "PASS",
+          "name": "nested object NaN",
+          "reportedDurationMS": "3.276194"
+        },
+        {
+          "status": "PASS",
+          "name": "nested array positive Infinity",
+          "reportedDurationMS": "0.237116"
+        },
+        {
+          "status": "PASS",
+          "name": "nested object-array negative Infinity",
+          "reportedDurationMS": "0.241922"
+        },
+        {
+          "status": "PASS",
+          "name": "non-finite action results fail once and the same provider services the next request",
+          "reportedDurationMS": "8.18109"
+        },
+        {
+          "status": "PASS",
+          "name": "finite numeric action results and explicit null retain their JSON value",
+          "reportedDurationMS": "0.484931"
+        },
+        {
+          "status": "PASS",
+          "name": "files transport retains original wire operations, areas and missing versus empty bytes",
+          "reportedDurationMS": "5.166694"
+        },
+        {
+          "status": "PASS",
+          "name": "files transport captures independent providers across reverse-order completion",
+          "reportedDurationMS": "0.520699"
+        },
+        {
+          "status": "PASS",
+          "name": "files transport propagates actual native errors without retry or a fallback route",
+          "reportedDurationMS": "1.296615"
+        },
+        {
+          "status": "PASS",
+          "name": "files transport rejects missing, malformed or false read/write/delete/list receipts",
+          "reportedDurationMS": "1.708251"
+        },
+        {
+          "status": "PASS",
+          "name": "files transport reports a write only after the original operation acknowledges it",
+          "reportedDurationMS": "0.58628"
+        }
+      ],
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-candidate-check01/RESULT.json",
+        "bytes": 1806,
+        "sha256": "f9b30eb4a6b830c9f8425066b604c65102d52bbd8433a3cdd83adcfe28131204"
+      },
+      "stdout": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-candidate-check01/stdout.log",
+        "bytes": 1875,
+        "sha256": "714094facffd0884b77531312b21657bebd9142562a3767513ffa12a5055376b"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-candidate-check01/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "provider": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-candidate-check01/PROVIDER-TERMINAL.json",
+        "bytes": 4639,
+        "sha256": "c3892dad59afb97d578a3a11a3444b436e71313a8f2a52a8b3d33ea397527e23"
+      },
+      "pairedClosure": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-candidate-check01/PAIRED-CLOSURE.json",
+        "bytes": 2676,
+        "sha256": "66c60443242fd2b2b736e6fb1a12ce3bab95cb9f9aa1c859dd2dd228501cf9fa"
+      },
+      "timedOut": false,
+      "signals": [],
+      "native": "NOT_RUN"
+    },
+    {
+      "phase": "candidate-ns",
+      "command": [
+        "/opt/nodejs/bin/node",
+        "--test",
+        "Scripts/NativeScript/Tests/live-activities.test.mjs"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+      "providerJob": "job_7c4114b077d9",
+      "providerWrapperExit": 0,
+      "commandExit": 0,
+      "elapsedSeconds": 0.3162119669141248,
+      "pid": 52088,
+      "pgid": 52088,
+      "sourceSHA256": "c4c9290215382ccc08a70796735663482cdda34b3f7c8c6b8f73084bd55ebd44",
+      "testSHA256": "3a53424361f3ef73460af6873718e30f161494b4ca3b69ccbeb53539a0c84c2a",
+      "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "compilerSHA256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+      "counts": {
+        "tests": 23,
+        "pass": 23,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "outcomes": [
+        {
+          "status": "PASS",
+          "name": "Live Activity operations stay bound to their owning native session and return its actual values",
+          "reportedDurationMS": "8.39145"
+        },
+        {
+          "status": "PASS",
+          "name": "The typed facade propagates an actual native failure without a fabricated activity id",
+          "reportedDurationMS": "1.79468"
+        },
+        {
+          "status": "PASS",
+          "name": "start: NaN: direct",
+          "reportedDurationMS": "1.439516"
+        },
+        {
+          "status": "PASS",
+          "name": "start: NaN: nested",
+          "reportedDurationMS": "0.901117"
+        },
+        {
+          "status": "PASS",
+          "name": "start: positive infinity: direct",
+          "reportedDurationMS": "0.688801"
+        },
+        {
+          "status": "PASS",
+          "name": "start: positive infinity: nested",
+          "reportedDurationMS": "0.584911"
+        },
+        {
+          "status": "PASS",
+          "name": "start: negative infinity: direct",
+          "reportedDurationMS": "1.233559"
+        },
+        {
+          "status": "PASS",
+          "name": "start: negative infinity: nested",
+          "reportedDurationMS": "0.868931"
+        },
+        {
+          "status": "PASS",
+          "name": "update: NaN: direct",
+          "reportedDurationMS": "1.208498"
+        },
+        {
+          "status": "PASS",
+          "name": "update: NaN: nested",
+          "reportedDurationMS": "0.651686"
+        },
+        {
+          "status": "PASS",
+          "name": "update: positive infinity: direct",
+          "reportedDurationMS": "1.971039"
+        },
+        {
+          "status": "PASS",
+          "name": "update: positive infinity: nested",
+          "reportedDurationMS": "4.565374"
+        },
+        {
+          "status": "PASS",
+          "name": "update: negative infinity: direct",
+          "reportedDurationMS": "0.483305"
+        },
+        {
+          "status": "PASS",
+          "name": "update: negative infinity: nested",
+          "reportedDurationMS": "1.612197"
+        },
+        {
+          "status": "PASS",
+          "name": "end: NaN: direct",
+          "reportedDurationMS": "0.490635"
+        },
+        {
+          "status": "PASS",
+          "name": "end: NaN: nested",
+          "reportedDurationMS": "0.341918"
+        },
+        {
+          "status": "PASS",
+          "name": "end: positive infinity: direct",
+          "reportedDurationMS": "0.291136"
+        },
+        {
+          "status": "PASS",
+          "name": "end: positive infinity: nested",
+          "reportedDurationMS": "0.425813"
+        },
+        {
+          "status": "PASS",
+          "name": "end: negative infinity: direct",
+          "reportedDurationMS": "0.250996"
+        },
+        {
+          "status": "PASS",
+          "name": "end: negative infinity: nested",
+          "reportedDurationMS": "0.295945"
+        },
+        {
+          "status": "PASS",
+          "name": "Live Activity state rejects non-finite JSON before native dispatch",
+          "reportedDurationMS": "24.545971"
+        },
+        {
+          "status": "PASS",
+          "name": "Live Activity state preserves null and finite values with complete native receipts",
+          "reportedDurationMS": "1.49416"
+        },
+        {
+          "status": "PASS",
+          "name": "Live Activity state preserves native failures without retrying",
+          "reportedDurationMS": "1.158629"
+        }
+      ],
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-candidate-ns01/RESULT.json",
+        "bytes": 1596,
+        "sha256": "9a0c0ce4095c93749331e08316813cff71dc790db60bc40868ed5fbebffd103e"
+      },
+      "stdout": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-candidate-ns01/stdout.log",
+        "bytes": 1512,
+        "sha256": "43be2cfa8b4a64befff6070bb1f3bb3d14fc530d8323e97b738d2fa592368804"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-candidate-ns01/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "provider": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-candidate-ns01/PROVIDER-TERMINAL.json",
+        "bytes": 5535,
+        "sha256": "dc709739b9b72dcac3c6f89fb485f1b62e8ecea1afd94a22cd4acfe98cd730f5"
+      },
+      "pairedClosure": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-candidate-ns01/PAIRED-CLOSURE.json",
+        "bytes": 2673,
+        "sha256": "9e5e5752d6149d7cc2922f58d63d0a71160aa8c0bb56087a8466c349af366f21"
+      },
+      "timedOut": false,
+      "signals": [],
+      "native": "NOT_RUN"
+    },
+    {
+      "phase": "candidate-expo",
+      "command": [
+        "/opt/nodejs/bin/node",
+        "--test",
+        "Tests/host-services.test.mjs"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/Expo",
+      "providerJob": "job_191546f80b6a",
+      "providerWrapperExit": 0,
+      "commandExit": 0,
+      "elapsedSeconds": 3.33976017893292,
+      "pid": 52596,
+      "pgid": 52596,
+      "sourceSHA256": "2fa070e06c80b7d8425a2e9a731ad702e34caa86bad96f650498d298dae7b309",
+      "testSHA256": "96dc6fdc6e128498d00352034106f6930d6eb09545b00c80d5ac3125e6dca945",
+      "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "compilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "counts": {
+        "tests": 51,
+        "pass": 51,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "outcomes": [
+        {
+          "status": "PASS",
+          "name": "file bytes roundtrip without browser globals, including empty and all byte values",
+          "reportedDurationMS": "317.588043"
+        },
+        {
+          "status": "PASS",
+          "name": "native rejection is preserved; absent Base64 stays distinct from empty data",
+          "reportedDurationMS": "210.504004"
+        },
+        {
+          "status": "PASS",
+          "name": "Expo assistant uses the actual shared facade through the bound native module",
+          "reportedDurationMS": "98.756641"
+        },
+        {
+          "status": "PASS",
+          "name": "Apple facade preserves complete native envelopes and schema revisions",
+          "reportedDurationMS": "56.283624"
+        },
+        {
+          "status": "PASS",
+          "name": "Apple facade does not retry rejected mutations or suppress native failures",
+          "reportedDurationMS": "46.3164"
+        },
+        {
+          "status": "PASS",
+          "name": "Apple shared Expo facade rejects lossy JSON instead of changing native intent",
+          "reportedDurationMS": "52.253237"
+        },
+        {
+          "status": "PASS",
+          "name": "complete: false",
+          "reportedDurationMS": "48.763695"
+        },
+        {
+          "status": "PASS",
+          "name": "complete: missing",
+          "reportedDurationMS": "46.123243"
+        },
+        {
+          "status": "PASS",
+          "name": "complete: null",
+          "reportedDurationMS": "48.360211"
+        },
+        {
+          "status": "PASS",
+          "name": "complete: string",
+          "reportedDurationMS": "41.459399"
+        },
+        {
+          "status": "PASS",
+          "name": "complete: array",
+          "reportedDurationMS": "66.236135"
+        },
+        {
+          "status": "PASS",
+          "name": "complete: scalar",
+          "reportedDurationMS": "35.500696"
+        },
+        {
+          "status": "PASS",
+          "name": "cancel: false",
+          "reportedDurationMS": "46.237632"
+        },
+        {
+          "status": "PASS",
+          "name": "cancel: missing",
+          "reportedDurationMS": "40.44414"
+        },
+        {
+          "status": "PASS",
+          "name": "cancel: null",
+          "reportedDurationMS": "65.264101"
+        },
+        {
+          "status": "PASS",
+          "name": "cancel: string",
+          "reportedDurationMS": "36.781406"
+        },
+        {
+          "status": "PASS",
+          "name": "cancel: array",
+          "reportedDurationMS": "47.240647"
+        },
+        {
+          "status": "PASS",
+          "name": "cancel: scalar",
+          "reportedDurationMS": "40.353793"
+        },
+        {
+          "status": "PASS",
+          "name": "MiniApps commit ACK rejects invalid receipts before return and permits a valid retry",
+          "reportedDurationMS": "567.393648"
+        },
+        {
+          "status": "PASS",
+          "name": "MiniApps commit ACK waits for the bound native response and preserves accepted return behavior",
+          "reportedDurationMS": "151.129827"
+        },
+        {
+          "status": "PASS",
+          "name": "MiniApps commit ACK preserves native rejection identity without requesting return",
+          "reportedDurationMS": "73.614673"
+        },
+        {
+          "status": "PASS",
+          "name": "NaN: direct",
+          "reportedDurationMS": "36.685782"
+        },
+        {
+          "status": "PASS",
+          "name": "NaN: nested",
+          "reportedDurationMS": "60.809756"
+        },
+        {
+          "status": "PASS",
+          "name": "positive infinity: direct",
+          "reportedDurationMS": "33.474166"
+        },
+        {
+          "status": "PASS",
+          "name": "positive infinity: nested",
+          "reportedDurationMS": "35.366548"
+        },
+        {
+          "status": "PASS",
+          "name": "negative infinity: direct",
+          "reportedDurationMS": "39.180038"
+        },
+        {
+          "status": "PASS",
+          "name": "negative infinity: nested",
+          "reportedDurationMS": "38.998995"
+        },
+        {
+          "status": "PASS",
+          "name": "Prepared widget props reject non-finite JSON before native publication",
+          "reportedDurationMS": "246.363075"
+        },
+        {
+          "status": "PASS",
+          "name": "Prepared widget props preserve null, finite values and complete native receipts",
+          "reportedDurationMS": "34.353163"
+        },
+        {
+          "status": "PASS",
+          "name": "Prepared widget props leave legacy storage and native rejection unchanged",
+          "reportedDurationMS": "38.328102"
+        },
+        {
+          "status": "PASS",
+          "name": "start: NaN: direct",
+          "reportedDurationMS": "45.160194"
+        },
+        {
+          "status": "PASS",
+          "name": "start: NaN: nested",
+          "reportedDurationMS": "78.747231"
+        },
+        {
+          "status": "PASS",
+          "name": "start: positive infinity: direct",
+          "reportedDurationMS": "40.657471"
+        },
+        {
+          "status": "PASS",
+          "name": "start: positive infinity: nested",
+          "reportedDurationMS": "30.19341"
+        },
+        {
+          "status": "PASS",
+          "name": "start: negative infinity: direct",
+          "reportedDurationMS": "31.521811"
+        },
+        {
+          "status": "PASS",
+          "name": "start: negative infinity: nested",
+          "reportedDurationMS": "34.052923"
+        },
+        {
+          "status": "PASS",
+          "name": "update: NaN: direct",
+          "reportedDurationMS": "26.827598"
+        },
+        {
+          "status": "PASS",
+          "name": "update: NaN: nested",
+          "reportedDurationMS": "33.131044"
+        },
+        {
+          "status": "PASS",
+          "name": "update: positive infinity: direct",
+          "reportedDurationMS": "34.803765"
+        },
+        {
+          "status": "PASS",
+          "name": "update: positive infinity: nested",
+          "reportedDurationMS": "26.495325"
+        },
+        {
+          "status": "PASS",
+          "name": "update: negative infinity: direct",
+          "reportedDurationMS": "68.543904"
+        },
+        {
+          "status": "PASS",
+          "name": "update: negative infinity: nested",
+          "reportedDurationMS": "27.14637"
+        },
+        {
+          "status": "PASS",
+          "name": "end: NaN: direct",
+          "reportedDurationMS": "29.813408"
+        },
+        {
+          "status": "PASS",
+          "name": "end: NaN: nested",
+          "reportedDurationMS": "26.752471"
+        },
+        {
+          "status": "PASS",
+          "name": "end: positive infinity: direct",
+          "reportedDurationMS": "27.933992"
+        },
+        {
+          "status": "PASS",
+          "name": "end: positive infinity: nested",
+          "reportedDurationMS": "25.148631"
+        },
+        {
+          "status": "PASS",
+          "name": "end: negative infinity: direct",
+          "reportedDurationMS": "31.074243"
+        },
+        {
+          "status": "PASS",
+          "name": "end: negative infinity: nested",
+          "reportedDurationMS": "35.187746"
+        },
+        {
+          "status": "PASS",
+          "name": "Live Activity state rejects non-finite JSON before native dispatch",
+          "reportedDurationMS": "657.860914"
+        },
+        {
+          "status": "PASS",
+          "name": "Live Activity state preserves null and finite values with complete native receipts",
+          "reportedDurationMS": "94.570478"
+        },
+        {
+          "status": "PASS",
+          "name": "Live Activity state preserves native failures without retrying",
+          "reportedDurationMS": "25.878893"
+        }
+      ],
+      "result": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-candidate-expo01/RESULT.json",
+        "bytes": 1611,
+        "sha256": "4c5e5871c2e1bd5683ae02237bf3f25ecfb41f7aa153b3da35d8f1dad28ab7fe"
+      },
+      "stdout": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-candidate-expo01/stdout.log",
+        "bytes": 3320,
+        "sha256": "464b3c207dfd50cb890da61092db094f9b55cd34f35cd226ca3b3497affd4254"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-candidate-expo01/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "provider": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-candidate-expo01/PROVIDER-TERMINAL.json",
+        "bytes": 7539,
+        "sha256": "42014eed78bfaf6ee33b625c01bac31b5bacbbab6acd696d2a4c93a7f86a56ed"
+      },
+      "pairedClosure": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-candidate-expo01/PAIRED-CLOSURE.json",
+        "bytes": 2675,
+        "sha256": "0352c3b8bf4c7cb2d805571a5455e79efe24b653f46ab0948799a15316920f85"
+      },
+      "timedOut": false,
+      "signals": [],
+      "native": "NOT_RUN"
+    }
+  ],
+  "actualChildInvocations": 6,
+  "baselineCommands": 2,
+  "generatorWriteCommands": 1,
+  "generatorCheckCommands": 1,
+  "fullAffectedFileCommands": 2,
+  "summary": "Both baselines preserve 2 PASS/19 FAIL each; candidate NativeScript23 PASS, Expo51 PASS; original generator check owns19 PASS. Separate real commands, not a single combined suite.",
+  "native": "NOT_RUN"
+}

@@ -102,6 +102,12 @@ async function invoke<T>(operation: string, payload: unknown): Promise<T> {
         throw new Error('Prepared widget props contain a non-finite number.');
       }
       return value;
+    } : (operation === 'liveActivities.start' || operation === 'liveActivities.update'
+      || operation === 'liveActivities.end') ? (_key, value: unknown) => {
+      if (typeof value === 'number' && !Number.isFinite(value)) {
+        throw new Error('Live Activity payload contains a non-finite number.');
+      }
+      return value;
     } : undefined));
   const value: unknown = JSON.parse(response);
   if ((operation === 'miniapps.complete' || operation === 'miniapps.cancel') &&

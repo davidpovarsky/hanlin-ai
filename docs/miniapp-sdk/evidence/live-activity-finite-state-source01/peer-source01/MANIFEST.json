@@ -1,0 +1,40 @@
+{
+  "schema": "INDEPENDENT_PEER_MANIFEST_1",
+  "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-live-activity-finite-state-source01",
+  "atUTC": "2026-12-10T05:17:16.241887+00:00",
+  "files": [
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 37193,
+      "sha256": "64ee9f9a345ae92845f905e4054c44bbf801b8475144d6973dda19e8ccec74c0",
+      "mode": "0o644"
+    },
+    {
+      "path": "CONTROL-AND-NATIVE-READSET.json",
+      "bytes": 25629,
+      "sha256": "7a2dec0e92156163c9d6d4866de7cbed0a9521257845cc8f93b5d6bafc948ae7",
+      "mode": "0o644"
+    },
+    {
+      "path": "BASELINE-OUTCOME-JOINS.json",
+      "bytes": 11450,
+      "sha256": "f6013c9c4ea1cf654ba2b966b796e4cff96a76eff6c5422e80db3a868893c495",
+      "mode": "0o644"
+    },
+    {
+      "path": "REVIEW.json",
+      "bytes": 10854,
+      "sha256": "8bdd3c6603f07a48a732dbe10c95c41721489854b0c78482061dd0af0e67799b",
+      "mode": "0o644"
+    },
+    {
+      "path": "READ-DIAGNOSTIC.json",
+      "bytes": 1916,
+      "sha256": "31bb124748aaaf7d9ff32cbd5d2b506656fdaf66dcd13c5bb0e25c4ce76c2072",
+      "mode": "0o644"
+    }
+  ],
+  "payloadCount": 5,
+  "payloadBytes": 87042,
+  "sourceManifestSHA256": "f37b8f85a526b70e45021e8fc72c30d326c575916a31bec116e7076a77c6005f"
+}

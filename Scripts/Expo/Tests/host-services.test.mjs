@@ -288,3 +288,81 @@ test('Prepared widget props leave legacy storage and native rejection unchanged'
   assert.deepEqual(calls[1], {operation: 'widgets.publishPrepared', payload: request});
   assert.equal(calls.length, 2, 'Native rejection must not trigger another publication or fallback');
 });
+
+
+test('Live Activity state rejects non-finite JSON before native dispatch', async t => {
+  for (const operation of ['start', 'update', 'end']) {
+    for (const [label, value] of [['NaN', NaN], ['positive infinity', Infinity], ['negative infinity', -Infinity]]) {
+      for (const location of ['direct', 'nested']) {
+        await t.test(operation + ': ' + label + ': ' + location, async () => {
+          const calls = [];
+          const receipt = operation === 'start' ? {activityID: 'native-state-fixture', revision: 7} : {ok: true, revision: 7};
+          const host = facade({async invoke(action, json) {
+            calls.push({action, payload: JSON.parse(json)});
+            return JSON.stringify(receipt);
+          }});
+          const root = {kind: 'text', properties: {text: 'state'}};
+          const call = state => operation === 'start' ? host.liveActivities.start({root, state})
+            : host.liveActivities[operation]('native-state-fixture', {state});
+          const state = location === 'direct' ? value : {items: [{value}]};
+          let pending;
+          assert.doesNotThrow(() => { pending = call(state); });
+          assert.equal(typeof pending.then, 'function', 'Serialization errors must reject the existing Promise');
+          const attempted = await pending.then(value => ({value}), error => ({error}));
+          assert.deepEqual(calls, [], 'Invalid state must not reach the native Live Activity provider');
+          assert.equal(attempted.error?.message, 'Live Activity payload contains a non-finite number.');
+          assert.equal(Object.hasOwn(attempted, 'value'), false);
+          assert.equal(Object.is(location === 'direct' ? state : state.items[0].value, value), true);
+
+          const valid = {items: [null, {value: 3.5}]};
+          assert.deepEqual(JSON.parse(JSON.stringify(await call(valid))), receipt);
+          assert.deepEqual(calls, [{
+            action: 'liveActivities.' + operation,
+            payload: operation === 'start' ? {root, state: valid} : {state: valid, activityID: 'native-state-fixture'},
+          }]);
+        });
+      }
+    }
+  }
+});
+
+test('Live Activity state preserves null and finite values with complete native receipts', async () => {
+  const calls = [];
+  const host = facade({async invoke(action, json) {
+    const payload = JSON.parse(json); calls.push({action, payload});
+    return JSON.stringify({activityID: 'native-preserved-id', ok: true, revision: 19, state: payload.state});
+  }});
+  const root = {kind: 'text', properties: {text: 'שלום 🙂'}};
+  const states = [null, 0, -3.5, {
+    empty: '', enabled: true, absent: null, largest: Number.MAX_VALUE, smallest: Number.MIN_VALUE,
+    items: [null, 42, {score: 0.125, children: []}],
+  }];
+  for (const operation of ['start', 'update', 'end']) {
+    for (const state of states) {
+      const payload = operation === 'start' ? {root, state} : {state, activityID: 'native-preserved-id'};
+      const result = operation === 'start' ? await host.liveActivities.start(payload)
+        : await host.liveActivities[operation]('native-preserved-id', {state});
+      assert.deepEqual(JSON.parse(JSON.stringify(result)), {activityID: 'native-preserved-id', ok: true, revision: 19, state});
+      assert.deepEqual(calls.at(-1), {action: 'liveActivities.' + operation, payload});
+    }
+  }
+  assert.equal(calls.length, 12, 'One native dispatch per accepted request');
+});
+
+test('Live Activity state preserves native failures without retrying', async () => {
+  const calls = [];
+  const expected = new Error('Native Live Activity fixture rejection');
+  const host = facade({async invoke(action, json) {
+    calls.push({action, payload: JSON.parse(json)});
+    throw expected;
+  }});
+  for (const operation of ['start', 'update', 'end']) {
+    const request = {root: {kind: 'text', properties: {text: 'valid'}}, state: {count: 1}};
+    const pending = operation === 'start' ? host.liveActivities.start(request)
+      : host.liveActivities[operation]('native-existing-id', request);
+    await assert.rejects(pending, error => error === expected);
+    assert.equal(calls.at(-1).action, 'liveActivities.' + operation);
+    if (operation !== 'start') assert.equal(calls.at(-1).payload.activityID, 'native-existing-id');
+  }
+  assert.equal(calls.length, 3, 'Native rejection must not retry or request another activity');
+});

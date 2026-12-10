@@ -1,0 +1,43 @@
+{
+  "phase": "baseline-expo",
+  "atUTC": "2026-12-10T05:11:26.631807+00:00",
+  "providerJob": "job_29c08879f888",
+  "providerSHA256": "2cf15f6b316c3b01c3633a60b168c4c4b40d42bf37691ea2c56d1f1850dcc6e9",
+  "resultSHA256": "9f113072a6bb7960efdfc5065dc19dd5515f526bd98935966a6c362ba79c57c6",
+  "commandExit": 1,
+  "timedOut": false,
+  "signals": [],
+  "observations": [
+    {
+      "atUTC": "2026-12-10T05:11:25.578041+00:00",
+      "pid": 43835,
+      "pgid": 43835,
+      "closure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      },
+      "all196IdentitiesExact": true,
+      "identitiesSHA256": "b31da6265253bddf2be9b00609ddb96a00a06999eb1dad384a63506fd339106c",
+      "dependencyLinksExact": 2
+    },
+    {
+      "atUTC": "2026-12-10T05:11:26.548818+00:00",
+      "pid": 43835,
+      "pgid": 43835,
+      "closure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      },
+      "all196IdentitiesExact": true,
+      "identitiesSHA256": "b31da6265253bddf2be9b00609ddb96a00a06999eb1dad384a63506fd339106c",
+      "dependencyLinksExact": 2
+    }
+  ],
+  "sourceRows": 40,
+  "dependencyRows": 144,
+  "ownedMetadataRows": 6,
+  "retainedRows": 6,
+  "knownProcessClosureOnly": true,
+  "status": " M Scripts/Expo/Tests/host-services.test.mjs\n M Scripts/NativeScript/Tests/live-activities.test.mjs\n",
+  "native": "NOT_RUN"
+}

@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_0c810511cdd5",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796880171.4298563,
+    "started_at": "2026-12-10T05:22:51.453508+00:00",
+    "finished_at": "2026-12-10T05:23:07.758045+00:00",
+    "duration_s": 16.3,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 180,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"result\": {\"command\": [\"/opt/nodejs/bin/node\", \"Scripts/NativeScript/build-host-services.mjs\", \"--typescript-module\", \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js\", \"--check\"], \"cwd\": \"/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3\", \"generatedFreezeSHA256\": \"389ade3b86329b40f63d0e5f7d7a337aba3728976e163d94977f16d07c430b67\", \"sourceSHA256\": \"c4c9290215382ccc08a70796735663482cdda34b3f7c8c6b8f73084bd55ebd44\", \"testSHA256\": \"3a53424361f3ef73460af6873718e30f161494b4ca3b69ccbeb53539a0c84c2a\", \"generatorSHA256\": \"de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08\", \"nodeSHA256\": \"67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c\", \"compilerSHA256\": \"3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675\", \"at\": \"2026-12-10T05:22:52.227188+00:00\", \"freeBytes\": 5904297984, \"memAvailableBytes\": 6323249152, \"deadlineSeconds\": 60, \"drainSeconds\": 5, \"pid\": 51103, \"pgid\": 51103, \"exit\": 0, \"elapsedSeconds\": 15.504835957079194, \"timedOut\": false, \"signals\": [], \"closure\": {\"pid\": \"ESRCH\", \"pgid\": \"ESRCH\"}, \"postTestSHA256\": \"3a53424361f3ef73460af6873718e30f161494b4ca3b69ccbeb53539a0c84c2a\", \"stdoutSHA256\": \"714094facffd0884b77531312b21657bebd9142562a3767513ffa12a5055376b\", \"stderrSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"atEnd\": \"2026-12-10T05:23:07.742496+00:00\", \"allSourceAndOutputBytesUnchangedDuringCheck\": true, \"claim\": \"One unchanged original producer --check invocation owns original type fixtures, generated drift and both existing Node test files. Native execution is separate and NOT_RUN.\"}, \"resultSHA256\": \"f9b30eb4a6b830c9f8425066b604c65102d52bbd8433a3cdd83adcfe28131204\", \"stdout\": \"\\u2714 workspace facade retains its native provider and does not retry an acknowledged publication (6.1619ms)\\n\\u2714 bound action handlers retain their provider across overlapping async results (1.522413ms)\\n\\u2714 malformed input and synchronous or asynchronous handler failures return one owned error (0.952756ms)\\n\\u2714 untyped invalid output is rejected at the existing native JSON boundary (0.331188ms)\\n\\u2714 non-string handler error messages fail once and retain the provider for the next request (0.787668ms)\\n\\u2714 unprintable handler rejections fail once while ordinary strings and later requests remain usable (0.763304ms)\\n\\u25b6 non-finite action results fail once and the same provider services the next request\\n  \\u2714 root NaN (0.634335ms)\\n  \\u2714 root positive Infinity (1.459237ms)\\n  \\u2714 root negative Infinity (0.405864ms)\\n  \\u2714 nested object NaN (3.276194ms)\\n  \\u2714 nested array positive Infinity (0.237116ms)\\n  \\u2714 nested object-array negative Infinity (0.241922ms)\\n\\u2714 non-finite action results fail once and the same provider services the next request (8.18109ms)\\n\\u2714 finite numeric action results and explicit null retain their JSON value (0.484931ms)\\n\\u2714 files transport retains original wire operations, areas and missing versus empty bytes (5.166694ms)\\n\\u2714 files transport captures independent providers across reverse-order completion (0.520699ms)\\n\\u2714 files transport propagates actual native errors without retry or a fallback route (1.296615ms)\\n\\u2714 files transport rejects missing, malformed or false read/write/delete/list receipts (1.708251ms)\\n\\u2714 files transport reports a write only after the original operation acknowledges it (0.58628ms)\\n\\u2139 tests 19\\n\\u2139 suites 0\\n\\u2139 pass 19\\n\\u2139 fail 0\\n\\u2139 cancelled 0\\n\\u2139 skipped 0\\n\\u2139 todo 0\\n\\u2139 duration_ms 238.908214\\nPASS: TypeScript5.9.3 strict native facade, declarations and JS unchanged; native execution is a separate gate.\\n\", \"stderr\": \"\"}"
+  }
+}

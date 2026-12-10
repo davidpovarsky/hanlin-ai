@@ -1,0 +1,430 @@
+{
+  "status": "GENERATOR_SUCCEEDED_PHYSICAL_INDEX_GUARD_CHANGED_CONTINUATION_PENDING",
+  "atUTC": "2026-12-10T05:21:04.874953+00:00",
+  "sourceIndexBefore": {
+    "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-live-activity-finite-state-3be487f3/index",
+    "bytes": 5087687,
+    "sha256": "e37f636503abc87e9e468c028d8f6382a7c9edbc90def3d463031c00bd0f15f3",
+    "mode": "0o664",
+    "uid": 0,
+    "nlink": 1,
+    "inode": 5000513,
+    "device": 2049,
+    "mtimeNs": 1796878594053427224
+  },
+  "sourceIndexAfter": {
+    "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-live-activity-finite-state-3be487f3/index",
+    "bytes": 5087687,
+    "sha256": "b07cdbb531b6755fdc968ac8c1901abb2a55b5ec447d7932c29a0b895dc8c0b3",
+    "mode": "0o664",
+    "uid": 0,
+    "nlink": 1,
+    "inode": 5003966,
+    "device": 2049,
+    "mtimeNs": 1796879819882502624
+  },
+  "diagnostic": {
+    "atUTC": "2026-12-10T05:19:33.831577+00:00",
+    "metadata": [
+      {
+        "cohort": "ownMetadata",
+        "before": {
+          "path": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/.git",
+          "bytes": 113,
+          "sha256": "7cdd8a10e9dd42acf9faa40079565c0483b81f3cc01dcb9a8b83d66e5f2a84b4",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 4225419,
+          "device": 2049,
+          "mtimeNs": 1796878592199657250
+        },
+        "current": {
+          "path": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/.git",
+          "bytes": 113,
+          "sha256": "7cdd8a10e9dd42acf9faa40079565c0483b81f3cc01dcb9a8b83d66e5f2a84b4",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 4225419,
+          "device": 2049,
+          "mtimeNs": 1796878592199657250
+        },
+        "changedKeys": []
+      },
+      {
+        "cohort": "ownMetadata",
+        "before": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-live-activity-finite-state-3be487f3/HEAD",
+          "bytes": 65,
+          "sha256": "5d7bd901d9bb830e1a086bb1a9cad3d0d236f2cc2c02d0ab85c7708551787fa6",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 5000456,
+          "device": 2049,
+          "mtimeNs": 1796878592211236255
+        },
+        "current": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-live-activity-finite-state-3be487f3/HEAD",
+          "bytes": 65,
+          "sha256": "5d7bd901d9bb830e1a086bb1a9cad3d0d236f2cc2c02d0ab85c7708551787fa6",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 5000456,
+          "device": 2049,
+          "mtimeNs": 1796878592211236255
+        },
+        "changedKeys": []
+      },
+      {
+        "cohort": "ownMetadata",
+        "before": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-live-activity-finite-state-3be487f3/index",
+          "bytes": 5087687,
+          "sha256": "e37f636503abc87e9e468c028d8f6382a7c9edbc90def3d463031c00bd0f15f3",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 5000513,
+          "device": 2049,
+          "mtimeNs": 1796878594053427224
+        },
+        "current": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-live-activity-finite-state-3be487f3/index",
+          "bytes": 5087687,
+          "sha256": "b07cdbb531b6755fdc968ac8c1901abb2a55b5ec447d7932c29a0b895dc8c0b3",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 5003966,
+          "device": 2049,
+          "mtimeNs": 1796879819882502624
+        },
+        "changedKeys": [
+          "sha256",
+          "inode",
+          "mtimeNs"
+        ]
+      },
+      {
+        "cohort": "ownMetadata",
+        "before": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-live-activity-finite-state-3be487f3/config.worktree",
+          "bytes": 58,
+          "sha256": "97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 4989643,
+          "device": 2049,
+          "mtimeNs": 1796878592259278067
+        },
+        "current": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-live-activity-finite-state-3be487f3/config.worktree",
+          "bytes": 58,
+          "sha256": "97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 4989643,
+          "device": 2049,
+          "mtimeNs": 1796878592259278067
+        },
+        "changedKeys": []
+      },
+      {
+        "cohort": "ownMetadata",
+        "before": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-live-activity-finite-state-3be487f3/info/sparse-checkout",
+          "bytes": 2729,
+          "sha256": "26f35850587ac725b78952f7dbf2ff6bd34bfce21d5aa0dcf79b71585108ab8d",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 5001448,
+          "device": 2049,
+          "mtimeNs": 1796878592260128149
+        },
+        "current": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-live-activity-finite-state-3be487f3/info/sparse-checkout",
+          "bytes": 2729,
+          "sha256": "26f35850587ac725b78952f7dbf2ff6bd34bfce21d5aa0dcf79b71585108ab8d",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 5001448,
+          "device": 2049,
+          "mtimeNs": 1796878592260128149
+        },
+        "changedKeys": []
+      },
+      {
+        "cohort": "ownMetadata",
+        "before": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/fix/live-activity-finite-state-20261210-3be487f3",
+          "bytes": 41,
+          "sha256": "86fc8f5c79621c192ec5cd7c30f4477d83d2a41d0d00aec483ef076f268e020e",
+          "mode": "0o660",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 4522071,
+          "device": 2049,
+          "mtimeNs": 1796878591483882020
+        },
+        "current": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/fix/live-activity-finite-state-20261210-3be487f3",
+          "bytes": 41,
+          "sha256": "86fc8f5c79621c192ec5cd7c30f4477d83d2a41d0d00aec483ef076f268e020e",
+          "mode": "0o660",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 4522071,
+          "device": 2049,
+          "mtimeNs": 1796878591483882020
+        },
+        "changedKeys": []
+      },
+      {
+        "cohort": "protected",
+        "before": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/config",
+          "bytes": 11593,
+          "sha256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+          "mode": "0o670",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 1314440,
+          "device": 2049,
+          "mtimeNs": 1796782796972975669
+        },
+        "current": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/config",
+          "bytes": 11593,
+          "sha256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+          "mode": "0o670",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 1314440,
+          "device": 2049,
+          "mtimeNs": 1796782796972975669
+        },
+        "changedKeys": []
+      },
+      {
+        "cohort": "protected",
+        "before": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/HEAD",
+          "bytes": 63,
+          "sha256": "7830ac9beedcfbba1b3b3224a9eaff4f46477ac32f51290c6f7b2505d869daa8",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 5094790,
+          "device": 2049,
+          "mtimeNs": 1796775292886187070
+        },
+        "current": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/HEAD",
+          "bytes": 63,
+          "sha256": "7830ac9beedcfbba1b3b3224a9eaff4f46477ac32f51290c6f7b2505d869daa8",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 5094790,
+          "device": 2049,
+          "mtimeNs": 1796775292886187070
+        },
+        "changedKeys": []
+      },
+      {
+        "cohort": "protected",
+        "before": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/index",
+          "bytes": 4687249,
+          "sha256": "91f277a4c5c76bf776feb0fe1b0f51df38a2ff15058f8685210129422afbf026",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 5032655,
+          "device": 2049,
+          "mtimeNs": 1796874640085536930
+        },
+        "current": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/index",
+          "bytes": 4687249,
+          "sha256": "91f277a4c5c76bf776feb0fe1b0f51df38a2ff15058f8685210129422afbf026",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 5032655,
+          "device": 2049,
+          "mtimeNs": 1796874640085536930
+        },
+        "changedKeys": []
+      },
+      {
+        "cohort": "protected",
+        "before": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/config.worktree",
+          "bytes": 59,
+          "sha256": "124d889a43022079df5ec1f8bc305edd702b2d925d823ff4622705b664d37c7a",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 5094783,
+          "device": 2049,
+          "mtimeNs": 1796775292909676621
+        },
+        "current": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/config.worktree",
+          "bytes": 59,
+          "sha256": "124d889a43022079df5ec1f8bc305edd702b2d925d823ff4622705b664d37c7a",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 5094783,
+          "device": 2049,
+          "mtimeNs": 1796775292909676621
+        },
+        "changedKeys": []
+      },
+      {
+        "cohort": "protected",
+        "before": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/info/sparse-checkout",
+          "bytes": 425,
+          "sha256": "60f1af004c10dba39877542bc39d60b8363518c2b5a32a7de271e648180099ff",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 5094788,
+          "device": 2049,
+          "mtimeNs": 1796775292877115500
+        },
+        "current": {
+          "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/info/sparse-checkout",
+          "bytes": 425,
+          "sha256": "60f1af004c10dba39877542bc39d60b8363518c2b5a32a7de271e648180099ff",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 5094788,
+          "device": 2049,
+          "mtimeNs": 1796775292877115500
+        },
+        "changedKeys": []
+      },
+      {
+        "cohort": "protected",
+        "before": {
+          "path": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/.git",
+          "bytes": 108,
+          "sha256": "ed5e37800e85685f0480b6356dbadd7b3a997a3a120f23984e125096fdd50c92",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 2213884,
+          "device": 2049,
+          "mtimeNs": 1796775292876058004
+        },
+        "current": {
+          "path": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/.git",
+          "bytes": 108,
+          "sha256": "ed5e37800e85685f0480b6356dbadd7b3a997a3a120f23984e125096fdd50c92",
+          "mode": "0o664",
+          "uid": 0,
+          "nlink": 1,
+          "inode": 2213884,
+          "device": 2049,
+          "mtimeNs": 1796775292876058004
+        },
+        "changedKeys": []
+      }
+    ],
+    "head": "a27b3c930e099874c70561170d7415625a9d578c",
+    "cachedDiff": "",
+    "status": " M AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs\n M Packages/HanlinExpoUI/src/host-services.ts\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs\n M Scripts/Expo/Tests/host-services.test.mjs\n M Scripts/NativeScript/Tests/live-activities.test.mjs\n M Scripts/NativeScript/host-services.ts\n",
+    "lsFilesSHA256": "e19d1a8d061728cd42a2ef34e7e25fcc3c04c73d9b1e7fe4afb07d2c099b69b2",
+    "headTreeListingSHA256": "46e175fb75bbc62b7d87809bd638052e3f2b9ca8677ea89468888462bface5bd",
+    "indexEntries": 27198,
+    "headEntries": 27198,
+    "allIndexStage0BlobModePathEqualHEAD": true,
+    "indexHeader": {
+      "signature": "DIRC",
+      "version": 3,
+      "entries": 27198
+    },
+    "indexAfter": {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-live-activity-finite-state-3be487f3/index",
+      "bytes": 5087687,
+      "sha256": "b07cdbb531b6755fdc968ac8c1901abb2a55b5ec447d7932c29a0b895dc8c0b3",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 5003966,
+      "device": 2049,
+      "mtimeNs": 1796879819882502624
+    },
+    "outputAbsent": {
+      "GENERATED-SOURCE-FREEZE.json": true,
+      "GENERATED-OUTPUT-CHECKS.json": true,
+      "GENERATED-OUTPUT-REVERSE.json": true,
+      "GENERATED-OUTPUTS.patch": true,
+      "actual-generator-write01/PROVIDER-TERMINAL.json": true,
+      "actual-candidate-check01": true,
+      "actual-candidate-ns01": true,
+      "actual-candidate-expo01": true
+    }
+  },
+  "failedFreezeMetadataProvider": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_dabf7c9cfc144adeb2cfbb70d2bafa9c/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_dabf7c9cfc144adeb2cfbb70d2bafa9c/script.py\", line 22, in <module>\n    for row in setup[c]:assert ident(pathlib.Path(row['path']))==row,row['path']\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: /mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-live-activity-finite-state-3be487f3/index",
+    "duration": 0.99,
+    "returncode": 1,
+    "hub_request_id": "hreq_f992ebb0d55041cb"
+  },
+  "generatorProvider": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-generator-write01/PROVIDER-TERMINAL.json",
+    "bytes": 4046,
+    "sha256": "970d32c5d321f2cefb5241b2269e9b84925e59f76e08de89c4aa8af1510205c4"
+  },
+  "generatorResultSHA256": "2d386e8d4c12065dc37f79732ef7f1f8a6983f251e94371df42bf1efa5be7020",
+  "knownPairObservations": [
+    {
+      "atUTC": "2026-12-10T05:21:04.624006+00:00",
+      "pid": 47568,
+      "pgid": 47568,
+      "closure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    },
+    {
+      "atUTC": "2026-12-10T05:21:04.874300+00:00",
+      "pid": 47568,
+      "pgid": 47568,
+      "closure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    }
+  ],
+  "retainedMetadataAndOtherOwnRowsExact": 11,
+  "dependencyRowsExact": 144,
+  "cause": "UNKNOWN; current index mtime coincides with ending original driver Git diff window, which is correlation only",
+  "noSourceIndexRepair": true,
+  "originalExecutionVectorSHA256": "281051b6da069f5e0cdef01ac782d1c5921fdf2ef4f4064578dcd0c305237eaf",
+  "candidateInvocations": 0,
+  "native": "NOT_RUN"
+}

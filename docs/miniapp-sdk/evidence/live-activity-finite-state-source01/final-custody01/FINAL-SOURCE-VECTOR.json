@@ -1,0 +1,353 @@
+{
+  "base": "a27b3c930e099874c70561170d7415625a9d578c",
+  "baseTree": "dce8fc1febfd3b9d2dbf6e2698db61cba98ad113",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+  "products": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+      "role": "original-generator-output",
+      "originalBytes": 5106,
+      "originalSHA256": "1f8b3a2df91cbf97c3868d9b5b5ebcc768c2d7c479acaba3b45ad7b207c61d9c",
+      "originalGitBlob": "4bbeebc3ae592388b8fbcafa0bfa8576eb9c0a82",
+      "candidateBytes": 5106,
+      "candidateSHA256": "a9562190d8b47a7f673206c9c74f1d4fa8a9a8c550b21d3d88484a2d8fd8540e",
+      "candidateGitBlob": "1362293fed156d7def177b1032ee51c50baee513",
+      "physical": {
+        "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+        "bytes": 5106,
+        "sha256": "a9562190d8b47a7f673206c9c74f1d4fa8a9a8c550b21d3d88484a2d8fd8540e",
+        "mode": "0o664",
+        "uid": 0,
+        "nlink": 1,
+        "inode": 4227192,
+        "device": 2049,
+        "mtimeNs": 1796879818278336316
+      },
+      "inverseWholeFileExact": true,
+      "bannerOnly": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "role": "authored",
+      "originalBytes": 11054,
+      "originalSHA256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d",
+      "originalGitBlob": "a709a652e6f2fa28bf9648f81887479eb886d00e",
+      "candidateBytes": 11390,
+      "candidateSHA256": "2fa070e06c80b7d8425a2e9a731ad702e34caa86bad96f650498d298dae7b309",
+      "candidateGitBlob": "5631353b6648f7df04b7f39756213ba0eba8e785",
+      "physical": {
+        "path": "Packages/HanlinExpoUI/src/host-services.ts",
+        "bytes": 11390,
+        "sha256": "2fa070e06c80b7d8425a2e9a731ad702e34caa86bad96f650498d298dae7b309",
+        "mode": "0o664",
+        "uid": 0,
+        "nlink": 1,
+        "inode": 4227205,
+        "device": 2049,
+        "mtimeNs": 1796879799312370068
+      },
+      "inverseWholeFileExact": true,
+      "bannerOnly": false
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+      "role": "original-generator-output",
+      "originalBytes": 6566,
+      "originalSHA256": "dc88197a9207620c8c45d0e7fd1d23fe0d2e4af2b48389d65d15171c1cdf7f22",
+      "originalGitBlob": "4627bdaf9b455f91453fb7d05e1b23c518b0169f",
+      "candidateBytes": 6566,
+      "candidateSHA256": "cd6c637bdf64650da42e02138008c22b74aaeeb01d7141adcc92c4f0df7cbdd3",
+      "candidateGitBlob": "ef08535df374026a60e01fdf6c78c75affb2eb6d",
+      "physical": {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+        "bytes": 6566,
+        "sha256": "cd6c637bdf64650da42e02138008c22b74aaeeb01d7141adcc92c4f0df7cbdd3",
+        "mode": "0o664",
+        "uid": 0,
+        "nlink": 1,
+        "inode": 4240268,
+        "device": 2049,
+        "mtimeNs": 1796879818269335383
+      },
+      "inverseWholeFileExact": true,
+      "bannerOnly": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+      "role": "original-generator-output",
+      "originalBytes": 2934,
+      "originalSHA256": "757da081e30ee53ca83c9fe3e31b9d7e344b9230822d7f497c162660b283e6a0",
+      "originalGitBlob": "b2f95ae13c56ea7bce2897c065dce733c91d39de",
+      "candidateBytes": 2934,
+      "candidateSHA256": "eda7fd2ad019c5e20bd2373305fcb5e53169a02e0f95f4c673b8a244bffd9b88",
+      "candidateGitBlob": "d7b52df3704aa409f4a9fbd7e7c90fa299a3ffea",
+      "physical": {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+        "bytes": 2934,
+        "sha256": "eda7fd2ad019c5e20bd2373305fcb5e53169a02e0f95f4c673b8a244bffd9b88",
+        "mode": "0o664",
+        "uid": 0,
+        "nlink": 1,
+        "inode": 4240271,
+        "device": 2049,
+        "mtimeNs": 1796879818268335280
+      },
+      "inverseWholeFileExact": true,
+      "bannerOnly": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+      "role": "original-generator-output",
+      "originalBytes": 8118,
+      "originalSHA256": "7640a7ed0a23859c2042862ecdfe834e97849d261fcdb8d8424d2cff1ae30cc5",
+      "originalGitBlob": "c548d97c5bae27ab91bb92a29a352c8ba840233d",
+      "candidateBytes": 8118,
+      "candidateSHA256": "21521b61e9497e0f85394c938e7232035f913f577e8393c805de24a04b573b7b",
+      "candidateGitBlob": "6a12561637dbdf2491127c405adfb15d0bdf377c",
+      "physical": {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+        "bytes": 8118,
+        "sha256": "21521b61e9497e0f85394c938e7232035f913f577e8393c805de24a04b573b7b",
+        "mode": "0o664",
+        "uid": 0,
+        "nlink": 1,
+        "inode": 4240280,
+        "device": 2049,
+        "mtimeNs": 1796879818275336005
+      },
+      "inverseWholeFileExact": true,
+      "bannerOnly": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+      "role": "original-generator-output",
+      "originalBytes": 11183,
+      "originalSHA256": "8cd0fbd80ce35cb579adfaca1d67f5ae148842db76a7bdf7257774d7f59bfd4e",
+      "originalGitBlob": "e8ab71a96d8624854222ba21b936b0bdedfa0e9d",
+      "candidateBytes": 11433,
+      "candidateSHA256": "5f6c50bc664c6c3c97694c79849218b9d4dd81e8f3416b59aa9d34bc23cef801",
+      "candidateGitBlob": "bc45a3a8a532738edeab079db3050537e29d4ce1",
+      "physical": {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+        "bytes": 11433,
+        "sha256": "5f6c50bc664c6c3c97694c79849218b9d4dd81e8f3416b59aa9d34bc23cef801",
+        "mode": "0o664",
+        "uid": 0,
+        "nlink": 1,
+        "inode": 4240292,
+        "device": 2049,
+        "mtimeNs": 1796879818275336005
+      },
+      "inverseWholeFileExact": true,
+      "bannerOnly": false
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+      "role": "original-generator-output",
+      "originalBytes": 3578,
+      "originalSHA256": "6d740cbbf281ee1a2e8fed41ee20aca18a84054c51409408b2c3167fdda9b1a1",
+      "originalGitBlob": "2930d5bc4219a79b184fc20ae35ea3917a3bf4ae",
+      "candidateBytes": 3578,
+      "candidateSHA256": "ed9c93408afc607dc1cbaee4247c90959c0dcd9911063a6c9876d6cba012c0df",
+      "candidateGitBlob": "c16393938cc3f20bfb134997540a6ce0683a6698",
+      "physical": {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+        "bytes": 3578,
+        "sha256": "ed9c93408afc607dc1cbaee4247c90959c0dcd9911063a6c9876d6cba012c0df",
+        "mode": "0o664",
+        "uid": 0,
+        "nlink": 1,
+        "inode": 4240298,
+        "device": 2049,
+        "mtimeNs": 1796879818272335694
+      },
+      "inverseWholeFileExact": true,
+      "bannerOnly": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+      "role": "original-generator-output",
+      "originalBytes": 4566,
+      "originalSHA256": "32633f2a3bb693c3146e4372d15ec2d7c50e8f9359f4fa2169cae8f2b862897d",
+      "originalGitBlob": "9d17e6eedc130017e0fa0718a743e8dd2ef45599",
+      "candidateBytes": 4566,
+      "candidateSHA256": "3f424112649c438199398caab40d9eed12dff3f58d73441c9e87783f268f98a9",
+      "candidateGitBlob": "fc3e2b4055a16b8540f76a4b5b5402cb567d6869",
+      "physical": {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+        "bytes": 4566,
+        "sha256": "3f424112649c438199398caab40d9eed12dff3f58d73441c9e87783f268f98a9",
+        "mode": "0o664",
+        "uid": 0,
+        "nlink": 1,
+        "inode": 4240301,
+        "device": 2049,
+        "mtimeNs": 1796879818270335487
+      },
+      "inverseWholeFileExact": true,
+      "bannerOnly": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+      "role": "original-generator-output",
+      "originalBytes": 3788,
+      "originalSHA256": "b186a534894fb68c27f7546a64f05c832c372e133bf3c60fce739a3463142071",
+      "originalGitBlob": "b0f368cd85fbb46aea9440d33dabc0d7eb3d5700",
+      "candidateBytes": 3788,
+      "candidateSHA256": "94e1a1f06d0bb475dbf176483f601b4d48ae811d1b4a8148a4ffcac3999ef811",
+      "candidateGitBlob": "ca149c6d118fef36031c33e7cb5be6dc2c0742a5",
+      "physical": {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+        "bytes": 3788,
+        "sha256": "94e1a1f06d0bb475dbf176483f601b4d48ae811d1b4a8148a4ffcac3999ef811",
+        "mode": "0o664",
+        "uid": 0,
+        "nlink": 1,
+        "inode": 4240380,
+        "device": 2049,
+        "mtimeNs": 1796879818274335902
+      },
+      "inverseWholeFileExact": true,
+      "bannerOnly": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+      "role": "original-generator-output",
+      "originalBytes": 159,
+      "originalSHA256": "19062a5afc830f817ecd348debf9a359911da9c07def3cef5817fa13066d1f12",
+      "originalGitBlob": "c7cd2ab97bd3363fc4b66b457d1235e0a13ff4ff",
+      "candidateBytes": 159,
+      "candidateSHA256": "c7714008a3c83de26732ba2cad8614f4e065023c233e15df1a665016e3bde60c",
+      "candidateGitBlob": "0685a3ac395a58910fbd400fd3969ad865bf548f",
+      "physical": {
+        "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+        "bytes": 159,
+        "sha256": "c7714008a3c83de26732ba2cad8614f4e065023c233e15df1a665016e3bde60c",
+        "mode": "0o664",
+        "uid": 0,
+        "nlink": 1,
+        "inode": 4240417,
+        "device": 2049,
+        "mtimeNs": 1796879818273335798
+      },
+      "inverseWholeFileExact": true,
+      "bannerOnly": true
+    },
+    {
+      "path": "Scripts/Expo/Tests/host-services.test.mjs",
+      "role": "authored",
+      "originalBytes": 15217,
+      "originalSHA256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3",
+      "originalGitBlob": "d12e59a3b915cd9030e91aa4b80ba7cd214ff211",
+      "candidateBytes": 19574,
+      "candidateSHA256": "96dc6fdc6e128498d00352034106f6930d6eb09545b00c80d5ac3125e6dca945",
+      "candidateGitBlob": "c499da56e91f4b8ba871c1dbcc2a338221d6f894",
+      "physical": {
+        "path": "Scripts/Expo/Tests/host-services.test.mjs",
+        "bytes": 19574,
+        "sha256": "96dc6fdc6e128498d00352034106f6930d6eb09545b00c80d5ac3125e6dca945",
+        "mode": "0o664",
+        "uid": 0,
+        "nlink": 1,
+        "inode": 4241299,
+        "device": 2049,
+        "mtimeNs": 1796878860110802045
+      },
+      "inverseWholeFileExact": true,
+      "bannerOnly": false
+    },
+    {
+      "path": "Scripts/NativeScript/Tests/live-activities.test.mjs",
+      "role": "authored",
+      "originalBytes": 2701,
+      "originalSHA256": "c0e65560079b04441d94f8023a403d41a076e14d1b31437db9ee28410ad862f5",
+      "originalGitBlob": "cd2a3004b2b7f0f883b5e1019926c66b4c41a72c",
+      "candidateBytes": 8111,
+      "candidateSHA256": "3a53424361f3ef73460af6873718e30f161494b4ca3b69ccbeb53539a0c84c2a",
+      "candidateGitBlob": "68218e65ce7a6ef15228ba3ba76242dd8d3c5a07",
+      "physical": {
+        "path": "Scripts/NativeScript/Tests/live-activities.test.mjs",
+        "bytes": 8111,
+        "sha256": "3a53424361f3ef73460af6873718e30f161494b4ca3b69ccbeb53539a0c84c2a",
+        "mode": "0o664",
+        "uid": 0,
+        "nlink": 1,
+        "inode": 4246081,
+        "device": 2049,
+        "mtimeNs": 1796878860110504451
+      },
+      "inverseWholeFileExact": true,
+      "bannerOnly": false
+    },
+    {
+      "path": "Scripts/NativeScript/host-services.ts",
+      "role": "authored",
+      "originalBytes": 15723,
+      "originalSHA256": "e64c0e329a07c8fc6ba14bcb3de0c52b9c574d54eb9e80069b1f49c8e8690b44",
+      "originalGitBlob": "88583a8755a4894dc523645500274f97c2d4fb8a",
+      "candidateBytes": 15952,
+      "candidateSHA256": "c4c9290215382ccc08a70796735663482cdda34b3f7c8c6b8f73084bd55ebd44",
+      "candidateGitBlob": "505965a2e3feef4e34e712b8ba00e07bd8743a66",
+      "physical": {
+        "path": "Scripts/NativeScript/host-services.ts",
+        "bytes": 15952,
+        "sha256": "c4c9290215382ccc08a70796735663482cdda34b3f7c8c6b8f73084bd55ebd44",
+        "mode": "0o664",
+        "uid": 0,
+        "nlink": 1,
+        "inode": 4246173,
+        "device": 2049,
+        "mtimeNs": 1796879799311896913
+      },
+      "inverseWholeFileExact": true,
+      "bannerOnly": false
+    }
+  ],
+  "productCount": 13,
+  "authoredCount": 4,
+  "generatedChangedCount": 9,
+  "generatedBannerOnlyCount": 8,
+  "packageDescriptorBytesUnchanged": true,
+  "unchangedSourceRows": 27,
+  "oldSourceManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/source-manifest01/MANIFEST.json",
+    "bytes": 17747,
+    "sha256": "f37b8f85a526b70e45021e8fc72c30d326c575916a31bec116e7076a77c6005f"
+  },
+  "originalExecutionVector": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/EXECUTION-INPUTS.json",
+    "bytes": 82260,
+    "sha256": "281051b6da069f5e0cdef01ac782d1c5921fdf2ef4f4064578dcd0c305237eaf"
+  },
+  "acceptedExecutionSuccessor": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/EXECUTION-INPUTS-POST-GENERATOR.json",
+    "bytes": 82260,
+    "sha256": "263deb89f280828fa491f449693e7866320beba64877b674d2a50cc01521a773"
+  },
+  "indexIncident": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/Diagnostics/GENERATOR-OWN-INDEX-DRIFT.json",
+    "bytes": 17123,
+    "sha256": "8022ca48a2e718e101b1a13e0c787a4cf3706aeb7d8354e6919fce12563e9c9a"
+  },
+  "acceptedOneRowBinding": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/post-generator-custody-binding01/BINDING.json",
+    "bytes": 5039,
+    "sha256": "5be532e541cf694ce2d6ddd1b16432a607ac30734fc4f0110e0e22381da15a24"
+  },
+  "wholeInverseReferences": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/WHOLE-SOURCE-INVERSES.json",
+      "bytes": 11498,
+      "sha256": "f9933fa603807539b08b9fd4040be1db02a93bc3cac811be0e63356cd30e9e8e"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/GENERATED-OUTPUT-REVERSE.json",
+      "bytes": 7718,
+      "sha256": "f2474853ef1e9c194607cd87d922b5822a4b1701c3c1a307da9a9ddd14051ae7"
+    }
+  ],
+  "all144DependenciesSixRetainedAndFiveOtherOwnMetadataExact": true,
+  "ownIndexStrictlyMatchesAcceptedSuccessor": true,
+  "rootMovingMetadataExcluded": true,
+  "native": "NOT_RUN"
+}

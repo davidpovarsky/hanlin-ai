@@ -1,0 +1,176 @@
+{
+  "schema": "INDEPENDENT_LIVE_ACTIVITY_FINITE_STATE_SOURCE_REVIEW_1",
+  "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "reviewer": "/root/miniapps_share",
+  "author": "/root/shortcuts_source",
+  "base": "a27b3c930e099874c70561170d7415625a9d578c",
+  "sourceManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/source-manifest01/MANIFEST.json",
+    "sha256": "f37b8f85a526b70e45021e8fc72c30d326c575916a31bec116e7076a77c6005f",
+    "payloadCount": 82,
+    "payloadBytes": 1050171,
+    "allRowsExact": true
+  },
+  "productPatch": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/PRODUCT-SOURCE.patch",
+    "bytes": 12284,
+    "sha256": "108e5d5760af6f04220953b4ebf5ea575f1d4a94b7ab6de931d66d0e26cc85be"
+  },
+  "reviewedSource": [
+    {
+      "path": "Scripts/NativeScript/Tests/live-activities.test.mjs",
+      "operation": "append",
+      "candidateSHA256": "3a53424361f3ef73460af6873718e30f161494b4ca3b69ccbeb53539a0c84c2a",
+      "originalSHA256": "c0e65560079b04441d94f8023a403d41a076e14d1b31437db9ee28410ad862f5",
+      "candidateBytes": 8111,
+      "originalBytes": 2701
+    },
+    {
+      "path": "Scripts/Expo/Tests/host-services.test.mjs",
+      "operation": "append",
+      "candidateSHA256": "96dc6fdc6e128498d00352034106f6930d6eb09545b00c80d5ac3125e6dca945",
+      "originalSHA256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3",
+      "candidateBytes": 19574,
+      "originalBytes": 15217
+    },
+    {
+      "path": "Scripts/NativeScript/host-services.ts",
+      "operation": "replaceOne",
+      "candidateSHA256": "c4c9290215382ccc08a70796735663482cdda34b3f7c8c6b8f73084bd55ebd44",
+      "originalSHA256": "e64c0e329a07c8fc6ba14bcb3de0c52b9c574d54eb9e80069b1f49c8e8690b44",
+      "candidateBytes": 15952,
+      "originalBytes": 15723
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "operation": "replaceOne",
+      "candidateSHA256": "2fa070e06c80b7d8425a2e9a731ad702e34caa86bad96f650498d298dae7b309",
+      "originalSHA256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d",
+      "candidateBytes": 11390,
+      "originalBytes": 11054
+    }
+  ],
+  "semanticFindings": [
+    {
+      "area": "Existing NativeScript serialization boundary",
+      "finding": "The one JSON.stringify replacement is inside the original surface Promise executor and precedes the captured boundBridge native dispatch. Throwing from the finite-number replacer rejects that Promise. Target, capability, operation, response parser and callback/error paths are unchanged. The method selection remains the existing Live Activity surface; ordinary areEnabled/list payloads remain empty."
+    },
+    {
+      "area": "Existing Expo serialization boundary",
+      "finding": "The new ternary branch selects only liveActivities.start, liveActivities.update and liveActivities.end inside the existing async invoke function. It reuses the established typeof-number/Number.isFinite replacer idiom. The prior widgets.publishPrepared branch remains intact; all other operations still receive the original undefined replacer."
+    },
+    {
+      "area": "Native consumer supports the concrete defect",
+      "finding": "Fixed-a27 invokeLiveActivity parses the payload JSON and maps generic state or ScriptWidget object members through ExpoHostServicesAdapter.toHanlinValue. Its explicit NSNull case returns .null and its numeric finite guard cannot recover an original NaN or infinity after JSON serialization. The facade guard rejects before this native operation. No native controller or ActivityKit operation was executed by this review."
+    },
+    {
+      "area": "Success, provider and error semantics",
+      "finding": "Complete native receipts and activity IDs remain returned by the original parser. The source does not retry or fabricate receipts. New tests use a zero-native-call oracle and then a valid retry for every invalid state, including a nonthrowing Promise creation assertion. The unchanged NS error conversion and Expo Error object identity are both covered. Existing MiniApps ACK-before-return/cancellation, prepared-widget and legacy publication code remains byte-exact outside the reviewed replacement."
+    },
+    {
+      "area": "Test preservation",
+      "finding": "Removing only the appended 5,410-byte NativeScript and 4,357-byte Expo additions restores complete original files of 2,701 and 15,217 bytes. The two original NativeScript methods and twelve original Expo top-level methods with eighteen original nested ACK/widget cases remain exact. No assertion was skipped or weakened."
+    },
+    {
+      "area": "New test matrix",
+      "finding": "Each facade adds three methods. The finite-state method has start/update/end × NaN/positive infinity/negative infinity × direct/nested = eighteen distinct negative cases; each preserves input and requires a valid subsequent request. Positive controls exercise four finite/null states for each operation and exact complete receipts. The native-error method requires one request per operation and preserves its original failure behavior."
+    },
+    {
+      "area": "Original generator",
+      "finding": "The unchanged 7,189-byte de2cb producer is fixed-Git authenticated. It owns TypeScript strict/positive/negative/package fixtures, generated outputs and drift checks. Its --check invokes the original action and file tests, not the Live Activity file; therefore the separate full Live Activity command is necessary. Only the original --write may produce the later nine changed output paths. Their actual bytes and producer outcome are pending at this source cut."
+    },
+    {
+      "area": "Original execution controls",
+      "finding": "All six drivers and six paired closure scripts reverse exactly to retained original producer/Expo controls. The six command-and-cwd-normalized process blocks are the identical 595 bytes at SHA 7ec1fe4b2b9b835dfd86e25f15e61c8be37f2db00249ab47bb730e2283484387. The original 60-second child, TERM5/KILL2, outer180 and 5GiB/1GiB host gates remain. The runtime forecast is the existing 256MiB disk/1GiB RAM replacement scope; there is no new Node address-space cap or runner."
+    },
+    {
+      "area": "Input/tool custody",
+      "finding": "All 40 declared original source blobs match fixed a27 and retained copies. At the independent 05:13:41 UTC sample, all 144 declared dependency/tool identities, six own metadata identities, six protected identities and two dependency links match. Root's moving worktree metadata is explicitly excluded rather than mislabeled frozen. The original TypeScript5.9.3 NS package and Expo alias6.0.2→actual6.0.3 loader remain distinct."
+    }
+  ],
+  "actualBaselineEvidence": {
+    "baseline-ns": {
+      "resultPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-baseline-ns01/RESULT.json",
+      "resultSHA256": "510411f6a1a4418870d4cf1c93af5a4eccf7f36dd7ca0f567763d8582432d53e",
+      "providerJob": "job_2e8fad611929",
+      "providerSHA256": "40e0172e64589a2027607b4dfbffd231e6020e2eda07903cc44b415a7820b262",
+      "rawNodeExit": 1,
+      "providerExit": 0,
+      "timedOut": false,
+      "signals": [],
+      "stdoutBytes": 26561,
+      "stdoutSHA256": "78606b8bd8e0039c4cdabb5f1b33324bba3fb0cc414a7105e715737c9bef7e5a",
+      "pairedClosureSHA256": "ed66b076a041b377ec9b6ab916217066e493b6ed2c9df9bb48652638a18552d9",
+      "summary": [
+        "ℹ tests 21",
+        "ℹ suites 0",
+        "ℹ pass 2",
+        "ℹ fail 19",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 184.586209"
+      ],
+      "all18DistinctFailurePayloadsAreNullBeforeGuard": true,
+      "physicalRawMatchesProvider": true
+    },
+    "baseline-expo": {
+      "resultPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/actual-baseline-expo01/RESULT.json",
+      "resultSHA256": "9f113072a6bb7960efdfc5065dc19dd5515f526bd98935966a6c362ba79c57c6",
+      "providerJob": "job_29c08879f888",
+      "providerSHA256": "2cf15f6b316c3b01c3633a60b168c4c4b40d42bf37691ea2c56d1f1850dcc6e9",
+      "rawNodeExit": 1,
+      "providerExit": 0,
+      "timedOut": false,
+      "signals": [],
+      "stdoutBytes": 23416,
+      "stdoutSHA256": "c22c740a6e9776f21000f4cb3748c56bf69dcddc9cd063db89a1108f202406ae",
+      "pairedClosureSHA256": "2edaa5e4b9424f91442007a1d4a0c8a3ebe7e785f16d6c03ca5ff09459c41e8a",
+      "summary": [
+        "ℹ tests 21",
+        "ℹ suites 0",
+        "ℹ pass 2",
+        "ℹ fail 19",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 3794.585737"
+      ],
+      "all18DistinctFailurePayloadsAreNullBeforeGuard": true,
+      "physicalRawMatchesProvider": true
+    }
+  },
+  "metadataCorrection": {
+    "historicalPlanSHA256": "e62e12a7fdc526781a4f6e07a6bfbf1e83d46d137f1a13600693b8916e7c964e",
+    "operativePlanSHA256": "31f1640b91d2791b6b9790ee0c9f7f6d92a3c0bf53af42d573ce32ccd572d956",
+    "correctionSHA256": "42561b49be6ced04178188eb7631020f51b9476389a18f4fd563068d9cbfa4c2",
+    "status": "Historical inherited grant description preserved; operative current authorization and generator check-scope description corrected before baseline execution. No source or operational control change."
+  },
+  "boundaries": {
+    "candidateNS": "NOT_YET_JOINED_AT_THIS_CUT",
+    "candidateExpo": "NOT_YET_JOINED_AT_THIS_CUT",
+    "generatorWriteAndCheck": "NOT_YET_JOINED_AT_THIS_CUT",
+    "expectedNSCandidateOutcomes": 23,
+    "expectedExpoCandidateOutcomes": 51,
+    "expectedOriginalGeneratorActionFileOutcomes": 19,
+    "countsAreSeparate": true,
+    "native": "NOT_RUN",
+    "noOSRenderingOrDeviceClaim": true,
+    "noOperationalReplayByReviewer": true,
+    "noAuthorOrProductMutationByReviewer": true
+  },
+  "scope": {
+    "notice": "msg-3a7bdd043c4d42c39938434ee598b6f6",
+    "sameInclusiveGCPMetadataScope": true,
+    "diskBytes": 16777216,
+    "ramBytes": 134217728,
+    "knownProcessClosureOnly": true
+  },
+  "peerDiagnostics": [
+    {
+      "kind": "read-only locator mistake",
+      "detail": "Initial read requested PRODUCT-SOURCE.patch below candidate-source01. The file is at the author evidence root. The FileNotFound read did not execute or alter product source; exact root path was then used."
+    }
+  ],
+  "conclusion": "The exact frozen source is clear for the parent's already-authorized original sequence. Both saved genuine baselines reproduce data loss, with 18 failing subcases plus their failed parent and two positive controls per facade. Candidate, generated-output and native claims are not inferred from this review."
+}

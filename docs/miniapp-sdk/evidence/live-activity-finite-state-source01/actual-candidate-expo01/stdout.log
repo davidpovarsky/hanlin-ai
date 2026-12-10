@@ -1,0 +1,62 @@
+✔ file bytes roundtrip without browser globals, including empty and all byte values (317.588043ms)
+✔ native rejection is preserved; absent Base64 stays distinct from empty data (210.504004ms)
+✔ Expo assistant uses the actual shared facade through the bound native module (98.756641ms)
+✔ Apple facade preserves complete native envelopes and schema revisions (56.283624ms)
+✔ Apple facade does not retry rejected mutations or suppress native failures (46.3164ms)
+✔ Apple shared Expo facade rejects lossy JSON instead of changing native intent (52.253237ms)
+▶ MiniApps commit ACK rejects invalid receipts before return and permits a valid retry
+  ✔ complete: false (48.763695ms)
+  ✔ complete: missing (46.123243ms)
+  ✔ complete: null (48.360211ms)
+  ✔ complete: string (41.459399ms)
+  ✔ complete: array (66.236135ms)
+  ✔ complete: scalar (35.500696ms)
+  ✔ cancel: false (46.237632ms)
+  ✔ cancel: missing (40.44414ms)
+  ✔ cancel: null (65.264101ms)
+  ✔ cancel: string (36.781406ms)
+  ✔ cancel: array (47.240647ms)
+  ✔ cancel: scalar (40.353793ms)
+✔ MiniApps commit ACK rejects invalid receipts before return and permits a valid retry (567.393648ms)
+✔ MiniApps commit ACK waits for the bound native response and preserves accepted return behavior (151.129827ms)
+✔ MiniApps commit ACK preserves native rejection identity without requesting return (73.614673ms)
+▶ Prepared widget props reject non-finite JSON before native publication
+  ✔ NaN: direct (36.685782ms)
+  ✔ NaN: nested (60.809756ms)
+  ✔ positive infinity: direct (33.474166ms)
+  ✔ positive infinity: nested (35.366548ms)
+  ✔ negative infinity: direct (39.180038ms)
+  ✔ negative infinity: nested (38.998995ms)
+✔ Prepared widget props reject non-finite JSON before native publication (246.363075ms)
+✔ Prepared widget props preserve null, finite values and complete native receipts (34.353163ms)
+✔ Prepared widget props leave legacy storage and native rejection unchanged (38.328102ms)
+▶ Live Activity state rejects non-finite JSON before native dispatch
+  ✔ start: NaN: direct (45.160194ms)
+  ✔ start: NaN: nested (78.747231ms)
+  ✔ start: positive infinity: direct (40.657471ms)
+  ✔ start: positive infinity: nested (30.19341ms)
+  ✔ start: negative infinity: direct (31.521811ms)
+  ✔ start: negative infinity: nested (34.052923ms)
+  ✔ update: NaN: direct (26.827598ms)
+  ✔ update: NaN: nested (33.131044ms)
+  ✔ update: positive infinity: direct (34.803765ms)
+  ✔ update: positive infinity: nested (26.495325ms)
+  ✔ update: negative infinity: direct (68.543904ms)
+  ✔ update: negative infinity: nested (27.14637ms)
+  ✔ end: NaN: direct (29.813408ms)
+  ✔ end: NaN: nested (26.752471ms)
+  ✔ end: positive infinity: direct (27.933992ms)
+  ✔ end: positive infinity: nested (25.148631ms)
+  ✔ end: negative infinity: direct (31.074243ms)
+  ✔ end: negative infinity: nested (35.187746ms)
+✔ Live Activity state rejects non-finite JSON before native dispatch (657.860914ms)
+✔ Live Activity state preserves null and finite values with complete native receipts (94.570478ms)
+✔ Live Activity state preserves native failures without retrying (25.878893ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3270.483724
