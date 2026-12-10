@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "status": "PROVENANCE_ONLY_CLARIFICATION_NO_SOURCE_OR_PACKET_CHANGE",
+  "author": "/root/shortcuts_source",
+  "repository": "davidpovarsky/hanlin-ai",
+  "frozenManifest": {
+    "gitBlob": "77c89df9d0d146a6d562556064c859f60cf38521",
+    "sha256": "ba829b84db7cb5f8315714a650b36c99c285d0498ed5ecccd330ed6da1b499c8"
+  },
+  "frozenSource": {
+    "gitBlob": "e2ecefd456487e1ea97b73a7ce67ca4bfd7ccd72",
+    "sha256": "a0bc4c2f3bc99f966cde17d9c279a97b74c2fcbf77de97479760614371963a85"
+  },
+  "clarification": {
+    "affectedFile": "Proof/SOURCE-CHECKS.json",
+    "affectedField": "currentActivationSHA256",
+    "retainedValue": "598799305fa55cbb298de43c69d2b7af6884bd7d46c995ce9fee98940bd26acc",
+    "correctRole": "Historical immutable01 activation parent, read for retained source provenance. This field must not be read as the current operative activation successor.",
+    "historicalPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Source/activation-generate/ACTIVATE.py",
+    "currentAcceptedTemplate": {
+      "gitBlob": "da08e95b87b5a7b5f3a4c49b55dad3dc1e478cde",
+      "bytes": 28795,
+      "sha256": "b0951c240fe319c8d7c8d9222de31f0bde41ed7ed5a9322be239307b606894a6",
+      "fullGitFetchJoined": true
+    },
+    "completeCurrentFunctionJoins": [
+      {
+        "name": "verify_manual_context",
+        "currentFound": true,
+        "postFound": true,
+        "exact": true,
+        "currentBytes": 2521,
+        "postBytes": 2521,
+        "currentSHA256": "d41db080db08c860679c9b20a07870f325c47e385f2665ceecdf1e37fd6804a7",
+        "postSHA256": "d41db080db08c860679c9b20a07870f325c47e385f2665ceecdf1e37fd6804a7"
+      },
+      {
+        "name": "protected_rows",
+        "currentFound": true,
+        "postFound": true,
+        "exact": true,
+        "currentBytes": 1611,
+        "postBytes": 1611,
+        "currentSHA256": "d30105fc46c41e5674b9c1a4a2a5f79b939ca70bd51c4045c8dcab7567ff358c",
+        "postSHA256": "d30105fc46c41e5674b9c1a4a2a5f79b939ca70bd51c4045c8dcab7567ff358c"
+      }
+    ],
+    "currentControlManifestSHA256AlreadyInObserver": "959eecc9abcf90a31942ccae188c3aee016d3b24929065d74cac6ad71253a85e",
+    "actualCAS_SOURCE_SHA": null,
+    "actualBindingMeaning": "Root must still bind the exact actual activation program/dispatch after its separate literal data binding. The accepted template hash is not silently promoted to an actual executing-source identity."
+  },
+  "originalObserverAvailability": {
+    "computedGitBlob": "8340061600fd9f6395be28480ca4c7323533edc1",
+    "sha256": "08925be12cf1b84e038b7fdf72f97136d7dfba44543183303cef419428f1dde0",
+    "bytes": 34223,
+    "retainedPhysicalPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-post-cas-observer-source01/OBSERVE.py",
+    "interpretation": "The originalRow gitBlob was a computed Git object identifier, not a statement that this original had been created in the repository. Retained physical bytes and the complete inverse authenticate/reconstruct it. P reported the computed object was unavailable through fetch; no replacement original or source change is inferred."
+  },
+  "unchanged": {
+    "allTenFrozenObjects": true,
+    "sourceBytes": true,
+    "sourceAndDispatchInverses": true,
+    "allActualBindingsNull": true
+  },
+  "execution": {
+    "candidateImports": 0,
+    "observerInvocations": 0,
+    "MacCalls": 0,
+    "GCPProjectWrites": 0,
+    "GitRefsOrCommits": 0
+  }
+}

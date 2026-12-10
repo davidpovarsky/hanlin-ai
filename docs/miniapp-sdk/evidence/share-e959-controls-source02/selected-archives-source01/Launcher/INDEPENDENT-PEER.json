@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_ARCHIVE_LAUNCHER_SOURCE_REVIEW",
+  "status": "NO_BLOCKING_SCOPED_SOURCE_FINDING_RUNTIME_ADMISSION_REMAINS_SEPARATE",
+  "reviewer": "/root/presentation_sdk",
+  "scopeNotice": "msg-993bf0cee4fc4f3eae70184dc1695f76",
+  "reviewObservationAtUTC": "2026-12-10T08:18:09.444648+00:00",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewedSource": {
+    "bytes": 18458,
+    "gitBlob": "209aef90bad5ad979ebca6a3288404c9d8a1ee4c",
+    "sha256": "5d56faa9decf9c91b3ecff3a87523b3e3ac55b950017fe83f05325d20e2ac9b0"
+  },
+  "originalProducer": {
+    "bytes": 9455,
+    "gitBlob": "c0cd87d337005fb5c3ab3a41e39f86467ad9b88f",
+    "sha256": "a852750b482ec3aaefd63b84b5949cbfa871083126715a8fc883e875d557229c"
+  },
+  "originalProcessDonor": {
+    "bytes": 9355,
+    "gitBlob": "3741fdf8836600ddd7a4d4b908748f7d7a66c982",
+    "sha256": "80d349c652a91af62d4ddd16211c24960ca91a47f51b3bfb68245ee81d71e913"
+  },
+  "scope": {
+    "sourceOnly": true,
+    "candidateImported": false,
+    "candidateExecuted": false,
+    "archiveAssembled": false,
+    "MacCalls": 0,
+    "GCPProjectWrites": 0,
+    "authorSourceOrRefWrites": 0,
+    "allowedPublication": "This independent review only, as an unreferenced immutable Git blob.",
+    "remainingAuthority": "Root alone binds the actual resource notice, admits actual current resources, dispatches once, captures the provider result, and independently closes the known process scope."
+  },
+  "conclusion": "The launcher preserves the complete accepted archive producer and the exact existing finite process block. It binds only the existing producer resource-notice leaf, retains both deterministic archive identities, writes to separate exclusive tmpfs namespaces, and keeps operational acceptance conditional on actual success and independent Root closure. No additional scoped source correction is required.",
+  "exactPreservation": {
+    "completeEmbeddedProducerBytes": 9455,
+    "embeddedEqualsOriginalGitBlob": true,
+    "originalProducerSHA256": "a852750b482ec3aaefd63b84b5949cbfa871083126715a8fc883e875d557229c",
+    "originalArchiveFunction": {
+      "bytes": 514,
+      "gitBlob": "273d2a2246c319bc86a8884970b7f01c36fd8b32",
+      "sha256": "89a06b61f3a8cff8b7af99b25b8e96dad24825ee6e5355cd3d7de873cc64396e"
+    },
+    "allOriginalProducerFunctions": {
+      "archive_packet": {
+        "bytes": 514,
+        "gitBlob": "273d2a2246c319bc86a8884970b7f01c36fd8b32",
+        "sha256": "89a06b61f3a8cff8b7af99b25b8e96dad24825ee6e5355cd3d7de873cc64396e"
+      },
+      "exclusive": {
+        "bytes": 509,
+        "gitBlob": "258d1aab6607efc363a4babc467052c2be91d609",
+        "sha256": "a1688bab34cb7d5567114e6182b3d6c7e8628c4b7056cf7e0141ff7b48638949"
+      },
+      "read": {
+        "bytes": 270,
+        "gitBlob": "832dade63ec9e41708c9adb2fbde3390d2f21652",
+        "sha256": "d3cfa9db4c1dc444130d5b068c462f3857709301d37dec8112578d08cdf8b539"
+      }
+    },
+    "processSpan": {
+      "bytes": 1649,
+      "sha256": "8edda10a0cdf1ab6b329a4315f4f48c62aa312dedb8caee232e3ca19f32c1d37",
+      "boundary": "From records=[] through the final failure raise, excluding its final newline.",
+      "completeSpanIncludingFinalNewline": {
+        "bytes": 1650,
+        "gitBlob": "1e9fae525fd95d5f0b48afdcb6ece4114ee791e2",
+        "sha256": "aacbfa8788f25cd20d878159a86c933945bb0199431267a27db9126a306eb5d3"
+      },
+      "originalLoopWithoutRecordsPrefix": {
+        "bytes": 1639,
+        "gitBlob": "1e343583c2f652e6446a9b101bbd3e33a7cd7e95",
+        "sha256": "e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603"
+      },
+      "textIdenticalToGraphDonor": true
+    },
+    "producerLiteralBinding": {
+      "currentValue": null,
+      "occurrenceCount": 1,
+      "permittedReplacement": "The existing RESOURCE_NOTICE=None assignment only.",
+      "wholeInverseVerified": true,
+      "checkerUsedOnlyASyntheticStringInMemory": true,
+      "actualNoticeNotInventedOrBound": true
+    },
+    "serializationConstants": "AST inspection confirms the original two newline literals and one NUL Git-header byte; no serialization rewrite is introduced."
+  },
+  "inputAndOutputContract": {
+    "sourceInventory": {
+      "rows": 1257,
+      "bytes": 1194200,
+      "sha256": "340bd7f900c4c0d51e771b3d421c13463c02f46caed0cf299ed3ab2701052a54"
+    },
+    "memberMap": {
+      "bytes": 1051398,
+      "sha256": "abbe75e75ac41747b1092d6e1123f9508de6c8439847b4e59ab7c007e92da47c"
+    },
+    "originalSizing": {
+      "bytes": 2520,
+      "sha256": "8f7567d2577a5bf6650e17f18c0620949c0f2643c4726363369dadf2a69c7f46"
+    },
+    "sourcePayloadBytes": 38073635,
+    "archives": [
+      {
+        "name": "SHARE-HOST-SOURCES.tar.gz",
+        "members": 53,
+        "bytes": 85267,
+        "sha256": "f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff"
+      },
+      {
+        "name": "HANLIN-SELECTED-PROFILE.tar.gz",
+        "members": 1204,
+        "bytes": 17536936,
+        "sha256": "9b79d7e17d066fa132dbef83723d2e727c59b59fcd6c5ae19fed588958c0a8d5"
+      }
+    ],
+    "originalProducerCustody": "All 1,257 fixed source bytes are read under the original stable physical checks and exact hashes, ordered/casefold-unique member checks and deterministic archive readback. Their physical identities are checked again after packing.",
+    "archiveRoot": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-source-archives01",
+    "controllerRoot": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01",
+    "namespacePolicy": "Both roots must be absent before any controller write. Archive and controller files are separate; original archive output names and source inputs are unchanged.",
+    "originalArchiveFiles": [
+      "ARCHIVE-ASSEMBLY.json",
+      "HANLIN-SELECTED-PROFILE.tar.gz",
+      "INPUT-IDENTITIES.json",
+      "SHARE-HOST-SOURCES.tar.gz"
+    ],
+    "exclusivity": "Controller metadata and producer archive/proof files use exclusive creation. The original producer verifies regular, single-link, root-owned, device-26, mode-0600 outputs and retained mode-0700 directory.",
+    "noAutomaticCleanup": "The source contains no archive overwrite, removal, retry or cleanup path. A partial or failed attempt remains evidence and does not authorize reuse of an occupied namespace."
+  },
+  "executableAndEnvironment": {
+    "uid": 0,
+    "pythonVersion": "3.12.3",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01/SOURCE-PRODUCER.py"
+    ],
+    "cwd": "/dev/shm",
+    "pythonResolvedPath": "/usr/bin/python3.12",
+    "pythonBytes": 8025024,
+    "pythonSHA256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "childEnvironment": "Original process-block environment is inherited with PYTHONDONTWRITEBYTECODE=1; no HOME, cache or global configuration mutation.",
+    "pythonCustody": "The executable's expected bytes/hash/mode/owner/link count are checked before dispatch and its complete recorded physical identity and hash are checked afterward.",
+    "childProcessScope": "The original producer has no subprocess, shell or fork call. The launcher starts exactly one original producer in a new session.",
+    "actualLauncherMaterialization": "Root must retain the actual bound launcher file and its hash. The source's __file__ read is copied exclusively to controller RUN.py; this review does not materialize that file."
+  },
+  "bounds": {
+    "aggregateRAMForecast": 805306368,
+    "childAS": 536870912,
+    "combinedForecastBytes": 20844544,
+    "combinedRetainedCapBytes": 25165824,
+    "controllerForecastBytes": 1048576,
+    "forecastHeadroomBytes": 4321280,
+    "memoryMarginAfter512Plus128Plus24": 109051904,
+    "minimumMemAvailable": 6979321856,
+    "minimumTmpfsFree": 3573547008,
+    "parentASHard": 536870912,
+    "parentASSoft": 134217728,
+    "perFileOSLimit": 33554432,
+    "producerProjectedBytes": 19795968,
+    "childSeconds": 60,
+    "termDrainSeconds": 5,
+    "killWaitSeconds": 2,
+    "outerProviderSeconds": 180,
+    "outerProviderIsRootDispatchContract": true,
+    "originalGraphLimitsNotInheritedSilently": "The process loop alone is reused. The source explicitly changes the surrounding graph AS/FS envelope to parent soft 128 MiB/hard 512 MiB and per-file 32 MiB; the embedded producer raises its own AS limit to its original 512 MiB.",
+    "runtimeRSSNotMeasured": true,
+    "RAMAssessment": "The 768 MiB proposal comprises child 512 MiB, parent 128 MiB, retained 24 MiB and 104 MiB margin. This is a forecast and fresh admission requirement, not an observed RSS result or a group-wide hard RSS limit.",
+    "retainedAllocationAssessment": "The producer's deterministic maximum projection is 19,795,968 bytes. Adding the explicit 1 MiB controller forecast leaves 4,321,280 bytes under 24 MiB. The launcher sums actual archive/controller block allocation and reserves 65,536 bytes for the final summary.",
+    "retentionEnforcementQualification": "24 MiB is a deterministic projection plus final aggregate postcondition, not a live filesystem quota. RLIMIT_FSIZE is a per-file 32 MiB bound. Raw stdout/stderr each have a 64 KiB success postcondition; that is not a live pipe limit. The pinned producer emits only its small final summary, with no subprocess or source-controlled logging.",
+    "originalMntSourceWriteFloorBytes": 5368709120,
+    "mntFloorUnchanged": true,
+    "noMntArtifactWrites": true,
+    "currentResourceAdmissionNotPerformedByReviewer": true
+  },
+  "failureAndClosure": {
+    "naturalFailure": "The original loop records actual return code, timeout flag, signals, raw stdout/stderr and their hashes. A nonzero return, timeout or present known PID/PGID writes FAILED.json and stops.",
+    "timeout": "The unchanged original sequence waits 60 seconds, sends TERM to the newly created known group, waits 5 seconds, then KILL and a 2-second wait. No unrelated or foreign group is targeted.",
+    "sourcePreservedLimit": "Unexpected OS/finalization exceptions can still terminate before a complete launcher JSON receipt; the source does not replace the original process engine or promise an infallible failure receipt. Actual provider/raw files and Root's separate known-process observation remain required.",
+    "childObservation": "The loop records one known PID/PGID absence observation after child termination. This is not the separate paired custody observation.",
+    "controllerObservation": "SUMMARY identifies the controller PID/PGID and explicitly sets independentRootClosureRequired=true; the running controller cannot close its own scope.",
+    "acceptance": "A natural zero child with exact archive/proof identities is still subject to Root provider, physical output/readback and independent process closure. No current success, native acceptance or completed archive is claimed.",
+    "noReplayAuthority": true
+  },
+  "reviewerChecks": {
+    "allOriginalProducerFunctions": {
+      "archive_packet": {
+        "bytes": 514,
+        "gitBlob": "273d2a2246c319bc86a8884970b7f01c36fd8b32",
+        "sha256": "89a06b61f3a8cff8b7af99b25b8e96dad24825ee6e5355cd3d7de873cc64396e"
+      },
+      "exclusive": {
+        "bytes": 509,
+        "gitBlob": "258d1aab6607efc363a4babc467052c2be91d609",
+        "sha256": "a1688bab34cb7d5567114e6182b3d6c7e8628c4b7056cf7e0141ff7b48638949"
+      },
+      "read": {
+        "bytes": 270,
+        "gitBlob": "832dade63ec9e41708c9adb2fbde3390d2f21652",
+        "sha256": "d3cfa9db4c1dc444130d5b068c462f3857709301d37dec8112578d08cdf8b539"
+      }
+    },
+    "atUTC": "2026-12-10T08:18:09.444648+00:00",
+    "bounds": {
+      "aggregateRAMForecast": 805306368,
+      "childAS": 536870912,
+      "combinedForecastBytes": 20844544,
+      "combinedRetainedCapBytes": 25165824,
+      "controllerForecastBytes": 1048576,
+      "forecastHeadroomBytes": 4321280,
+      "memoryMarginAfter512Plus128Plus24": 109051904,
+      "minimumMemAvailable": 6979321856,
+      "minimumTmpfsFree": 3573547008,
+      "parentASHard": 536870912,
+      "parentASSoft": 134217728,
+      "perFileOSLimit": 33554432,
+      "producerProjectedBytes": 19795968
+    },
+    "candidateExecuted": false,
+    "embeddedProducerWholeExact": true,
+    "identities": {
+      "graph": {
+        "bytes": 9355,
+        "gitBlob": "3741fdf8836600ddd7a4d4b908748f7d7a66c982",
+        "sha256": "80d349c652a91af62d4ddd16211c24960ca91a47f51b3bfb68245ee81d71e913"
+      },
+      "launcher": {
+        "bytes": 18458,
+        "gitBlob": "209aef90bad5ad979ebca6a3288404c9d8a1ee4c",
+        "sha256": "5d56faa9decf9c91b3ecff3a87523b3e3ac55b950017fe83f05325d20e2ac9b0"
+      },
+      "producer": {
+        "bytes": 9455,
+        "gitBlob": "c0cd87d337005fb5c3ab3a41e39f86467ad9b88f",
+        "sha256": "a852750b482ec3aaefd63b84b5949cbfa871083126715a8fc883e875d557229c"
+      }
+    },
+    "originalArchiveFunction": {
+      "bytes": 514,
+      "gitBlob": "273d2a2246c319bc86a8884970b7f01c36fd8b32",
+      "sha256": "89a06b61f3a8cff8b7af99b25b8e96dad24825ee6e5355cd3d7de873cc64396e"
+    },
+    "packingInvoked": false,
+    "processSpans": {
+      "loopThroughFailure": {
+        "bytes": 1639,
+        "gitBlob": "1e343583c2f652e6446a9b101bbd3e33a7cd7e95",
+        "sha256": "e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603"
+      },
+      "recordsThroughFailure": {
+        "bytes": 1650,
+        "gitBlob": "1e9fae525fd95d5f0b48afdcb6ece4114ee791e2",
+        "sha256": "aacbfa8788f25cd20d878159a86c933945bb0199431267a27db9126a306eb5d3"
+      },
+      "recordsWithoutFinalNewline": {
+        "bytes": 1649,
+        "gitBlob": "56acd621014f23ee3da39e6a1845946cac532f0f",
+        "sha256": "8edda10a0cdf1ab6b329a4315f4f48c62aa312dedb8caee232e3ca19f32c1d37"
+      }
+    },
+    "producerHasNoChildProcessCalls": true,
+    "resourceNoticeNull": true,
+    "reviewerPeakRSSKiB": 129500,
+    "serializationLiteralChecks": {
+      "NulGitHeaderConstants": 1,
+      "newlineConstants": 2
+    },
+    "singleProducerLiteralInverse": true,
+    "status": "READ_ONLY_SOURCE_CHECKS_PASS",
+    "syntaxOnly": true
+  },
+  "reviewerDiagnostic": {
+    "description": "The first read-only checker attempted ast.literal_eval on every top-level dictionary, including PRE's runtime calls. That reviewer-only bookkeeping failed before any candidate execution. The corrected checker limited literal extraction to RESOURCE_NOTICE, PRODUCER and PRODUCER_SHA256; all source bytes remained unchanged.",
+    "firstReturncode": 1,
+    "firstRawOutput": "Traceback (most recent call last):\n  File \"<string>\", line 9, in <module>\n  File \"/usr/lib/python3.12/ast.py\", line 112, in literal_eval\n    return _convert(node_or_string)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 101, in _convert\n    return dict(zip(map(_convert, node.keys),\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 111, in _convert\n    return _convert_signed_num(node)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 85, in _convert_signed_num\n    return _convert_num(node)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 76, in _convert_num\n    _raise_malformed_node(node)\n  File \"/usr/lib/python3.12/ast.py\", line 73, in _raise_malformed_node\n    raise ValueError(msg + f': {node!r}')\nValueError: malformed node or string on line 54: <ast.Call object at 0x7ac1a535b910>",
+    "correctedReturncode": 0,
+    "correctedProviderDurationSeconds": 0.12,
+    "firstProviderDurationSeconds": 0.26,
+    "noCandidateOrArchiveCallInEitherChecker": true
+  },
+  "finalLimits": [
+    "Resource notice remains null and no actual launch namespace or authority is created by this review.",
+    "Fresh Root resource admission must include this proposed 768 MiB replacement and existing peer reservations; historical available-memory figures are not current authority.",
+    "No Mac, upload, generation, native test, source mutation, archive assembly or runtime acceptance occurred.",
+    "This review is a source-protocol verdict, separate from the already completed archive-producer peer and future actual packing evidence."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "status": "PROPOSED_ORIGINAL_SELECTED_ARCHIVES_SOURCE_ONLY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "payloadCountExcludingManifest": 6,
+  "payloadBytesExcludingManifest": 74251,
+  "files": [
+    {
+      "path": "Source/SELECTED-ARCHIVES.py",
+      "bytes": 9455,
+      "sha256": "a852750b482ec3aaefd63b84b5949cbfa871083126715a8fc883e875d557229c",
+      "gitBlob": "c0cd87d337005fb5c3ab3a41e39f86467ad9b88f"
+    },
+    {
+      "path": "Patches/ROOT-ARCHIVE-ADAPTER.patch",
+      "bytes": 19590,
+      "sha256": "7c6dd055b225ca34f567709f1117addd7c2e3d36d1a670249008542722cf6526",
+      "gitBlob": "e7c7300e353e09569c3adf447fe942cf9cb8923a"
+    },
+    {
+      "path": "Proof/REVERSE-OPERATIONS.json",
+      "bytes": 31336,
+      "sha256": "4723cbd74f5a446bd9eea8e5ab6fa87687c48e54c381d664c08842795b9d57c5",
+      "gitBlob": "665cf11c08c3536afa0232593fbd89fc039a7c8f"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 10758,
+      "sha256": "4983da89bc13c3014a2d6f494ae7262805cce3f93889747c81c22865c1998885",
+      "gitBlob": "9d751f2edc12b192719c26d19a5ee8e1ebc60f7a"
+    },
+    {
+      "path": "Proof/SOURCE-CHECKS.json",
+      "bytes": 1345,
+      "sha256": "60887c0de58fcd06510de7dcb4b47e06be94e946f6648473b7617b88946798c2",
+      "gitBlob": "0232025b91357a56f4e8fdf564405ad9824006d3"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1767,
+      "sha256": "3eec90d42ae69c17c54c7d38e9df4e0960a9f7763abe69df87cd9f88494d4100",
+      "gitBlob": "a3c0f9bb8261d2826eb59e99f253f2d5fe268ee8"
+    }
+  ],
+  "rootResourceNotice": null,
+  "archiveExecutionAuthorized": false,
+  "archivesMaterialized": 0,
+  "tmpfsNamespacesCreated": 0,
+  "MacCalls": 0,
+  "GCPProjectWrites": 0,
+  "GitRefsOrCommitsChanged": 0,
+  "parentControlsUnchanged": true,
+  "createdAtUTC": "2026-12-10T07:38:29.891844+00:00"
+}

@@ -1,0 +1,194 @@
+--- Original/OBSERVE.py
++++ Source/OBSERVE.py
+@@ -3,17 +3,17 @@
+ from pathlib import Path
+ import argparse, base64, datetime, hashlib, json, os, re, stat, subprocess, sys, types
+ 
+-ROOT=Path("/Users/m1/builds/shortcuts-actions-lab-b4c9891-3be487f3")
+-SOURCE=ROOT/"source"
+-UPLOAD=Path("/Users/m1/sentinelx/uploads/shortcuts-sdk-b4c9891-3be487f3/stage01")
++ROOT=Path("/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3")
++SOURCE=ROOT/"sdk"
++UPLOAD=Path("/Users/m1/sentinelx/uploads/shortcuts-share-e959-1f1-3be487f3/stage01")
+ OWNER="/root/miniapps_share"
+-SOURCE_COMMIT="b4c9891f9f941096a31b653615ef2a66c69a4a8d"
+-SOURCE_CLOSURE_SHA256="3d4f82f98da43ef39a335d926655998732bd44d2e34502a123c7e8ab702874fb"
++SOURCE_COMMIT="1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8"
++SOURCE_CLOSURE_SHA256="340bd7f900c4c0d51e771b3d421c13463c02f46caed0cf299ed3ab2701052a54"
+ HELPER_ROOT=Path("/Users/m1/.local/share/mac-storage")
+ HELPERS=(
+  {"path":"/Users/m1/.local/bin/mac-storage","bytes":120,"sha256":"7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530"},
+  {"path":str(HELPER_ROOT/"mac_storage.py"),"bytes":33379,"sha256":"612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9"},
+- {"path":str(HELPER_ROOT/"storage_pressure_v4.py"),"bytes":12061,"sha256":"565313b2f060b9babb3b12528442630b5a887da15b1304d6a50d13617fb1ca1c"},
++ {"path":str(HELPER_ROOT/"storage_pressure_v4.py"),"bytes":12258,"sha256":"6444822d29833c700ef25d8cc73c9afc474d589a6b66851bee5d1f237f3218c3"},
+  {"path":str(HELPER_ROOT/"storage_retire_v4.py"),"bytes":13112,"sha256":"7119ab0db1026d2537d855b16d807d01a6b8705549080dd605ef530ec33eb15a"},
+ )
+ PYTHON=Path("/opt/homebrew/opt/python@3.12/libexec/bin/python3")
+@@ -25,17 +25,18 @@
+ 
+ CONFIG = ROOT / "controller/RUN_CONFIG.json"
+ ACTIVATION = ROOT / "controller/activation-generate01"
+-OLD_CONFIG_SHA = "11825c9966caaea64d367eb6ef69842bb712c4fba0c633844e874263526c5de4"
+-OLD_CONFIG_BYTES = 3244
+-STAGE_ROW = {"path":"MATERIALIZATION.json","bytes":7587,"sha256":"f08fcf50e289f4014c642392ad059c2fa33ef55265fe9b819d0bb9d921cd469b","mode":0o644}
+-SOURCE_MANIFEST_ROW = {"path":"SOURCE-MANIFEST.json","bytes":15354,"sha256":"9846b205ea7c3cf981bd504622af1c09c29fbb47d406100b7e0f5fe48762f29a","mode":0o644}
+-CONTROL_MANIFEST_ROW = {"path":"CONTROLLER-MANIFEST.json","bytes":1779,"sha256":"bbfd3da5f2e9ffaee8a972215fef0f7b990f88ed9f3ec346896a68963f38c32d","mode":0o644}
+-STAGE_AUTHORITY_ROW = {"path":"admission/STAGE-AUTHORITY.json","bytes":1704,"sha256":"75af79d1e7c94b42691f591ed483663277b69b7f6624d4dbccdfbf92274a5d78","mode":0o644}
+-QUALIFICATION_ROW = {"path":"admission/INSTALLED-QUALIFICATION.json","bytes":5538,"sha256":"73e8c764eef97d101f2d5ad5a640293a2c35ee265bf9bf6d8b03ed7c24fcb775","mode":0o644}
+-QUALIFICATION_ROOT_SHA = "df8831ece955e7716c2ce4de9964d91d61c329165efa6443625f1f41859d61bf"
++OLD_CONFIG_SHA = '6194c327fa3778789c2159ba0a06cac88f4dba4e43c1e410853911f9cae2969c'
++OLD_CONFIG_BYTES = 3913
++STAGE_ROW = {"path":"MATERIALIZATION.json","bytes":None,"sha256":None,"mode":0o644}
++SOURCE_MANIFEST_ROW = {"path":"SOURCE-MANIFEST.json","bytes":599897,"sha256":"a1ba4a041fe800acf4c52333139c652ad04d70529eaf78837b737890b38946b8","mode":0o644}
++CONTROL_MANIFEST_ROW = {"path":"CONTROLLER-MANIFEST.json","bytes":2106,"sha256":"959eecc9abcf90a31942ccae188c3aee016d3b24929065d74cac6ad71253a85e","mode":0o644}
++STAGE_AUTHORITY_ROW = {"path":"admission/STAGE-AUTHORITY.json","bytes":None,"sha256":None,"mode":0o644}
++QUALIFICATION_ROW = {"path":"admission/INSTALLED-QUALIFICATION.json","bytes":5523,"sha256":'6617fc666500920327283438ae1f2c4c59bf5f905abf58403ac41d118ceab46e',"mode":0o644}
++QUALIFICATION_ROOT_SHA = 'cf9e7c4f2cd5588ffb20726763079636b7faed2b96e82ed654bd7ca95e9b5371'
+ ARCHIVES = [
+- {"path":"SOURCE-PACKET.tar.gz","bytes":70413,"sha256":"ec5ec12ca86828d71610db13a4ba84467a10912865f44bda0c2c577ace425e35","mode":0o644},
+- {"path":"CONTROLLER-PACKET.tar.gz","bytes":15263,"sha256":"88662fff0db7f9acb5d228fe61c89ccc6d583bebbb9b29f3b8318e7d8b1b8e26","mode":0o644},
++ {"path":"SHARE-HOST-SOURCES.tar.gz","bytes":85267,"sha256":"f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff","mode":0o644},
++ {"path":"HANLIN-SELECTED-PROFILE.tar.gz","bytes":17536936,"sha256":"9b79d7e17d066fa132dbef83723d2e727c59b59fcd6c5ae19fed588958c0a8d5","mode":0o644},
++ {"path":"CONTROLLER-PACKET.tar.gz","bytes":None,"sha256":None,"mode":0o644},
+ ]
+ ALLOWED_LEAVES = [
+  "/acceptedStage/materializationSHA256",
+@@ -52,16 +53,16 @@
+  "/phases/generate/currentPeerLedgerSHA256",
+ ]
+ ACTIVATION_SCOPE = "SDK_ORIGINAL_GENERATE_CONFIG_ACTIVATION_ONLY"
+-STAGE_CLOSURE_SHA = "b94b3633fee3eb8ee8281c2cf01f38595382d205f45fefc3db123669dc192c64"
+-STAGE_ROOT_SHA = "11dfdf760e0993aa4dd5e12b897b6febb77d3ae42d8565c5a1cd36c1e791d726"
+-MANUAL_RECEIPT_SHA = "6c694e63ffe35ba20ba675bd81331de8c56529f502af5057aa16ae81de1cfed6"
++STAGE_CLOSURE_SHA = None
++STAGE_ROOT_SHA = None
++MANUAL_RECEIPT_SHA = None
+ PROOF_ROLES = {"stageClosure","stageRootAcceptance","qualificationRootAcceptance","manualRootAcceptance","peerLedger"}
+ 
+ BODY_SECONDS = 30
+ PS_SECONDS = 3
+-OUTPUT_LIMIT = 256 * 1024
+-HOSTNAME = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+-CAS_SOURCE_SHA = "53fa56146631231d48af75588855d121a894386c69c94b2fd5d5bb6b9a81a08f"
++OUTPUT_LIMIT = 1024 * 1024
++HOSTNAME = 'b9c3396a-d75c-4700-870e-9cb7387c97ae'
++CAS_SOURCE_SHA = None
+ RESULT_PATH = ACTIVATION / "RESULT.json"
+ BACKUP_PATH = ACTIVATION / "RUN_CONFIG.previous.json"
+ 
+@@ -153,13 +154,13 @@
+  assert value["managerSHA256"]==HELPERS[1]["sha256"] and value["maintenanceExecuted"] is False and value["leaseWritten"] is False
+  assert value["nativeBuildAuthorized"] is False and value["nativeTestAuthorized"] is False
+  plan=value["plan"]
+- assert plan["workspace"]==str(SOURCE) and plan["project"]=="iTorahShortcutsKit" and plan["profile"]=="b4c-actions-iossim-debug-source5"
++ assert plan["workspace"]==str(SOURCE) and plan["project"]=="iTorahShortcutsKit" and plan["profile"]=="share-e959-1f1-actions-iossim-source5"
+  assert plan["workspace_lock_key"]==LOCK.name
+  assert re.fullmatch(r"[0-9a-f]{24}",plan["job_key"]) and re.fullmatch(r"[0-9a-f]{24}",plan["package_key"])
+  assert plan["derived"]=="/Users/m1/caches/managed/derived/"+plan["job_key"]
+  assert plan["sources"]=="/Users/m1/caches/managed/sources/"+plan["job_key"]
+  assert plan["packages"]=="/Users/m1/caches/managed/packages/"+plan["package_key"]
+- assert value["dependencyFiles"]==[{"path":str(SOURCE/"Package.swift"),"sha256":"4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e"}]
++ assert value["dependencyFiles"]==[{'path': '/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3/sdk/Package.swift', 'sha256': '4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e'}, {'path': '/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3/sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab/Vendor/HanlinSDK/Package.swift', 'sha256': 'ee6f3d280606a96678b2f3342b2e17920e4c05fa5eaada28160024c5a569be8b'}, {'path': '/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3/sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab/HanlinSDK.lock.json', 'sha256': 'f49f8f259228bfe5e2c23dde518b8e06ae69b58409974e1713a72bb7d64f023a'}]
+  assert value["planToolVersion"]==next(x["stdout"] for x in q["versions"] if x["argv"]==["/usr/bin/xcodebuild","-version"])
+  lock_row=value["lockIdentity"]
+  assert lock_row["path"]==str(LOCK) and lock_row["bytes"]==0 and lock_row["sha256"]==hashlib.sha256(b"").hexdigest()
+@@ -170,7 +171,6 @@
+  assert value["externalCachesCreated"]==[] and value["externalCachePinsCreated"]==[],"Generation has no external cache allocation"
+  return value
+ 
+-
+ def exact_b64(encoded, expected_sha, limit):
+     assert re.fullmatch(r"[0-9a-f]{64}", expected_sha or "")
+     assert isinstance(encoded,str) and 0 < len(encoded) <= 4*((limit+2)//3)
+@@ -195,24 +195,23 @@
+     assert source["baseCommit"]==control["sourceCommit"]==SOURCE_COMMIT
+     assert source["owner"]==control["owner"]==OWNER
+     assert source["sourceClosureSHA256"]==control["sourceClosureSHA256"]==SOURCE_CLOSURE_SHA256
+-    assert source["counts"]=={"files":44,"sourceBytes":268818,"immutableFiles":44}
+-    assert len(source["files"])==44 and len(control["files"])==6
++    assert source["counts"]=={"files":1257,"sourceBytes":38073635,"immutableFiles":1257}
++    assert len(source["files"])==1257 and len(control["files"])==7
+     assert control["destination"]==str(ROOT) and control["sourceManifestSHA256"]==SOURCE_MANIFEST_ROW["sha256"]
+     assert all(row["mutableByOriginalGenerator"] is False for row in source["files"])
+-    rows=[{**row,"path":"source/"+row["path"]} for row in source["files"]]
+-    rows += [row for row in control["files"] if row["path"]!="controller/RUN_CONFIG.json"]
++    rows=[dict(row) for row in source["files"]]
++    rows += [row for row in control["files"] if row["path"] not in ("controller/RUN_CONFIG.json","SOURCE-MANIFEST.json")]
+     rows += [SOURCE_MANIFEST_ROW,CONTROL_MANIFEST_ROW,STAGE_AUTHORITY_ROW,QUALIFICATION_ROW,*ARCHIVES,STAGE_ROW]
+-    assert len(rows)==56 and len({row["path"] for row in rows})==56
++    assert len(rows)==1270 and len({row["path"] for row in rows})==1270
+     manual_path=ROOT/"admission/MANUAL-CONTEXT.json"
+     info=manual_path.lstat()
+     assert 0<info.st_size<=65536
+     rows.append({"path":"admission/MANUAL-CONTEXT.json","bytes":info.st_size,"sha256":cfg["acceptedManualContext"]["receiptSHA256"],"mode":0o644})
+-    assert len(rows)==57
++    assert len(rows)==1271
+     for row in rows:
+         relative=Path(row["path"])
+         assert not relative.is_absolute() and ".." not in relative.parts and relative.as_posix()==row["path"]
+     return rows
+-
+ 
+ def stable_protected(rows,lock_row):
+     own=[_resume_regular(ROOT/row["path"],row,501) for row in rows]
+@@ -300,7 +299,7 @@
+     assert result["newConfigSHA256"] == args.new_config_sha256
+     assert result["generationAuthoritySHA256"] == args.root_admission_sha256
+     assert result["activationRootAdmissionSHA256"] == args.activation_authority_sha256
+-    assert result["bodyDeadlineSeconds"] == 15 and result["protectedNonConfigRowsVerifiedPrePost"] == 58
++    assert result["bodyDeadlineSeconds"] == 15 and result["protectedNonConfigRowsVerifiedPrePost"] == 1272
+     assert all(result[key] == 0 for key in ("generatorInvocations", "managerImports", "nativeBuildInvocations", "testsExecuted", "deviceActions"))
+     assert all(result[key] is False for key in ("workspaceLockAcquired", "leaseWritten", "freshResourceOrProcessClosureClaim", "phaseExecutionGrantedByThisScript"))
+     _, activation = root_authority(args.activation_authority_base64, args.activation_authority_sha256,
+@@ -354,6 +353,7 @@
+     assert all(n[key] is False for key in ("nativeBuildAuthorized", "nativeTestAuthorized", "runtimeAuthorized",
+         "globalMaintenanceAuthorized", "handwrittenLeaseAuthorized"))
+     assert all(value is None for value in n["acceptedGeneration"].values())
++    assert n["phases"]["overlay"] == {"authorized":False,"rootAdmissionSHA256":None,"peerLedgerReference":None,"minimumPeerReserveBytes":None,"currentPeerLedgerSHA256":None}
+     phase = n["phases"]["generate"]
+     assert phase["authorized"] is True and phase["rootAdmissionSHA256"] == args.root_admission_sha256
+     assert phase["peerLedgerReference"] == result["phasePeerLedgerReference"]
+@@ -386,7 +386,7 @@
+         "peerLedger": phase["currentPeerLedgerSHA256"]}
+     assert result["proofSHA256s"] == activationAuthority["proofSHA256s"] == proof_bindings
+     rows = protected_rows(n)
+-    assert len(rows) == 57 and all(row["path"] != "controller/RUN_CONFIG.json" for row in rows)
++    assert len(rows) == 1271 and all(row["path"] != "controller/RUN_CONFIG.json" for row in rows)
+     qraw = _raw_exact(ROOT / QUALIFICATION_ROW["path"], QUALIFICATION_ROW, 501)
+     q = verify_qualification(qraw, QUALIFICATION_ROW["sha256"], HOSTNAME, False)
+     manual_row = next(row for row in rows if row["path"] == "admission/MANUAL-CONTEXT.json")
+@@ -395,10 +395,10 @@
+     assert manual["authorized"] is False and manual["generationAuthorized"] is False and manual["rootAcceptance"] is None
+     lock_row = manual["lockIdentity"]
+     first = stable_protected(rows, lock_row)
+-    assert len(first) == 58
+-    absent = [ROOT / "execution-generate01", ROOT / "tmp", ROOT / "clang-module-cache", ROOT / "swiftpm-module-cache"]
+-    assert n["newGeneratedOutputRoots"] == ["Examples/ActionsLab/Generated", "Examples/ActionsLab/iTorahActionsLab.xcodeproj"]
+-    absent += [SOURCE / name for name in n["newGeneratedOutputRoots"]]
++    assert len(first) == 1272
++    absent = [ROOT / "execution-generate01", ROOT / "execution-overlay01", ROOT / "tmp", ROOT / "clang-module-cache", ROOT / "swiftpm-module-cache"]
++    assert n["newGeneratedOutputRoots"] == ["sdk/Examples/ActionsLab/Generated/Host", "sdk/Examples/ActionsLab/Generated/ComposeShare", "sdk/Examples/ActionsLab/Generated/ComposeAction", "sdk/Examples/ActionsLab/Generated/SpotlightPreview", "sdk/Examples/ActionsLab/iTorahActionsLab.xcodeproj"]
++    absent += [ROOT / name for name in n["newGeneratedOutputRoots"]]
+     assert all(not os.path.lexists(path) for path in absent), "original generator paths must remain absent"
+     second = stable_protected(rows, lock_row)
+     assert second == first, "declared non-config SDK rows/empty lock changed during observation"
+@@ -406,8 +406,8 @@
+     assert _resume_regular(BACKUP_PATH, old_row, 501) == backup_identity
+     assert _resume_regular(RESULT_PATH, result_row, 501) == result_row
+     assert not os.path.lexists(ACTIVATION / "RUN_CONFIG.next.json")
+-    return {"protectedSDKRows": 57, "externalEmptyLockRows": 1, "protectedRows": first,
+-            "all58CurrentIdentitiesStableBeforeAfter": True, "recordedCASPrePostCount": 58,
++    return {"protectedSDKRows": 1271, "externalEmptyLockRows": 1, "protectedRows": first,
++            "all1272CurrentIdentitiesStableBeforeAfter": True, "recordedCASPrePostCount": 1272,
+             "configIdentity": new_identity, "backupIdentity": backup_identity, "resultIdentity": result_row,
+             "only12DeclaredActivationLeaves": True, "changedFields": changedFields,
+             "normalizedConfigSHA256": sha(normalized_config_bytes),
+@@ -503,7 +503,7 @@
+         signal.alarm(0)
+         record["finishedAtUTC"] = utc()
+         record["elapsedSeconds"] = time.monotonic() - began
+-        record["scope"] = "Authenticated recorded CAS PID/PGID and exact own SDK command scope; declared 57 non-config SDK rows plus existing empty lock, active config, original backup and RESULT only. No new inventory, current lock-state/resource claim, arbitrary descendants, manager, generation or native acceptance."
++        record["scope"] = "Authenticated recorded CAS PID/PGID and exact own SDK command scope; declared 1271 non-config SDK rows plus existing empty lock, active config, original backup and RESULT only. No new inventory, current lock-state/resource claim, arbitrary descendants, manager, generation or native acceptance."
+         raw = (json.dumps(record, indent=2) + "\n").encode()
+         assert len(raw) <= OUTPUT_LIMIT, "bounded SDK observation output"
+         sys.stdout.buffer.write(raw)

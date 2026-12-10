@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "status": "ALL_SEVEN_SOURCE_PROPOSAL_OBJECTS_FETCHED_EXACT",
+  "repository": "davidpovarsky/hanlin-ai",
+  "manifest": "be4abf4a1c0c508855db3b99d6e6d7fa08c4a237",
+  "manifestSHA256": "4225d07590c1892e1c507f5c57eb3d36a702fe07db9ab3f52f8d7533ca9279f7",
+  "objectCount": 7,
+  "totalObjectBytes": 76082,
+  "objects": [
+    {
+      "path": "Source/SELECTED-ARCHIVES.py",
+      "bytes": 9455,
+      "sha256": "a852750b482ec3aaefd63b84b5949cbfa871083126715a8fc883e875d557229c",
+      "gitBlob": "c0cd87d337005fb5c3ab3a41e39f86467ad9b88f",
+      "fullFetchExact": true
+    },
+    {
+      "path": "Patches/ROOT-ARCHIVE-ADAPTER.patch",
+      "bytes": 19590,
+      "sha256": "7c6dd055b225ca34f567709f1117addd7c2e3d36d1a670249008542722cf6526",
+      "gitBlob": "e7c7300e353e09569c3adf447fe942cf9cb8923a",
+      "fullFetchExact": true
+    },
+    {
+      "path": "Proof/REVERSE-OPERATIONS.json",
+      "bytes": 31336,
+      "sha256": "4723cbd74f5a446bd9eea8e5ab6fa87687c48e54c381d664c08842795b9d57c5",
+      "gitBlob": "665cf11c08c3536afa0232593fbd89fc039a7c8f",
+      "fullFetchExact": true
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 10758,
+      "sha256": "4983da89bc13c3014a2d6f494ae7262805cce3f93889747c81c22865c1998885",
+      "gitBlob": "9d751f2edc12b192719c26d19a5ee8e1ebc60f7a",
+      "fullFetchExact": true
+    },
+    {
+      "path": "Proof/SOURCE-CHECKS.json",
+      "bytes": 1345,
+      "sha256": "60887c0de58fcd06510de7dcb4b47e06be94e946f6648473b7617b88946798c2",
+      "gitBlob": "0232025b91357a56f4e8fdf564405ad9824006d3",
+      "fullFetchExact": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 1767,
+      "sha256": "3eec90d42ae69c17c54c7d38e9df4e0960a9f7763abe69df87cd9f88494d4100",
+      "gitBlob": "a3c0f9bb8261d2826eb59e99f253f2d5fe268ee8",
+      "fullFetchExact": true
+    },
+    {
+      "path": "MANIFEST.json",
+      "bytes": 1831,
+      "sha256": "4225d07590c1892e1c507f5c57eb3d36a702fe07db9ab3f52f8d7533ca9279f7",
+      "gitBlob": "be4abf4a1c0c508855db3b99d6e6d7fa08c4a237",
+      "fullFetchExact": true
+    }
+  ],
+  "exactOriginalArchiveFunction": {
+    "producerSHA256": "97bc39c80da07d0766d448d11dc5ea3b3a184be5bbc0eb5e1f0415e70176b326",
+    "functionSHA256": "89a06b61f3a8cff8b7af99b25b8e96dad24825ee6e5355cd3d7de873cc64396e",
+    "bytes": 514
+  },
+  "originalRootHelperBodiesExact": [
+    "read",
+    "exclusive"
+  ],
+  "fullRootAdapterInverse": {
+    "blob": "665cf11c08c3536afa0232593fbd89fc039a7c8f",
+    "groups": 105,
+    "originalRootBlob": "d85b52761d0b1af37fc60c4eda3bcb007912ad70",
+    "wholeOriginalRestored": true
+  },
+  "resourceBoundary": {
+    "proposedOnly": true,
+    "newNamespaceRetainedCap": 25165824,
+    "newNamespaceProjection": 19795968,
+    "newRAMForecastAndASCeiling": 536870912,
+    "heldPSourceScopeNotRuntimeAuthority": true,
+    "RESOURCE_NOTICE": null,
+    "RootMustIndependentlyAdmit": true
+  },
+  "operations": {
+    "candidateParsedAsAST": true,
+    "candidateImported": false,
+    "candidateExecuted": false,
+    "archivesAssembled": 0,
+    "tmpfsNamespacesCreated": 0,
+    "MacCalls": 0,
+    "uploads": 0,
+    "generatorCalls": 0,
+    "GCPProjectWrites": 0,
+    "GitWorktreeWrites": 0,
+    "GitRefOrCommitWrites": 0
+  },
+  "readOnlyLocatorDiagnostic": {
+    "ok": true,
+    "output": "Traceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"/usr/lib/python3.12/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: 'rg'",
+    "duration": 0.27,
+    "returncode": 1
+  },
+  "diagnosticResolution": "rg was unavailable; only bounded filename enumeration in the two already-named evidence namespaces was substituted. No archive or candidate operation was invoked.",
+  "noCurrentHostResourceOrInputStabilityClaim": true,
+  "parent83FileControlsAndCurrentOverlayUnchanged": true,
+  "runtimeAuthority": null,
+  "readbackRecordedAtUTC": "2026-12-10T07:40:18.668542+00:00"
+}

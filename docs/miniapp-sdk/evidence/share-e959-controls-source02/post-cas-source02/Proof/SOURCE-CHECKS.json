@@ -1,0 +1,141 @@
+{
+  "candidateBytes": 34836,
+  "candidateSHA256": "a0bc4c2f3bc99f966cde17d9c279a97b74c2fcbf77de97479760614371963a85",
+  "originalBytes": 34223,
+  "originalSHA256": "08925be12cf1b84e038b7fdf72f97136d7dfba44543183303cef419428f1dde0",
+  "functionCount": 19,
+  "changedFunctions": [
+    "verify_manual_context",
+    "protected_rows",
+    "bind_cas_result",
+    "verify_cas_postconditions",
+    "main"
+  ],
+  "unchangedFunctions": [
+    {
+      "name": "_resume_regular",
+      "bytes": 1260,
+      "sha256": "4b917e4e7f991f3d04b147471ecf51f99b42d3cc3caa5e449c19a7d6b2fc330e"
+    },
+    {
+      "name": "_raw_exact",
+      "bytes": 258,
+      "sha256": "63e6c8e0af04c15ddb2184476574dbbd811b762313f671c5a0e533ad6e3dd90a"
+    },
+    {
+      "name": "_directory",
+      "bytes": 380,
+      "sha256": "aa05c0376db3335ca17ff0e9b2ccef586afde012429cb871aab47ea165128c34"
+    },
+    {
+      "name": "root_authority",
+      "bytes": 830,
+      "sha256": "733045013386b0ee73a17ec11a79f2548ae631b01ec3230e5067c7b1ba167e17"
+    },
+    {
+      "name": "verify_qualification",
+      "bytes": 2068,
+      "sha256": "bdb76b8f60c875fc7a0e15232b7be3d41cbba9ed3e0593038c9ea09142a4398e"
+    },
+    {
+      "name": "exact_b64",
+      "bytes": 327,
+      "sha256": "2e54e72b8d1e99ebfdcfb1bf8bcee00651dc021afb3fa88e7112debf9efab298"
+    },
+    {
+      "name": "path_leaf",
+      "bytes": 285,
+      "sha256": "2bd8f868a26619f0e4bd715b2a21475345e0f79a0bc8ab8a6d39d5513d7e9433"
+    },
+    {
+      "name": "stable_protected",
+      "bytes": 225,
+      "sha256": "124d24124945752bdf893456afe43b66d478f3dc21a6894c12543cc77d00a0b8"
+    },
+    {
+      "name": "utc",
+      "bytes": 78,
+      "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+    },
+    {
+      "name": "sha",
+      "bytes": 52,
+      "sha256": "fc34e9bc84813da0380222e9d74c60094d9779ffec78356a51ae065833b3b3d0"
+    },
+    {
+      "name": "expired",
+      "bytes": 100,
+      "sha256": "e2e8c050a0c98d23403a4f5e38d462b2d260ad246d7cefa09743ecbb06fece9f"
+    },
+    {
+      "name": "read_receipt",
+      "bytes": 414,
+      "sha256": "e00195e24f7f02d8a4e1ff3c6432bfbd47bc6bfa290ab91c0366bd181de4f6f0"
+    },
+    {
+      "name": "supplied_receipt",
+      "bytes": 505,
+      "sha256": "fa14c42eb1236f35025b8aa70e16ab651002a9d71bd50ac78641b0523a82891a"
+    },
+    {
+      "name": "observation",
+      "bytes": 1356,
+      "sha256": "b1c8f64424c67035c24b0b8413e6022ca8b07d01f18f170bdb28474501771ff8"
+    }
+  ],
+  "argvCount": 13,
+  "argvExact": true,
+  "allowedLeavesAndOriginalTimeConstantsExact": true,
+  "literalValues": {
+    "OUTPUT_LIMIT": "1024 * 1024",
+    "BODY_SECONDS": "30",
+    "PS_SECONDS": "3",
+    "OLD_CONFIG_BYTES": "3913",
+    "STAGE_ROW": "{\"path\":\"MATERIALIZATION.json\",\"bytes\":None,\"sha256\":None,\"mode\":0o644}",
+    "CONTROL_MANIFEST_ROW": "{\"path\":\"CONTROLLER-MANIFEST.json\",\"bytes\":2106,\"sha256\":\"959eecc9abcf90a31942ccae188c3aee016d3b24929065d74cac6ad71253a85e\",\"mode\":0o644}",
+    "CAS_SOURCE_SHA": "None"
+  },
+  "currentActivationSHA256": "598799305fa55cbb298de43c69d2b7af6884bd7d46c995ce9fee98940bd26acc",
+  "scope": "AST and full byte metadata only; candidate never imported or invoked",
+  "wholeSourceInverseGroups": 28,
+  "wholeSourceInverseExact": true,
+  "reusedCurrentFunctions": [
+    {
+      "name": "verify_manual_context",
+      "exact": true,
+      "bytes": 2521,
+      "sha256": "d41db080db08c860679c9b20a07870f325c47e385f2665ceecdf1e37fd6804a7"
+    },
+    {
+      "name": "protected_rows",
+      "exact": true,
+      "bytes": 1611,
+      "sha256": "d30105fc46c41e5674b9c1a4a2a5f79b939ca70bd51c4045c8dcab7567ff358c"
+    }
+  ],
+  "reuseOrigin": {
+    "gitBlob": "66c4f2eb36d9ff68188c8f85c0fdca539095a0e5",
+    "sha256": "714811cd507122f970576ec5952996210059903efe00586b0da5c67e737ff700",
+    "separateAcceptedPeer": "1621eb81a4981d5fcc05072c7a2b462d5c417aa4"
+  },
+  "originalGenericReaderCapsBytes": 65536,
+  "hashBoundSourceManifestBytes": 599897,
+  "physicalManifestReaderBroadened": false,
+  "outputCapOnlyChange": {
+    "old": 262144,
+    "current": 1048576
+  },
+  "diagnostics": [
+    {
+      "stage": "In-memory original-header slicing",
+      "message": "First extractor expected the header to end with the old 'import signal, time' boundary, while the generation source has an additional ast import. It stopped before candidate publication. The corrected extraction ends at the complete original PIN assignment.",
+      "candidatePublishedBeforeCorrection": false,
+      "operativeInvocation": false
+    },
+    {
+      "stage": "Source-check dispatch",
+      "message": "An earlier AST metadata call was aborted before dispatch during context interruption. The later actual source-only read verified the candidate; no runtime attempt occurred.",
+      "operativeInvocation": false
+    }
+  ]
+}

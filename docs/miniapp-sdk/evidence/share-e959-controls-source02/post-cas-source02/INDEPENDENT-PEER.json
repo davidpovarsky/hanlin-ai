@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "status": "NO_BLOCKING_SCOPED_SOURCE_FINDING_RUNTIME_ADMISSION_REMAINS_SEPARATE",
+  "reviewer": "/root/presentation_sdk",
+  "author": "/root/shortcuts_source",
+  "nativeDispatcher": "/root",
+  "repository": "davidpovarsky/hanlin-ai",
+  "completedIndependentReadAtUTC": "2026-12-10T08:00:11.888835+00:00",
+  "scope": "Independent source, whole-inverse, exact current-consumer and full ordered-vector review of the original Share post-CAS observer derivative. No observer, candidate import, Mac, CAS, generation, native build or test execution.",
+  "sourceScope": {
+    "retainedNotice": "msg-993bf0cee4fc4f3eae70184dc1695f76",
+    "diskBytes": 16777216,
+    "memoryBytes": 134217728,
+    "mode": "Held source metadata; read-only GCP inspection and only an unreferenced immutable GitHub peer blob. No new GCP project files, refs, commits, cleanup or scope allocation."
+  },
+  "packet": {
+    "manifest": {
+      "gitBlob": "77c89df9d0d146a6d562556064c859f60cf38521",
+      "bytes": 3262,
+      "sha256": "ba829b84db7cb5f8315714a650b36c99c285d0498ed5ecccd330ed6da1b499c8"
+    },
+    "authorReadback": {
+      "gitBlob": "cd263cd65bc809687e6072f6f2f122b3e021a2b1",
+      "bytes": 5169,
+      "sha256": "925b42b38f08a7e0343c067ca7329b9f87e239c898aa5a5e986a369fca79c74b"
+    },
+    "payloadCount": 9,
+    "payloadBytes": 132348,
+    "payloadPlusManifestCount": 10,
+    "payloadPlusManifestBytes": 135610,
+    "includingAuthorReadbackCount": 11,
+    "includingAuthorReadbackBytes": 140779,
+    "everyFullFetchedBodySHA256AndGitBlobIndependentlyVerified": true,
+    "files": [
+      {
+        "path": "Source/post-cas/OBSERVE.py",
+        "bytes": 34836,
+        "sha256": "a0bc4c2f3bc99f966cde17d9c279a97b74c2fcbf77de97479760614371963a85",
+        "gitBlob": "e2ecefd456487e1ea97b73a7ce67ca4bfd7ccd72"
+      },
+      {
+        "path": "Patches/post-cas.patch",
+        "bytes": 15195,
+        "sha256": "bb334ac55dc444cc2e7b80fd6aa2f59c7e5f5060959a1d16cd22c72ef01eb8f0",
+        "gitBlob": "a589b44e5e37980cac19bed85061d8bbf4d72189"
+      },
+      {
+        "path": "Proof/REVERSE-OPERATIONS.json",
+        "bytes": 22162,
+        "sha256": "8a3a37b5e4c0e9b44d33ddffc6933ab47b09f77d8801ebc617b41ea8ba06f47a",
+        "gitBlob": "daffada92ea2316d4ac58f74fe3f0aa33730904d"
+      },
+      {
+        "path": "Proof/SOURCE-CHECKS.json",
+        "bytes": 4815,
+        "sha256": "a72c5fd59f8407ecc71477cb5f9a0c0c6ee3cc00764de31a118bf01fb6008c17",
+        "gitBlob": "dc91d6cafb3c2876bba2dbbc3e93ba6043357efc"
+      },
+      {
+        "path": "Proof/ROW-AND-SIZE-JOIN.json",
+        "bytes": 2957,
+        "sha256": "b47e43c99768b999852a59336d2b3a0adbd10cb99a8b24c7d03c1a583ca90487",
+        "gitBlob": "0ad655db9312390b8eb0eeb04942c79437bbf5dc"
+      },
+      {
+        "path": "BINDING-CONTRACT.json",
+        "bytes": 13397,
+        "sha256": "d0d24967aac8509b4603118711d2c437942b90c0f24e328a446f2c6a367e0045",
+        "gitBlob": "cf159f824a30f8f8b3ef4898b0a3a3e6c3b4c965"
+      },
+      {
+        "path": "Dispatch/post-cas.DISPATCH-TEMPLATE.sh",
+        "bytes": 35678,
+        "sha256": "920177c151a59ac8216187265beb9a25356d2a2f73abcc060c0f66f54ff50442",
+        "gitBlob": "78e9829d1b5cfd5f2a6c503deda9980efefe6cd0"
+      },
+      {
+        "path": "ACTUAL-BINDING-TEMPLATE.json",
+        "bytes": 858,
+        "sha256": "c246fb4cd0d8999f2ae2e3243adf0e0d04b3011eadb52869b20105603ea7bd95",
+        "gitBlob": "093021b9ae781bf6697705458a52c84ca3b35ffa"
+      },
+      {
+        "path": "README.md",
+        "bytes": 2450,
+        "sha256": "a8cc125d7a0fec10840c743a3b5065a863a3e99bed8ea332d54652916c3a153b",
+        "gitBlob": "cd8a0e2f955d72f77cf59cf2b81e6d728591702f"
+      }
+    ]
+  },
+  "original": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-post-cas-observer-source01/OBSERVE.py",
+    "bytes": 34223,
+    "sha256": "08925be12cf1b84e038b7fdf72f97136d7dfba44543183303cef419428f1dde0",
+    "gitBlobComputed": "8340061600fd9f6395be28480ca4c7323533edc1"
+  },
+  "sourceChecks": {
+    "fullCandidateAndOriginalBodiesAndPatchRead": true,
+    "topLevelFunctionNames": 19,
+    "wholeSourceInverseGroups": 28,
+    "exactSourceReconstruction": true,
+    "unchangedFunctions": [
+      "_resume_regular",
+      "_raw_exact",
+      "_directory",
+      "root_authority",
+      "verify_qualification",
+      "exact_b64",
+      "path_leaf",
+      "stable_protected",
+      "utc",
+      "sha",
+      "expired",
+      "read_receipt",
+      "supplied_receipt",
+      "observation"
+    ],
+    "changedFunctions": [
+      "verify_manual_context",
+      "protected_rows",
+      "bind_cas_result",
+      "verify_cas_postconditions",
+      "main"
+    ],
+    "completeCurrentFunctionJoins": [
+      {
+        "name": "verify_manual_context",
+        "bytes": 2521,
+        "sha256": "d41db080db08c860679c9b20a07870f325c47e385f2665ceecdf1e37fd6804a7",
+        "wholeCurrentActivationFunctionExact": true,
+        "equalsPreviouslyAcceptedGenerationFunctionHash": true
+      },
+      {
+        "name": "protected_rows",
+        "bytes": 1611,
+        "sha256": "d30105fc46c41e5674b9c1a4a2a5f79b939ca70bd51c4045c8dcab7567ff358c",
+        "wholeCurrentActivationFunctionExact": true,
+        "equalsPreviouslyAcceptedGenerationFunctionHash": true
+      }
+    ],
+    "original13CLIExact": true,
+    "originalTwelveConfigLeafComparisonAndCanonicalByteEqualityPreserved": true,
+    "originalTerminalParserPreserved": true,
+    "originalProcessObservation": {
+      "bodySeconds": 30,
+      "outerSeconds": 45,
+      "psTimeoutSeconds": 3,
+      "samples": 2,
+      "spacingSeconds": 0.3,
+      "publicArgv": [
+        "ps",
+        "-axo",
+        "pid=,ppid=,pgid=,command="
+      ],
+      "signalsOrCleanup": false,
+      "meaning": "Only the declared CAS PID/PGID and exact original scope markers; no claim that the observer itself or arbitrary foreign/remote descendants are closed."
+    },
+    "changedFieldPairs": "The original independent old/new configuration comparison and recorded changedFields dictionary equality remain intact. This derivative does not inherit the unrelated earlier dict-versus-list defect.",
+    "extraScopeGuards": "The overlay phase must remain fully inert. Both future execution namespaces and the five original generated output roots must remain absent; the prepared HanlinShareSystemLab subtree is preserved."
+  },
+  "currentConsumers": {
+    "operativeActivation": {
+      "gitBlob": "da08e95b87b5a7b5f3a4c49b55dad3dc1e478cde",
+      "bytes": 28795,
+      "sha256": "b0951c240fe319c8d7c8d9222de31f0bde41ed7ed5a9322be239307b606894a6"
+    },
+    "acceptedGenerationObserver": {
+      "gitBlob": "66c4f2eb36d9ff68188c8f85c0fdca539095a0e5",
+      "bytes": 44002,
+      "sha256": "714811cd507122f970576ec5952996210059903efe00586b0da5c67e737ff700"
+    },
+    "currentControlManifest": {
+      "gitBlob": "b5a05c3fa0545481092b91cae2505bddc64ca6ad",
+      "bytes": 2106,
+      "sha256": "959eecc9abcf90a31942ccae188c3aee016d3b24929065d74cac6ad71253a85e"
+    },
+    "exactWholeManualAndProtectedFunctions": true,
+    "successStatus": "SDK_CAS_KNOWN_SCOPE_CLOSED_AND_CONFIG_CUSTODY_VERIFIED",
+    "downstreamRootAcceptanceStatus": "ACCEPTED_CONFIG_CAS_AND_KNOWN_PROCESS_CLOSURE_ONLY",
+    "resultMeaning": "The later generator observer consumes the full current post-CAS vector, matching status, known-scope closure, configuration/backup/result identities and independent Root acceptance. Source acceptance does not supply any of those future actual values.",
+    "currentMacBinding": "The existing accepted Mac2 namespace, qualification 6617fc666500920327283438ae1f2c4c59bf5f905abf58403ac41d118ceab46e and original-schema Root qualification cf9e7c4f2cd5588ffb20726763079636b7faed2b96e82ed654bd7ca95e9b5371 remain explicit; no Mac1 physical identities are relabeled."
+  },
+  "orderedVector": {
+    "selectedSourceRows": 1257,
+    "selectedSourceBytes": 38073635,
+    "nonConfigSDKRows": 1271,
+    "finalExternalEmptyLockRows": 1,
+    "total": 1272,
+    "sourceManifestOccurrences": 1,
+    "uniqueAndCasefoldDistinctSDKPaths": 1271,
+    "orderedTemplateSHA256": "d5e76446bc5ff26b513bb43cf7439e46ccb4f25b1058f6d96732438b2493c248",
+    "lockLast": "/Users/m1/.local/state/mac-storage/locks/f873e6e80b144e0a31024251.workspace.lock",
+    "completeSelectedMembershipPreserved": true,
+    "fullCurrentActivationAndGenerationOrderEqual": true,
+    "actualPhysicalIdentities": "Future reads only. Historical CAS identities were used solely to model the existing output schema, never as current input custody."
+  },
+  "readersAndOutput": {
+    "unchangedGenericReceiptLimit": 65536,
+    "exactLargeManifest": {
+      "path": "SOURCE-MANIFEST.json",
+      "bytes": 599897,
+      "sha256": "a1ba4a041fe800acf4c52333139c652ad04d70529eaf78837b737890b38946b8",
+      "reader": "Original _raw_exact backed by _resume_regular and before/after physical identity plus exact length/hash. It is separate from the generic receipt readers."
+    },
+    "genericRoles": "CAS RESULT, supplied stdout envelope and transport terminal, root authorities, qualification and manual-context receipts retain their original 64 KiB limits. The full earlier stage proof bundle is not routed through these readers; its original authenticated hashes are joined by the activation and post-CAS contracts.",
+    "oldOutputLimit": 262144,
+    "newOutputLimit": 1048576,
+    "outputLimitEnforcedBeforeWrite": true,
+    "preservedInputStabilityAndHashing": true,
+    "sizing": {
+      "authenticatedOriginalSchema": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-post-generation-observer-source01/Accepted/CAS-OBSERVATION.json",
+        "bytes": 36230,
+        "sha256": "628f612ae5ade385caa0be2b143287ad01f08f8f47129a1297438f46011f04e4",
+        "historicalRows": 58,
+        "identityKeys": [
+          "path",
+          "bytes",
+          "sha256",
+          "mode",
+          "uid",
+          "nlink",
+          "device",
+          "inode",
+          "mtimeNS"
+        ]
+      },
+      "authorModelBytes": 810835,
+      "authorAllowance": 131072,
+      "authorTotal": 941907,
+      "independentCurrentLabelFullWidthModelBytes": 810895,
+      "independentAllowance": 131072,
+      "independentTotal": 941967,
+      "independentHeadroom": 106609,
+      "modelDifference": "The independent model also updates current count/root metadata labels; its total is 60 bytes larger. Both include all 1,272 current paths and a separate 128 KiB allowance.",
+      "method": "All seven numerical identity fields were represented by quoted 20-character placeholders; current paths and complete original JSON output schema were retained. No candidate function was invoked.",
+      "qualification": "This is a conservative source model, not a universal runtime-size or duration guarantee. Actual oversized output or failed capture cannot be accepted or silently retried."
+    }
+  },
+  "dispatchAndInverses": {
+    "originalDispatchBytes": 35065,
+    "currentDispatchBytes": 35678,
+    "dispatchWholeInverseGroups": 1,
+    "outsideEmbeddedBodyBytes": 842,
+    "allOuterShellArgvEnvironmentAndHeredocBytesExact": true,
+    "actualBindingTemplateBytes": 858,
+    "bindingWholeInverseGroups": 1,
+    "onlyBindingChange": "The original observer SHA256 leaf is replaced by the candidate SHA256; every actual argument, actual receipt and runtime grant remains null/false.",
+    "totalInverseGroups": 30,
+    "futureCapturePhase": "postcas-generate01",
+    "phaseOnlyCaptureSource": {
+      "gitBlob": "a354fb48c3b773279d5abeab45890d769d4c74a3",
+      "bytes": 13854,
+      "sha256": "8eeb11f0cbdae9d32376f821429e8a0d1b783661548c936b67473f5d65c9bacf"
+    },
+    "phaseOnlyPeer": {
+      "role": "phasePeer",
+      "bytes": 3870,
+      "sha256": "c13f65f8b362949c32c12497328e7659484e69cb94bb1ae23e423e828d16be4b",
+      "gitBlob": "3aa3f5ebf49a15bd67d25456a124ba6cf27bbd35"
+    },
+    "captureBoundary": "The distinct phase has the original 45-second operation deadline. P read the exact separate phase peer; this review does not requalify or run the capture wrapper. Complete bounded raw streams and truthful original terminal aliases remain required. Failed/partial capture cannot feed observer acceptance.",
+    "capturePublication": "Root reports the earlier capture packet is anchored at e419; its prior unreferenced-only description is superseded. This peer record itself is an unreferenced immutable object."
+  },
+  "provenanceQualification": {
+    "addendum": {
+      "role": "provenance",
+      "bytes": 3532,
+      "sha256": "19aa694e89f3e260a67cbd0af3eaaf178e9a24416e7ad5cce4b5b587d503b453",
+      "gitBlob": "47e74ef3c4eb1eaf1555cfb5acb598e962b9e840"
+    },
+    "historicalLabel": "Proof/SOURCE-CHECKS.json currentActivationSHA256=598799305fa55cbb298de43c69d2b7af6884bd7d46c995ce9fee98940bd26acc is retained immutable01 provenance. It is not the operative activation template or an actual executing-source identity.",
+    "currentJoin": "The whole current b095 activation functions and 959ee control manifest were independently joined, and CAS_SOURCE_SHA remains null until Root binds the actual activation/dispatch.",
+    "originalGitAvailability": "8340061600fd9f6395be28480ca4c7323533edc1 is a computed original object ID. GitHub fetch returned 404; the physically retained 34,223-byte original and complete inverse were independently authenticated. No repository-presence claim is made.",
+    "frozenPacketChanged": false
+  },
+  "remainingActualRequirements": [
+    "Root must bind the real stage materialization and authority, stage closure and acceptance, manual receipt, actual control archive and actual activation program/dispatch, preserving complete inverses and all original predicates.",
+    "Root must supply the actual terminal/result/config/authority hashes and CAS PID/PGID from one admitted execution, and independently join CAS_SOURCE_SHA to the actual bound source. No future template hash is an actual runtime identity.",
+    "The current capture phase, fresh absent namespace, original host/resource gates, raw output durability and complete-only terminal schema require separate actual admission. No Mac stage, CAS or generation is authorized by this source verdict.",
+    "Root must authenticate the observer's own terminal and separate known-process closure after the actual observation. Any output-cap, receipt-cap, process, identity, timeout or transport failure remains a failure with no automatic replay.",
+    "Original source and historical failed operations remain immutable; no prior native or test result is transferred to this unexecuted observer."
+  ],
+  "reviewerDiagnostics": [
+    {
+      "kind": "READ_ONLY_ORIGINAL_GIT_LOOKUP",
+      "outcome": "Computed original Git object returned 404. Physical original source/hash and full inverse were then checked exactly; source packet unchanged."
+    },
+    {
+      "kind": "REVIEWER_ONLY_JS_COLLECTION_SHAPE",
+      "outcome": "An array lookup was attempted on an object-keyed retained payload collection before a tool call. Corrected lookup used the existing object; no candidate or source action occurred."
+    },
+    {
+      "kind": "REVIEWER_OUTPUT_DISPLAY",
+      "outcome": "One completed independent sizing result exceeded the model display context. Its successful exact stored result was read back without rerunning the check."
+    }
+  ],
+  "execution": {
+    "candidateImports": 0,
+    "observerInvocations": 0,
+    "MacCalls": 0,
+    "SSHCalls": 0,
+    "CASCalls": 0,
+    "generatorCalls": 0,
+    "tests": 0,
+    "GCPProjectWrites": 0,
+    "worktreeOrIndexWrites": 0,
+    "refsOrCommits": 0
+  },
+  "persistence": "Only this compact immutable GitHub peer blob and its exact full fetch readback; no duplicate source packet.",
+  "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING_RUNTIME_ADMISSION_REMAINS_SEPARATE"
+}

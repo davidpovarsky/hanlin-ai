@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "status": "PROPOSED_SOURCE_ONLY_NO_ARCHIVE_ALLOCATION_OR_EXECUTION",
+  "purpose": "Materialize exactly the two already-bound Share source archives using original97bc archive_packet; no replacement archive engine or broader source selection",
+  "source": {
+    "candidate": {
+      "bytes": 9455,
+      "sha256": "a852750b482ec3aaefd63b84b5949cbfa871083126715a8fc883e875d557229c",
+      "gitBlob": "c0cd87d337005fb5c3ab3a41e39f86467ad9b88f"
+    },
+    "originalRootControlArchiveAdapter": {
+      "bytes": 10875,
+      "sha256": "30c0d92375291be1a589cbcebcc5b2802381ed24730fa6f7c686527980d62718",
+      "gitBlob": "d85b52761d0b1af37fc60c4eda3bcb007912ad70"
+    },
+    "originalArchiveProducer": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-native-bindings-source01/producer03/DATA-PRODUCER.py",
+      "bytes": 27093,
+      "sha256": "97bc39c80da07d0766d448d11dc5ea3b3a184be5bbc0eb5e1f0415e70176b326"
+    },
+    "archiveFunction": {
+      "bytes": 514,
+      "sha256": "89a06b61f3a8cff8b7af99b25b8e96dad24825ee6e5355cd3d7de873cc64396e",
+      "gitBlob": "273d2a2246c319bc86a8884970b7f01c36fd8b32"
+    },
+    "unchangedRootHelpers": [
+      {
+        "name": "read",
+        "bytes": 270,
+        "sha256": "d3cfa9db4c1dc444130d5b068c462f3857709301d37dec8112578d08cdf8b539",
+        "gitBlob": "832dade63ec9e41708c9adb2fbde3390d2f21652"
+      },
+      {
+        "name": "exclusive",
+        "bytes": 509,
+        "sha256": "a1688bab34cb7d5567114e6182b3d6c7e8628c4b7056cf7e0141ff7b48638949",
+        "gitBlob": "258d1aab6607efc363a4babc467052c2be91d609"
+      }
+    ],
+    "fullRootAdapterInverse": "665cf11c08c3536afa0232593fbd89fc039a7c8f",
+    "inverseSpanCount": 105
+  },
+  "inputReferences": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-generation-source01/SOURCE-TRANSFER-INVENTORY.json",
+      "bytes": 1194200,
+      "sha256": "340bd7f900c4c0d51e771b3d421c13463c02f46caed0cf299ed3ab2701052a54"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-generation-source01/ARCHIVE-MEMBER-MAP02.json",
+      "bytes": 1051398,
+      "sha256": "abbe75e75ac41747b1092d6e1123f9508de6c8439847b4e59ab7c007e92da47c"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-generation-source01/ARCHIVE-SIZE-COMPUTATION02.json",
+      "bytes": 2520,
+      "sha256": "8f7567d2577a5bf6650e17f18c0620949c0f2643c4726363369dadf2a69c7f46"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-generation-source01/ARCHIVE-COUNT02.py",
+      "bytes": 6083,
+      "sha256": "24eb84d4f57cdd2ef58967ba211aba09aff8e4fd57459a96500f7888c9ac2115",
+      "role": "Historical counter/qualification provenance; not invoked again"
+    }
+  ],
+  "selectedInputs": {
+    "sourceCommit": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+    "hanlinCommit": "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+    "members": 1257,
+    "payloadBytes": 38073635,
+    "order": "Exact inventory order filtered by the original two profile roles; compare complete reconstructed rows to the authenticated member map",
+    "memberMode": "0644",
+    "header": "USTAR; uid/gid/mtime0; empty uname/gname; no directory members or PAX headers",
+    "gzip": "Original gzip.compress(raw_tar.getvalue(),mtime=0), default level9",
+    "python": "3.12.3",
+    "zlibRuntime": "1.3",
+    "inputBodiesMustBeRequalifiedAtActualPacking": true
+  },
+  "outputs": [
+    {
+      "name": "SHARE-HOST-SOURCES.tar.gz",
+      "members": 53,
+      "payloadBytes": 346357,
+      "rawTarBytes": 389120,
+      "bytes": 85267,
+      "sha256": "f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff"
+    },
+    {
+      "name": "HANLIN-SELECTED-PROFILE.tar.gz",
+      "members": 1204,
+      "payloadBytes": 37727278,
+      "rawTarBytes": 38645760,
+      "bytes": 17536936,
+      "sha256": "9b79d7e17d066fa132dbef83723d2e727c59b59fcd6c5ae19fed588958c0a8d5"
+    },
+    {
+      "name": "INPUT-IDENTITIES.json",
+      "maximumBytes": 2097152,
+      "meaning": "All1257 ordered stable source identities; no input-row shortening or deduplication"
+    },
+    {
+      "name": "ARCHIVE-ASSEMBLY.json",
+      "maximumBytes": 65536,
+      "meaning": "Exact archive/input identities, original source/function/counter joins, actual peak RSS and allocation"
+    }
+  ],
+  "namespace": {
+    "proposed": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-source-archives01",
+    "existence": "Must be freshly absent at actual dispatch; no current absence assertion made by this source task",
+    "device": 26,
+    "ownerUID": 0,
+    "directoryMode": "0700",
+    "fileMode": "0600",
+    "fileCreate": "Original Root O_EXCL/O_NOFOLLOW helper",
+    "retainedMaximumBytes": 25165824,
+    "archiveAllocated4KiBModelBytes": 17625088,
+    "inputProofAllowanceBytes": 2097152,
+    "receiptAllowanceBytes": 65536,
+    "directoryAndAlignmentAllowanceBytes": 8192,
+    "wholeNewNamespaceProjectedBytes": 19795968,
+    "headroomBytes": 5369856,
+    "existingControlRelayRetainedBytes": 114688,
+    "combinedNewProjectionPlusPreviouslyRetainedControlBytes": 19910656,
+    "existingFourMiBCaptureRelayUnchanged": true,
+    "noImplicitRetirement": true
+  },
+  "memory": {
+    "decision": "The earlier source/counter128MiB limit does not qualify the original in-memory producer. Propose a distinct512MiB Root packing scope; candidate explicitly sets a512MiB AS ceiling only after its authentic Root resource notice is bound.",
+    "forecastBytes": 536870912,
+    "addressSpaceCeilingBytes": 536870912,
+    "sourceScopeReused": false,
+    "profilePayloadBytes": 37727278,
+    "profileRawTarBytes": 38645760,
+    "largestMemberBytes": 5413583,
+    "conservativeAccounting": {
+      "residentMemberPayload": 37727278,
+      "twoTarSizedBuffers": 77291520,
+      "twoCompressionWorkBuffersEachTarPlus25PercentAndOneMiB": 98711552,
+      "twoLargestMemberCopies": 10827166,
+      "interpreterMetadataAndAllocatorAllowance": 67108864,
+      "totalIllustrativeAllowance": 291666380
+    },
+    "accountingLimit": "This is a conservative source-level capacity allowance, not a measured Python RSS/AS peak or an allocator theorem. The512MiB ceiling is an explicit finite failure bound. Root must admit fresh available RAM and record actual peak; no automatic cap increase on failure.",
+    "optimizationScope": "Process host then profile with the unchanged function; release each member dictionary after exact archive validation. No complete base64 output or extra tar payload is retained on disk.",
+    "historicalForecast": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-generation-source01/FOOTPRINT02.json",
+      "sha256": "a529084a13c41d86c858b1a10c392831ab2979c02ff95563bd7a1ccfa465135c",
+      "RAMForecastBytes": 536870912
+    }
+  },
+  "controls": {
+    "actualAuthority": null,
+    "resourceNotice": null,
+    "sourceLiteral": "RESOURCE_NOTICE=None",
+    "proposedRootEnvelope": {
+      "operationSeconds": 60,
+      "termGraceSeconds": 5,
+      "killGraceSeconds": 2,
+      "providerOuterSeconds": 180,
+      "meaning": "Explicit proposal for Root's existing finite launcher; original archive_packet has no internal deadline and does not grant this envelope."
+    },
+    "originalFunctionDeadlineChanged": false,
+    "MacUploaderDeadlineChanged": false,
+    "MacGeneratorDeadlineChanged": false,
+    "freshPreconditions": [
+      "Root's authentic distinct tmpfs/memory notice and actual one-leaf source binding",
+      "Qualified existing Python3.12.3/zlib1.3; no install or global environment change",
+      "Actual tmpfs device26 and free space>=24MiB; fresh available-memory and peer forecast admission",
+      "New output namespace absent; original member-map/inventory/counter/provenance exact",
+      "All1257 current source paths regular/nlink1, exact byte length/hash and stable metadata"
+    ],
+    "prewriteBehavior": "Both archives must match the already-bound exact length/SHA and original header/member contents before the new namespace is created. All input identities are rechecked before output.",
+    "failureBehavior": "No retry, overwrite, cleanup or alternative selection. Any retained partial namespace remains diagnostic and blocks the same absent-only invocation. Root retains the actual provider result and any output fragments.",
+    "invocation": "Root's existing bounded launcher invokes /usr/bin/python3 -B -c with the exact one-leaf-bound producer source; no GCP project script, archive, pycache or temporary source file is required.",
+    "childProcessCalls": 0,
+    "MacCalls": 0,
+    "uploadCalls": 0,
+    "generatorCalls": 0
+  },
+  "preservation": {
+    "original83FileControls": "Unchanged; this producer neither reads virtual immutable02 as physical input nor writes any control/source/worktree file",
+    "currentControlOverlay": "0426e74fff3fda95feffa8c506879902a7665cc6",
+    "controlEvidenceCommit": "a489dc466cc09099a05deed35637d516abf712e6",
+    "existingControlArchiveBlob": "a6d3c99e7f13f7ad0e1c8589c438f84059e1c995",
+    "existingControlArchiveSHA256": "6526fd70c1bdd603f29925c40ccf0dcfe4ff9bb8595e9f185871263fe62c7a2b",
+    "preparedSDKProfileUnmodified": true,
+    "allExpectedArchiveHashesRetained": true,
+    "noNativeAcceptance": true
+  },
+  "transportBoundary": "Only a small receipt summary is printed. Exact archive and full input-proof bytes remain in the separately admitted tmpfs namespace for the existing bounded stable-reader/uploader path. No large raw/base64 result is sent through the Sentinel response, and no upload or Mac command is part of packing.",
+  "sourceValidation": {
+    "ASTParsedOnly": true,
+    "CandidateImported": false,
+    "ArchiveAssembled": false,
+    "TmpfsAllocated": false,
+    "RootNoticeUnbound": true,
+    "WholeInverseSpanCount": 105,
+    "RootControlHelpersExact": true,
+    "Original97bcArchiveFunctionExact": true,
+    "NoChildProcessCalls": true,
+    "syntaxAndDataOnly": true
+  },
+  "diagnostic": {
+    "type": "Read-only locator fallback",
+    "message": "rg was unavailable in the GCP exec PATH. The failed read-only lookup was preserved; bounded os.walk of the two already named evidence directories supplied filenames. No candidate or archive operation was invoked."
+  },
+  "nextDecision": "Root review of exact source/inputs and explicit new24MiB/512MiB finite scope. The current P16MiB/128MiB source-only reservation remains held and does not authorize payload materialization."
+}

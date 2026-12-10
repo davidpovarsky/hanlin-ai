@@ -1,0 +1,70 @@
+{
+  "atUTC": "2026-12-10T07:35:20.556802+00:00",
+  "sourceManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Metadata/SOURCE-MANIFEST.json",
+    "bytes": 599897,
+    "sha256": "a1ba4a041fe800acf4c52333139c652ad04d70529eaf78837b737890b38946b8"
+  },
+  "sourcePrefixRows": 1257,
+  "selectedSourceBytes": 38073635,
+  "orderedProtectedRows": 1271,
+  "casefoldDistinct": 1271,
+  "sourceManifestOccurrences": 1,
+  "emptyLockLast": "/Users/m1/.local/state/mac-storage/locks/f873e6e80b144e0a31024251.workspace.lock",
+  "fullProtectedRows": 1272,
+  "originalCASObservation": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-post-generation-observer-source01/Accepted/CAS-OBSERVATION.json",
+    "bytes": 36230,
+    "sha256": "628f612ae5ade385caa0be2b143287ad01f08f8f47129a1297438f46011f04e4",
+    "historicalRows": 58,
+    "identityKeys": [
+      "path",
+      "bytes",
+      "sha256",
+      "mode",
+      "uid",
+      "nlink",
+      "device",
+      "inode",
+      "mtimeNS"
+    ]
+  },
+  "sizingOnly": {
+    "completeRowCount": 1272,
+    "modelBytes": 810835,
+    "outsideFullRowVectorBytes": 12621,
+    "additionalAuthorityAndOtherMetadataAllowanceBytes": 131072,
+    "modelWithAllowanceBytes": 941907,
+    "outputLimitBytes": 1048576,
+    "remainingHeadroomBytes": 106669,
+    "numericFieldModel": "Quoted nonphysical X strings of length20 plus normal JSON quotes, conservatively longer than uint64 decimal values. No model rows are exposed as physical identities.",
+    "notGlobalRuntimeUpperBound": true,
+    "nonemptyProcessOutputOrLargerDynamicMetadataFailsOriginalCapInsteadOfTruncation": true,
+    "historicalMetadataIsNotCurrentProof": true
+  },
+  "outputRoots": [
+    "sdk/Examples/ActionsLab/Generated/Host",
+    "sdk/Examples/ActionsLab/Generated/ComposeShare",
+    "sdk/Examples/ActionsLab/Generated/ComposeAction",
+    "sdk/Examples/ActionsLab/Generated/SpotlightPreview",
+    "sdk/Examples/ActionsLab/iTorahActionsLab.xcodeproj"
+  ],
+  "protectedPreparedSubtreeOutsideOutputs": true,
+  "candidateImported": false,
+  "candidateInvoked": false,
+  "futurePhysicalRowsProduced": false,
+  "orderedRowsTemplateSHA256": "d5e76446bc5ff26b513bb43cf7439e46ccb4f25b1058f6d96732438b2493c248",
+  "sameOrderedTemplateAsCurrentGeneration": true,
+  "currentGenerationRowProof": {
+    "gitBlob": "873dd632090c088409aa8a44c73138c9ceaa4574",
+    "bytes": 3769,
+    "sha256": "cdbb3d202929f61a488f9ddd04faeefe5aa8eb5d64e334e897e2839f873eb8cc"
+  },
+  "inputReaderQualification": {
+    "genericReceiptAndAuthorityCapsBytes": 65536,
+    "unchanged": true,
+    "sourceManifestRead": "Original stable hash/byte-bound physical reader; exact declared 599,897 bytes, not a generic 64 KiB receipt.",
+    "allSelectedSourceRowsKept": true
+  },
+  "originalActualIdentityNumbersReadByPythonWithoutFloatConversion": true
+}

@@ -1,0 +1,28 @@
+{
+  "actualActiveConfig": null,
+  "actualArguments": {
+    "activation-authority-base64": null,
+    "activation-authority-sha256": null,
+    "cas-dispatch-sha256": null,
+    "cas-pgid": null,
+    "cas-pid": null,
+    "cas-result-sha256": null,
+    "cas-stdout-base64": null,
+    "cas-stdout-sha256": null,
+    "cas-terminal-base64": null,
+    "cas-terminal-sha256": null,
+    "new-config-sha256": null,
+    "root-admission-sha256": null,
+    "root-authority-base64": null
+  },
+  "actualCASResult": null,
+  "actualTerminal": null,
+  "bodySeconds": 30,
+  "executionAuthorized": false,
+  "nativeDispatcher": "/root",
+  "outerSeconds": 45,
+  "rootObservationAuthoritySHA256": null,
+  "rootReviewSHA256": null,
+  "schema": "SDK_POST_CAS_OBSERVATION_INERT_BINDING_TEMPLATE_1",
+  "sourceSHA256": "a0bc4c2f3bc99f966cde17d9c279a97b74c2fcbf77de97479760614371963a85"
+}

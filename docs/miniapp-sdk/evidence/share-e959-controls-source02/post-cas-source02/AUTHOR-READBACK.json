@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "status": "ALL_TEN_UNREFERENCED_POST_CAS_SOURCE_OBJECTS_READ_BACK_EXACT",
+  "repository": "davidpovarsky/hanlin-ai",
+  "manifest": {
+    "gitBlob": "77c89df9d0d146a6d562556064c859f60cf38521",
+    "bytes": 3262,
+    "sha256": "ba829b84db7cb5f8315714a650b36c99c285d0498ed5ecccd330ed6da1b499c8"
+  },
+  "objects": [
+    {
+      "path": "Source/post-cas/OBSERVE.py",
+      "bytes": 34836,
+      "sha256": "a0bc4c2f3bc99f966cde17d9c279a97b74c2fcbf77de97479760614371963a85",
+      "gitBlob": "e2ecefd456487e1ea97b73a7ce67ca4bfd7ccd72",
+      "fullFetchExact": true
+    },
+    {
+      "path": "Patches/post-cas.patch",
+      "bytes": 15195,
+      "sha256": "bb334ac55dc444cc2e7b80fd6aa2f59c7e5f5060959a1d16cd22c72ef01eb8f0",
+      "gitBlob": "a589b44e5e37980cac19bed85061d8bbf4d72189",
+      "fullFetchExact": true
+    },
+    {
+      "path": "Proof/REVERSE-OPERATIONS.json",
+      "bytes": 22162,
+      "sha256": "8a3a37b5e4c0e9b44d33ddffc6933ab47b09f77d8801ebc617b41ea8ba06f47a",
+      "gitBlob": "daffada92ea2316d4ac58f74fe3f0aa33730904d",
+      "fullFetchExact": true
+    },
+    {
+      "path": "Proof/SOURCE-CHECKS.json",
+      "bytes": 4815,
+      "sha256": "a72c5fd59f8407ecc71477cb5f9a0c0c6ee3cc00764de31a118bf01fb6008c17",
+      "gitBlob": "dc91d6cafb3c2876bba2dbbc3e93ba6043357efc",
+      "fullFetchExact": true
+    },
+    {
+      "path": "Proof/ROW-AND-SIZE-JOIN.json",
+      "bytes": 2957,
+      "sha256": "b47e43c99768b999852a59336d2b3a0adbd10cb99a8b24c7d03c1a583ca90487",
+      "gitBlob": "0ad655db9312390b8eb0eeb04942c79437bbf5dc",
+      "fullFetchExact": true
+    },
+    {
+      "path": "BINDING-CONTRACT.json",
+      "bytes": 13397,
+      "sha256": "d0d24967aac8509b4603118711d2c437942b90c0f24e328a446f2c6a367e0045",
+      "gitBlob": "cf159f824a30f8f8b3ef4898b0a3a3e6c3b4c965",
+      "fullFetchExact": true
+    },
+    {
+      "path": "Dispatch/post-cas.DISPATCH-TEMPLATE.sh",
+      "bytes": 35678,
+      "sha256": "920177c151a59ac8216187265beb9a25356d2a2f73abcc060c0f66f54ff50442",
+      "gitBlob": "78e9829d1b5cfd5f2a6c503deda9980efefe6cd0",
+      "fullFetchExact": true
+    },
+    {
+      "path": "ACTUAL-BINDING-TEMPLATE.json",
+      "bytes": 858,
+      "sha256": "c246fb4cd0d8999f2ae2e3243adf0e0d04b3011eadb52869b20105603ea7bd95",
+      "gitBlob": "093021b9ae781bf6697705458a52c84ca3b35ffa",
+      "fullFetchExact": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 2450,
+      "sha256": "a8cc125d7a0fec10840c743a3b5065a863a3e99bed8ea332d54652916c3a153b",
+      "gitBlob": "cd8a0e2f955d72f77cf59cf2b81e6d728591702f",
+      "fullFetchExact": true
+    },
+    {
+      "path": "MANIFEST.json",
+      "bytes": 3262,
+      "sha256": "ba829b84db7cb5f8315714a650b36c99c285d0498ed5ecccd330ed6da1b499c8",
+      "gitBlob": "77c89df9d0d146a6d562556064c859f60cf38521",
+      "fullFetchExact": true
+    }
+  ],
+  "objectCount": 10,
+  "totalObjectBytes": 135610,
+  "candidate": {
+    "gitBlob": "e2ecefd456487e1ea97b73a7ce67ca4bfd7ccd72",
+    "bytes": 34836,
+    "sha256": "a0bc4c2f3bc99f966cde17d9c279a97b74c2fcbf77de97479760614371963a85"
+  },
+  "wholeReversal": {
+    "sourceGroups": 28,
+    "dispatchGroups": 1,
+    "inertBindingTemplateGroups": 1,
+    "sourceRestoresSHA256": "08925be12cf1b84e038b7fdf72f97136d7dfba44543183303cef419428f1dde0",
+    "allExact": true
+  },
+  "sourceChecks": {
+    "topLevelFunctions": 19,
+    "wholeOriginalFunctionsExact": 14,
+    "reusedCurrentFunctions": 2,
+    "originalCLIArgumentsExact": 13,
+    "originalGenericReceiptCapsBytes": 65536,
+    "originalBodySeconds": 30,
+    "originalOuterSeconds": 45,
+    "PSSeconds": 3,
+    "pairedGapSeconds": 0.3,
+    "onlyStdoutCapChangedToBytes": 1048576
+  },
+  "rowBinding": {
+    "selectedSourceRows": 1257,
+    "protectedProtocolAndSourceRows": 1271,
+    "emptyLockLastRows": 1,
+    "totalPhysicalRows": 1272,
+    "orderedTemplateSHA256": "d5e76446bc5ff26b513bb43cf7439e46ccb4f25b1058f6d96732438b2493c248",
+    "physicalCurrentRowsInvented": false,
+    "sourceManifestOccurrences": 1
+  },
+  "schemaModel": {
+    "originalAcceptedCASObservationSHA256": "628f612ae5ade385caa0be2b143287ad01f08f8f47129a1297438f46011f04e4",
+    "currentPathAndSchemaOnlyBytes": 810835,
+    "additionalAllowanceBytes": 131072,
+    "totalSizingBytes": 941907,
+    "notRuntimeGuarantee": true,
+    "modelPhysicalIdentitiesNotPublished": true
+  },
+  "future": {
+    "allActualArgumentValues": null,
+    "actualPIDPGID": null,
+    "actualCASReceipt": null,
+    "actualAuthorities": null,
+    "actualObserverRootAdmission": null,
+    "sourcePeerAcceptance": null,
+    "executionGranted": false,
+    "capturePhaseLabel": "Separate Root a354fb48 source successor arrived after this packet; Source independent peer follows and will not mutate these ten rows."
+  },
+  "notPerformed": {
+    "GCPProjectWrites": 0,
+    "GitIndexWrites": 0,
+    "GitRefWrites": 0,
+    "commits": 0,
+    "MacCalls": 0,
+    "observerInvocations": 0,
+    "CASInvocations": 0,
+    "generatorInvocations": 0,
+    "tests": 0
+  },
+  "diagnosticsPreserved": "Header-slicing correction and aborted-before-dispatch AST metadata call are in Proof/SOURCE-CHECKS.json; no operative source execution or runtime retry."
+}

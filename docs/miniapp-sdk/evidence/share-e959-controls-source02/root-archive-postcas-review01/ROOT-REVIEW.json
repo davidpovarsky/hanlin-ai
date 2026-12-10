@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_REVIEW_ACCEPTED_EXECUTION_NOT_AUTHORIZED",
+  "reviewer": "/root",
+  "agent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "archive": {
+    "producerGit": "c0cd87d337005fb5c3ab3a41e39f86467ad9b88f",
+    "sourcePeerGit": "e1c9f51d6ecff7afe8f885db836c5b9cf529d1c2",
+    "launcherGit": "209aef90bad5ad979ebca6a3288404c9d8a1ee4c",
+    "launcherPeerGit": "2089e12ad1ca62df9a72fcf6ec062c3d677f93ea",
+    "originalPacketFunctionExact": true,
+    "originalProcessBlockBytes": 1649,
+    "originalProcessBlockSHA256": "8edda10a0cdf1ab6b329a4315f4f48c62aa312dedb8caee232e3ca19f32c1d37",
+    "childTermKillProviderSeconds": [
+      60,
+      5,
+      2,
+      180
+    ],
+    "resourceNotice": null,
+    "archivesMaterialized": 0,
+    "proposedRootRAMMiB": 768,
+    "proposedRetainedMiB": 24,
+    "retentionMeaning": "Deterministic projection and final postcondition, not a live aggregate filesystem quota. 32MiB RLIMIT_FSIZE is per file.",
+    "admission": "Not granted. Fresh named GCP holds require explicit reconciliation against the prior unattributed forecast. Source constants alone are not current capacity acceptance."
+  },
+  "postCAS": {
+    "sourceGit": "e2ecefd456487e1ea97b73a7ce67ca4bfd7ccd72",
+    "peerGit": "0a4fdc1ebab69003d11801f35cd7d82a92cc2cfb",
+    "provenanceGit": "47e74ef3c4eb1eaf1555cfb5acb598e962b9e840",
+    "wholePatchAndContractRead": true,
+    "original14FunctionsPreserved": true,
+    "currentManualAndProtectedFunctionsReused": true,
+    "completeProtectedRows": 1272,
+    "originalCLIArguments": 13,
+    "bodySeconds": 30,
+    "outerSeconds": 45,
+    "PSSeconds": 3,
+    "genericReceiptCapBytes": 65536,
+    "completeOutputCapBytes": 1048576,
+    "sourceManifestAuthenticatedSeparatelyBytes": 599897,
+    "currentActivationTemplateGit": "da08e95b87b5a7b5f3a4c49b55dad3dc1e478cde",
+    "actualCASSourceSHA256": null,
+    "actualPID": null,
+    "actualPGID": null,
+    "sourceQualificationIsNotActualHostAdmission": true
+  },
+  "capturePhase": {
+    "sourceGit": "a354fb48c3b773279d5abeab45890d769d4c74a3",
+    "peerGit": "3aa3f5ebf49a15bd67d25456a124ba6cf27bbd35",
+    "onlyAddedPhase": "postcas-generate01",
+    "seconds": 45,
+    "original11PhasesAndFunctionsPreserved": true,
+    "actualInvocations": 0
+  },
+  "independentObjectReadback": {
+    "count": 26,
+    "bytes": 304922,
+    "allGitSHA1AndDeclaredSHA256AndByteCountsExact": true,
+    "sourcePythonASTOnly": true
+  },
+  "publication": "Historical unreferenced-only descriptions in immutable author packets describe creation-time state. This commit anchors those exact bodies without rewriting them.",
+  "limits": [
+    "No Mac execution, archive packing, upload, staging, CAS, generator, build or test result is established by this source review.",
+    "Retain real failures and partial namespaces. No automatic replay, cleanup, cap expansion or future physical identity is authorized.",
+    "Fresh original host/tool/owner/resource and actual source binding precede any operation; actual terminal and independent paired closure precede acceptance."
+  ],
+  "executionAuthorized": false
+}

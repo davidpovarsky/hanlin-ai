@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "scope": "Static source qualification only",
+  "originalRoot": {
+    "bytes": 10875,
+    "sha256": "30c0d92375291be1a589cbcebcc5b2802381ed24730fa6f7c686527980d62718",
+    "gitBlob": "d85b52761d0b1af37fc60c4eda3bcb007912ad70"
+  },
+  "originalArchiveFunction": {
+    "bytes": 514,
+    "sha256": "89a06b61f3a8cff8b7af99b25b8e96dad24825ee6e5355cd3d7de873cc64396e",
+    "gitBlob": "273d2a2246c319bc86a8884970b7f01c36fd8b32"
+  },
+  "candidate": {
+    "bytes": 9455,
+    "sha256": "a852750b482ec3aaefd63b84b5949cbfa871083126715a8fc883e875d557229c",
+    "gitBlob": "c0cd87d337005fb5c3ab3a41e39f86467ad9b88f"
+  },
+  "unchangedHelpers": [
+    {
+      "name": "read",
+      "bytes": 270,
+      "sha256": "d3cfa9db4c1dc444130d5b068c462f3857709301d37dec8112578d08cdf8b539",
+      "gitBlob": "832dade63ec9e41708c9adb2fbde3390d2f21652"
+    },
+    {
+      "name": "exclusive",
+      "bytes": 509,
+      "sha256": "a1688bab34cb7d5567114e6182b3d6c7e8628c4b7056cf7e0141ff7b48638949",
+      "gitBlob": "258d1aab6607efc363a4babc467052c2be91d609"
+    }
+  ],
+  "ASTParsedOnly": true,
+  "CandidateImported": false,
+  "ArchiveAssembled": false,
+  "TmpfsAllocated": false,
+  "RootNoticeUnbound": true,
+  "WholeInverseSpanCount": 105,
+  "RootControlHelpersExact": true,
+  "Original97bcArchiveFunctionExact": true,
+  "NoChildProcessCalls": true
+}

@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "scope": "Literal data/count/path/output-cap derivative of the original post-CAS observer; no program invocation",
+  "original": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-post-cas-observer-source01/OBSERVE.py",
+    "bytes": 34223,
+    "sha256": "08925be12cf1b84e038b7fdf72f97136d7dfba44543183303cef419428f1dde0",
+    "gitBlob": "8340061600fd9f6395be28480ca4c7323533edc1"
+  },
+  "candidate": {
+    "path": "Source/post-cas/OBSERVE.py",
+    "bytes": 34836,
+    "sha256": "a0bc4c2f3bc99f966cde17d9c279a97b74c2fcbf77de97479760614371963a85",
+    "gitBlob": "e2ecefd456487e1ea97b73a7ce67ca4bfd7ccd72"
+  },
+  "operation": "Forward: apply ordered old-to-new literal groups after exact count checks. Inverse: traverse groups in reverse and replace new with old after the same count check.",
+  "sourceGroups": [
+    {
+      "ordinal": 1,
+      "label": "reuse-current-qualified-header",
+      "old": "ROOT=Path(\"/Users/m1/builds/shortcuts-actions-lab-b4c9891-3be487f3\")\nSOURCE=ROOT/\"source\"\nUPLOAD=Path(\"/Users/m1/sentinelx/uploads/shortcuts-sdk-b4c9891-3be487f3/stage01\")\nOWNER=\"/root/miniapps_share\"\nSOURCE_COMMIT=\"b4c9891f9f941096a31b653615ef2a66c69a4a8d\"\nSOURCE_CLOSURE_SHA256=\"3d4f82f98da43ef39a335d926655998732bd44d2e34502a123c7e8ab702874fb\"\nHELPER_ROOT=Path(\"/Users/m1/.local/share/mac-storage\")\nHELPERS=(\n {\"path\":\"/Users/m1/.local/bin/mac-storage\",\"bytes\":120,\"sha256\":\"7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530\"},\n {\"path\":str(HELPER_ROOT/\"mac_storage.py\"),\"bytes\":33379,\"sha256\":\"612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9\"},\n {\"path\":str(HELPER_ROOT/\"storage_pressure_v4.py\"),\"bytes\":12061,\"sha256\":\"565313b2f060b9babb3b12528442630b5a887da15b1304d6a50d13617fb1ca1c\"},\n {\"path\":str(HELPER_ROOT/\"storage_retire_v4.py\"),\"bytes\":13112,\"sha256\":\"7119ab0db1026d2537d855b16d807d01a6b8705549080dd605ef530ec33eb15a\"},\n)\nPYTHON=Path(\"/opt/homebrew/opt/python@3.12/libexec/bin/python3\")\nXCODEGEN=Path(\"/opt/homebrew/bin/xcodegen\")\nLOCK=Path(\"/Users/m1/.local/state/mac-storage/locks\")/(hashlib.sha256(str(SOURCE).encode()).hexdigest()[:24]+\".workspace.lock\")\nPIN=(json.dumps({\"owner\":OWNER,\"nativeDispatcher\":\"/root\",\"sourceCommit\":SOURCE_COMMIT,\"workspace\":str(SOURCE),\"scope\":\"OWN_SDK_SOURCE_AND_EVIDENCE_PERSISTENT_PIN\",\"cleanupAuthorized\":False},sort_keys=True,indent=2)+\"\\n\").encode()\n",
+      "new": "ROOT=Path(\"/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3\")\nSOURCE=ROOT/\"sdk\"\nUPLOAD=Path(\"/Users/m1/sentinelx/uploads/shortcuts-share-e959-1f1-3be487f3/stage01\")\nOWNER=\"/root/miniapps_share\"\nSOURCE_COMMIT=\"1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8\"\nSOURCE_CLOSURE_SHA256=\"340bd7f900c4c0d51e771b3d421c13463c02f46caed0cf299ed3ab2701052a54\"\nHELPER_ROOT=Path(\"/Users/m1/.local/share/mac-storage\")\nHELPERS=(\n {\"path\":\"/Users/m1/.local/bin/mac-storage\",\"bytes\":120,\"sha256\":\"7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530\"},\n {\"path\":str(HELPER_ROOT/\"mac_storage.py\"),\"bytes\":33379,\"sha256\":\"612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9\"},\n {\"path\":str(HELPER_ROOT/\"storage_pressure_v4.py\"),\"bytes\":12258,\"sha256\":\"6444822d29833c700ef25d8cc73c9afc474d589a6b66851bee5d1f237f3218c3\"},\n {\"path\":str(HELPER_ROOT/\"storage_retire_v4.py\"),\"bytes\":13112,\"sha256\":\"7119ab0db1026d2537d855b16d807d01a6b8705549080dd605ef530ec33eb15a\"},\n)\nPYTHON=Path(\"/opt/homebrew/opt/python@3.12/libexec/bin/python3\")\nXCODEGEN=Path(\"/opt/homebrew/bin/xcodegen\")\nLOCK=Path(\"/Users/m1/.local/state/mac-storage/locks\")/(hashlib.sha256(str(SOURCE).encode()).hexdigest()[:24]+\".workspace.lock\")\nPIN=(json.dumps({\"owner\":OWNER,\"nativeDispatcher\":\"/root\",\"sourceCommit\":SOURCE_COMMIT,\"workspace\":str(SOURCE),\"scope\":\"OWN_SDK_SOURCE_AND_EVIDENCE_PERSISTENT_PIN\",\"cleanupAuthorized\":False},sort_keys=True,indent=2)+\"\\n\").encode()\n",
+      "count": 1
+    },
+    {
+      "ordinal": 2,
+      "label": "current-literal:OLD_CONFIG_SHA",
+      "old": "OLD_CONFIG_SHA = \"11825c9966caaea64d367eb6ef69842bb712c4fba0c633844e874263526c5de4\"\n",
+      "new": "OLD_CONFIG_SHA = '6194c327fa3778789c2159ba0a06cac88f4dba4e43c1e410853911f9cae2969c'\n",
+      "count": 1
+    },
+    {
+      "ordinal": 3,
+      "label": "current-literal:OLD_CONFIG_BYTES",
+      "old": "OLD_CONFIG_BYTES = 3244\n",
+      "new": "OLD_CONFIG_BYTES = 3913\n",
+      "count": 1
+    },
+    {
+      "ordinal": 4,
+      "label": "current-literal:STAGE_ROW",
+      "old": "STAGE_ROW = {\"path\":\"MATERIALIZATION.json\",\"bytes\":7587,\"sha256\":\"f08fcf50e289f4014c642392ad059c2fa33ef55265fe9b819d0bb9d921cd469b\",\"mode\":0o644}\n",
+      "new": "STAGE_ROW = {\"path\":\"MATERIALIZATION.json\",\"bytes\":None,\"sha256\":None,\"mode\":0o644}\n",
+      "count": 1
+    },
+    {
+      "ordinal": 5,
+      "label": "current-literal:SOURCE_MANIFEST_ROW",
+      "old": "SOURCE_MANIFEST_ROW = {\"path\":\"SOURCE-MANIFEST.json\",\"bytes\":15354,\"sha256\":\"9846b205ea7c3cf981bd504622af1c09c29fbb47d406100b7e0f5fe48762f29a\",\"mode\":0o644}\n",
+      "new": "SOURCE_MANIFEST_ROW = {\"path\":\"SOURCE-MANIFEST.json\",\"bytes\":599897,\"sha256\":\"a1ba4a041fe800acf4c52333139c652ad04d70529eaf78837b737890b38946b8\",\"mode\":0o644}\n",
+      "count": 1
+    },
+    {
+      "ordinal": 6,
+      "label": "current-literal:CONTROL_MANIFEST_ROW",
+      "old": "CONTROL_MANIFEST_ROW = {\"path\":\"CONTROLLER-MANIFEST.json\",\"bytes\":1779,\"sha256\":\"bbfd3da5f2e9ffaee8a972215fef0f7b990f88ed9f3ec346896a68963f38c32d\",\"mode\":0o644}\n",
+      "new": "CONTROL_MANIFEST_ROW = {\"path\":\"CONTROLLER-MANIFEST.json\",\"bytes\":2106,\"sha256\":\"959eecc9abcf90a31942ccae188c3aee016d3b24929065d74cac6ad71253a85e\",\"mode\":0o644}\n",
+      "count": 1
+    },
+    {
+      "ordinal": 7,
+      "label": "current-literal:STAGE_AUTHORITY_ROW",
+      "old": "STAGE_AUTHORITY_ROW = {\"path\":\"admission/STAGE-AUTHORITY.json\",\"bytes\":1704,\"sha256\":\"75af79d1e7c94b42691f591ed483663277b69b7f6624d4dbccdfbf92274a5d78\",\"mode\":0o644}\n",
+      "new": "STAGE_AUTHORITY_ROW = {\"path\":\"admission/STAGE-AUTHORITY.json\",\"bytes\":None,\"sha256\":None,\"mode\":0o644}\n",
+      "count": 1
+    },
+    {
+      "ordinal": 8,
+      "label": "current-literal:QUALIFICATION_ROW",
+      "old": "QUALIFICATION_ROW = {\"path\":\"admission/INSTALLED-QUALIFICATION.json\",\"bytes\":5538,\"sha256\":\"73e8c764eef97d101f2d5ad5a640293a2c35ee265bf9bf6d8b03ed7c24fcb775\",\"mode\":0o644}\n",
+      "new": "QUALIFICATION_ROW = {\"path\":\"admission/INSTALLED-QUALIFICATION.json\",\"bytes\":5523,\"sha256\":'6617fc666500920327283438ae1f2c4c59bf5f905abf58403ac41d118ceab46e',\"mode\":0o644}\n",
+      "count": 1
+    },
+    {
+      "ordinal": 9,
+      "label": "current-literal:QUALIFICATION_ROOT_SHA",
+      "old": "QUALIFICATION_ROOT_SHA = \"df8831ece955e7716c2ce4de9964d91d61c329165efa6443625f1f41859d61bf\"\n",
+      "new": "QUALIFICATION_ROOT_SHA = 'cf9e7c4f2cd5588ffb20726763079636b7faed2b96e82ed654bd7ca95e9b5371'\n",
+      "count": 1
+    },
+    {
+      "ordinal": 10,
+      "label": "current-literal:STAGE_CLOSURE_SHA",
+      "old": "STAGE_CLOSURE_SHA = \"b94b3633fee3eb8ee8281c2cf01f38595382d205f45fefc3db123669dc192c64\"\n",
+      "new": "STAGE_CLOSURE_SHA = None\n",
+      "count": 1
+    },
+    {
+      "ordinal": 11,
+      "label": "current-literal:STAGE_ROOT_SHA",
+      "old": "STAGE_ROOT_SHA = \"11dfdf760e0993aa4dd5e12b897b6febb77d3ae42d8565c5a1cd36c1e791d726\"\n",
+      "new": "STAGE_ROOT_SHA = None\n",
+      "count": 1
+    },
+    {
+      "ordinal": 12,
+      "label": "current-literal:MANUAL_RECEIPT_SHA",
+      "old": "MANUAL_RECEIPT_SHA = \"6c694e63ffe35ba20ba675bd81331de8c56529f502af5057aa16ae81de1cfed6\"\n",
+      "new": "MANUAL_RECEIPT_SHA = None\n",
+      "count": 1
+    },
+    {
+      "ordinal": 13,
+      "label": "current-literal:HOSTNAME",
+      "old": "HOSTNAME = \"109bcd84-6a7a-475f-9c53-0cf427912d04\"\n",
+      "new": "HOSTNAME = 'b9c3396a-d75c-4700-870e-9cb7387c97ae'\n",
+      "count": 1
+    },
+    {
+      "ordinal": 14,
+      "label": "current-literal:CAS_SOURCE_SHA",
+      "old": "CAS_SOURCE_SHA = \"53fa56146631231d48af75588855d121a894386c69c94b2fd5d5bb6b9a81a08f\"\n",
+      "new": "CAS_SOURCE_SHA = None\n",
+      "count": 1
+    },
+    {
+      "ordinal": 15,
+      "label": "current-literal:OUTPUT_LIMIT",
+      "old": "OUTPUT_LIMIT = 256 * 1024\n",
+      "new": "OUTPUT_LIMIT = 1024 * 1024\n",
+      "count": 1
+    },
+    {
+      "ordinal": 16,
+      "label": "current-three-archive-rows-with-unbound-control",
+      "old": "ARCHIVES = [\n {\"path\":\"SOURCE-PACKET.tar.gz\",\"bytes\":70413,\"sha256\":\"ec5ec12ca86828d71610db13a4ba84467a10912865f44bda0c2c577ace425e35\",\"mode\":0o644},\n {\"path\":\"CONTROLLER-PACKET.tar.gz\",\"bytes\":15263,\"sha256\":\"88662fff0db7f9acb5d228fe61c89ccc6d583bebbb9b29f3b8318e7d8b1b8e26\",\"mode\":0o644},\n]\n",
+      "new": "ARCHIVES = [\n {\"path\":\"SHARE-HOST-SOURCES.tar.gz\",\"bytes\":85267,\"sha256\":\"f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff\",\"mode\":0o644},\n {\"path\":\"HANLIN-SELECTED-PROFILE.tar.gz\",\"bytes\":17536936,\"sha256\":\"9b79d7e17d066fa132dbef83723d2e727c59b59fcd6c5ae19fed588958c0a8d5\",\"mode\":0o644},\n {\"path\":\"CONTROLLER-PACKET.tar.gz\",\"bytes\":None,\"sha256\":None,\"mode\":0o644},\n]\n",
+      "count": 1
+    },
+    {
+      "ordinal": 17,
+      "label": "reuse-current-whole-function:verify_manual_context",
+      "old": "def verify_manual_context(raw,expected_sha,q,qualification_sha):\n assert 0<len(raw)<=65536 and hashlib.sha256(raw).hexdigest()==expected_sha\n value=json.loads(raw)\n assert value[\"status\"]==\"SDK_ORIGINAL_MANUAL_CONTEXT_ACCEPTED_FOR_GENERATION_ONLY\"\n assert value[\"owner\"]==\"/root\" and value[\"sourceCommit\"]==SOURCE_COMMIT and value[\"workspace\"]==str(SOURCE)\n assert value[\"qualificationSHA256\"]==qualification_sha and value[\"hostname\"]==q[\"hostname\"]\n assert value[\"managerSHA256\"]==HELPERS[1][\"sha256\"] and value[\"maintenanceExecuted\"] is False and value[\"leaseWritten\"] is False\n assert value[\"nativeBuildAuthorized\"] is False and value[\"nativeTestAuthorized\"] is False\n plan=value[\"plan\"]\n assert plan[\"workspace\"]==str(SOURCE) and plan[\"project\"]==\"iTorahShortcutsKit\" and plan[\"profile\"]==\"b4c-actions-iossim-debug-source5\"\n assert plan[\"workspace_lock_key\"]==LOCK.name\n assert re.fullmatch(r\"[0-9a-f]{24}\",plan[\"job_key\"]) and re.fullmatch(r\"[0-9a-f]{24}\",plan[\"package_key\"])\n assert plan[\"derived\"]==\"/Users/m1/caches/managed/derived/\"+plan[\"job_key\"]\n assert plan[\"sources\"]==\"/Users/m1/caches/managed/sources/\"+plan[\"job_key\"]\n assert plan[\"packages\"]==\"/Users/m1/caches/managed/packages/\"+plan[\"package_key\"]\n assert value[\"dependencyFiles\"]==[{\"path\":str(SOURCE/\"Package.swift\"),\"sha256\":\"4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e\"}]\n assert value[\"planToolVersion\"]==next(x[\"stdout\"] for x in q[\"versions\"] if x[\"argv\"]==[\"/usr/bin/xcodebuild\",\"-version\"])\n lock_row=value[\"lockIdentity\"]\n assert lock_row[\"path\"]==str(LOCK) and lock_row[\"bytes\"]==0 and lock_row[\"sha256\"]==hashlib.sha256(b\"\").hexdigest()\n assert _resume_regular(LOCK,lock_row,501)==lock_row\n pin_row={\"bytes\":len(PIN),\"sha256\":hashlib.sha256(PIN).hexdigest(),\"mode\":0o644}\n _resume_regular(ROOT/\".storage-pin\",pin_row,501)\n assert value[\"workspacePinSHA256\"]==pin_row[\"sha256\"]\n assert value[\"externalCachesCreated\"]==[] and value[\"externalCachePinsCreated\"]==[],\"Generation has no external cache allocation\"\n return value\n\n\n",
+      "new": "def verify_manual_context(raw,expected_sha,q,qualification_sha):\n assert 0<len(raw)<=65536 and hashlib.sha256(raw).hexdigest()==expected_sha\n value=json.loads(raw)\n assert value[\"status\"]==\"SDK_ORIGINAL_MANUAL_CONTEXT_ACCEPTED_FOR_GENERATION_ONLY\"\n assert value[\"owner\"]==\"/root\" and value[\"sourceCommit\"]==SOURCE_COMMIT and value[\"workspace\"]==str(SOURCE)\n assert value[\"qualificationSHA256\"]==qualification_sha and value[\"hostname\"]==q[\"hostname\"]\n assert value[\"managerSHA256\"]==HELPERS[1][\"sha256\"] and value[\"maintenanceExecuted\"] is False and value[\"leaseWritten\"] is False\n assert value[\"nativeBuildAuthorized\"] is False and value[\"nativeTestAuthorized\"] is False\n plan=value[\"plan\"]\n assert plan[\"workspace\"]==str(SOURCE) and plan[\"project\"]==\"iTorahShortcutsKit\" and plan[\"profile\"]==\"share-e959-1f1-actions-iossim-source5\"\n assert plan[\"workspace_lock_key\"]==LOCK.name\n assert re.fullmatch(r\"[0-9a-f]{24}\",plan[\"job_key\"]) and re.fullmatch(r\"[0-9a-f]{24}\",plan[\"package_key\"])\n assert plan[\"derived\"]==\"/Users/m1/caches/managed/derived/\"+plan[\"job_key\"]\n assert plan[\"sources\"]==\"/Users/m1/caches/managed/sources/\"+plan[\"job_key\"]\n assert plan[\"packages\"]==\"/Users/m1/caches/managed/packages/\"+plan[\"package_key\"]\n assert value[\"dependencyFiles\"]==[{'path': '/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3/sdk/Package.swift', 'sha256': '4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e'}, {'path': '/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3/sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab/Vendor/HanlinSDK/Package.swift', 'sha256': 'ee6f3d280606a96678b2f3342b2e17920e4c05fa5eaada28160024c5a569be8b'}, {'path': '/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3/sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab/HanlinSDK.lock.json', 'sha256': 'f49f8f259228bfe5e2c23dde518b8e06ae69b58409974e1713a72bb7d64f023a'}]\n assert value[\"planToolVersion\"]==next(x[\"stdout\"] for x in q[\"versions\"] if x[\"argv\"]==[\"/usr/bin/xcodebuild\",\"-version\"])\n lock_row=value[\"lockIdentity\"]\n assert lock_row[\"path\"]==str(LOCK) and lock_row[\"bytes\"]==0 and lock_row[\"sha256\"]==hashlib.sha256(b\"\").hexdigest()\n assert _resume_regular(LOCK,lock_row,501)==lock_row\n pin_row={\"bytes\":len(PIN),\"sha256\":hashlib.sha256(PIN).hexdigest(),\"mode\":0o644}\n _resume_regular(ROOT/\".storage-pin\",pin_row,501)\n assert value[\"workspacePinSHA256\"]==pin_row[\"sha256\"]\n assert value[\"externalCachesCreated\"]==[] and value[\"externalCachePinsCreated\"]==[],\"Generation has no external cache allocation\"\n return value\n\n",
+      "count": 1
+    },
+    {
+      "ordinal": 18,
+      "label": "reuse-current-whole-function:protected_rows",
+      "old": "def protected_rows(cfg):\n    source=json.loads(_raw_exact(ROOT/SOURCE_MANIFEST_ROW[\"path\"],SOURCE_MANIFEST_ROW,501))\n    control=json.loads(_raw_exact(ROOT/CONTROL_MANIFEST_ROW[\"path\"],CONTROL_MANIFEST_ROW,501))\n    assert source[\"baseCommit\"]==control[\"sourceCommit\"]==SOURCE_COMMIT\n    assert source[\"owner\"]==control[\"owner\"]==OWNER\n    assert source[\"sourceClosureSHA256\"]==control[\"sourceClosureSHA256\"]==SOURCE_CLOSURE_SHA256\n    assert source[\"counts\"]=={\"files\":44,\"sourceBytes\":268818,\"immutableFiles\":44}\n    assert len(source[\"files\"])==44 and len(control[\"files\"])==6\n    assert control[\"destination\"]==str(ROOT) and control[\"sourceManifestSHA256\"]==SOURCE_MANIFEST_ROW[\"sha256\"]\n    assert all(row[\"mutableByOriginalGenerator\"] is False for row in source[\"files\"])\n    rows=[{**row,\"path\":\"source/\"+row[\"path\"]} for row in source[\"files\"]]\n    rows += [row for row in control[\"files\"] if row[\"path\"]!=\"controller/RUN_CONFIG.json\"]\n    rows += [SOURCE_MANIFEST_ROW,CONTROL_MANIFEST_ROW,STAGE_AUTHORITY_ROW,QUALIFICATION_ROW,*ARCHIVES,STAGE_ROW]\n    assert len(rows)==56 and len({row[\"path\"] for row in rows})==56\n    manual_path=ROOT/\"admission/MANUAL-CONTEXT.json\"\n    info=manual_path.lstat()\n    assert 0<info.st_size<=65536\n    rows.append({\"path\":\"admission/MANUAL-CONTEXT.json\",\"bytes\":info.st_size,\"sha256\":cfg[\"acceptedManualContext\"][\"receiptSHA256\"],\"mode\":0o644})\n    assert len(rows)==57\n    for row in rows:\n        relative=Path(row[\"path\"])\n        assert not relative.is_absolute() and \"..\" not in relative.parts and relative.as_posix()==row[\"path\"]\n    return rows\n\n\n",
+      "new": "def protected_rows(cfg):\n    source=json.loads(_raw_exact(ROOT/SOURCE_MANIFEST_ROW[\"path\"],SOURCE_MANIFEST_ROW,501))\n    control=json.loads(_raw_exact(ROOT/CONTROL_MANIFEST_ROW[\"path\"],CONTROL_MANIFEST_ROW,501))\n    assert source[\"baseCommit\"]==control[\"sourceCommit\"]==SOURCE_COMMIT\n    assert source[\"owner\"]==control[\"owner\"]==OWNER\n    assert source[\"sourceClosureSHA256\"]==control[\"sourceClosureSHA256\"]==SOURCE_CLOSURE_SHA256\n    assert source[\"counts\"]=={\"files\":1257,\"sourceBytes\":38073635,\"immutableFiles\":1257}\n    assert len(source[\"files\"])==1257 and len(control[\"files\"])==7\n    assert control[\"destination\"]==str(ROOT) and control[\"sourceManifestSHA256\"]==SOURCE_MANIFEST_ROW[\"sha256\"]\n    assert all(row[\"mutableByOriginalGenerator\"] is False for row in source[\"files\"])\n    rows=[dict(row) for row in source[\"files\"]]\n    rows += [row for row in control[\"files\"] if row[\"path\"] not in (\"controller/RUN_CONFIG.json\",\"SOURCE-MANIFEST.json\")]\n    rows += [SOURCE_MANIFEST_ROW,CONTROL_MANIFEST_ROW,STAGE_AUTHORITY_ROW,QUALIFICATION_ROW,*ARCHIVES,STAGE_ROW]\n    assert len(rows)==1270 and len({row[\"path\"] for row in rows})==1270\n    manual_path=ROOT/\"admission/MANUAL-CONTEXT.json\"\n    info=manual_path.lstat()\n    assert 0<info.st_size<=65536\n    rows.append({\"path\":\"admission/MANUAL-CONTEXT.json\",\"bytes\":info.st_size,\"sha256\":cfg[\"acceptedManualContext\"][\"receiptSHA256\"],\"mode\":0o644})\n    assert len(rows)==1271\n    for row in rows:\n        relative=Path(row[\"path\"])\n        assert not relative.is_absolute() and \"..\" not in relative.parts and relative.as_posix()==row[\"path\"]\n    return rows\n\n",
+      "count": 1
+    },
+    {
+      "ordinal": 19,
+      "label": "current-CAS-protected-count",
+      "old": "result[\"protectedNonConfigRowsVerifiedPrePost\"] == 58",
+      "new": "result[\"protectedNonConfigRowsVerifiedPrePost\"] == 1272",
+      "count": 1
+    },
+    {
+      "ordinal": 20,
+      "label": "current-nonconfig-row-count",
+      "old": "len(rows) == 57 and all(row[\"path\"] != \"controller/RUN_CONFIG.json\" for row in rows)",
+      "new": "len(rows) == 1271 and all(row[\"path\"] != \"controller/RUN_CONFIG.json\" for row in rows)",
+      "count": 1
+    },
+    {
+      "ordinal": 21,
+      "label": "full-ordered-current-count",
+      "old": "assert len(first) == 58",
+      "new": "assert len(first) == 1272",
+      "count": 1
+    },
+    {
+      "ordinal": 22,
+      "label": "report-current-nonconfig-count",
+      "old": "\"protectedSDKRows\": 57",
+      "new": "\"protectedSDKRows\": 1271",
+      "count": 1
+    },
+    {
+      "ordinal": 23,
+      "label": "report-full-stable-vector",
+      "old": "\"all58CurrentIdentitiesStableBeforeAfter\": True, \"recordedCASPrePostCount\": 58",
+      "new": "\"all1272CurrentIdentitiesStableBeforeAfter\": True, \"recordedCASPrePostCount\": 1272",
+      "count": 1
+    },
+    {
+      "ordinal": 24,
+      "label": "scope-current-count",
+      "old": "declared 57 non-config SDK rows",
+      "new": "declared 1271 non-config SDK rows",
+      "count": 1
+    },
+    {
+      "ordinal": 25,
+      "label": "later-overlay-namespace-remains-absent",
+      "old": "absent = [ROOT / \"execution-generate01\", ROOT / \"tmp\", ROOT / \"clang-module-cache\", ROOT / \"swiftpm-module-cache\"]",
+      "new": "absent = [ROOT / \"execution-generate01\", ROOT / \"execution-overlay01\", ROOT / \"tmp\", ROOT / \"clang-module-cache\", ROOT / \"swiftpm-module-cache\"]",
+      "count": 1
+    },
+    {
+      "ordinal": 26,
+      "label": "current-root-relative-output-paths",
+      "old": "absent += [SOURCE / name for name in n[\"newGeneratedOutputRoots\"]]",
+      "new": "absent += [ROOT / name for name in n[\"newGeneratedOutputRoots\"]]",
+      "count": 1
+    },
+    {
+      "ordinal": 27,
+      "label": "second-phase-stays-inert",
+      "old": "    assert all(value is None for value in n[\"acceptedGeneration\"].values())\n",
+      "new": "    assert all(value is None for value in n[\"acceptedGeneration\"].values())\n    assert n[\"phases\"][\"overlay\"] == {\"authorized\":False,\"rootAdmissionSHA256\":None,\"peerLedgerReference\":None,\"minimumPeerReserveBytes\":None,\"currentPeerLedgerSHA256\":None}\n",
+      "count": 1
+    },
+    {
+      "ordinal": 28,
+      "label": "exact-five-current-output-roots",
+      "old": "assert n[\"newGeneratedOutputRoots\"] == [\"Examples/ActionsLab/Generated\", \"Examples/ActionsLab/iTorahActionsLab.xcodeproj\"]",
+      "new": "assert n[\"newGeneratedOutputRoots\"] == [\"sdk/Examples/ActionsLab/Generated/Host\", \"sdk/Examples/ActionsLab/Generated/ComposeShare\", \"sdk/Examples/ActionsLab/Generated/ComposeAction\", \"sdk/Examples/ActionsLab/Generated/SpotlightPreview\", \"sdk/Examples/ActionsLab/iTorahActionsLab.xcodeproj\"]",
+      "count": 1
+    }
+  ],
+  "sourceWholeInverseExact": true,
+  "dispatch": {
+    "originalBytes": 35065,
+    "originalSHA256": "fbaa451884aec287aebcd095c5aa231c864ef3a82d6c9fe0118c4fb8133ebd4f",
+    "candidateBytes": 35678,
+    "candidateSHA256": "920177c151a59ac8216187265beb9a25356d2a2f73abcc060c0f66f54ff50442",
+    "operation": "Replace exactly one complete candidate observer body by the complete original body; all other 842 bytes remain exact.",
+    "wholeInverseExact": true
+  },
+  "actualBindingTemplate": {
+    "originalBytes": 858,
+    "originalSHA256": "2dd625b9fe628db07436b7d7f456166e89eb6911f64b37ea9def00be230a378e",
+    "candidateBytes": 858,
+    "candidateSHA256": "c246fb4cd0d8999f2ae2e3243adf0e0d04b3011eadb52869b20105603ea7bd95",
+    "oldSourceSHA256": "08925be12cf1b84e038b7fdf72f97136d7dfba44543183303cef419428f1dde0",
+    "newSourceSHA256": "a0bc4c2f3bc99f966cde17d9c279a97b74c2fcbf77de97479760614371963a85",
+    "occurrences": 1,
+    "wholeInverseExact": true
+  },
+  "runtimeExecuted": false
+}

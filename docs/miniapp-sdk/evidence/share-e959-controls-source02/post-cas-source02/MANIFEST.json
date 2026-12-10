@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "scope": "ORIGINAL_SHARE_POST_CAS_OBSERVER_SOURCE_BINDING_ONLY",
+  "status": "SOURCE_ONLY_ALL_ACTUAL_BINDINGS_NULL",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceOwner": "/root/shortcuts_source",
+  "nativeDispatcher": "/root",
+  "payloadCountExcludingManifest": 9,
+  "payloadBytesExcludingManifest": 132348,
+  "files": [
+    {
+      "path": "Source/post-cas/OBSERVE.py",
+      "bytes": 34836,
+      "sha256": "a0bc4c2f3bc99f966cde17d9c279a97b74c2fcbf77de97479760614371963a85",
+      "gitBlob": "e2ecefd456487e1ea97b73a7ce67ca4bfd7ccd72"
+    },
+    {
+      "path": "Patches/post-cas.patch",
+      "bytes": 15195,
+      "sha256": "bb334ac55dc444cc2e7b80fd6aa2f59c7e5f5060959a1d16cd22c72ef01eb8f0",
+      "gitBlob": "a589b44e5e37980cac19bed85061d8bbf4d72189"
+    },
+    {
+      "path": "Proof/REVERSE-OPERATIONS.json",
+      "bytes": 22162,
+      "sha256": "8a3a37b5e4c0e9b44d33ddffc6933ab47b09f77d8801ebc617b41ea8ba06f47a",
+      "gitBlob": "daffada92ea2316d4ac58f74fe3f0aa33730904d"
+    },
+    {
+      "path": "Proof/SOURCE-CHECKS.json",
+      "bytes": 4815,
+      "sha256": "a72c5fd59f8407ecc71477cb5f9a0c0c6ee3cc00764de31a118bf01fb6008c17",
+      "gitBlob": "dc91d6cafb3c2876bba2dbbc3e93ba6043357efc"
+    },
+    {
+      "path": "Proof/ROW-AND-SIZE-JOIN.json",
+      "bytes": 2957,
+      "sha256": "b47e43c99768b999852a59336d2b3a0adbd10cb99a8b24c7d03c1a583ca90487",
+      "gitBlob": "0ad655db9312390b8eb0eeb04942c79437bbf5dc"
+    },
+    {
+      "path": "BINDING-CONTRACT.json",
+      "bytes": 13397,
+      "sha256": "d0d24967aac8509b4603118711d2c437942b90c0f24e328a446f2c6a367e0045",
+      "gitBlob": "cf159f824a30f8f8b3ef4898b0a3a3e6c3b4c965"
+    },
+    {
+      "path": "Dispatch/post-cas.DISPATCH-TEMPLATE.sh",
+      "bytes": 35678,
+      "sha256": "920177c151a59ac8216187265beb9a25356d2a2f73abcc060c0f66f54ff50442",
+      "gitBlob": "78e9829d1b5cfd5f2a6c503deda9980efefe6cd0"
+    },
+    {
+      "path": "ACTUAL-BINDING-TEMPLATE.json",
+      "bytes": 858,
+      "sha256": "c246fb4cd0d8999f2ae2e3243adf0e0d04b3011eadb52869b20105603ea7bd95",
+      "gitBlob": "093021b9ae781bf6697705458a52c84ca3b35ffa"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2450,
+      "sha256": "a8cc125d7a0fec10840c743a3b5065a863a3e99bed8ea332d54652916c3a153b",
+      "gitBlob": "cd8a0e2f955d72f77cf59cf2b81e6d728591702f"
+    }
+  ],
+  "originalSource": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-b4c-post-cas-observer-source01/OBSERVE.py",
+    "bytes": 34223,
+    "sha256": "08925be12cf1b84e038b7fdf72f97136d7dfba44543183303cef419428f1dde0",
+    "gitBlob": "8340061600fd9f6395be28480ca4c7323533edc1"
+  },
+  "sourceInverseGroups": 28,
+  "dispatchInverseGroups": 1,
+  "actualBindingTemplateInverseGroups": 1,
+  "originalCLIArguments": 13,
+  "protectedRows": 1272,
+  "previousAcceptedObserverPacket": "94c2d8584c8bd40212d3e0e2be015695f90fe502",
+  "persistence": "Unreferenced GitHub blobs only; no GCP project/index/ref writes",
+  "executionAuthorized": false,
+  "MacCalls": 0,
+  "observerCalls": 0,
+  "generatorCalls": 0,
+  "testsExecuted": 0,
+  "phaseTransportReview": "Current capture-label adaptation is a separate Root-owned source prerequisite; no actual phase is bound in this packet."
+}
