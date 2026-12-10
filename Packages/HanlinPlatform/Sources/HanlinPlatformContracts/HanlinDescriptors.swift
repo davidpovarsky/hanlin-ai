@@ -973,6 +973,15 @@ public struct HanlinAppDescriptor: Codable, Identifiable, Hashable, Sendable {
                 path: "entryPoints[\(index)].allowedContexts",
                 into: &issues
             )
+            do {
+                try entryPoint.assistantTool?.validateDefinition()
+            } catch {
+                issues.append(.init(
+                    code: .invalidSchema,
+                    path: "entryPoints[\(index)].assistantTool",
+                    message: error.localizedDescription
+                ))
+            }
         }
         // A package may publish several dedicated assistant tools. Their
         // registered handler paths distinguish them; all other entrypoint kinds
