@@ -38,6 +38,162 @@ SOURCE_FILES = (
     "Scripts/CI/SimulatorAcceptance/execution.py",
 )
 
+DARWIN_IDENTITY_SOURCE = r"""/* Typed, read-only Darwin process identity snapshot for the original Gauge monitor.
+ * Built against the installed Apple SDK; no copied structure layout or RSS query.
+ * The caller retains its original five-second utility and owned-group cleanup.
+ */
+#if !defined(__APPLE__) || !defined(__MACH__)
+#error This utility requires the public Darwin SDK.
+#endif
+#include <sys/types.h>
+#include <sys/sysctl.h>
+#include <unistd.h>
+#include <errno.h>
+#include <inttypes.h>
+#include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX_TABLE_BYTES ((size_t)64 * 1024 * 1024)
+#define MAX_OUTPUT_BYTES ((size_t)8 * 1024 * 1024)
+#define SNAPSHOT_ATTEMPTS 3
+
+static void timeout_exit(int signal_number) {
+    (void)signal_number;
+    _exit(124);
+}
+
+static int failure(const char *message) {
+    fprintf(stderr, "%s\n", message);
+    return 1;
+}
+
+static int compare_pid(const void *left, const void *right) {
+    const struct kinfo_proc *a = left;
+    const struct kinfo_proc *b = right;
+    return (a->kp_proc.p_pid > b->kp_proc.p_pid) -
+           (a->kp_proc.p_pid < b->kp_proc.p_pid);
+}
+
+int main(int argc, char **argv) {
+    (void)argv;
+    if (argc != 1)
+        return failure("No arguments are accepted.");
+    struct sigaction action = {0};
+    action.sa_handler = timeout_exit;
+    if (sigemptyset(&action.sa_mask) != 0 || sigaction(SIGALRM, &action, NULL) != 0)
+        return failure("Cannot establish the finite identity-only timeout.");
+    alarm(4); /* Strictly inside the unchanged external five-second utility limit. */
+
+    int mib[4] = {CTL_KERN, KERN_PROC, KERN_PROC_ALL, 0};
+    struct kinfo_proc *table = NULL;
+    size_t received = 0;
+    for (int attempt = 0; attempt < SNAPSHOT_ATTEMPTS; ++attempt) {
+        size_t required = 0;
+        if (sysctl(mib, 4, NULL, &required, NULL, 0) != 0) {
+            perror("KERN_PROC_ALL size");
+            return 1;
+        }
+        if (required == 0 || required > MAX_TABLE_BYTES)
+            return failure("Process table size is absent or exceeds the explicit memory bound.");
+        size_t slack = required / 4 + 64 * sizeof(struct kinfo_proc);
+        size_t capacity = required + (slack < MAX_TABLE_BYTES - required ?
+                                     slack : MAX_TABLE_BYTES - required);
+        table = malloc(capacity);
+        if (table == NULL)
+            return failure("Cannot allocate the complete process table.");
+        received = capacity;
+        if (sysctl(mib, 4, table, &received, NULL, 0) == 0) {
+            if (received == 0 || received > capacity ||
+                received % sizeof(struct kinfo_proc) != 0) {
+                free(table);
+                return failure("Process table is empty, truncated or has an invalid typed byte count.");
+            }
+            break;
+        }
+        int saved_errno = errno;
+        free(table);
+        table = NULL;
+        /* Only a size race can retry; no sleep, per-PID call or general error retry. */
+        if (saved_errno != ENOMEM || attempt + 1 == SNAPSHOT_ATTEMPTS) {
+            errno = saved_errno;
+            perror("KERN_PROC_ALL snapshot");
+            return 1;
+        }
+    }
+    if (table == NULL)
+        return failure("No complete process snapshot was obtained.");
+    const size_t count = received / sizeof(struct kinfo_proc);
+    qsort(table, count, sizeof(struct kinfo_proc), compare_pid);
+
+    const pid_t self = getpid(), parent = getppid(), group = getpgrp();
+    int found_self = 0;
+    size_t output_bytes = 0;
+    for (size_t index = 0; index < count; ++index) {
+        const pid_t pid = table[index].kp_proc.p_pid;
+        const pid_t ppid = table[index].kp_eproc.e_ppid;
+        const pid_t pgid = table[index].kp_eproc.e_pgid;
+        if (pid < 0 || ppid < 0 || pgid < 0 ||
+            (pid == 0 && (ppid != 0 || pgid != 0)) ||
+            (index > 0 && table[index - 1].kp_proc.p_pid == pid)) {
+            free(table);
+            return failure("Process identities are negative, duplicated or invalid.");
+        }
+        if (pid == self) {
+            if (ppid != parent || pgid != group) {
+                free(table);
+                return failure("The observation process identity changed.");
+            }
+            found_self = 1;
+        }
+        const int length = snprintf(NULL, 0, "%" PRIdMAX " %" PRIdMAX " %" PRIdMAX "\n",
+                                    (intmax_t)pid, (intmax_t)ppid, (intmax_t)pgid);
+        if (length <= 0 || (size_t)length > MAX_OUTPUT_BYTES - output_bytes) {
+            free(table);
+            return failure("Complete identity output exceeds the original parser bound.");
+        }
+        output_bytes += (size_t)length;
+    }
+    if (!found_self) {
+        free(table);
+        return failure("The complete snapshot omitted its actual observation process.");
+    }
+    char *output = malloc(output_bytes + 1);
+    if (output == NULL) {
+        free(table);
+        return failure("Cannot allocate the bounded identity output.");
+    }
+    size_t used = 0;
+    for (size_t index = 0; index < count; ++index) {
+        const int length = snprintf(output + used, output_bytes - used + 1,
+                                    "%" PRIdMAX " %" PRIdMAX " %" PRIdMAX "\n",
+                                    (intmax_t)table[index].kp_proc.p_pid,
+                                    (intmax_t)table[index].kp_eproc.e_ppid,
+                                    (intmax_t)table[index].kp_eproc.e_pgid);
+        if (length <= 0 || (size_t)length > output_bytes - used) {
+            free(output);
+            free(table);
+            return failure("Identity formatting did not preserve the full typed table.");
+        }
+        used += (size_t)length;
+    }
+    free(table);
+    const int written = used == output_bytes &&
+        fwrite(output, 1, output_bytes, stdout) == output_bytes && fflush(stdout) == 0;
+    free(output);
+    if (!written)
+        return failure("The complete identity output could not be written.");
+    alarm(0);
+    return 0;
+}
+"""
+DARWIN_IDENTITY_HEADERS = [
+    {"path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/sysctl.h",
+     "sha256": "d6d627d3353607f4078079051e09ea0e9a3b32a6771934be1ac5d89fbe93b1c7"},
+    {"path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/proc.h",
+     "sha256": "593af71b2740ba6248995691280bcb15f8900d46b1d9868f7345084aa0692949"},
+]
+
 
 def regular(path):
     path = Path(path)
@@ -113,9 +269,70 @@ def validate_request(request, admission, baseline, identity, environment, *, pha
                    "Admission exceeds finite original phase envelope")
     return True
 
+def identity_inventory_compile_argv(source, executable):
+    developer = "/Applications/Xcode_27.2.app/Contents/Developer"
+    return [developer + "/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+            "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-arch", "arm64",
+            "-isysroot", developer + "/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+            str(source), "-o", str(executable)]
+
+
+def qualified_identity_inventory(request):
+    """Bind the compiled operational utility; this does not compile or run it."""
+    proof_reference = request["identityInventoryQualification"]
+    proof = document(proof_reference)
+    executable_reference = request["identityInventoryExecutable"]
+    native.require(set(executable_reference) == {"path", "sha256"}
+                   and re.fullmatch(r"[0-9a-f]{64}", executable_reference["sha256"]),
+                   "Invalid identity executable reference")
+    executable = regular(executable_reference["path"])
+    source_reference = proof["source"]
+    native.require(set(source_reference) == {"path", "sha256"}, "Invalid identity source reference")
+    source = regular(source_reference["path"])
+    source_sha = native.sha_bytes(DARWIN_IDENTITY_SOURCE.encode())
+    native.require(proof["schemaVersion"] == 1
+                   and proof["status"] == "DARWIN_KERN_PROC_ALL_IDENTITY_QUALIFIED"
+                   and proof["host"] == request["host"]
+                   and proof["executable"] == executable_reference
+                   and source_reference["sha256"] == source_sha == native.sha_file(source)
+                   and source.read_bytes() == DARWIN_IDENTITY_SOURCE.encode()
+                   and native.sha_file(executable) == executable_reference["sha256"]
+                   and os.access(executable, os.X_OK)
+                   and source.stat().st_uid == executable.stat().st_uid == os.getuid()
+                   and not (source.stat().st_mode & 0o022 or executable.stat().st_mode & 0o022),
+                   "Identity utility source/binary/custody qualification differs")
+    native.require(not source.is_relative_to(Path(request["workspace"]))
+                   and not executable.is_relative_to(Path(request["workspace"]))
+                   and source != executable and proof["installedHeaders"] == DARWIN_IDENTITY_HEADERS,
+                   "Identity utility must use the exact SDK outside the product workspace")
+    sdk_parent = Path("/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs")
+    native.require((sdk_parent / "MacOSX27.2.sdk").resolve(strict=True) == sdk_parent / "MacOSX.sdk",
+                   "Compiler SDK alias no longer resolves to the authenticated canonical SDK")
+    for reference in DARWIN_IDENTITY_HEADERS:
+        native.require(native.sha_file(regular(reference["path"])) == reference["sha256"],
+                       "Installed typed Darwin header changed")
+    controller = proof["controllerPID"]
+    controller_group = proof["controllerPGID"]
+    native.require(type(controller) is int and controller > 1
+                   and type(controller_group) is int and controller_group > 1,
+                   "Identity qualification controller custody is absent")
+    for row, command in ((proof["compile"], identity_inventory_compile_argv(source, executable)),
+                         (proof["sample"], [str(executable)])):
+        monitor_probe_record(row, command, controller)
+        for label in ("stdout", "stderr"):
+            output = regular(row[label])
+            native.require(native.sha_file(output) == row[label + "SHA256"],
+                           "Identity qualification output changed")
+        native.require(regular(row["stderr"]).stat().st_size == 0,
+                       "Identity qualification emitted diagnostics")
+    sample = regular(proof["sample"]["stdout"]).read_text(encoding="ascii")
+    owned_pid_snapshot(sample, controller, controller_group, proof["sample"]["pid"])
+    return [str(executable)]
+
 
 def build_context(request, admission, baseline, request_reference):
     workspace, session = directory(request["workspace"]), directory(request["sessionRoot"])
+    identity_inventory_argv = qualified_identity_inventory(request)
     native.require(workspace == Path(__file__).resolve().parents[3]
                    and not workspace.is_relative_to(session) and not session.is_relative_to(workspace),
                    "Use this exact checkout and a distinct owned session")
@@ -185,7 +402,7 @@ def build_context(request, admission, baseline, request_reference):
     return {**request, "workspace": workspace, "sessionRoot": session, "proofRoot": proof,
             "temporaryRoot": temporary, "environment": environment, "allocationRoots": roots,
             "baseline": baseline, "admission": admission, "requestReference": request_reference,
-            "continuationData": continuation}
+            "continuationData": continuation, "identityInventoryArgv": identity_inventory_argv}
 
 
 
@@ -295,12 +512,14 @@ def confirm_owned_membership(before, after, rss_rows, controller_pid):
             raise RuntimeError("Missing or regrouped owned PID still exists: " + str(pid))
     return absent
 
-def owned_rss_observation(capture, controller_pid, controller_pgid, native_process, deadline=None):
+def owned_rss_observation(capture, controller_pid, controller_pgid, native_process, deadline=None, *, identity_argv):
     """Use <=20s total work for identities, owned RSS and a final membership join."""
     began = time.monotonic()
     until = min(began + 20, deadline) if deadline is not None else began + 20
     native.require(until - began > 10, "RSS observation lacks its finite identity/recheck reserve")
-    identity_argv = ["/bin/ps", "-axo", "pid=,ppid=,pgid="]
+    native.require(isinstance(identity_argv, list) and len(identity_argv) == 1
+                   and isinstance(identity_argv[0], str) and Path(identity_argv[0]).is_absolute(),
+                   "Actual qualified identity utility argv is required")
     text, probe = capture(identity_argv, min(5, until - time.monotonic() - 5))
     native_pgid = native_process.pid if native_process is not None else None
     native_running = native_process is not None and native_process.poll() is None
@@ -333,7 +552,7 @@ def owned_rss_observation(capture, controller_pid, controller_pgid, native_proce
         "actualRSSRows": rows, "confirmedExitedPIDs": absent,
         "completedObservationUtilities": [probe, rss_probe, final_probe],
         "unknownRSSAccepted": False, "historicalPIDExclusions": False,
-        "scope": "controller/current native group and PPID descendants; only each completed ps observation is excluded"}
+        "scope": "controller/current native group and PPID descendants; only each completed observation utility is excluded"}
 
 
 class LocalGaugeRunner(gauge.GaugeRunner):
@@ -357,6 +576,7 @@ class LocalGaugeRunner(gauge.GaugeRunner):
         self.build_deadline = time.monotonic() + max(0, timestamp(context["baseline"]["observedAt"]) + BUILD_TOTAL_SECONDS - time.time())
         self.cleanup_deadline = None
         self.current_process = None
+        self.identity_inventory_argv = context["identityInventoryArgv"]
         self.known_groups = set()
         super().__init__("ios-gauge", contract, execution_context=context)
         self.data.update(executionKind="local", githubIdentityClaimed=False,
@@ -365,7 +585,9 @@ class LocalGaugeRunner(gauge.GaugeRunner):
                          sharedCacheGrowthIsConservativelyCharged=True, sharedCacheOwnershipClaimed=False,
                          RSSObservationScope="controller/native process group and observed descendants; detached simulator services are not included",
                          processSupervision="original Popen argv/limits + original execution.finish_owned",
-                         resourceSamples=[], localUtilities=[])
+                         resourceSamples=[], localUtilities=[],
+                         identityInventoryQualification=context["identityInventoryQualification"],
+                         identityInventoryExecutable=context["identityInventoryExecutable"])
         self.lease_path = context["sessionRoot"] / "local-execution-lease.json"
         self.lease = {"schemaVersion": 1, "kind": "LOCAL_ORIGINAL_GAUGE_CONTROLLER", "status": "STARTING",
                       "ownerConversation": context["ownerConversation"], "sourceSHA": context["sourceSHA"],
@@ -567,7 +789,7 @@ class LocalGaugeRunner(gauge.GaugeRunner):
             attempt["completedObservationUtilities"].append(probe)
             native.require(Path(row["stderr"]).stat().st_size == 0, "RSS observation emitted diagnostics")
             output = raw.decode()
-            if argv == ["/bin/ps", "-axo", "pid=,ppid=,pgid="]:
+            if argv == self.identity_inventory_argv:
                 selected = owned_pid_snapshot(output, os.getpid(), os.getpgrp(), probe["pid"],
                     process.pid if process is not None else None,
                     process is not None and process.poll() is None)
@@ -591,7 +813,8 @@ class LocalGaugeRunner(gauge.GaugeRunner):
             observation_batch["attempts"].append(attempt)
             try:
                 rss, evidence = owned_rss_observation(capture, os.getpid(), os.getpgrp(), process,
-                                                     deadline=observation_until)
+                                                     deadline=observation_until,
+                                                     identity_argv=self.identity_inventory_argv)
                 native.require(time.monotonic() <= observation_until, "Owned RSS shared observation deadline expired")
             except BaseException as error:
                 retry = (type(error) is RuntimeError
