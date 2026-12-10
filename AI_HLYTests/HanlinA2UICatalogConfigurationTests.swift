@@ -172,7 +172,7 @@ struct HanlinA2UICatalogConfigurationTests {
         let root = try #require(decoded as? [String: Any])
         let v10 = try #require(root["1.0"] as? [String: Any])
         let ids = try #require(v10["supportedCatalogIds"] as? [String])
-        #expect(ids == configuration.catalogIDs.sorted())
+        #expect(ids == configuration.nativeCatalogs(locale: Locale(identifier: "en")).map(\.id).sorted())
         let inline = try #require(v10["inlineCatalogs"] as? [[String: Any]])
         let custom = try #require(inline.first { $0["catalogId"] as? String == Fixture.catalogID })
         let components = try #require(custom["components"] as? [String: Any])
@@ -186,7 +186,7 @@ struct HanlinA2UICatalogConfigurationTests {
         let standardRoot = try #require(standardDecoded as? [String: Any])
         let standardV10 = try #require(standardRoot["1.0"] as? [String: Any])
         #expect(standardV10["supportedCatalogIds"] as? [String]
-            == HanlinA2UICatalogConfiguration.standard.catalogIDs.sorted())
+            == HanlinA2UICatalogConfiguration.standard.nativeCatalogs(locale: Locale(identifier: "en")).map(\.id).sorted())
         #expect(standardV10["inlineCatalogs"] == nil)
     }
 

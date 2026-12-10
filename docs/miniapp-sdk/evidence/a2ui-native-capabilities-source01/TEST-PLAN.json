@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "status": "PROPOSED_ONLY_ALL_NOT_RUN",
+  "baseCommit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "sourceFiles": [
+    {
+      "role": "product",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "original": {
+        "bytes": 5858,
+        "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8",
+        "gitBlob": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24"
+      },
+      "candidate": {
+        "bytes": 6063,
+        "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254",
+        "gitBlob": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1"
+      }
+    },
+    {
+      "role": "appTests",
+      "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "original": {
+        "bytes": 21568,
+        "sha256": "2a843a871d9ab1e4e4d4a4039d4a609ffd26000de3f3bd0ad5f999b83d373f55",
+        "gitBlob": "4d1296628d4c19b485f796f953508970ebd597ac"
+      },
+      "candidate": {
+        "bytes": 21664,
+        "sha256": "8d3b43931b54dd7bcb8c2b72a2b5be21156e9f0c09a444e82b505d25d2a0d122",
+        "gitBlob": "31902294afb6d07d9f3538c8056ecd676bccf342"
+      }
+    },
+    {
+      "role": "consumerTests",
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "original": {
+        "bytes": 27260,
+        "sha256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0",
+        "gitBlob": "e26be5c54765b0495b1fc5dc6b516fcb68441f36"
+      },
+      "candidate": {
+        "bytes": 29838,
+        "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2",
+        "gitBlob": "afdfb43af9376056918b8ddc598ca723037e2509"
+      }
+    }
+  ],
+  "newOriginalTest": {
+    "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+    "method": "HanlinTaskWorkspaceCatalogTests.advertisedCatalogsMatchNativeBuildersWhileLegacyAdmissionIsPreserved",
+    "authoredCases": 1,
+    "internalInlineModes": [
+      false,
+      true
+    ],
+    "checks": [
+      "Public advertised IDs equal the existing native catalogs.",
+      "Both inline modes use original serializer shape; each included native inline catalog equals that same catalog in the unchanged internal schema serializer.",
+      "macOS/non-iOS advertised Media is absent; iOS Media is retained.",
+      "Original Media ingress and Session still admit a legacy surface.",
+      "Host action and outbound-event counters remain zero."
+    ],
+    "baseline": {
+      "production": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24",
+      "tests": "afdfb43af9376056918b8ddc598ca723037e2509",
+      "prediction": "On macOS, the original public serializer advertises Media while native catalogs do not; native-ID equality should fail. This has not been executed."
+    },
+    "candidate": {
+      "production": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+      "tests": "afdfb43af9376056918b8ddc598ca723037e2509",
+      "status": "NOT_RUN"
+    },
+    "iOS": "Preservation control only; no baseline defect predicted for the iOS catalog list."
+  },
+  "existingTestPreservation": {
+    "appMethodsOriginal": 9,
+    "appMethodsCandidate": 9,
+    "originalAdmissionMethod": {
+      "name": "originalNamedEntryPointsAndPlatformCatalogsRemainAvailable",
+      "bytes": 1979,
+      "sha256": "e1eb574100ae7136ca5e1211029fa15647fbca336e7ff1136f0bf324d2840490",
+      "gitBlob": "08d3c7a366186caaafd3f78688218b54d394d561",
+      "wholeByteExact": true
+    },
+    "appChange": "Only the two ID expectations inside the existing capability-serialization method now compare the actual native catalog list. No original admission assertion is changed.",
+    "taskWorkspaceMethodsOriginal": 14,
+    "taskWorkspaceMethodsCandidate": 15,
+    "allOriginalMethodsAndFixtureByteExact": true
+  },
+  "originalEntryPoint": {
+    "path": "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh",
+    "gitBlob": "970ffb54ef92cada32ac8350e8e2197ffb0127ff",
+    "sha256": "7310fb21d32445c5116f6f5e2fd0dfb06583c3cfdd2fe7d498243dfd4407e4f9",
+    "proposedFocusedEnvironment": {
+      "HANLIN_PRESENTATION_TEST_FILTER": "HanlinTaskWorkspaceCatalogTests.advertisedCatalogsMatchNativeBuildersWhileLegacyAdmissionIsPreserved"
+    },
+    "command": "bash Scripts/CI/IntegrationValidation/run_presentation_sdk.sh",
+    "actualEmbeddedTestCommand": "xcrun swift test --package-path \"$package\" --filter \"$test_filter\"",
+    "preservedCosts": [
+      "Original selector selects stable Xcode.",
+      "Original git archive captures PresentationSDK, Platform and AgentSDK from the actual checkout HEAD.",
+      "Original package resolver/cache/toolchain behavior remains.",
+      "The original script always attempts a generic iOS Simulator HanlinChatUI build under set +e, including after a baseline Swift-test failure. The filter does not remove this step."
+    ]
+  },
+  "appTestRoute": "The existing AI_HLYTests App-hosted suite is not included merely by running the package suite. Its original Apple route and selector require separate actual Root binding; no new harness is supplied.",
+  "requiredBeforeExecution": [
+    "Root-reviewed candidate and same-test baseline source binding.",
+    "Exact original runner and its full import/package/tool/cache closure.",
+    "Fresh Apple resource/ownership admission for every original runner step.",
+    "Actual compile/test output, original process closure and exact source readback."
+  ],
+  "notClaimed": [
+    "Swift parsing or compilation",
+    "Any baseline or candidate test outcome",
+    "AI/Studio/macOS rendering acceptance",
+    "iOS preservation execution",
+    "Rich-Snippet support",
+    "New process/resource grant"
+  ]
+}

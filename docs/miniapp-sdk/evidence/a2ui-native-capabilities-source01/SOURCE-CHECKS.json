@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "status": "ACTUAL_STATIC_TEXT_AND_HASH_CHECKS_ONLY",
+  "baseCommit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "currentOwnedHead": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "products": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "bytes": 6063,
+      "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254",
+      "gitBlob": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+      "actualCreated": true,
+      "completeReadback": true
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "bytes": 21664,
+      "sha256": "8d3b43931b54dd7bcb8c2b72a2b5be21156e9f0c09a444e82b505d25d2a0d122",
+      "gitBlob": "31902294afb6d07d9f3538c8056ecd676bccf342",
+      "actualCreated": true,
+      "completeReadback": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "bytes": 29838,
+      "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2",
+      "gitBlob": "afdfb43af9376056918b8ddc598ca723037e2509",
+      "actualCreated": true,
+      "completeReadback": true
+    }
+  ],
+  "wholeSourceInverses": {
+    "artifact": {
+      "path": "WHOLE-SOURCE-INVERSES.json",
+      "bytes": 7407,
+      "sha256": "31ef876e434327b6d8492ae9a60021466740f227a56d7a979a641bf1e813b3b8",
+      "gitBlob": "f4cc10fdfbe0564dcc8c9bea88528813ba6c610d",
+      "completeReadback": true
+    },
+    "files": 3,
+    "groups": 4,
+    "result": "All four exact spans restored the three complete original files and their byte/SHA256/Git identities in memory."
+  },
+  "productScope": "One existing public method/doc block is replaced; every byte outside it is preserved.",
+  "legacyAdmissionTest": {
+    "name": "originalNamedEntryPointsAndPlatformCatalogsRemainAvailable",
+    "bytes": 1979,
+    "sha256": "e1eb574100ae7136ca5e1211029fa15647fbca336e7ff1136f0bf324d2840490",
+    "gitBlob": "08d3c7a366186caaafd3f78688218b54d394d561",
+    "result": "Exact original method including its final newline; the following separating newline is also unchanged."
+  },
+  "testCounts": {
+    "app": {
+      "original": 9,
+      "candidate": 9
+    },
+    "taskWorkspace": {
+      "originalMethods": 14,
+      "candidateMethods": 15,
+      "originalExpandedCases": 27,
+      "candidateExpandedCases": 28,
+      "derivation": "Original single-case methods10 plus parameter variants6+6+3+2; candidate adds one method with an internal two-mode loop. These are authored source counts, not executed outcomes."
+    }
+  },
+  "bodyPreservation": {
+    "taskWorkspaceOriginalMethodsAndFixture": true,
+    "appOutsideTwoExpectedIDExpressions": true,
+    "sessionFile": true,
+    "ingressFile": true,
+    "catalogIDsProperty": true,
+    "schemaCatalogsProperty": true,
+    "nativeCatalogsFunction": true
+  },
+  "upstreamCapabilityDependencyReview": {
+    "source": "dbc5972980885dfa07712c27bb6f84d32e887ca7",
+    "spans": [
+      "181-545",
+      "1862-1878"
+    ],
+    "result": "Complete option/serialization call graph in these spans reads catalogs, APIs, versions and options. No validationConfig or actionHandler dependency appears. No content-processing method is called by the candidate."
+  },
+  "notExecuted": [
+    "Swift parser",
+    "Swift compiler",
+    "Tests",
+    "Native renderer",
+    "Mac",
+    "Git checkout or refs"
+  ],
+  "diagnostics": [
+    {
+      "status": "PRE_EXECUTION_JAVASCRIPT_PARSE_FAILURE",
+      "error": "Invalid regular expression in optional test-count report. No tool invocation, artifact, code execution, file write or Git object creation occurred.",
+      "correction": "Use literal /@Test/g for annotation count; source proposal unchanged."
+    },
+    {
+      "operation": "Read fixed ea02 A2UI result view, agent adapter and package",
+      "result": "Result view retained. Subsequent digest helper received missing content after a fulfilled tool error; no imports, execution or writes. Inspect tool error/schema before any further digest.",
+      "error": "TypeError: s is not iterable"
+    },
+    {
+      "kind": "READ_ONLY_GITHUB_DEFAULT_SEARCH",
+      "result": "No matches; superseded for completeness by the actual immutable Git census."
+    }
+  ]
+}

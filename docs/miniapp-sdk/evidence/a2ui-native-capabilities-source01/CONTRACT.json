@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_PROPOSAL_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "currentOwnedHeadPreimagesVerified": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "taskReferences": [
+    "https://app.asana.com/0/0/1220883442886052",
+    "https://app.asana.com/0/0/1220975349968471",
+    "https://app.asana.com/0/0/1221233946586333"
+  ],
+  "problem": "The public configuration capability API advertises the schema-only Media catalog on macOS even though the original native catalog list contains Basic and installed native extensions there. This is a source-level capability mismatch, not a claim of an observed Apple rendering failure.",
+  "repair": "Replace the old disposable Session wrapper, which itself owned one original MessageProcessor, with one disposable original MessageProcessor constructed from the existing nativeCatalogs(locale: .current). Use the existing original getRendererCapabilities options, JSONEncoder and disposal. No extra processor, catalog, renderer, filter or public API is added.",
+  "capabilityBoundary": {
+    "public": "HanlinA2UICatalogConfiguration.rendererCapabilitiesJSON",
+    "internal": "HanlinA2UISession.rendererCapabilitiesJSON",
+    "admission": "catalogIDs, schemaCatalogs, ingress and every live/history Session behavior remain unchanged.",
+    "reasonForInternalTest": "The new internal-schema comparison verifies source preservation and inline schema equivalence. It does not assert that unsupported Media must be publicly advertised, or establish an owner requirement for that internal helper."
+  },
+  "scratchConstructorDifferences": [
+    {
+      "field": "catalogs",
+      "before": "schemaCatalogs",
+      "after": "nativeCatalogs(locale: .current)"
+    },
+    {
+      "field": "actionHandler",
+      "before": "Original Session's retained HanlinA2UIEventRelay with no-op callback",
+      "after": "Original MessageProcessor default nil; no relay is installed"
+    },
+    {
+      "field": "validationConfig",
+      "before": "Original Session streaming configuration: orphan/dangling/missingRoot allowed, unknown elements false, protocol v1.0",
+      "after": "Original MessageProcessor default .relaxed; irrelevant to this no-content capability-only call graph"
+    },
+    {
+      "field": "adapterFactory",
+      "before": "Original default .shared",
+      "after": "Same original default .shared"
+    },
+    {
+      "field": "outboundListener",
+      "before": "nil",
+      "after": "nil"
+    },
+    {
+      "field": "disposal",
+      "before": "Session.close clears its wrapper fields and invokes processor.dispose",
+      "after": "defer invokes original processor.dispose directly"
+    }
+  ],
+  "defaultSettingEvidence": {
+    "processorGitBlob": "dbc5972980885dfa07712c27bb6f84d32e887ca7",
+    "initializer": "73-96",
+    "serializerAndCalledHelpers": "181-545",
+    "compatibility": "1862-1878",
+    "disposal": "1811-1821",
+    "sessionGitBlob": "308fff21307b6e526248f6ab5fe0a1161d16fda0",
+    "sessionSpans": [
+      "31-66",
+      "154-166"
+    ],
+    "dependencyConclusion": "No validationConfig or actionHandler read participates in the capability serialization call graph. The candidate does not call content processing, render a Surface, install a listener or invoke an action."
+  },
+  "inlineEqualityBasis": [
+    "Original Basic native builder constructs v1 components from V10BasicCatalog APIs and the existing named builders.",
+    "Original ComponentImplementation(api:) preserves schema, allowed parents/children and metadata.",
+    "Original Catalog.eraseToAnyCatalog preserves those fields, functions and theme schema.",
+    "Original Hanlin Basic media wrappers retain original component APIs; original Hanlin Media adds its existing three schema objects.",
+    "Both Basic schema and native catalog functions use the original V10BasicFunctions factory. Native locale changes runtime function implementation configuration; no function is invoked by capability serialization. Full semantic inline equality is still an unrun test assertion."
+  ],
+  "preserved": [
+    "Original deliberate Basic/Media wire admission and history",
+    "Existing original admission test, byte-exact",
+    "Original extension validation and native builder list",
+    "Original live Session processor/strict validation/event relay",
+    "Original model profile selection and action/store identities",
+    "Pinned A2UI and TaskVisualizationKit dependencies"
+  ],
+  "remainingScopeLimits": [
+    "The current AppCatalogSelection still prepends HanlinMediaCatalog.modelGuidance. This proposal repairs structured public capability JSON; it does not claim that the existing host-specific prose is suitable for a future non-iOS App port.",
+    "The rich-Snippet prepared-tree/projection handoff remains open and is not implemented here.",
+    "The optional TaskWorkspace test target exists in ea02/ac1 but was not present at the separately reported canonical-owner commit fdd1a.",
+    "Compilation, all new and affected native tests, macOS rendering and iOS preservation are NOT_RUN."
+  ],
+  "ownership": {
+    "registeredAuthor": "agent-ba2fd4f17e2148db9585aa5634288be4",
+    "scope": "Existing single inclusive GCP16MiB/128MiB metadata allowance; no Mac scope",
+    "exactCapabilityOwnerRequest": "msg-35303d15bc0548179b13ea792cff867b",
+    "requestStatus": "SENT_ONCE_REPLY_NOT_OBSERVED_IN_LATEST_BOUNDED_READ",
+    "earlierRichProjectionReply": "msg-acdd942706044150b8671c406dec20bf",
+    "earlierReplyScope": "No active exact native projection writer; not treated as proof of no current A2UI configuration writer.",
+    "rootSourceDirection": "Root accepted the narrow public-serializer source direction and caller distinction. Integration and runtime remain Root-owned."
+  },
+  "publication": "Only unreferenced immutable GitHub blobs; no branch/commit/ref, checkout, source file or native action."
+}

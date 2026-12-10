@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_READ_ONLY_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "sourceRows": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "bytes": 5858,
+      "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8",
+      "gitBlob": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24",
+      "purpose": "Exact whole production preimage; public serializer and platform/admission boundaries"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "bytes": 21568,
+      "sha256": "2a843a871d9ab1e4e4d4a4039d4a609ffd26000de3f3bd0ad5f999b83d373f55",
+      "gitBlob": "4d1296628d4c19b485f796f953508970ebd597ac",
+      "purpose": "Whole preimage; relevant method and expectation spans read, complete reversals verified"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "bytes": 27260,
+      "sha256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0",
+      "gitBlob": "e26be5c54765b0495b1fc5dc6b516fcb68441f36",
+      "purpose": "Whole preimage; original fixture and new-test insertion context read, complete reversal verified"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UISession.swift",
+      "bytes": 11142,
+      "sha256": "5112a64aa5a2b4d45869f196348f6fce709345d62ba350d93e460344cf758d7d",
+      "gitBlob": "308fff21307b6e526248f6ab5fe0a1161d16fda0",
+      "reviewedSpans": [
+        "31-66",
+        "154-166"
+      ],
+      "purpose": "Original internal serializer, strict live/history processor construction and close"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIIngress.swift",
+      "bytes": 5951,
+      "sha256": "a396b15bad93130e9853d2edbbeefba1cd843c4c774dbf3baa6adb88a7d38322",
+      "gitBlob": "d5c95839ef4db32e044509a3b6b1b3073a9bec90",
+      "reviewedSpans": [
+        "whole"
+      ],
+      "purpose": "Preserved Basic/Media admission and configured catalogIDs"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIResultView.swift",
+      "bytes": 1997,
+      "sha256": "a6e42ae91cf512c97a8c33520820dc41d4081be9184f02bc098ab1b960acf1b1",
+      "gitBlob": "ea8fc1fa172df7c75a2dd5634d741331588c752d",
+      "reviewedSpans": [
+        "whole"
+      ],
+      "purpose": "Actual Surface receives nativeCatalogs"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/Media/HanlinMediaCatalogImplementation.swift",
+      "bytes": 2995,
+      "sha256": "caf80a136502e987f4ccbcea21110b2a6c45700ef0f60e1234240129577272e5",
+      "gitBlob": "561b8c28609b7ed4e2d1b00b46e2e0d50bb4a551",
+      "reviewedSpans": [
+        "whole"
+      ],
+      "purpose": "iOS-only Media builder and preserved component API schemas"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "bytes": 6947,
+      "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+      "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+      "reviewedSpans": [
+        "whole"
+      ],
+      "purpose": "Supported platforms, original test target and exact dependencies"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAppPresentation.swift",
+      "bytes": 23812,
+      "sha256": "f7567195fac3ee073ec3c599b989cbf2ecfcc690976d7af5dd1373ce908490bf",
+      "gitBlob": "711d3039483c5ffcf9aafd11b035b3026c513d8c",
+      "reviewedSpans": [
+        "1-68"
+      ],
+      "purpose": "Production host selection and model instructions call public configuration serializer"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAgentPresentationAdapter.swift",
+      "bytes": 18259,
+      "sha256": "ecb53dc4c64d62b1c12435f6adfba5059738cee2074d2272d46d33fda22073bc",
+      "gitBlob": "d0342790873c086b0d2787211c4909d9548505b3",
+      "reviewedSpans": [
+        "catalog configuration declarations and binding methods"
+      ],
+      "purpose": "Original host adapter holds catalog configurations; no new adapter"
+    },
+    {
+      "repository": "a2ui-project/a2ui",
+      "ref": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "path": "swift/core/Sources/A2UICore/Processing/MessageProcessor.swift",
+      "bytes": 69663,
+      "sha256": "457bed304dab46b1671b0f38fee73389e6b5004392592304de24d0d0ff88f5a4",
+      "gitBlob": "dbc5972980885dfa07712c27bb6f84d32e887ca7",
+      "reviewedSpans": [
+        "20-110",
+        "181-545",
+        "1801-1821",
+        "1862-1878"
+      ],
+      "purpose": "Actual public initializer, capability serialization and full called serialization helpers; original disposal"
+    },
+    {
+      "repository": "a2ui-project/a2ui",
+      "ref": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "path": "swift/core/Sources/A2UICore/Catalogs/Catalog.swift",
+      "bytes": 10563,
+      "sha256": "4d24f6ad6748cb24789ec913a35f590ff39a3bc21566b6d248d193ce8872ac50",
+      "gitBlob": "77e7c71183644764970ba0ab9a4e6c1d7d1126a2",
+      "reviewedSpans": [
+        "21-125"
+      ],
+      "purpose": "Original native CatalogProtocol erasure preserves schemas/functions; no new catalog"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "path": "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh",
+      "bytes": 3025,
+      "sha256": "7310fb21d32445c5116f6f5e2fd0dfb06583c3cfdd2fe7d498243dfd4407e4f9",
+      "gitBlob": "970ffb54ef92cada32ac8350e8e2197ffb0127ff",
+      "reviewedSpans": [
+        "whole"
+      ],
+      "purpose": "Original package test entrypoint and unconditional generic iOS build"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinMediaCatalog.swift",
+      "bytes": 4394,
+      "sha256": "6108621d78de614803ec9fb77f9effd4d89de5d71b4c51810047f47b4c116276",
+      "gitBlob": "a30536b4ea66425e6f7d60f9e6dba4397282a44b",
+      "reviewedSpans": "whole",
+      "purpose": "Existing schema/caller boundary; no source change"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "ac1f71d3f0941c2b833245877288389b8966695d",
+      "path": "docs/a2ui/MediaReplayUI/App.swift",
+      "bytes": 23181,
+      "sha256": "26e41fb4e01dd6019d22130bce57f84ed19cbcdba2bdac881f988366663249da",
+      "gitBlob": "6288ec767d992f99e49d54e1cba7d69b18f8c01b",
+      "reviewedSpans": "1-30,151-197",
+      "purpose": "Existing schema/caller boundary; no source change"
+    },
+    {
+      "repository": "a2ui-project/a2ui",
+      "ref": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "path": "swift/swiftui/Sources/BasicCatalog/BasicCatalogImplementation.swift",
+      "bytes": 3154,
+      "sha256": "893df3c48e7e7e74cd6c82ede683cef90467a81457cbdabd142cf7b51f7165eb",
+      "gitBlob": "82e56bca3f706dcd83d4f42f688b9304c5cfe217",
+      "reviewedSpans": "whole",
+      "purpose": "Pinned original native/schema builder basis for the unrun inline equality assertion"
+    },
+    {
+      "repository": "a2ui-project/a2ui",
+      "ref": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "path": "swift/swiftui/Sources/A2UISwiftUI/ComponentImplementation.swift",
+      "bytes": 3924,
+      "sha256": "df158109a46b8791fe490c376d5260cb916f815c698b45aebfb5c9961ba4853a",
+      "gitBlob": "281b8c0aa96421c380bbfc43140c7e554e6082cc",
+      "reviewedSpans": "whole",
+      "purpose": "Pinned original native/schema builder basis for the unrun inline equality assertion"
+    },
+    {
+      "repository": "a2ui-project/a2ui",
+      "ref": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "path": "swift/core/Sources/BasicCatalog/BasicCatalog.swift",
+      "bytes": 3092,
+      "sha256": "e0a70a36b2db4f53c91be544728437ff90008ff91e92459476a0206f1b2e0332",
+      "gitBlob": "6c559c8ac9642579eba0f0ae013a650419a0065d",
+      "reviewedSpans": "whole",
+      "purpose": "Pinned original native/schema builder basis for the unrun inline equality assertion"
+    },
+    {
+      "repository": "a2ui-project/a2ui",
+      "ref": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "path": "swift/core/Sources/BasicCatalog/v1_0/V10BasicCatalog.swift",
+      "bytes": 1444,
+      "sha256": "82b0b1306825e6b7abfcc7773bc5eed6ed65cc59e468e89331c52a2b03a5f643",
+      "gitBlob": "bdebb0532756375694330571e346014b931a7bbb",
+      "reviewedSpans": "whole",
+      "purpose": "Pinned original native/schema builder basis for the unrun inline equality assertion"
+    },
+    {
+      "repository": "a2ui-project/a2ui",
+      "ref": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "path": "swift/core/Sources/BasicCatalog/v1_0/V10BasicFunctions.swift",
+      "bytes": 2045,
+      "sha256": "7e940b85c9996e6ac238f84739c0a60ad00f4d79eedbc3eadeaef7a37614ddff",
+      "gitBlob": "08848b1741163c96b3c8607eb7eb20ebd68b8c1b",
+      "reviewedSpans": "whole",
+      "purpose": "Pinned original native/schema builder basis for the unrun inline equality assertion"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "ac1f71d3f0941c2b833245877288389b8966695d",
+      "path": "AI_HLYTests/HanlinA2UIChartCatalogTests.swift",
+      "bytes": 19095,
+      "sha256": "9dd6f8548516a9743e00445e5719281e46a25b8963a1b4e1aec3a2e7de3b441e",
+      "gitBlob": "0768a7bf31d691e04b3be4531936965d338f1dab",
+      "reviewedSpans": "Original conditional compilation and all capability-call assertion contexts",
+      "purpose": "Existing schema/caller boundary; no source change"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "ac1f71d3f0941c2b833245877288389b8966695d",
+      "path": "AI_HLYTests/HanlinA2UIMapCatalogTests.swift",
+      "bytes": 22166,
+      "sha256": "b5285e47f74d150b88558c25c382b694f05a082ee5dad895089db6512798cea1",
+      "gitBlob": "f2832118f818a39ac749b9e561eba914cafc9d88",
+      "reviewedSpans": "Original conditional compilation and all capability-call assertion contexts",
+      "purpose": "Existing schema/caller boundary; no source change"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "ac1f71d3f0941c2b833245877288389b8966695d",
+      "path": "AI_HLYTests/HanlinA2UIMapProfileTests.swift",
+      "bytes": 19226,
+      "sha256": "f9eaa5b57a03eddbae233366c32f70ec849910d19a714c9e940757d78696a3ed",
+      "gitBlob": "0b9e45c1815cdf510bac052f855517643c1929b2",
+      "reviewedSpans": "Original conditional compilation and all capability-call assertion contexts",
+      "purpose": "Existing schema/caller boundary; no source change"
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "ref": "ac1f71d3f0941c2b833245877288389b8966695d",
+      "path": "AI_HLYTests/HanlinA2UIRichCatalogTests.swift",
+      "bytes": 23414,
+      "sha256": "46ad1e40b10e2feb57a8cef3d199736fa229ef9087c7ce0dd26394558fd3a837",
+      "gitBlob": "ff77eafb4c6612689d10fb73254ff91d3add2765",
+      "reviewedSpans": "Original conditional compilation and all capability-call assertion contexts",
+      "purpose": "Existing schema/caller boundary; no source change"
+    }
+  ],
+  "currentOwnedHeadJoin": {
+    "commit": "ac1f71d3f0941c2b833245877288389b8966695d",
+    "files": [
+      {
+        "role": "product",
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+        "bytes": 5858,
+        "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8",
+        "gitBlob": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24",
+        "equalEA02": true
+      },
+      {
+        "role": "appTests",
+        "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+        "bytes": 21568,
+        "sha256": "2a843a871d9ab1e4e4d4a4039d4a609ffd26000de3f3bd0ad5f999b83d373f55",
+        "gitBlob": "4d1296628d4c19b485f796f953508970ebd597ac",
+        "equalEA02": true
+      },
+      {
+        "role": "consumerTests",
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+        "bytes": 27260,
+        "sha256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0",
+        "gitBlob": "e26be5c54765b0495b1fc5dc6b516fcb68441f36",
+        "equalEA02": true
+      }
+    ],
+    "allThreePreimagesByteExact": true
+  },
+  "canonicalOwnerIntake": {
+    "commit": "fdd1a384b575f601bcb60a2a5a6898d5fd4b7d96",
+    "configurationAndAppTestMatch": true,
+    "taskWorkspaceTestPath": "NOT_FOUND_AT_CANONICAL_OWNER_COMMIT",
+    "limitation": "This optional integration test exists at our pinned ea02/ac1 source. Its absence at the canonical-owner commit is not a claim that it was removed or is a product failure."
+  },
+  "sourceCopyPolicy": "Referenced immutable whole Git bodies remain at their repositories; this packet does not duplicate the complete original source readset.",
+  "upstreamPin": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+}

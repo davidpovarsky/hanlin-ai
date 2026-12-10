@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "baseCommit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "files": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "original": {
+        "bytes": 5858,
+        "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8",
+        "gitBlob": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24"
+      },
+      "candidate": {
+        "bytes": 6063,
+        "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254",
+        "gitBlob": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1"
+      },
+      "applyInReverseOrder": true,
+      "groups": [
+        {
+          "candidateCharacterOffset": 4551,
+          "candidateUTF8Offset": 4551,
+          "before": "    /// Use the original capability serializer on an effect-free, disposable original processor.\n    /// Nothing installs a listener, starts a Host session, or registers model-visible instructions.\n    @MainActor\n    public func rendererCapabilitiesJSON(includeInlineCatalogs: Bool = false) throws -> Data {\n        let scratch = HanlinA2UISession(catalogs: self, onEvent: { _ in })\n        defer { scratch.close() }\n        return try scratch.rendererCapabilitiesJSON(includeInlineCatalogs: includeInlineCatalogs)\n    }\n",
+          "after": "    /// Advertise the actual platform builders through the original capability serializer.\n    /// This disposable processor never receives content or installs an action handler/listener.\n    /// Legacy wire admission and history keep their original schema catalogs.\n    @MainActor\n    public func rendererCapabilitiesJSON(includeInlineCatalogs: Bool = false) throws -> Data {\n        let scratch = MessageProcessor(catalogs: nativeCatalogs(locale: .current))\n        defer { scratch.dispose() }\n        let capabilities = try scratch.getRendererCapabilities(options: .init(\n            protocolVersion: .v10, includeInlineCatalogs: includeInlineCatalogs\n        ))\n        return try JSONEncoder().encode(capabilities)\n    }\n"
+        }
+      ]
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "original": {
+        "bytes": 21568,
+        "sha256": "2a843a871d9ab1e4e4d4a4039d4a609ffd26000de3f3bd0ad5f999b83d373f55",
+        "gitBlob": "4d1296628d4c19b485f796f953508970ebd597ac"
+      },
+      "candidate": {
+        "bytes": 21664,
+        "sha256": "8d3b43931b54dd7bcb8c2b72a2b5be21156e9f0c09a444e82b505d25d2a0d122",
+        "gitBlob": "31902294afb6d07d9f3538c8056ecd676bccf342"
+      },
+      "applyInReverseOrder": true,
+      "groups": [
+        {
+          "candidateCharacterOffset": 9735,
+          "candidateUTF8Offset": 9753,
+          "before": "        #expect(ids == configuration.catalogIDs.sorted())\n",
+          "after": "        #expect(ids == configuration.nativeCatalogs(locale: Locale(identifier: \"en\")).map(\\.id).sorted())\n"
+        },
+        {
+          "candidateCharacterOffset": 10727,
+          "candidateUTF8Offset": 10745,
+          "before": "            == HanlinA2UICatalogConfiguration.standard.catalogIDs.sorted())\n",
+          "after": "            == HanlinA2UICatalogConfiguration.standard.nativeCatalogs(locale: Locale(identifier: \"en\")).map(\\.id).sorted())\n"
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "original": {
+        "bytes": 27260,
+        "sha256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0",
+        "gitBlob": "e26be5c54765b0495b1fc5dc6b516fcb68441f36"
+      },
+      "candidate": {
+        "bytes": 29838,
+        "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2",
+        "gitBlob": "afdfb43af9376056918b8ddc598ca723037e2509"
+      },
+      "applyInReverseOrder": true,
+      "groups": [
+        {
+          "candidateCharacterOffset": 2808,
+          "candidateUTF8Offset": 2808,
+          "before": "    enum InvalidShape: CaseIterable { case missingMode, literalMode, taskRecords, callback, numericID, longID }\n",
+          "after": "    @Test func advertisedCatalogsMatchNativeBuildersWhileLegacyAdmissionIsPreserved() throws {\n        let fixture = try Fixture()\n        defer { fixture.session.close() }\n        let expected = fixture.configuration.nativeCatalogs(locale: Locale(identifier: \"en\")).map(\\.id).sorted()\n        for includeInlineCatalogs in [false, true] {\n            let bytes = try fixture.configuration.rendererCapabilitiesJSON(includeInlineCatalogs: includeInlineCatalogs)\n            let root = try #require(try JSONSerialization.jsonObject(with: bytes) as? [String: Any])\n            let version = try #require(root[\"1.0\"] as? [String: Any])\n            #expect(version[\"supportedCatalogIds\"] as? [String] == expected)\n\n            let originalBytes = try fixture.session.rendererCapabilitiesJSON(includeInlineCatalogs: includeInlineCatalogs)\n            let originalRoot = try #require(try JSONSerialization.jsonObject(with: originalBytes) as? [String: Any])\n            let originalVersion = try #require(originalRoot[\"1.0\"] as? [String: Any])\n            #expect(originalVersion[\"supportedCatalogIds\"] as? [String] == fixture.configuration.catalogIDs.sorted())\n            if includeInlineCatalogs {\n                let inline = try #require(version[\"inlineCatalogs\"] as? [[String: Any]])\n                let originalInline = try #require(originalVersion[\"inlineCatalogs\"] as? [[String: Any]])\n                #expect(inline.compactMap { $0[\"catalogId\"] as? String }.sorted() == expected)\n                for catalog in inline {\n                    let id = try #require(catalog[\"catalogId\"] as? String)\n                    let original = try #require(originalInline.first { $0[\"catalogId\"] as? String == id })\n                    #expect(NSDictionary(dictionary: catalog).isEqual(to: original))\n                }\n            } else {\n                #expect(version[\"inlineCatalogs\"] == nil)\n            }\n        }\n        #if os(iOS)\n        #expect(expected.contains(HanlinA2UIIngress.mediaCatalogID))\n        #else\n        #expect(!expected.contains(HanlinA2UIIngress.mediaCatalogID))\n        #endif\n        let legacyMedia = #\"{\"version\":\"1.0\",\"createSurface\":{\"surfaceId\":\"legacy-media\",\"catalogId\":\"https://hanlin.ai/a2ui/catalogs/media/v1\"}}\"#\n        let inspected = try HanlinA2UIIngress.inspect(Data(legacyMedia.utf8))\n        #expect(inspected.surfaceID == \"legacy-media\")\n        try fixture.session.receive(legacyMedia).get()\n        #expect(fixture.session.surface(\"legacy-media\") != nil)\n        #expect(fixture.host.actionCount == 0 && fixture.eventCount == 0)\n    }\n\n    enum InvalidShape: CaseIterable { case missingMode, literalMode, taskRecords, callback, numericID, longID }\n"
+        }
+      ]
+    }
+  ],
+  "application": "For each file, apply its groups in reverse order at the exact candidateCharacterOffset after matching the complete after span. candidateUTF8Offset independently identifies the same prefix in UTF-8. Then require complete original bytes, SHA256 and Git blob equality.",
+  "scope": "Four whole-span reversals over exactly three product/test files; no Git or filesystem operation was performed."
+}

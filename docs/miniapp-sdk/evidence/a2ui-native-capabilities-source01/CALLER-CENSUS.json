@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "status": "ACTUAL_READ_ONLY_IMMUTABLE_GIT_SOURCE_CENSUS",
+  "repository": "davidpovarsky/hanlin-ai",
+  "commit": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "retainedWorktree": "/mnt/development/projects/worktrees/hanlin-installer-bootstrap-manifest-3be487f3",
+  "command": "sudo -n /usr/bin/git -C /mnt/development/projects/worktrees/hanlin-installer-bootstrap-manifest-3be487f3 --no-optional-locks -c core.preloadIndex=false -c index.threads=1 -c core.packedGitWindowSize=8m -c core.packedGitLimit=16m -c gc.auto=0 grep -n -F rendererCapabilitiesJSON ac1f71d3f0941c2b833245877288389b8966695d -- '*.swift'",
+  "provider": {
+    "returncode": 0,
+    "durationSeconds": 8.7,
+    "ok": true
+  },
+  "returnedStdout": {
+    "bytes": 4484,
+    "sha256": "1e5cd915b13ca7193038209a5f4d87f009a728e9021a8beff8c8bc4684233ca5",
+    "gitBlob": "956034289d473dd6434d5fc5b5f91254ca684d41",
+    "text": "ac1f71d3f0941c2b833245877288389b8966695d:AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAppPresentation.swift:55:        let bytes = try configuration.rendererCapabilitiesJSON(includeInlineCatalogs: true)\nac1f71d3f0941c2b833245877288389b8966695d:AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift:170:        let data = try configuration.rendererCapabilitiesJSON(includeInlineCatalogs: true)\nac1f71d3f0941c2b833245877288389b8966695d:AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift:184:        let standard = try HanlinA2UICatalogConfiguration.standard.rendererCapabilitiesJSON()\nac1f71d3f0941c2b833245877288389b8966695d:AI_HLYTests/HanlinA2UIChartCatalogTests.swift:19:        let capabilities = try configuration.rendererCapabilitiesJSON(includeInlineCatalogs: true)\nac1f71d3f0941c2b833245877288389b8966695d:AI_HLYTests/HanlinA2UIMapCatalogTests.swift:19:        let bytes = try configuration.rendererCapabilitiesJSON(includeInlineCatalogs: true)\nac1f71d3f0941c2b833245877288389b8966695d:AI_HLYTests/HanlinA2UIMapProfileTests.swift:69:        let originalBytes = try original.rendererCapabilitiesJSON(includeInlineCatalogs: true)\nac1f71d3f0941c2b833245877288389b8966695d:AI_HLYTests/HanlinA2UIMapProfileTests.swift:91:            .rendererCapabilitiesJSON(includeInlineCatalogs: true)\nac1f71d3f0941c2b833245877288389b8966695d:AI_HLYTests/HanlinA2UIRichCatalogTests.swift:24:        let capabilities = try configuration.rendererCapabilitiesJSON(includeInlineCatalogs: true)\nac1f71d3f0941c2b833245877288389b8966695d:Evidence/RadarMetadata-20261209/frozen01/Readset/Git/Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift:21:        let capabilities = try fixture.configuration.rendererCapabilitiesJSON(includeInlineCatalogs: true)\nac1f71d3f0941c2b833245877288389b8966695d:Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift:104:    public func rendererCapabilitiesJSON(includeInlineCatalogs: Bool = false) throws -> Data {\nac1f71d3f0941c2b833245877288389b8966695d:Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift:107:        return try scratch.rendererCapabilitiesJSON(includeInlineCatalogs: includeInlineCatalogs)\nac1f71d3f0941c2b833245877288389b8966695d:Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UISession.swift:61:    func rendererCapabilitiesJSON(includeInlineCatalogs: Bool) throws -> Data {\nac1f71d3f0941c2b833245877288389b8966695d:Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift:21:        let capabilities = try fixture.configuration.rendererCapabilitiesJSON(includeInlineCatalogs: true)\nac1f71d3f0941c2b833245877288389b8966695d:docs/a2ui/MediaReplayUI/App.swift:186:            let data = try configuration.rendererCapabilitiesJSON(includeInlineCatalogs: true)\nac1f71d3f0941c2b833245877288389b8966695d:docs/a2ui/evidence/media-taskworkspace-source-20261209-3be487f3/author/immutable01/history/candidate-source01/docs/a2ui/MediaReplayUI/App.swift:185:            let data = try configuration.rendererCapabilitiesJSON(includeInlineCatalogs: true)\nac1f71d3f0941c2b833245877288389b8966695d:docs/a2ui/evidence/media-taskworkspace-source-20261209-3be487f3/author/immutable01/readset/original-git/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift:104:    public func rendererCapabilitiesJSON(includeInlineCatalogs: Bool = false) throws -> Data {\nac1f71d3f0941c2b833245877288389b8966695d:docs/a2ui/evidence/media-taskworkspace-source-20261209-3be487f3/author/immutable01/readset/original-git/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift:107:        return try scratch.rendererCapabilitiesJSON(includeInlineCatalogs: includeInlineCatalogs)\nac1f71d3f0941c2b833245877288389b8966695d:docs/a2ui/evidence/media-taskworkspace-source-20261209-3be487f3/author/immutable01/readset/original-git/Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift:21:        let capabilities = try fixture.configuration.rendererCapabilitiesJSON(includeInlineCatalogs: true)\nac1f71d3f0941c2b833245877288389b8966695d:docs/a2ui/evidence/media-taskworkspace-source-20261209-3be487f3/author/immutable01/source/docs/a2ui/MediaReplayUI/App.swift:186:            let data = try configuration.rendererCapabilitiesJSON(includeInlineCatalogs: true)"
+  },
+  "coverage": "All tracked *.swift paths at the immutable commit, including historical copies. This is source reference discovery, not dynamic/runtime observation.",
+  "lineCount": 19,
+  "callers": [
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAppPresentation.swift",
+      "line": 55,
+      "callee": "PUBLIC HanlinA2UICatalogConfiguration.rendererCapabilitiesJSON",
+      "use": "Host-selected capabilities appended to AI model instructions",
+      "sourceGitBlob": "711d3039483c5ffcf9aafd11b035b3026c513d8c"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "line": 107,
+      "callee": "INTERNAL HanlinA2UISession.rendererCapabilitiesJSON",
+      "use": "Only production call to Session helper; removed by this proposal and replaced with the same upstream MessageProcessor API",
+      "sourceGitBlob": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24"
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/App.swift",
+      "line": 186,
+      "callee": "PUBLIC HanlinA2UICatalogConfiguration.rendererCapabilitiesJSON",
+      "use": "Mounted original TaskWorkspace UI fixture; reads its installed component names, not application persistence",
+      "sourceGitBlob": "6288ec767d992f99e49d54e1cba7d69b18f8c01b"
+    }
+  ],
+  "remainingMatches": "Eight executable test calls, two method declarations and six frozen historical source copies. No other production Swift caller of either API is present in this census.",
+  "sessionAccess": {
+    "declaration": "func rendererCapabilitiesJSON(includeInlineCatalogs: Bool) throws -> Data",
+    "access": "internal",
+    "sourceGitBlob": "308fff21307b6e526248f6ab5fe0a1161d16fda0",
+    "futureAfterPatch": "No production call to this helper remains in the fixed-source census. The new test accesses it through @testable import to compare unchanged schema serialization."
+  },
+  "limitations": [
+    "The default-branch GitHub code search returned no results; it was not used as a completeness claim.",
+    "This does not establish runtime reflection behavior, future source callers, or Apple execution."
+  ]
+}
