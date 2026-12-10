@@ -622,3 +622,24 @@ test('authoring build receipt success agrees with the returned package and survi
   assert.deepEqual(revalidated.diagnostics, []);
   assert.equal(revalidated.sdk.compilerVersion, ts.version);
 });
+
+test('NativeScript keeps dot-prefixed authored modules relative in emitted imports', async t => {
+  const f = await fixture(t);
+  await fs.writeFile(f.entry, 'import {answer} from "./.helper";\n'
+    + 'export {answer} from "./.helper";\n'
+    + 'export const later = () => import("./.helper");\n'
+    + 'export const doubled = answer * 2;\n');
+  await fs.writeFile(path.join(f.project, '.helper.ts'), 'export const answer: number = 21;\n');
+  const report = await f.run('build');
+  assert.equal(report.succeeded, true, JSON.stringify(report));
+  const app = path.join(report.preparedPackagePath, 'nativescript/app');
+  const emitted = await fs.readFile(path.join(app, 'modules/index.mjs'), 'utf8');
+  assert.match(emitted, /import \{ answer \} from "\.\/\.helper\.mjs"/);
+  assert.match(emitted, /export \{ answer \} from "\.\/\.helper\.mjs"/);
+  assert.match(emitted, /import\("\.\/\.helper\.mjs"\)/);
+  assert.ok((await fs.stat(path.join(app, 'modules/.helper.mjs'))).isFile());
+  const module = await import(pathToFileURL(path.join(app, 'modules/index.mjs')).href);
+  assert.equal(module.answer, 21);
+  assert.equal(module.doubled, 42);
+  assert.equal((await module.later()).answer, 21);
+});

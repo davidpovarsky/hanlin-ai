@@ -571,7 +571,7 @@ function relativeImportTransformer(ts, parsed, input, sourceOutputs) {
       const relative = targetOutput && importerOutput
         ? slash(path.relative(path.dirname(importerOutput), targetOutput))
         : slash(path.relative(path.dirname(sourceFile.fileName), resolved.resolvedFileName));
-      return ts.factory.createStringLiteral(relative.startsWith('.') ? relative : './' + relative);
+      return ts.factory.createStringLiteral(relative.startsWith('./') || relative.startsWith('../') ? relative : './' + relative);
     };
     return sourceFile => {
       const visit = node => {
