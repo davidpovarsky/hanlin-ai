@@ -362,7 +362,7 @@ class ArchiveProfileRoutingTests(unittest.TestCase):
         source = WORKFLOW.read_text()
         declaration = source.split('      archive_profile:\n', 1)[1].split('      source_profile:\n', 1)[0]
         self.assertIn('type: choice', declaration)
-        self.assertIn('options: [pax-utils, curl, nghttp2]', declaration)
+        self.assertIn('options: [pax-utils, curl, nghttp2, libunistring]', declaration)
         self.assertIn('default: pax-utils', declaration)
         self.assertIn('options: [original-0801, original-0804]', source)
         self.assertIn('default: original-0801', source)
@@ -496,11 +496,70 @@ class ArchiveProfileRoutingTests(unittest.TestCase):
                 self.assertEqual({name: json.dumps(profiles[name], sort_keys=True) for name in ('pax-utils', 'curl')},
                                  existing)
 
+    def test_libunistring_bound_profile_uses_exact_original_source_vector(self):
+        profiles, select = self.selector()
+        cfg = profiles['libunistring']
+        selected, selected_cfg = select('libunistring')
+        self.assertEqual(selected, 'libunistring')
+        self.assertIs(selected_cfg, cfg)
+        self.assertEqual(cfg['bindingStatus'], 'BOUND')
+        self.assertEqual(cfg['sourceCommit'], 'deb24fea009211b1a038a1e2128d40b61bda8ec9')
+        self.assertEqual(cfg['prefix'], 'docs/runtime/linux/libunistring-source-ci-20261210')
+        self.assertEqual(cfg['bound'], '/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-bound-ff770f81-r1')
+        self.assertEqual(cfg['outer'], '/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-dispatch-ff770f81-r1')
+        self.assertEqual(cfg['output'], '/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-execution-ff770f81-r1')
+        self.assertEqual(cfg['unit'], 'UNIT7_LIBUNISTRING_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1')
+        self.assertEqual(cfg['outerSHA256'], '7db358c364a9b146a790c6884242a1609d1520d6b198c9f63d80ffc7cac5828e')
+        self.assertEqual(cfg['packSHA256'], '4ef98f6a61bc1949f126c77fa792344928d395aa865f7e8864fe2629d4cc4a9a')
+        self.assertEqual(cfg['packNativeID'], '035d07310e4c11913cecc4768f6de2894598cb2c')
+        self.assertEqual((cfg['packBytes'], cfg['fixedObjects']), (92692, 25))
+        self.assertEqual(cfg['files'], [
+            [cfg['prefix'] + '/dispatch.bound.py', 'dispatch.py', 4455,
+             '7db358c364a9b146a790c6884242a1609d1520d6b198c9f63d80ffc7cac5828e'],
+            [cfg['prefix'] + '/hosted-source-peer.json', 'hosted-source-peer.json', 16968,
+             '9b73974445d2f6fe0ee49ee46161fabcf5f9d314a907d0acc565c6f6ff905a37'],
+            [cfg['prefix'] + '/collector-delta.patch', 'collector-delta.patch', 1510,
+             'c754fb678767966e449445355ef721f856ab8ce1a0c324e4fa311d2ec2066897'],
+            [cfg['prefix'] + '/libunistring-source-objects.pack', 'libunistring-source-objects.pack', 92692,
+             '4ef98f6a61bc1949f126c77fa792344928d395aa865f7e8864fe2629d4cc4a9a'],
+        ])
+        self.assertEqual((cfg['packName'], cfg['fixedReferenceDocuments'], cfg['fixedReferenceBytes']),
+                         ('libunistring-source-objects.pack', 7, 625161))
+        job = job_body(WORKFLOW.read_text(), 'linux-source-archive')
+        selector = job.split('      - name: Checkout exact workflow and fixed binding inputs\n', 1)[0]
+        self.assertLess(selector.index("if cfg['bindingStatus'] != 'BOUND':"),
+                        selector.index("with open(os.environ['GITHUB_OUTPUT']"))
+        self.assertLess(job.index('Select the fixed original archive profile'),
+                        job.index('uses: actions/checkout@v7.0.1'))
+
+    def test_libunistring_incomplete_binding_is_refused_without_changing_existing_profiles(self):
+        fields = ('bindingStatus', 'sourceCommit', 'packNativeID', 'packBytes', 'fixedObjects',
+                  'fixedReferenceDocuments', 'fixedReferenceBytes', 'outerSHA256', 'packSHA256')
+        for key in fields:
+            with self.subTest(key=key):
+                profiles, select = self.selector()
+                existing = {name: json.dumps(profiles[name], sort_keys=True) for name in ('pax-utils', 'curl', 'nghttp2')}
+                profiles['libunistring'][key] = None
+                with self.assertRaisesRegex(RuntimeError, 'UNBOUND|unbound'):
+                    select('libunistring')
+                self.assertEqual({name: json.dumps(profiles[name], sort_keys=True) for name in ('pax-utils', 'curl', 'nghttp2')},
+                                 existing)
+        for index in range(4):
+            with self.subTest(file=index):
+                profiles, select = self.selector()
+                existing = {name: json.dumps(profiles[name], sort_keys=True) for name in ('pax-utils', 'curl', 'nghttp2')}
+                profiles['libunistring']['files'][index][3] = None
+                with self.assertRaisesRegex(RuntimeError, 'unbound'):
+                    select('libunistring')
+                self.assertEqual({name: json.dumps(profiles[name], sort_keys=True) for name in ('pax-utils', 'curl', 'nghttp2')},
+                                 existing)
+
     def test_unknown_profiles_never_fall_back_to_pax(self):
         profiles, select = self.selector()
-        self.assertEqual(set(profiles), {'pax-utils', 'curl', 'nghttp2'})
+        self.assertEqual(set(profiles), {'pax-utils', 'curl', 'nghttp2', 'libunistring'})
         for value in ('Curl', 'unknown', '../curl', 'curl\npax-utils', 'pax-utils; curl',
-                      'Nghttp2', '../nghttp2', 'nghttp2\ncurl', 'nghttp2; curl'):
+                      'Nghttp2', '../nghttp2', 'nghttp2\ncurl', 'nghttp2; curl',
+                      'Libunistring', '../libunistring', 'libunistring\nnghttp2', 'libunistring; curl'):
             with self.subTest(value=value), self.assertRaisesRegex(RuntimeError, 'Unknown fixed archive profile'):
                 select(value)
 

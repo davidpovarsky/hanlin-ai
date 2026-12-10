@@ -1,0 +1,407 @@
+{
+  "G0": "OPEN",
+  "G1": "OPEN",
+  "G6": "OPEN",
+  "authorChangesRequested": false,
+  "authorFreeze": {
+    "bytes": 5023,
+    "sha256": "42f49d2f37a7fbe4f783890ba02ca8f17bca61bc80e469e40dee9bf34fd8e05e"
+  },
+  "authorityAtAssignment": {
+    "accepted": 241,
+    "newRows": 0,
+    "remaining": 25,
+    "total": 266
+  },
+  "blockingFindings": [],
+  "collectorFindings": {
+    "XZASTSegment": {
+      "bytes": 3207,
+      "sha256": "4a3f7daf69540e1ce64412f7efd01bf400181876584bd0183302b7b17519796d"
+    },
+    "XZCompleteLinesPlusLF": {
+      "bytes": 3208,
+      "sha256": "f17165d96c7735b59057f4e40104a5ffa4db128587feb8129fd85d467f918771"
+    },
+    "XZSpanFraming": "The 3207-byte AST source segment excludes its terminal LF; the 3208-byte complete-line identity includes that LF. Both match the original.",
+    "authorJournalAndRegeneratedDeltaExact": true,
+    "imports": 18,
+    "importsExact": true,
+    "independentFullForwardAndInverseExact": true,
+    "literalClasses": 4,
+    "literalSites": 4,
+    "mainOnlyReceiptUnitChanged": true,
+    "nonStringConstants": 236,
+    "nonStringConstantsExact": true,
+    "normalizedASTExact": true,
+    "numericSpellingsExact": true,
+    "numericTokenSpellings": 140,
+    "onlyChangedValues": [
+      "repository",
+      "source prefix",
+      "output directory",
+      "receipt unit"
+    ],
+    "original": {
+      "bytes": 34853,
+      "sha256": "4abb4f515fca377b79b8de3f6ed84fa4601f8fcc2fb7f07b80f5f27cd9b9465c"
+    },
+    "unchangedBehavior": [
+      "Exact seven-document native reference protocol and original Git-blob/content/commit joins.",
+      "Installed libunistring 1.4.2-r0 aarch64 tuple, original recipe origin, one fixed pkgver source substitution and complete one-row checksum universe.",
+      "No retained builddir; fixed filename-derived archive root remains unobserved policy.",
+      "One HTTPS request with HTTP 200 required; no redirect, retry, alternate URL or automatic route fallback.",
+      "Original XZ allowed checks, bounded decompression, finite EOF and trailing-data rejection.",
+      "Original physical and logical tar checks, duplicate/path/link/sparse/framing guards.",
+      "Original notice selection, strict UTF-8 and count/per-file/aggregate limits.",
+      "Original storage accounting, work/request/closeout bounds, failure retention and exit behavior.",
+      "Original expected commit, clean checkout, fixed source path, three committed input bodies and exact plan hash guards."
+    ],
+    "unchangedDefinitions": [
+      {
+        "bytes": 34,
+        "name": "Refusal",
+        "sha256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+      },
+      {
+        "bytes": 85,
+        "name": "require",
+        "sha256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+      },
+      {
+        "bytes": 78,
+        "name": "utc",
+        "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+      },
+      {
+        "bytes": 58,
+        "name": "sha",
+        "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+      },
+      {
+        "bytes": 106,
+        "name": "git_blob",
+        "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+      },
+      {
+        "bytes": 283,
+        "name": "git",
+        "sha256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+      },
+      {
+        "bytes": 479,
+        "name": "read_blob",
+        "sha256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+      },
+      {
+        "bytes": 443,
+        "name": "digest_file",
+        "sha256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+      },
+      {
+        "bytes": 305,
+        "name": "write_json",
+        "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+      },
+      {
+        "bytes": 809,
+        "name": "storage_observation",
+        "sha256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+      },
+      {
+        "bytes": 520,
+        "name": "safe_name",
+        "sha256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+      },
+      {
+        "bytes": 456,
+        "name": "safe_link",
+        "sha256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+      },
+      {
+        "bytes": 1718,
+        "name": "physical_tar_inventory",
+        "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+      },
+      {
+        "bytes": 3207,
+        "name": "expand_fixed_xz",
+        "sha256": "4a3f7daf69540e1ce64412f7efd01bf400181876584bd0183302b7b17519796d"
+      },
+      {
+        "bytes": 5597,
+        "name": "inspect_archive",
+        "sha256": "02ae683d4a18f37f84510ad88f7a1bc6ab68e517e96b081386d35222e3401d40"
+      },
+      {
+        "bytes": 8515,
+        "name": "authenticate_references",
+        "sha256": "b9f471770ed9a60649d1fd5586210c2fbf03d8a4418adf1dd8364f9df8f398cb"
+      },
+      {
+        "bytes": 4496,
+        "name": "collect",
+        "sha256": "11efdcbb55df37bcd1b3e1d0a8acfe8272519c9cf5379c65be7e8b5a0a925865"
+      }
+    ]
+  },
+  "completeCorrespondingSource": false,
+  "decision": "NO_BLOCKING_SOURCE_FINDINGS_FOR_FROZEN_HOSTED_LIBUNISTRING_PROFILE_AND_ENTRY_CONTRACT",
+  "distributionAllowed": false,
+  "historyAndQualifications": [
+    "Original donor currentAuthority239/266/27 remains byte-identical and expressly historical. The separate rootAssignmentContext241/266/25 is an attributed assignment snapshot, not a fresh accepted-set query or new ledger.",
+    "Historical Mac1 repository/template annotations and fixed-source-policy Mac1 wording remain exact and explicitly qualified. The new fixed hosted selectors govern only the new profile.",
+    "Root-supplied parent contextdf9a2a6a334ae3ccbfd4cac6aae3d607a1312109 is not runtime S4 or proof of a still-current publication parent. Root must freshly bind the actual source commit and parent.",
+    "Original Mac1 and local preparations, prior attempts, failures, refusals and NOT_RUN/UNKNOWN histories remain unchanged. The new hosted profile is NOT_RUN; it does not claim the first-ever Libunistring execution or automatic retry.",
+    "Interpreter and codec support, HTTP response and route behavior, output availability, resource admission, genuine native object availability and pack identity remain unestablished for this future run.",
+    "Original single-HTTP200 policy can refuse a future non-200 response. No successful route or archive-size fit is inferred from source compatibility.",
+    "The declared license expression, filename-selected future notice candidates and collector technical qualification cannot supply legal, signature, distribution, product or complete-corresponding-source acceptance.",
+    "Closed XZ controls and source peers remain under their own historical scope. No controls or runtime acceptance were replayed or transferred to this profile."
+  ],
+  "kind": "DIFFERENT_AUTHOR_HOSTED_LIBUNISTRING_SOURCE_PROFILE_AND_ENTRY_REVIEW",
+  "legalClearance": false,
+  "metadataFindings": {
+    "changedTopLevelKeys": {
+      "entry": 33,
+      "hostedContract": 21,
+      "plan": 30
+    },
+    "completeSerializedForwardAndRawByteInverses": true,
+    "environmentFields": 9,
+    "expectedCommitFlagSeparateFromStoreTrueAuthorizationFlag": true,
+    "fixedHostedInterpreterSelectionIsNotCapabilityObservation": true,
+    "genuineCommittedBodyGuardsUnchanged": true,
+    "onlyChangedRuntimePlanKey": "outputDirectory",
+    "onlyEnvironmentValueChange": "fixed TMPDIR",
+    "originalArgvShapeAndPlanHashBindingExact": true,
+    "originalBoundsExact": true,
+    "originalForecastAndDeadlinesExact": true,
+    "packIdentity": null,
+    "referenceFixedSourceAndXZPolicyFilesByteExact": true,
+    "runtimeFiles": [
+      "collect_libunistring_source.py",
+      "plan.json",
+      "reference-bindings.json"
+    ],
+    "runtimePlanKeys": [
+      "expectedSHA512",
+      "outputDirectory",
+      "referenceBindingsSHA256",
+      "url",
+      "xzCodecPolicy"
+    ],
+    "sourceBaseCommit": null,
+    "sourceCommit": null,
+    "sourcePlanEntryAndBindingContractIdentitiesAgree": true,
+    "workflowCommit": null
+  },
+  "newCustodyRows": 0,
+  "outerAndWorkflowBoundary": {
+    "KILLGraceSeconds": 5,
+    "TERMGraceSeconds": 10,
+    "closedHostedMechanismPeer": {
+      "bytes": 18452,
+      "sha256": "2f6b37c84d592276576713d323696004ab152467cc1531a3553a7a42fc12e0fa"
+    },
+    "currentOuter1530ByteLifecycleEqualityClaimed": false,
+    "entrySourceCommitPlaceholderSites": 1,
+    "existingAbsoluteDeltaJoinAndSelfCopyRemainFutureBindingRequirements": true,
+    "externalContract": "Existing workflow contract specifies 655 seconds to TERM and 5 seconds to KILL. No outer, workflow or timeout command ran here.",
+    "externalSeconds": 660,
+    "finalWorkflowResourceAndInterpreterReadinessEstablished": false,
+    "fixedAttempt": 1,
+    "futureOuterStagedOutsideCleanRuntimeCheckout": true,
+    "laterWorkflowCommitDistinctFromRuntimeS4": true,
+    "newOuterSourceCommitOrPeerSites": null,
+    "newOuterSourceCompared": false,
+    "originalLibunistringSourcePeer": {
+      "bytes": 25425,
+      "sha256": "9bd9a66b7f26ee59d390031fe944351cd1c138170d0ff1e7a7965ec71b09b348"
+    },
+    "outerAuthoredInReviewedCohort": false,
+    "outerTemplate": null,
+    "outerWaitSeconds": 600,
+    "physicalClosureContract": "The future original result must record its direct leader and equal process group and direct-leader exit, then two read-only absent samples one second apart. Missing, alive, denied or error evidence does not establish absence; this is not a full-descendant or continuous-absence proof.",
+    "placeholderEntryIsExecutableAuthority": false,
+    "rootMustBindGenuineRuntimeS4AndThisClosedPeerDigest": true,
+    "rootMustSeparatelyPrepareAndReviewOriginalOuterBinding": true,
+    "scope": "The current cohort supplies a prospective entry/binding contract only. The original UNIT7 mechanism is retained by closed lineage; this review does not approve a nonexistent Libunistring outer."
+  },
+  "productAcceptance": false,
+  "proofIdentities": {
+    "authorOriginalsBeforeAfter": {
+      "bytes": 10707,
+      "sha256": "d8ad2d62a78329db6bea9313eb403ed9512d9c9b2b2b539434b3bf2cf7a1509b"
+    },
+    "exactInputIndex": {
+      "bytes": 18999,
+      "sha256": "77529c4093a5459acba552510536f49584dac37bd46fe50408e00e5a9279b3f1"
+    },
+    "independentSourceProof": {
+      "bytes": 18869,
+      "sha256": "619bf7607ab397043db0a496c167e15fc5a6f86de0e03e37697bda9b36bbed22"
+    },
+    "originalIndependentPeerMethodReuse": {
+      "bytes": 1460,
+      "sha256": "9c6b2b2e1bff1de2423fe112b8c5222834ea1aecaec316bff3b485ec10a6ad88"
+    },
+    "reviewHistory": {
+      "bytes": 882,
+      "sha256": "99d85fa6051f88296133f4ce6a315e9ebf56d390b3f0476b4f7d30cfd8d6d467"
+    }
+  },
+  "publicationFindings": {
+    "bytes": 85710,
+    "files": 11,
+    "freezeAndCandidateManifestAgree": true,
+    "genuinePublicationCurrentGitAncestryOrFileModesVerifiedHere": false,
+    "outerPackWorkflowExporterTestsExcluded": true,
+    "repositoryPrefix": "docs/runtime/linux/libunistring-source-ci-20261210",
+    "sourceAndBaseCommitRemainNull": true
+  },
+  "referenceFindings": {
+    "allSevenSavedLengthSHA256AndGitBlobDigestsAgree": true,
+    "bytes": 625161,
+    "copiedJSONOrMocksMayReplaceNativeReferenceProtocol": false,
+    "documents": 7,
+    "futureRequirement": "Root must separately qualify the genuine fixed commits, path trees, six Libunistring recipe/API blobs and common ledger for the unchanged seven commit:path reads.",
+    "genuineNativeObjectAvailability": null,
+    "genuinePackIdentity": null,
+    "ledgerCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "nativeExporterAuthoredHere": false,
+    "nativeReferenceReads": 14,
+    "originalAuthenticatorCalled": false,
+    "otherPackagePackAssumedSufficient": false,
+    "perReadTimeoutSeconds": 10,
+    "recipeCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "sharedLedgerBytes": 613061,
+    "sharedLedgerQualification": "The exact saved metadata body was copied and its one selected Libunistring origin was compared. No native Git, target authenticator or new ledger was run.",
+    "sharedLedgerSHA256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b",
+    "sixPackageBytes": 12100,
+    "sixPackageDocuments": 6
+  },
+  "reviewHistory": {
+    "authorCorrectionRequested": false,
+    "displayOnlyTruncationQualified": true,
+    "metadataAssertionStops": 0,
+    "targetFailures": 0
+  },
+  "reviewedIdentities": {
+    "authorSourceReuseProof": {
+      "bytes": 12870,
+      "sha256": "c50f0eeef08b2f1c17b9552267704cc03c42f5a8b910c3892c0001ba561bfb93"
+    },
+    "bindingContract": {
+      "bytes": 8648,
+      "sha256": "f4ff89feac6e24349cf27e0b2cf6d14b3c9e9e5e32c0ed813681811f18cdf075"
+    },
+    "candidateManifest": {
+      "bytes": 1817,
+      "sha256": "05e42fe1faddb465582c4caf0d7834b95cead9f3ce6c7638788350653a8c7c72"
+    },
+    "collector": {
+      "bytes": 34838,
+      "sha256": "d9a6c66f45e71de34aa2413434768e2dd75637a8af438eca124117527bb06532"
+    },
+    "collectorDelta": {
+      "bytes": 1510,
+      "sha256": "c754fb678767966e449445355ef721f856ab8ce1a0c324e4fa311d2ec2066897"
+    },
+    "entry": {
+      "bytes": 6783,
+      "sha256": "aa32c766c337504329df8184d075668614f1c876e3d2a95382d3e0479b153e94"
+    },
+    "fixedSourcePolicy": {
+      "bytes": 2023,
+      "sha256": "017f833b689189e01d4ead86b62f393217a8e61072f36f998bf98ac491f2443c"
+    },
+    "plan": {
+      "bytes": 11516,
+      "sha256": "d054316f935e3833465dc7ea02f5f3b81d110756e3fb6488a03abd5bb6d63ebf"
+    },
+    "referenceBindings": {
+      "bytes": 2780,
+      "sha256": "ba0b94cb5c7aff1f704b2d0144c0a66bfdd6237f05934e363f88c61a5cbf0a07"
+    },
+    "xzCodecPolicy": {
+      "bytes": 853,
+      "sha256": "08c82d66a48d4303df8451af0f55db4487cbdfa9931c9fb3cc60834eb40c68df"
+    }
+  },
+  "rootOwnsPublicationFinalBindingAdmissionActualAndIntake": true,
+  "schema": 1,
+  "scope": {
+    "HTTPOrHostCalls": 0,
+    "archiveNoticeOrPackPayloadReads": 0,
+    "authorOriginalInputBytes": 823214,
+    "authorOriginalInputFiles": 27,
+    "candidateOrCanonicalMutation": 0,
+    "codecOrTests": 0,
+    "collectorImports": 0,
+    "collectorOrAuthenticatorExecution": 0,
+    "exactRetainedAuthorBytes": 1068183,
+    "exactRetainedAuthorFiles": 48,
+    "inertFrozenSourceAndSavedMetadataOnly": true,
+    "nativeGitOrImport": 0,
+    "resourceOrProcessOrFuturePathProbes": 0
+  },
+  "signatureAcceptance": false,
+  "sourceCustodyAccepted": false,
+  "sourceMappingAndLicensing": {
+    "archiveByteSizeKnown": false,
+    "archiveFilename": "libunistring-1.4.2.tar.xz",
+    "archiveRootObserved": false,
+    "declaredArchiveSHA512": "0215f7f40f426227eca5174140654a3fa43ac1520eeb212c2ba08043470f905687b2703afdda12e9635359a6187643900136b6bb11b422bd7567d17ca71b555f",
+    "declaredBuilddirPresent": false,
+    "declaredLicenseExpression": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+    "declaredLicenseIsClearance": false,
+    "exactRecipe": {
+      "bytes": 926,
+      "sha256": "897e2505f928b37f16ebae9fa0b31d0ef67a8523f3dd5c4dcebc825c13d2fcfa"
+    },
+    "expandedByteSizeKnown": false,
+    "expectedRoot": "libunistring-1.4.2",
+    "expectedRootQualification": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "fixedPrimaryURL": "https://ftp.gnu.org/gnu/libunistring/libunistring-1.4.2.tar.xz",
+    "installedPackages": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+        "name": "libunistring",
+        "version": "1.4.2-r0"
+      }
+    ],
+    "origin": "libunistring",
+    "recipeAportsRevision": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+    "recipeGitBlobID": "007ad0c05a8c9c7f118f7d4b0dd3797adc5ab452",
+    "remaining25IdentityIndex": 13,
+    "scope": "Correspondence over the retained original recipe, lexical rows and original ledger only. No shell evaluation, target authenticator invocation, HTTP route observation, archive inspection or legal completeness decision.",
+    "selectedSourcePkgverOccurrences": 1,
+    "sourceVersion": "1.4.2",
+    "wholeChecksumUniverseRows": 1
+  },
+  "state": "CLOSED_SOURCE_ONLY_PEER",
+  "unchangedLimits": {
+    "KILLSeconds": 5,
+    "RAMForecastBytes": 1073741824,
+    "TERMSeconds": 10,
+    "XZDecoderMemoryBytes": 67108864,
+    "actualArchiveSizeOrNoticeContentsObserved": false,
+    "closeoutReserveSeconds": 30,
+    "compressedBytes": 8388608,
+    "expandedBytes": 67108864,
+    "externalSeconds": 660,
+    "forecastsAreHardQuotasOrAdmission": false,
+    "inventoryBytes": 8388608,
+    "marginDiskBytes": 67108864,
+    "noticeFileBytes": 262144,
+    "noticeFiles": 32,
+    "noticeTotalBytes": 4194304,
+    "outerWaitSeconds": 600,
+    "ownDiskAndMarginBytes": 167772160,
+    "ownedDiskBytes": 100663296,
+    "physicalHeadersAndLogicalMembersEach": 10000,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  }
+}
