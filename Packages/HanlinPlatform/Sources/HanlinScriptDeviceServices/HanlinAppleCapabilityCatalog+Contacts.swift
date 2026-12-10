@@ -52,7 +52,7 @@ extension HanlinAppleCapabilityCatalog {
         return HanlinContactOperation.allCases.map { operation in
             var properties: [String: Any] = [
                 "operation": ["type": "string", "const": operation.rawValue],
-                "identifier": string, "identifiers": ["type": "array", "items": string],
+                "identifier": string, "identifiers": ["type": "array", "minItems": 1, "items": string],
                 "groupIdentifier": string, "containerIdentifier": string,
                 "query": string, "company": string, "phone": string, "email": string,
                 "birthdayMonth": ["type": "integer", "minimum": 1, "maximum": 12],
