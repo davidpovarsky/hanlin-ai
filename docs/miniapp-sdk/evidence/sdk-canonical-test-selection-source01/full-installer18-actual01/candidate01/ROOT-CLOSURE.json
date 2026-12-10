@@ -1,0 +1,732 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_INDEPENDENT_INSTALLER_CANDIDATE_ACCEPTANCE",
+  "observedUTC": "2026-12-10T09:38:52.348655+00:00",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "resourceNotice": "msg-6fb747241d904e699000589649b939d4",
+  "providerJob": "job_3ee89b778640",
+  "rawOutcome": "Ran 18 tests in 14.677s; OK",
+  "classification": "PASS_EXACT_ORIGINAL_FULL_INSTALLER_18",
+  "classificationMeaning": "All18 original module methods passed against fixed f271 candidate under unchanged controls. This qualifies the portable installer cohort, not native or full Hanlin system acceptance.",
+  "methods": 18,
+  "failureAssertionsOrSubtests": 0,
+  "acceptedMethodNames": [
+    "SDKInstallTests.test_actual_source_edit_is_preserved_and_blocks_update",
+    "SDKInstallTests.test_explicit_test_target_selection_materializes_only_original_test_closure",
+    "SDKInstallTests.test_interrupted_install_preserves_external_generated_and_source_edits",
+    "SDKInstallTests.test_interrupted_selected_source_update_is_retryable",
+    "SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout",
+    "SDKInstallTests.test_manual_generated_manifest_edit_is_not_silently_overwritten",
+    "SDKInstallTests.test_mutable_ref_and_destination_escape_are_rejected",
+    "SDKInstallTests.test_nested_source_closure_materializes_pinned_files_and_calls_original_native_target_interface",
+    "SDKInstallTests.test_pinned_generator_cannot_silently_omit_requested_tests",
+    "SDKInstallTests.test_product_update_replaces_only_expected_generated_files",
+    "SDKInstallTests.test_revision_update_reuses_the_canonical_checkout",
+    "SDKInstallTests.test_selected_native_product_requires_published_assets",
+    "SDKInstallTests.test_shared_source_cache_borrows_existing_objects_and_preserves_canonical_origin",
+    "SDKInstallTests.test_source_only_profile_uses_pinned_git_without_native_preparation",
+    "SDKInstallTests.test_sparse_bootstrap_keeps_nativescript_manifest_without_payload",
+    "SDKInstallTests.test_sparse_bootstrap_loads_original_project_graph_dependencies",
+    "SDKInstallTests.test_sparse_bootstrap_never_materializes_unselected_application_payload",
+    "SDKInstallTests.test_test_target_selection_changes_require_reinstall"
+  ],
+  "rawHashes": {
+    "RESULT.json": "e09d12f034373a16514efaecae3c47436ed3254e8bb7727c8b6a0ec34dc64022",
+    "PROVIDER-TERMINAL.json": "b726ed383b183b6927e3f2335bee0b0b4db8f2d4f57e8ccfd9ecbbe880b05850",
+    "CONTROLLER-LAUNCH.json": "b77e68b9243322997d09cf01763bec7279184000616f36026e0147eeb9a66e54",
+    "stderr.log": "d773cf2b9c70ec0b0ec71a188f5d74939de8895226ee35a0b605b602a69fd912",
+    "POSTRUN.json": "6cfffe6ba70e2c6f5ab54e73d53fb62c35e62b87c5b95bb9ed24eac9c63babc3",
+    "STAGE.json": "34e6dc4b9be3fa68438b6316ad5b26b59e899bb27a2b5f5928396ad8b4503f9b",
+    "STAGED-INPUTS.json": "e393410181df7f4324d5154dafd6a8455cd2c2297708dc49fbe0f6c4471bbf94"
+  },
+  "providerTerminal": {
+    "path": "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/candidate01/PROVIDER-TERMINAL.json",
+    "sha256": "b726ed383b183b6927e3f2335bee0b0b4db8f2d4f57e8ccfd9ecbbe880b05850"
+  },
+  "controllerRecord": {
+    "kind": "ACTUAL_INSTALLER_CONTROLLER_LAUNCH",
+    "atUTC": "2026-12-10T09:34:04.918250+00:00",
+    "phase": "candidate01",
+    "pid": 162918,
+    "pgid": 162917,
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/RUN.py",
+      "candidate01"
+    ],
+    "driverSHA256": "ef13bec1bade7c3be54f65bd65616860d7804b4dfcd8efcfa63d65401b4b4490",
+    "resourceNotice": "msg-6fb747241d904e699000589649b939d4"
+  },
+  "sourceNinePhysicalIdentitiesExact": true,
+  "protectedSixteenPhysicalIdentitiesExact": true,
+  "toolsSixAndLinksThreeExact": true,
+  "observations": [
+    {
+      "atUTC": "2026-12-10T09:38:51.971996+00:00",
+      "known": [
+        {
+          "kind": "pid",
+          "id": 162698,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 162699,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 162917,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 162918,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 162923,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 162941,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 162942,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163007,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163069,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163133,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163202,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163227,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163266,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163383,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163444,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163505,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163567,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163620,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163683,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163753,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163782,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163849,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163909,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163998,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163999,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 164065,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 164131,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 164189,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 164245,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pgid",
+          "id": 162698,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pgid",
+          "id": 162917,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pgid",
+          "id": 162923,
+          "state": "ESRCH"
+        }
+      ],
+      "namespaceProcesses": [],
+      "childGroupRows": []
+    },
+    {
+      "atUTC": "2026-12-10T09:38:52.314298+00:00",
+      "known": [
+        {
+          "kind": "pid",
+          "id": 162698,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 162699,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 162917,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 162918,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 162923,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 162941,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 162942,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163007,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163069,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163133,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163202,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163227,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163266,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163383,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163444,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163505,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163567,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163620,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163683,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163753,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163782,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163849,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163909,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163998,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 163999,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 164065,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 164131,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 164189,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pid",
+          "id": 164245,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pgid",
+          "id": 162698,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pgid",
+          "id": 162917,
+          "state": "ESRCH"
+        },
+        {
+          "kind": "pgid",
+          "id": 162923,
+          "state": "ESRCH"
+        }
+      ],
+      "namespaceProcesses": [],
+      "childGroupRows": []
+    }
+  ],
+  "allKnownPIDAndGroupsAbsentTwice": true,
+  "allocationBeforeClosure": {
+    "exists": true,
+    "bytes": 696320,
+    "files": 99
+  },
+  "fixtureRootEmpty": true,
+  "tmpRootEmpty": false,
+  "retainedTmpRows": [
+    {
+      "path": "TemporaryDirectory.JWXQNe",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "TemporaryDirectory.wBYcJP",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "TemporaryDirectory.dzq96M",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "_dev_shm_hanlin-sdk-canonical-test-selection-installer-3be487f3_candidate01_fixture-tmp_hanlin-sdk-install-test-fmxoc6vp_host_Vendor_HanlinSDK_.build.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.1fnQGS",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "_dev_shm_hanlin-sdk-canonical-test-selection-installer-3be487f3_candidate01_fixture-tmp_hanlin-sdk-install-test-ojws2m6j_host_Vendor_HanlinSDK_.build.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.K6NVwF",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "_dev_shm_hanlin-sdk-canonical-test-selection-installer-3be487f3_candidate01_fixture-tmp_hanlin-sdk-install-test-wz7sp51r_host_Vendor_HanlinSDK_.build.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.MWmjKH",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "_dev_shm_hanlin-sdk-canonical-test-selection-installer-3be487f3_candidate01_fixture-tmp_hanlin-sdk-install-test-bf8384td_host_Vendor_HanlinSDK_.build.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.LbtS2m",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "_dev_shm_hanlin-sdk-canonical-test-selection-installer-3be487f3_candidate01_fixture-tmp_hanlin-sdk-install-test-41mjhlx__host_Vendor_HanlinSDK_.build.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.MPPOCk",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "_dev_shm_hanlin-sdk-canonical-test-selection-installer-3be487f3_candidate01_fixture-tmp_hanlin-sdk-install-test-rr_atjoa_host_Vendor_HanlinSDK_.build.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.5f3Wx0",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "TemporaryDirectory.Pbe5Dw",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "_dev_shm_hanlin-sdk-canonical-test-selection-installer-3be487f3_candidate01_fixture-tmp_hanlin-sdk-install-test-9siiozip_host_Vendor_HanlinSDK_.build.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.XRGikT",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "TemporaryDirectory.AQezGF",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "_dev_shm_hanlin-sdk-canonical-test-selection-installer-3be487f3_candidate01_fixture-tmp_hanlin-sdk-install-test-kfahto67_host_Vendor_HanlinSDK_.build.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.jGgUTj",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "_dev_shm_hanlin-sdk-canonical-test-selection-installer-3be487f3_candidate01_fixture-tmp_hanlin-sdk-install-test-vmbvwhl6_host_omit-provenance_Vendor_HanlinSDK_.build.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.E7dFBO",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "_dev_shm_hanlin-sdk-canonical-test-selection-installer-3be487f3_candidate01_fixture-tmp_hanlin-sdk-install-test-vmbvwhl6_host_wrong-kind_Vendor_HanlinSDK_.build.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.KhIcue",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "_dev_shm_hanlin-sdk-canonical-test-selection-installer-3be487f3_candidate01_fixture-tmp_hanlin-sdk-install-test-vmbvwhl6_host_omit_Vendor_HanlinSDK_.build.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.UEy7N9",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "_dev_shm_hanlin-sdk-canonical-test-selection-installer-3be487f3_candidate01_fixture-tmp_hanlin-sdk-install-test-sa3xau7k_host_Vendor_HanlinSDK_.build.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.A3Wn40",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "TemporaryDirectory.I4I3PC",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "TemporaryDirectory.kkrJgH",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "_dev_shm_hanlin-sdk-canonical-test-selection-installer-3be487f3_candidate01_fixture-tmp_hanlin-sdk-install-test-24p4nwu4_host_Vendor_HanlinSDK_.build.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.3TsTfh",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "_dev_shm_hanlin-sdk-canonical-test-selection-installer-3be487f3_candidate01_fixture-tmp_hanlin-sdk-install-test-nyl_47ef_host_Vendor_HanlinSDK_.build.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.XhDrMq",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "_dev_shm_hanlin-sdk-canonical-test-selection-installer-3be487f3_candidate01_fixture-tmp_hanlin-sdk-install-test-is6l_9gs_host_Vendor_HanlinSDK_.build.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "_root_.cache_org.swift.swiftpm_manifests_manifest.db.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "_root_.swiftpm.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.Zl5wQJ",
+      "directory": true,
+      "bytes": 60
+    },
+    {
+      "path": "_dev_shm_hanlin-sdk-canonical-test-selection-installer-3be487f3_candidate01_fixture-tmp_hanlin-sdk-install-test-rc5scybq_host_Vendor_HanlinSDK_.build.lock",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.JWXQNe/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.wBYcJP/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.dzq96M/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.1fnQGS/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.K6NVwF/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.MWmjKH/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.LbtS2m/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.MPPOCk/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.5f3Wx0/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.Pbe5Dw/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.XRGikT/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.AQezGF/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.jGgUTj/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.E7dFBO/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.KhIcue/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.UEy7N9/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.A3Wn40/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.I4I3PC/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.kkrJgH/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.3TsTfh/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.XhDrMq/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    },
+    {
+      "path": "TemporaryDirectory.Zl5wQJ/.keep-directory",
+      "directory": false,
+      "bytes": 0
+    }
+  ],
+  "retainedBaselineNoCleanup": true,
+  "baselineClassification": "EXPECTED_FEATURE_ABSENCE",
+  "baselineRawOutcome": "FAILED (failures=17)",
+  "baselineRootClosureSHA256": "350b1f28ce3779ff1dc1bbc1025ca76629750e5030e6d55925cc8e8de3e86f9b",
+  "nativeAcceptance": false,
+  "get19": "NOT_RUN",
+  "resourceLimitChanged": false,
+  "rootMetadataReconciliationDiagnostic": {
+    "originalFailure": "hreq_9adbcdf35f8a44cc / script_job_319c0c55de2147b39b29fa4231577272, regex escaping caused zero matches before probes or ROOT-CLOSURE write; not a test failure",
+    "correction": "Only regex/string escaping corrected; same strict18 qualified-name equality and all guards. Original unittest not rerun.",
+    "originalSourceAndProviderRetainedAsGitPublicationPayloads": true
+  }
+}

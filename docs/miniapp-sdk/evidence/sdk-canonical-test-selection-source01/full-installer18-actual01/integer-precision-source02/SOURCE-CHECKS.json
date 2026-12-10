@@ -1,0 +1,332 @@
+{
+  "kind": "EXACT_INTEGER_LITERAL_SOURCE_SUCCESSOR_CHECK",
+  "sourceOnly": true,
+  "staged": false,
+  "testsRun": false,
+  "originalManifestGitBlob": "ebcc55c2b8b0835a78fac176d9354ba595d5669f",
+  "changes": [
+    {
+      "jsonPointer": "/toolLinks/0/mtimeNs",
+      "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+      "field": "mtimeNs",
+      "oldDecimal": "1796139261481694000",
+      "newDecimal": "1796139261481693865",
+      "oldMinusOriginal": 135,
+      "originalRecord": "ORIGINAL-TOOL-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/toolLinks/1/mtimeNs",
+      "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "field": "mtimeNs",
+      "oldDecimal": "1796139268341191000",
+      "newDecimal": "1796139268341190951",
+      "oldMinusOriginal": 49,
+      "originalRecord": "ORIGINAL-TOOL-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/toolLinks/2/mtimeNs",
+      "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/clang",
+      "field": "mtimeNs",
+      "oldDecimal": "1796139251472092200",
+      "newDecimal": "1796139251472092179",
+      "oldMinusOriginal": 21,
+      "originalRecord": "ORIGINAL-TOOL-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/protected/0/mtimeNs",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/config",
+      "field": "mtimeNs",
+      "oldDecimal": "1796782796972975600",
+      "newDecimal": "1796782796972975669",
+      "oldMinusOriginal": -69,
+      "originalRecord": "ORIGINAL-PROTECTED-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/protected/1/mtimeNs",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-finite-openui-integration-3be487f3/index",
+      "field": "mtimeNs",
+      "oldDecimal": "1796877756550608400",
+      "newDecimal": "1796877756550608306",
+      "oldMinusOriginal": 94,
+      "originalRecord": "ORIGINAL-PROTECTED-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/protected/2/mtimeNs",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-finite-openui-integration-3be487f3/HEAD",
+      "field": "mtimeNs",
+      "oldDecimal": "1796824514562172700",
+      "newDecimal": "1796824514562172617",
+      "oldMinusOriginal": 83,
+      "originalRecord": "ORIGINAL-PROTECTED-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/protected/3/mtimeNs",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-finite-openui-integration-3be487f3/info/sparse-checkout",
+      "field": "mtimeNs",
+      "oldDecimal": "1796864364115330800",
+      "newDecimal": "1796864364115330722",
+      "oldMinusOriginal": 78,
+      "originalRecord": "ORIGINAL-PROTECTED-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/protected/4/mtimeNs",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-finite-openui-integration-3be487f3/logs/HEAD",
+      "field": "mtimeNs",
+      "oldDecimal": "1796877757039659000",
+      "newDecimal": "1796877757039659003",
+      "oldMinusOriginal": -3,
+      "originalRecord": "ORIGINAL-PROTECTED-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/protected/5/mtimeNs",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/index",
+      "field": "mtimeNs",
+      "oldDecimal": "1796874640085537000",
+      "newDecimal": "1796874640085536930",
+      "oldMinusOriginal": 70,
+      "originalRecord": "ORIGINAL-PROTECTED-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/protected/6/mtimeNs",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/HEAD",
+      "field": "mtimeNs",
+      "oldDecimal": "1796775292886187000",
+      "newDecimal": "1796775292886187070",
+      "oldMinusOriginal": -70,
+      "originalRecord": "ORIGINAL-PROTECTED-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/protected/7/mtimeNs",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/info/sparse-checkout",
+      "field": "mtimeNs",
+      "oldDecimal": "1796775292877115400",
+      "newDecimal": "1796775292877115500",
+      "oldMinusOriginal": -100,
+      "originalRecord": "ORIGINAL-PROTECTED-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/protected/8/mtimeNs",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/logs/HEAD",
+      "field": "mtimeNs",
+      "oldDecimal": "1796803556397632300",
+      "newDecimal": "1796803556397632193",
+      "oldMinusOriginal": 107,
+      "originalRecord": "ORIGINAL-PROTECTED-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/protected/9/mtimeNs",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/index",
+      "field": "mtimeNs",
+      "oldDecimal": "1796861475805922000",
+      "newDecimal": "1796861475805921974",
+      "oldMinusOriginal": 26,
+      "originalRecord": "ORIGINAL-PROTECTED-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/protected/10/mtimeNs",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/HEAD",
+      "field": "mtimeNs",
+      "oldDecimal": "1796858300493763000",
+      "newDecimal": "1796858300493762975",
+      "oldMinusOriginal": 25,
+      "originalRecord": "ORIGINAL-PROTECTED-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/protected/11/mtimeNs",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/info/sparse-checkout",
+      "field": "mtimeNs",
+      "oldDecimal": "1796858300666652700",
+      "newDecimal": "1796858300666652686",
+      "oldMinusOriginal": 14,
+      "originalRecord": "ORIGINAL-PROTECTED-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/protected/12/mtimeNs",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/logs/HEAD",
+      "field": "mtimeNs",
+      "oldDecimal": "1796861475830924500",
+      "newDecimal": "1796861475830924566",
+      "oldMinusOriginal": -66,
+      "originalRecord": "ORIGINAL-PROTECTED-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/protected/13/mtimeNs",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/hanlin/miniapp-response-contract-20261208-3be487f3",
+      "field": "mtimeNs",
+      "oldDecimal": "1796803556396672800",
+      "newDecimal": "1796803556396672779",
+      "oldMinusOriginal": 21,
+      "originalRecord": "ORIGINAL-PROTECTED-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/protected/14/mtimeNs",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/hanlin/shortcuts-sdk-ingress-20261209-3be487f3",
+      "field": "mtimeNs",
+      "oldDecimal": "1796803471177784000",
+      "newDecimal": "1796803471177783945",
+      "oldMinusOriginal": 55,
+      "originalRecord": "ORIGINAL-PROTECTED-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/protected/15/mtimeNs",
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/fix/installer-bootstrap-nativescript-manifest-20261209-3be487f3",
+      "field": "mtimeNs",
+      "oldDecimal": "1796861475830924500",
+      "newDecimal": "1796861475830924566",
+      "oldMinusOriginal": -66,
+      "originalRecord": "ORIGINAL-PROTECTED-QUALIFICATION.stdout"
+    },
+    {
+      "jsonPointer": "/currentCacheObservation/rows/2/rootIdentity/mtimeNs",
+      "path": "/root/.swiftpm",
+      "field": "mtimeNs",
+      "oldDecimal": "1796140310006609000",
+      "newDecimal": "1796140310006608920",
+      "oldMinusOriginal": 80,
+      "originalRecord": "ORIGINAL-TOOL-QUALIFICATION.stdout"
+    }
+  ],
+  "nanosecondLiteralOccurrences": 20,
+  "guardedNanosecondLiteralOccurrences": 19,
+  "historicalCacheObservationLiteralOccurrences": 1,
+  "runtimeSchemaStillIntegers": true,
+  "allOtherVectorTextExactByWholeReverse": true,
+  "threeLinksMatchBothOriginalAndRefusalReadback": true,
+  "sixRuntimeToolSnapshotsMatchOriginalRaw": [
+    {
+      "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+      "allRuntimeSnapshotFieldsEqualOriginal": true,
+      "qualificationOnlyFields": []
+    },
+    {
+      "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-package",
+      "allRuntimeSnapshotFieldsEqualOriginal": true,
+      "qualificationOnlyFields": []
+    },
+    {
+      "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-frontend",
+      "allRuntimeSnapshotFieldsEqualOriginal": true,
+      "qualificationOnlyFields": []
+    },
+    {
+      "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/clang-21",
+      "allRuntimeSnapshotFieldsEqualOriginal": true,
+      "qualificationOnlyFields": []
+    },
+    {
+      "path": "/usr/bin/python3.12",
+      "allRuntimeSnapshotFieldsEqualOriginal": true,
+      "qualificationOnlyFields": [
+        "requestedPath"
+      ]
+    },
+    {
+      "path": "/usr/bin/git",
+      "allRuntimeSnapshotFieldsEqualOriginal": true,
+      "qualificationOnlyFields": [
+        "requestedPath"
+      ]
+    }
+  ],
+  "protectedQualificationCurrentStateNotRebound": true,
+  "freshProtectedPhysicalEqualityNotClaimed": true,
+  "originalFunctionBodies": [
+    {
+      "name": "utc",
+      "bytes": 74,
+      "sha256": "a93dab467ca7cedf214a9f97d40db42ca329a02bc5bddbbee2bab587cdc20106",
+      "gitBlob": "26bbf0089a89e0e54d8cf32ec5df550af2e3f0ac"
+    },
+    {
+      "name": "digest",
+      "bytes": 140,
+      "sha256": "f66c46e7cc7bdd2caccb6a9b1b9c04c62ec5bb9ef75dcbe8a1fbcf4d5ba9d256",
+      "gitBlob": "ef174147f2a306903e5fb0045583e523facf3be0"
+    },
+    {
+      "name": "save",
+      "bytes": 189,
+      "sha256": "81f0bbc27859887c5239ca2e6b517d67a71b7033e6bc4d908cca47b1d4e793ed",
+      "gitBlob": "dcacc3bcd20a95c497889549449a926411e86d83"
+    },
+    {
+      "name": "snap",
+      "bytes": 226,
+      "sha256": "0aff736875f66b5faa468c9fed94cddf1c264a4c4fad1da21bd47bb13834287b",
+      "gitBlob": "0c4997605afe6e8f0c327962ef697e4559ae32b7"
+    },
+    {
+      "name": "allocated",
+      "bytes": 465,
+      "sha256": "96e04abc09f985d807b1d289dd46f3eebe0249f5208c0ac30655d5b38ff6b298",
+      "gitBlob": "cdf02b3e140afb6cd9c424d52598d9c533211f9a"
+    },
+    {
+      "name": "memavail",
+      "bytes": 148,
+      "sha256": "b3fa446f90310fa94f825a008f56de627b5b1158eeaa7af556fdfad04c9ed291",
+      "gitBlob": "4f2570dac34a88cd230106ada1b6f482c414b70c"
+    },
+    {
+      "name": "group_sample",
+      "bytes": 486,
+      "sha256": "227f6e783e47ba60702bf8c19b9eca959adc001fd53fc73ad7276b3d999e926b",
+      "gitBlob": "d6ce4b7b01f6299d8c25f7bdf91cc1b2f9c7f49d"
+    },
+    {
+      "name": "priority",
+      "bytes": 27,
+      "sha256": "a2bd2a5b5377e6cde9130dab24c87f257df6fb5920830835fb7b08da6e06343e",
+      "gitBlob": "99c582b265c84ab00a0e6881950290b63afbd4f5"
+    }
+  ],
+  "allEightOriginalFunctionsExact": true,
+  "original600_10_5SamplerCacheAndAssertionsExact": true,
+  "oldDriver20OperationInverseExact": true,
+  "successorOneHashInverseThenOriginal20Exact": true,
+  "disabledAuthorityPreserved": true,
+  "originalRawQualifications": {
+    "tools": {
+      "atUTC": "2026-12-10T07:58:47.591574+00:00",
+      "bytes": 4133,
+      "sha256": "1f2b9c8388f25093ccfd7303ca03096e6cd5422575272384a20119e58b4cafc5",
+      "gitBlob": "a1a9fe8b83eb173ac994a184fd1b1a8d41812913"
+    },
+    "protected": {
+      "atUTC": "2026-12-10T08:01:05.813037+00:00",
+      "bytes": 12440,
+      "sha256": "f1e80a6fd9948dc2519fe803e4e98782ffbf9b7c0204f7a4cc2c0bd3751e758a",
+      "gitBlob": "bfe101bfcd432ed3ca212b610dbdfadc2d42859b"
+    }
+  },
+  "failedStage": {
+    "source": {
+      "bytes": 295082,
+      "sha256": "bc92e1ea10519e5d622666f931073d5ecdf9575d42737c0d817f8f4bf13bc823",
+      "gitBlob": "2f352482279b2dd3875c8ba0603e5a517ee8332c"
+    },
+    "provider": {
+      "bytes": 1363,
+      "sha256": "29b4df3f342abef540932a388ba2d0e98bed3131810c12780ef9b52ed57adea9",
+      "gitBlob": "487624c275db7f32f800bebbc3bd0f65a5eae608"
+    },
+    "returncode": 1,
+    "beforeNamespaceWrite": true,
+    "testInvocation": false,
+    "retry": false
+  },
+  "namespaceAbsence": {
+    "atUTC": "2026-12-10T08:55:21.346980+00:00",
+    "namespace": {
+      "path": "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3",
+      "lexists": false
+    },
+    "rawReadback": {
+      "bytes": 3014,
+      "sha256": "e3f9f2fd3d46f38c9ff6413499aac3f5290cbc84d4a0e80729181337c96731a8",
+      "gitBlob": "a498597722449bf37f9403bdb8c85882bbc99158"
+    }
+  },
+  "sourcePreparationDiagnostic": "Initial metadata-only check compared refusal wrapper rows directly to original link rows and stopped. Corrected comparison explicitly projects original actual and expected fields; original failed check is retained. No staging or runtime occurred.",
+  "diagnosticQualification": "The prior toolRegularRowsEqualOriginal=false compares differing row schemas: original Python/git qualification has requestedPath; every runtime snapshot field is equal. No tool identity correction."
+}

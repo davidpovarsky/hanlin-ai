@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "kind": "SOURCE_ONLY_ORIGINAL_INSTALLER_BASELINE4_CANDIDATE18_PLAN",
+  "status": "NOT_STAGED_NOT_RUN",
+  "candidate": {
+    "commit": "f271a27f702837f5e2f0f3ea831f8c7431495fd2",
+    "branch": "feature/sdk-canonical-test-selection-20261210-3be487f3",
+    "sourceBodiesUnchanged": true
+  },
+  "originalController": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/RUN.py",
+    "sha256": "cd6f69528ffe8f4efb19818b0671a315d29f3c4a32029111a54de8af2653ac14",
+    "bytes": 8647
+  },
+  "proposedController": {
+    "gitBlob": "8449e5410f62d072305613846b0d0839a6b49512",
+    "sha256": "af3a40a5c0678173df8a8a8157f139f02b1670606e5c89f17b0a3063bcb0da56",
+    "bytes": 15283,
+    "wholeInverseOperations": 20,
+    "allEightOriginalFunctionsExact": true
+  },
+  "inputVector": {
+    "gitBlob": "a1271de928d069d3b0b12cb2f5dfc1910f65ece4",
+    "sha256": "e2cca984f3c875fe2a217c25d7fb13bc4072b2700943b7ca4bae024c1c6b9063",
+    "bytes": 23561,
+    "sourceFiles": 9,
+    "tools": 6,
+    "existingToolLinks": 3,
+    "originalProtectedPaths": 16
+  },
+  "phases": {
+    "baseline01": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_install.SDKInstallTests.test_explicit_test_target_selection_materializes_only_original_test_closure",
+        "test_install.SDKInstallTests.test_test_target_selection_changes_require_reinstall",
+        "test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout",
+        "test_install.SDKInstallTests.test_pinned_generator_cannot_silently_omit_requested_tests"
+      ],
+      "methods": 4,
+      "production": "Original fd3 installer5af797 and generator2fe5; same frozen f271 tests and seven other dependencies.",
+      "classification": "Actual failure must independently be classified by Root as the unsupported optional-test feature. Infrastructure/resource failures remain failures and block candidate."
+    },
+    "candidate01": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_install"
+      ],
+      "methods": 18,
+      "production": "Exact immutable f271 sources.",
+      "prerequisite": "Actual baseline result/provider/Root paired closure and classification bind the true Root authority. No automatic sequencing."
+    }
+  },
+  "priorAcceptance": {
+    "old14Methods": "All14 original methods and all19 original test-class definitions remain byte-exact.",
+    "old14ActualAcceptance": "4c5e34fe18c074f3ab24435fbd27b0049a9fd4465491428062aa2011cd088014",
+    "graph15": "Actually passed separately in job_cd10ba3670c6; not rerun by this plan.",
+    "graphRootClosureSHA256": "d41aa76a58606f38bd5c0372043c3b06e361fe1a5547299ad439f21289d1f573",
+    "graphScopeRelease": "msg-2c8282e409a640caa2cdc1becd3e1e9d"
+  },
+  "fixture": {
+    "entrypoint": "Original Scripts/SDK/tests/test_install.py",
+    "originalGeneratorBytes": 853,
+    "originalGeneratorSHA256": "b28a3c6db2af4a7214c85ab86a1c8edc2a7459993f80fbf792338afb9f62c81e",
+    "additionalFiles": [
+      {
+        "path": "Tests/CanonicalTests/Selected.swift",
+        "bytes": 131,
+        "sha256": "c3368306292ac6217f3566ad02484c792c1d86c3a78c47a10ad199ffcf31f836"
+      },
+      {
+        "path": "Tests/Fixtures/Support/Support.swift",
+        "bytes": 36,
+        "sha256": "10c5860fe8addb9da4340aaaebcedb0fc1df0c2490ef74c0734d8052dc5275ef"
+      },
+      {
+        "path": "Tests/Fixtures/Support/Resources/value.json",
+        "bytes": 13,
+        "sha256": "f7af7ae44bb8fbae8ea089ba5101c1ddd8816fbdcc29abd2235c18669ae0b5a8"
+      },
+      {
+        "path": "Tests/Fixtures/Support/PROVENANCE.txt",
+        "bytes": 49,
+        "sha256": "dc35a7a750fcbbc1376f36fd920749af5d525c8b37374e4d17cd9385738046ae"
+      },
+      {
+        "path": "Tests/UnselectedTests/Other.swift",
+        "bytes": 44,
+        "sha256": "d1e73fa885c77cdcbf8cb6b2b0e16aeabcf63b20d2b0ec844281e6d1378d1748"
+      }
+    ],
+    "additionalBytes": 273,
+    "actualMechanisms": "Existing real local Git repositories, original fixture generator, original Swift dump-package, original canonical installer/check paths, and existing tests' original mocks. No Swift target build, tool substitution, downloaded dependency, new harness or host profile."
+  },
+  "sourceFootprint": {
+    "baselineBytes": 205310,
+    "candidateBytes": 208361,
+    "note": "Source payload only; runtime cap additionally covers all own fixtures, logs, receipts and positive observed known-cache growth."
+  },
+  "toolAndCacheEvidence": {
+    "readAtUTC": "2026-12-10T07:58:47.591574+00:00",
+    "HOME": "/root",
+    "toolsSHAExactToHistorical": true,
+    "knownCaches": [
+      {
+        "path": "/root/.cache/org.swift.swiftpm",
+        "exists": false,
+        "bytes": 0,
+        "files": 0
+      },
+      {
+        "path": "/root/.cache/clang",
+        "exists": false,
+        "bytes": 0,
+        "files": 0
+      },
+      {
+        "path": "/root/.swiftpm",
+        "exists": true,
+        "bytes": 28672,
+        "files": 3
+      }
+    ],
+    "cacheState": "SwiftPM and Clang caches absent; cause UNKNOWN; no repair or warm claim.",
+    "historicalWarmMeasurements": {
+      "groupRSSBytes": 90038272,
+      "peakOwnAndKnownCacheGrowthBytes": 1286144,
+      "oldClangCacheBytes": 17555456,
+      "oldSwiftPMGrowthBytes": 45056
+    },
+    "limitInterpretation": "512MiB sampled group RSS /64MiB known scope are finite trial limits, not a promise that cold Swift fits."
+  },
+  "controls": {
+    "childSeconds": 600,
+    "termSeconds": 10,
+    "killSeconds": 5,
+    "providerSeconds": 650,
+    "sampledGroupRSSCeilingBytes": 536870912,
+    "observedOwnAndPositiveKnownCacheGrowthCeilingBytes": 67108864,
+    "eachLogBytes": 16777216,
+    "ASLimitImposed": false,
+    "groupSampleIntervalSeconds": 0.25,
+    "allocationSampleIntervalSeconds": 2,
+    "preflightMinimumFreeBytesPerFilesystem": 3573547008,
+    "duringMinimumFreeBytesPerFilesystem": 3506438144,
+    "preflightMinimumMemAvailableBytes": 6979321856,
+    "duringMinimumMemAvailableBytes": 1073741824,
+    "phaseAggregateMemoryForecastBytes": 671088640,
+    "phaseAggregateMemoryCompositionMiB": {
+      "observedChildGroup": 512,
+      "controllerForecast": 64,
+      "tmpfsRetained": 64
+    },
+    "originalMntSourceWriteProhibitionBytes": 5368709120,
+    "containment": "Original sampled guards, not kernel aggregate RSS, filesystem quota, or exhaustive cache containment."
+  },
+  "resourceComparison": {
+    "knownFilesystems": [
+      {
+        "path": "/dev/shm",
+        "device": 26,
+        "role": "owned source, fixtures, logs, receipts"
+      },
+      {
+        "path": "/root",
+        "device": 2049,
+        "role": "three unchanged known cache paths; same current device as /mnt"
+      }
+    ],
+    "tmpfsAndRootEachMiB": {
+      "ownGraph": 64,
+      "unattributedGrowthRetained": 2416,
+      "situationMargin": 512,
+      "Source": 16,
+      "P": 16,
+      "Cloud": 64,
+      "HanlinSwipterm": 64,
+      "TemplateR30": 64,
+      "unresolvedOldShare5d7d": 64,
+      "ourRoot": 128,
+      "total": 3408
+    },
+    "memoryMiB": {
+      "unattributedGrowthRetained": 2560,
+      "OS": 2048,
+      "ourRoot": 256,
+      "Source": 128,
+      "P": 128,
+      "Cloud": 128,
+      "HanlinSwipterm": 256,
+      "TemplateR30": 256,
+      "unresolvedOldShare5d7d": 256,
+      "total": 6656,
+      "thisPhaseReplacesStanding128": 640
+    },
+    "duringFreeDerivation": "3408MiB minus own64MiB =3344MiB retained other growth+margin on EACH current filesystem. Both are checked, even where unknown-destination forecasts are conservatively counted twice across filesystems.",
+    "rootArchiveNonOverlap": "Root must affirm its separate archive phase closed in actual authority before staging/execution. No forecast release is inferred.",
+    "existingAllocations": "Already reflected in current free/available measurements; historical cache presence is not assumed. Each phase's fresh known-cache baseline is observed by the original sampler."
+  },
+  "prospectiveAdmissionOnly": {
+    "archivePhase": "Root's separate archive phase must close before any stage/runtime grant. The actual authority binds Root's true completion and original closure digest; placeholders remain false/null.",
+    "currentObservationNotAdmission": {
+      "atUTC": "2026-12-10T07:58:47.591574+00:00",
+      "filesystems": {
+        "/dev/shm": {
+          "device": 26,
+          "total": 8381046784,
+          "used": 3776286720,
+          "free": 4604760064
+        },
+        "/root": {
+          "device": 2049,
+          "total": 258906374144,
+          "used": 255053819904,
+          "free": 3835777024
+        },
+        "/mnt/development/projects": {
+          "device": 2049,
+          "total": 258906374144,
+          "used": 255053819904,
+          "free": 3835777024
+        }
+      },
+      "memAvailableBytes": 7636955136
+    },
+    "minimumBytesEachFilesystem": 3573547008,
+    "duringBytesEachFilesystem": 3506438144,
+    "minimumMemAvailableBytes": 6979321856,
+    "resourceScope": "64MiB observed retained own+positive-known-cache /640MiB aggregate RAM forecast; replaces own source16MiB/128MiB, nonadditive between phases.",
+    "aggregateRAM": "512MiB sampled child group +64MiB controller forecast +64MiB tmpfs. No AS limit is imposed on Swift. This is not a kernel aggregate limit.",
+    "otherGrowth": "Retain all opaque and named forecasts from the reviewed graph ledger. Add128MiB relative to graph's512MiB own aggregate; do not infer any foreign release. Requalify current original inbox and Root authority before launch.",
+    "mntPolicy": "Original5GiB prohibition for /mnt project/source writes remains. This proposes a separately reviewed finite known-cache write on its real root filesystem plus exclusive tmpfs fixtures; no /mnt source checkout/write.",
+    "cacheBoundary": "Three original cache paths only; original positive-growth accounting is conservative about shared writes and makes no exhaustive global cache or owner-wide claim."
+  },
+  "futureStage": {
+    "namespace": "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3",
+    "absentAtUTC": "2026-12-10T08:01:05.813037+00:00",
+    "observedAbsent": true,
+    "files": [
+      "RUN.py",
+      "INPUTS.json",
+      "PHASE/source/<exact9selectedpaths>",
+      "PHASE/STAGED-INPUTS.json",
+      "PHASE/ROOT-AUTHORIZATION.json"
+    ],
+    "directories": [
+      "PHASE/source",
+      "PHASE/fixture-tmp",
+      "PHASE/tmp"
+    ],
+    "constraints": "Root-granted absent-only owned0700 namespace, no links/overwrites, exact file modes and nine hashes. STAGED-INPUTS rows bind actual physicalIdentity via original snap(), physical path, gitMode, bytes/hash and phase/vector SHA; true Root authority binds its exact digest. Source selection bodies remain byte-exact. No hidden Git worktree/index/config mutation.",
+    "baselineBeforeCandidate": true,
+    "process": "Separate original Sentinel invocation with650second provider, fresh process without inherited metadata RLIMIT_AS. Frozen controller observes actual child PID/PGID, original group sampler and600/10/5. Metadata launch prefix can record actual controller PID/PGID without changing the controller.",
+    "outputNames": [
+      "PREFLIGHT.json",
+      "LAUNCH.json",
+      "RESULT.json",
+      "POSTRUN.json",
+      "stdout.log",
+      "stderr.log",
+      "PROVIDER-TERMINAL.json",
+      "ROOT-CLOSURE.json"
+    ]
+  },
+  "closure": "After each authentic terminal, Root independently reads full raw result/log and takes paired known controller/child/group observations plus namespace/9source/6tool/3link/16protected/control custody. No arbitrary-host/escaped-descendant/cache-containment claim. Preserve resource refusal/failure without retry.",
+  "untouched": [
+    "original tests/assertions",
+    "published f271 five-source bodies",
+    "old selected profile e959",
+    "standalone SDK1f1/current44",
+    "old graph failure and all original evidence",
+    "shared Git configs/index/ref/source worktrees"
+  ],
+  "acceptance": {
+    "baseline4": "NOT_RUN",
+    "candidate18": "NOT_RUN",
+    "fullHanlinGeneration": "NOT_RUN",
+    "GetInvocationResult19Native": "NOT_RUN",
+    "Apple": "NOT_RUN"
+  },
+  "authorDiagnostics": {
+    "toolRegistryUnavailable": "One functions pre-call TypeError; no tool dispatched and source data retained.",
+    "staticCallAbort": "One functions cell aborted before dispatch; source state read confirmed18 prior operations and no static provider. Reused exact prepared data; no runtime."
+  }
+}

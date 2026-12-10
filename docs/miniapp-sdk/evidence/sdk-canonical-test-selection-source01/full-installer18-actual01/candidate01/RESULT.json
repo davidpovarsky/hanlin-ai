@@ -1,0 +1,291 @@
+{
+  "startedUTC": "2026-12-10T09:34:08.418531+00:00",
+  "finishedUTC": "2026-12-10T09:34:23.457836+00:00",
+  "pid": 162923,
+  "pgid": 162923,
+  "returncode": 0,
+  "elapsedSeconds": 15.039321433054283,
+  "terminationReason": null,
+  "timedOut": false,
+  "signals": [],
+  "maxObservedAggregateRSSBytes": 90394624,
+  "peakObservedOwnAndKnownCacheGrowthBytes": 2215936,
+  "observedProcesses": [
+    {
+      "pid": 162923,
+      "ppid": 162918,
+      "pgid": 162923,
+      "startTicks": 83473518,
+      "rssBytes": 32366592
+    },
+    {
+      "pid": 162941,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83473546,
+      "rssBytes": 8298496
+    },
+    {
+      "pid": 162942,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83473552,
+      "rssBytes": 57929728
+    },
+    {
+      "pid": 163007,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83473631,
+      "rssBytes": 57921536
+    },
+    {
+      "pid": 163069,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83473701,
+      "rssBytes": 57929728
+    },
+    {
+      "pid": 163133,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83473770,
+      "rssBytes": 58073088
+    },
+    {
+      "pid": 163202,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83473834,
+      "rssBytes": 13041664
+    },
+    {
+      "pid": 163227,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83473877,
+      "rssBytes": 49082368
+    },
+    {
+      "pid": 163266,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83473916,
+      "rssBytes": 58200064
+    },
+    {
+      "pid": 163383,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83474028,
+      "rssBytes": 58400768
+    },
+    {
+      "pid": 163444,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83474099,
+      "rssBytes": 58085376
+    },
+    {
+      "pid": 163505,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83474170,
+      "rssBytes": 58077184
+    },
+    {
+      "pid": 163567,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83474243,
+      "rssBytes": 58265600
+    },
+    {
+      "pid": 163620,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83474307,
+      "rssBytes": 58126336
+    },
+    {
+      "pid": 163683,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83474377,
+      "rssBytes": 57958400
+    },
+    {
+      "pid": 163753,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83474445,
+      "rssBytes": 49119232
+    },
+    {
+      "pid": 163782,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83474483,
+      "rssBytes": 57946112
+    },
+    {
+      "pid": 163849,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83474554,
+      "rssBytes": 57917440
+    },
+    {
+      "pid": 163909,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83474619,
+      "rssBytes": 0
+    },
+    {
+      "pid": 163998,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83474696,
+      "rssBytes": 12247040
+    },
+    {
+      "pid": 163999,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83474707,
+      "rssBytes": 57913344
+    },
+    {
+      "pid": 164065,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83474775,
+      "rssBytes": 57925632
+    },
+    {
+      "pid": 164131,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83474844,
+      "rssBytes": 57794560
+    },
+    {
+      "pid": 164189,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83474912,
+      "rssBytes": 58036224
+    },
+    {
+      "pid": 164245,
+      "ppid": 162923,
+      "pgid": 162923,
+      "startTicks": 83474981,
+      "rssBytes": 49217536
+    }
+  ],
+  "resourceSamples": [
+    {
+      "elapsedSeconds": 0.003554124035872519,
+      "aggregateRSSBytes": 8585216,
+      "ownAndKnownCacheGrowthBytes": 663552,
+      "memAvailableBytes": 7619149824,
+      "filesystemFreeBytes": {
+        "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3": 4585451520,
+        "/root": 5679190016
+      }
+    },
+    {
+      "elapsedSeconds": 2.139657577034086,
+      "aggregateRSSBytes": 86568960,
+      "ownAndKnownCacheGrowthBytes": 1118208,
+      "memAvailableBytes": 7553437696,
+      "filesystemFreeBytes": {
+        "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3": 4585095168,
+        "/root": 5679153152
+      }
+    },
+    {
+      "elapsedSeconds": 4.282849158043973,
+      "aggregateRSSBytes": 89767936,
+      "ownAndKnownCacheGrowthBytes": 1126400,
+      "memAvailableBytes": 7552606208,
+      "filesystemFreeBytes": {
+        "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3": 4585095168,
+        "/root": 5679132672
+      }
+    },
+    {
+      "elapsedSeconds": 6.435831294977106,
+      "aggregateRSSBytes": 32022528,
+      "ownAndKnownCacheGrowthBytes": 2215936,
+      "memAvailableBytes": 7562338304,
+      "filesystemFreeBytes": {
+        "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3": 4584493056,
+        "/root": 5679153152
+      }
+    },
+    {
+      "elapsedSeconds": 8.60077891102992,
+      "aggregateRSSBytes": 41172992,
+      "ownAndKnownCacheGrowthBytes": 1097728,
+      "memAvailableBytes": 7539650560,
+      "filesystemFreeBytes": {
+        "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3": 4585103360,
+        "/root": 5679112192
+      }
+    },
+    {
+      "elapsedSeconds": 10.750148745020851,
+      "aggregateRSSBytes": 90148864,
+      "ownAndKnownCacheGrowthBytes": 1105920,
+      "memAvailableBytes": 7537373184,
+      "filesystemFreeBytes": {
+        "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3": 4585070592,
+        "/root": 5679071232
+      }
+    },
+    {
+      "elapsedSeconds": 12.885846748016775,
+      "aggregateRSSBytes": 90157056,
+      "ownAndKnownCacheGrowthBytes": 1249280,
+      "memAvailableBytes": 7548084224,
+      "filesystemFreeBytes": {
+        "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3": 4585029632,
+        "/root": 5679063040
+      }
+    }
+  ],
+  "stdout": {
+    "path": "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/candidate01/stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 420,
+    "uid": 0,
+    "gid": 0,
+    "nlink": 1,
+    "device": 26,
+    "inode": 43612,
+    "mtimeNs": 1796895248418461059
+  },
+  "stderr": {
+    "path": "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/candidate01/stderr.log",
+    "bytes": 3096,
+    "sha256": "d773cf2b9c70ec0b0ec71a188f5d74939de8895226ee35a0b605b602a69fd912",
+    "mode": 420,
+    "uid": 0,
+    "gid": 0,
+    "nlink": 1,
+    "device": 26,
+    "inode": 43613,
+    "mtimeNs": 1796895263298500314
+  },
+  "installerSelection": "EXIT_ZERO_PENDING_CASE_RECONCILIATION",
+  "phase": "candidate01",
+  "selectedMethods": 18,
+  "nativeAcceptance": false,
+  "testLogicUnchanged": true
+}

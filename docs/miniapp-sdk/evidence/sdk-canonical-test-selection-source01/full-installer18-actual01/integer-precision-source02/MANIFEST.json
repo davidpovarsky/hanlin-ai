@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "kind": "UNREFERENCED_INSTALLER_INTEGER_PRECISION_SOURCE02",
+  "atUTC": "2026-12-10T09:08:18.838957+00:00",
+  "repository": "davidpovarsky/hanlin-ai",
+  "previousManifestGitBlob": "ebcc55c2b8b0835a78fac176d9354ba595d5669f",
+  "candidateCommit": "f271a27f702837f5e2f0f3ea831f8c7431495fd2",
+  "files": [
+    {
+      "path": "INPUTS.json",
+      "bytes": 23561,
+      "sha256": "8c2ea805335f9b2c26b0b1404a4ba391bad6adfea84b4d9a4ddb379be8b2e4d3",
+      "gitBlob": "8576071d641a615a020803c65599c321fb2229e1",
+      "rawReadbackExact": true
+    },
+    {
+      "path": "RUN.py",
+      "bytes": 15283,
+      "sha256": "ef13bec1bade7c3be54f65bd65616860d7804b4dfcd8efcfa63d65401b4b4490",
+      "gitBlob": "9c81527b694e5bbf1451001ea5da649fa4333500",
+      "rawReadbackExact": true
+    },
+    {
+      "path": "ROOT-AUTHORIZATION.DISABLED.json",
+      "bytes": 1502,
+      "sha256": "1bf2043cbd2fdecb216cb4515e7e82c5e9011672dbe0ebcc30b5deb1f8ad0b08",
+      "gitBlob": "e2e39e9320aaf1e221b1531261f90eb117d624e5",
+      "rawReadbackExact": true
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 12623,
+      "sha256": "5e70f2bbe8baa0033ff02fa469963a456c397bcc18f5a7e82f603a24ac818d5d",
+      "gitBlob": "c99c107de93f301f1f0e13a564c2a9dd2048e834",
+      "rawReadbackExact": true
+    },
+    {
+      "path": "DATA-CORRECTION.patch",
+      "bytes": 8726,
+      "sha256": "2498b27a402e0a5e1f203a90b568da123ba34948a24adaa77cfe209b41bb9824",
+      "gitBlob": "ce9239ca5db47d724d77670eec1e89f9cd7c68df",
+      "rawReadbackExact": true
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 13275,
+      "sha256": "20c0f56c4c900c31d58e363b3249cc94826b352069f51a4e073f857d5b9811cf",
+      "gitBlob": "307963f6319923574dc9c053637cab53af9a0765",
+      "rawReadbackExact": true
+    },
+    {
+      "path": "WHOLE-TEXT-INVERSES.json",
+      "bytes": 6843,
+      "sha256": "70e592affb4c384f85a48a4d7bfacf970d990ad619e4e501bce8a56c1988e597",
+      "gitBlob": "3b4562252016b6ec0bb750da29993cd77e2b73f9",
+      "rawReadbackExact": true
+    },
+    {
+      "path": "failure01/STAGE.py",
+      "bytes": 295082,
+      "sha256": "bc92e1ea10519e5d622666f931073d5ecdf9575d42737c0d817f8f4bf13bc823",
+      "gitBlob": "2f352482279b2dd3875c8ba0603e5a517ee8332c",
+      "rawReadbackExact": true
+    },
+    {
+      "path": "failure01/PROVIDER-TERMINAL.original.json",
+      "bytes": 1363,
+      "sha256": "29b4df3f342abef540932a388ba2d0e98bed3131810c12780ef9b52ed57adea9",
+      "gitBlob": "487624c275db7f32f800bebbc3bd0f65a5eae608",
+      "rawReadbackExact": true
+    },
+    {
+      "path": "failure01/READBACK.stdout",
+      "bytes": 3014,
+      "sha256": "e3f9f2fd3d46f38c9ff6413499aac3f5290cbc84d4a0e80729181337c96731a8",
+      "gitBlob": "a498597722449bf37f9403bdb8c85882bbc99158",
+      "rawReadbackExact": true
+    },
+    {
+      "path": "failure01/READBACK.PROVIDER.original.json",
+      "bytes": 3839,
+      "sha256": "226d8c4d7a41e9e05a91e1317c784e26d1e56f4d4e4170d4852391ffb1b3b940",
+      "gitBlob": "fa21343c76e24450bf2b32b2943398b90b8c78f2",
+      "rawReadbackExact": true
+    },
+    {
+      "path": "qualification/TOOLS.stdout",
+      "bytes": 4133,
+      "sha256": "1f2b9c8388f25093ccfd7303ca03096e6cd5422575272384a20119e58b4cafc5",
+      "gitBlob": "a1a9fe8b83eb173ac994a184fd1b1a8d41812913",
+      "rawReadbackExact": true
+    },
+    {
+      "path": "qualification/TOOLS.PROVIDER.original.json",
+      "bytes": 5100,
+      "sha256": "1d2934adf7164a056fda7e37456f0deccf8726032eb37f1e28f9530de7f34fa9",
+      "gitBlob": "4994bed8757f8852d30b920c81b567dd48fb491f",
+      "rawReadbackExact": true
+    },
+    {
+      "path": "qualification/PROTECTED.stdout",
+      "bytes": 12440,
+      "sha256": "f1e80a6fd9948dc2519fe803e4e98782ffbf9b7c0204f7a4cc2c0bd3751e758a",
+      "gitBlob": "bfe101bfcd432ed3ca212b610dbdfadc2d42859b",
+      "rawReadbackExact": true
+    },
+    {
+      "path": "qualification/PROTECTED.PROVIDER.original.json",
+      "bytes": 13874,
+      "sha256": "517f54b18ca57b57e84315708b23e127d0f15859c6c8a0e028d8d32fae6b8fb6",
+      "gitBlob": "e370eaad742505a5ad43cf8c0ba9ea69abb7b70e",
+      "rawReadbackExact": true
+    },
+    {
+      "path": "Diagnostics/SOURCE-PREPARATION-ROW-PROJECTION.original.json",
+      "bytes": 897,
+      "sha256": "e4812a4f92db64fc672db901b658244919c7cee9d5d1953c01e4b120ffd07fa1",
+      "gitBlob": "d9fcbef9f448da5975d9eb2a925e0b0f47934257",
+      "rawReadbackExact": true
+    },
+    {
+      "path": "Diagnostics/ORIGINAL-REPRESENTATION-DIAGNOSIS.stdout",
+      "bytes": 6718,
+      "sha256": "dad5f38d45a559c01967c4178ad881fd80372fac45034d5cd32dcaadb0855301",
+      "gitBlob": "9c8c9aa52a25d0405e77a118379b9c5112473c80",
+      "rawReadbackExact": true
+    },
+    {
+      "path": "HANDOFF.json",
+      "bytes": 8485,
+      "sha256": "0b0cbe94add998d666871942efada012958945b27595598dfe094a368a886401",
+      "gitBlob": "9970e678ff133c451e2bb33d91ef053030326663",
+      "rawReadbackExact": true
+    }
+  ],
+  "payloadCount": 18,
+  "payloadBytes": 436758,
+  "sourceOnly": true,
+  "staged": false,
+  "installerBaseline4": "NOT_RUN",
+  "installerCandidate18": "NOT_RUN",
+  "native": "NOT_RUN",
+  "gcpProjectWrites": false,
+  "refsOrCommitsChanged": false,
+  "rootAuthorityApproved": false,
+  "newExplicitGrantRequired": true
+}

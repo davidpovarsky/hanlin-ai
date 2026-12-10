@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "kind": "INSTALLER_INTEGER_PRECISION_SOURCE02_REMOTE_READBACK",
+  "atUTC": "2026-12-10T09:09:18.382712+00:00",
+  "repository": "davidpovarsky/hanlin-ai",
+  "manifest": {
+    "bytes": 5273,
+    "sha256": "65446e75fd7d01e0960a2c22a4958514416552198f2b961fe695588419db48d5",
+    "gitBlob": "a9c522bcfc181a290142b2e4cc7a7b6cd92e2e24"
+  },
+  "payloadCount": 18,
+  "payloadBytes": 436758,
+  "allPayloadMembershipSizeSHA256GitObjectJoinsExact": true,
+  "all18RemoteRawBodyReadbacksExact": true,
+  "manifestRemoteRawReadbackExact": true,
+  "originalPacketRetained": "ebcc55c2b8b0835a78fac176d9354ba595d5669f",
+  "failedStageAndRawQualificationsPreserved": true,
+  "allEightOriginalRunnerFunctionsExact": true,
+  "completeTextInversesVerified": true,
+  "operationalNsRemainJSONIntegers": true,
+  "operationalJSONNeverParsedThenReserializedThroughJavaScriptNumbers": true,
+  "rootAuthorityApproved": false,
+  "newStageOrTest": false,
+  "baseline4": "NOT_RUN",
+  "candidate18": "NOT_RUN",
+  "native": "NOT_RUN",
+  "gcpProjectOrIndexWrites": false,
+  "refsOrCommitsChanged": false,
+  "awaiting": "Root direct source/raw-record review and a new explicit execution grant."
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-storage-byte-readback-of-prepared-publication-packet",
+  "repository": "davidpovarsky/hanlin-ai",
+  "publicationPrefix": "docs/miniapp-sdk/evidence/sdk-canonical-test-selection-source01/full-installer18-actual01",
+  "state": "UNREFERENCED_BLOBS_ROOT_INTEGRATION_PENDING",
+  "manifest": {
+    "path": "MANIFEST.json",
+    "bytes": 17791,
+    "sha256": "c240b6b3f17442d2e882fb7fd0e9109c8992f5bbe036b8c5e429113189d12173",
+    "gitBlob": "fdedd47b40ab11b34eabf7d847cd772acf35707a"
+  },
+  "counts": {
+    "rawCopiedPayloadPaths": 63,
+    "rawCopiedPayloadBytes": 1354815,
+    "newDocumentationPayloadPaths": 3,
+    "payloadPaths": 66,
+    "payloadBytes": 1412826,
+    "manifestBytes": 17791,
+    "packetPathsIncludingManifestAndThisReadback": 68,
+    "remoteUniqueBlobsVerifiedBeforeThisReadback": 66
+  },
+  "verification": {
+    "all66PayloadBodiesEqualActualGitBlobReadback": true,
+    "manifestBodyEqualActualGitBlobReadback": true,
+    "duplicateEmptyStdoutSharesOneGitBlob": true,
+    "allOriginalSourceAndRawOutcomeBytesRetained": true,
+    "operationalIntegerJSONReencoded": false,
+    "rawFilenameMembershipExact": true,
+    "allPublishedFileModes": "100644",
+    "sourceProductCommit": "f271a27f702837f5e2f0f3ea831f8c7431495fd2",
+    "productFileWrites": 0,
+    "gitRefOrCommitWrites": 0,
+    "gcpProjectFileWrites": 0,
+    "testsRerun": 0,
+    "macOperations": 0
+  },
+  "documentation": [
+    {
+      "path": "README.md",
+      "bytes": 8736,
+      "sha256": "dd2e815439024677f49e3bc8b40cfb38c8e3ad18656012604e98c680297a63cb",
+      "gitBlob": "f0576a565361eca6854790ad6a259d1c31f37de6"
+    },
+    {
+      "path": "INDEX.json",
+      "bytes": 12464,
+      "sha256": "56db052023fcc3d96f6a932e76b4ae2cda75168e32a67a69ef1125ba05da9312",
+      "gitBlob": "b3ecf5427bb098603e1f78edb9808f6ab72c853d"
+    },
+    {
+      "path": "COPY-MAP.json",
+      "bytes": 36811,
+      "sha256": "07fcbb1413d472b3f33cc550a1342a8eef2c55bf1a01800e1cd24683ccd86d93",
+      "gitBlob": "2a1b55d585d1dde74ebe172e7ac700d4e12f4ec9"
+    }
+  ],
+  "actualAcceptedClosures": [
+    {
+      "phase": "baseline01",
+      "gitBlob": "6e5f618622e5fe5bec64347b8992cca17cc48594",
+      "sha256": "350b1f28ce3779ff1dc1bbc1025ca76629750e5030e6d55925cc8e8de3e86f9b",
+      "classification": "EXPECTED_FEATURE_ABSENCE",
+      "actualReturncode": 1,
+      "methods": 4,
+      "failureAssertionsOrSubtests": 17
+    },
+    {
+      "phase": "candidate01",
+      "gitBlob": "1f994f6533b3d0e4e0227fdff2e0371fc8e160a9",
+      "sha256": "d24636a9bab98cf1cb81ca42526ca70611fe000f1e4e52518f0872a95a55f7af",
+      "classification": "PASS_EXACT_ORIGINAL_FULL_INSTALLER_18",
+      "actualReturncode": 0,
+      "methods": 18,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    }
+  ],
+  "preservedLimits": [
+    "Historical source/authority NOT_RUN and disabled states stay unchanged.",
+    "No Apple, system Share, production seven-product generation or GetInvocationResult19 runtime acceptance.",
+    "The candidate namespaceAbsent label applies to the candidate subdirectory; the shared baseline root existed.",
+    "Root regex provider and packet hash diagnostic are connector-normalized envelopes without a wire-byte claim.",
+    "All diagnostics remain failures; no original test invocation was repeated.",
+    "Whole retained namespace and nonempty tmp directories are not cleanup or reclaimed-byte credit."
+  ],
+  "nextAction": "Root may independently review and anchor these exact blobs in the existing canonical-selection branch; this receipt authorizes no execution or ref advance."
+}

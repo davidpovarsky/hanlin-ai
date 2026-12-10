@@ -1,0 +1,213 @@
+{
+  "kind": "INTEGER_LITERAL_AND_DEPENDENT_BINDING_INVERSIONS",
+  "successorOnly": true,
+  "files": [
+    {
+      "path": "INPUTS.json",
+      "old": {
+        "bytes": 23561,
+        "sha256": "e2cca984f3c875fe2a217c25d7fb13bc4072b2700943b7ca4bae024c1c6b9063",
+        "gitBlob": "a1271de928d069d3b0b12cb2f5dfc1910f65ece4"
+      },
+      "successor": {
+        "bytes": 23561,
+        "sha256": "8c2ea805335f9b2c26b0b1404a4ba391bad6adfea84b4d9a4ddb379be8b2e4d3",
+        "gitBlob": "8576071d641a615a020803c65599c321fb2229e1"
+      },
+      "reverseOperations": [
+        {
+          "from": "\"mtimeNs\": 1796139261481693865",
+          "to": "\"mtimeNs\": 1796139261481694000",
+          "count": 1
+        },
+        {
+          "from": "\"mtimeNs\": 1796139268341190951",
+          "to": "\"mtimeNs\": 1796139268341191000",
+          "count": 1
+        },
+        {
+          "from": "\"mtimeNs\": 1796139251472092179",
+          "to": "\"mtimeNs\": 1796139251472092200",
+          "count": 1
+        },
+        {
+          "from": "\"mtimeNs\": 1796782796972975669",
+          "to": "\"mtimeNs\": 1796782796972975600",
+          "count": 1
+        },
+        {
+          "from": "\"mtimeNs\": 1796877756550608306",
+          "to": "\"mtimeNs\": 1796877756550608400",
+          "count": 1
+        },
+        {
+          "from": "\"mtimeNs\": 1796824514562172617",
+          "to": "\"mtimeNs\": 1796824514562172700",
+          "count": 1
+        },
+        {
+          "from": "\"mtimeNs\": 1796864364115330722",
+          "to": "\"mtimeNs\": 1796864364115330800",
+          "count": 1
+        },
+        {
+          "from": "\"mtimeNs\": 1796877757039659003",
+          "to": "\"mtimeNs\": 1796877757039659000",
+          "count": 1
+        },
+        {
+          "from": "\"mtimeNs\": 1796874640085536930",
+          "to": "\"mtimeNs\": 1796874640085537000",
+          "count": 1
+        },
+        {
+          "from": "\"mtimeNs\": 1796775292886187070",
+          "to": "\"mtimeNs\": 1796775292886187000",
+          "count": 1
+        },
+        {
+          "from": "\"mtimeNs\": 1796775292877115500",
+          "to": "\"mtimeNs\": 1796775292877115400",
+          "count": 1
+        },
+        {
+          "from": "\"mtimeNs\": 1796803556397632193",
+          "to": "\"mtimeNs\": 1796803556397632300",
+          "count": 1
+        },
+        {
+          "from": "\"mtimeNs\": 1796861475805921974",
+          "to": "\"mtimeNs\": 1796861475805922000",
+          "count": 1
+        },
+        {
+          "from": "\"mtimeNs\": 1796858300493762975",
+          "to": "\"mtimeNs\": 1796858300493763000",
+          "count": 1
+        },
+        {
+          "from": "\"mtimeNs\": 1796858300666652686",
+          "to": "\"mtimeNs\": 1796858300666652700",
+          "count": 1
+        },
+        {
+          "from": "\"mtimeNs\": 1796861475830924566",
+          "to": "\"mtimeNs\": 1796861475830924500",
+          "count": 2
+        },
+        {
+          "from": "\"mtimeNs\": 1796803556396672779",
+          "to": "\"mtimeNs\": 1796803556396672800",
+          "count": 1
+        },
+        {
+          "from": "\"mtimeNs\": 1796803471177783945",
+          "to": "\"mtimeNs\": 1796803471177784000",
+          "count": 1
+        },
+        {
+          "from": "\"mtimeNs\": 1796140310006608920",
+          "to": "\"mtimeNs\": 1796140310006609000",
+          "count": 1
+        }
+      ],
+      "wholeOriginalExact": true
+    },
+    {
+      "path": "RUN.py",
+      "old": {
+        "bytes": 15283,
+        "sha256": "af3a40a5c0678173df8a8a8157f139f02b1670606e5c89f17b0a3063bcb0da56",
+        "gitBlob": "8449e5410f62d072305613846b0d0839a6b49512"
+      },
+      "successor": {
+        "bytes": 15283,
+        "sha256": "ef13bec1bade7c3be54f65bd65616860d7804b4dfcd8efcfa63d65401b4b4490",
+        "gitBlob": "9c81527b694e5bbf1451001ea5da649fa4333500"
+      },
+      "reverseOperations": [
+        {
+          "from": "8c2ea805335f9b2c26b0b1404a4ba391bad6adfea84b4d9a4ddb379be8b2e4d3",
+          "to": "e2cca984f3c875fe2a217c25d7fb13bc4072b2700943b7ca4bae024c1c6b9063",
+          "count": 1
+        }
+      ],
+      "wholeOriginalExact": true
+    },
+    {
+      "path": "ROOT-AUTHORIZATION.DISABLED.json",
+      "old": {
+        "bytes": 1502,
+        "sha256": "74558362f4187152f1859ad6f2971ba356913e45452763ce01d10f6529d8d3ba",
+        "gitBlob": "67bca0cb922a2f4f5b19846e353d4909cd6f422a"
+      },
+      "successor": {
+        "bytes": 1502,
+        "sha256": "1bf2043cbd2fdecb216cb4515e7e82c5e9011672dbe0ebcc30b5deb1f8ad0b08",
+        "gitBlob": "e2e39e9320aaf1e221b1531261f90eb117d624e5"
+      },
+      "reverseOperations": [
+        {
+          "from": "8c2ea805335f9b2c26b0b1404a4ba391bad6adfea84b4d9a4ddb379be8b2e4d3",
+          "to": "e2cca984f3c875fe2a217c25d7fb13bc4072b2700943b7ca4bae024c1c6b9063",
+          "count": 1
+        },
+        {
+          "from": "ef13bec1bade7c3be54f65bd65616860d7804b4dfcd8efcfa63d65401b4b4490",
+          "to": "af3a40a5c0678173df8a8a8157f139f02b1670606e5c89f17b0a3063bcb0da56",
+          "count": 1
+        }
+      ],
+      "wholeOriginalExact": true
+    },
+    {
+      "path": "PLAN.json",
+      "old": {
+        "bytes": 12623,
+        "sha256": "62c20117c10d5bbe52ba8fb6f16c5dfaab86515dbd6ed10f6d96dc6f0754e5a3",
+        "gitBlob": "18c1ea95e695cc6fd2ab4a01d007181023707f79"
+      },
+      "successor": {
+        "bytes": 12623,
+        "sha256": "5e70f2bbe8baa0033ff02fa469963a456c397bcc18f5a7e82f603a24ac818d5d",
+        "gitBlob": "c99c107de93f301f1f0e13a564c2a9dd2048e834"
+      },
+      "reverseOperations": [
+        {
+          "from": "\"wholeInverseOperations\": 21",
+          "to": "\"wholeInverseOperations\": 20",
+          "count": 1
+        },
+        {
+          "from": "8c2ea805335f9b2c26b0b1404a4ba391bad6adfea84b4d9a4ddb379be8b2e4d3",
+          "to": "e2cca984f3c875fe2a217c25d7fb13bc4072b2700943b7ca4bae024c1c6b9063",
+          "count": 1
+        },
+        {
+          "from": "8576071d641a615a020803c65599c321fb2229e1",
+          "to": "a1271de928d069d3b0b12cb2f5dfc1910f65ece4",
+          "count": 1
+        },
+        {
+          "from": "ef13bec1bade7c3be54f65bd65616860d7804b4dfcd8efcfa63d65401b4b4490",
+          "to": "af3a40a5c0678173df8a8a8157f139f02b1670606e5c89f17b0a3063bcb0da56",
+          "count": 1
+        },
+        {
+          "from": "9c81527b694e5bbf1451001ea5da649fa4333500",
+          "to": "8449e5410f62d072305613846b0d0839a6b49512",
+          "count": 1
+        }
+      ],
+      "wholeOriginalExact": true
+    }
+  ],
+  "originalDriverInverseGitBlob": "c60fcd2c61a7599421c54479b00b406b10237027",
+  "originalDriverOperations": 20,
+  "additionalDriverHashOperation": 1,
+  "originalController": {
+    "bytes": 8647,
+    "sha256": "cd6f69528ffe8f4efb19818b0671a315d29f3c4a32029111a54de8af2653ac14",
+    "gitBlob": "52768bac5310581d220b813c65d1ac342fe4aa24"
+  }
+}
