@@ -1,0 +1,264 @@
+{
+  "copies": [
+    {
+      "destination": "PRODUCT.patch",
+      "origin": {
+        "bytes": 1177,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/local-publication02/STAGED-DIFF.stdout",
+        "sha256": "3d70cac9f57f1d2d636fb33f136fcf70df42a49e3059a23f61edac7eb73d3fb9"
+      }
+    },
+    {
+      "destination": "run/RUN.py",
+      "origin": {
+        "bytes": 8679,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/driver-source01/RUN.py",
+        "sha256": "9ca6bdca173d48b428e832668578030dce1178c5a085d5778279adf9ddfb5286"
+      }
+    },
+    {
+      "destination": "run/REVERSE-OPERATIONS.json",
+      "origin": {
+        "bytes": 4226,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/driver-source01/REVERSE-OPERATIONS.json",
+        "sha256": "8bc6083530d49157e53a0f1cf8a7ee1ec428ed09f20b3426231e7d47be644940"
+      }
+    },
+    {
+      "destination": "run/INPUTS.json",
+      "origin": {
+        "bytes": 17067,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/driver-source01/INPUTS.json",
+        "sha256": "f979179d8892a30ee9224df184a2006cfe503000b7f60770e84cc85e345f3bd4"
+      }
+    },
+    {
+      "destination": "run/SELECTION.json",
+      "origin": {
+        "bytes": 1590,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/driver-source01/SELECTION.json",
+        "sha256": "0d9ceb1bf759fd8fb144c7f71b6052e0b37656361fd2272986fefa11adace1f4"
+      }
+    },
+    {
+      "destination": "run/PLAN.json",
+      "origin": {
+        "bytes": 3137,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/PLAN.json",
+        "sha256": "50906a5827e50f5aa265697baa6ef1e6b35587310517e707da667bc3c9711a18"
+      }
+    },
+    {
+      "destination": "run/PYYAML-QUALIFICATION.json",
+      "origin": {
+        "bytes": 4563,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/PYYAML-QUALIFICATION.json",
+        "sha256": "7790c544887db8903c6df826760a6d772ed49978d6951355a5a93cc5a846b467"
+      }
+    },
+    {
+      "destination": "actual/workflow-syntax.json",
+      "origin": {
+        "bytes": 1186,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/candidate01/workflow-syntax.json",
+        "sha256": "cc4f6238c4da1b3fa5079ff825f2fbae7cadc11f3c1c9cb879dcb907c3eb0df6"
+      }
+    },
+    {
+      "destination": "actual/workflow-syntax.stdout",
+      "origin": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/candidate01/workflow-syntax.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "destination": "actual/workflow-syntax.stderr",
+      "origin": {
+        "bytes": 371,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/candidate01/workflow-syntax.stderr",
+        "sha256": "6dd82a0ceaf1ae7f5eb5731199336a1831b74ee3eafbcb4c2175d0f978cfd2ee"
+      }
+    },
+    {
+      "destination": "actual/workflow-permissions.json",
+      "origin": {
+        "bytes": 1056,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/candidate01/workflow-permissions.json",
+        "sha256": "95b8ab52eb406981e85f3b72ebe523ff4aab1620432b1e56120bffd30724608e"
+      }
+    },
+    {
+      "destination": "actual/workflow-permissions.stdout",
+      "origin": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/candidate01/workflow-permissions.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "destination": "actual/workflow-permissions.stderr",
+      "origin": {
+        "bytes": 252,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/candidate01/workflow-permissions.stderr",
+        "sha256": "7dc28fc773df95ec000bebe9e93ad1fb83e5c45df60acbf4606e26113a40d35b"
+      }
+    },
+    {
+      "destination": "actual/SUMMARY.json",
+      "origin": {
+        "bytes": 1129,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/candidate01/SUMMARY.json",
+        "sha256": "c6e96960fa19f7ed9d976f542a2c8a6de2b4c42169d3cb52ebc2d09c32134b9d"
+      }
+    },
+    {
+      "destination": "actual/PROVIDER-TERMINAL.json",
+      "origin": {
+        "bytes": 840,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/candidate01/PROVIDER-TERMINAL.json",
+        "sha256": "6967beac7a3b63a24363fd21b1cca7ee2a27b45a99752a59ecb53cbe7bfe6284"
+      }
+    },
+    {
+      "destination": "actual/CASE-LEDGER.json",
+      "origin": {
+        "bytes": 1970,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/candidate01/CASE-LEDGER.json",
+        "sha256": "257186e62d07c3d372c0340e5c9ff8ea2dd2eb8d29e92c0260e8e9a9be426373"
+      }
+    },
+    {
+      "destination": "actual/POSTRUN-CUSTODY.json",
+      "origin": {
+        "bytes": 1832,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/candidate01/POSTRUN-CUSTODY.json",
+        "sha256": "80c304c8cde1a312f4e5c61c8baab43844258d5edaa7f865876282e8824e4a71"
+      }
+    },
+    {
+      "destination": "diagnostics/POSTRUN-PARSER-DIAGNOSTIC01.json",
+      "origin": {
+        "bytes": 910,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/candidate01/POSTRUN-PARSER-DIAGNOSTIC01.json",
+        "sha256": "be447f3b2cce1ed358cceee2952e5accd49d7a50b47d7c03b22eac7c41905a20"
+      }
+    },
+    {
+      "destination": "publication/LOCAL-COMMIT.json",
+      "origin": {
+        "bytes": 28634,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/local-publication02/LOCAL-COMMIT.json",
+        "sha256": "74e01a384c255136741f94910e699eb4fcd8881cae71a956bc1d9c594154d0d6"
+      }
+    },
+    {
+      "destination": "publication/PROVIDER-TERMINAL.json",
+      "origin": {
+        "bytes": 1103,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/local-publication02/PROVIDER-TERMINAL.json",
+        "sha256": "0d44aa040d4306cf6d8561c1eb2de65ea0cdfdb62426a2264190b3a0b524acb8"
+      }
+    },
+    {
+      "destination": "publication/KNOWN-COMMIT-CLOSURE.json",
+      "origin": {
+        "bytes": 874,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/local-publication02/KNOWN-COMMIT-CLOSURE.json",
+        "sha256": "3a8935d1c49b6465c7b8275601fcf4f0db59ad851f9a2eb0ba1eedd7ffe2359b"
+      }
+    },
+    {
+      "destination": "publication/READBACK.json",
+      "origin": {
+        "bytes": 4201,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/local-publication02/READBACK.json",
+        "sha256": "0b79424e443de570016bb19491938d9beae2f81cb3e8396a7b48d1dc024c19df"
+      }
+    },
+    {
+      "destination": "publication/DIFF-CHECK.json",
+      "origin": {
+        "bytes": 1139,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/local-publication02/DIFF-CHECK.json",
+        "sha256": "8fa6c9b058760c584e4a4f454483fca9ba923c3a5565a70f808c2563f71dbea6"
+      }
+    },
+    {
+      "destination": "publication/DIFF-CHECK.stdout",
+      "origin": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/local-publication02/DIFF-CHECK.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "destination": "publication/DIFF-CHECK.stderr",
+      "origin": {
+        "bytes": 0,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/local-publication02/DIFF-CHECK.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "destination": "diagnostics/PREWRITE-DIAGNOSTIC.json",
+      "origin": {
+        "bytes": 2414,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/local-publication01/PREWRITE-DIAGNOSTIC.json",
+        "sha256": "cd13aa42e60f620fe13ce6b322d0a45ef2f2aedab0714084bd18935692401e01"
+      }
+    },
+    {
+      "destination": "diagnostics/COMMIT02-DELTA.json",
+      "origin": {
+        "bytes": 900,
+        "mode": 420,
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/COMMIT02-DELTA.json",
+        "sha256": "e8dbbef4f3a93c9b5f9334ecffc9c37d8dd51903eb42f9aa917d9f6770aa25b1"
+      }
+    }
+  ],
+  "derived": [
+    {
+      "inputs": [
+        "run/INPUTS.json",
+        "publication/READBACK.json",
+        "actual/CASE-LEDGER.json",
+        "run/PYYAML-QUALIFICATION.json"
+      ],
+      "path": "SOURCE-INPUT-JOIN.json",
+      "purpose": "Exact source identity join and explicit acceptance limits"
+    },
+    {
+      "path": "README.md",
+      "purpose": "Concise explanation of actual results, preserved diagnostics and integration limits"
+    }
+  ],
+  "schema": "EXACT_COPY_ORIGINS_1"
+}

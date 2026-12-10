@@ -1,0 +1,23 @@
+{
+  "atUTC": "2026-12-09T23:39:57.958597+00:00",
+  "kind": "PRE_EXECUTION_OBSERVER_SOURCE_DEFECT",
+  "rootFinding": "Root full-source review found original CLOSE.py3e5c rebinds r in for r in records; final fields r['timedOut']/r['signals'] would raise KeyError. No test or observer was executed. Preserve original loop/helpers, retain raw command record before the loop, use it for final returncode/timedOut/signals.",
+  "originalSource": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/portable-driver-source01/CLOSE.py",
+    "bytes": 9027,
+    "sha256": "3e5c25b8937e8caccb27b1ddafff12194f33a1e235f39dcb7a54e95a6e3b396d"
+  },
+  "originalManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/portable-driver-source01/MANIFEST.json",
+    "bytes": 3828,
+    "sha256": "9ef08cf618e1e08df9063ee5a1d0eb489e5192845cffc1328db8dcf712d6d879"
+  },
+  "operationalExecutionOccurred": false,
+  "testsOccurred": false,
+  "sourceAndRunnerEffect": "None; source5af797/test53a588/RUN549630/inputs4f5c unchanged",
+  "currentSource": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/portable-driver-source02/CLOSE.py",
+    "bytes": 9079,
+    "sha256": "a9d72c8408b28b1ada3519af9a5c41ab3a3c55ef8b1f2bab5d896936b36ba2cf"
+  }
+}

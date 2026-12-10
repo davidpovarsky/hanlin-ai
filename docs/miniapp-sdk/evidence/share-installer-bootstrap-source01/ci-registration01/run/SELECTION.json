@@ -1,0 +1,44 @@
+{
+  "phase": "candidate01",
+  "inputPhase": "candidate01",
+  "inputVectorSHA256": "f979179d8892a30ee9224df184a2006cfe503000b7f60770e84cc85e345f3bd4",
+  "approvedProposal": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-gap-proposal01/REPORT.json",
+    "sha256": "b7f5ff934ceb1640081d1efd2dc34e38a33ce86404849bf08fa7c2a0b45d4241"
+  },
+  "sourceCandidate": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/SOURCE-CANDIDATE.json",
+    "sha256": "edd4a194f813349560c57e2f7c853d43091b1533eaca26a2ef1b44509d1e64bd"
+  },
+  "rootAuthorization": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/ROOT-AUTHORIZATION.json",
+    "bytes": 822,
+    "sha256": "57bef3a6a9b3d26073e8239a3a469c0f6133e3b07e6b869cad58140ff7236aa5"
+  },
+  "commands": [
+    {
+      "name": "workflow-syntax",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_cache_and_ci_optimization.CICacheAndOptimizationTests.test_scenario_v_workflow_yaml_syntax_and_structure_intact"
+      ]
+    },
+    {
+      "name": "workflow-permissions",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions"
+      ]
+    }
+  ],
+  "onlyTwoExistingMethods": true,
+  "noFull14Replay": true
+}

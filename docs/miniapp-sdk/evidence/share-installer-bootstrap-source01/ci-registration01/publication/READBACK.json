@@ -1,0 +1,116 @@
+{
+  "atUTC": "2026-12-10T00:56:13.351131+00:00",
+  "commit": "47406eef24ddd939c6b2c276c5ab125080c6ca55",
+  "tree": "65bf230882337d0fa28d529806af4dfbb5410ba1",
+  "parents": [
+    "e959c3d227f2e078b1d9618e76f80221d9eac81f"
+  ],
+  "exactOneChangedPath": {
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "mode": "100644",
+    "blob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+    "bytes": 229248,
+    "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+    "physicalMode": 436
+  },
+  "all11ValidatedInputsAtDonor": [
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+      "gitMode": "100644",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "physicalMode": 436
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 14136,
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+      "gitMode": "100644",
+      "gitBlob": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+      "physicalMode": 436
+    },
+    {
+      "path": "PROJECT_AGENT_GUIDANCE.md",
+      "bytes": 21181,
+      "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e",
+      "gitMode": "100644",
+      "gitBlob": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4",
+      "physicalMode": 436
+    },
+    {
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 113337,
+      "sha256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9",
+      "gitMode": "100644",
+      "gitBlob": "d41a465759da26b7b07c0fd4da12caadc43d21d7",
+      "physicalMode": 436
+    },
+    {
+      "path": "Scripts/CI/Tests/test_cache_and_ci_optimization.py",
+      "bytes": 34223,
+      "sha256": "255a25886af9a2344575364ce197aa8c8a8a27ae4abe602e8ac4a938b9ebada5",
+      "gitMode": "100644",
+      "gitBlob": "2e566b7024a85b440635d6b327eded2100049410",
+      "physicalMode": 436
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "bytes": 192084,
+      "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+      "gitMode": "100644",
+      "gitBlob": "8d58d482d5d3763724dbd73a4580513c80d67980",
+      "physicalMode": 436
+    },
+    {
+      "path": "Scripts/CI/generate_performance_report.py",
+      "bytes": 22940,
+      "sha256": "26d4fadecb5afee8e86c8fbaf1c7581639001433f6b48e9d29fab24b16bde598",
+      "gitMode": "100644",
+      "gitBlob": "8d740a17a5f86e4be30eb977c29c1508307513cc",
+      "physicalMode": 436
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "bytes": 87769,
+      "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+      "gitMode": "100644",
+      "gitBlob": "785f552ff69a9c6a30f8a6df68416310a7534d86",
+      "physicalMode": 436
+    },
+    {
+      "path": "Scripts/CI/stage_modular_headers.py",
+      "bytes": 25886,
+      "sha256": "8fd290b0c1970f36394e6bf8e598241c1f2179c253a251d73852ae9ddc870273",
+      "gitMode": "100644",
+      "gitBlob": "0118739a36e5fc0c97486a9cd7fd2440f0ad18cc",
+      "physicalMode": 436
+    },
+    {
+      "path": "Scripts/CI/stage_simulator_fixtures.py",
+      "bytes": 12458,
+      "sha256": "7b34752357bc8ad0f1d3cf5f64de3140967a15159748c9046bc11aac3c6ebb72",
+      "gitMode": "100644",
+      "gitBlob": "6a4f020b96b76e73cdb250278ecf569d52f5815e",
+      "physicalMode": 436
+    },
+    {
+      "path": "Scripts/CI/xcode_cache_inputs.py",
+      "bytes": 10059,
+      "sha256": "defda7c6b7ca28011f71405cea40ba02d30b3ed6e1c1aa483a8556ea04f793f4",
+      "gitMode": "100644",
+      "gitBlob": "ede9452251e82eab7cbd3b98951b4f1dd6472c55",
+      "physicalMode": 436
+    }
+  ],
+  "ownMetadataPostExact": true,
+  "clean": true,
+  "closure": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/local-publication02/KNOWN-COMMIT-CLOSURE.json",
+    "bytes": 874,
+    "sha256": "3a8935d1c49b6465c7b8275601fcf4f0db59ad851f9a2eb0ba1eedd7ffe2359b"
+  },
+  "RootWNotFrozen": true,
+  "testLedgerSHA256": "257186e62d07c3d372c0340e5c9ff8ea2dd2eb8d29e92c0260e8e9a9be426373",
+  "noRerun": true
+}

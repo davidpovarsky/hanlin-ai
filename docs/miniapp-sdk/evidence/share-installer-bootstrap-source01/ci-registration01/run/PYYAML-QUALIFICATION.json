@@ -1,0 +1,31 @@
+{
+  "atUTC": "2026-12-10T00:49:25.109038+00:00",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-c",
+    "import json,hashlib,pathlib,sys\ntry:\n import yaml\nexcept ImportError as exc:\n print(json.dumps({'available':False,'branch':'original fallback job-structure checks','exception':str(exc),'python':sys.executable}))\nelse:\n root=pathlib.Path(yaml.__file__).resolve().parent\n rows=[]\n for p in sorted(root.rglob('*')):\n  if p.is_file() and p.suffix in ('.py','.so'):\n   b=p.read_bytes();rows.append({'path':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})\n print(json.dumps({'available':True,'branch':'original yaml.safe_load','python':sys.executable,'version':getattr(yaml,'__version__',None),'module':str(pathlib.Path(yaml.__file__).resolve()),'libyaml':getattr(yaml,'__with_libyaml__',None),'files':rows}))"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+  "pid": 4065437,
+  "pgid": 4065437,
+  "returncode": 0,
+  "timedOut": false,
+  "signals": [],
+  "elapsedSeconds": 0.3427382350200787,
+  "stdout": "{\"available\": true, \"branch\": \"original yaml.safe_load\", \"python\": \"/usr/bin/python3\", \"version\": \"6.0.1\", \"module\": \"/usr/lib/python3/dist-packages/yaml/__init__.py\", \"libyaml\": true, \"files\": [{\"path\": \"/usr/lib/python3/dist-packages/yaml/__init__.py\", \"bytes\": 12311, \"sha256\": \"6e1974e6a49e3bed59c654918c6aef9769bd9eb5dbd67f7e1906ad4cdd0caea7\"}, {\"path\": \"/usr/lib/python3/dist-packages/yaml/_yaml.cpython-312-x86_64-linux-gnu.so\", \"bytes\": 229216, \"sha256\": \"43b3b0036fab5c1385d5dc2a5bc1a070f276a317a4d5aee42deac884f8ea57eb\"}, {\"path\": \"/usr/lib/python3/dist-packages/yaml/composer.py\", \"bytes\": 4883, \"sha256\": \"fcaa37d16afa783594794a5ab94193dcb720f503c19ce3d59539c8311189f453\"}, {\"path\": \"/usr/lib/python3/dist-packages/yaml/constructor.py\", \"bytes\": 28639, \"sha256\": \"90d8247da78b524c10618fd0e857f54f3d97570fe91b5c5513d024ef3faf88b0\"}, {\"path\": \"/usr/lib/python3/dist-packages/yaml/cyaml.py\", \"bytes\": 3851, \"sha256\": \"e99ac01bd7c062f7557b614aff0d21997a06ed962ca185306a91bc0a20bbd87d\"}, {\"path\": \"/usr/lib/python3/dist-packages/yaml/dumper.py\", \"bytes\": 2837, \"sha256\": \"3cb72d66563064ba7b5e679477046ebf89d8399d940670c8532f3e94a7cb17ea\"}, {\"path\": \"/usr/lib/python3/dist-packages/yaml/emitter.py\", \"bytes\": 43006, \"sha256\": \"8e086d694ede170837d5b1b407b45979aff6f40762f422a65eafd08e04290a44\"}, {\"path\": \"/usr/lib/python3/dist-packages/yaml/error.py\", \"bytes\": 2533, \"sha256\": \"021f73fada072546c4f63f8cf18a7181244ce4280b09cc15cc980b2d1176171a\"}, {\"path\": \"/usr/lib/python3/dist-packages/yaml/events.py\", \"bytes\": 2445, \"sha256\": \"e74fd392c810884e2ea7e94aa3f57e9c1cbeb402319083d0c58e6a0e1282787c\"}, {\"path\": \"/usr/lib/python3/dist-packages/yaml/loader.py\", \"bytes\": 2061, \"sha256\": \"5156becc8aa6905482218abf3e04869b835226db4763645fff3438fdbd5f1cdd\"}, {\"path\": \"/usr/lib/python3/dist-packages/yaml/nodes.py\", \"bytes\": 1440, \"sha256\": \"80f28d8fca4a09d87677882bde021820d9cf39a3b11a12405226211919cf13ce\"}, {\"path\": \"/usr/lib/python3/dist-packages/yaml/parser.py\", \"bytes\": 25495, \"sha256\": \"8a55a9e6fbe0a07146cef3990c8b45a068c3e83e369e1959ad9ca30306b4a09a\"}, {\"path\": \"/usr/lib/python3/dist-packages/yaml/reader.py\", \"bytes\": 6794, \"sha256\": \"d1d9b38ab3a20c6e17a38d519ee412ecaf6b918df18c78956ac7c330d4ea08dc\"}, {\"path\": \"/usr/lib/python3/dist-packages/yaml/representer.py\", \"bytes\": 14190, \"sha256\": \"22e58ff9c016f6c1ca1274b4802a926bcf78935060e1c813c5a0f021c6d143e6\"}, {\"path\": \"/usr/lib/python3/dist-packages/yaml/resolver.py\", \"bytes\": 9004, \"sha256\": \"f4bf9561f9b89961f1503d558385fbae30d12bfed565de9bf76c33abb63620a6\"}, {\"path\": \"/usr/lib/python3/dist-packages/yaml/scanner.py\", \"bytes\": 51279, \"sha256\": \"60433788b652690c17710460da5d91e0c753d3318fd85f5e1e42862a71f25906\"}, {\"path\": \"/usr/lib/python3/dist-packages/yaml/serializer.py\", \"bytes\": 4165, \"sha256\": \"0a1b85826854d35863e31808f0668abfabdf33606e8f06bd8bb7761401e3edc0\"}, {\"path\": \"/usr/lib/python3/dist-packages/yaml/tokens.py\", \"bytes\": 2573, \"sha256\": \"953408cd2570f0c83dc2fe39f7e4e388e41eeb05738aa69196a5f6ffcf6ba79e\"}]}\n",
+  "stderr": "",
+  "pairedClosure": [
+    {
+      "atUTC": "2026-12-10T00:49:24.908746+00:00",
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    },
+    {
+      "atUTC": "2026-12-10T00:49:25.109004+00:00",
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    }
+  ],
+  "notATestInvocation": true
+}

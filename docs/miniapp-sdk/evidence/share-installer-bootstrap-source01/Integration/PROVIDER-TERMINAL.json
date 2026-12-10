@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_5208ab8542a1",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796864360.394373,
+    "started_at": "2026-12-10T00:59:20.434709+00:00",
+    "finished_at": "2026-12-10T00:59:27.934718+00:00",
+    "duration_s": 7.5,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 180,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"ok\": true, \"id\": \"msg-50720b5a586744c9ad7e62427ea47ea8\", \"created_at\": 1796864360, \"target\": \"all\"}\n\n{\"commit\": \"fc3abfe2e70295a753463c5841559af0c791c2e6\", \"tree\": \"65bf230882337d0fa28d529806af4dfbb5410ba1\", \"parents\": [\"e959c3d227f2e078b1d9618e76f80221d9eac81f\", \"47406eef24ddd939c6b2c276c5ab125080c6ca55\"], \"changedPaths\": [\".github/workflows/build-ios26-unsigned-ipa.yml\"], \"rootClean\": true, \"receipt\": {\"path\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-root-integration01/SOURCE-INTEGRATION.json\", \"bytes\": 5910, \"sha256\": \"fbe84142547fb674c58a268717614981f8fbf4c96792c355b457c7f5aacaee11\"}}"
+  }
+}

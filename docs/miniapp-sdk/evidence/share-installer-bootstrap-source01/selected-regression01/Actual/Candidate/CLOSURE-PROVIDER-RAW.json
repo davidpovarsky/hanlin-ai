@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_b989516ed587\",\"type\":\"job_result\",\"source\":\"script_run@host_d9371d7904a92eba\",\"severity\":\"info\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"status\":\"succeeded\",\"exit_code\":0,\"created_at\":1796860630.7986457,\"started_at\":\"2026-12-09T23:57:10.874863+00:00\",\"finished_at\":\"2026-12-09T23:57:11.970139+00:00\",\"duration_s\":1.1,\"error\":null,\"output_truncated\":false,\"timeout_s\":180,\"read\":true,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"providerRawSHA256\\\": \\\"03672349dcbc2bf679a1bf3c70848112265e609809a00fc17e093c4725faa345\\\", \\\"providerTerminalSHA256\\\": \\\"2256d17d1e7f5a8206a8c4184e717048ec69b1062de1ba580317f1d609e0093b\\\", \\\"actualStatus\\\": \\\"succeeded\\\", \\\"actualExit\\\": 0}\\n{\\\"phase\\\": \\\"candidate01\\\", \\\"closureSHA256\\\": \\\"170e6ea6a78be7f57cbb374401ab8db16b25e454b472605ed1f312ec6f6c067f\\\", \\\"pairedKnownClosureAbsent\\\": true, \\\"selectedCommandStatus\\\": \\\"EXIT_ZERO_PENDING_CASE_RECONCILIATION\\\", \\\"selectedCommandReturnCode\\\": 0, \\\"allocatedBytes\\\": 7000064, \\\"testAcceptance\\\": null}\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_b989516ed587",
+      "type": "job_result",
+      "source": "script_run@host_d9371d7904a92eba",
+      "severity": "info",
+      "tool": "script_run",
+      "host": "host_d9371d7904a92eba",
+      "status": "succeeded",
+      "exit_code": 0,
+      "created_at": 1796860630.7986457,
+      "started_at": "2026-12-09T23:57:10.874863+00:00",
+      "finished_at": "2026-12-09T23:57:11.970139+00:00",
+      "duration_s": 1.1,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 180,
+      "read": true,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"providerRawSHA256\": \"03672349dcbc2bf679a1bf3c70848112265e609809a00fc17e093c4725faa345\", \"providerTerminalSHA256\": \"2256d17d1e7f5a8206a8c4184e717048ec69b1062de1ba580317f1d609e0093b\", \"actualStatus\": \"succeeded\", \"actualExit\": 0}\n{\"phase\": \"candidate01\", \"closureSHA256\": \"170e6ea6a78be7f57cbb374401ab8db16b25e454b472605ed1f312ec6f6c067f\", \"pairedKnownClosureAbsent\": true, \"selectedCommandStatus\": \"EXIT_ZERO_PENDING_CASE_RECONCILIATION\", \"selectedCommandReturnCode\": 0, \"allocatedBytes\": 7000064, \"testAcceptance\": null}"
+    }
+  },
+  "isError": false
+}

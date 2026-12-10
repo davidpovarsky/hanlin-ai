@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_install.SDKInstallTests.test_sparse_bootstrap_keeps_nativescript_manifest_without_payload"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-installer-bootstrap-manifest-3be487f3",
+  "startedUTC": "2026-12-09T23:54:57.922976+00:00",
+  "endedUTC": "2026-12-09T23:54:58.288951+00:00",
+  "elapsedSeconds": 0.3659760969458148,
+  "pid": 4039603,
+  "pgid": 4039603,
+  "knownClosure": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "returncode": 0,
+  "timedOut": false,
+  "signals": [],
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "d8d235a486e4bfa99b8c7ab1a161a14fe093c8bdde2cd801144b91c339bb055a",
+  "stdout": "",
+  "stderr": "test_sparse_bootstrap_keeps_nativescript_manifest_without_payload (test_install.SDKInstallTests.test_sparse_bootstrap_keeps_nativescript_manifest_without_payload) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.144s\n\nOK\n"
+}

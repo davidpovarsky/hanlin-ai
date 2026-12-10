@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_cache_and_ci_optimization.CICacheAndOptimizationTests.test_scenario_v_workflow_yaml_syntax_and_structure_intact"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+  "startedUTC": "2026-12-10T00:50:00.564806+00:00",
+  "endedUTC": "2026-12-10T00:50:01.031400+00:00",
+  "elapsedSeconds": 0.4665962419239804,
+  "pid": 4065544,
+  "pgid": 4065544,
+  "knownClosure": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "returncode": 0,
+  "timedOut": false,
+  "signals": [],
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "6dd82a0ceaf1ae7f5eb5731199336a1831b74ee3eafbcb4c2175d0f978cfd2ee",
+  "stdout": "",
+  "stderr": "test_scenario_v_workflow_yaml_syntax_and_structure_intact (test_cache_and_ci_optimization.CICacheAndOptimizationTests.test_scenario_v_workflow_yaml_syntax_and_structure_intact)\nScenario V: Workflow file is fully valid YAML and declares all required jobs and outputs. ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.249s\n\nOK\n"
+}

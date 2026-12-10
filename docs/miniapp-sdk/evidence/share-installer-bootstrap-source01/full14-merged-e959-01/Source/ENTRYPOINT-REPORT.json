@@ -1,0 +1,209 @@
+{
+  "kind": "ORIGINAL_FULL14_INSTALLER_ROUTE_SOURCE_QUALIFICATION",
+  "atUTC": "2026-12-10T00:30:51.108968+00:00",
+  "status": "SOURCE_CLOSURE_QUALIFIED_RUNTIME_ENVELOPE_ROOT_PENDING",
+  "owner": "/root/presentation_sdk",
+  "resourceNotice": "msg-65d05f5e81ae40a2b4538e91c9328c30",
+  "sourceJoin": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/DONOR-AND-MERGE-JOIN.json",
+    "bytes": 26147,
+    "sha256": "3fe6756d7f0bc2fc61d2680b1f79aebca9ce9cf7230f99e12b878d6a92180e55"
+  },
+  "originalContract": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-share-installer-bootstrap-source01/ORIGINAL-CONTRACT.json",
+    "sha256": "7b8a8c10b21de2ce3bd0a11a61c03a954b66300bfebd1a4939757666c54b62d7"
+  },
+  "sourceCommit": "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+  "mergedCommit": "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+  "fullSuiteMethods": 14,
+  "methodNamesInDeclarationOrder": [
+    "test_source_only_profile_uses_pinned_git_without_native_preparation",
+    "test_product_update_replaces_only_expected_generated_files",
+    "test_revision_update_reuses_the_canonical_checkout",
+    "test_actual_source_edit_is_preserved_and_blocks_update",
+    "test_manual_generated_manifest_edit_is_not_silently_overwritten",
+    "test_interrupted_selected_source_update_is_retryable",
+    "test_interrupted_install_preserves_external_generated_and_source_edits",
+    "test_selected_native_product_requires_published_assets",
+    "test_shared_source_cache_borrows_existing_objects_and_preserves_canonical_origin",
+    "test_sparse_bootstrap_loads_original_project_graph_dependencies",
+    "test_sparse_bootstrap_never_materializes_unselected_application_payload",
+    "test_mutable_ref_and_destination_escape_are_rejected",
+    "test_nested_source_closure_materializes_pinned_files_and_calls_original_native_target_interface",
+    "test_sparse_bootstrap_keeps_nativescript_manifest_without_payload"
+  ],
+  "inputCount": 9,
+  "inputBytes": 189189,
+  "inputs": [
+    {
+      "path": "Scripts/SDK/tests/test_install.py",
+      "bytes": 22628,
+      "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Scripts/SDK/tests/test_install.py"
+    },
+    {
+      "path": "Scripts/SDK/install.py",
+      "bytes": 28012,
+      "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Scripts/SDK/install.py"
+    },
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "bytes": 55791,
+      "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Scripts/SDK/native_artifacts.py"
+    },
+    {
+      "path": "Scripts/SDK/tests/test_dynamic_package_boundaries.py",
+      "bytes": 18146,
+      "sha256": "8585bebc68d5f364d34a7a8c1856efda0c7b52633e09f1c7070866125f6826cb",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Scripts/SDK/tests/test_dynamic_package_boundaries.py"
+    },
+    {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "bytes": 30015,
+      "sha256": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Scripts/SDK/generate_manifest.py"
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Scripts/CI/IntegrationValidation/project_graph.py"
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4427,
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Scripts/ProductSplit/extension_inventory.py"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+      "bytes": 1217,
+      "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Packages/HanlinNativeScriptRuntime/Package.swift"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
+      "bytes": 1439,
+      "sha256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift"
+    }
+  ],
+  "entrypoint": {
+    "cwd": "<new owned source staging root>",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_install"
+    ],
+    "PYTHONPATH": "<new owned source staging root>/Scripts/SDK/tests",
+    "PATHPrefix": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin",
+    "HANLIN_SDK_TEST_ROOT": "<new owned fixture root>",
+    "TMPDIR": "<new owned temporary root>",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "HOME": "preserve existing value; no repurposing",
+    "execution": false
+  },
+  "minimalStaging": {
+    "method": "Copy only these nine exact immutable Git blobs into an absent owned directory, preserving the repository-relative paths and their declared Git executable bits. No checkout, generator, synthetic source file or source edit is needed for the module imports. All future stages must rehash every file before invocation.",
+    "filePayloadBytes": 189189,
+    "file4096ByteRounding": 208896,
+    "parentDirectoryCount": 10,
+    "filePlusDirectory4096Projection": 253952,
+    "projectionCaveat": "Input-only 4 KiB filesystem projection, not measured future allocation and not a bound on test-created Git fixtures or Swift caches.",
+    "sourceMaterializationThisTask": false
+  },
+  "importClosure": {
+    "test_install": "loads real sibling install.py; stdlib unittest/tempfile/subprocess/json/importlib/pathlib/shutil/os/mock",
+    "installer": "native_artifact_tools dynamically loads authentic sibling native_artifacts.py for original reset/ownership paths",
+    "nestedTest": "imports original helpers/constants from test_dynamic_package_boundaries.py; that imports generate_manifest, which imports project_graph, which imports extension_inventory",
+    "fixtureFiles": "The two real HanlinNativeScriptRuntime Package.swift files are copied by the original nested dependency test. The other tiny Swift/source/lock/manifest fixtures are written by unchanged test helpers.",
+    "excludedFromThisPath": [
+      "real application PBX",
+      "full root Package.swift",
+      "root Package.resolved",
+      "real seven-product native build",
+      "entire Hanlin SDK source tree"
+    ]
+  },
+  "originalTestSemantics": {
+    "fixtures": "Per-test TemporaryDirectory with original canonical local Git repository and host. Existing embedded GENERATOR is 853 bytes and emits Swift tools 6.2 fixture manifests. Existing fixture mocks and native-interface script remain unchanged.",
+    "git": "Real local init/commit/clone/shared checkout/fetch/checkout/sparse/reset operations, with explicit local repository arguments. No selected canonical remote dependency fetch is part of these tests.",
+    "swift": "Original generate_profile and package_description invoke plain swift package --package-path <fixture> dump-package where the existing test control flow reaches them. Root version qualification does not prove those calls.",
+    "nativeArtifacts": "Real helper is imported; managed_source_outputs returns empty when the fixture has no native-artifacts-installed manifest. The native product tests preserve their original missing-asset/fixture behavior, not physical native acceptance.",
+    "cleanup": "Original unittest addCleanup removes its own per-test fixture on normal completion/failure. An externally interrupted suite may leave evidence; no new cleanup/retry is proposed.",
+    "noNewMocksSkipsOrTestChanges": true
+  },
+  "cacheAndEnvironment": {
+    "fixtureNativeCache": "Original install arguments use self.root/cache; this cache is scoped to the per-test fixture.",
+    "python": "Use -B and PYTHONDONTWRITEBYTECODE for parent and Python subprocesses; keep original module imports.",
+    "git": "Retain original GIT_OPTIONAL_LOCKS=0, GIT_CONFIG_NOSYSTEM=1, GIT_CONFIG_GLOBAL=/dev/null and GIT_NO_REPLACE_OBJECTS=1 fences task-locally; fixture per-command user identity is original.",
+    "swiftPM": "Original dump-package argv has no cache flags and inherits the environment. No authenticated user/module-cache override or complete cache-path policy is established by this source review. TMPDIR and HANLIN_SDK_TEST_ROOT must not be described as containing every SwiftPM/Clang cache.",
+    "unknowns": [
+      "SwiftPM user/manifest/module-cache paths and incremental allocation",
+      "actual linker selection and full transitive shared-library/child-tool closure",
+      "full-suite peak RSS, virtual reservations and duration"
+    ],
+    "HOMEChangeAllowed": false
+  },
+  "ciTrace": {
+    "map": {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+      "match": "Scripts/SDK/** routes to ci_router"
+    },
+    "workflow": {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+      "discoveryDirectories": [
+        "Scripts/CI/SimulatorAcceptance",
+        "Scripts/CI/Tests"
+      ]
+    },
+    "finding": "Bounded fixed174 workflow/CI source trace establishes no installer-specific registration or inherited full-suite timeout/RAM/disk cap. The original whole-module unittest entrypoint remains valid original test logic. No more registration search is required."
+  },
+  "resources": {
+    "selected90093Unchanged": {
+      "ASBytes": 268435456,
+      "childSeconds": 60,
+      "TERMSeconds": 5,
+      "KILLSeconds": 2,
+      "outerSeconds": 180,
+      "outputFileBytes": 8388608,
+      "scopeBytes": 67108864,
+      "applicability": "Historical selected regression only; NOT inherited full14 admission."
+    },
+    "originalInstallerSubprocesses": "run() has no subprocess timeout or per-child AS/RSS/disk gate. A separately declared finite outer job is required.",
+    "sourceFootprint": "Nine payloads are less than 0.2 MiB. Future exact staging has the explicit input-only 4 KiB projection above. Tiny serial fixture repositories avoid cloning the complete Hanlin tree, but SwiftPM compilation/cache usage is not measured.",
+    "memory": "Static ELF PT_LOAD spans and file sizes are not peak RSS or an AS requirement. The frontend alone has 177052304 load-memory bytes before dependent libraries/heap/reservations. Do not carry selected Python 256 MiB AS to Swift.",
+    "rootDecision": "Root may transparently admit a distinct finite full14 disk/RAM/address-space/deadline/process-closure envelope without changing original tests or selected-route receipts. This source report does not invent that grant or measured peak."
+  },
+  "existingSwiftEvidence": {
+    "sourceReport": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/linux-swift-existing-toolchain-readonly01/REPORT.json",
+      "sha256": "6b7c9358fb9891d67c7f2f5e5bc743838616ec32359d5805adb590dae7cc5db9"
+    },
+    "toolIdentities": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/linux-swift-existing-toolchain-readonly01/TOOLCHAIN-IDENTITIES06.json",
+      "sha256": "fe018d75163d821875b074a98944d46e28cb4362e9d78b19dc40d5d1679dcfab"
+    },
+    "loaderReadset": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/linux-swift-existing-toolchain-readonly01/LOADER-SYSROOT-READSET08.json",
+      "sha256": "c722dfe85a19f5ee5c48f50c616e8260feb386bd053e67509b3b628b01498abf"
+    },
+    "actualVersion": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/linux-swift-version-qualification-actual01/RESULT.json",
+      "sha256": "24278d02c8635d946d79dddf789453552fd04511c2dd22bb1dedf68eaf12dbef",
+      "result": "Swift 6.4.3, x86_64-unknown-linux-gnu, natural0; known PID/PGID closed twice",
+      "limit": "Version only, not manifest execution or full-suite RSS/cache qualification."
+    }
+  },
+  "full14Outcome": "NOT_RUN",
+  "noOperationalSourceImported": true,
+  "noTestsGeneratorSwiftMacExecutedByP": true,
+  "noWorktreeIndexRefOrCommonConfigWrites": true
+}

@@ -1,0 +1,111 @@
+{
+  "atUTC": "2026-12-10T00:38:38.615739+00:00",
+  "status": "ACCEPTED_ORIGINAL_FULL14_INSTALLER_TESTS",
+  "sourceCommit": "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+  "donor": "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+  "originalCommand": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_install"
+  ],
+  "actualMethodNames": [
+    "test_actual_source_edit_is_preserved_and_blocks_update",
+    "test_interrupted_install_preserves_external_generated_and_source_edits",
+    "test_interrupted_selected_source_update_is_retryable",
+    "test_manual_generated_manifest_edit_is_not_silently_overwritten",
+    "test_mutable_ref_and_destination_escape_are_rejected",
+    "test_nested_source_closure_materializes_pinned_files_and_calls_original_native_target_interface",
+    "test_product_update_replaces_only_expected_generated_files",
+    "test_revision_update_reuses_the_canonical_checkout",
+    "test_selected_native_product_requires_published_assets",
+    "test_shared_source_cache_borrows_existing_objects_and_preserves_canonical_origin",
+    "test_source_only_profile_uses_pinned_git_without_native_preparation",
+    "test_sparse_bootstrap_keeps_nativescript_manifest_without_payload",
+    "test_sparse_bootstrap_loads_original_project_graph_dependencies",
+    "test_sparse_bootstrap_never_materializes_unselected_application_payload"
+  ],
+  "PASS": 14,
+  "FAIL": 0,
+  "ERROR": 0,
+  "SKIP": 0,
+  "unittestSeconds": 14.51,
+  "childSeconds": 14.96140342100989,
+  "jobID": "job_522f3cb513bd",
+  "providerSeconds": 24.76,
+  "sourceInputs": 9,
+  "sourceBytes": 189189,
+  "knownProcessClosure": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/ROOT-CLOSURE.json",
+    "bytes": 6455,
+    "sha256": "82bc5ea82232a1e2fae0d38d6d7b11525cbab08054d49ef832d7682ee83e52d2"
+  },
+  "rawEvidence": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/STAGED-INPUTS.json",
+      "bytes": 4312,
+      "sha256": "23c3f222c7a119268ad9b34381463b56abb3726ce8f3f3bb838172631a9a0df9"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/ROOT-AUTHORIZATION.json",
+      "bytes": 388,
+      "sha256": "c90551d40ea2339dd370c8fd6087756c263e394db7563ecaadd6ac8a66e05057"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/PREFLIGHT.json",
+      "bytes": 10596,
+      "sha256": "34d30f692d7c4aa71e1558dcb7f36a3e48acba434d6d673e749b2207e20cd5d5"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/LAUNCH.json",
+      "bytes": 322,
+      "sha256": "d96b42d7d7234a4615847b62ec609f8e75df0acede4a99ba9c1b721d7fe4bbbd"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/RESULT.json",
+      "bytes": 5424,
+      "sha256": "68c7b4d38e06ed6b5475dbe05fba664522ee5248154c856a215e2aab4b01259a"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/POSTRUN.json",
+      "bytes": 746,
+      "sha256": "53fc254c63769f68b6a194bbec1ab87a5171ea5bfabbb93c34c5bd51c07e4d9c"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/stderr.log",
+      "bytes": 2448,
+      "sha256": "7fce92be09473de83e3da620e7da080c366eaaad4009aa5650a56e7ec90906e4"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/PROVIDER-TERMINAL.json",
+      "bytes": 7068,
+      "sha256": "f497c72b884bd545ff2c6570e5a595ba672db010aef24ab3c9047345d3202de2"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/ROOT-CLOSURE.json",
+      "bytes": 6455,
+      "sha256": "82bc5ea82232a1e2fae0d38d6d7b11525cbab08054d49ef832d7682ee83e52d2"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/RUN.py",
+      "bytes": 8647,
+      "sha256": "cd6f69528ffe8f4efb19818b0671a315d29f3c4a32029111a54de8af2653ac14"
+    }
+  ],
+  "coverageBoundary": "Original installer fixture suite:13 previous methods and1 newly added method, same original fixture generator/mocks; real Git and real SwiftPM dump-package where original control flow reaches them. No full Hanlin generator/native/Share/Shortcuts acceptance.",
+  "historicalSelectedComparison": "Separate original baseline1FAIL/candidate1PASS remains; selectedmethod overlaps these14, not15unique methods.",
+  "nativeUI11": "NOT_RUN",
+  "SDKNativePhaseA": "NOT_RUN",
+  "fullHanlinGenerator": "NOT_RUN",
+  "sourceOrTestEditsDuringRun": false,
+  "noNewMocksOrSkips": true,
+  "noReplayForProofPublication": true,
+  "resourceMeasurementLimit": "Max observed aggregateRSS and known cache/disk samples are sampled only, not exhaustive lifetime peaks or cache containment."
+}

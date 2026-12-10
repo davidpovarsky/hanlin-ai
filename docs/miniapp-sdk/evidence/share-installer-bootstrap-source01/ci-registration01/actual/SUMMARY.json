@@ -1,0 +1,38 @@
+{
+  "atUTC": "2026-12-10T00:50:01.458037+00:00",
+  "head": "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+  "phase": "candidate01",
+  "originalCommands": 2,
+  "selectedMethods": 2,
+  "full14NotReplayed": true,
+  "reportingBoundary": "Two original workflow source validators only; no workflow dispatch or full14 replay",
+  "records": [
+    {
+      "name": "workflow-syntax",
+      "resultSHA256": "cc4f6238c4da1b3fa5079ff825f2fbae7cadc11f3c1c9cb879dcb907c3eb0df6",
+      "returncode": 0,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    },
+    {
+      "name": "workflow-permissions",
+      "resultSHA256": "95b8ab52eb406981e85f3b72ebe523ff4aab1620432b1e56120bffd30724608e",
+      "returncode": 0,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    }
+  ],
+  "success": true,
+  "all11InputsUnchangedDuringCommand": true,
+  "indexAndProtectedMetadataUnchanged": true,
+  "existingMethodBodiesPreserved": true,
+  "temporaryRootEmpty": true,
+  "allocatedAfterBytes": 6619136,
+  "maxChildRSSKiB": 29416,
+  "driverPeakRSSKiB": 29416,
+  "nativeAcceptance": "NOT_INFERRED"
+}

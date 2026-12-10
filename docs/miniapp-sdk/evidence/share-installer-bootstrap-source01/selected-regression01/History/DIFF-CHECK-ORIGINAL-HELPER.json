@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "git",
+    "-C",
+    "/mnt/development/projects/worktrees/hanlin-installer-bootstrap-manifest-3be487f3",
+    "-c",
+    "core.packedGitWindowSize=8m",
+    "-c",
+    "core.packedGitLimit=16m",
+    "-c",
+    "core.preloadIndex=false",
+    "-c",
+    "index.threads=1",
+    "diff",
+    "--check",
+    "HEAD",
+    "--",
+    "Scripts/SDK/install.py",
+    "Scripts/SDK/tests/test_install.py"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "retainsOriginal128MiBMetadataCap": true,
+  "priorFailureUnchanged": "DIFF-CHECK.json",
+  "correction": "Restore original per-command core.preloadIndex=false and index.threads=1 options; no product edit or cap increase"
+}

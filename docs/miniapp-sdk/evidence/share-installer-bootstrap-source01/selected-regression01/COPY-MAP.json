@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "copies": [
+    {
+      "path": "Source/PRODUCT.patch",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/immutable01/PRODUCT.patch",
+      "bytes": 3430,
+      "sha256": "04cc48b6a23c2ca41a0d456d932d5f525a74360898ffbf180eb9c5706edeb557",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Source/SOURCE-CHECKS.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/immutable01/SOURCE-CHECKS.json",
+      "bytes": 2979,
+      "sha256": "99424f631e96a0a8f5cb93028ec6d5adfba0cf0d603adaaee6010c7c0d00a9d6",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Source/SOURCE-MANIFEST.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/immutable01/MANIFEST.json",
+      "bytes": 5023,
+      "sha256": "109bb65674699b088a82027477df922eba1421b1a5d1fc96ee55c7eb9e9bb4e4",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Actual/Baseline/RESULT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/baseline01/installer-bootstrap.json",
+      "bytes": 1869,
+      "sha256": "696eae037cf6a1d9453a3eb2d96b4d1ce23348affb157347583a6623d8e2f741",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Actual/Baseline/stdout.original",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/baseline01/installer-bootstrap.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Actual/Baseline/stderr.original",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/baseline01/installer-bootstrap.stderr",
+      "bytes": 1064,
+      "sha256": "d4e8ae80e3f48ac0a7e4939ccda78c517008849a64ac0ab7eb006ea5aefc19a8",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Actual/Baseline/FAILED.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/baseline01/FAILED.json",
+      "bytes": 341,
+      "sha256": "c89db983a34f9f1761843f5eeb0f930565d93944165f991ea9ed51e277e68a90",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Actual/Baseline/PROVIDER-RAW.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/provider/baseline01/PROVIDER-RAW.json",
+      "bytes": 1808,
+      "sha256": "748bb9456d6b2d13b6504e9f92e66a3beb074fca304e3de18198fe4d9c1b3b8f",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Actual/Baseline/PROVIDER-TERMINAL.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/provider/baseline01/PROVIDER-TERMINAL.json",
+      "bytes": 822,
+      "sha256": "201142844cb747702eb552e8199c5c04894e98023d4782c9c822559e025a7efa",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Actual/Baseline/CLOSURE-PROVIDER-RAW.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/provider/baseline01/CLOSURE-PROVIDER-RAW.json",
+      "bytes": 2487,
+      "sha256": "701ccf3480560423184bb538677f18ab970548025a368c0a96f631bca8fb0807",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Actual/Candidate/RESULT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/candidate01/installer-bootstrap.json",
+      "bytes": 1062,
+      "sha256": "9da1ebdfac1b5bc79a2d38f3d9867d9d7b5a6c733b38e17699c33521c0cc43da",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Actual/Candidate/stdout.original",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/candidate01/installer-bootstrap.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Actual/Candidate/stderr.original",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/candidate01/installer-bootstrap.stderr",
+      "bytes": 267,
+      "sha256": "d8d235a486e4bfa99b8c7ab1a161a14fe093c8bdde2cd801144b91c339bb055a",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Actual/Candidate/SUMMARY.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/candidate01/SUMMARY.json",
+      "bytes": 751,
+      "sha256": "cb0943dd3cd0d30437318f99afcae1d8396ec12bc9f126b4125837e6f7851c05",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Actual/Candidate/PROVIDER-RAW.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/provider/candidate01/PROVIDER-RAW.json",
+      "bytes": 2105,
+      "sha256": "03672349dcbc2bf679a1bf3c70848112265e609809a00fc17e093c4725faa345",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Actual/Candidate/PROVIDER-TERMINAL.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/provider/candidate01/PROVIDER-TERMINAL.json",
+      "bytes": 825,
+      "sha256": "2256d17d1e7f5a8206a8c4184e717048ec69b1062de1ba580317f1d609e0093b",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Actual/Candidate/CLOSURE-PROVIDER-RAW.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/provider/candidate01/CLOSURE-PROVIDER-RAW.json",
+      "bytes": 2557,
+      "sha256": "423fb55757888fbef72d9009c983506539bbdc5d626f959131fafc73a6e3c07b",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Root/BASELINE-ACCEPTANCE.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/selected-test-authority01/BASELINE-ROOT-ACCEPTANCE.json",
+      "bytes": 1876,
+      "sha256": "e82722ee9f8bd9fcf03a7ed8309997ae68067f6148dfa5cf39627936da616c89",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Root/REGRESSION-ACCEPTANCE.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/selected-test-authority01/ROOT-REGRESSION-ACCEPTANCE.json",
+      "bytes": 3162,
+      "sha256": "2aabe66657e89b4a121a0af6762f974c8179be49dc98be2049bdeec83b74d9c9",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "Root/SOURCE-INTEGRATION.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-installer-bootstrap-root-integration01/SOURCE-INTEGRATION.json",
+      "bytes": 2196,
+      "sha256": "1cfeb806c7adbb200955035ef519dddf97c84f4abdcea2c7c12525e43c7e0703",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "History/DIFF-CHECK.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/immutable01/DIFF-CHECK.json",
+      "bytes": 130,
+      "sha256": "af4689a6a76cecc52006c12169dc7131e7603b50cfd68c548b7c27be6b413415",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "History/DIFF-CHECK-ORIGINAL-HELPER.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/immutable01/DIFF-CHECK-ORIGINAL-HELPER.json",
+      "bytes": 682,
+      "sha256": "75a2fcffaef3f3c6b30f42494cf9000de8bccffede95bf82df054a89c3a1dc2a",
+      "originMode": 420,
+      "copyMode": 420
+    },
+    {
+      "path": "History/OBSERVER-ROOT-FINDING.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/portable-driver-source02/ROOT-FINDING.json",
+      "bytes": 1439,
+      "sha256": "ace87c989cafa007f320fa5f7c01954607cddea6dcb3506fbf4fa1e3a8557276",
+      "originMode": 420,
+      "copyMode": 420
+    }
+  ],
+  "copyCount": 23,
+  "copiedPayloadBytes": 36875,
+  "existingOriginalsUnmodified": true
+}

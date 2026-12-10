@@ -1,0 +1,165 @@
+{
+  "atUTC": "2026-12-10T00:59:26.926809+00:00",
+  "commit": "fc3abfe2e70295a753463c5841559af0c791c2e6",
+  "tree": "65bf230882337d0fa28d529806af4dfbb5410ba1",
+  "parents": [
+    "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+    "47406eef24ddd939c6b2c276c5ab125080c6ca55"
+  ],
+  "changedPaths": [
+    ".github/workflows/build-ios26-unsigned-ipa.yml"
+  ],
+  "paths": {
+    ".github/workflows/build-ios26-unsigned-ipa.yml": [
+      229248,
+      "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+      "100644",
+      "0db884a7fcf4e5da8687bc52e48947276dc30b8d"
+    ]
+  },
+  "rootClean": true,
+  "commonConfigUnchanged": true,
+  "WCIAndDonorMetadataUnchanged": true,
+  "workflowValidators": "TWO_ACTUAL_PASS_CARRIED_BY_EXACT_11_SOURCE_INPUTS",
+  "full14": "ACTUAL_14_PASS_AT_E959_EXACT_9_INPUTS_CARRIED",
+  "testSourceJoin": [
+    {
+      "suite": "two-workflow-validators",
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+    },
+    {
+      "suite": "two-workflow-validators",
+      "path": "AGENTS.md",
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013"
+    },
+    {
+      "suite": "two-workflow-validators",
+      "path": "PROJECT_AGENT_GUIDANCE.md",
+      "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e"
+    },
+    {
+      "suite": "two-workflow-validators",
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "sha256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9"
+    },
+    {
+      "suite": "two-workflow-validators",
+      "path": "Scripts/CI/Tests/test_cache_and_ci_optimization.py",
+      "sha256": "255a25886af9a2344575364ce197aa8c8a8a27ae4abe602e8ac4a938b9ebada5"
+    },
+    {
+      "suite": "two-workflow-validators",
+      "path": "Scripts/CI/affected-validation-map.json",
+      "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba"
+    },
+    {
+      "suite": "two-workflow-validators",
+      "path": "Scripts/CI/generate_performance_report.py",
+      "sha256": "26d4fadecb5afee8e86c8fbaf1c7581639001433f6b48e9d29fab24b16bde598"
+    },
+    {
+      "suite": "two-workflow-validators",
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48"
+    },
+    {
+      "suite": "two-workflow-validators",
+      "path": "Scripts/CI/stage_modular_headers.py",
+      "sha256": "8fd290b0c1970f36394e6bf8e598241c1f2179c253a251d73852ae9ddc870273"
+    },
+    {
+      "suite": "two-workflow-validators",
+      "path": "Scripts/CI/stage_simulator_fixtures.py",
+      "sha256": "7b34752357bc8ad0f1d3cf5f64de3140967a15159748c9046bc11aac3c6ebb72"
+    },
+    {
+      "suite": "two-workflow-validators",
+      "path": "Scripts/CI/xcode_cache_inputs.py",
+      "sha256": "defda7c6b7ca28011f71405cea40ba02d30b3ed6e1c1aa483a8556ea04f793f4"
+    },
+    {
+      "suite": "original-full14",
+      "path": "Scripts/SDK/tests/test_install.py",
+      "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1"
+    },
+    {
+      "suite": "original-full14",
+      "path": "Scripts/SDK/install.py",
+      "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301"
+    },
+    {
+      "suite": "original-full14",
+      "path": "Scripts/SDK/native_artifacts.py",
+      "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570"
+    },
+    {
+      "suite": "original-full14",
+      "path": "Scripts/SDK/tests/test_dynamic_package_boundaries.py",
+      "sha256": "8585bebc68d5f364d34a7a8c1856efda0c7b52633e09f1c7070866125f6826cb"
+    },
+    {
+      "suite": "original-full14",
+      "path": "Scripts/SDK/generate_manifest.py",
+      "sha256": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303"
+    },
+    {
+      "suite": "original-full14",
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586"
+    },
+    {
+      "suite": "original-full14",
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0"
+    },
+    {
+      "suite": "original-full14",
+      "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+      "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7"
+    },
+    {
+      "suite": "original-full14",
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
+      "sha256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936"
+    }
+  ],
+  "generator": "NOT_RUN",
+  "native": "NOT_RUN",
+  "testsReplayed": 0,
+  "pushed": false,
+  "merge": {
+    "startedUTC": "2026-12-10T00:59:24.122978+00:00",
+    "finishedUTC": "2026-12-10T00:59:26.044945+00:00",
+    "pid": 4071411,
+    "pgid": 4071411,
+    "returncode": 0,
+    "elapsedSeconds": 1.921970768016763,
+    "timedOut": false,
+    "signals": [],
+    "stdout": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-root-integration01/MERGE.stdout",
+      "bytes": 133,
+      "sha256": "8281e536472d4c36cecd687a58b7bf63da6399306a78da0fab4c61dcdd0aae51",
+      "mode": 420,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 1955063,
+      "mtimeNS": 1796864366002526348
+    },
+    "stderr": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-root-integration01/MERGE.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 1955064,
+      "mtimeNS": 1796864364122920403
+    }
+  }
+}

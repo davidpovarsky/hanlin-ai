@@ -1,0 +1,31 @@
+{
+  "atUTC": "2026-12-10T00:56:13.350584+00:00",
+  "sourceReceiptSHA256": "74e01a384c255136741f94910e699eb4fcd8881cae71a956bc1d9c594154d0d6",
+  "provider": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/local-publication02/PROVIDER-TERMINAL.json",
+    "bytes": 1103,
+    "sha256": "0d44aa040d4306cf6d8561c1eb2de65ea0cdfdb62426a2264190b3a0b524acb8"
+  },
+  "naturalCommit": true,
+  "observations": [
+    {
+      "atUTC": "2026-12-10T00:56:12.327679+00:00",
+      "pid": 4069797,
+      "pgid": 4069797,
+      "states": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    },
+    {
+      "atUTC": "2026-12-10T00:56:12.527912+00:00",
+      "pid": 4069797,
+      "pgid": 4069797,
+      "states": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    }
+  ],
+  "knownScopeOnly": true
+}
