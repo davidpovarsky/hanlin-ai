@@ -104,7 +104,14 @@ public enum HanlinAppleJSONValueTransport {
                     if case .key(let leftKey) = left, case .key(let rightKey) = right {
                         return leftKey.utf8.elementsEqual(rightKey.utf8)
                     }
-                    return left == right
+                    // Both steps target every non-null array element;
+                    // optionality changes null handling, not path overlap.
+                    switch (left, right) {
+                    case (.elements, .optionalElements), (.optionalElements, .elements):
+                        return true
+                    default:
+                        return left == right
+                    }
                 }) else {
                     throw Error.emptyOrOverlappingPath
                 }
