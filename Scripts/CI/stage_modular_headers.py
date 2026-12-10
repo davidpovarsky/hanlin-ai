@@ -339,6 +339,9 @@ def stage_modular_headers(
         }
 
     print(f"[stage_modular_headers] Performing staging (force={force}, inputs_hash={expected_inputs_hash[:16]}...)")
+    # A failed restage must not leave a prior success eligible for a stamp hit.
+    for sf in stamp_files:
+        sf.unlink(missing_ok=True)
     updated_files = 0
 
     # 1. Stage into React.xcframework slices
@@ -539,13 +542,15 @@ def stage_modular_headers(
 
     # 6. Resign xcframeworks on macOS
     for xcf in expo_artifacts_dir.glob("*.xcframework"):
-        resign_xcframework(xcf)
+        if not resign_xcframework(xcf):
+            raise RuntimeError(f"Failed to sign staged XCFramework: {xcf}")
     if checkouts_dir.is_dir():
         for checkout in checkouts_dir.iterdir():
             for base in (checkout / "Packages" / "HanlinExpoRuntime" / "Artifacts", checkout / "Artifacts"):
                 if base.is_dir():
                     for xcf in base.glob("*.xcframework"):
-                        resign_xcframework(xcf)
+                        if not resign_xcframework(xcf):
+                            raise RuntimeError(f"Failed to sign staged XCFramework: {xcf}")
 
     # 7. Write stamps to all stamp targets
     stamp_payload = json.dumps(

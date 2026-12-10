@@ -87,13 +87,18 @@ struct OpenUINativeBooleanGroupTests {
         #expect(firstSequence == 1 && secondSequence == 2)
         #expect(input.value(for: field, fallback: nil) ==
                 .object(["first": .bool(false), "second": .bool(false)]))
-        #expect(!input.acceptTree(generation: 1, editSequence: 1, eventSequence: 1))
-        #expect(!input.acceptTree(generation: 2, editSequence: 2, eventSequence: 2))
+        let acceptedStaleTree = input.acceptTree(generation: 1, editSequence: 1, eventSequence: 1)
+        #expect(!acceptedStaleTree)
+        let acceptedDifferentGenerationTree = input.acceptTree(generation: 2, editSequence: 2, eventSequence: 2)
+        #expect(!acceptedDifferentGenerationTree)
         #expect(input.value(for: field, fallback: nil) == .object(second))
-        #expect(input.acceptState(generation: 1, editSequence: 2, eventSequence: 2))
-        #expect(input.acceptTree(generation: 1, editSequence: 2, eventSequence: 3))
+        let acceptedCurrentState = input.acceptState(generation: 1, editSequence: 2, eventSequence: 2)
+        #expect(acceptedCurrentState)
+        let acceptedCurrentTree = input.acceptTree(generation: 1, editSequence: 2, eventSequence: 3)
+        #expect(acceptedCurrentTree)
         #expect(input.value(for: field, fallback: nil) == nil)
-        #expect(!input.acceptState(generation: 1, editSequence: 1, eventSequence: 4))
+        let acceptedStaleState = input.acceptState(generation: 1, editSequence: 1, eventSequence: 4)
+        #expect(!acceptedStaleState)
     }
 
     @Test(arguments: ["CheckBoxGroup", "SwitchGroup"])
