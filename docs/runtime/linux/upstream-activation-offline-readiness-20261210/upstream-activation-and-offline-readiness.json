@@ -1,0 +1,193 @@
+{
+  "activationContract": {
+    "autoMergeDefaultsFalse": true,
+    "autoMergeVariable": "HANLIN_UPSTREAM_ACCEPTANCE_AUTOMERGE",
+    "commandAuthorizedHere": false,
+    "consumerCommandTemplate": "node Scripts/Runtime/consume-upstream-run.mjs davidpovarsky/hanlin-ai \"$PROOF_RUN\" codex/upstream-acceptance-base-20261119-v3 publish \"$ALLOW_AUTO_MERGE\"",
+    "consumerWorkflowID": 423297155,
+    "credentialIsolation": "Ordinary environments omit the dedicated token. The read environment removes ordinary credential keys and uses its own GH_TOKEN. Proof publication, artifact access and protected merge retain the ordinary Actions identity.",
+    "currentCredentialTrustedVariableAndLiveActivation": "UNOBSERVED_BY_THIS_SAVED_ONLY_ASSESSMENT",
+    "dedicatedSecretEnvironmentKey": "HANLIN_UPSTREAM_PROTECTION_READ_TOKEN",
+    "dispatchRef": "main",
+    "externallyBlockedStep": "Authorized repository owner/manager must securely configure the existing narrowly scoped read credential and deliberately select the reviewed trusted source. Offline tests cannot establish the credential entitlement or complete this configuration.",
+    "jobLimitMinutes": 12,
+    "missingCredentialBehavior": "CI fails closed on missing, empty or malformed dedicated credentials; no silent retry with an ordinary write credential.",
+    "ordinaryWorkflowPermissions": {
+      "actions": "read",
+      "checks": "write",
+      "contents": "write",
+      "pull-requests": "write"
+    },
+    "permittedCredentialScope": [
+      "GET exact classic branch protection",
+      "GET exact effective rules for the same base",
+      "Exact original GraphQL protectionQuery with only owner/name/ref and exact refs/heads/base"
+    ],
+    "protectedBase": "codex/upstream-acceptance-base-20261119-v3",
+    "repository": "davidpovarsky/hanlin-ai",
+    "savedWorkflowMappingsPresent": [
+      "attempt-input",
+      "attempt-environment",
+      "trusted-source-variable",
+      "dedicated-secret-mapping",
+      "ordinary-actions-token-mapping",
+      "exact-protected-base",
+      "pinned-node-version",
+      "immutable-checkout-identity-check",
+      "bounded-job",
+      "auto-merge-default-false"
+    ],
+    "sourceDeclaredCapability": "Repository Administration:read for the exact owned acceptance repository/base; this is not a current token entitlement or configuration observation.",
+    "sourceMappingDisposition": "The saved body already includes proof_attempt, EXPECTED_PRODUCER_ATTEMPT and dedicated-secret mapping. The historical APPLIED mapping prerequisite is not a present source defect in this body.",
+    "trustedSourceRequirement": "Exact reviewed lowercase 40-hex commit; checkout identity is checked. ab581ece is the reviewed upkeep source assessed here, not an observed current variable value.",
+    "trustedSourceVariable": "HANLIN_UPSTREAM_TRUSTED_SHA",
+    "workflowPath": ".github/workflows/upstream-candidate-proof.yml"
+  },
+  "conclusion": "NO_INDEPENDENT_UNRUN_OFFLINE_REGRESSION_ESTABLISHED_FROM_SELECTED_SAVED_EVIDENCE",
+  "evidence": {
+    "privateInputIndex": {
+      "bytes": 2956,
+      "sha256": "7500d976521d643e264c198919c33454d0213fe0f5aaf55bd65fca5f0fc91caf"
+    },
+    "privateSourceCorrespondence": {
+      "bytes": 9039,
+      "sha256": "99faa58bf7171b2f600bfdcd7c57af5bd4a3ede6d0de434f91cd490034faee3a"
+    }
+  },
+  "history": {
+    "currentAbsenceNotInferred": true,
+    "historicalActivation": "NOT_ACTIVATED: trusted-source variable stays884c41d0 until default-main attempt/env mapping and securely configured narrow credential exist",
+    "historicalAppliedAt": "2026-11-19T05:38:30.159312+00:00",
+    "historicalAutomaticHandoff": "NOT_RUN",
+    "historicalCredential": "NOT_CONFIGURED; browser sign-in required",
+    "historicalTextUnchanged": true,
+    "preToolAuthoringStopRetained": true
+  },
+  "implementationCommit": "ab581ece28f7ec8120019e4c926d67cd99dfcff6",
+  "kind": "OriginalUpdaterActivationAndOfflineReadinessAssessment",
+  "limits": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "credentialValuesReadOrChanged": 0,
+    "newCustodyRows": 0,
+    "newGitNetworkAPIOrProtectedSettingsQueries": 0,
+    "productionAdapterOrDistributionAcceptance": false,
+    "resourceProcessOrInboxQueries": 0,
+    "rootReportedCustody": {
+      "accepted": 240,
+      "remaining": 26,
+      "total": 266
+    },
+    "rootSoleDispatcherAndAcceptance": true,
+    "sourceOrCanonicalMutation": false,
+    "targetImportsOrExecutions": 0,
+    "testsOrWorkflowDispatches": 0
+  },
+  "offlineReadiness": {
+    "absenceQualification": "Evidence-bounded NONE_ESTABLISHED, not a global claim that every repository test has run.",
+    "candidate153Accounting": "Historical153 total /152 PASS /0 FAIL /1 SKIP remains separate and was neither replayed nor treated as activation.",
+    "commandSource": "Original producer-workflow added line at ab581ece.",
+    "completeExecutionClosureMaterializedHere": false,
+    "disposition": "The added credential and handoff tests are already included in the original command and implementation record of authenticated portable packets. No distinct unrun regression is established; no duplicate run selected.",
+    "historicalPortableCoverage": {
+      "automaticHandoffPacket": {
+        "authenticatedPortableTests": 93,
+        "directory": "upstream-automatic-handoff-proposal",
+        "patchSHA256": "8ac84dcaf96ae78a7efb482f8877bd041569f25ca4e8757fbc721d259736f6e2",
+        "proposalSHA256": "162bf845d6583edf6b84fa96b1b9eff52b9fcac61062b8cfe9a16f7ca0b05c29",
+        "resultingFilesVerified": true,
+        "testLogSHA256": "96b6a690c1f2b9d2e8fe131cb8ccd41d30412a54489ef8b53954e6c16cfdb95b"
+      },
+      "countsMustNotBeAdded": true,
+      "credentialPacket": {
+        "authenticatedPortableTests": 71,
+        "directory": "upstream-protection-credential-proposal",
+        "patchSHA256": "bcd786db1184d63759dca537f136001f399621d311822fb7c0cc6d7b1ca839dd",
+        "proposalSHA256": "1283042db98a5373710d986c388939e8e6f4aa337dab4f2b6bad867adf9e3bea",
+        "resultingFilesVerified": true,
+        "testLogSHA256": "f8a31b8415252e48c7a115ea78538c83e139139e55d0f268efac6cce5b1199a0"
+      },
+      "evidenceType": "Existing APPLIED/root-review source record; logs referenced by hash, not reopened or executed."
+    },
+    "monitorDisposition": "Documented metadata check, not a compatibility test or activation proof. Exact current source/candidate closure and unrun status are not established by this bounded input set; official refresh shows no new tracked Kit main delta.",
+    "newCompatibilityMismatchEstablished": false,
+    "newTestSourceFiles": [
+      {
+        "bytes": 7831,
+        "declaredTestCases": 12,
+        "gitBlobSHA1": "57519d932fceb0a760a3c99908570296227020de",
+        "path": "Scripts/Runtime/Tests/upstream-protection-access.test.mjs",
+        "sha256": "481b3c6de2253997b526b185cc67eb49e69ec4fa8242feebd55c1a7959086ba8"
+      },
+      {
+        "bytes": 10788,
+        "declaredTestCases": 22,
+        "gitBlobSHA1": "316dc0dd4f3b0b48609a2db82225893cec140de3",
+        "path": "Scripts/Runtime/Tests/upstream-proof-handoff.test.mjs",
+        "sha256": "80e2568d6929ebe87c7c27966869ee0f43b68705c15c288a52f9b0356135df16"
+      }
+    ],
+    "originalReadOnlyMonitorCommand": "node Scripts/Runtime/upstream-source-monitor.mjs",
+    "originalRegressionCommand": "node --test Scripts/Runtime/Tests/upstream-run-consumer.test.mjs Scripts/Runtime/Tests/upstream-check-lineage.test.mjs Scripts/Runtime/Tests/upstream-dispatch-synchronization.test.mjs Scripts/Runtime/Tests/upstream-protection-reader.test.mjs Scripts/Runtime/Tests/upstream-protection-access.test.mjs Scripts/Runtime/Tests/upstream-proof-handoff.test.mjs",
+    "unrunOriginalCommandProvenReady": false
+  },
+  "originalDeliveryContract": {
+    "exactActionsBot": "41898282 / github-actions[bot] / Bot",
+    "explicitInputs": [
+      "proof_run",
+      "proof_attempt"
+    ],
+    "maximumReads": 20,
+    "noAmbiguousDispatchRetry": true,
+    "pendingWaitMaximumMilliseconds": 90000,
+    "producerPath": ".github/workflows/check-runtime-dependency-updates.yml",
+    "producerWorkflowID": 423297153,
+    "proofScope": "Exact original repository/workflow/run/head/attempt/actor/PR identities, authenticated completion, evidence and existing gates remain required. No failed or pending run is converted into successful proof.",
+    "routes": "The exact Actions bot uses one original main consumer dispatch; other authenticated actors retain workflow_run. Routes are mutually exclusive."
+  },
+  "remainingAcceptance": {
+    "historicalRecord": "Actual green, failure-demo, server merge refusal, later green, protected merge and real merged-diff rollback remain open",
+    "newAcceptanceEstablished": false,
+    "offlineSourceTestsCannotReplaceCredentialEntitlementLiveHandoffCanonicalProofOrProtectedMergeEvidence": true
+  },
+  "schemaVersion": 1,
+  "scope": "Existing original consumer activation and offline command readiness; no replacement updater, source change or new tests.",
+  "sourceAuthorities": {
+    "closedOfficialRefresh": {
+      "bytes": 15877,
+      "sha256": "dd16489eb1c71e12eb2f16f282c34ceafb2aa816633b8999b50030f2ae0e0f59"
+    },
+    "historicalAppliedRecord": {
+      "bytes": 3245,
+      "representation": "Derived complete added-file patch reconstruction with matching official Git blob.",
+      "sha256": "1f3e8f4261540554a48fd0bfd87f0c1b876b036ccb65c33c4775fefffdb14de6"
+    },
+    "officialCommitResponse": {
+      "bytes": 59754,
+      "sha256": "de11db27389c7d0225cd6886ab2ab4e7f4a29aaa3243af08918d7d7ce43c6b26"
+    },
+    "savedConsumerWorkflow": {
+      "bytes": 2556,
+      "path": ".github/workflows/upstream-candidate-proof.yml",
+      "qualification": "Existing root-retained body, not a fresh default-main or remote query.",
+      "sha256": "a428742fa4ac70c6f395e6231cc0d72697b5c4207767aeeb83c6ca8c2db0c592",
+      "sourceCommit": "64be999747d2c9cf547f97235b06fdbf7316c040"
+    },
+    "savedMaintenanceDocs": {
+      "bytes": 32691,
+      "path": "docs/ci/UPSTREAM_MAINTENANCE.md",
+      "sha256": "307df16763b3ce7322aae67db0169526f308ea93928989801bd8f0ff402652f9"
+    },
+    "savedRootHandoffIndex": {
+      "bytes": 792,
+      "sha256": "f2720759938f2822768bfb75f9b8fd4b70ec55189c23d7c614baf0eeaf14a9aa"
+    },
+    "savedUpstreamConfig": {
+      "bytes": 1833,
+      "path": "Scripts/Runtime/upstream-sources.json",
+      "sha256": "4e5115bb40c7580e469f9f6349cc8a16dc3161636549c65f40f704d9967005bb"
+    }
+  },
+  "state": "CLOSED_SAVED_SOURCE_ASSESSMENT"
+}
