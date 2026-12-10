@@ -1,0 +1,319 @@
+{
+  "collectorResult": {
+    "originalSourceCustodyQualifiedFlag": true,
+    "recipeArchiveSHA512Verified": true,
+    "responseBodyComplete": true,
+    "sourceVersion": "8.23.0",
+    "status": "ORIGINAL_CURL_SOURCE_ARCHIVE_RECIPE_SHA512_VERIFIED"
+  },
+  "completion": {
+    "collectorElapsedSecondsOriginalToken": "1.0573038839999995",
+    "collectorFinishedUTC": "2026-12-10T19:31:47.256269+00:00",
+    "collectorStartedUTC": "2026-12-10T19:31:46.198979+00:00",
+    "collectorWorkElapsedSecondsOriginalToken": "1.0569389509999993",
+    "collectorWorkFinishedUTC": "2026-12-10T19:31:47.255897+00:00",
+    "outer": {
+      "actions": [],
+      "collector.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "collector.stdout": {
+        "bytes": 5859,
+        "sha256": "293cc1b097f2d1aecfa71f13f4120f55dfff4f66dd0960b1b42785d84f5160ba"
+      },
+      "exitCode": 0,
+      "finishedUTC": "2026-12-10T19:31:47.314221+00:00",
+      "killGraceSeconds": 5,
+      "outerProcessDeadlineSeconds": 600,
+      "ownedLeaderExited": true,
+      "retryCount": 0,
+      "startedUTC": "2026-12-10T19:31:46.147094+00:00",
+      "terminationGraceSeconds": 10
+    },
+    "outerElapsedSecondsOriginalToken": "1.1671327369999993"
+  },
+  "hostedAssociation": {
+    "jobIDFromClosedPeer": 149448063129,
+    "metadataAuthority": "Exact original binding-stage and the closed saved-result peer, without another Actions query.",
+    "operation": "linux-source-archive",
+    "producerConclusionFromClosedPeer": "success",
+    "recordedAtUTC": "2026-12-10T19:31:44.911229+00:00",
+    "runAttempt": "1",
+    "runID": "48629167242",
+    "runtimeSourceCommitS": "59aceaddf36c11e2dec575253ce01d8ec6f8d7f2",
+    "workflowCommitW": "6d565c172a8e395eb7da1ec0220b1d5aac96240a",
+    "workflowIDFromClosedPeer": 423297153
+  },
+  "inspection": {
+    "archiveMembersExtracted": 0,
+    "closedPeerScope": "These are corroborating calculations over the saved JSONL inventory. The reviewer did not decode the nested archive or independently recompute each nested member hash.",
+    "directoryRowsFromClosedPeer": 38,
+    "expandedBytesIncludingHeadersAndPadding": 26040320,
+    "inventoryBytes": 965399,
+    "linksRecordedWithoutFollowing": 0,
+    "logicalMemberCount": 4553,
+    "nativeExecutions": 0,
+    "originalCapsFromClosedPeer": {
+      "KILLGraceSeconds": 5,
+      "TERMGraceSeconds": 10,
+      "compressedBytes": 8388608,
+      "expandedBytes": 67108864,
+      "externalContractSeconds": 660,
+      "forecastDiskBytes": 167772160,
+      "forecastRAMBytes": 1073741824,
+      "inventoryBytes": 8388608,
+      "noticeFileBytes": 262144,
+      "noticeFiles": 32,
+      "noticeTotalBytes": 4194304,
+      "outerWaitSeconds": 600,
+      "ownedStorageBytes": 100663296,
+      "physicalAndLogicalMembersEach": 10000,
+      "workSeconds": 570
+    },
+    "packageInstallations": 0,
+    "physicalTar": {
+      "extensionHeaderCount": 0,
+      "physicalHeaderCountIncludingExtensions": 4553
+    },
+    "preexistingMemberComparisons": 0,
+    "regularFileRowsFromClosedPeer": 4515,
+    "substitutions": 0,
+    "xzStreamIntegrityAndTerminationChecked": true
+  },
+  "interpretation": {
+    "authorNewArchiveNoticeInventoryOrPackPayloadReads": false,
+    "historicalPeerLabelsUnchanged": true,
+    "noNewIntakeWriter": true,
+    "numericMethod": "Integer JSON spellings are preserved exactly without a floating-point conversion. Three original decimal duration tokens are exposed as labelled strings. The six raw producer JSON records join the original ordered Curl catalogue through a separately documented finite data-shape bridge.",
+    "originalCollectorFlagIsNotRootAcceptance": true
+  },
+  "kind": "SafeSavedMetadataProjectionForOriginalCurlIntake",
+  "knownScopeClosure": {
+    "dispatchResultIdentity": {
+      "bytes": 1886,
+      "sha256": "6661bb5ca061c8772499b30d221cb59323ae53ac44caa9a71ce3abd9542e8a9d"
+    },
+    "externalExitCode": 0,
+    "knownScopeAbsentTwice": true,
+    "limitation": "No full-descendant or continuous-absence claim; GNU timeout does not prove detached descendants absent",
+    "outerPlanUnchanged": true,
+    "outerSourceUnchanged": true,
+    "recordedAtUTC": "2026-12-10T19:31:48.355278+00:00",
+    "samples": [
+      {
+        "group": {
+          "state": "ABSENT"
+        },
+        "leader": {
+          "state": "ABSENT"
+        },
+        "recordedAtUTC": "2026-12-10T19:31:47.355035+00:00"
+      },
+      {
+        "group": {
+          "state": "ABSENT"
+        },
+        "leader": {
+          "state": "ABSENT"
+        },
+        "recordedAtUTC": "2026-12-10T19:31:48.355217+00:00"
+      }
+    ],
+    "scope": "Two snapshots of only the saved direct leader and equal process group",
+    "signalsDeliveredByClosure": 0,
+    "status": "PASS"
+  },
+  "noticeCandidates": {
+    "files": [
+      {
+        "archivePath": "curl-8.23.0/COPYING",
+        "bytes": 1088,
+        "sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681"
+      },
+      {
+        "archivePath": "curl-8.23.0/README",
+        "bytes": 1461,
+        "sha256": "4e3177f14f86cac279e34a80001da61fdf0476f68cf647c9b52f5422d7a132a0"
+      }
+    ],
+    "originalSelectionScope": "LICENSE/COPYING/NOTICE/COPYRIGHT basenames and root README; candidate text, not legal clearance",
+    "selectedCountFromClosedPeer": 2,
+    "selectionQualificationFromClosedPeer": "Original LICENSE/COPYING/NOTICE/COPYRIGHT basename rule plus root README. These are retained candidates; no absence-of-license inference is made for other files.",
+    "strictUTF8ConfirmedByClosedPeer": true,
+    "totalBytes": 2549
+  },
+  "openQualifications": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "archiveGitRevisionAsserted": false,
+    "buildInputCompletenessEstablished": false,
+    "completeCorrespondingSourceEstablished": false,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "licenseDeclarationOrCandidateTextIsLegalClearance": false,
+    "nativeEngineDeviceOrProductQualificationGrantedByThisCatalogue": false,
+    "noticeInventoryComplete": false,
+    "productAcceptance": false,
+    "signatureVerificationPerformed": false,
+    "signatureVerified": false,
+    "sourceGitRevision": null
+  },
+  "qualifiedArchiveMetadata": {
+    "bytes": 2990916,
+    "filename": "curl-8.23.0.tar.xz",
+    "fixedPublicRecipeURL": "https://curl.se/download/curl-8.23.0.tar.xz",
+    "sha256": "8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5",
+    "sha512": "69cf0feafdc79fbad007cf2fc977b777ce6ccb05d01afd17b5a42f8bedbfcc342fc3a48193faa7f3eafe6800cd7d07948916e8733db1b9de60287ed06219b840"
+  },
+  "receivedBodyIdentity": {
+    "bytes": 2990916,
+    "sha256": "8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5",
+    "sha512": "69cf0feafdc79fbad007cf2fc977b777ce6ccb05d01afd17b5a42f8bedbfcc342fc3a48193faa7f3eafe6800cd7d07948916e8733db1b9de60287ed06219b840"
+  },
+  "requestRecord": {
+    "maximumRequests": 1,
+    "requestCount": 1,
+    "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+    "requestFinishedUTC": "2026-12-10T19:31:46.659978+00:00",
+    "requestStartedUTC": "2026-12-10T19:31:46.260701+00:00",
+    "response": {
+      "entityBytesOnlyNotHTTPFraming": true,
+      "reason": "OK",
+      "redirectsFollowed": 0,
+      "status": 200
+    },
+    "retries": 0
+  },
+  "retainedArtifactMetadata": {
+    "archive": {
+      "bytes": 4149327,
+      "sha256": "b95a18eebececfdb7879791ecf46404e832cf05b7098831ea3535131882abbd1"
+    },
+    "artifactIDFromClosedPeer": 16447145836,
+    "memberBytes": 4141745,
+    "memberCount": 36,
+    "qualification": "These are identities from the exact saved transfer receipt and closed result peer. This projection did not reopen, hash or decode the artifact ZIP, source archive, native pack, inventory or notice payload.",
+    "recordedAtUTC": "2026-12-10T19:44:53.522667+00:00",
+    "recordedNestedDecodeCount": 0,
+    "recordedOriginalOuterZIPOpens": 1,
+    "recordedTargetReplayCount": 0
+  },
+  "runtimeSource": {
+    "boundOuterSHA256": "34de54c061210dcfb1c385de73933cd828c9b3e22106e54c4ed51759c0cc4bee",
+    "closedHostedSourcePeerSHA256": "2f6b37c84d592276576713d323696004ab152467cc1531a3553a7a42fc12e0fa",
+    "collectorDeltaSHA256": "79678316f1aabd25c56c31966ddcb53c72ef782df474e7942e2960f84ca92be8",
+    "controllerCommit": "59aceaddf36c11e2dec575253ce01d8ec6f8d7f2",
+    "controllerSHA256": "a6e621d1d8055240db1892633cb2ca5da1b20b30209ddd675e205d8eb2def3e1",
+    "expectedCommit": "59aceaddf36c11e2dec575253ce01d8ec6f8d7f2",
+    "historicalLabelQualification": "All preparation-time null/UNBOUND/NOT_RUN/PENDING fields and the original 240/266/26 context remain byte-exact. They are not rewritten as current actual fields. This distinct actual receipt binds S2 and records the later execution.",
+    "planSHA256": "a7111a869241665310608cd90d0240fa9af07c67c4618ee2e8f79626bf9f9d6b",
+    "planUnchangedAfter": true,
+    "referencesSHA256": "7e8d61b60c00a6a082b78e2472f43167cfbcb0350c3cf7d9e4822d5686ab0aa6",
+    "rootReviewSHA256": "2f6b37c84d592276576713d323696004ab152467cc1531a3553a7a42fc12e0fa",
+    "sourceUnchangedAfter": true
+  },
+  "savedNativeReferenceImport": {
+    "ancestryAuthority": "Root reviewed S/W publication receipts; hosted full ancestry is not claimed",
+    "exitCode": 0,
+    "fixedObjects": 25,
+    "fixedReferenceBytes": 642466,
+    "fixedReferenceDocuments": 7,
+    "fullHistoricalAncestryClaimed": false,
+    "nativeCallTimeoutSeconds": 10,
+    "packBytes": 96994,
+    "packSHA256": "2f054cce1f198665edc2f16daf255f5785c971202107931665e29bd212242334",
+    "recordedAtUTC": "2026-12-10T19:31:46.040208+00:00",
+    "retryCount": 0,
+    "status": "PASS"
+  },
+  "savedReferenceAuthentication": {
+    "aportsRevision": "b92ab102bb2a752ea3f69911889ebd462b801121",
+    "archiveRootObserved": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "13e89ad8f7bcf78396b626a0dd38e307a347a0680aae3b58600009ba00d86a3f",
+    "expectedArchiveRoot": "curl-8.23.0",
+    "expectedRootPolicyBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "fixedBuilddirDeclaration": null,
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "curl",
+        "name": "libcurl",
+        "version": "8.23.0-r0"
+      }
+    ],
+    "officialRecipeResponseSHA256": "6d0db57c4aa31d45dc7b139d30fe214ca969085b9e0763962d9b3b1d8d812713",
+    "otherDeclaredInputCount": 0,
+    "otherDeclaredInputsNotCollected": [],
+    "qualification": "The installed libcurl identity remains distinct from the curl recipe origin. License-expression text is a saved declaration. The preinspection root annotation remains the fixed filename-derived policy, while the saved original inspector success is a separate observation; no legal completeness is inferred.",
+    "recipeBuilddirDeclared": false,
+    "recipeGitBlobID": "925998a08d860b6b8e85d568776c5a6ced0754ae",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "8.23.0",
+    "staticLocalInputCount": 0,
+    "vendorPatchesApplied": false
+  },
+  "schemaVersion": 1,
+  "scope": "Selected factual fields from six exact saved producer result records and two exact consumer JSON members, with explicitly attributed facts from closed public peers. Original JSON bytes remain private and unchanged.",
+  "separateConsumer": {
+    "closedPeerQualification": "The peer confirms the saved receipt and its identity joins. The saved associated PR base corroborates the stated result. No fresh PR enumeration or protected-setting check was made.",
+    "consumerMetadataFromClosedPeer": {
+      "allReturnedStepsSuccessful": true,
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "workflow_run",
+      "runID": 48629234585,
+      "runURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48629234585",
+      "savedJobCount": 1,
+      "savedStepCount": 10,
+      "status": "completed",
+      "workflowHead": "1900ede53a731848c2984ba8affa5ce2b2035e57",
+      "workflowID": 423297155
+    },
+    "independentReviewDisposition": "NO_BLOCKING_SAVED_RESULT_FINDINGS_FOR_CURL_CONSUMER_NOT_APPLICABLE_RETENTION",
+    "independentReviewState": "CLOSED",
+    "openQualifications": {
+      "consumerProofAccepted": false,
+      "mergeAccepted": false,
+      "priorProtection403Cleared": false,
+      "productionAdapterApproved": false,
+      "trustedPinActivationEstablished": false
+    },
+    "producerMetadata": {
+      "attempt": 1,
+      "conclusion": "success",
+      "runID": 48629167242,
+      "workflowCommit": "6d565c172a8e395eb7da1ec0220b1d5aac96240a"
+    },
+    "qualification": "The new Curl consumer receipt and its independently closed peer establish NOT_APPLICABLE, with no actions, merge or proof acceptance. This is Curl evidence, not an inherited Pax result. Consumer success does not establish that prior administration/protection/credential or trusted-pin activation questions are resolved. The producer peer historical consumer qualification remains unchanged.",
+    "receipt": {
+      "actions": [],
+      "allowedBase": "codex/upstream-acceptance-base-20261119-v3",
+      "evaluatedAt": "2026-12-10T19:32:07.883Z",
+      "linkedProducerRunIDOriginalString": "48629167242",
+      "mergePerformed": false,
+      "mode": "publish",
+      "proofVerified": false,
+      "reason": "No open current-head PR on the explicitly protected acceptance base",
+      "status": "NOT_APPLICABLE"
+    }
+  },
+  "status": "FROZEN_PAYLOAD_FOR_ROOT_REVIEW_ONLY",
+  "xzCodec": {
+    "compressedBytesRead": 2990916,
+    "decoderMemoryLimitBytes": 67108864,
+    "expandedBytes": 26040320,
+    "format": "FORMAT_XZ",
+    "integrityCheckID": 4,
+    "integrityCheckName": "CRC64",
+    "integrityCheckSupported": true,
+    "singleStreamVerified": true,
+    "stage": "COMPLETE",
+    "streamEOF": true,
+    "trailingDataCheckCompleted": true
+  }
+}
