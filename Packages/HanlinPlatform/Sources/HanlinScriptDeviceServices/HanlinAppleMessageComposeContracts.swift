@@ -44,12 +44,12 @@ public struct HanlinAppleMessageComposeAttachment: Codable, Hashable, Sendable {
               !fileName.contains("/"), !fileName.contains("\\"),
               !fileName.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains),
               !typeIdentifier.isEmpty, typeIdentifier.utf8.count <= 255,
-              typeIdentifier.range(of: #"^[A-Za-z0-9][A-Za-z0-9.-]*$"#, options: .regularExpression) != nil else {
+              typeIdentifier.range(of: #"\A[A-Za-z0-9][A-Za-z0-9.-]*\z"#, options: .regularExpression) != nil else {
             throw HanlinAppleMessageComposeError.invalidRequest("attachment_metadata")
         }
         if let mimeType {
             guard mimeType.utf8.count <= 255,
-                  mimeType.range(of: #"^[A-Za-z0-9!#$&^_.+-]+/[A-Za-z0-9!#$&^_.+-]+$"#,
+                  mimeType.range(of: #"\A[A-Za-z0-9!#$&^_.+-]+/[A-Za-z0-9!#$&^_.+-]+\z"#,
                                  options: .regularExpression) != nil else {
                 throw HanlinAppleMessageComposeError.invalidRequest("attachment_mime_type")
             }
