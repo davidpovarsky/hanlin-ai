@@ -1,0 +1,243 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualCollectionAuthorized": false,
+  "aportsRecipeSHA256": "897e2505f928b37f16ebae9fa0b31d0ef67a8523f3dd5c4dcebc825c13d2fcfa",
+  "aportsRevision": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+  "archiveFilename": "libunistring-1.4.2.tar.xz",
+  "archiveReadsOrParses": 0,
+  "archiveRootObserved": false,
+  "authenticatorCalls": 0,
+  "bounds": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "boundsAreCapsNotObservedSizes": true,
+  "buildInputCompletenessEstablished": false,
+  "closedOriginalLibunistringSource": {
+    "collector": {
+      "bytes": 34853,
+      "sha256": "4abb4f515fca377b79b8de3f6ed84fa4601f8fcc2fb7f07b80f5f27cd9b9465c"
+    },
+    "entry": {
+      "bytes": 3374,
+      "sha256": "15b2727537fc67353ca775004859278fc163be908de93c8065683cefc00d3e56"
+    },
+    "plan": {
+      "bytes": 6661,
+      "sha256": "3d366ffc22fa55c65b003f10726ed4b5bb3e88954f6ba424aa0a55b1ab9317af"
+    },
+    "referenceBindings": {
+      "bytes": 2780,
+      "sha256": "ba0b94cb5c7aff1f704b2d0144c0a66bfdd6237f05934e363f88c61a5cbf0a07"
+    },
+    "sourcePeer": {
+      "bytes": 25425,
+      "sha256": "9bd9a66b7f26ee59d390031fe944351cd1c138170d0ff1e7a7965ec71b09b348"
+    }
+  },
+  "collectorSHA256": "d9a6c66f45e71de34aa2413434768e2dd75637a8af438eca124117527bb06532",
+  "completeCorrespondingSource": false,
+  "currentAuthority": {
+    "accepted": 239,
+    "basis": "Root-supplied authority; no Git or accepted-set query.",
+    "bytes": 13058,
+    "gitCommit": "0cb5442d12f70cbff0f66f53c07bd863a73c8d5f",
+    "newRows": 0,
+    "path": "docs/runtime/linux/nodejs-retained-full-notice-root-intake-20261210/root-intake.json",
+    "sha256": "a8f973a50821971f4d550bf054ae1442c0dd9eab62adfd31ffddc9434441b70e",
+    "total": 266,
+    "unresolved": 27
+  },
+  "declaredLicenseExpression": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+  "declaredLicenseIsClearance": false,
+  "distributionAllowed": false,
+  "exactReferenceRecovery": {
+    "bytes": 625161,
+    "completeBodiesAvailableLocally": true,
+    "currentTransportDoesNotReexecuteAuthenticator": true,
+    "documents": 7,
+    "freeze": {
+      "bytes": 1518,
+      "sha256": "25dd9b0890f83ed0c6ce382a31f3e1a94c835adaf761dcd5579948f7badc8e8c"
+    },
+    "report": {
+      "bytes": 6685,
+      "sha256": "ae287de6d1d01b949d80fca2db754b17a37524e89d71a882c0e802b700320096"
+    }
+  },
+  "expectedArchiveBytes": null,
+  "expectedArchiveSHA256": null,
+  "expectedExpandedBytes": null,
+  "expectedMacRepository": "/Users/m1/builds/hanlin-linux-libunistring-mac1-source-ff770f81",
+  "expectedRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "expectedRootDirectory": "libunistring-1.4.2",
+  "expectedRootQualification": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+  "expectedSHA512": "0215f7f40f426227eca5174140654a3fa43ac1520eeb212c2ba08043470f905687b2703afdda12e9635359a6187643900136b6bb11b422bd7567d17ca71b555f",
+  "fixedLiteralSubstitutionCounts": {
+    "pkgverInSelectedURL": 1
+  },
+  "fixedSourcePolicySHA256": "017f833b689189e01d4ead86b62f393217a8e61072f36f998bf98ac491f2443c",
+  "futurePaths": "NOT_PROBED_OR_CREATED",
+  "genuineReferenceObjectAvailability": "UNBOUND. Complete saved metadata is not a substitute for the exact native Git objects required by the unchanged fourteen reference reads.",
+  "genuineReferencePackIdentity": null,
+  "historicalProfilesAndAttemptsQualification": "Original Mac1 and local profiles, attempts, refusals and source/NOT_RUN labels remain immutable. This is a separately selected hosted source profile; no automatic retry or fallback and no first-ever Libunistring execution claim.",
+  "hostedBindingMechanismLineage": {
+    "fourLiteralJournal": {
+      "bytes": 2337,
+      "sha256": "9479b23e2aa6d4a37031de9f219c99573cb73304fe40fd6f3055d025e15d7e43"
+    },
+    "freeze": {
+      "bytes": 5978,
+      "sha256": "d91b52a70841d3b92247ed8c153aab042074d7d9c0f56fc0e36ee89b175ea59b"
+    },
+    "scope": "Closed fixed hosted namespace/interpreter/entry adaptation only; no current runtime or archive acceptance.",
+    "sourcePeer": {
+      "bytes": 18452,
+      "sha256": "2f6b37c84d592276576713d323696004ab152467cc1531a3553a7a42fc12e0fa"
+    }
+  },
+  "hostedInterpreterAndCodecQualification": "UNKNOWN for the future selected hosted Libunistring run. Closed historical XZ controls and other package executions do not assert this profile ran.",
+  "inheritedCurrentAuthorityQualification": "The byte-exact currentAuthority block is historical donor context at239/266/27. It is not current authority for this hosted preparation. The separate rootAssignmentContext records the root-supplied241/266/25 assignment only; this source preparation accepts0 rows.",
+  "inheritedMacFieldsQualification": "expectedMacRepository and originalMacTemplate remain byte-exact historical donor annotations. sourceRepository, expectedRepository and runtimeHostSelection govern the newly selected hosted profile.",
+  "inheritedPolicyQualification": "Byte-exact fixed-source-policy.json retains the historical Mac1 rootPolicyAuthority. The selected hosted route is explicit here; the same filename-derived unobserved root policy, original single-GET/HTTP200/zero-follow/zero-retry policy, XZ policy and every guard remain unchanged.",
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+      "name": "libunistring",
+      "version": "1.4.2-r0"
+    }
+  ],
+  "ledgerReference": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "legalClearance": false,
+  "nativeExporterPrepared": false,
+  "networkRequestsExecuted": 0,
+  "newCustodyRows": 0,
+  "noticeInventoryComplete": false,
+  "originalBuildDirectoryDeclarations": [],
+  "originalMacTemplate": {
+    "closedPeer": {
+      "bytes": 18520,
+      "sha256": "ce9f986e9bda81a3b204782923d37993d871ba05d47205e31f4977a396a4b3a7"
+    },
+    "collector": {
+      "bytes": 31938,
+      "sha256": "dcb268ed9bbcf6d5db62c332126c403a90e4a1e6b1dc8f47c55f3e9c8a5c6955"
+    },
+    "plan": {
+      "bytes": 7285,
+      "sha256": "2da79273eae140f59a795d6287b4adb662ad9dc9af4561af97102849e874e632"
+    }
+  },
+  "originalRecordNumericalLexemesPreserved": "Exact private seven-reference bytes are retained without reserialization.",
+  "outerPrepared": false,
+  "outerSourcePreparationState": "NOT_AUTHORED_IN_THIS_PROFILE; root must separately reuse and bind the existing original UNIT7 hosted supervisor.",
+  "outputDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-execution-ff770f81-r1",
+  "plannedOwnedStorageAndMarginBytes": 167772160,
+  "positiveReferenceAuthentication": "NOT_RUN",
+  "productAcceptance": false,
+  "proposedOuterDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-dispatch-ff770f81-r1",
+  "prospectiveExternalSentinelSeconds": 660,
+  "rawBuilddirDeclaration": null,
+  "rawRecipeSourceDeclaration": "source=\"https://ftp.gnu.org/gnu/libunistring/libunistring-$pkgver.tar.xz\"",
+  "recipeEvidenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+  "referenceBindingsSHA256": "ba0b94cb5c7aff1f704b2d0144c0a66bfdd6237f05934e363f88c61a5cbf0a07",
+  "remainingRecipeInputsNotCollected": 0,
+  "resourceAdmission": "NOT_GRANTED_BY_SOURCE. Original fixed96MiB owned+64MiB margin/1GiB forecast and root admission policy unchanged.",
+  "rootAssignmentContext": {
+    "accepted": 241,
+    "basis": "Root-supplied assignment context; no new accepted-set query or decision.",
+    "newRows": 0,
+    "qualification": "This context may become historical while root completes independent intake.",
+    "total": 266,
+    "unresolved": 25
+  },
+  "rootRAMForecastBytes": 1073741824,
+  "rootSelectionDoesNotAuthorizeActual": true,
+  "routeSelection": "Root explicitly selected this separate Libunistring hosted profile from the closed original Libunistring collector and closed hosted binding mechanism. Source preparation alone grants no actual operation.",
+  "runtimeHostSelection": {
+    "initialRoute": true,
+    "interpreter": "/usr/bin/python3",
+    "provider": "GitHub Actions hosted Linux",
+    "readinessEstablished": false,
+    "reservationCreated": false,
+    "resourceAdmissionGranted": false,
+    "runnerLabel": "ubuntu-24.04"
+  },
+  "runtimeSourceCommitBinding": "UNBOUND_S4",
+  "schema": 1,
+  "selectedSourceParentContext": {
+    "commit": "df9a2a6a334ae3ccbfd4cac6aae3d607a1312109",
+    "qualification": "Root-supplied assignment context only. Root must freshly verify the actual canonical parent before any genuine stage. This source preparation changes no custody and does not imply the context remains current."
+  },
+  "sourceBaseAuthority": "Runtime source commit S4 and its actual publication parent remain UNBOUND until root genuine publication. Preparation context is not runtime HEAD authority.",
+  "sourceBaseCommit": null,
+  "sourceCodeExecuted": false,
+  "sourceCommit": null,
+  "sourceCustodyAccepted": false,
+  "sourceFilename": "collect_libunistring_source.py",
+  "sourcePrefix": "docs/runtime/linux/libunistring-source-ci-20261210",
+  "sourceRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "state": "SOURCE_ONLY_LIBUNISTRING_INITIAL_HOSTED_PROFILE_NOT_RUN",
+  "staticLocalInputsNotCollected": 0,
+  "targetImports": 0,
+  "testsExecuted": 0,
+  "unit": "UNIT7_LIBUNISTRING_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1",
+  "url": "https://ftp.gnu.org/gnu/libunistring/libunistring-1.4.2.tar.xz",
+  "wholeChecksumUniverseRows": 1,
+  "workflowCommit": null,
+  "xzCodecPolicy": {
+    "allowedIntegrityChecks": [
+      "CRC32",
+      "CRC64",
+      "SHA256"
+    ],
+    "alternateCodecOrAutomaticFallback": false,
+    "anyTrailingBytesAllowed": false,
+    "checkNoneAllowed": false,
+    "codecActualAndControls": "NOT_RUN",
+    "concatenatedStreamsAllowed": false,
+    "decoder": "lzma.LZMADecompressor",
+    "decoderMemoryLimitBytes": 67108864,
+    "decoderMemoryLimitIsProcessRSSQuota": false,
+    "expandedOverflowProbeBytes": 1,
+    "format": "FORMAT_XZ",
+    "inputChunkBytes": 65536,
+    "integrityCheckMustBeSupportedByRuntime": true,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytes": 67108864,
+    "maximumOutputChunkBytes": 65536,
+    "originalSignalsAndDeadlineEnvelopeUnchanged": true,
+    "rawXZHeaderParser": false,
+    "schemaVersion": 1,
+    "singleStreamRequired": true,
+    "truncationAllowed": false,
+    "unknownOrUnsupportedChecksAllowed": false
+  },
+  "xzControlsExecuted": false,
+  "xzControlsExecutedMeaning": "No controls were executed or replayed in this preparation. Byte-identical original XZ source and its closed source review are retained."
+}

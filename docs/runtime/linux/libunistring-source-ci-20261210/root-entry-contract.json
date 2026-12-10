@@ -1,0 +1,148 @@
+{
+  "actualAuthorized": false,
+  "admissionBinding": "PENDING_ROOT_HOSTED_RESOURCE_AND_WORKFLOW_QUALIFICATION",
+  "argvTemplate": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/python3",
+    "/home/runner/work/hanlin-ai/hanlin-ai/docs/runtime/linux/libunistring-source-ci-20261210/collect_libunistring_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "ROOT_BOUND_NEW_COMMIT",
+    "--expected-plan-sha256",
+    "d054316f935e3833465dc7ea02f5f3b81d110756e3fb6488a03abd5bb6d63ebf"
+  ],
+  "collector": {
+    "bytes": 34838,
+    "sha256": "d9a6c66f45e71de34aa2413434768e2dd75637a8af438eca124117527bb06532"
+  },
+  "collectorFilename": "collect_libunistring_source.py",
+  "commitBinding": "UNBOUND_PENDING_ROOT_GENUINE_LIBUNISTRING_SOURCE_COMMIT_S4",
+  "committedRuntimeFileGuard": "All three runtime inputs must equal genuine Git blobs at the supplied S4 source commit. The unchanged collector also requires a clean checkout and the exact fixed script path.",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-dispatch-ff770f81-r1/tmp"
+  },
+  "externalBoundOwnership": "Root/workflow owns the existing GNU timeout655s TERM plus5s KILL external bound and read-only recorded owned leader/group closure. Source preparation grants no admission.",
+  "fixedTMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-dispatch-ff770f81-r1/tmp",
+  "forecast": {
+    "admissionGranted": false,
+    "hardQuota": false,
+    "marginDiskBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "rootRAMBytes": 1073741824,
+    "totalOwnDiskAndMarginBytes": 167772160
+  },
+  "futureOuter": "/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-dispatch-ff770f81-r1",
+  "futureOutput": "/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-execution-ff770f81-r1",
+  "futurePathsProbed": false,
+  "genuineReferenceProtocol": {
+    "documents": 7,
+    "exactCommits": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "objectAvailability": "UNBOUND_PENDING_ROOT_EXACT_GENUINE_LIBUNISTRING_PACK",
+    "operationsPerDocument": [
+      "git cat-file -s",
+      "git cat-file blob"
+    ],
+    "originalGitHelperUnchanged": true,
+    "perReadTimeoutSeconds": 10,
+    "reads": 14,
+    "referenceBytes": 625161,
+    "syntheticAuthenticationAllowed": false
+  },
+  "historicalProfilesAndAttemptsQualification": "Original Mac1 and local profiles, attempts, refusals and source/NOT_RUN labels remain immutable. This is a separately selected hosted source profile; no automatic retry or fallback and no first-ever Libunistring execution claim.",
+  "hostedPeer": "PENDING_DIFFERENT_AUTHOR_SOURCE_REVIEW",
+  "inheritedMacFieldsQualification": "originalMacEntryLineage is retained historical source provenance, not the selected hosted interpreter or an authored new outer.",
+  "inheritedPolicyQualification": "Byte-exact fixed-source-policy.json retains the historical Mac1 rootPolicyAuthority. The selected hosted route is explicit here; the same filename-derived unobserved root policy, original single-GET/HTTP200/zero-follow/zero-retry policy, XZ policy and every guard remain unchanged.",
+  "nativeExporterPrepared": false,
+  "newCodecControls": "No controls are defined anew or replayed. The unchanged original XZ source and closed source review remain lineage; root owns any later qualification.",
+  "newCustodyRows": 0,
+  "newDependency": "No new dependency. The original standard-library lzma helper is reused with the fixed hosted /usr/bin/python3 interpreter; availability and checks remain future-run observations. No install or alternate decoder/interpreter is selected.",
+  "noAlternateInterpreterOrPackageInstall": true,
+  "originalDeadlines": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "externalSeconds": 660,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "originalDonorEntry": {
+    "bytes": 3374,
+    "sha256": "15b2727537fc67353ca775004859278fc163be908de93c8065683cefc00d3e56"
+  },
+  "originalMacEntryLineage": {
+    "bytes": 4493,
+    "path": "private/inputs/original-libpsl-mac-dispatch.py",
+    "sha256": "9cb6f2ff2c8739bba4bcb9cdb6eab69664c32ef48aead49fde96594d27d5c9e3"
+  },
+  "outerBinding": "No outer is authored here. Root must separately specialize the existing original hosted UNIT7 supervisor, bind genuine S4 and this profile closed source peer, and obtain the existing focused binding review before any actual.",
+  "outerStatus": "NOT_AUTHORED_ROOT_MUST_BIND_EXISTING_ORIGINAL_UNIT7_HOSTED_SUPERVISOR",
+  "packIdentity": null,
+  "plan": {
+    "bytes": 11516,
+    "sha256": "d054316f935e3833465dc7ea02f5f3b81d110756e3fb6488a03abd5bb6d63ebf"
+  },
+  "positiveReferenceAuthentication": "NOT_RUN",
+  "referenceBindings": {
+    "bytes": 2780,
+    "sha256": "ba0b94cb5c7aff1f704b2d0144c0a66bfdd6237f05934e363f88c61a5cbf0a07"
+  },
+  "referenceRecovery": {
+    "allSevenOriginalBodiesExact": true,
+    "freeze": {
+      "bytes": 1518,
+      "sha256": "25dd9b0890f83ed0c6ce382a31f3e1a94c835adaf761dcd5579948f7badc8e8c"
+    },
+    "report": {
+      "bytes": 6685,
+      "sha256": "ae287de6d1d01b949d80fca2db754b17a37524e89d71a882c0e802b700320096"
+    }
+  },
+  "runtimeFiles": [
+    "collect_libunistring_source.py",
+    "plan.json",
+    "reference-bindings.json"
+  ],
+  "runtimeHostSelection": {
+    "initialRoute": true,
+    "interpreter": "/usr/bin/python3",
+    "provider": "GitHub Actions hosted Linux",
+    "readinessEstablished": false,
+    "reservationCreated": false,
+    "resourceAdmissionGranted": false,
+    "runnerLabel": "ubuntu-24.04"
+  },
+  "runtimePlanKeys": [
+    "expectedSHA512",
+    "outputDirectory",
+    "referenceBindingsSHA256",
+    "url",
+    "xzCodecPolicy"
+  ],
+  "schemaVersion": 1,
+  "selectedSourceParentContext": {
+    "commit": "df9a2a6a334ae3ccbfd4cac6aae3d607a1312109",
+    "qualification": "Root-supplied assignment context only. Root must freshly verify the actual canonical parent before any genuine stage. This source preparation changes no custody and does not imply the context remains current."
+  },
+  "sourceBaseCommit": null,
+  "sourceCommit": null,
+  "sourceCustodyAccepted": false,
+  "sourcePrefix": "docs/runtime/linux/libunistring-source-ci-20261210",
+  "sourceRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "state": "DATA_ONLY_INITIAL_HOSTED_LIBUNISTRING_ENTRY_NOT_RUN",
+  "unit": "UNIT7_LIBUNISTRING_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1",
+  "workflowCommit": null
+}

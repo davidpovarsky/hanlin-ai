@@ -1,0 +1,28 @@
+{
+  "allowedIntegrityChecks": [
+    "CRC32",
+    "CRC64",
+    "SHA256"
+  ],
+  "alternateCodecOrAutomaticFallback": false,
+  "anyTrailingBytesAllowed": false,
+  "checkNoneAllowed": false,
+  "codecActualAndControls": "NOT_RUN",
+  "concatenatedStreamsAllowed": false,
+  "decoder": "lzma.LZMADecompressor",
+  "decoderMemoryLimitBytes": 67108864,
+  "decoderMemoryLimitIsProcessRSSQuota": false,
+  "expandedOverflowProbeBytes": 1,
+  "format": "FORMAT_XZ",
+  "inputChunkBytes": 65536,
+  "integrityCheckMustBeSupportedByRuntime": true,
+  "maximumCompressedBytes": 8388608,
+  "maximumExpandedBytes": 67108864,
+  "maximumOutputChunkBytes": 65536,
+  "originalSignalsAndDeadlineEnvelopeUnchanged": true,
+  "rawXZHeaderParser": false,
+  "schemaVersion": 1,
+  "singleStreamRequired": true,
+  "truncationAllowed": false,
+  "unknownOrUnsupportedChecksAllowed": false
+}
