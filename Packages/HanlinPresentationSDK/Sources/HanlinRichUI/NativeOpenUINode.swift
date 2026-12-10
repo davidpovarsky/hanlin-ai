@@ -18,6 +18,7 @@ struct NativeOpenUINode: View {
     @State private var chartInspection: String?
     @Environment(\.hanlinInspectionScope) private var inspectionScope
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// Local state of the original Tabs view, scoped like React's keyed renderer.
     /// The content sizes come from the existing JS evaluator, before projection.
@@ -902,7 +903,7 @@ struct NativeOpenUINode: View {
                     Text(current.alt).font(HanlinTypography.caption).foregroundStyle(.secondary)
                     HStack(spacing:10) {
                         ForEach(entries) { entry in
-                            Button { withAnimation(.snappy) { centeredPhotoID=entry.id } } label: {
+                            Button { withAnimation(reduceMotion ? nil : .snappy) { centeredPhotoID=entry.id } } label: {
                                 Circle().fill(current.id==entry.id ? Color.accentColor : .secondary.opacity(0.4)).frame(width:7,height:7)
                                     .frame(minWidth:44,minHeight:44).contentShape(Rectangle())
                             }.buttonStyle(.plain).accessibilityLabel(Text(verbatim:entry.alt))
