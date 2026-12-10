@@ -4,6 +4,22 @@ set -euo pipefail
 readonly SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly REPOSITORY_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 readonly LOCK_FILE="${REPOSITORY_ROOT}/RuntimeDependencies.lock.json"
+# Explicit CI retention mode; the no-argument staging route is unchanged.
+RETENTION_ONLY=false
+if [[ "$#" -ne 0 ]]; then
+  if [[ "$#" -ne 1 || "$1" != "--retain-verified-release" ]]; then
+    echo "Usage: prepare-runtime-core.sh [--retain-verified-release]" >&2
+    exit 1
+  fi
+  RETENTION_ONLY=true
+fi
+readonly RETENTION_ONLY
+readonly RETENTION_OUTPUT_ROOT="${REPOSITORY_ROOT}/build/verified-release-retention"
+if [[ "${RETENTION_ONLY}" == "true" && -n "${RUNTIME_CORE_ARTIFACT_RUN_ID:-}" ]]; then
+  echo "Verified release retention requires the explicit release route, not an artifact run override." >&2
+  exit 1
+fi
+
 readonly WORK_ROOT="$(mktemp -d)"
 
 cleanup() {
@@ -19,6 +35,10 @@ node "${SCRIPT_DIR}/validate-runtime-lock.mjs" "${LOCK_FILE}"
 
 readonly CURRENT_DEPENDENCY_HASH="$(node "${SCRIPT_DIR}/compute-runtime-dependency-hash.mjs" "${LOCK_FILE}")"
 readonly DEPENDENCY_HASH="$(read_lock 'lock.runtimeBundle.artifactDependencyHash || ""')"
+if [[ "${RETENTION_ONLY}" == "true" && -z "${DEPENDENCY_HASH}" ]]; then
+  echo "Verified release retention requires an explicit locked artifact dependency hash." >&2
+  exit 1
+fi
 # Existing verified binaries can serve a changed JS Host only when all native
 # source/archive/patch/build-script inputs still match their recorded producer.
 if [[ -n "${DEPENDENCY_HASH}" ]]; then
@@ -110,6 +130,138 @@ node -e '
     throw new Error("Runtime lock verification is not finalized");
   }
 ' "${PAYLOAD_ROOT}" "${LOCK_FILE}" "${ARTIFACT_DEPENDENCY_HASH}" "${EXPECTED_NODE_SHA256}" "${NODE_VERSION}"
+
+# Retain only after every original archive/native/provenance check above passed.
+# Original payload/provenance bytes stay unchanged; this does not run fresh smoke.
+if [[ "${RETENTION_ONLY}" == "true" ]]; then
+  if [[ -L "${REPOSITORY_ROOT}/build" || -e "${RETENTION_OUTPUT_ROOT}" || -L "${RETENTION_OUTPUT_ROOT}" ]]; then
+    echo "Refusing an existing or redirected verified release retention output." >&2
+    exit 1
+  fi
+  mkdir -p "${REPOSITORY_ROOT}/build"
+  mkdir "${RETENTION_OUTPUT_ROOT}"
+  mkdir "${RETENTION_OUTPUT_ROOT}/runtime-bundle"
+  cp "${BUNDLE_ARCHIVE}" "${RETENTION_OUTPUT_ROOT}/${BUNDLE_NAME}"
+  for retained_metadata in RuntimeManifest.json RuntimeProvenance.json NodeMobile-smoke.json; do
+    cp "${PAYLOAD_ROOT}/${retained_metadata}" "${RETENTION_OUTPUT_ROOT}/runtime-bundle/${retained_metadata}"
+  done
+  retained_bundle_sha256="$(shasum -a 256 "${RETENTION_OUTPUT_ROOT}/${BUNDLE_NAME}" | awk '{print $1}')"
+  if [[ "${retained_bundle_sha256}" != "${EXPECTED_BUNDLE_SHA256}" ]]; then
+    echo "Retained RuntimeCore archive differs from the verified locked bytes." >&2
+    exit 1
+  fi
+  node - "${REPOSITORY_ROOT}" "${PAYLOAD_ROOT}" "${RETENTION_OUTPUT_ROOT}" \
+    "${ARTIFACT_DEPENDENCY_HASH}" "${BUNDLE_NAME}" "${retained_bundle_sha256}" <<'RETENTION_NODE'
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const [repositoryRoot, payloadRoot, outputRoot, artifactHash, bundleName, archiveSHA256] = process.argv.slice(2);
+const sha256 = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
+const lockBytes = fs.readFileSync(path.join(repositoryRoot, 'RuntimeDependencies.lock.json'));
+const lock = JSON.parse(lockBytes);
+const declared = lock.runtimeBundle;
+const run = {
+  repository: process.env.GITHUB_REPOSITORY,
+  runId: process.env.GITHUB_RUN_ID,
+  attempt: process.env.GITHUB_RUN_ATTEMPT,
+  head: process.env.GITHUB_SHA,
+  workflowRef: process.env.GITHUB_WORKFLOW_REF,
+  workflowSHA: process.env.GITHUB_WORKFLOW_SHA,
+  job: process.env.GITHUB_JOB
+};
+if (run.repository !== declared.releaseRepository ||
+    !/^[1-9][0-9]*$/.test(run.runId || '') || !/^[1-9][0-9]*$/.test(run.attempt || '') ||
+    !/^[a-f0-9]{40}$/.test(run.head || '') || !/^[a-f0-9]{40}$/.test(run.workflowSHA || '') ||
+    typeof run.workflowRef !== 'string' ||
+    !run.workflowRef.startsWith(run.repository + '/.github/workflows/') ||
+    !run.workflowRef.includes('@') ||
+    typeof run.job !== 'string' || run.job.length === 0) {
+  throw new Error('Verified release retention requires the actual same-repository CI run and workflow identity');
+}
+if (declared.artifactDependencyHash !== artifactHash || declared.sha256 !== archiveSHA256 ||
+    !/^[a-f0-9]{64}$/.test(declared.nativeInputSHA256 || '') ||
+    !/^[a-f0-9]{40}$/.test(declared.sourceCommit || '') ||
+    bundleName !== 'hanlin-runtime-' + artifactHash + '.zip') {
+  throw new Error('Retention metadata does not match the explicit native lock declarations');
+}
+const originalMetadata = ['RuntimeManifest.json', 'RuntimeProvenance.json', 'NodeMobile-smoke.json'].map(name => {
+  const original = fs.readFileSync(path.join(payloadRoot, name));
+  const retained = fs.readFileSync(path.join(outputRoot, 'runtime-bundle', name));
+  if (!original.equals(retained)) throw new Error('Original runtime metadata changed during retention: ' + name);
+  return {path: 'runtime-bundle/' + name, bytes: retained.length, sha256: sha256(retained), exactOriginalBytes: true};
+});
+const sourceFiles = [
+  'RuntimeDependencies.lock.json',
+  '.github/workflows/build-runtime-bundle.yml',
+  'Scripts/Runtime/prepare-runtime-core.sh',
+  'Scripts/Runtime/runtime_native_identity.py'
+].map(name => {
+  const bytes = fs.readFileSync(path.join(repositoryRoot, name));
+  return {path: name, bytes: bytes.length, sha256: sha256(bytes)};
+});
+const identityFiles = [
+  ['runtime-bundle.sha256', archiveSHA256 + '  ' + bundleName + '\n'],
+  ['runtime-dependency-hash.txt', artifactHash + '\n'],
+  ['runtime-bundle-name.txt', bundleName + '\n']
+].map(([name, text]) => {
+  const bytes = Buffer.from(text, 'utf8');
+  fs.writeFileSync(path.join(outputRoot, name), bytes, {flag: 'wx'});
+  return {path: name, bytes: bytes.length, sha256: sha256(bytes), derivedFromVerifiedLock: true};
+});
+const receipt = {
+  schemaVersion: 1,
+  operation: 'VERIFIED_RELEASE_RETENTION',
+  status: 'VERIFIED_LOCKED_BYTES_RETAINED',
+  retentionRun: run,
+  retentionSourceFiles: sourceFiles,
+  sourceRelease: {
+    repository: declared.releaseRepository,
+    tag: declared.releaseTagPrefix + artifactHash,
+    assetName: bundleName,
+    route: 'EXPLICIT_LOCKED_RELEASE',
+    releaseAssetId: null,
+    separateReleaseMetadataReceiptCaptured: false
+  },
+  originalNativeDeclarations: {
+    artifactDependencyHash: artifactHash,
+    bundleSHA256: declared.sha256,
+    nodeXCFrameworkSHA256: lock.node.xcframeworkSha256,
+    nativeInputSHA256: declared.nativeInputSHA256,
+    lockDeclaredSourceCommit: declared.sourceCommit
+  },
+  retainedArchive: {
+    path: bundleName,
+    bytes: fs.statSync(path.join(outputRoot, bundleName)).size,
+    sha256: archiveSHA256,
+    exactDownloadedArchiveBytes: true
+  },
+  retainedOriginalMetadata: originalMetadata,
+  derivedIdentityFiles: identityFiles,
+  validation: {
+    originalLockValidationPassed: true,
+    originalNativeInputVerificationPassed: true,
+    originalArchiveSHA256Passed: true,
+    originalRequiredMemberAndFrameworkChecksPassed: true,
+    originalRecordedProvenanceAndSmokeConditionsPassed: true,
+    exportedArchiveSHA256Passed: true,
+    exportedOriginalMetadataByteEqualityPassed: true
+  },
+  boundaries: {
+    originalProvenanceRewritten: false,
+    originalNativeSourceRelabeled: false,
+    freshNativeBuildExecuted: false,
+    freshNativeSmokeExecuted: false,
+    hostPreparationOrTestsExecutedHere: false,
+    currentCandidateProofProduced: false,
+    immutableReleaseModified: false,
+    sourceCustodyAdded: 0
+  }
+};
+fs.writeFileSync(path.join(outputRoot, 'RuntimeRetention.json'), JSON.stringify(receipt, null, 2) + '\n', {flag: 'wx'});
+RETENTION_NODE
+  echo "Retained verified release ${ARTIFACT_DEPENDENCY_HASH}; no native build, fresh smoke or candidate proof was produced."
+  exit 0
+fi
 
 node_vendor="${REPOSITORY_ROOT}/Vendor/NodeMobile"
 python_vendor="${REPOSITORY_ROOT}/Vendor/Python"
