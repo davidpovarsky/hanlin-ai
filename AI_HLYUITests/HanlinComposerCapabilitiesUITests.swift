@@ -68,6 +68,82 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
                       "Removing the last attachment must restore the empty composer")
     }
 
+    func testChildActionSearchFindsItsOriginalMiniAppAndKeepsSelectedAction() throws {
+        let input = launch()
+        clear(input)
+        let draft = "Sefaria action draft שלום 🌍 " + UUID().uuidString
+        input.typeText(draft)
+        expectValue(draft, in: input)
+        let activityCount = toolActivities.count
+        let reference = "7:miniApp17:nativeapp.sefaria14:assistantTools"
+
+        openBubble()
+        tapInBubble(app.buttons["hanlin-composer-open-capabilities"].firstMatch)
+        let search = app.textFields["hanlin-capability-search"].firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("sefaria_search")
+        // The original parent has assistantTools as its capability ID. This
+        // child-only query must retain that parent, not select a standalone tool.
+        let parent = app.buttons["hanlin-capability-attach-" + reference].firstMatch
+        XCTAssertTrue(parent.waitForExistence(timeout: 5),
+                      "Searching an original child action must expose its MiniApp parent")
+        tapInBubble(parent)
+        let action = app.buttons["hanlin-capability-action-" + reference + "-sefaria_search"].firstMatch
+        XCTAssertTrue(action.waitForExistence(timeout: 5))
+        XCTAssertEqual(action.label, "Search Texts")
+        action.tap()
+
+        XCTAssertTrue(configurationDone.waitForExistence(timeout: 5))
+        let limit = app.textFields["hanlin-capability-input-limit"].firstMatch
+        revealInBubble(limit)
+        expectValue("5", in: limit)
+        XCTAssertFalse(app.navigationBars["Sefaria"].exists,
+                       "Selecting the assistant action must keep the real chat composer open")
+        tapInBubble(configurationDone)
+        closeBubble()
+        expectValue(draft, in: input)
+        let chip = editChip(reference: reference)
+        XCTAssertTrue(chip.waitForExistence(timeout: 5))
+        XCTAssertTrue(chip.label.contains("Search Texts"), chip.label)
+        XCTAssertTrue(input.exists && input.isHittable)
+        let selectedIdentifier = chip.identifier
+        let editPrefix = "hanlin-capability-edit-"
+        let editSuffix = "-" + reference
+        let attachmentID = try XCTUnwrap(UUID(uuidString: String(
+            selectedIdentifier.dropFirst(editPrefix.count).dropLast(editSuffix.count))))
+        XCTAssertEqual(toolActivities.count, activityCount,
+                       "Selecting a child action must not add assistant tool activity")
+
+        chip.tap()
+        XCTAssertTrue(configurationDone.waitForExistence(timeout: 5))
+        revealInBubble(limit)
+        expectValue("5", in: limit)
+        tapInBubble(configurationDone)
+        closeBubble()
+        expectValue(draft, in: input)
+        XCTAssertEqual(chip.identifier, selectedIdentifier,
+                       "Editing must retain the same provider-scoped attachment")
+        XCTAssertTrue(chip.label.contains("Search Texts"), chip.label)
+        let remove = app.buttons["hanlin-capability-remove-" + attachmentID.uuidString].firstMatch
+        XCTAssertTrue(remove.waitForExistence(timeout: 5))
+        let removeButtons = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH 'hanlin-capability-remove-'"))
+        XCTAssertEqual(removeButtons.count, 1,
+                       "The child action must remain one attachment to its original parent")
+        let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        screenshot.name = "production-sefaria-child-action-retained"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        XCTAssertTrue(remove.isHittable)
+        remove.tap()
+        XCTAssertTrue(remove.waitForNonExistence(timeout: 5))
+        XCTAssertFalse(editChip(reference: reference).exists)
+        expectValue(draft, in: input)
+        XCTAssertEqual(toolActivities.count, activityCount,
+                       "Reopening and removing the selected action must not execute it")
+    }
+
     func testMentionAndSlashPreserveHebrewTextAtTheRealCaretAndInsertTheSameIdentity() throws {
         let input = launch(language: "he", locale: "he_IL")
         clear(input)

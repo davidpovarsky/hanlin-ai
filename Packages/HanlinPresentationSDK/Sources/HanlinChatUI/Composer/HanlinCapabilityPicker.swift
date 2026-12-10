@@ -21,11 +21,24 @@ public struct HanlinCapabilityPicker: View {
     }
 
     private var filtered: [HanlinComposerCapabilityDescriptor] {
+        Self.matchingCapabilities(capabilities, query: query)
+    }
+
+    /// Search the original parent and its existing actions, returning the same
+    /// descriptors so selection, configuration and action identity stay intact.
+    static func matchingCapabilities(_ capabilities: [HanlinComposerCapabilityDescriptor],
+                                     query: String) -> [HanlinComposerCapabilityDescriptor] {
         let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        return capabilities.filter {
-            term.isEmpty || $0.composerDisplayName.localizedStandardContains(term)
-                || $0.summary.localizedStandardContains(term)
-                || $0.reference.capabilityID.localizedStandardContains(term)
+        guard !term.isEmpty else { return capabilities }
+        return capabilities.filter { capability in
+            capability.composerDisplayName.localizedStandardContains(term)
+                || capability.summary.localizedStandardContains(term)
+                || capability.reference.capabilityID.localizedStandardContains(term)
+                || capability.actions.contains { action in
+                    action.composerDisplayName.localizedStandardContains(term)
+                        || action.summary.localizedStandardContains(term)
+                        || action.id.localizedStandardContains(term)
+                }
         }
     }
 

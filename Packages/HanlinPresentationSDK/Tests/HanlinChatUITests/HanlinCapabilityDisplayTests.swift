@@ -59,4 +59,50 @@ struct HanlinCapabilityDisplayTests {
         #expect(HanlinMorphGeometry.panelSpacingScale(availableHeight: 800, accessoryHeight: 60,
                                                       inputHeight: 102, toolbarHeight: 44) == 1)
     }
+
+    @MainActor
+    @Test(arguments: ["Look up", "look UP", "private_action", "  Look up  "])
+    func pickerFindsAnExistingChildActionWithoutChangingItsParent(_ query: String) {
+        let selected = descriptor.makeAttachment(actionID: "private_action")
+        let results = HanlinCapabilityPicker.matchingCapabilities([descriptor], query: query)
+        #expect(results == [descriptor])
+        #expect(results.first?.actions == descriptor.actions)
+        #expect(results.first?.makeAttachment(actionID: selected.actionID).reference == selected.reference)
+        #expect(selected.actionID == "private_action")
+    }
+
+    @MainActor
+    @Test func pickerFindsHebrewActionLabelsAndActionDescriptions() {
+        let hebrew = HanlinComposerCapabilityDescriptor(
+            reference: .init(kind: .miniApp, sourceID: "saved.library", capabilityID: "assistantTools"),
+            title: "Library",
+            actions: [.init(id: "lookup_original_source", title: "חיפוש במאגר",
+                            summary: "Find sources from the original collection")])
+        for query in ["חיפוש", "original collection", "lookup_original_source"] {
+            #expect(HanlinCapabilityPicker.matchingCapabilities([hebrew], query: query) == [hebrew])
+        }
+        #expect(hebrew.composerDisplayName == "Library",
+                "Searchable action metadata must not replace the visible parent label")
+        #expect(hebrew.actions.first?.composerDisplayName == "חיפוש במאגר")
+    }
+
+    @MainActor
+    @Test func pickerPreservesOrderingIndependentProvidersAndExistingParentSearch() {
+        let other = HanlinComposerCapabilityDescriptor(
+            reference: .init(kind: .miniApp, sourceID: "another.provider", capabilityID: "other_tool"),
+            title: "Second collection",
+            actions: [.init(id: "private_action", title: "Look up"),
+                      .init(id: "another_match", title: "Look up another source")])
+        let catalog = [other, descriptor]
+        #expect(HanlinCapabilityPicker.matchingCapabilities(catalog, query: " \n ") == catalog)
+        #expect(HanlinCapabilityPicker.matchingCapabilities(catalog, query: "Look up") == catalog,
+                "Multiple matching actions must not duplicate or reorder their original parents")
+        #expect(HanlinCapabilityPicker.matchingCapabilities(catalog, query: "Library") == [descriptor])
+        #expect(HanlinCapabilityPicker.matchingCapabilities(catalog, query: "internal_tool") == [descriptor])
+        #expect(HanlinCapabilityPicker.matchingCapabilities(catalog, query: "no such capability").isEmpty)
+        let first = other.makeAttachment(actionID: "private_action")
+        let second = descriptor.makeAttachment(actionID: "private_action")
+        #expect(first.reference != second.reference && first.selectionKey != second.selectionKey)
+        #expect(other.actions.count == 2 && descriptor.actions.count == 1)
+    }
 }
