@@ -21,9 +21,12 @@ def fingerprint(text: str) -> dict:
 def compare_text(source: str, output: str) -> dict:
     offset = next((index for index, (a, b) in enumerate(zip(source, output)) if a != b),
                   min(len(source), len(output)))
+    source_bytes, output_bytes = source.encode("utf-8"), output.encode("utf-8")
+    byte_offset = next((index for index, (a, b) in enumerate(zip(source_bytes, output_bytes)) if a != b),
+                       min(len(source_bytes), len(output_bytes)))
     return {"status": "MATCH" if source == output else "DIVERGED",
             "firstDifferentScalar": None if source == output else offset,
-            "firstDifferentUTF8Byte": None if source == output else len(source[:offset].encode("utf-8")),
+            "firstDifferentUTF8Byte": None if source == output else byte_offset,
             "source": fingerprint(source), "output": fingerprint(output)}
 
 
