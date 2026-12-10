@@ -205,11 +205,15 @@ public actor HanlinMiniAppDataStore {
         area: HanlinMiniAppDataArea,
         path: String
     ) throws -> URL {
-        guard !path.isEmpty, path.utf8.count <= 8_192, !path.hasPrefix("/"),
-              !path.contains("\\"), !path.contains("\0") else {
+        let pathBytes = path.utf8
+        guard !path.isEmpty, pathBytes.count <= 8_192, pathBytes.first != 0x2F,
+              !pathBytes.contains(0x5C), !pathBytes.contains(0) else {
             throw HanlinMiniAppDataError.invalidPath(path)
         }
-        let components = path.split(separator: "/", omittingEmptySubsequences: false)
+        // A combining scalar can share a Character with a slash.
+        // Filesystem components are delimited by the literal slash byte.
+        let components = pathBytes.split(separator: 0x2F, omittingEmptySubsequences: false)
+            .map { String(decoding: $0, as: UTF8.self) }
         guard components.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." }) else {
             throw HanlinMiniAppDataError.invalidPath(path)
         }
