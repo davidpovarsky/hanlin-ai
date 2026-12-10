@@ -954,6 +954,17 @@ jobs:
             -p 'test_*.py' \
             -v 2>&1 | tee "$LOG_DIR/00-xcode-cache-input-tests.log"
 
+      - name: Test original SDK installer
+        if: ${{ needs.plan-affected-validation.outputs.run_ci_router == 'true' || needs.plan-affected-validation.outputs.run_full_validation == 'true' }}
+        timeout-minutes: 10
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONPATH: Scripts/SDK/tests
+          HANLIN_SDK_TEST_ROOT: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest -v test_install 2>&1 | tee "$LOG_DIR/00-sdk-installer-tests.log"
+
       - name: Restore Phase 1 SwiftPM build cache
         if: ${{ !inputs.force_clean_build && (needs.plan-affected-validation.outputs.run_platform_contracts == 'true' || needs.plan-affected-validation.outputs.run_full_validation == 'true') }}
         id: phase1-spm-cache
