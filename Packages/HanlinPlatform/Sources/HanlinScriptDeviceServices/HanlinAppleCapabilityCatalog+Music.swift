@@ -94,9 +94,15 @@ extension HanlinAppleCapabilityCatalog {
             case .setShuffle: required += ["shuffleMode"]
             default: break
             }
+            var request = object(fields, required: required)
+            if operation == .editPlaylist {
+                request["anyOf"] = ["name", "description", "authorDisplayName", "items"].map {
+                    ["required": [$0]]
+                }
+            }
             let title = titles[operation]!
             var descriptor = descriptor(operationID: "music." + operation.rawValue, family: "music", framework: "MusicKit",
-                english: title.0, hebrew: title.1, request: object(fields, required: required), response: response,
+                english: title.0, hebrew: title.1, request: request, response: response,
                 swiftSymbol: "HanlinAppleMusicService.execute(_: HanlinMusicRequest) async throws -> HanlinMusicResult",
                 sourceFile: "HanlinAppleMusicService.swift",
                 sideEffect: operation.mutatesLibrary ? "write" : (operation.controlsPlayback ? "controlPlayback" :
