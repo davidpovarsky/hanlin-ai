@@ -27,6 +27,7 @@ BOOTSTRAP_PATTERNS = (
     "/Packages/*/Package.swift", "/AI_HLY.xcodeproj/project.pbxproj",
     "/Packages/HanlinExpoNativeAPI/Sources/Package.swift",
     "/Packages/HanlinExpoNativeAPI/Artifacts/Package.swift",
+    "/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
     "/AI_HLY/Downstream/RuntimeCore/Node/Package.swift",
     "/Vendor/NodeMobile/Package.swift",
     "/AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
