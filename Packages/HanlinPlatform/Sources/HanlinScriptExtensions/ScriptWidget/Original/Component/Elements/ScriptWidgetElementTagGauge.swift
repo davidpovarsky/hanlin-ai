@@ -83,7 +83,6 @@ class ScriptWidgetElementTagGauge {
         var angle = 260.0
         var thickness = 10
         var needleColor = defaultColor
-        var label = "\(Int(value * 100))%"
         var title = ""
         var sections = [
             MineGaugeViewSection(color: .green, value: 0.1),
@@ -102,6 +101,8 @@ class ScriptWidgetElementTagGauge {
         }
         guard value.isFinite, value >= 0 else { return AnyView(Text("Invalid gauge value")) }
         if value > 1 { value = 1 }
+
+        var label = "\(Int(value * 100))%"
 
         if let angleString = element.getPropString("angle") {
             angle = Double(angleString) ?? 260

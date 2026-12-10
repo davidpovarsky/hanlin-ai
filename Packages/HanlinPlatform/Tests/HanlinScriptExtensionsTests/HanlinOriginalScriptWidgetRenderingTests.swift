@@ -68,6 +68,38 @@ struct HanlinOriginalScriptWidgetRenderingTests {
         try save(stringHigh, name: "gauge-system-string-high.png")
     }
 
+    @Test func originalGaugeDefaultLabelTracksValueAndPreservesExplicitLabel() throws {
+        let context = try context()
+        let sections = ##"[{"color":"#ff0000","value":"0.5"},{"color":"#0000ff","value":"0.5"}]"##
+        @MainActor func gauge(_ value: Any, label: String? = nil) throws -> Data {
+            var props: [AnyHashable: Any] = ["value": value, "sections": sections]
+            if let label { props["label"] = label }
+            let element = ScriptWidgetRuntimeElement(tagString: "gauge", props: props, children: [])
+            return try raster(element: frozenElement(element).nativeElement(), context: context)
+        }
+
+        for (value, expectedLabel, suffix) in [(0.1, "10%", "low"), (0.8, "80%", "high")] {
+            let actual = try gauge(value)
+            let explicitExpected = try gauge(value, label: expectedLabel)
+            let originalStaleDefault = try gauge(value, label: "60%")
+            let stringValue = try gauge(String(value))
+            #expect(actual == explicitExpected, "Original Gauge default label does not match \(expectedLabel)")
+            #expect(actual != originalStaleDefault, "Original Gauge retained the stale 60% default label")
+            #expect(actual == stringValue, "Original Gauge numeric/string values changed the default label")
+            try save(actual, name: "gauge-default-label-\(suffix).png")
+        }
+
+        let explicitLow = try gauge(0.1, label: "Pinned label")
+        let explicitHigh = try gauge(0.8, label: "Pinned label")
+        let defaultLow = try gauge(0.1)
+        let defaultHigh = try gauge(0.8)
+        #expect(explicitLow != defaultLow, "Original Gauge ignored its explicit label override")
+        #expect(explicitHigh != defaultHigh, "Original Gauge replaced its explicit label with the default")
+        #expect(explicitLow != explicitHigh, "Original Gauge ignored the needle value with the same explicit label")
+        try save(explicitLow, name: "gauge-explicit-label-low.png")
+        try save(explicitHigh, name: "gauge-explicit-label-high.png")
+    }
+
     @Test(arguments: ["hstack", "vstack", "zstack", "hgrid", "vgrid", "text", "date", "image", "gif", "spacer", "rect", "capsule", "ellipse", "circle", "gauge", "chart", "link", "divider", "line", "roundedrect", "icon", "label", "progress", "ring", "badge", "chip", "stat", "button", "toggle"])
     func originalTagProducesDistinctNativeRaster(tag: String) throws {
         let root = FileManager.default.temporaryDirectory.appending(path: "hanlin-original-raster-\(UUID().uuidString)")
