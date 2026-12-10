@@ -106,6 +106,19 @@ public struct HanlinToolInvocationLimits: Codable, Hashable, Sendable {
     public let timeoutMilliseconds: Int64
     public let maximumOutputBytes: Int
 
+    private enum CodingKeys: String, CodingKey {
+        case timeoutMilliseconds
+        case maximumOutputBytes
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        try self.init(
+            timeoutMilliseconds: container.decode(Int64.self, forKey: .timeoutMilliseconds),
+            maximumOutputBytes: container.decode(Int.self, forKey: .maximumOutputBytes)
+        )
+    }
+
     public init(
         timeoutMilliseconds: Int64 = 30_000,
         maximumOutputBytes: Int = 1_048_576
@@ -212,6 +225,25 @@ public struct HanlinToolProgressEvent: Codable, Hashable, Sendable {
     public let timestamp: Date
     public let fractionCompleted: Double?
     public let message: String?
+
+    private enum CodingKeys: String, CodingKey {
+        case invocationID
+        case sequence
+        case timestamp
+        case fractionCompleted
+        case message
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        try self.init(
+            invocationID: container.decode(HanlinToolInvocationID.self, forKey: .invocationID),
+            sequence: container.decode(UInt64.self, forKey: .sequence),
+            timestamp: container.decode(Date.self, forKey: .timestamp),
+            fractionCompleted: container.decodeIfPresent(Double.self, forKey: .fractionCompleted),
+            message: container.decodeIfPresent(String.self, forKey: .message)
+        )
+    }
 
     public init(
         invocationID: HanlinToolInvocationID,
