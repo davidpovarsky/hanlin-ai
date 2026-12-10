@@ -632,7 +632,14 @@ extension HanlinValue: Codable {
             self = .integer(value)
         case "number":
             let payload = try container.decode(String.self, forKey: .value)
-            guard payload.count == 16, let bits = UInt64(payload, radix: 16) else {
+            guard payload.utf8.count == 16,
+                  payload.utf8.allSatisfy({ byte in
+                      (0x30...0x39).contains(byte) ||
+                          (0x41...0x46).contains(byte) ||
+                          (0x61...0x66).contains(byte)
+                  }),
+                  let bits = UInt64(payload, radix: 16)
+            else {
                 throw DecodingError.dataCorruptedError(
                     forKey: .value,
                     in: container,
@@ -945,7 +952,14 @@ extension HanlinJSONValue: Codable {
             self = .integer(value)
         case "number":
             let payload = try container.decode(String.self, forKey: .value)
-            guard payload.count == 16, let bits = UInt64(payload, radix: 16) else {
+            guard payload.utf8.count == 16,
+                  payload.utf8.allSatisfy({ byte in
+                      (0x30...0x39).contains(byte) ||
+                          (0x41...0x46).contains(byte) ||
+                          (0x61...0x66).contains(byte)
+                  }),
+                  let bits = UInt64(payload, radix: 16)
+            else {
                 throw DecodingError.dataCorruptedError(
                     forKey: .value,
                     in: container,
