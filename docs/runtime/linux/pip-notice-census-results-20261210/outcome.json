@@ -1,0 +1,474 @@
+{
+  "authorityContext": {
+    "basis": "Root's explicit authoring handoff; historical baseline is not recomputed by this saved-data projection.",
+    "gateDisposition": "G0, G1 and G6 remain OPEN. This diagnostic grants no acceptance or permission.",
+    "newRows": 0,
+    "originalDenominator": 266,
+    "qualifiedRows": 238,
+    "remainingRows": 28
+  },
+  "census": {
+    "archiveMembersExtracted": 0,
+    "candidates": [
+      {
+        "archivePath": "pip-26.2.1/LICENSE.txt",
+        "bytes": 1093,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/docs/html/copyright.rst",
+        "bytes": 215,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "4b6d610ad841d556e2ddf6636d8e2d5bf307e7e83450b12010ee075e2032c939",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/cachecontrol/LICENSE.txt",
+        "bytes": 558,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/certifi/LICENSE",
+        "bytes": 989,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/distlib/LICENSE.txt",
+        "bytes": 14531,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/distro/LICENSE",
+        "bytes": 11325,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/idna/LICENSE.md",
+        "bytes": 1541,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/msgpack/COPYING",
+        "bytes": 614,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/packaging/LICENSE",
+        "bytes": 197,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/packaging/LICENSE.APACHE",
+        "bytes": 10174,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/packaging/LICENSE.BSD",
+        "bytes": 1344,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/pkg_resources/LICENSE",
+        "bytes": 1023,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/platformdirs/LICENSE",
+        "bytes": 1089,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/pygments/LICENSE",
+        "bytes": 1331,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/pyproject_hooks/LICENSE",
+        "bytes": 1081,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/requests/LICENSE",
+        "bytes": 10142,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/resolvelib/LICENSE",
+        "bytes": 751,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/rich/LICENSE",
+        "bytes": 1056,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/tomli/LICENSE",
+        "bytes": 1072,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/tomli_w/LICENSE",
+        "bytes": 1072,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/truststore/LICENSE",
+        "bytes": 1086,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/src/pip/_vendor/urllib3/LICENSE.txt",
+        "bytes": 1093,
+        "decodeFailure": null,
+        "encodingStatus": "STRICT_UTF8_VALID",
+        "evidenceClass": "FILENAME_SELECTED_TEXT_CANDIDATE",
+        "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+        "utf8Valid": true
+      },
+      {
+        "archivePath": "pip-26.2.1/tests/data/packages/license.dist-0.1-py2.py3-none-any.whl",
+        "bytes": 1789,
+        "decodeFailure": {
+          "encoding": "utf-8",
+          "end": 18,
+          "message": "'utf-8' codec can't decode byte 0xff in position 17: invalid start byte",
+          "reason": "invalid start byte",
+          "start": 17,
+          "type": "UnicodeDecodeError"
+        },
+        "encodingStatus": "NON_UTF8_OPAQUE_BYTES",
+        "evidenceClass": "FILENAME_SELECTED_OPAQUE_CANDIDATE_NOT_LICENSE_TEXT",
+        "sha256": "30142fba5d2f66fac0340263180b5baed529a9f8358e46c8766fed916b85764e",
+        "utf8Valid": false
+      },
+      {
+        "archivePath": "pip-26.2.1/tests/data/packages/license.dist-0.2-py2.py3-none-any.whl",
+        "bytes": 1770,
+        "decodeFailure": {
+          "encoding": "utf-8",
+          "end": 16,
+          "message": "'utf-8' codec can't decode byte 0xeb in position 15: invalid continuation byte",
+          "reason": "invalid continuation byte",
+          "start": 15,
+          "type": "UnicodeDecodeError"
+        },
+        "encodingStatus": "NON_UTF8_OPAQUE_BYTES",
+        "evidenceClass": "FILENAME_SELECTED_OPAQUE_CANDIDATE_NOT_LICENSE_TEXT",
+        "sha256": "f3d9a8fdd2cfb184c4be78704c681162a6366dc74dd2d333aa990d2dd59b4efa",
+        "utf8Valid": false
+      }
+    ],
+    "expandedBytesIncludingHeadersAndPadding": 16332800,
+    "inventoryBytes": 261210,
+    "linksRecordedWithoutFollowing": 0,
+    "logicalMemberCount": 1228,
+    "noticeBytes": 66936,
+    "noticeSelectionScope": "Unchanged original LICENSE/COPYING/NOTICE/COPYRIGHT basenames and root README; every selected payload within original caps retained as exact strict UTF-8 text or opaque .bin bytes; opaque bytes are not license text, and selector completion is neither legal clearance nor complete notice inventory",
+    "opaqueCandidateBytes": 3559,
+    "opaqueCandidateCount": 2,
+    "opaqueCandidatesAreLicenseText": false,
+    "physicalTar": {
+      "extensionHeaderCount": 1,
+      "physicalHeaderCountIncludingExtensions": 1229
+    },
+    "preexistingMemberComparisons": 0,
+    "selectedCandidateCount": 24,
+    "strictUTF8CandidateBytes": 63377,
+    "strictUTF8TextCandidateCount": 22
+  },
+  "classification": "DIAGNOSTIC_COMPLETE_NONACCEPTING",
+  "executionOutputIdentities": {
+    "collectorStderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "collectorStdout": {
+      "bytes": 15232,
+      "sha256": "9645a1f3057b0aff88a0920a961cb871d79df54f026852dd04226de27b614ee1"
+    },
+    "receiptIdentityFromStdout": {
+      "bytes": 17373,
+      "sha256": "74601f82541a208831f76a1f2a98ceed5521f99520ca81061043fb1bc749c284"
+    }
+  },
+  "limits": [
+    "This derived evidence reports an already closed diagnostic; it is neither a new invocation nor an accepting source-custody result.",
+    "The original selector completed within its existing limits. Filename selection and strict UTF-8 decoding do not establish license meaning, complete notice inventory, legal clearance or distribution permission.",
+    "The two wheel-name testfixture candidates remain opaque bytes, explicitly not license text. No nested ZIP inspection or interpretation is claimed.",
+    "Archive, inventory, text and opaque payload identities are inherited from the saved original receipt. This author read only saved JSON/text metadata and did not open, hash, parse, copy or decode any payload.",
+    "Provider duration, collector work duration, collector final duration and outer duration are distinct original measurements. Their raw numeric tokens are preserved rather than substituted or summed.",
+    "The stdout receipt serialization, persisted receipt and provider serialization remain distinct private originals. Typed and numeric equality is checked only at their documented embedded-record boundaries.",
+    "The two closure observations concern the recorded known leader and process group. They are not proof of host-wide or complete-descendant absence.",
+    "Saved storage observations are historical measurements, not physical release, reclaimed capacity, a hard quota or fresh admission.",
+    "The runtime retained-input binding still names the original failed receipt. Subsequent diagnostics do not rewrite that failure, another failure, or a frozen SOURCE/NOT_RUN snapshot.",
+    "Reference-authentication labels retain their original limits, including no asserted source Git revision, no signature assurance and no other-input completeness or patch recollection.",
+    "No target execution, original operation, source-authentication replay, archive or notice payload read, process/resource query, network request, Git operation or canonical mutation was performed while authoring this cohort."
+  ],
+  "originalInputBinding": {
+    "after": {
+      "archiveIdentity": {
+        "bytes": 9301563,
+        "sha256": "65cac79de403d368cc8333f3d9981f293248dc336662338749693ff99659d5e3",
+        "sha512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0"
+      },
+      "priorReceiptIdentity": {
+        "bytes": 7335,
+        "sha256": "e76c9eb2bbe91b09180d5a40bf51917b16f2e2dce020585e9b21d934b484170e"
+      }
+    },
+    "before": {
+      "archiveIdentity": {
+        "bytes": 9301563,
+        "sha256": "65cac79de403d368cc8333f3d9981f293248dc336662338749693ff99659d5e3",
+        "sha512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0"
+      },
+      "priorReceiptIdentity": {
+        "bytes": 7335,
+        "sha256": "e76c9eb2bbe91b09180d5a40bf51917b16f2e2dce020585e9b21d934b484170e"
+      }
+    },
+    "beforeAfterIdentitiesEqual": true,
+    "originalArchiveStorageDisposition": "READ_ONLY_ORIGINAL_FILE_NOT_COPIED_OR_RENAMED",
+    "originalFailurePreserved": true,
+    "priorAttemptStatusPreserved": "FAILED"
+  },
+  "originalOuter": {
+    "actions": [],
+    "elapsedSeconds": 0.8188011390157044,
+    "exitCode": 0,
+    "finishedUTC": "2026-12-10T04:12:56.412587+00:00",
+    "killGraceSeconds": 5,
+    "outerProcessDeadlineSeconds": 600,
+    "ownedLeaderExited": true,
+    "planUnchangedAfter": true,
+    "retryCount": 0,
+    "sourceUnchangedAfter": true,
+    "startedUTC": "2026-12-10T04:12:55.593792+00:00",
+    "terminationGraceSeconds": 10,
+    "unit": "UNIT7_PY3_PIP_RETAINED_NOTICE_CANDIDATE_CENSUS_GCP_R1"
+  },
+  "originalProvider": {
+    "created_at": 1796875975.4513052,
+    "duration_s": 0.95,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-10T04:12:56.427786+00:00",
+    "output_truncated": false,
+    "started_at": "2026-12-10T04:12:55.477824+00:00",
+    "status": "succeeded",
+    "timeout_s": 660
+  },
+  "originalReceipt": {
+    "diagnosticComplete": true,
+    "diagnosticOnly": true,
+    "distributionAllowed": false,
+    "elapsedSeconds": 0.6587854051031172,
+    "filenameSelectedCensusComplete": true,
+    "finishedUTC": "2026-12-10T04:12:56.380089+00:00",
+    "newCustodyRows": 0,
+    "noticeInventoryComplete": false,
+    "operationMode": "SINGLE_FIXED_RETAINED_ARCHIVE_LOCAL_CANDIDATE_INSPECTION",
+    "productAcceptance": false,
+    "schema": 1,
+    "sourceCustodyQualified": false,
+    "sourceVersion": "26.2.1",
+    "startedUTC": "2026-12-10T04:12:55.721340+00:00",
+    "status": "ORIGINAL_PY3_PIP_RETAINED_NOTICE_CANDIDATE_CENSUS_COMPLETE_DIAGNOSTIC_ONLY",
+    "unit": "UNIT7_PY3_PIP_RETAINED_NOTICE_CANDIDATE_CENSUS_GCP_R1",
+    "workElapsedSeconds": 0.6583280740305781,
+    "workFinishedUTC": "2026-12-10T04:12:56.379618+00:00"
+  },
+  "originalValidationClaims": {
+    "archiveGitRevisionAsserted": false,
+    "gzipStreamCRCAndLengthChecked": true,
+    "nativeExecutions": 0,
+    "packageInstallations": 0,
+    "recipeArchiveSHA512Verified": true,
+    "signatureVerified": false,
+    "sourceGitRevision": null
+  },
+  "qualifiedRetainedArchive": {
+    "bytes": 9301563,
+    "filename": "pip-26.2.1.tar.gz",
+    "sha256": "65cac79de403d368cc8333f3d9981f293248dc336662338749693ff99659d5e3",
+    "sha512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0"
+  },
+  "recordType": "DERIVED_SAFE_PROJECTION_OF_CLOSED_ORIGINAL_RECORDS",
+  "savedClosure": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "knownProcessScopeSamples": [
+      {
+        "atUTC": "2026-12-10T04:13:33.732627+00:00",
+        "knownLeaderPresent": false,
+        "knownProcessGroupPresent": false
+      },
+      {
+        "atUTC": "2026-12-10T04:13:34.732885+00:00",
+        "knownLeaderPresent": false,
+        "knownProcessGroupPresent": false
+      }
+    ],
+    "newCustodyRows": 0,
+    "nextActualRequiresFreshAdmission": true,
+    "originalFailurePreserved": true,
+    "originalOuterActions": [],
+    "providerExitCode": 0,
+    "providerStatus": "succeeded",
+    "signalsDeliveredByRoot": 0,
+    "status": "CLOSED_TERMINAL_AND_KNOWN_PROCESS_SCOPE_ABSENT"
+  },
+  "savedReferenceAuthentication": {
+    "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+    "archiveRootObserved": false,
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+    "expectedArchiveRoot": "pip-26.2.1",
+    "fixedBuilddirDeclaration": "builddir=\"$srcdir/pip-$pkgver\"",
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "py3-pip",
+        "version": "26.2.1-r1"
+      },
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "py3-pip-pyc",
+        "version": "26.2.1-r1"
+      }
+    ],
+    "officialRecipeResponseSHA256": "3a971fb946fdf4034071e78bf3d0d6ce83a40c22bda29f15d8200ed911b23aab",
+    "otherDeclaredInputCount": 1,
+    "otherDeclaredInputsNotCollected": [
+      {
+        "declaredSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+        "filename": "certifi-cacert-2026.10.23.patch"
+      }
+    ],
+    "otherInputsNotCollectedMeansThisProfileOnly": true,
+    "recipeGitBlobID": "613537515239e15dcebcee5236c864f4b19da1f8",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "26.2.1",
+    "staticLocalInputCount": 1,
+    "vendorPatchesApplied": false
+  },
+  "savedStorageObservations": {
+    "finalStorageObservation": {
+      "allocatedBytes": 421888,
+      "logicalBytes": 345820
+    },
+    "peakStageStorageObservation": {
+      "allocatedBytes": 16756736,
+      "logicalBytes": 16678620
+    }
+  },
+  "schema": 1,
+  "sourceBindings": {
+    "collectorSHA256": "49558b561f8ca200ad0fad8528557e37f76667d15899b954cfd7376da3c7030e",
+    "independentSourceReviewSHA256": "57808a82a811f642c12eb6e8ccc47e8bc4d4f15a50a3c4d7b1e92777b4d142bb",
+    "planSHA256": "732468c4ded34c041590520b678cc6a0cf2cd2ce7e53b23387d1e661fe56b412",
+    "sourceAndPlanUnchanged": true,
+    "sourceCommit": "d6f341fcf346cf8afdcdf9f931b93bc0013264cf"
+  },
+  "subject": "Original retained py3-pip notice-candidate census",
+  "transport": {
+    "maximumRedirects": 0,
+    "maximumRequests": 0,
+    "networkCollectorInvoked": false,
+    "redirectsFollowed": 0,
+    "requestCount": 0,
+    "requestCountSemantics": "Zero new GET attempts, redirects and retries. One local inspection of the fixed retained original archive after receipt and whole-file identity verification.",
+    "retries": 0,
+    "substitutions": 0
+  }
+}

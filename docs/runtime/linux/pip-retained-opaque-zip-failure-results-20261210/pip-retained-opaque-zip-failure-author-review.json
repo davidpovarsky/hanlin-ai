@@ -1,0 +1,55 @@
+{
+  "authorityContext": "Root supplied unchanged 238/266/28, G0/G1/G6 OPEN.",
+  "correspondence": {
+    "largeNanosecondIntegerMappings": 2,
+    "nestedProviderNumberEnvelopeMappings": 2,
+    "rawNumericMappings": 53,
+    "receiptStdoutNumericTokens": 38,
+    "receiptStdoutScalarTokens": 80,
+    "rootExecutionBindings": 5,
+    "typedMappings": 124
+  },
+  "findings": [
+    "Original provider and outer record exit 1; the original receipt is FAILED with the exact Refusal message and MEMBER_PREFLIGHT context.",
+    "The first fixed ZIP is recorded as opened with five declared members. The current member licensedist/__init__.py declares zero bytes, triggering the original positive-size guard before member or selected-notice payload reads.",
+    "The second ZIP did not open and after-checks did not complete. The result does not establish notice absence, unsafe content, completed ZIP inspection or unchanged after-identities.",
+    "GET/follow/retry, member-identity reads, selected-notice reads and new custody are all zero in the recorded operation. The preserved request-semantics string is explicitly separated from observed incomplete progress.",
+    "All six original byte identities, nested provider-output token correspondence, persisted receipt/stdout parity and root closeout bindings agree.",
+    "The 19-digit mtimeNS and ctimeNS values are preserved as exact integer lexemes, never converted through floating point.",
+    "Two saved known-leader/process-group absence observations and zero root signals are retained with their original limited scope."
+  ],
+  "history": "Original failures, the earlier complete census and raw opaque payloads remain immutable; no automatic relaxation, retry or expansion is performed.",
+  "inputs": {
+    "allOriginalsByteIdentical": true,
+    "originalBytes": 13885,
+    "originalCount": 6,
+    "originalsReserialized": false
+  },
+  "limits": {
+    "canonicalMutation": false,
+    "differentAuthorPeerComplete": false,
+    "licenseOrLegalAcceptance": false,
+    "nativeValidation": false,
+    "newCustodyRows": 0,
+    "newTargetOperation": false,
+    "noticeCompleteness": false,
+    "payloadReadByAuthor": false,
+    "productAcceptance": false,
+    "resourceAdmission": false,
+    "rootIntakeComplete": false
+  },
+  "outcome": {
+    "bytes": 9365,
+    "file": "outcome.json",
+    "sha256": "a357a4c698dd331118b4847368889f3d63df3792bb5089391d39727b28be02f3"
+  },
+  "provenance": {
+    "bytes": 47974,
+    "file": "provenance.json",
+    "sha256": "026779344ed84876ae83a59186b65dadd396c4dca00ee826ad8e6304752ad369"
+  },
+  "recordType": "AUTHORING_REVIEW_NOT_DIFFERENT_AUTHOR_PEER",
+  "schemaVersion": 1,
+  "status": "FROZEN_SAFE_AUTHOR_COHORT_PENDING_DIFFERENT_AUTHOR_PEER_AND_ROOT_INTAKE",
+  "subject": "Closed original Pip fixed opaque-ZIP diagnostic failure"
+}

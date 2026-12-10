@@ -1,0 +1,59 @@
+{
+  "checkedCorrespondence": {
+    "derivedMetadataFields": 3,
+    "providerEmbeddedOuterTypedAndTokenParity": true,
+    "rawNumericMappings": 79,
+    "receiptStdoutNumericTokens": 88,
+    "receiptStdoutScalarTokens": 338,
+    "rootCloseoutFileIdentities": 5,
+    "typedMappings": 324
+  },
+  "disposition": "AUTHORING_COMPLETE_AWAITING_DIFFERENT_AUTHOR_PEER_AND_ROOT_INTAKE",
+  "findings": [
+    "The original provider and outer both record successful exit. Collector receipt records diagnostic completion and explicitly refuses source-custody, complete-notice, distribution and product acceptance.",
+    "All 24 selected candidate records are preserved as safe metadata: 22 strict UTF-8 text candidates and two non-UTF-8 opaque wheel-name testfixtures. Their saved byte counts sum to 66,936.",
+    "The two opaque records retain their distinct decode errors and exact saved hashes and sizes. Their names and successful diagnostic retention do not establish license text or nested archive contents.",
+    "The original archive identity and failed-receipt identity agree before and after. Only saved metadata was compared; no input or output payload was reopened.",
+    "The receipt records zero GET, redirects and retries; the network collector was not invoked. No new extraction, native execution or installation is claimed.",
+    "Root closeout binds all five saved execution outputs and records exactly two known-leader/process-group absence observations. The author did not query liveness or infer complete-descendant absence.",
+    "Provider, outer, receipt and stdout duration tokens remain distinct and lossless. Their JSON representations and raw byte identities remain private and unchanged.",
+    "The unchanged 238/266/28 authority context is supplied by root and is explicitly separate from this zero-addition diagnostic."
+  ],
+  "history": "Earlier UTF-8 FAILED receipts and frozen SOURCE/PENDING/NOT_RUN records remain unchanged; this cohort reports only the distinct closed census.",
+  "inputSummary": {
+    "exactOriginalNumericTokenPreservation": true,
+    "noArchiveInventoryNoticeOrOpaquePayloadRead": true,
+    "noOriginalReserialization": true,
+    "savedOriginalBytes": 39252,
+    "savedOriginalCount": 6
+  },
+  "limits": {
+    "archiveOrNestedZIPInspectionByAuthor": false,
+    "canonicalMutation": false,
+    "differentAuthorPeerCompleted": false,
+    "distributionPermission": false,
+    "legalClearance": false,
+    "licenseInventoryCompleteness": false,
+    "nativeValidation": false,
+    "newActualOrReplay": false,
+    "newCustodyRows": 0,
+    "newResourceAdmission": false,
+    "productAcceptance": false,
+    "rootIntakeCompleted": false
+  },
+  "outcome": {
+    "bytes": 20129,
+    "file": "outcome.json",
+    "sha256": "41436234c76869bb7bddbcab29e74a3ed62fe35922ceea0ec10b66d9304246b2"
+  },
+  "provenance": {
+    "bytes": 95446,
+    "file": "provenance.json",
+    "sha256": "dfb6d0e0f2d548103b20d71b9c66112187309ada43c91ba54a56d74deb82c701"
+  },
+  "recordType": "SAFE_AUTHORING_REVIEW_NOT_DIFFERENT_AUTHOR_PEER",
+  "reviewMethod": "Reused 13 original pure lossless JSON projection helpers. Newly derived fields are limited to saved-record sums, count and documented safe composition; no target code was imported or executed.",
+  "schema": 1,
+  "sourceFreezeLabels": "Frozen author labels remain historical. Root owns sole canonical intake and any subsequent actual operation.",
+  "subject": "Closed original retained Pip notice-candidate census"
+}

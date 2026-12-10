@@ -1,0 +1,286 @@
+{
+  "acceptance": {
+    "decision": "NO_BLOCKING_SAVED_DATA_FINDINGS",
+    "newFollowPolicyOrActualAuthorizationGranted": false,
+    "rootCustodyAcceptanceGranted": false,
+    "sourceOrProjectionCorrectionRequested": false
+  },
+  "actions": {
+    "GitNetworkResourceProcessQueries": 0,
+    "bodyArchiveInventoryNoticePayloadReadsOrHashes": 0,
+    "canonicalOrOriginalMutations": 0,
+    "originalSavedExecutionFilesCompared": 6,
+    "privateLocationFileOrValueReadsOrHashes": 0,
+    "targetImportsTestsValidatorsAuthenticators": 0
+  },
+  "authorFreeze": {
+    "bytes": 1690,
+    "sha256": "8210145132dcef2f7ca2eb0015b126fd4db8f669ea70403b26b9a6a87e319890"
+  },
+  "authorPrivateManifest": {
+    "bytes": 2776,
+    "path": "private/manifest.json",
+    "sha256": "bfe7b9b0065978cdc59761487c1030bded3a4a3aeb7f201f4ebb920f1b3f71cb"
+  },
+  "authorPublicBytes": 57544,
+  "authorPublicFileCount": 4,
+  "authorPublicFiles": [
+    {
+      "bytes": 8980,
+      "path": "outcome.json",
+      "sha256": "793ffb32f7348b9f6d6c0cfe47bf69163fdd9a5af28afcc784d3d74c68e5dbc6"
+    },
+    {
+      "bytes": 45156,
+      "path": "provenance.json",
+      "sha256": "8be2e6e2bea40b0713e3c27e90b08868ab4e9ecd70c2f23a6a65d32b901e9c8b"
+    },
+    {
+      "bytes": 2803,
+      "path": "libpsl-location-diagnostic-author-review.json",
+      "sha256": "042e63c0ae31156dfae4f91c6c1f601296d0b515d1db40465b9eada4b91ab3e3"
+    },
+    {
+      "bytes": 605,
+      "path": "manifest.json",
+      "sha256": "5e00df0792a891adcbc403bfe9f24c6383deb1b75a3f84f8c9afff08fbc21d82"
+    }
+  ],
+  "authority": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "basis": "Root-supplied context only; no canonical query or accepted-set reconstruction.",
+    "denominator": 266,
+    "legalNativeProductDistributionAcceptance": false,
+    "newRows": 0,
+    "qualifiedRows": 238,
+    "remainingRows": 28,
+    "rootIntake": "PENDING"
+  },
+  "closureAndResourceLimits": {
+    "historicalStorageCountersAreCurrentAdmission": false,
+    "liveProcessOrResourceProbePerformed": false,
+    "nextActualRequiresFreshRootAdmission": true,
+    "originalFailurePreserved": true,
+    "ownedLeaderNaturalExitRecorded": true,
+    "savedKnownLeaderAndGroupAbsenceObservations": 2,
+    "scope": "The two original absence observations apply only to the recorded leader and process group. They do not prove all descendants or host-wide process absence, cleanup, reclaimed space or future capacity.",
+    "signalsDeliveredRecorded": 0,
+    "sourceAndPlanUnchangedRecorded": true
+  },
+  "correspondence": {
+    "additionalNumericTokens": {
+      "rootSuppliedCustodyContext": 4,
+      "schemaVersion": 1
+    },
+    "allCopiedOutputLeavesCoveredExactlyOnce": true,
+    "allMappedSourceAndTargetByteSpansAndLexemesEqual": true,
+    "derivedNumericalResults": 0,
+    "mappedNumericTokens": 43,
+    "nestedProviderOutput": {
+      "additionalOriginalRecordRead": false,
+      "allElevenNumericSpansAlsoCheckedInOriginalProviderEnvelope": true,
+      "bothMappedEnvelopeSpansEqualProvenance": true,
+      "decodedIdentity": {
+        "bytes": 1858,
+        "sha256": "37b300e8f1d15beee00c636c1e49e97f38200fc54a1bbc3e9149aca58724d524"
+      },
+      "nestedNumbersProjectedPublicly": 2,
+      "numericPairsToPersistedOuter": 11,
+      "originalStringTokenIdentity": {
+        "bytes": 1994,
+        "sha256": "99d75d9796910828c73e9399d2b20c69d6eaf01e9cb6e5bd05b1204f8214b690"
+      },
+      "scalarPairsToPersistedOuter": 43
+    },
+    "originalNativeJSONNumericTokens": 75,
+    "originalNumericCountsByRecord": {
+      "closeout": 9,
+      "outer": 11,
+      "provider": 4,
+      "receipt": 25,
+      "stdout": 26
+    },
+    "outerStdoutAndEmptyStderrIdentitiesAgree": true,
+    "publicOutcomeNumericTokens": 48,
+    "receiptAndStdout": {
+      "allRawScalarTokensAndTypedValuesEqual": true,
+      "distinctOriginalSerializationsPreserved": true,
+      "numericPairs": 25,
+      "scalarPairs": 104,
+      "stdoutAddsOnlyExactReceiptIdentity": true
+    },
+    "rootCloseoutBindsAllFiveOtherExecutionRecords": true,
+    "typedMappingTypes": {
+      "boolean": 28,
+      "empty-array": 3,
+      "null": 3,
+      "number": 43,
+      "string": 48
+    },
+    "typedMappings": 125
+  },
+  "exactCopiesComparedWithOriginalSavedFiles": true,
+  "exactRecordedElapsedNumericLexemes": {
+    "embeddedOuterElapsed": "0.52009659295436",
+    "outerElapsed": "0.52009659295436",
+    "providerCreatedAt": "1796878096.5616105",
+    "providerDuration": "0.65",
+    "receiptElapsed": "0.37980058894027025",
+    "receiptWorkElapsed": "0.379005154944025"
+  },
+  "findings": [],
+  "history": {
+    "allAuthorAndPriorFailureLabelsPreserved": true,
+    "historicalStopRecordRewritten": false,
+    "reviewerMetadataStops": 1,
+    "reviewerStop": "An input-index key assumption stopped the first capture after frozen-author reads but before reading the separately located original execution-record paths or writing peer output. The exact saved schema resolved it. The failed reader and traceback remain private.",
+    "targetOperationOrOriginalReplayDuringRecovery": false
+  },
+  "kind": "DifferentAuthorSavedDataPeer",
+  "originalRecordBytes": 15990,
+  "originalsReserializedOrModified": false,
+  "privacy": {
+    "LocationOnlyMetadataPublished": true,
+    "absoluteOperationalPathsArgvEnvironmentProcessJobHostReleaseValuesPublished": false,
+    "allFourPublicFilesChecked": true,
+    "archiveBodyInventoryNoticePayloadReadOrHash": false,
+    "originalNumericIdentifiersAndHostFreeSpaceOmitted": true,
+    "privateLocationFileOrValueRead": false,
+    "rawOriginalSerializationRemainsPrivate": true,
+    "rawURLQueryJWTHeadersPublished": false
+  },
+  "privateLocationMetadataScope": {
+    "basis": "The original saved receipt reports these metadata identities; the private evidence file and value were not opened, copied or hashed by this peer.",
+    "completeValueRetainedRecorded": true,
+    "earlierOriginalFAILED302": "Unchanged",
+    "earlierUnretainedLocation": "UNKNOWN",
+    "fieldCount": 1,
+    "laterObservationPopulatesEarlierFailure": false,
+    "maximumValueBytes": 8192,
+    "newFollowPolicyOrExpiryRuleEstablished": false,
+    "privateEvidenceFileBytes": 1548,
+    "privateEvidenceFileSHA256": "e3948a11f44f482bca6863083e4ee63ae467c37c03116ae726108cfe3585746a",
+    "rawValuePublished": false,
+    "targetSelectedOrQualified": false,
+    "valueBytes": 923,
+    "valueSHA256": "00a9235748993dd74db233d85af3e736fa4add01406756399eba366ad10816ab"
+  },
+  "privateProofBindings": {
+    "capture": {
+      "bytes": 6269,
+      "sha256": "b8912557525dcd66ecc7bebb53f1511f3d6a29601c82c6a3bb6de34bb5487bce"
+    },
+    "correspondence": {
+      "bytes": 126197,
+      "sha256": "5b94b4546f0aeac07fe534a60af84227acf4c4d364d2665c255c60c4bb08962a"
+    },
+    "historyClarification": {
+      "bytes": 575,
+      "sha256": "089f6e6b834f0381d90c986f56cf98dff6b2d3d0ebbe246a25b7eb4430615e3e"
+    },
+    "manifest": {
+      "bytes": 5613,
+      "sha256": "b6d2b6393d3edcc327cd43a0d9965323ddd54c4ea0405a8ae1b5f8307a5a523c"
+    }
+  },
+  "pureProjectionHelperReuse": {
+    "definitions": 13,
+    "historicalTopLevelProjectorOrTargetExecuted": false,
+    "identicalBodiesCheckedAsSource": true,
+    "originalLineageIdentity": {
+      "bytes": 24288,
+      "sha256": "569622b87b7cb94c58ddace4c4479490c469fcfebb6af3a7c8809befbd68a53d"
+    },
+    "region": {
+      "bytes": 3347,
+      "sha256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1"
+    },
+    "terminalLFExcludedFromRegionIdentity": true
+  },
+  "recordedDiagnostic": {
+    "HTTPStatus": 302,
+    "applicationResponseBodyReadCalls": 0,
+    "archiveCollectionAttempted": false,
+    "archiveGitRevisionAsserted": false,
+    "archiveMembersExtracted": 0,
+    "classification": "DIAGNOSTIC_COMPLETE_NONACCEPTING",
+    "distributionAllowed": false,
+    "installations": 0,
+    "locationDiagnosticComplete": true,
+    "maximumRequests": 1,
+    "nativeExecutions": 0,
+    "newCustodyRows": 0,
+    "primaryRequests": 1,
+    "productAcceptance": false,
+    "providerAndOuterExitCode": 0,
+    "receiptStatus": "LOCATION_HEADER_DIAGNOSTIC_COMPLETE_NONACCEPTING",
+    "redirectsFollowed": 0,
+    "retries": 0,
+    "signatureVerified": false,
+    "sourceCustodyQualified": false,
+    "zeroBodyQualification": "Zero application-level response-body read calls does not claim zero framing or underlying transport bytes."
+  },
+  "recordedSourceBindings": {
+    "collectorSHA256": "2ceac05511c5b34faa6a2203aabdddfe90e2bd90dea805a29166e461992783f2",
+    "commit": "0f1020094a58ebeb1955b995713e4416cd118d26",
+    "planSHA256": "26287941b414505de6e51439e28044ce0140613bb023dca0518ce04a4d4d502e",
+    "sourcePeerSHA256": "c297276cfd1bedf55eb59e6bdc4855f630f0f2c2593e46c290c10da7387b00c8"
+  },
+  "referenceAndRootPolicyLimits": {
+    "archiveRootObserved": false,
+    "buildInputCompletenessEstablished": false,
+    "declaredExpectedArchiveRoot": "libpsl-0.21.5",
+    "expectedRootPolicyBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "fixedBuilddirDeclaration": null,
+    "recipeBuilddirDeclared": false,
+    "referenceAuthenticationReplayed": false,
+    "scope": "The projected authentication fields are saved metadata only; this peer does not perform recipe authentication or establish archive-root validity.",
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "0.21.5"
+  },
+  "roles": {
+    "author": "mac2_inventory",
+    "differentAuthorReview": true,
+    "reviewer": "quality_upstream",
+    "rootOwnsSoleCanonicalIntakeAndActuals": true
+  },
+  "schemaVersion": 1,
+  "scope": "Exact saved-record review of the closed Libpsl primary Location-header diagnostic and its safe projection. No private Location evidence, response body, archive, inventory or notice payload was read or hashed.",
+  "sixOriginalRecords": [
+    {
+      "bytes": 2489,
+      "id": "provider",
+      "sha256": "e9f18e398066ff5aa8cdc50d405324d8c206184f79e32081b732bf657aff182d"
+    },
+    {
+      "bytes": 2210,
+      "id": "closeout",
+      "sha256": "95f4f19499a8f1efb1ea4ce639fd9812ea0c8812153c027f58bbee4873466b0a"
+    },
+    {
+      "bytes": 2019,
+      "id": "outer",
+      "sha256": "329f50b3470c4eebabd59283fa5273e58e89aab4fb946d533cee291ef3da2c49"
+    },
+    {
+      "bytes": 4399,
+      "id": "stdout",
+      "sha256": "949485511f7d5920ddfba3bc8164fc9c979a5a79965636cde4394068690b56bd"
+    },
+    {
+      "bytes": 0,
+      "id": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4873,
+      "id": "receipt",
+      "sha256": "5c409f8d82f5c88b10908efe45dba0821472c4f35b18b12f5786c6a08a1ddb44"
+    }
+  ],
+  "state": "CLOSED_NO_BLOCKING_SAVED_DATA_FINDINGS"
+}
