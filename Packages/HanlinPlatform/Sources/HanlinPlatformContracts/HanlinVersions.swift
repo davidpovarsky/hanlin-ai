@@ -284,16 +284,21 @@ public struct HanlinPackageVersion:
             if leftPart == rightPart {
                 continue
             }
-            let leftNumber = UInt64(leftPart)
-            let rightNumber = UInt64(rightPart)
-            switch (leftNumber, rightNumber) {
-            case let (.some(left), .some(right)):
-                return left < right
-            case (.some, .none):
+            let leftIsNumeric = leftPart.utf8.allSatisfy { (48...57).contains($0) }
+            let rightIsNumeric = rightPart.utf8.allSatisfy { (48...57).contains($0) }
+            switch (leftIsNumeric, rightIsNumeric) {
+            case (true, true):
+                // Valid numeric identifiers have no leading zeroes. Compare their
+                // digits directly so ordering has no machine-integer limit.
+                if leftPart.utf8.count != rightPart.utf8.count {
+                    return leftPart.utf8.count < rightPart.utf8.count
+                }
+                return leftPart.utf8.lexicographicallyPrecedes(rightPart.utf8)
+            case (true, false):
                 return true
-            case (.none, .some):
+            case (false, true):
                 return false
-            case (.none, .none):
+            case (false, false):
                 return leftPart < rightPart
             }
         }
