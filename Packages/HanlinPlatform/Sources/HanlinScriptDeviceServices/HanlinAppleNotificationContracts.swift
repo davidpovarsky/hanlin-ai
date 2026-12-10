@@ -227,7 +227,7 @@ public struct HanlinAppleNotificationScheduleRequest: Sendable {
                               inputBudget: HanlinAppleNotificationInputBudget) throws -> Self {
         try inputBudget.validateWireByteCount(json.utf8.count)
         let data = Data(json.utf8)
-        guard let values = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+        guard let values = try Self.jsonObjectPreservingNotificationStrings(from: data) as? [String: Any] else {
             throw HanlinAppleDeviceServiceError.invalidRequest("notification_object")
         }
         let keys: Set<String> = [
@@ -286,6 +286,98 @@ public struct HanlinAppleNotificationScheduleRequest: Sendable {
             userInfoJSON: userInfo, trigger: trigger.nativeValue,
             categoryIdentifier: payload.categoryIdentifier, soundName: payload.soundName
         ), inputBudget: inputBudget)
+    }
+
+    /// Retains Foundation's number, Boolean, null and container semantics while
+    /// keeping a leading U+FEFF inside a JSON string as notification user data.
+    /// Both the wire request and native userInfo projection use this boundary.
+    static func jsonObjectPreservingNotificationStrings(from data: Data) throws -> Any {
+        let layout = notificationJSONCodeUnitLayout(data)
+        let bytes = Array(data)
+        var prefix = [UInt8](repeating: 0, count: layout.width)
+        prefix[layout.asciiIndex] = 0x61
+        var protected = Data()
+        protected.reserveCapacity(data.count)
+        var insideString = false
+        var escaped = false
+        var index = 0
+        while index < bytes.count {
+            let end = min(index + layout.width, bytes.count)
+            let unit = bytes[index..<end]
+            protected.append(contentsOf: unit)
+            let ascii: UInt8? = unit.count == layout.width && unit.enumerated().allSatisfy {
+                $0.offset == layout.asciiIndex || $0.element == 0
+            } ? unit[unit.startIndex + layout.asciiIndex] : nil
+            if insideString {
+                if escaped {
+                    escaped = false
+                } else if ascii == 0x5C {
+                    escaped = true
+                } else if ascii == 0x22 {
+                    insideString = false
+                }
+            } else if ascii == 0x22 {
+                insideString = true
+                // Add one real ASCII character inside the string, in the
+                // original encoding. Document bytes and escapes stay intact.
+                protected.append(contentsOf: prefix)
+            }
+            index = end
+        }
+
+        // Foundation still decides JSON validity. No document BOM, malformed
+        // encoding, escape, number or surrounding byte is removed or repaired.
+        let decoded = try JSONSerialization.jsonObject(with: protected)
+        func restoreString(_ value: String) throws -> String {
+            guard value.utf8.first == 0x61 else {
+                throw DecodingError.dataCorrupted(.init(codingPath: [],
+                    debugDescription: "Missing protected notification JSON string prefix"))
+            }
+            // Remove one byte, not a Character: a combining mark can join the
+            // prefix's grapheme, and the original scalars must remain intact.
+            return String(decoding: value.utf8.dropFirst(), as: UTF8.self)
+        }
+        func restore(_ value: Any) throws -> Any {
+            if let text = value as? String { return try restoreString(text) }
+            if let object = value as? [String: Any] {
+                var result: [String: Any] = [:]
+                result.reserveCapacity(object.count)
+                for (key, child) in object {
+                    result[try restoreString(key)] = try restore(child)
+                }
+                return result
+            }
+            if let array = value as? [Any] { return try array.map(restore) }
+            // Keep the original NSNumber/CFBoolean and NSNull instances;
+            // userInfo is not narrowed to the tagged HanlinJSONValue codec.
+            return value
+        }
+        return try restore(decoded)
+    }
+
+    /// JSONSerialization accepts UTF-8 and either byte order of UTF-16/UTF-32,
+    /// with or without a document BOM. Detect only the ASCII code-unit layout;
+    /// Foundation retains the original document/encoding validation policy.
+    private static func notificationJSONCodeUnitLayout(_ data: Data) -> (width: Int, asciiIndex: Int) {
+        let first = Array(data.prefix(4))
+        if first.starts(with: [0xEF, 0xBB, 0xBF]) { return (1, 0) }
+        if first == [0x00, 0x00, 0xFE, 0xFF] { return (4, 3) }
+        if first == [0xFF, 0xFE, 0x00, 0x00] { return (4, 0) }
+        if first.starts(with: [0xFE, 0xFF]) { return (2, 1) }
+        if first.starts(with: [0xFF, 0xFE]) { return (2, 0) }
+        if first.count == 4 {
+            switch (first[0], first[1], first[2], first[3]) {
+            case (0, 0, 0, _): return (4, 3)
+            case (_, 0, 0, 0): return (4, 0)
+            case (0, _, 0, _): return (2, 1)
+            case (_, 0, _, 0): return (2, 0)
+            default: break
+            }
+        } else if first.count >= 2 {
+            if first[0] == 0 { return (2, 1) }
+            if first[1] == 0 { return (2, 0) }
+        }
+        return (1, 0)
     }
 }
 

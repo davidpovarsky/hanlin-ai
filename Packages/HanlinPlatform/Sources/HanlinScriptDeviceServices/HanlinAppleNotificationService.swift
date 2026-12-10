@@ -84,7 +84,7 @@ public actor HanlinAppleNotificationService {
         }
         if let data = notification.userInfoJSON {
             // Shape was validated above; never discard malformed userInfo.
-            guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            guard let object = try HanlinAppleNotificationScheduleRequest.jsonObjectPreservingNotificationStrings(from: data) as? [String: Any] else {
                 throw HanlinAppleDeviceServiceError.invalidRequest("notification_user_info")
             }
             content.userInfo = object
