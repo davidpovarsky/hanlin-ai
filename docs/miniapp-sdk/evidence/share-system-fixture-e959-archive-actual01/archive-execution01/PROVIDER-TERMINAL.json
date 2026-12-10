@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_c166dad2b45c",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796892424.99257,
+    "started_at": "2026-12-10T08:47:05.014894+00:00",
+    "finished_at": "2026-12-10T08:47:11.062938+00:00",
+    "duration_s": 6.05,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 180,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"name\": \"archive-packing\", \"returncode\": 0, \"elapsedSeconds\": 5.786084235995077, \"resultSHA256\": \"945c457e93211ed0bf8ac508166a0a7cfdb9b4bb0fb3f59bf848ef2c962fb429\", \"stdout\": \"{\\\"MacCalls\\\": 0, \\\"allocatedBytes\\\": 18563072, \\\"archives\\\": {\\\"host\\\": {\\\"bytes\\\": 85267, \\\"device\\\": 26, \\\"inode\\\": 42152, \\\"mode\\\": 384, \\\"mtimeNS\\\": 1796892430803035201, \\\"nlink\\\": 1, \\\"path\\\": \\\"/dev/shm/shortcuts-share-e959-1f1-3be487f3-source-archives01/SHARE-HOST-SOURCES.tar.gz\\\", \\\"sha256\\\": \\\"f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff\\\", \\\"uid\\\": 0}, \\\"profile\\\": {\\\"bytes\\\": 17536936, \\\"device\\\": 26, \\\"inode\\\": 42153, \\\"mode\\\": 384, \\\"mtimeNS\\\": 1796892430803633327, \\\"nlink\\\": 1, \\\"path\\\": \\\"/dev/shm/shortcuts-share-e959-1f1-3be487f3-source-archives01/HANLIN-SELECTED-PROFILE.tar.gz\\\", \\\"sha256\\\": \\\"9b79d7e17d066fa132dbef83723d2e727c59b59fcd6c5ae19fed588958c0a8d5\\\", \\\"uid\\\": 0}}, \\\"inputIdentities\\\": {\\\"bytes\\\": 929827, \\\"device\\\": 26, \\\"inode\\\": 42154, \\\"mode\\\": 384, \\\"mtimeNS\\\": 1796892430876869957, \\\"nlink\\\": 1, \\\"path\\\": \\\"/dev/shm/shortcuts-share-e959-1f1-3be487f3-source-archives01/INPUT-IDENTITIES.json\\\", \\\"sha256\\\": \\\"1e8d79dd330f96d3134a33a700dbe68547e66cb486f9feb6b03d411aafa7ef2c\\\", \\\"uid\\\": 0}, \\\"receipt\\\": {\\\"bytes\\\": 2836, \\\"device\\\": 26, \\\"inode\\\": 42155, \\\"mode\\\": 384, \\\"mtimeNS\\\": 1796892430881637794, \\\"nlink\\\": 1, \\\"path\\\": \\\"/dev/shm/shortcuts-share-e959-1f1-3be487f3-source-archives01/ARCHIVE-ASSEMBLY.json\\\", \\\"sha256\\\": \\\"6eca4ede89e0f680cb01fee6c10a49635247239b55762a66cbd89aa7a32d4bd8\\\", \\\"uid\\\": 0}, \\\"sourceOnlyScopeNotReused\\\": true, \\\"uploadCalls\\\": 0}\\n\"}\n{\"summarySHA256\": \"def7ddb82d4f9a99581f0c81d1d9e1de0bb145d0398ad84993addc799b77ac37\", \"success\": true, \"archives\": [{\"role\": \"host\", \"name\": \"SHARE-HOST-SOURCES.tar.gz\", \"bytes\": 85267, \"sha256\": \"f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff\"}, {\"role\": \"profile\", \"name\": \"HANLIN-SELECTED-PROFILE.tar.gz\", \"bytes\": 17536936, \"sha256\": \"9b79d7e17d066fa132dbef83723d2e727c59b59fcd6c5ae19fed588958c0a8d5\"}], \"nativeAcceptance\": false}"
+  }
+}

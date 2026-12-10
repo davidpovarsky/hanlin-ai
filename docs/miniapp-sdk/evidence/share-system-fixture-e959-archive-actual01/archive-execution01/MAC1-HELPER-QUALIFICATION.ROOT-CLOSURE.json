@@ -1,0 +1,75 @@
+{
+  "status": "ROOT_READ_ONLY_QUALIFICATION_ACCEPTED_AND_PHYSICALLY_CLOSED",
+  "receiptBytes": 5570,
+  "receiptSHA256": "e9b1f42e96ae1b1bdb58e9ec9ab1ea8760494a8da12f0612a712533cad0047b5",
+  "originalVerifierSHA256": "b8651000c3b96e8fbb89d23c0ab10e70ee45847a4a0f55e3d48961712673a906",
+  "versions": [
+    {
+      "argv": [
+        "/usr/bin/xcodebuild",
+        "-version"
+      ],
+      "returnCode": 0,
+      "stdout": "Xcode 27.2\nBuild version 27B52\n",
+      "stderr": "",
+      "timeoutSeconds": 3
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "swift",
+        "--version"
+      ],
+      "returnCode": 0,
+      "stdout": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "stderr": "swift-driver version: 1.168.6 ",
+      "timeoutSeconds": 3
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/xcodegen",
+        "--version"
+      ],
+      "returnCode": 0,
+      "stdout": "Version: 2.48.0\n",
+      "stderr": "",
+      "timeoutSeconds": 3
+    }
+  ],
+  "qualificationAtUTC": "2026-12-10T09:48:12.541390+00:00",
+  "observations": [
+    {
+      "atUTC": "2026-12-10T09:48:51.284737+00:00",
+      "observer": {
+        "id": 10672,
+        "group": false,
+        "status": "ESRCH"
+      },
+      "group": {
+        "id": 10672,
+        "group": true,
+        "status": "ESRCH"
+      }
+    },
+    {
+      "atUTC": "2026-12-10T09:48:51.600173+00:00",
+      "observer": {
+        "id": 10672,
+        "group": false,
+        "status": "ESRCH"
+      },
+      "group": {
+        "id": 10672,
+        "group": true,
+        "status": "ESRCH"
+      }
+    }
+  ],
+  "nativeAndUploadStillAbsent": true,
+  "filesWritten": 0,
+  "stagingAuthorized": false,
+  "generationAuthorized": false,
+  "nativeBuildAuthorized": false,
+  "nativeTestAuthorized": false,
+  "memoryAuthorityEvaluatedByQualifier": false
+}

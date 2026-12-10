@@ -1,0 +1,45 @@
+{
+  "archiveExecuted": false,
+  "callers": [
+    {
+      "bytes": 12488,
+      "originalSHA256": "c4bea91b09ba81a9d7ff8b2c87bc972ac3c835b6df180c5b1d14f5ebab078f84",
+      "path": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01/HOST-ARCHIVE-CALLER-BOUND.py",
+      "sha256": "2aa1ce3f49b715d7acf4ff8de226cf21b329df4ad78bed345c94fe5f9699c141",
+      "threeLiteralInverseExact": true,
+      "unchangedFunctions": [
+        "sha",
+        "allocated",
+        "probe",
+        "group_state",
+        "command"
+      ]
+    },
+    {
+      "bytes": 12532,
+      "originalSHA256": "b554814f7d7dc4b846f6e34e893668c31cf48f36f472ade805bdfe1280819770",
+      "path": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01/PROFILE-ARCHIVE-CALLER-BOUND.py",
+      "sha256": "a98c014ed6fc30714aeda60b2bfc05e806ad5642b35728947a905f1c10353df0",
+      "threeLiteralInverseExact": true,
+      "unchangedFunctions": [
+        "sha",
+        "allocated",
+        "probe",
+        "group_state",
+        "command"
+      ]
+    }
+  ],
+  "originalOuterSeconds": 240,
+  "peerNotice": "msg-9e2884566dfb4938a16566708423c63a",
+  "peerReserveBytes": 10741612544,
+  "scope": "msg-b61124d84fad45a6becc4047d24ac801",
+  "sequentialRoleExecutionRequired": true,
+  "stage": {
+    "bytes": 8020,
+    "path": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01/ARCHIVE-CONTROLLER-STAGE.json",
+    "sha256": "edb68a382482b1c608a6d38dda5b520af5db4f96c3d299e25d68d6da9c83ea77"
+  },
+  "status": "ROOT_EXACT_ARCHIVE_CALLER_DATA_BINDING_READY",
+  "utc": "2026-12-10T10:36:24.701133+00:00"
+}

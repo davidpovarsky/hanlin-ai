@@ -1,0 +1,68 @@
+{
+  "status": "HOST_TWO_INPUTS_ACCEPTED_AND_KNOWN_REMOTE_PROCESS_CLOSED",
+  "sourceReceiptSHA256": "0f6f76f44f211533638a8721112ee56f5cbbef21d9d7058b4e68173e04cfafd1",
+  "samples": [
+    {
+      "utc": "2026-12-10T10:26:03.551711+00:00",
+      "pid": "ABSENT_ESRCH",
+      "pgid": "ABSENT_ESRCH",
+      "files": [
+        {
+          "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-inputs01/SHARE-HOST-SOURCES.tar.gz",
+          "bytes": 85267,
+          "sha256": "f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff",
+          "mode": 420,
+          "uid": 501,
+          "nlink": 1,
+          "device": 16777232,
+          "inode": 142453868,
+          "mtimeNS": 1796898156884116398
+        },
+        {
+          "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-inputs01/INPUT-IDENTITIES.json",
+          "bytes": 929827,
+          "sha256": "1e8d79dd330f96d3134a33a700dbe68547e66cb486f9feb6b03d411aafa7ef2c",
+          "mode": 420,
+          "uid": 501,
+          "nlink": 1,
+          "device": 16777232,
+          "inode": 142453869,
+          "mtimeNS": 1796898156884934478
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-10T10:26:04.058418+00:00",
+      "pid": "ABSENT_ESRCH",
+      "pgid": "ABSENT_ESRCH",
+      "files": [
+        {
+          "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-inputs01/SHARE-HOST-SOURCES.tar.gz",
+          "bytes": 85267,
+          "sha256": "f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff",
+          "mode": 420,
+          "uid": 501,
+          "nlink": 1,
+          "device": 16777232,
+          "inode": 142453868,
+          "mtimeNS": 1796898156884116398
+        },
+        {
+          "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-inputs01/INPUT-IDENTITIES.json",
+          "bytes": 929827,
+          "sha256": "1e8d79dd330f96d3134a33a700dbe68547e66cb486f9feb6b03d411aafa7ef2c",
+          "mode": 420,
+          "uid": 501,
+          "nlink": 1,
+          "device": 16777232,
+          "inode": 142453869,
+          "mtimeNS": 1796898156884934478
+        }
+      ]
+    }
+  ],
+  "nativeWorkspaceAbsent": true,
+  "originalNativeUploadRootAbsent": true,
+  "archiveExecution": false,
+  "tests": 0
+}

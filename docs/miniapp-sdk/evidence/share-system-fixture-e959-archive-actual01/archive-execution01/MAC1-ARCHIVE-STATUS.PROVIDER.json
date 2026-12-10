@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_978f9ef654ff",
+    "type": "job_result",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796893721.15503,
+    "started_at": "2026-12-10T09:08:41.208996+00:00",
+    "finished_at": "2026-12-10T09:08:42.697194+00:00",
+    "duration_s": 1.49,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 60,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"startedUTC\": \"2026-12-10T09:08:41.318316+00:00\", \"endedUTC\": \"2026-12-10T09:08:42.679482+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"uid\": 501, \"controllerPID\": 603, \"controllerPGID\": 603, \"argv\": [\"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\", \"/Users/m1/.local/bin/archive-object.py\", \"status\"], \"pid\": 604, \"pgid\": 604, \"returncode\": 0, \"elapsedSeconds\": 1.360952875, \"timedOut\": false, \"signals\": [], \"stdout\": \"{\\\"schema\\\": 1, \\\"at\\\": \\\"2026-12-10T09:08:42.232550+00:00\\\", \\\"host\\\": \\\"109bcd84-6a7a-475f-9c53-0cf427912d04\\\", \\\"status\\\": \\\"READY\\\", \\\"remote\\\": \\\"dev_archive_crypt:\\\", \\\"categories\\\": [\\\"IPA/\\\", \\\"archives/\\\", \\\"backups/\\\", \\\"builds/\\\", \\\"evidence/\\\"]}\\n\", \"stderr\": \"\", \"stdoutSHA256\": \"38179f1732d0515c4c36c5da4898ff211f7077f716a723f226ec13e85146faa0\", \"stderrSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"probes\": [{\"atUTC\": \"2026-12-10T09:08:42.244408+00:00\", \"known\": {\"pid\": \"ESRCH\", \"pgid\": \"ESRCH\"}}, {\"atUTC\": \"2026-12-10T09:08:42.679419+00:00\", \"known\": {\"pid\": \"ESRCH\", \"pgid\": \"ESRCH\"}}], \"helperUnchanged\": true, \"uploads\": 0, \"restores\": 0, \"native\": false}"
+  }
+}

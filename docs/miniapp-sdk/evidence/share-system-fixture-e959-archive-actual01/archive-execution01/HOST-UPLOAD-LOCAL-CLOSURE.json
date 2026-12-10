@@ -1,0 +1,56 @@
+{
+  "remotePGID": 18514,
+  "remotePID": 18514,
+  "remoteRaw": "{\n  \"scope\": \"ARCHIVE_RETENTION_HOST_INPUT_UPLOAD_ONLY\",\n  \"rootStageAuthoritySHA256\": \"58898bbb1889fa2bc8691f673d76bc1d56a4403eecc00859423b4f310fdd4975\",\n  \"pid\": 18514,\n  \"pgid\": 18514,\n  \"startedAtUTC\": \"2026-12-10T10:22:35.787357+00:00\",\n  \"written\": [\n    {\n      \"path\": \"/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-inputs01/SHARE-HOST-SOURCES.tar.gz\",\n      \"bytes\": 85267,\n      \"sha256\": \"f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff\",\n      \"mode\": 420,\n      \"uid\": 501,\n      \"nlink\": 1,\n      \"device\": 16777232,\n      \"inode\": 142453868,\n      \"mtimeNS\": 1796898156884116398\n    },\n    {\n      \"path\": \"/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-inputs01/INPUT-IDENTITIES.json\",\n      \"bytes\": 929827,\n      \"sha256\": \"1e8d79dd330f96d3134a33a700dbe68547e66cb486f9feb6b03d411aafa7ef2c\",\n      \"mode\": 420,\n      \"uid\": 501,\n      \"nlink\": 1,\n      \"device\": 16777232,\n      \"inode\": 142453869,\n      \"mtimeNS\": 1796898156884934478\n    }\n  ],\n  \"createdDirectories\": [\n    \"/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01\",\n    \"/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-inputs01\"\n  ],\n  \"stageExecuted\": false,\n  \"generatorExecuted\": false,\n  \"tests\": 0,\n  \"preflight\": {\n    \"first\": {\n      \"utc\": \"2026-12-10T10:22:35.842810+00:00\",\n      \"freeBytes\": 15678537728,\n      \"pressure\": 1,\n      \"availableBytes\": 5588172800,\n      \"swapouts\": 51282099,\n      \"pageSize\": 16384,\n      \"rawVMStat\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                   162376.\\nPages active:                                 202468.\\nPages inactive:                               178699.\\nPages speculative:                             22309.\\nPages throttled:                                   0.\\nPages wired down:                             259839.\\nPages purgeable:                                1574.\\n\\\"Translation faults\\\":                    57288228758.\\nPages copy-on-write:                      1990365954.\\nPages zero filled:                       23581541706.\\nPages reactivated:                        3205810561.\\nPages purged:                              180234637.\\nFile-backed pages:                            220966.\\nAnonymous pages:                              182510.\\nPages stored in compressor:                   644094.\\nPages occupied by compressor:                 189357.\\nDecompressions:                           2906038161.\\nCompressions:                             4241681112.\\nPageins:                                  3170718735.\\nPageouts:                                   10969180.\\nSwapins:                                    42534911.\\nSwapouts:                                   51282099.\\n\"\n    },\n    \"second\": {\n      \"utc\": \"2026-12-10T10:22:36.874001+00:00\",\n      \"freeBytes\": 15678386176,\n      \"pressure\": 1,\n      \"availableBytes\": 5188206592,\n      \"swapouts\": 51282099,\n      \"pageSize\": 16384,\n      \"rawVMStat\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                   134970.\\nPages active:                                 205858.\\nPages inactive:                               181693.\\nPages speculative:                             22292.\\nPages throttled:                                   0.\\nPages wired down:                             280878.\\nPages purgeable:                                1299.\\n\\\"Translation faults\\\":                    57288327019.\\nPages copy-on-write:                      1990368865.\\nPages zero filled:                       23581579275.\\nPages reactivated:                        3205810561.\\nPages purged:                              180234637.\\nFile-backed pages:                            222564.\\nAnonymous pages:                              187279.\\nPages stored in compressor:                   644092.\\nPages occupied by compressor:                 189357.\\nDecompressions:                           2906038163.\\nCompressions:                             4241681112.\\nPageins:                                  3170719606.\\nPageouts:                                   10969180.\\nSwapins:                                    42534911.\\nSwapouts:                                   51282099.\\n\"\n    }\n  },\n  \"postflight\": {\n    \"utc\": \"2026-12-10T10:22:36.894167+00:00\",\n    \"freeBytes\": 15677349888,\n    \"pressure\": 1,\n    \"availableBytes\": 5200723968,\n    \"swapouts\": 51282099,\n    \"pageSize\": 16384,\n    \"rawVMStat\": \"Mach Virtual Memory Statistics: (page size of 16384 bytes)\\nPages free:                                   135457.\\nPages active:                                 205111.\\nPages inactive:                               181970.\\nPages speculative:                             22292.\\nPages throttled:                                   0.\\nPages wired down:                             280861.\\nPages purgeable:                                1299.\\n\\\"Translation faults\\\":                    57288330502.\\nPages copy-on-write:                      1990369137.\\nPages zero filled:                       23581579613.\\nPages reactivated:                        3205810561.\\nPages purged:                              180234637.\\nFile-backed pages:                            222601.\\nAnonymous pages:                              186772.\\nPages stored in compressor:                   644092.\\nPages occupied by compressor:                 189357.\\nDecompressions:                           2906038163.\\nCompressions:                             4241681112.\\nPageins:                                  3170719608.\\nPageouts:                                   10969180.\\nSwapins:                                    42534911.\\nSwapouts:                                   51282099.\\n\"\n  },\n  \"ownAllocatedBytes\": 1019904,\n  \"status\": \"TWO_EXACT_HOST_ARCHIVE_INPUTS_UPLOADED_ARCHIVE_NOT_STARTED\",\n  \"finishedAtUTC\": \"2026-12-10T10:22:36.901448+00:00\"\n}\n",
+  "remoteWritten": [
+    {
+      "bytes": 85267,
+      "device": 16777232,
+      "inode": 142453868,
+      "mode": 420,
+      "mtimeNS": 1796898156884116398,
+      "nlink": 1,
+      "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-inputs01/SHARE-HOST-SOURCES.tar.gz",
+      "sha256": "f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff",
+      "uid": 501
+    },
+    {
+      "bytes": 929827,
+      "device": 16777232,
+      "inode": 142453869,
+      "mode": 420,
+      "mtimeNS": 1796898156884934478,
+      "nlink": 1,
+      "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-inputs01/INPUT-IDENTITIES.json",
+      "sha256": "1e8d79dd330f96d3134a33a700dbe68547e66cb486f9feb6b03d411aafa7ef2c",
+      "uid": 501
+    }
+  ],
+  "samples": [
+    {
+      "groups": {
+        "188035": "ABSENT_ESRCH",
+        "188037": "ABSENT_ESRCH"
+      },
+      "pids": {
+        "188036": "ABSENT_ESRCH",
+        "188037": "ABSENT_ESRCH"
+      },
+      "utc": "2026-12-10T10:23:28.489889+00:00"
+    },
+    {
+      "groups": {
+        "188035": "ABSENT_ESRCH",
+        "188037": "ABSENT_ESRCH"
+      },
+      "pids": {
+        "188036": "ABSENT_ESRCH",
+        "188037": "ABSENT_ESRCH"
+      },
+      "utc": "2026-12-10T10:23:28.840139+00:00"
+    }
+  ],
+  "status": "LOCAL_CAPTURE_AND_KNOWN_PROCESS_CLOSURE_ACCEPTED_REMOTE_FILES_PENDING",
+  "stdoutSHA256": "0f6f76f44f211533638a8721112ee56f5cbbef21d9d7058b4e68173e04cfafd1",
+  "terminalSHA256": "7535039d8043ff9ffa80f2778e4089e8c569f204a7e0f57c5f9d2e61073de174"
+}

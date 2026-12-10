@@ -1,0 +1,737 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "sourceOwner": "/root/presentation_sdk",
+  "originalCallerOwner": "/root/miniapps_share",
+  "originalCallerAgentID": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "sourceCommit": "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+  "sdkSourceCommit": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+  "originalCallerSourceCommit": "85f65dcc13da3810dc8bd59d1b9fc8ecc9afd005",
+  "originalCallerPublicationCommit": "b5b0d4a754c5fd633e9fd640382f403cb41e226e",
+  "originalCallerSHA256": "b78e1650bbb032a7ceaac5603552ca457ef8d1bb126a72d3df3666f044956fe9",
+  "sourcePath": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-inputs01/SHARE-HOST-SOURCES.tar.gz",
+  "sourceSHA256": "f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff",
+  "sourceBytes": 85267,
+  "manifestSHA256": "1e8d79dd330f96d3134a33a700dbe68547e66cb486f9feb6b03d411aafa7ef2c",
+  "remote": "dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3/share-e959-1f1-archive-retention01/SHARE-HOST-SOURCES.tar.gz",
+  "phaseCapBytes": 2097152,
+  "sourceInputCapBytes": 2097152,
+  "combinedNewForecastBytes": 4194304,
+  "wholeOwnedRootForecastBytes": 67108864,
+  "currentResourceNotice": "msg-9e2884566dfb4938a16566708423c63a",
+  "selectedArchiveRole": "host",
+  "inputIdentitiesCount": 1257,
+  "manifestEmbeddedInArchive": false,
+  "finalReceiptBoundIsSeparateAcceptancePredicate": true,
+  "peerReserveBytes": 10741612544,
+  "startedAtUTC": "2026-12-10T10:38:00.468813+00:00",
+  "pid": 22182,
+  "pgid": 22182,
+  "helperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "controllerSHA256": "2aa1ce3f49b715d7acf4ff8de226cf21b329df4ad78bed345c94fe5f9699c141",
+  "commands": [
+    {
+      "name": "status",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/m1/.local/bin/archive-object.py",
+        "status"
+      ],
+      "budgetSeconds": 45,
+      "startedAtUTC": "2026-12-10T10:38:01.944952+00:00",
+      "signals": [],
+      "pid": 22213,
+      "pgid": 22213,
+      "returncode": 0,
+      "finalGroupState": "ABSENT_ESRCH",
+      "cleanupErrors": [],
+      "elapsedSeconds": 34.3393549581524,
+      "finishedAtUTC": "2026-12-10T10:38:36.284203+00:00",
+      "logSHA256": "d8e8d027af7d8acce398a7734355a89438d05a4621398691dd89df52160461fd",
+      "logBytes": 228,
+      "helperReceipt": {
+        "schema": 1,
+        "at": "2026-12-10T10:38:36.160092+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "READY",
+        "remote": "dev_archive_crypt:",
+        "categories": [
+          "IPA/",
+          "archives/",
+          "backups/",
+          "builds/",
+          "evidence/"
+        ]
+      }
+    },
+    {
+      "name": "put",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/m1/.local/bin/archive-object.py",
+        "put",
+        "--category",
+        "evidence",
+        "--subpath",
+        "iTorahShortcutsKit/conv-3be487f3/share-e959-1f1-archive-retention01",
+        "--source",
+        "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-inputs01/SHARE-HOST-SOURCES.tar.gz"
+      ],
+      "budgetSeconds": 60,
+      "startedAtUTC": "2026-12-10T10:38:36.467166+00:00",
+      "signals": [],
+      "pid": 22434,
+      "pgid": 22434,
+      "returncode": 0,
+      "finalGroupState": "ABSENT_ESRCH",
+      "cleanupErrors": [],
+      "elapsedSeconds": 9.457134542055428,
+      "finishedAtUTC": "2026-12-10T10:38:45.924286+00:00",
+      "logSHA256": "37a8513323613bb8be3d33a6e553f5679f48291435f4ae80d6b2e7c6455c66b2",
+      "logBytes": 1039,
+      "helperReceipt": {
+        "schema": 1,
+        "at": "2026-12-10T10:38:45.850335+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_OFFLOAD_OK",
+        "source": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-inputs01/SHARE-HOST-SOURCES.tar.gz",
+        "remote": "dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3/share-e959-1f1-archive-retention01/SHARE-HOST-SOURCES.tar.gz",
+        "bytes": 85267,
+        "sha256": "f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff",
+        "local_deleted": false
+      }
+    },
+    {
+      "name": "get",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "/Users/m1/.local/bin/archive-object.py",
+        "get",
+        "--remote",
+        "evidence/iTorahShortcutsKit/conv-3be487f3/share-e959-1f1-archive-retention01/SHARE-HOST-SOURCES.tar.gz",
+        "--sha256",
+        "f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff",
+        "--dest",
+        "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-archive01/restored-SHARE-HOST-SOURCES.tar.gz"
+      ],
+      "budgetSeconds": 60,
+      "startedAtUTC": "2026-12-10T10:38:46.106931+00:00",
+      "signals": [],
+      "pid": 22551,
+      "pgid": 22551,
+      "returncode": 0,
+      "finalGroupState": "ABSENT_ESRCH",
+      "cleanupErrors": [],
+      "elapsedSeconds": 4.221521291183308,
+      "finishedAtUTC": "2026-12-10T10:38:50.328445+00:00",
+      "logSHA256": "fae608c631ce9dc29145844a29cd85b2030d1b36197a2942572bfeb8e05a583c",
+      "logBytes": 767,
+      "helperReceipt": {
+        "schema": 1,
+        "at": "2026-12-10T10:38:50.206982+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_RESTORE_OK",
+        "remote": "dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3/share-e959-1f1-archive-retention01/SHARE-HOST-SOURCES.tar.gz",
+        "destination": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-archive01/restored-SHARE-HOST-SOURCES.tar.gz",
+        "bytes": 85267,
+        "sha256": "f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff"
+      }
+    }
+  ],
+  "samples": [
+    {
+      "utc": "2026-12-10T10:38:00.508197+00:00",
+      "freeBytes": 20179935232,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5139234816,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:01.761949+00:00",
+      "freeBytes": 20179832832,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5136416768,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:01.893807+00:00",
+      "freeBytes": 20179832832,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5131124736,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:04.013577+00:00",
+      "freeBytes": 20179783680,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5048270848,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:06.137203+00:00",
+      "freeBytes": 20168687616,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5060558848,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:08.397214+00:00",
+      "freeBytes": 20168503296,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5058822144,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:10.575176+00:00",
+      "freeBytes": 20168413184,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5057626112,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:12.687792+00:00",
+      "freeBytes": 20168433664,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5059330048,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:14.836154+00:00",
+      "freeBytes": 20168503296,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5058576384,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:17.119327+00:00",
+      "freeBytes": 20168318976,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5063622656,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:19.330631+00:00",
+      "freeBytes": 20168249344,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5070012416,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:21.482026+00:00",
+      "freeBytes": 20168355840,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5071765504,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:23.738668+00:00",
+      "freeBytes": 20168314880,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5075550208,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:25.872953+00:00",
+      "freeBytes": 20168036352,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5062295552,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:28.042212+00:00",
+      "freeBytes": 20168024064,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5062934528,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:30.263737+00:00",
+      "freeBytes": 20167884800,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5066735616,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:32.477709+00:00",
+      "freeBytes": 20167823360,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5052596224,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:34.594011+00:00",
+      "freeBytes": 20166770688,
+      "ownAllocatedBytes": 19521536,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5048614912,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:36.344378+00:00",
+      "freeBytes": 20166746112,
+      "ownAllocatedBytes": 19525632,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5093326848,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:36.424816+00:00",
+      "freeBytes": 20166746112,
+      "ownAllocatedBytes": 19525632,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5093408768,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:38.687237+00:00",
+      "freeBytes": 20166733824,
+      "ownAllocatedBytes": 19529728,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5042831360,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:40.830486+00:00",
+      "freeBytes": 20166729728,
+      "ownAllocatedBytes": 19529728,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5055463424,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:43.016940+00:00",
+      "freeBytes": 20166717440,
+      "ownAllocatedBytes": 19529728,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5047795712,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:45.156779+00:00",
+      "freeBytes": 20166713344,
+      "ownAllocatedBytes": 19529728,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5043994624,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:45.980743+00:00",
+      "freeBytes": 20166713344,
+      "ownAllocatedBytes": 19529728,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5096374272,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:46.060439+00:00",
+      "freeBytes": 20166713344,
+      "ownAllocatedBytes": 19529728,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5095407616,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:48.178056+00:00",
+      "freeBytes": 20166696960,
+      "ownAllocatedBytes": 19533824,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5044994048,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:50.384815+00:00",
+      "freeBytes": 20166602752,
+      "ownAllocatedBytes": 19619840,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5097373696,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-10T10:38:50.470078+00:00",
+      "freeBytes": 20166594560,
+      "ownAllocatedBytes": 19619840,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 5097193472,
+      "swapouts": 51282099,
+      "pageSize": 16384
+    }
+  ],
+  "status": "ENCRYPTED_PUT_GET_AND_53_TAR_MEMBERS_VERIFIED",
+  "productBinariesArchived": false,
+  "nativeTestsExecuted": 0,
+  "localDeleted": false,
+  "verifiedPayloads": [
+    {
+      "path": "sdk/Examples/ActionsLab/Group.entitlements",
+      "bytes": 296,
+      "sha256": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Examples/ActionsLab/Info.plist",
+      "bytes": 1161,
+      "sha256": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Examples/ActionsLab/Sources/ActionsChecks.swift",
+      "bytes": 18514,
+      "sha256": "74856720624eeb903370d0e06c1933ab35e512b8326d852cface65f634bec27c",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Examples/ActionsLab/Sources/ActionsLabApp.swift",
+      "bytes": 2051,
+      "sha256": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Examples/ActionsLab/SystemTests/ActionsSystemTests.swift",
+      "bytes": 4028,
+      "sha256": "9da9e922c1309d19c5d110ce4f94f212d2bb05fe041ea4fd21282c67b9d8cdc3",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Examples/ActionsLab/generate.py",
+      "bytes": 2381,
+      "sha256": "d093200aafa579bde9ef909eec96bd13e1dc33a27de01b9e1d98487fe3bfb704",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Examples/ActionsLab/project.yml",
+      "bytes": 3646,
+      "sha256": "ae9a07730d2af59ff43f27cba01d3d1bf484851e55d4b3f33fd5e9d4e711fabe",
+      "mode": 420
+    },
+    {
+      "path": "sdk/HostIntegration/Compose.swift.template",
+      "bytes": 1878,
+      "sha256": "da93f2678261f15ea1028ae8b434a4da98029623eead0832cf30f9d908b1ad9a",
+      "mode": 420
+    },
+    {
+      "path": "sdk/HostIntegration/Devices.swift.template",
+      "bytes": 4801,
+      "sha256": "01d4eb0e894d0d27d7ebccfb0feaf8a338bf04d6e181fc2b1677ad1268a7e77c",
+      "mode": 420
+    },
+    {
+      "path": "sdk/HostIntegration/Diagnostics.swift.template",
+      "bytes": 1101,
+      "sha256": "75ab859fbac405174c77819a2d3f4b28051bad1920b95b5e5f7ccee349dcaca1",
+      "mode": 420
+    },
+    {
+      "path": "sdk/HostIntegration/Extensions/AIComposeActionViewController.swift.template",
+      "bytes": 7481,
+      "sha256": "7cb90f6346cf2ad80c50232b62b4dbe584f41c5290ec2af8430553f6805ad5e7",
+      "mode": 420
+    },
+    {
+      "path": "sdk/HostIntegration/Extensions/AIComposeShareViewController.swift.template",
+      "bytes": 2415,
+      "sha256": "eeb937ab1facd91ebce299abb1b4fc1ad2a44b9daf3965f88474adf8179e709b",
+      "mode": 420
+    },
+    {
+      "path": "sdk/HostIntegration/Extensions/ComposeAction-Info.plist",
+      "bytes": 1921,
+      "sha256": "317354b1552ee378b69541451eefb7dc33f00956a179482c27b3160564755ecb",
+      "mode": 420
+    },
+    {
+      "path": "sdk/HostIntegration/Extensions/ComposeShare-Info.plist",
+      "bytes": 1916,
+      "sha256": "c3a2021543eb95b9847301218286a59de21de3ad5ec06f7fb72a5f798d700717",
+      "mode": 420
+    },
+    {
+      "path": "sdk/HostIntegration/Extensions/SpotlightPreview-Info.plist",
+      "bytes": 1444,
+      "sha256": "9f6c765665a818cbb80dfaeb59637a43b7b22c73bcad3041e09cbc2ecc7e1243",
+      "mode": 420
+    },
+    {
+      "path": "sdk/HostIntegration/Extensions/SpotlightPreviewViewController.swift.template",
+      "bytes": 2446,
+      "sha256": "1f6c90042fa119039b24ec0a07061c6f3aa34b7b7b8ceb24a99a0a7698c5e781",
+      "mode": 420
+    },
+    {
+      "path": "sdk/HostIntegration/HostBindings.swift.template",
+      "bytes": 28571,
+      "sha256": "c7e97a487dbdfa57d93b01497dfdf13b9714e700bdbd9076f1e145e8a1678dc7",
+      "mode": 420
+    },
+    {
+      "path": "sdk/HostIntegration/Localization/he.lproj/Localizable.strings",
+      "bytes": 4086,
+      "sha256": "54cf14936f7c221b47218c6597c063edf306db552d1c70dea89b7163b9bbcc0f",
+      "mode": 420
+    },
+    {
+      "path": "sdk/HostIntegration/NativeData.swift.template",
+      "bytes": 5026,
+      "sha256": "fc523611d9f3bea13248f7b667a557653bfd63da991c79b84fc7c621ac0a372b",
+      "mode": 420
+    },
+    {
+      "path": "sdk/HostIntegration/Pickers.swift.template",
+      "bytes": 9534,
+      "sha256": "9a0d16a718423b378c70c015eb900b5fe18c57e328e27c26331565e07468f71b",
+      "mode": 420
+    },
+    {
+      "path": "sdk/HostIntegration/Snippets.swift.template",
+      "bytes": 4693,
+      "sha256": "20b0cfbb75c61bb538b0b87902acc6e021768f40fa0ee8d9b3c8e2a95fa756fd",
+      "mode": 420
+    },
+    {
+      "path": "sdk/HostIntegration/Spotlight.swift.template",
+      "bytes": 1185,
+      "sha256": "a680792ed1c96f57dd89a5395b21daa2de3a1532de0a44066dd09f8078cbd712",
+      "mode": 420
+    },
+    {
+      "path": "sdk/HostIntegration/install.py",
+      "bytes": 1994,
+      "sha256": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Package.swift",
+      "bytes": 539,
+      "sha256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsActions/AIComposeInputController.swift",
+      "bytes": 12248,
+      "sha256": "fa9361f16b73bb08f14d39fe747dbcf5c4bae52f5bce8ba3ba3db138a9ddcbb1",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsActions/ActionDiagnostics.swift",
+      "bytes": 2300,
+      "sha256": "94ea559f1e7f444dfb8d68e93d6a431b9b647e576e6dec2561f6ac1fb575937b",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsActions/ActionStorage.swift",
+      "bytes": 8427,
+      "sha256": "0029ec60b049ff42fdd6561025b9ea8db798004fc7219a3c4266c5aa15545f22",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsActions/ConnectedDeviceCollector.swift",
+      "bytes": 11682,
+      "sha256": "f6cefb7dd203e7204ff93f41be13deb35a7be869da0ff2c1f6760cd67c552b41",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsActions/ConnectedDeviceRecord.swift",
+      "bytes": 1929,
+      "sha256": "0c6ff050071cb6b7c608aaf4bbcb22ae73809a11c01df18e4fe34b97249eec6c",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsActions/MixedMenuIconRenderer.swift",
+      "bytes": 2910,
+      "sha256": "aa2562ef16c14a2499098b5dcabb901dc761dc6c444ca00f70d4598fd30c1e76",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsActions/MixedMenuParser.swift",
+      "bytes": 7687,
+      "sha256": "0c0e9e546192f7498dcb124d5e7384029277c0e3c6c818cce1eabcc64877db1e",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsActions/MixedMenuVCardBuilder.swift",
+      "bytes": 3030,
+      "sha256": "ec58a643b753cdbbcad4e5bbda997cd0127df58ff13f56378a4730146980daf8",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsActions/NativeData.swift",
+      "bytes": 7613,
+      "sha256": "92d595ffecc279a0439baeef14672d5c79caacfc2755a1b0778ccdb3573e44dd",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsActions/PickerEngine.swift",
+      "bytes": 8546,
+      "sha256": "d7f70411acf717361eb789f6873da8656a3bf6f0715142bcee47f78e7384e7e0",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsActions/Presentation.swift",
+      "bytes": 4437,
+      "sha256": "2fa51b5cee1e77af902d1c419c356dd398418a988ab42cd8fd05644435f171c4",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsActions/SharedComposeStore.swift",
+      "bytes": 9493,
+      "sha256": "8ce2a165e71fa69d37ad8d1cf4a729fd746ddaac0e385454c626c79e74b7e556",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsActions/Spotlight.swift",
+      "bytes": 4237,
+      "sha256": "28dda9aa4cfd9e969f6fde2726d5da1ea1269276b826da9d7cee4f16e400c795",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsActions/UnifiedPickerParser.swift",
+      "bytes": 10689,
+      "sha256": "631b3e4746d64d90f47522a41a09ccc02e6843871187d9fcd21cadb5923ed6a1",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsKit/Bridge.swift",
+      "bytes": 16657,
+      "sha256": "10d8f80134f1e4c88108b6577bcbe9ada62e91de7c4c434ce3dcf705e21f1270",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsKit/DiagnosticsView.swift",
+      "bytes": 3733,
+      "sha256": "3359713db2c906590d0477ca8a886b6db8c0534404a48143edcfd732e16bf607",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsKit/Models.swift",
+      "bytes": 14332,
+      "sha256": "958d31e2b1ad5fa1b8d7254c23aebaf55856f984921a99b7276f59c490222dd0",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsKit/Resources/en.lproj/Localizable.strings",
+      "bytes": 8276,
+      "sha256": "458e26532b27739d9a26a6f0b8f35d2322710eb38f37d792fdf976a786691575",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsKit/Resources/he.lproj/Localizable.strings",
+      "bytes": 9629,
+      "sha256": "2d13185d1032969608f17865806f0e5a8879190f5b7912f96e4e6a1bae1e2982",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Sources/iTorahShortcutsKit/Storage.swift",
+      "bytes": 9580,
+      "sha256": "9a5d4f31a67fc2ded7f7094c0ea751b4dad0b5bd2280d558272bebf07c5e4610",
+      "mode": 420
+    },
+    {
+      "path": "hanlin-fixture/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+      "bytes": 7403,
+      "sha256": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b",
+      "mode": 420
+    },
+    {
+      "path": "hanlin-fixture/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+      "bytes": 1540,
+      "sha256": "93c710f586418b1ac0b08fa53a9efa4b7fa71b7e340231b1642b2ae6f209625c",
+      "mode": 420
+    },
+    {
+      "path": "hanlin-fixture/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+      "bytes": 20009,
+      "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633",
+      "mode": 420
+    },
+    {
+      "path": "hanlin-fixture/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+      "bytes": 20612,
+      "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab/ActionsLabApp.swift",
+      "bytes": 2384,
+      "sha256": "edc6ea451102d358b8c23f0559a075185a1a1ac8b07b82fc81bbfadc57157557",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab/Info.plist",
+      "bytes": 1375,
+      "sha256": "97cec747e759f3814c8cea345af255ccca464d3ce91e737961e6d48fb9f0321b",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab/HanlinSDK.lock.json",
+      "bytes": 283,
+      "sha256": "f49f8f259228bfe5e2c23dde518b8e06ae69b58409974e1713a72bb7d64f023a",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab/PREPARATION.json",
+      "bytes": 17422,
+      "sha256": "edcbce88f96a866ca6626ed445c891e3bcd56bb222355f2f3c9466f6e916dd13",
+      "mode": 420
+    },
+    {
+      "path": "sdk/Examples/ActionsLab/Generated/HanlinShareSystemLab/project.json",
+      "bytes": 4786,
+      "sha256": "32393c889182b71c90f78326e971f35a2293ad2661192a1b450dbd8bf4c3cf97",
+      "mode": 420
+    }
+  ],
+  "verifiedPayloadCount": 53,
+  "verifiedPayloadBytes": 346357,
+  "verifiedTarMembers": 53,
+  "verifiedTarPayloadBytes": 346357,
+  "archiveMemberModes": 420,
+  "historicalInputModesAreNotArchiveModes": true,
+  "finishedAtUTC": "2026-12-10T10:38:50.511947+00:00",
+  "allocatedBytesBeforeReceipt": 114688
+}

@@ -1,0 +1,69 @@
+{
+  "scope": "ARCHIVE_RETENTION_PROFILE_INPUT_UPLOAD_ONLY",
+  "rootStageAuthoritySHA256": "2a86d083392844d8e9f0adc6cbb3970c60651fcba51cde5b12fea7a93bd55f87",
+  "pid": 20871,
+  "pgid": 20871,
+  "startedAtUTC": "2026-12-10T10:32:32.271306+00:00",
+  "written": [
+    {
+      "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/profile-inputs01/HANLIN-SELECTED-PROFILE.tar.gz",
+      "bytes": 17536936,
+      "sha256": "9b79d7e17d066fa132dbef83723d2e727c59b59fcd6c5ae19fed588958c0a8d5",
+      "mode": 420,
+      "uid": 501,
+      "nlink": 1,
+      "device": 16777232,
+      "inode": 142455975,
+      "mtimeNS": 1796898753374711830
+    },
+    {
+      "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/profile-inputs01/INPUT-IDENTITIES.json",
+      "bytes": 929827,
+      "sha256": "1e8d79dd330f96d3134a33a700dbe68547e66cb486f9feb6b03d411aafa7ef2c",
+      "mode": 420,
+      "uid": 501,
+      "nlink": 1,
+      "device": 16777232,
+      "inode": 142455976,
+      "mtimeNS": 1796898753384823338
+    }
+  ],
+  "createdDirectories": [
+    "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/profile-inputs01"
+  ],
+  "stageExecuted": false,
+  "generatorExecuted": false,
+  "tests": 0,
+  "preflight": {
+    "first": {
+      "utc": "2026-12-10T10:32:32.336240+00:00",
+      "freeBytes": 20397502464,
+      "pressure": 1,
+      "availableBytes": 5069242368,
+      "swapouts": 51282099,
+      "pageSize": 16384,
+      "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   117995.\nPages active:                                 224750.\nPages inactive:                               191407.\nPages speculative:                             31776.\nPages throttled:                                   0.\nPages wired down:                             257364.\nPages purgeable:                                1180.\n\"Translation faults\":                    57296511686.\nPages copy-on-write:                      1990737368.\nPages zero filled:                       23583253293.\nPages reactivated:                        3205935572.\nPages purged:                              180237125.\nFile-backed pages:                            262079.\nAnonymous pages:                              185854.\nPages stored in compressor:                   654356.\nPages occupied by compressor:                 191756.\nDecompressions:                           2906085611.\nCompressions:                             4241857510.\nPageins:                                  3170845038.\nPageouts:                                   10969183.\nSwapins:                                    42535043.\nSwapouts:                                   51282099.\n"
+    },
+    "second": {
+      "utc": "2026-12-10T10:32:33.359884+00:00",
+      "freeBytes": 20397477888,
+      "pressure": 1,
+      "availableBytes": 5089001472,
+      "swapouts": 51282099,
+      "pageSize": 16384,
+      "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   119292.\nPages active:                                 223641.\nPages inactive:                               191316.\nPages speculative:                             31775.\nPages throttled:                                   0.\nPages wired down:                             257268.\nPages purgeable:                                1175.\n\"Translation faults\":                    57296533710.\nPages copy-on-write:                      1990738255.\nPages zero filled:                       23583257040.\nPages reactivated:                        3205935572.\nPages purged:                              180237125.\nFile-backed pages:                            262077.\nAnonymous pages:                              184655.\nPages stored in compressor:                   654353.\nPages occupied by compressor:                 191756.\nDecompressions:                           2906085614.\nCompressions:                             4241857510.\nPageins:                                  3170845040.\nPageouts:                                   10969183.\nSwapins:                                    42535043.\nSwapouts:                                   51282099.\n"
+    }
+  },
+  "postflight": {
+    "utc": "2026-12-10T10:32:33.388839+00:00",
+    "freeBytes": 20379000832,
+    "pressure": 1,
+    "availableBytes": 5086838784,
+    "swapouts": 51282099,
+    "pageSize": 16384,
+    "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   118032.\nPages active:                                 223773.\nPages inactive:                               192444.\nPages speculative:                             31775.\nPages throttled:                                   0.\nPages wired down:                             257268.\nPages purgeable:                                1175.\n\"Translation faults\":                    57296534960.\nPages copy-on-write:                      1990738502.\nPages zero filled:                       23583257295.\nPages reactivated:                        3205935572.\nPages purged:                              180237125.\nFile-backed pages:                            263205.\nAnonymous pages:                              184787.\nPages stored in compressor:                   654353.\nPages occupied by compressor:                 191756.\nDecompressions:                           2906085614.\nCompressions:                             4241857510.\nPageins:                                  3170845042.\nPageouts:                                   10969183.\nSwapins:                                    42535043.\nSwapouts:                                   51282099.\n"
+  },
+  "ownAllocatedBytes": 18472960,
+  "status": "TWO_EXACT_PROFILE_ARCHIVE_INPUTS_UPLOADED_ARCHIVE_NOT_STARTED",
+  "finishedAtUTC": "2026-12-10T10:32:33.391280+00:00"
+}

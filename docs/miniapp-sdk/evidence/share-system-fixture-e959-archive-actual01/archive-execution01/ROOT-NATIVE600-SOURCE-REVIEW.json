@@ -1,0 +1,68 @@
+{
+  "status": "ROOT_NATIVE600_COMPLETE_SOURCE_REVIEW_CLEAR_WITH_LATER_BINDINGS_PENDING",
+  "atUTC": "2026-12-10T11:04:24.033704+00:00",
+  "payloadCount": 11,
+  "payloadBytes": 186796,
+  "rows": [
+    {
+      "path": "build-runner.py",
+      "groups": 8,
+      "spans": 8,
+      "originalPath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-source-restoration-proposal01/immutable01/OriginalAudit/OriginalFixture/build-runner.py",
+      "originalBytes": 2048,
+      "originalSHA256": "1ee60b6ed6c510d01f635c6f3dcdcc8d0f859018744f7af6a13488db6868147b",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "phase_guard.py",
+      "groups": 15,
+      "spans": 15,
+      "originalPath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-owned80-successor-source01/controller/phase_guard.py",
+      "originalBytes": 7277,
+      "originalSHA256": "5b18e391f2e071e6a45d3b92cca444f945cb24a7bfeccccc9b3233ab6ce1c0c6",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "run_native.py",
+      "groups": 40,
+      "spans": 50,
+      "originalPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-1f1-native-phase-a-source01/immutable02/controller/run_native.py",
+      "originalBytes": 36349,
+      "originalSHA256": "6eb2933dab6c021e47b3db66af52c550ff7053dc8b74253871240bd47c296b4e",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "resource_probe.py",
+      "groups": 1,
+      "spans": 1,
+      "originalPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-1f1-native-phase-a-source01/immutable02/controller/resource_probe.py",
+      "originalBytes": 2024,
+      "originalSHA256": "925bd5c8528d517dafa8f31944a2a9bc596867707cd41e55b8fd41e908d2c6da",
+      "wholeInverseExact": true
+    }
+  ],
+  "unchanged": [
+    {
+      "path": "owned_workers.py",
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "path": "qualification_contract.py",
+      "sha256": "66a8566181679e416c964d246cadd390dd3e276f13c0ffdcec800a91d43880ac"
+    }
+  ],
+  "totalGroups": 64,
+  "totalSpans": 74,
+  "workerProcessSpanBytes": 541,
+  "workerProcessSpanSHA256": "0ce3584502b0044f61fdcd7b974317b6eb8688b38fcc9bc51972c5b2a522c0a3",
+  "guardianSeconds": 600,
+  "workerSeconds": 360,
+  "workerTERMSeconds": 10,
+  "workerKILLSeconds": 10,
+  "jobs": 2,
+  "nativeExecution": "NOT_RUN",
+  "sourceSemanticReview": "Root read complete worker, guardian, and40023B controller. Exact native identity and result-code gates, current tool/source pins, source and generated outputs equality, independent registered group and compiler closure retained. No source blocker for this frozen packet; actual stage/manual/generation/overlay/cache/materialization/outer transport/Root authority remain pending.",
+  "knownLaterMac1Join": "run_native.py historical CONTROLLER-MANIFEST2106/SHA959ee must bind actual Mac1 successor ee9bc via separate reviewed literal delta before native. This frozen parent is not current native admission.",
+  "priorDiagnostic": "Root initial static verifier used an absent qualification-file locator under immutable01/Source; no proof write or candidate execution. Existing original physical path independently recovered from peer8a9. Full failure metadata retained.",
+  "peerGit": "8a9ad1e68b1520959c511dd19ea248b6ef112ebc"
+}

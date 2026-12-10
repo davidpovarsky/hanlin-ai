@@ -1,0 +1,47 @@
+{
+  "atUTC": "2026-12-10T08:47:11.044610+00:00",
+  "success": true,
+  "scope": "SOURCE_ARCHIVE_PACKING_ONLY",
+  "records": [
+    {
+      "name": "archive-packing",
+      "resultSHA256": "945c457e93211ed0bf8ac508166a0a7cfdb9b4bb0fb3f59bf848ef2c962fb429",
+      "returncode": 0,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    }
+  ],
+  "archives": [
+    {
+      "role": "host",
+      "name": "SHARE-HOST-SOURCES.tar.gz",
+      "bytes": 85267,
+      "sha256": "f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff"
+    },
+    {
+      "role": "profile",
+      "name": "HANLIN-SELECTED-PROFILE.tar.gz",
+      "bytes": 17536936,
+      "sha256": "9b79d7e17d066fa132dbef83723d2e727c59b59fcd6c5ae19fed588958c0a8d5"
+    }
+  ],
+  "assemblyReceiptSHA256": "6eca4ede89e0f680cb01fee6c10a49635247239b55762a66cbd89aa7a32d4bd8",
+  "sourceIdentitySHA256": "1e8d79dd330f96d3134a33a700dbe68547e66cb486f9feb6b03d411aafa7ef2c",
+  "allocatedBeforeSummaryBytes": 18608128,
+  "resourceAfter": {
+    "tmpfsFreeBytes": 4586151936,
+    "MemAvailableBytes": 7439704064,
+    "mntFreeBytes": 3742806016
+  },
+  "controllerPID": 143299,
+  "controllerPGID": 143298,
+  "maxChildRSSKiB": 134732,
+  "controllerPeakRSSKiB": 26552,
+  "resourceNotice": "msg-2152a9ac67a94fae819dbe9e7c2dc5b6",
+  "MacCalls": 0,
+  "uploadCalls": 0,
+  "nativeAcceptance": false,
+  "independentRootClosureRequired": true
+}

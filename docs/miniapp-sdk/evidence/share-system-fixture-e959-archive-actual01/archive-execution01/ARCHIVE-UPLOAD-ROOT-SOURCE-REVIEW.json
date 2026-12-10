@@ -1,0 +1,55 @@
+{
+  "Mac": 0,
+  "archive": 0,
+  "capture": {
+    "bytes": 13914,
+    "exactDataTransform": true,
+    "gitBlob": "faf7a8db9256b076989813a8e770e9d9a6501a96",
+    "sha256": "75ac6da9e9aa4ac350396d22ac95b2a5ea92526fe8056e08f35867ffb7f39796",
+    "unchangedFunctions": [
+      "utc",
+      "h",
+      "directory",
+      "identity",
+      "create_file",
+      "write_all",
+      "save",
+      "relay_allocation",
+      "error",
+      "close_pipe",
+      "append_raw"
+    ]
+  },
+  "contract": {
+    "bytes": 13171,
+    "sha256": "66a8566181679e416c964d246cadd390dd3e276f13c0ffdcec800a91d43880ac",
+    "wholePhysicalSourceExact": true
+  },
+  "lateBindingRequired": [
+    "authentic new relayScope",
+    "current peer ledger and Root transfer authority",
+    "BINDING and DISPATCH_BYTES"
+  ],
+  "tests": 0,
+  "upload": 0,
+  "uploaders": [
+    {
+      "bytes": 4893,
+      "gitBlob": "bc1661e1152eab65a88ecba335220efd1a3cf2ad",
+      "inverseSpans": 12,
+      "role": "host",
+      "sha256": "51a896985efc88a78bfe0a930da392a9a5d6db42982c402666fdc0d8ed581e8e",
+      "wholeOriginalExact": true
+    },
+    {
+      "bytes": 4918,
+      "gitBlob": "d076cd211da309aabac1c33b1c70b3d05bcf0349",
+      "inverseSpans": 12,
+      "role": "profile",
+      "sha256": "6a4af65b62649e02eab26adb2be7740dfd711fcf407c5324d0f984982c893aa8",
+      "wholeOriginalExact": true
+    }
+  ],
+  "utc": "2026-12-10T10:17:52.479880+00:00",
+  "verdict": "ROOT_SOURCE_CLEAR_NOT_EXECUTED"
+}

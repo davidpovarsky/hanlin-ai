@@ -1,0 +1,42 @@
+{
+  "atUTC": "2026-12-10T08:47:05.162472+00:00",
+  "resourceNotice": "msg-2152a9ac67a94fae819dbe9e7c2dc5b6",
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "driverSHA256": "1838af8872ef4841097d6367481283fda8ec6662a0888e0f34bef621c1ba1a0a",
+  "unboundProducerSHA256": "a852750b482ec3aaefd63b84b5949cbfa871083126715a8fc883e875d557229c",
+  "boundProducerSHA256": "9d4d1468db9e4ff3f0b00d3204b5ee10c646dc7e42965123f46fab9669ed6cc5",
+  "resourceBefore": {
+    "tmpfsFreeBytes": 4604760064,
+    "MemAvailableBytes": 7572148224,
+    "mntFreeBytes": 3743301632
+  },
+  "resourceBeforePopen": {
+    "tmpfsFreeBytes": 4604727296,
+    "MemAvailableBytes": 7572148224,
+    "mntFreeBytes": 3743301632
+  },
+  "minimumTmpfsFreeBytes": 3573547008,
+  "minimumMemAvailableBytes": 6979321856,
+  "combinedRetainedCapBytes": 25165824,
+  "producerProjectedAllocationBytes": 19795968,
+  "controllerRetentionForecastBytes": 1048576,
+  "rootAggregateRAMForecastBytes": 805306368,
+  "rootStandingRAMReplacedBytes": 268435456,
+  "childAddressSpaceBytes": 536870912,
+  "controllerAddressSpaceSoftBytes": 134217728,
+  "perFileCapBytes": 33554432,
+  "childSeconds": 60,
+  "termDrainSeconds": 5,
+  "killWaitSeconds": 2,
+  "outerSeconds": 180,
+  "originalGraphDriverGit": "3741fdf8836600ddd7a4d4b908748f7d7a66c982",
+  "originalMntSourceWriteFloorUnchangedBytes": 5368709120,
+  "pythonResolvedPath": "/usr/bin/python3.12",
+  "pythonSHA256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+  "controllerPID": 143299,
+  "controllerPGID": 143298,
+  "MacCalls": 0,
+  "uploadCalls": 0,
+  "nativeAcceptance": false
+}

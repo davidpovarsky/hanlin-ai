@@ -1,0 +1,24 @@
+{
+  "created_at": 1796899080.3326583,
+  "duration_s": 50.13,
+  "error": null,
+  "exit_code": 0,
+  "finished_at": "2026-12-10T10:38:50.518168+00:00",
+  "host": "host_4b47bdb65d00e49d",
+  "id": "job_71aba4f2198d",
+  "notified": {
+    "resend": null,
+    "telegram": null
+  },
+  "notify_spec": {},
+  "output": "{\"status\": \"ENCRYPTED_PUT_GET_AND_53_TAR_MEMBERS_VERIFIED\", \"receipt\": \"/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-archive01/RESULT.json\", \"sha256\": \"886840494571ab8bca085503514720d7690d71f701584fe313f29779c281b64d\", \"bytes\": 25112, \"verifiedPayloadCount\": 53, \"finalReceiptBudgetPassed\": true, \"phaseAllocatedBytesIncludingReceipt\": 143360, \"sourceInputAllocatedBytes\": 1019904, \"overallQualified\": true, \"commands\": [{\"name\": \"status\", \"pid\": 22213, \"returncode\": 0, \"elapsedSeconds\": 34.3393549581524, \"finalGroupState\": \"ABSENT_ESRCH\", \"signals\": []}, {\"name\": \"put\", \"pid\": 22434, \"returncode\": 0, \"elapsedSeconds\": 9.457134542055428, \"finalGroupState\": \"ABSENT_ESRCH\", \"signals\": []}, {\"name\": \"get\", \"pid\": 22551, \"returncode\": 0, \"elapsedSeconds\": 4.221521291183308, \"finalGroupState\": \"ABSENT_ESRCH\", \"signals\": []}], \"traceback\": null}",
+  "output_truncated": false,
+  "read": true,
+  "severity": "info",
+  "source": "script_run@host_4b47bdb65d00e49d",
+  "started_at": "2026-12-10T10:38:00.386618+00:00",
+  "status": "succeeded",
+  "timeout_s": 240,
+  "tool": "script_run",
+  "type": "job_result"
+}

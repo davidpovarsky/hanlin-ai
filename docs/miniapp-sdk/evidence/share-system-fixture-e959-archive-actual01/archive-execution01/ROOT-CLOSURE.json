@@ -1,0 +1,182 @@
+{
+  "atUTC": "2026-12-10T08:49:04.022392+00:00",
+  "status": "ACTUAL_ARCHIVE_SUCCESS_INDEPENDENTLY_VERIFIED_AND_CLOSED",
+  "provider": {
+    "path": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01/PROVIDER-TERMINAL.json",
+    "bytes": 2973,
+    "sha256": "258c340413457450a8431ae472b163a9bd15ee8aa83a098bc03d7f8e3e9fbcb9"
+  },
+  "resourceNotice": {
+    "path": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01/RESOURCE-NOTICE.json",
+    "bytes": 3755,
+    "sha256": "c038cdd1b9b4f9dde39245163675248a0bbc71f9d31affee9d7ddaf37f5a1d01"
+  },
+  "job": "job_c166dad2b45c",
+  "resourceNoticeID": "msg-2152a9ac67a94fae819dbe9e7c2dc5b6",
+  "sourceFilesVerified": 1257,
+  "sourceBytesVerified": 38073635,
+  "inputIdentitiesSHA256": "1e8d79dd330f96d3134a33a700dbe68547e66cb486f9feb6b03d411aafa7ef2c",
+  "archiveBytes": 17622203,
+  "recordHashes": {
+    "/dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01/PRE.json": {
+      "bytes": 1667,
+      "sha256": "d4ceed2777c137908a48d1667fee1e008f7c7ea56d13f5d609daa2976f131420"
+    },
+    "/dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01/archive-packing.json": {
+      "bytes": 2095,
+      "sha256": "945c457e93211ed0bf8ac508166a0a7cfdb9b4bb0fb3f59bf848ef2c962fb429"
+    },
+    "/dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01/SUMMARY.json": {
+      "bytes": 1410,
+      "sha256": "def7ddb82d4f9a99581f0c81d1d9e1de0bb145d0398ad84993addc799b77ac37"
+    },
+    "/dev/shm/shortcuts-share-e959-1f1-3be487f3-source-archives01/ARCHIVE-ASSEMBLY.json": {
+      "bytes": 2836,
+      "sha256": "6eca4ede89e0f680cb01fee6c10a49635247239b55762a66cbd89aa7a32d4bd8"
+    }
+  },
+  "fileReadback": [
+    {
+      "path": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01/PRE.json",
+      "bytes": 1667,
+      "sha256": "d4ceed2777c137908a48d1667fee1e008f7c7ea56d13f5d609daa2976f131420",
+      "device": 26,
+      "inode": 42148,
+      "mode": 384
+    },
+    {
+      "path": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01/RUN.py",
+      "bytes": 18492,
+      "sha256": "1838af8872ef4841097d6367481283fda8ec6662a0888e0f34bef621c1ba1a0a",
+      "device": 26,
+      "inode": 42146,
+      "mode": 384
+    },
+    {
+      "path": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01/SOURCE-PRODUCER.py",
+      "bytes": 9489,
+      "sha256": "9d4d1468db9e4ff3f0b00d3204b5ee10c646dc7e42965123f46fab9669ed6cc5",
+      "device": 26,
+      "inode": 42147,
+      "mode": 384
+    },
+    {
+      "path": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01/SUMMARY.json",
+      "bytes": 1410,
+      "sha256": "def7ddb82d4f9a99581f0c81d1d9e1de0bb145d0398ad84993addc799b77ac37",
+      "device": 26,
+      "inode": 42157,
+      "mode": 384
+    },
+    {
+      "path": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01/archive-packing.json",
+      "bytes": 2095,
+      "sha256": "945c457e93211ed0bf8ac508166a0a7cfdb9b4bb0fb3f59bf848ef2c962fb429",
+      "device": 26,
+      "inode": 42156,
+      "mode": 384
+    },
+    {
+      "path": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01/archive-packing.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "device": 26,
+      "inode": 42150,
+      "mode": 420
+    },
+    {
+      "path": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01/archive-packing.stdout",
+      "bytes": 1323,
+      "sha256": "4cd1ab21859864476cb75f2ab04e666416630ad806e85563d4f67b9cc4b44ae2",
+      "device": 26,
+      "inode": 42149,
+      "mode": 420
+    },
+    {
+      "path": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-source-archives01/ARCHIVE-ASSEMBLY.json",
+      "bytes": 2836,
+      "sha256": "6eca4ede89e0f680cb01fee6c10a49635247239b55762a66cbd89aa7a32d4bd8",
+      "device": 26,
+      "inode": 42155,
+      "mode": 384
+    },
+    {
+      "path": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-source-archives01/HANLIN-SELECTED-PROFILE.tar.gz",
+      "bytes": 17536936,
+      "sha256": "9b79d7e17d066fa132dbef83723d2e727c59b59fcd6c5ae19fed588958c0a8d5",
+      "device": 26,
+      "inode": 42153,
+      "mode": 384
+    },
+    {
+      "path": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-source-archives01/INPUT-IDENTITIES.json",
+      "bytes": 929827,
+      "sha256": "1e8d79dd330f96d3134a33a700dbe68547e66cb486f9feb6b03d411aafa7ef2c",
+      "device": 26,
+      "inode": 42154,
+      "mode": 384
+    },
+    {
+      "path": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-source-archives01/SHARE-HOST-SOURCES.tar.gz",
+      "bytes": 85267,
+      "sha256": "f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff",
+      "device": 26,
+      "inode": 42152,
+      "mode": 384
+    }
+  ],
+  "probes": [
+    {
+      "atUTC": "2026-12-10T08:49:03.618887+00:00",
+      "known": {
+        "controllerPID": {
+          "id": 143299,
+          "state": "ESRCH"
+        },
+        "controllerPGID": {
+          "id": 143298,
+          "state": "ESRCH"
+        },
+        "childPID": {
+          "id": 143301,
+          "state": "ESRCH"
+        },
+        "childPGID": {
+          "id": 143301,
+          "state": "ESRCH"
+        }
+      },
+      "namespaceRows": []
+    },
+    {
+      "atUTC": "2026-12-10T08:49:03.947622+00:00",
+      "known": {
+        "controllerPID": {
+          "id": 143299,
+          "state": "ESRCH"
+        },
+        "controllerPGID": {
+          "id": 143298,
+          "state": "ESRCH"
+        },
+        "childPID": {
+          "id": 143301,
+          "state": "ESRCH"
+        },
+        "childPGID": {
+          "id": 143301,
+          "state": "ESRCH"
+        }
+      },
+      "namespaceRows": []
+    }
+  ],
+  "originalDriverOneLeafInverse": true,
+  "originalProducerOneLeafInverse": true,
+  "pythonUnchanged": true,
+  "MacCalls": 0,
+  "uploadCalls": 0,
+  "nativeAcceptance": false,
+  "testsRun": false,
+  "failuresRemoved": false
+}

@@ -1,0 +1,7 @@
+{
+  "returncode": 1,
+  "duration": 0.52,
+  "providerScriptPath": "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5da6d034147744319446447fd6850b61/script.py",
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5da6d034147744319446447fd6850b61/script.py\", line 29, in <module>\n    assert data[row['path']]==orig[row['path']].read_bytes() and h(data[row['path']])==row['sha256']\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1021, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-apple-controls-source01/immutable01/Source/qualification-source01/qualification_contract.py'",
+  "classification": "Root source verifier physical locator mismatch before proof write. Four complete inverse rows already compared; unchanged qualification source read was absent at stated path. No candidate import, native dispatch or test occurred. Original failure retained; corrected existing source locator will be verified."
+}

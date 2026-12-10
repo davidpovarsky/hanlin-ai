@@ -1,0 +1,160 @@
+{
+  "status": "ALL_FOUR_INPUTS_ACCEPTED_AND_ORIGINAL_ARCHIVE_CONTROLS_STAGED",
+  "utc": "2026-12-10T10:35:07.732663+00:00",
+  "pid": 21517,
+  "pgid": 21517,
+  "notice": "msg-b61124d84fad45a6becc4047d24ac801",
+  "peerNotice": "msg-9e2884566dfb4938a16566708423c63a",
+  "profileRemoteClosure": [
+    {
+      "utc": "2026-12-10T10:35:06.664849+00:00",
+      "hostPIDPGAbsent": true,
+      "profilePIDPGAbsent": true,
+      "fourFiles": [
+        {
+          "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-inputs01/SHARE-HOST-SOURCES.tar.gz",
+          "bytes": 85267,
+          "sha256": "f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff",
+          "mode": 420,
+          "uid": 501,
+          "nlink": 1,
+          "device": 16777232,
+          "inode": 142453868,
+          "mtimeNS": 1796898156884116398
+        },
+        {
+          "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-inputs01/INPUT-IDENTITIES.json",
+          "bytes": 929827,
+          "sha256": "1e8d79dd330f96d3134a33a700dbe68547e66cb486f9feb6b03d411aafa7ef2c",
+          "mode": 420,
+          "uid": 501,
+          "nlink": 1,
+          "device": 16777232,
+          "inode": 142453869,
+          "mtimeNS": 1796898156884934478
+        },
+        {
+          "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/profile-inputs01/HANLIN-SELECTED-PROFILE.tar.gz",
+          "bytes": 17536936,
+          "sha256": "9b79d7e17d066fa132dbef83723d2e727c59b59fcd6c5ae19fed588958c0a8d5",
+          "mode": 420,
+          "uid": 501,
+          "nlink": 1,
+          "device": 16777232,
+          "inode": 142455975,
+          "mtimeNS": 1796898753374711830
+        },
+        {
+          "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/profile-inputs01/INPUT-IDENTITIES.json",
+          "bytes": 929827,
+          "sha256": "1e8d79dd330f96d3134a33a700dbe68547e66cb486f9feb6b03d411aafa7ef2c",
+          "mode": 420,
+          "uid": 501,
+          "nlink": 1,
+          "device": 16777232,
+          "inode": 142455976,
+          "mtimeNS": 1796898753384823338
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-10T10:35:07.187016+00:00",
+      "hostPIDPGAbsent": true,
+      "profilePIDPGAbsent": true,
+      "fourFiles": [
+        {
+          "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-inputs01/SHARE-HOST-SOURCES.tar.gz",
+          "bytes": 85267,
+          "sha256": "f519063af10d0e98fec6181fd4d270176ea06bbd8fbd0eb816ef3e9b6ede54ff",
+          "mode": 420,
+          "uid": 501,
+          "nlink": 1,
+          "device": 16777232,
+          "inode": 142453868,
+          "mtimeNS": 1796898156884116398
+        },
+        {
+          "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/host-inputs01/INPUT-IDENTITIES.json",
+          "bytes": 929827,
+          "sha256": "1e8d79dd330f96d3134a33a700dbe68547e66cb486f9feb6b03d411aafa7ef2c",
+          "mode": 420,
+          "uid": 501,
+          "nlink": 1,
+          "device": 16777232,
+          "inode": 142453869,
+          "mtimeNS": 1796898156884934478
+        },
+        {
+          "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/profile-inputs01/HANLIN-SELECTED-PROFILE.tar.gz",
+          "bytes": 17536936,
+          "sha256": "9b79d7e17d066fa132dbef83723d2e727c59b59fcd6c5ae19fed588958c0a8d5",
+          "mode": 420,
+          "uid": 501,
+          "nlink": 1,
+          "device": 16777232,
+          "inode": 142455975,
+          "mtimeNS": 1796898753374711830
+        },
+        {
+          "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/profile-inputs01/INPUT-IDENTITIES.json",
+          "bytes": 929827,
+          "sha256": "1e8d79dd330f96d3134a33a700dbe68547e66cb486f9feb6b03d411aafa7ef2c",
+          "mode": 420,
+          "uid": 501,
+          "nlink": 1,
+          "device": 16777232,
+          "inode": 142455976,
+          "mtimeNS": 1796898753384823338
+        }
+      ]
+    }
+  ],
+  "preflight": [
+    {
+      "utc": "2026-12-10T10:35:07.194123+00:00",
+      "freeBytes": 20392312832,
+      "pressure": 1,
+      "availableBytes": 5407162368,
+      "swapouts": 51282099,
+      "pageSize": 16384,
+      "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   153791.\nPages active:                                 206557.\nPages inactive:                               176236.\nPages speculative:                             29701.\nPages throttled:                                   0.\nPages wired down:                             257177.\nPages purgeable:                                1220.\n\"Translation faults\":                    57298179559.\nPages copy-on-write:                      1990836253.\nPages zero filled:                       23583569842.\nPages reactivated:                        3205935643.\nPages purged:                              180237125.\nFile-backed pages:                            248061.\nAnonymous pages:                              164433.\nPages stored in compressor:                   653717.\nPages occupied by compressor:                 191586.\nDecompressions:                           2906086429.\nCompressions:                             4241857510.\nPageins:                                  3170852008.\nPageouts:                                   10969183.\nSwapins:                                    42535059.\nSwapouts:                                   51282099.\n"
+    },
+    {
+      "utc": "2026-12-10T10:35:07.709251+00:00",
+      "freeBytes": 20392300544,
+      "pressure": 1,
+      "availableBytes": 5410996224,
+      "swapouts": 51282099,
+      "pageSize": 16384,
+      "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   153962.\nPages active:                                 206457.\nPages inactive:                               176299.\nPages speculative:                             29701.\nPages throttled:                                   0.\nPages wired down:                             257043.\nPages purgeable:                                1220.\n\"Translation faults\":                    57298188114.\nPages copy-on-write:                      1990836714.\nPages zero filled:                       23583570796.\nPages reactivated:                        3205935643.\nPages purged:                              180237125.\nFile-backed pages:                            248061.\nAnonymous pages:                              164396.\nPages stored in compressor:                   653717.\nPages occupied by compressor:                 191586.\nDecompressions:                           2906086429.\nCompressions:                             4241857510.\nPageins:                                  3170852010.\nPageouts:                                   10969183.\nSwapins:                                    42535059.\nSwapouts:                                   51282099.\n"
+    }
+  ],
+  "controls": [
+    {
+      "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/controller/resource_probe.py",
+      "bytes": 2905,
+      "sha256": "1ee2ddf1898010e5d01a581d77b4c9eb0c993b9471cf1cb6c2e43fd0380e0b55",
+      "mode": 420,
+      "uid": 501,
+      "nlink": 1,
+      "device": 16777232,
+      "inode": 142456236,
+      "mtimeNS": 1796898907716651796
+    },
+    {
+      "path": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3-archive-retention01/controller/owned_workers.py",
+      "bytes": 7948,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "mode": 420,
+      "uid": 501,
+      "nlink": 1,
+      "device": 16777232,
+      "inode": 142456237,
+      "mtimeNS": 1796898907717333585
+    }
+  ],
+  "nativeWorkspaceAbsent": true,
+  "originalNativeUploadRootAbsent": true,
+  "archiveExecuted": false,
+  "nativeTests": 0
+}

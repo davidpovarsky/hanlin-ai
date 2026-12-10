@@ -1,0 +1,174 @@
+{
+  "status": "SDK_INSTALLED_HELPERS_AND_ROUTE_OBSERVED_READ_ONLY",
+  "owner": "/root",
+  "sourceOwner": "/root/miniapps_share",
+  "sourceCommit": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+  "rootAdmissionSHA256": "b113e9dcd4cbb633041a33814660b111453d703e4901782d6cbe9c0d35d5d615",
+  "observerPID": 10672,
+  "observerPGID": 10672,
+  "startedAtUTC": "2026-12-10T09:48:11.569246+00:00",
+  "readOnly": true,
+  "filesWritten": 0,
+  "bodyDeadlineSeconds": 15,
+  "sourceClosureSHA256": "340bd7f900c4c0d51e771b3d421c13463c02f46caed0cf299ed3ab2701052a54",
+  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "uid": 501,
+  "pythonVersion": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "pythonExecutable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+  "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "helpers": [
+    {
+      "path": "/Users/m1/.local/bin/mac-storage",
+      "bytes": 120,
+      "sha256": "7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530",
+      "mode": 493,
+      "uid": 501,
+      "nlink": 1,
+      "device": 16777232,
+      "inode": 89831918,
+      "mtimeNS": 1796004443894543068
+    },
+    {
+      "path": "/Users/m1/.local/share/mac-storage/mac_storage.py",
+      "bytes": 33379,
+      "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+      "mode": 493,
+      "uid": 501,
+      "nlink": 1,
+      "device": 16777232,
+      "inode": 103317436,
+      "mtimeNS": 1796182458793967999
+    },
+    {
+      "path": "/Users/m1/.local/share/mac-storage/storage_pressure_v4.py",
+      "bytes": 12061,
+      "sha256": "565313b2f060b9babb3b12528442630b5a887da15b1304d6a50d13617fb1ca1c",
+      "mode": 448,
+      "uid": 501,
+      "nlink": 1,
+      "device": 16777232,
+      "inode": 103298410,
+      "mtimeNS": 1796182052534329775
+    },
+    {
+      "path": "/Users/m1/.local/share/mac-storage/storage_retire_v4.py",
+      "bytes": 13112,
+      "sha256": "7119ab0db1026d2537d855b16d807d01a6b8705549080dd605ef530ec33eb15a",
+      "mode": 448,
+      "uid": 501,
+      "nlink": 1,
+      "device": 16777232,
+      "inode": 103308336,
+      "mtimeNS": 1796182298413720496
+    }
+  ],
+  "tools": [
+    {
+      "requestedPath": "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+      "identity": {
+        "path": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+        "bytes": 34640,
+        "sha256": "ab825fde913c394f6fb8dc57da39108ad98e1827a5404119993de3d3bc6d8fb7",
+        "mode": 493,
+        "uid": 501,
+        "nlink": 1,
+        "device": 16777232,
+        "inode": 1582905,
+        "mtimeNS": 1795531624991297167
+      }
+    },
+    {
+      "requestedPath": "/opt/homebrew/bin/xcodegen",
+      "identity": {
+        "path": "/opt/homebrew/Cellar/xcodegen/2.48.0/bin/xcodegen",
+        "bytes": 9760040,
+        "sha256": "3942be7170e7baf95c2b468ca0fb2c07d53d6963616b856e9a41530eccb28243",
+        "mode": 365,
+        "uid": 501,
+        "nlink": 1,
+        "device": 16777232,
+        "inode": 839376,
+        "mtimeNS": 1795090872000000000
+      }
+    },
+    {
+      "requestedPath": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+      "identity": {
+        "path": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+        "bytes": 101808,
+        "sha256": "0b012a2917e0b5b5eb613c22823c0a785c27e23ff6fe1aa3fd118d7903eacb24",
+        "mode": 493,
+        "uid": 501,
+        "nlink": 1,
+        "device": 16777232,
+        "inode": 123933400,
+        "mtimeNS": 1792724181000000000
+      }
+    },
+    {
+      "requestedPath": "/Applications/Xcode_27.2.app/Contents/version.plist",
+      "identity": {
+        "path": "/Applications/Xcode_27.2.app/Contents/version.plist",
+        "bytes": 527,
+        "sha256": "93b253c224fee82d869beb7a0462f2e90138cad83bcdc64784c614eee6f8ba2d",
+        "mode": 420,
+        "uid": 501,
+        "nlink": 1,
+        "device": 16777232,
+        "inode": 124108204,
+        "mtimeNS": 1792720048000000000
+      }
+    }
+  ],
+  "versions": [
+    {
+      "argv": [
+        "/usr/bin/xcodebuild",
+        "-version"
+      ],
+      "returnCode": 0,
+      "stdout": "Xcode 27.2\nBuild version 27B52\n",
+      "stderr": "",
+      "timeoutSeconds": 3
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "swift",
+        "--version"
+      ],
+      "returnCode": 0,
+      "stdout": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "stderr": "swift-driver version: 1.168.6 ",
+      "timeoutSeconds": 3
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/xcodegen",
+        "--version"
+      ],
+      "returnCode": 0,
+      "stdout": "Version: 2.48.0\n",
+      "stderr": "",
+      "timeoutSeconds": 3
+    }
+  ],
+  "workspace": "/Users/m1/builds/shortcuts-share-e959-1f1-3be487f3",
+  "upload": "/Users/m1/sentinelx/uploads/shortcuts-share-e959-1f1-3be487f3/stage01",
+  "namespaceAbsenceObserved": true,
+  "lockObservation": {
+    "path": "/Users/m1/.local/state/mac-storage/locks/f873e6e80b144e0a31024251.workspace.lock",
+    "exists": false,
+    "writes": 0
+  },
+  "workspaceLockAcquired": false,
+  "managerImported": false,
+  "planExecuted": false,
+  "maintenanceExecuted": false,
+  "stagingAuthorized": false,
+  "generationAuthorized": false,
+  "nativeBuildAuthorized": false,
+  "nativeTestAuthorized": false,
+  "finishedAtUTC": "2026-12-10T09:48:12.541390+00:00",
+  "elapsedSeconds": 0.9721607090905309
+}
