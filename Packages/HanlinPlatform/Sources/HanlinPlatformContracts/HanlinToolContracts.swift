@@ -93,6 +93,19 @@ public struct HanlinToolInvocationLimits: Codable, Hashable, Sendable {
     public let timeoutMilliseconds: Int64
     public let maximumOutputBytes: Int
 
+    private enum CodingKeys: String, CodingKey {
+        case timeoutMilliseconds
+        case maximumOutputBytes
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        try self.init(
+            timeoutMilliseconds: container.decode(Int64.self, forKey: .timeoutMilliseconds),
+            maximumOutputBytes: container.decode(Int.self, forKey: .maximumOutputBytes)
+        )
+    }
+
     public init(
         timeoutMilliseconds: Int64 = 30_000,
         maximumOutputBytes: Int = 1_048_576
