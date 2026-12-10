@@ -1,6 +1,8 @@
 // Authoring translation of the installed original ScriptWidget Package 2.0
 // validator. Generation verifies the source digest before publishing this mapping.
-export const originalManifestValidationSHA256 = '034d6940bfaf2a7fac8f5de034e03f33c0525caea0b3d333f3b59b4f78a187ed';
+import {validateSettings} from './settings-validation.mjs';
+
+export const originalManifestValidationSHA256 = 'de80a64fc67f7d0e53646895d9a1a10227ff919b5665292b5c53915d08abef37';
 const byteCount = value => new TextEncoder().encode(value).length;
 const graphemes = new Intl.Segmenter(undefined, {granularity: 'grapheme'});
 const characterCount = value => [...graphemes.segment(value)].length;
@@ -64,18 +66,29 @@ export async function validateScriptWidgetManifest({text, entry, compiler: ts, s
     }
     return {diagnostics};
   }
+  const shape = rule => rule.$ref ? schema.$defs[rule.$ref.slice('#/$defs/'.length)] : rule;
+  const hasType = (rule, value, actual) => {
+    const resolved = shape(rule);
+    if (resolved.anyOf) return resolved.anyOf.some(item => hasType(item, value, actual));
+    if (resolved.type === 'integer') return Number.isInteger(value);
+    if (resolved.type === 'number') return Number.isFinite(value);
+    return !resolved.type || resolved.type === actual;
+  };
   const validateShape = (value, rule, location) => {
-    if (rule.$ref) rule = schema.$defs[rule.$ref.slice('#/$defs/'.length)];
+    rule = shape(rule);
+    const actual = value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
     if (rule.anyOf) {
-      if (value === null && rule.anyOf.some(item => item.type === 'null')) return;
-      rule = rule.anyOf.find(item => item.type !== 'null');
-      if (rule.$ref) rule = schema.$defs[rule.$ref.slice('#/$defs/'.length)];
+      const matching = rule.anyOf.find(item => hasType(item, value, actual));
+      const nonNull = rule.anyOf.filter(item => item.type !== 'null');
+      if (matching) validateShape(value, matching, location);
+      else if (nonNull.length === 1) validateShape(value, nonNull[0], location);
+      else issue(rule['x-original-code'] ?? 'invalid_manifest_field',
+        (location || 'widget.json') + ': value does not match any allowed type.', location);
+      return;
     }
     const code = rule['x-original-code'] ?? 'invalid_manifest_field';
     const fail = message => issue(code, (location || 'widget.json') + ': ' + message, location);
-    const actual = value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
-    if ((rule.type === 'integer' && !Number.isInteger(value)) ||
-      (rule.type !== 'integer' && rule.type && actual !== rule.type)) {
+    if (!hasType(rule, value, actual)) {
       fail('expected ' + rule.type + ', received ' + actual + '.'); return;
     }
     if (rule.const !== undefined && value !== rule.const) fail('expected ' + JSON.stringify(rule.const) + '.');
@@ -116,6 +129,8 @@ export async function validateScriptWidgetManifest({text, entry, compiler: ts, s
     issue('system_runtime', 'System service capabilities require minimumRuntimeVersion 1.6 or later.', '/minimumRuntimeVersion');
   if (permissions.has('calendarWrite') && !permissions.has('calendar'))
     issue('calendar_write_permission', 'calendarWrite also requires calendar.', '/permissions');
+  if (permissions.has('bluetooth') && !supports('1.9', m.minimumRuntimeVersion ?? '0.0'))
+    issue('bluetooth_runtime', 'Bluetooth battery levels require minimumRuntimeVersion 1.9 or later.', '/minimumRuntimeVersion');
   if (permissions.has('icloud') && !supports('1.5', m.minimumRuntimeVersion ?? '0.0'))
     issue('icloud_runtime', 'iCloud JSON requires minimumRuntimeVersion 1.5 or later.', '/minimumRuntimeVersion');
   if (!components(m.entry)) issue('invalid_entry', 'entry must be a package-relative POSIX path within the original package.', '/entry');
@@ -160,6 +175,8 @@ export async function validateScriptWidgetManifest({text, entry, compiler: ts, s
       else if (!permissions.has('storage')) issue('control_storage', 'Toggle controls require the storage permission.', '/permissions');
     } else if (control.stateKey != null) issue('button_control_state', 'Button controls must not declare stateKey.', base + '/stateKey');
   }
+  validateSettings(m, (code, message) => issue(code, message,
+    code === 'settings_runtime' ? '/minimumRuntimeVersion' : '/settings'), supports, characterCount);
   if (m.pushUpdates) {
     if (!permissions.has('network')) issue('push_network', 'pushUpdates requires the network permission.', '/pushUpdates');
     let valid = false;

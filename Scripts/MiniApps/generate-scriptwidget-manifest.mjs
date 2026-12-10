@@ -41,9 +41,15 @@ export async function generateScriptWidgetManifest({root = repositoryRoot,
   if (digest(semanticSource) !== originalManifestValidationSHA256)
     throw new Error('Original ScriptWidget manifest validation changed. Update the authoring semantic mapping against the installed original source before staging the SDK.');
 
+  // The manifest delegates settings checks and scalar decoding to separate declarations.
+  const settingsValidationSHA256 = digest(['WidgetSettingValue', 'WidgetPackageSettings']
+    .map(name => declaration(metadata, name)).join('\n'));
+  if (settingsValidationSHA256 !== '6d4674fe99374c6fa0f6b2ed1eddea6deb2c39c540f4714fb46041b4c186e64e')
+    throw new Error('Original ScriptWidget settings changed. Review the authoring settings mapping before staging the SDK.');
+
   const enumNames = ['WidgetPackageFamily', 'WidgetPackagePermission', 'WidgetPackageControlType'];
   const structNames = ['WidgetPackageAuthor', 'WidgetPackageAction', 'WidgetPackageControl',
-    'WidgetPackagePushUpdates', 'WidgetPackageTimeline', 'WidgetPackageManifest'];
+    'WidgetPackagePushUpdates', 'WidgetPackageTimeline', 'WidgetPackageSettingOption', 'WidgetPackageSetting', 'WidgetPackageManifest'];
   const enums = Object.fromEntries(enumNames.map(name => {
     const body = declaration(metadata, name);
     const values = [...body.matchAll(/^    case ([^\n]+)$/gm)].flatMap(match => match[1].split(',').map(value => value.trim()));
@@ -54,7 +60,7 @@ export async function generateScriptWidgetManifest({root = repositoryRoot,
     throw new Error('Unmapped original ScriptWidget control kind; update its typed action/state semantics.');
   const members = Object.fromEntries(structNames.map(name => {
     const body = declaration(metadata, name);
-    const fields = [...body.matchAll(/^    var (\w+): ([\w[\]?]+)(?: = [^\n]+)?$/gm)]
+    const fields = [...body.matchAll(/^    var `?(\w+)`?: ([\w[\]?]+)(?: = [^\n]+)?$/gm)]
       .map(match => ({name: match[1], type: match[2].replace(/\?$/, ''), optional: match[2].endsWith('?')}));
     if (!fields.length) throw new Error('Unmapped original manifest members: ' + name);
     return [name, fields];
@@ -62,12 +68,15 @@ export async function generateScriptWidgetManifest({root = repositoryRoot,
   const scalar = type => {
     if (type === 'String') return {type: 'string'};
     if (type === 'Int') return {type: 'integer'};
+    if (type === 'Double') return {type: 'number'};
     if (type === 'Bool') return {type: 'boolean'};
     if (type.startsWith('[') && type.endsWith(']')) return {type: 'array', items: scalar(type.slice(1, -1))};
-    if (enums[type] || members[type]) return {$ref: '#/$defs/' + type};
+    if (enums[type] || members[type] || type === 'WidgetSettingValue') return {$ref: '#/$defs/' + type};
     throw new Error('Unmapped original manifest type: ' + type);
   };
   const definitions = Object.fromEntries(Object.entries(enums).map(([name, values]) => [name, {type: 'string', enum: values}]));
+  const settingScalars = ['boolean', 'number', 'string'];
+  definitions.WidgetSettingValue = {anyOf: settingScalars.map(type => ({type}))};
   for (const [name, fields] of Object.entries(members)) definitions[name] = {
     type: 'object',
     additionalProperties: false,
@@ -132,6 +141,16 @@ export async function generateScriptWidgetManifest({root = repositoryRoot,
     if (JSON.stringify(allowed) !== JSON.stringify(Object.keys(definitions[name].properties).sort()))
       throw new Error('Original manifest reader/Codable keys differ: ' + name);
   }
+  const reader = between(packageSource, '    func readManifest()', '    func effectiveManifest()');
+  if (!reader.includes('Set(item.keys).isSubset(of: WidgetPackageSetting.allowedKeys)'))
+    throw new Error('Original settings reader no longer references WidgetPackageSetting.allowedKeys.');
+  const settingKeys = declaration(metadata, 'WidgetPackageSetting').match(/static let allowedKeys: Set<String> = \[([^\]]+)\]/)?.[1];
+  const optionKeys = reader.match(/item\["options"\][^\n]*?isSubset\(of: \[([^\]]+)\]/)?.[1];
+  for (const [name, keys] of [['WidgetPackageSetting', settingKeys], ['WidgetPackageSettingOption', optionKeys]]) {
+    const allowed = [...(keys ?? '').matchAll(/"([^"]+)"/g)].map(match => match[1]).sort();
+    if (JSON.stringify(allowed) !== JSON.stringify(Object.keys(definitions[name].properties).sort()))
+      throw new Error('Original manifest reader/Codable keys differ: ' + name);
+  }
   const sourceManifest = JSON.parse(await readFile(path.join(root, 'docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json'), 'utf8'));
   const sources = [[common + 'ScriptMetadata.swift', metadata], [common + 'ScriptWidgetPackage.swift', packageSource],
     [networkPolicyPath, networkPolicySource]].map(([local, source]) => {
@@ -142,15 +161,16 @@ export async function generateScriptWidgetManifest({root = repositoryRoot,
   });
   const schema = {$schema: 'https://json-schema.org/draft/2020-12/schema',
     title: 'Original ScriptWidget Package 2.0 widget.json', $ref: '#/$defs/' + manifest, $defs: definitions,
-    'x-original-contract': {runtimeVersion, nativeRuntimeVersion, validationSHA256: originalManifestValidationSHA256, sources}};
+    'x-original-contract': {runtimeVersion, nativeRuntimeVersion, validationSHA256: originalManifestValidationSHA256, settingsValidationSHA256, sources}};
   const swiftToTS = type => type.startsWith('[') ? swiftToTS(type.slice(1, -1)) + '[]'
-    : ({String: 'string', Int: 'number', Bool: 'boolean'}[type] ?? type);
+    : ({String: 'string', Int: 'number', Double: 'number', Bool: 'boolean'}[type] ?? type);
   const declarations = [
     '// Generated from the installed original ScriptWidget Codable manifest; do not edit.',
     '// Semantic rules and source identities: widget-manifest.schema.json.', ''
   ];
   for (const [name, values] of Object.entries(enums))
     declarations.push('type ' + name + ' = ' + values.map(value => JSON.stringify(value)).join(' | ') + ';');
+  declarations.push('type WidgetSettingValue = ' + settingScalars.join(' | ') + ';');
   for (const [name, fields] of Object.entries(members)) {
     if (name === control) continue;
     declarations.push('', 'interface ' + name + ' {', ...fields.map(field =>

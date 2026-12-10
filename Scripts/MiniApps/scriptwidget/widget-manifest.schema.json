@@ -38,7 +38,8 @@
         "documents",
         "contacts",
         "home",
-        "files"
+        "files",
+        "bluetooth"
       ]
     },
     "WidgetPackageControlType": {
@@ -46,6 +47,19 @@
       "enum": [
         "button",
         "toggle"
+      ]
+    },
+    "WidgetSettingValue": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
       ]
     },
     "WidgetPackageAuthor": {
@@ -295,6 +309,115 @@
         "dailyTimes"
       ]
     },
+    "WidgetPackageSettingOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "title"
+      ]
+    },
+    "WidgetPackageSetting": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "default": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WidgetSettingValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "options": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/WidgetPackageSettingOption"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "step": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "maxLength": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "placeholder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "key",
+        "type",
+        "title"
+      ]
+    },
     "WidgetPackageManifest": {
       "type": "object",
       "additionalProperties": false,
@@ -427,6 +550,19 @@
             }
           ]
         },
+        "settings": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/WidgetPackageSetting"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "description": {
           "anyOf": [
             {
@@ -518,25 +654,26 @@
   },
   "x-original-contract": {
     "runtimeVersion": "1.0",
-    "nativeRuntimeVersion": "1.6",
-    "validationSHA256": "034d6940bfaf2a7fac8f5de034e03f33c0525caea0b3d333f3b59b4f78a187ed",
+    "nativeRuntimeVersion": "1.10",
+    "validationSHA256": "de80a64fc67f7d0e53646895d9a1a10227ff919b5665292b5c53915d08abef37",
+    "settingsValidationSHA256": "6d4674fe99374c6fa0f6b2ed1eddea6deb2c39c540f4714fb46041b4c186e64e",
     "sources": [
       {
         "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
         "upstream": "Shared/ScriptWidgetRuntime/Common/ScriptMetadata.swift",
-        "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
-        "sha256": "f1b202b4caef78877cad69700ff698350066066c12f7fcc5bf557810aa1234f9"
+        "commit": "e033a4962e9dff2e131f8a68a86798cfac31a1ea",
+        "sha256": "d4ce94800764c0b11386a6012e1fe8cc83152c174e560d6896d253993c4c7b0a"
       },
       {
         "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
         "upstream": "Shared/ScriptWidgetRuntime/Common/ScriptWidgetPackage.swift",
-        "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
-        "sha256": "ed53d29bcacb28363fecf58e829859218082fe6e6f3b6454b73496e361afb7af"
+        "commit": "e033a4962e9dff2e131f8a68a86798cfac31a1ea",
+        "sha256": "6064a2ffcaa70cc3c495f638137b0f23ffe7a4029fbca216745d6df09ebc1465"
       },
       {
         "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift",
         "upstream": "Shared/ScriptWidgetRuntime/Widget/API/ScriptWidgetRuntimeFetch.swift",
-        "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+        "commit": "e033a4962e9dff2e131f8a68a86798cfac31a1ea",
         "sha256": "e21e968750633829a31010cacc448387d2d975c241b46b13880e2e82725f2b80"
       }
     ]

@@ -19,6 +19,7 @@ export const manifestSources = {
   widgetSchema: 'Scripts/MiniApps/scriptwidget/widget-manifest.schema.json',
   widgetGenerator: 'Scripts/MiniApps/generate-scriptwidget-manifest.mjs',
   widgetValidator: 'Scripts/MiniApps/scriptwidget/manifest-validation.mjs',
+  widgetSettingsValidator: 'Scripts/MiniApps/scriptwidget/settings-validation.mjs',
   widgetMetadata: 'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift',
   widgetPackage: 'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift',
   widgetNetworkPolicy: 'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift',
@@ -60,7 +61,7 @@ function reads(record, variable) {
 }
 function storedMembers(record, name) {
   const scope = declaration(record, name);
-  return [...scope.text.matchAll(/^    (?:public )?(?:let|var) (\w+): ([^\n={]+)(?: = [^\n]+)?$/gm)].map(match => ({
+  return [...scope.text.matchAll(/^    (?:public )?(?:let|var) `?(\w+)`?: ([^\n={]+)(?: = [^\n]+)?$/gm)].map(match => ({
     name: match[1], type: match[2].trim(), optional: match[2].trim().endsWith('?'),
     source: ref(scope, match[0], name + '.' + match[1]),
   }));
@@ -389,7 +390,7 @@ export async function auditManifestContracts({source}) {
     const record = expectedOriginalSources.find(record => record.path === original.path);
     if (!record || record.sha256 !== original.sha256) throw new Error('Original widget manifest source/schema drift: ' + original.path);
   }
-  for (const name of ['WidgetPackageAuthor', 'WidgetPackageAction', 'WidgetPackageControl', 'WidgetPackagePushUpdates', 'WidgetPackageTimeline', 'WidgetPackageManifest'])
+  for (const name of ['WidgetPackageAuthor', 'WidgetPackageAction', 'WidgetPackageControl', 'WidgetPackagePushUpdates', 'WidgetPackageTimeline', 'WidgetPackageSettingOption', 'WidgetPackageSetting', 'WidgetPackageManifest'])
     assertKeys(storedMembers(r.widgetMetadata, name).map(item => item.name),
       Object.keys(widgetSchema.$defs[name]?.properties ?? {}), 'original ' + name);
   const schemaRows = (schema, record, owner) => {
@@ -429,7 +430,8 @@ export async function auditManifestContracts({source}) {
     ...schemaRows(widgetSchema, r.widgetSchema, 'the original-derived ScriptWidget schema'),
     additionalAuthorities: [ref(r.widgetMetadata, 'struct WidgetPackageManifest:'), ref(r.widgetMetadata, 'enum WidgetPackageManifestValidator'),
       ref(r.widgetPackage, 'func readManifest()'), ref(r.widgetNetworkPolicy, 'static func isValidDomainDeclaration('),
-      ref(r.widgetControls, 'read('), ref(r.widgetValidator, 'validateScriptWidgetManifest')],
+      ref(r.widgetControls, 'read('), ref(r.widgetValidator, 'validateScriptWidgetManifest'),
+      ref(r.widgetSettingsValidator, 'export function validateSettings')],
     boundary: 'Root widget.json is retained for main ScriptWidget compilation; entry must match widget source. Original control actions are derived; separate nativePresentations do not derive root controls. Original permission declarations add no Hanlin approval flow. Upstream schema constraints are not new host limits.'};
   const canonical = JSON.parse(r.canonicalSchema.text);
   const compiled = {family: 'canonical compiled Hanlin app', engines: ['canonical descriptor; separate format'], owner: 'HanlinPlatformContracts schema',

@@ -81,10 +81,34 @@ async function fixture(t) {
 test('manifest declarations/schema match the installed original source and provenance', async () => {
   const result = await generateScriptWidgetManifest({root, check: true});
   assert.equal(result.runtimeVersion, '1.0');
-  assert.equal(result.nativeRuntimeVersion, '1.6');
+  assert.equal(result.nativeRuntimeVersion, '1.10');
   assert.ok(schema.$defs.WidgetPackagePermission.enum.includes('storage'));
   assert.equal(schema.$defs.WidgetPackageManifest.additionalProperties, false);
   assert.deepEqual(schema.$defs.WidgetPackageControlType.enum, ['button', 'toggle']);
+});
+
+test('settings and Bluetooth use the installed runtime and Codable contracts', async () => {
+  const text = {key: 'label', type: 'text', title: 'Label', maxLength: 1, default: '\u{1F469}\u200D\u{1F4BB}'};
+  const number = {key: 'limit', type: 'number', title: 'Limit', min: 0.5, max: 2.5, default: 1.5};
+  const toggle = {key: 'show', type: 'toggle', title: 'Show', default: true};
+  const manifest = {...original(), minimumRuntimeVersion: '1.10',
+    permissions: ['storage', 'bluetooth'], settings: [text, number, toggle]};
+  assert.deepEqual((await validate(manifest)).diagnostics, []);
+  assert.deepEqual((await validate({...manifest, minimumRuntimeVersion: '1.9'})).diagnostics, []);
+  assert.ok((await validate({...manifest, minimumRuntimeVersion: '1.8'})).diagnostics
+    .some(item => item.originalCode === 'bluetooth_runtime' && item.jsonPath === '/minimumRuntimeVersion'));
+  assert.ok((await validate({...manifest, minimumRuntimeVersion: '1.6'})).diagnostics
+    .some(item => item.originalCode === 'settings_runtime'));
+  assert.ok((await validate({...manifest, settings: [{...toggle, default: {invalid: true}}]})).diagnostics
+    .some(item => item.originalCode === 'invalid_manifest_field' && item.jsonPath === '/settings/0/default'));
+  const invalidOption = {key: 'mode', type: 'choice', title: 'Mode',
+    options: [{value: 'one', title: 'One', extra: true}]};
+  assert.ok((await validate({...manifest, settings: [invalidOption]})).diagnostics
+    .some(item => item.originalCode === 'unknown_manifest_field' && item.jsonPath === '/settings/0/options/0/extra'));
+  const oversized = {...text, maxLength: 1e30, default: false};
+  const diagnostics = (await validate({...manifest, settings: [oversized]})).diagnostics;
+  assert.ok(diagnostics.some(item => item.originalCode === 'invalid_setting_length'));
+  assert.ok(diagnostics.some(item => item.originalCode === 'invalid_setting_default'));
 });
 
 test('genuine action references, legacy controls and nullable optional fields validate', async () => {
