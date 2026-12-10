@@ -59,10 +59,19 @@ extension HanlinAppleCapabilityCatalog {
         return specifications.map { operation, english, hebrew, required in
             var request = properties.filter { operation.requestKeys.contains($0.key) }
             request["operation"] = ["type": "string", "const": operation.rawValue]
+            var requestSchema = object(request, required: ["operation"] + required)
+            if operation == .scheduleAlarm || operation == .startTimer {
+                let snoozeCondition: [String: Any] = [
+                    "required": ["presentation"],
+                    "properties": ["presentation": ["required": ["snoozeButtonTitle"]]]
+                ]
+                requestSchema["if"] = snoozeCondition
+                requestSchema["then"] = ["required": ["snoozeSeconds"]]
+            }
             let requestsPermission = [.requestAuthorization, .scheduleAlarm, .startTimer].contains(operation)
             var record = descriptor(
                 operationID: "alarms." + operation.rawValue, family: "alarms", framework: "AlarmKit",
-                english: english, hebrew: hebrew, request: object(request, required: ["operation"] + required),
+                english: english, hebrew: hebrew, request: requestSchema,
                 response: response,
                 swiftSymbol: "HanlinAppleAlarmService.execute(_: HanlinAlarmOperationRequest) async throws -> HanlinAlarmOperationResult",
                 sourceFile: "HanlinAppleAlarmService.swift",
