@@ -1823,6 +1823,107 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(finalAnswer.waitForExistence(timeout: 45), "UI05 rich content final answer did not render")
 
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-user-image-attachment"].firstMatch.exists, "User image attachment was not rendered in bubble")
+
+        // Exercise the same sent image and original host-owned clipboard callback.
+        // These are native view-lifetime observations; the existing shared-state
+        // tests own precise deadline arithmetic. Do not sleep across a UI timer.
+        let userImage = app.descendants(matching: .any)["hanlin-user-image-attachment"].firstMatch
+        let transcript = app.descendants(matching: .any)["hanlin-chat-transcript"].firstMatch
+        let imageCopy = app.buttons["hanlin-image-copy"].firstMatch
+        var imageCopyTimeline: [String] = []
+        func recordImageCopy(_ event: String, value: String? = nil) {
+            let row = "HANLIN_UI05_IMAGE_COPY event=\(event) uptime=\(ProcessInfo.processInfo.systemUptime) value=\(String(reflecting: value))"
+            imageCopyTimeline.append(row)
+            print(row)
+        }
+        defer {
+            let timing = XCTAttachment(string: imageCopyTimeline.joined(separator: "\n"))
+            timing.name = "UI-05_ImageCopyActualTransitions"
+            timing.lifetime = .keepAlways
+            add(timing)
+        }
+        func openSentImage(_ stage: String) {
+            XCTAssertTrue(transcript.waitForExistence(timeout: 10))
+            let imageButton = userImage.buttons.firstMatch
+            let imageTarget = imageButton.exists ? imageButton : userImage
+            for _ in 0..<4 where !imageTarget.isHittable {
+                if imageTarget.frame.maxY <= transcript.frame.minY { transcript.swipeDown() }
+                else { transcript.swipeUp() }
+            }
+            XCTAssertTrue(imageTarget.isHittable, "The original sent image must be reachable at \(stage)")
+            recordImageCopy(stage + "-open-start")
+            tapElement(imageTarget)
+            XCTAssertTrue(imageCopy.waitForExistence(timeout: 10), "The actual image viewer must expose its copy action")
+            let initialValue = imageCopy.value as? String ?? ""
+            recordImageCopy(stage + "-first-visible", value: initialValue)
+            XCTAssertEqual(imageCopy.label, "Copy", "The original English launch must use the localized copy label")
+            XCTAssertEqual(initialValue, "", "The image viewer must open neutral without waiting for an earlier feedback timer")
+            XCTAssertTrue(imageCopy.isHittable && imageCopy.isEnabled)
+        }
+        func waitForImageCopyValue(_ expected: String, stage: String) {
+            var observedValue: String?
+            let state = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                guard imageCopy.exists else { return false }
+                observedValue = imageCopy.value as? String ?? ""
+                return observedValue == expected
+            }, object: nil)
+            let outcome = XCTWaiter.wait(for: [state], timeout: 10)
+            recordImageCopy(stage, value: observedValue)
+            XCTAssertEqual(outcome, .completed, "The actual image-copy AX value must become \(String(reflecting: expected)) at \(stage)")
+        }
+        func copyOriginalImage(_ stage: String) {
+            XCTAssertTrue(imageCopy.isHittable && imageCopy.isEnabled)
+            recordImageCopy(stage + "-tap-start")
+            tapElement(imageCopy)
+            recordImageCopy(stage + "-tap-returned")
+            waitForImageCopyValue("Copied", stage: stage + "-copied")
+        }
+        func dismissOriginalImage(_ stage: String, expectedValue: String) {
+            XCTAssertTrue(imageCopy.exists && imageCopy.isHittable)
+            // The original viewer dismisses when its image is tapped. Use the
+            // actual presented sheet's centre; UIKit may expose only its window.
+            let sheet = app.sheets.containing(.button, identifier: "hanlin-image-copy").firstMatch
+            let surface = sheet.exists ? sheet : app.windows.firstMatch
+            let frame = surface.frame
+            XCTAssertTrue(frame.width > 0 && frame.height > 0 && frame.contains(imageCopy.frame))
+            XCTAssertFalse(imageCopy.frame.contains(CGPoint(x: frame.midX, y: frame.midY)),
+                           "The image dismissal point must not hit Copy")
+            let dismissalPoint = surface.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            let valueAtDismiss = imageCopy.value as? String ?? ""
+            recordImageCopy(stage + "-dismiss-start", value: valueAtDismiss)
+            XCTAssertEqual(valueAtDismiss, expectedValue, "The required feedback state must still be visible when dismissal starts")
+            dismissalPoint.tap()
+            XCTAssertTrue(imageCopy.waitForNonExistence(timeout: 10), "The original image-tap dismissal must close the viewer")
+            recordImageCopy(stage + "-dismissed")
+        }
+
+        openSentImage("initial")
+        let neutralCopyFrame = imageCopy.frame
+        attachScreenshot("UI-05_ImageViewerNeutral", in: app)
+        copyOriginalImage("first")
+        // Repeat immediately while the first successful feedback is observable.
+        // Capture after the repeat so screenshot latency cannot spend that window.
+        XCTAssertEqual(imageCopy.value as? String, "Copied")
+        copyOriginalImage("repeat")
+        XCTAssertEqual(imageCopy.frame.width, neutralCopyFrame.width, accuracy: 1)
+        XCTAssertEqual(imageCopy.frame.height, neutralCopyFrame.height, accuracy: 1)
+        attachScreenshot("UI-05_ImageViewerAfterRepeatedCopy", in: app)
+        waitForImageCopyValue("", stage: "repeat-reset")
+        attachScreenshot("UI-05_ImageViewerReset", in: app)
+
+        copyOriginalImage("before-dismiss")
+        dismissOriginalImage("pending-copy", expectedValue: "Copied")
+        openSentImage("reopened")
+        attachScreenshot("UI-05_ImageViewerReopenedNeutral", in: app)
+        copyOriginalImage("after-reopen")
+        attachScreenshot("UI-05_ImageViewerAfterReopenedCopy", in: app)
+        waitForImageCopyValue("", stage: "reopened-reset")
+        dismissOriginalImage("finished", expectedValue: "")
+        XCTAssertTrue(userImage.exists, "The original attachment must survive both viewer presentations")
+        XCTAssertTrue(finalAnswer.exists, "The image-copy journey must preserve the original response")
+        let followLatest = app.buttons["hanlin-chat-follow-latest"].firstMatch
+        if followLatest.exists && followLatest.isHittable { tapElement(followLatest) }
+
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-user-document-attachment"].firstMatch.exists, "User document attachment was not rendered in bubble")
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-code-block-row"].firstMatch.exists, "CodeBlockRow was not rendered in assistant bubble")
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-code-view-source"].firstMatch.exists, "View Code button was not rendered in CodeBlockRow")
