@@ -2420,9 +2420,9 @@
       "upstream": "Shared/ScriptWidgetRuntime/Common/ScriptMetadata.swift",
       "upstreamBlob": "482f7cae3ca1235441e8661d6af1ac1ea2f4c84e",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
-      "localSHA256": "663856f861e2fd119363290c3ce43ca15409752b6771cf9d69b8d0990988b4dc",
+      "localSHA256": "d4ce94800764c0b11386a6012e1fe8cc83152c174e560d6896d253993c4c7b0a",
       "byteIdentical": false,
-      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Manifest host syntax delegates to the existing ScriptWidgetNetworkPolicy.isValidDomainDeclaration so the host-generated unrestricted networkDomains default is validated consistently; other original manifest rules are retained."
+      "adaptation": "Original API/core source compiled in an isolated Swift 5 module. Manifest host syntax delegates to the existing ScriptWidgetNetworkPolicy.isValidDomainDeclaration so the host-generated unrestricted networkDomains default is validated consistently; other original manifest rules are retained. Text-default diagnostic formatting uses a failable integer conversion for invalid maxLength declarations; the original validation rules and error order are retained."
     },
     {
       "repository": "everettjf/scriptwidget",

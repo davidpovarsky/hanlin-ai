@@ -707,7 +707,8 @@ enum WidgetPackageSettings {
                 }
                 if let value = setting.default {
                     if case .string(let text) = value, Double(text.count) <= maximum {} else {
-                        error("invalid_setting_default", "Setting \(name) needs a text default of at most \(Int(maximum)) characters.")
+                        let maximumDescription = Int(exactly: maximum.rounded(.towardZero)).map { String($0) } ?? String(maximum)
+                        error("invalid_setting_default", "Setting \(name) needs a text default of at most \(maximumDescription) characters.")
                     }
                 }
                 if let placeholder = setting.placeholder, placeholder.count > maximumPlaceholder {
