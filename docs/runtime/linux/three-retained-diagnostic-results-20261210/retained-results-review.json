@@ -1,0 +1,235 @@
+{
+  "authorActions": {
+    "GitCommands": 0,
+    "archiveReadsOrHashesOrParses": 0,
+    "canonicalChanges": 0,
+    "futureOutputProbes": 0,
+    "recipeReferenceBodiesRead": 0,
+    "requests": 0,
+    "resourceOrProcessProbes": 0,
+    "targetAuthenticatorCalls": 0,
+    "targetImports": 0,
+    "testsOrCollectorsExecuted": 0
+  },
+  "cohort": {
+    "operationCount": 3,
+    "originalRecordBytes": 50265,
+    "originalRecordCount": 15,
+    "profiles": [
+      "node",
+      "llhttp",
+      "pip"
+    ],
+    "savedEmptyStderrCount": 3,
+    "savedJSONRecordCount": 12
+  },
+  "custody": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "accepted": 238,
+    "acceptedSetRebuilt": false,
+    "authority": {
+      "bytes": 8510,
+      "canonicalPath": "docs/runtime/linux/ada-retained-notice-results-20261209/root-intake.json",
+      "readForThisProjection": false,
+      "role": "Previously closed additive authority; current counts also directly recorded in each saved root closeout.",
+      "sha256": "77e768ec82535d8f3db8cda4849a8874c3555464f1d8ebfc1ee6ad43c607745e"
+    },
+    "currentCountsDirectlyRecordedInAllThreeRootCloseouts": true,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "newAcceptedRows": 0,
+    "productAcceptance": false,
+    "total": 266,
+    "unresolved": 28
+  },
+  "decision": "NO_BLOCKING_SAVED_RECORD_OR_PROJECTION_INCONSISTENCY",
+  "decisionQualification": "The review closes saved-record correspondence and safe retention only. It does not convert the two diagnostics or the failed Pip inspection into source custody, grant a future operation, or establish legal/product acceptance.",
+  "evidenceMethod": {
+    "JSONNumbers": "Source-number lexemes are emitted verbatim in outcome.json. Provenance binds source and destination byte spans; no JavaScript numeric conversion or rounded elapsed claim is used.",
+    "allCapturedJSONNumberTokensRetained": 303,
+    "allOriginalBytesRetainedPrivately": true,
+    "archiveLimit": "Every archive byte count, hash, gzip/physical result and before/after observation is inherited from the original receipt. No archive was opened, read, hashed, decompressed or parsed for this bundle.",
+    "explicitDerivedLengthMappings": 9,
+    "largePrivateIntegers": "Original filesystem nanosecond and identifier integers remain in exact private originals and their private token index; they are not exposed or converted through JavaScript numbers.",
+    "originalsReserialized": false,
+    "outerAgreement": "Saved controller commit, collector SHA256, plan SHA256, exit code, no-retry and unchanged-after fields agree across the explicitly bound records.",
+    "providerLimit": "Provider terminal hashes/durations are attributed to saved root closeouts. Raw provider terminals were not independently opened, and no live job query was made.",
+    "publicExactNumericTokensAndSpans": 152,
+    "receiptStdoutAgreement": "For each operation, all receipt fields and number tokens equal their stdout counterparts. stdout adds only receiptIdentity, which matches the exact receipt bytes. The two serializations are distinct and no byte-equality claim is made.",
+    "selectedDirectTypedMappings": 412,
+    "source": "Exact already-closed root records and their explicitly bound outer/stdout/stderr records.",
+    "sourceReviewReuse": "Closed Node/llhttp diagnostic source and Pip retained-candidates source peer identities are preserved in provenance. No source body or authenticator was re-audited or run.",
+    "spanCoordinates": "UTF8 byte offsets, start inclusive/end exclusive."
+  },
+  "importantDistinctions": [
+    "44,616 Node and56,947 llhttp are physical header counts including extensions, not newly enumerated logical inventories.",
+    "The original10,000 accepting header/member limit remains unchanged. The diagnostic ceilings are non-accepting bounds, not custody authorization.",
+    "Physical framing, gzip checks and original archive digests do not imply notice completeness, source-to-binary correspondence, legal clearance or build acceptance.",
+    "Pip byte0xeb/position15 is exact error evidence. The member and decoder call site remain unknown; the earlier0xff wheel diagnosis is not silently transferred.",
+    "Pip has no recorded completed after-input recheck in this failed receipt. Preserved root history is attributed without manufacturing missing success evidence.",
+    "Recorded content identities before/after are endpoint observations, not exclusive leases or proof of no intermediate write.",
+    "Known owned leader/group closure does not establish host-wide or arbitrary-descendant closure.",
+    "No future Pip census actual or forthcoming Node/llhttp full-inspection result is included.",
+    "The historical source-packaging Git deviation remains preserved and is not retroactively authorized by this saved-result projection."
+  ],
+  "kind": "IndependentSavedResultReviewAndSafeProjection",
+  "outcomes": {
+    "llhttp": {
+      "GETs": 0,
+      "actualFinishedUTC": "2026-12-10T00:35:21.438618+00:00",
+      "actualStartedUTC": "2026-12-10T00:35:12.663871+00:00",
+      "archiveBodyReadByThisAuthor": false,
+      "beforeAfterInputContentIdentityAgreementRecorded": true,
+      "classification": "PHYSICAL_DIAGNOSTIC_COMPLETE_NO_CUSTODY",
+      "completionMeaning": "Physical diagnostic only. No logical/member acceptance, notice completeness, extraction, build or archive custody follows.",
+      "diagnosticCeiling": 1466280,
+      "encounteredPhysicalHeaders": 56947,
+      "exitCode": 0,
+      "expandedBytesIncludingHeadersAndPadding": 750735360,
+      "firstThresholdCrossingOffset": 126623744,
+      "gzipCRCAndLengthCheckRecorded": true,
+      "logicalInventoryPerformed": false,
+      "newAcceptedRows": 0,
+      "normalOwnedLeaderExitRecorded": true,
+      "noticeSelectionPerformed": false,
+      "originalAcceptingLimit": 10000,
+      "originalAcceptingLimitChanged": false,
+      "originalElapsedTokens": {
+        "outer": "8.947180615039542",
+        "receipt": "8.774775783997029",
+        "rootRecordedProviderDuration": "9.24",
+        "work": "8.77445883792825"
+      },
+      "ownedLeaderGroupEmptyObservations": 2,
+      "physicalFramingCompleteRecorded": true,
+      "recordedSignals": 0,
+      "recordedStatus": "ORIGINAL_LLHTTP_RETAINED_PHYSICAL_COUNT_DIAGNOSTIC_COMPLETE_NO_CUSTODY",
+      "redirectsFollowed": 0,
+      "retries": 0,
+      "sourceAndPlanUnchangedAfter": true,
+      "sourceCustodyQualified": false,
+      "sourceIdentity": {
+        "collectorSHA256": "dfe501ccd296f2becbc5a874b2ecce3576421b8d70217fe6fee0b055c740be30",
+        "commit": "7e2f517def66bcfefb6d6364ee55e71fa1347a6c",
+        "outerRootReviewSHA256": "93a147237d69af60002a0021809e6233b9fd3547438264fb916776dcef9590b0",
+        "planSHA256": "1eea3b2766598cf7445f07e32da3cb2320a765f8e4186914f7cdc2fbdffb23d5"
+      },
+      "validatedPhysicalHeaders": 56947
+    },
+    "node": {
+      "GETs": 0,
+      "actualFinishedUTC": "2026-12-10T00:33:36.865178+00:00",
+      "actualStartedUTC": "2026-12-10T00:33:27.899931+00:00",
+      "archiveBodyReadByThisAuthor": false,
+      "beforeAfterInputContentIdentityAgreementRecorded": true,
+      "classification": "PHYSICAL_DIAGNOSTIC_COMPLETE_NO_CUSTODY",
+      "completionMeaning": "Physical diagnostic only. No logical/member acceptance, notice completeness, extraction, build or archive custody follows.",
+      "diagnosticCeiling": 1397120,
+      "encounteredPhysicalHeaders": 44616,
+      "exitCode": 0,
+      "expandedBytesIncludingHeadersAndPadding": 715325440,
+      "firstThresholdCrossingOffset": 151726080,
+      "gzipCRCAndLengthCheckRecorded": true,
+      "logicalInventoryPerformed": false,
+      "newAcceptedRows": 0,
+      "normalOwnedLeaderExitRecorded": true,
+      "noticeSelectionPerformed": false,
+      "originalAcceptingLimit": 10000,
+      "originalAcceptingLimitChanged": false,
+      "originalElapsedTokens": {
+        "outer": "9.196738865925",
+        "receipt": "8.965288016945124",
+        "rootRecordedProviderDuration": "9.52",
+        "work": "8.965049491031095"
+      },
+      "ownedLeaderGroupEmptyObservations": 2,
+      "physicalFramingCompleteRecorded": true,
+      "recordedSignals": 0,
+      "recordedStatus": "ORIGINAL_NODEJS_RETAINED_PHYSICAL_COUNT_DIAGNOSTIC_COMPLETE_NO_CUSTODY",
+      "redirectsFollowed": 0,
+      "retries": 0,
+      "sourceAndPlanUnchangedAfter": true,
+      "sourceCustodyQualified": false,
+      "sourceIdentity": {
+        "collectorSHA256": "744d256bd051f393edf996aff7ea3e4f134d71a04d6e9faf3ecab16da4601282",
+        "commit": "ccc854befdfcec6d27d3522dc55bc3e63930f901",
+        "outerRootReviewSHA256": "93a147237d69af60002a0021809e6233b9fd3547438264fb916776dcef9590b0",
+        "planSHA256": "bf03020768e4d80a69f9e6377ed26931bf3b7ca722d09af25c18bd4f56cd5541"
+      },
+      "validatedPhysicalHeaders": 44616
+    },
+    "pip": {
+      "GETs": 0,
+      "actualFinishedUTC": "2026-12-10T00:12:13.912882+00:00",
+      "actualStartedUTC": "2026-12-10T00:12:13.160591+00:00",
+      "archiveBodyReadByThisAuthor": false,
+      "classification": "FAILED_UNICODE_DECODE_SITE_UNKNOWN",
+      "completionMeaning": "The operation failed. No complete logical inventory or notice set is established. No byte/member/decoder attribution is inferred beyond the exact saved UnicodeDecodeError.",
+      "earlierFailedAttemptStatusPreserved": "FAILED",
+      "exitCode": 1,
+      "expandedBytesAlreadyRecorded": 16332800,
+      "failure": {
+        "message": "'utf-8' codec can't decode byte 0xeb in position 15: invalid continuation byte",
+        "type": "UnicodeDecodeError"
+      },
+      "failureSite": "UNKNOWN_FROM_THESE_SAVED_RECORDS",
+      "futurePipCensusActualIncluded": false,
+      "gzipCRCAndLengthCheckRecorded": true,
+      "newAcceptedRows": 0,
+      "normalOwnedLeaderExitRecorded": true,
+      "originalElapsedTokens": {
+        "outer": "1.0245097010629252",
+        "receipt": "0.75234648399055",
+        "rootRecordedProviderDuration": "1.46",
+        "work": "0.7510683849686757"
+      },
+      "originalRecipeSHA512CheckRecorded": true,
+      "ownedLeaderGroupEmptyObservations": 2,
+      "physicalHeadersAlreadyRecorded": 1229,
+      "recordedSignals": 0,
+      "recordedStatus": "FAILED",
+      "redirectsFollowed": 0,
+      "retainedInputAfterRecheckRecorded": false,
+      "retries": 0,
+      "sourceAndPlanUnchangedAfter": true,
+      "sourceCustodyQualified": false,
+      "sourceIdentity": {
+        "collectorSHA256": "b496b6dc93d016faaa9c387fb20af1f26c97ba0cd3e6619751ca8249bae1cc02",
+        "commit": "a5409fef92fc81e6dccf6da477b1ec981a4ae133",
+        "outerRootReviewSHA256": "496e742f1f1e5ac59b2fe7c09c7953ab44ee83930155284f69c8afc2cc29b529",
+        "planSHA256": "a32b092f541c4dc481f7515939043be0f35fd43f0b0d12c082f9129252d09559"
+      }
+    }
+  },
+  "privacy": {
+    "private": "Raw records, provider/job identifiers, absolute operational paths, PIDs, process groups, argv, environments, filesystem IDs/timestamps, local resource samples and author readers.",
+    "public": "Outcome scalars, source/receipt identities, explicit field correspondence, safe physical counts, exact numeric tokens and limitations.",
+    "rawArchiveCopies": 0,
+    "rawNoticeOrInventoryCopies": 0,
+    "rawStreamsPublished": false
+  },
+  "reviewedPublicPayloads": {
+    "outcome.json": {
+      "bytes": 30982,
+      "sha256": "27ff6d79a63ee8f40b153ac19143247bd24ecd0309fbcf43d22eae1095998990"
+    },
+    "provenance.json": {
+      "bytes": 164659,
+      "sha256": "288ddc91d74d3395ed2e69fbff8576221580de5816abe2d2e7eda31b62d342d5"
+    }
+  },
+  "rootOwnership": "Root alone performs full reading, canonical intake, any custody decision and every subsequent actual operation.",
+  "schema": 1,
+  "state": "CLOSED_SAVED_RECORD_REVIEW_PENDING_ROOT_INTAKE",
+  "validation": {
+    "allFifteenOriginalRecordIdentitiesVerified": true,
+    "allNineDerivedZeroCountsMatchSavedEmptyArrays": true,
+    "allSelectedNumericTokensMatch": true,
+    "allSelectedTypedValuesMatch": true,
+    "allThreeEmptyStderrIdentitiesVerified": true,
+    "authorMetadataStops": 0,
+    "reportDoesNotAuthorizeAnyOperation": true
+  }
+}

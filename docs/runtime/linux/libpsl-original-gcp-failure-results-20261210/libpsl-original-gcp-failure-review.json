@@ -1,0 +1,243 @@
+{
+  "accounting": {
+    "G0G1G6": "Unchanged; this failed operation and projection establish no new gate acceptance.",
+    "acceptedCustody": 238,
+    "distributionAllowed": false,
+    "fullBuildInputCompletenessEstablished": false,
+    "legalCompletenessClaimed": false,
+    "newCustodyRowsAcceptedByRoot": 0,
+    "productAcceptance": false,
+    "remainingCustody": 28,
+    "sourceCustodyQualified": false,
+    "totalCustody": 266
+  },
+  "authoringHistory": {
+    "actualFailurePreserved": true,
+    "completedProjection": "All identities, typed mappings, original numeric tokens, provider embedding and privacy checks passed after those author-only corrections.",
+    "firstStop": "The initial inert projector assumed safeHeaders was a dictionary. The retained original field is a list of name/value pairs. The successor corrects only that shape check; no original value changed.",
+    "metadataOnlyStops": 2,
+    "originalCollectorOuterOrProviderOperationReplayed": false,
+    "publicProjectionWritesBeforeCorrections": false,
+    "secondStop": "The author wrapper inherited its own __file__ during execution of the saved inert projector, so helper-source comparison stopped before public writes. The same saved projector was then invoked with its own exact __file__ binding.",
+    "stopsAndOriginalReaderSourcesRetainedPrivately": true
+  },
+  "checks": {
+    "HTTP302AndOneAttemptZeroFollowZeroRetryAgree": true,
+    "LocationIsNamedOmittedAndNoValueInSavedSafeHeaders": true,
+    "allSixSavedRecordIdentitiesVerified": true,
+    "archiveBodiesOrReferenceBodiesRead": 0,
+    "destinationOrLocationFieldCountInferred": false,
+    "emptyRetainedBodyHashesRecomputedForEmptyBytesOnly": true,
+    "originalExitStatusAndNoSignalsAgree": true,
+    "originalNumericFieldsPreservedWithoutJSOrFloatReserialization": true,
+    "outerAndCloseoutBindExactStreams": true,
+    "providerDurationAndExitCodeMatchRootCloseout": true,
+    "providerEmbeddedAndSavedOuterRawSerializationsRemainDistinct": true,
+    "providerEmbeddedOuterAllFieldsAndNumericSpellingsEqual": true,
+    "providerTerminalExactBytesRetainedAndHashBoundByRootCloseout": true,
+    "rawReceiptAndStdoutAreDistinctSerializations": true,
+    "savedKnownClosureRowsEmptyTwice": true,
+    "sourceCommitCollectorAndPlanAgreeAcrossReceiptAndOuter": true,
+    "stdoutAllReceiptFieldsAndOriginalNumberTokensEqual": true,
+    "stdoutOnlyExtraField": "receiptIdentity",
+    "stdoutReceiptIdentityMatchesExactSavedBytes": true
+  },
+  "closure": {
+    "cleanupOrReclamationClaimed": false,
+    "outerActionsEmpty": true,
+    "outerOwnedLeaderExited": true,
+    "recordedExitCode": 1,
+    "recordedKnownLeaderGroupAbsenceObservations": 2,
+    "recordedSignals": 0,
+    "scope": "Original root closeout has two empty known-leader/group observations. The private original process identifiers are omitted. No new process observation or host-wide/unknown-descendant assertion is made."
+  },
+  "diagnosis": {
+    "LocationEvidence": "The saved receipt names Location in its omitted-header list and contains no Location entry in its retained safe-header pairs. No value, field multiplicity, destination, signed URL or permissible follow is inferred.",
+    "bodyEvidence": "The retained response body is zero bytes and its two saved digests equal the empty-content hashes. These are not archive hashes and do not prove a complete response-body length.",
+    "classification": "The exact saved refusal identifies the HTTP status boundary. Root identifies the unchanged original required-200, no-follow policy. No policy change or retry is proposed.",
+    "noNewPermission": "No destination, source policy, automatic follow, retry, artifact substitution or new request is authorized by this cohort.",
+    "observedStatus": 302,
+    "phaseLimits": "No archive acquisition, recipe-checksum comparison against an acquired archive, gzip/tar inspection, logical inventory, notice retention or custody success is established by these saved records.",
+    "recordedFailureMessage": "HTTP status refused without retry: 302",
+    "recordedFailureType": "Refusal",
+    "recordedFollows": 0,
+    "recordedMaximumRequests": 1,
+    "recordedRequests": 1,
+    "recordedRetries": 0,
+    "referenceEvidence": "The original operation recorded seven reference documents. This projection reuses those saved scalar results only; no original recipe/API/ledger body was reread and no authenticator ran.",
+    "rootPolicyLimit": "libpsl-0.21.5 remains the explicitly UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY candidate. recipeBuilddirDeclared is false, fixedBuilddirDeclaration is null and archiveRootObserved is false.",
+    "sourceEndpointEvidence": "Outer and root closeout record unchanged source and plan after the operation. These endpoint facts do not prove an exclusive lease or intermediate immutability."
+  },
+  "disposition": "NO_BLOCKING_SAVED_RECORD_OR_PROJECTION_INCONSISTENCY",
+  "exactSavedRecords": [
+    {
+      "bytes": 4410,
+      "kind": "original actual saved JSON text",
+      "label": "receipt",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "fb4943b060824a946ad3c7379d83eaf4387013275dfb83934841305c48d223eb"
+    },
+    {
+      "bytes": 1977,
+      "kind": "original actual saved JSON text",
+      "label": "outer",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "b2a5a1daa4595a5b22e4630be9be15864a31795dfbc12ec05a11ba32cd313013"
+    },
+    {
+      "bytes": 3988,
+      "kind": "original actual saved JSON text",
+      "label": "stdout",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "f52d323541557e4e578e4c3ec1b7729e2f641b28ea30ccca7f998c4e5af5341e"
+    },
+    {
+      "bytes": 0,
+      "kind": "empty stderr text",
+      "label": "stderr",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1891,
+      "kind": "original actual saved JSON text",
+      "label": "root-closeout",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "6c4b9b9556c462a03154d9d44a4786ebff2e245803dd202414c534db46da4c5d"
+    },
+    {
+      "bytes": 2447,
+      "kind": "original actual saved JSON text",
+      "label": "provider-terminal",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "8f0e97bb696aaee0637cb243854b1660af75f1c3b02546808aceb2f443ddc218"
+    }
+  ],
+  "finalizerLineage": {
+    "helperProof": {
+      "bytes": 329,
+      "sha256": "b931d24f16ad9a33050b5b4dc577604c49a093a4717025f07d9ae89e5085546f"
+    },
+    "immediateFinalizer": {
+      "bytes": 13411,
+      "sha256": "f45a3157a93b7519c040e0b3cc58cfd456de4c35f5d25fd2b98cdad1ef04622a"
+    },
+    "unchangedHelperDefinitions": [
+      "ident",
+      "save",
+      "serial"
+    ]
+  },
+  "findings": [],
+  "numericCustody": {
+    "allOriginalNumericTokenSpansRetainedPrivately": true,
+    "allOriginalPrivateNumericTokens": 66,
+    "derivedMappings": 1,
+    "derivedValue": "The sole numeric derivation is the length of the saved two-observation closure array. Narrative policy/phase interpretations are explicitly distinguished from original scalar fields.",
+    "directTypedMappings": 116,
+    "durationLimit": "Provider token0.81, outer token0.5672404470387846 and collector token0.40725512302014977 describe distinct recorded intervals, not performance benchmarks.",
+    "exactPublicNumericTokens": 37,
+    "method": "The original Num/token-span/typed-equality serializer preserves each selected original numeric spelling. The independent standard decoder uses the same numeric strings only to validate JSON syntax; no binary float or JavaScript JSON reserialization touches the original records.",
+    "originalElapsedLexemes": {
+      "outer/elapsedSeconds": "0.5672404470387846",
+      "provider-terminal/job/duration_s": "0.81",
+      "receipt/elapsedSeconds": "0.40725512302014977",
+      "receipt/workElapsedSeconds": "0.4066808709176257",
+      "root-closeout/providerDurationSeconds": "0.81"
+    },
+    "provenanceFile": "provenance.json",
+    "providerEmbeddedOuterNumericPairs": 11
+  },
+  "privacy": {
+    "LocationValueRetainedByThisCohort": false,
+    "destinationInferencePerformed": false,
+    "omitted": [
+      "Raw request URL and response-header values",
+      "Absolute operational paths",
+      "argv and environment",
+      "PIDs and process-group identifiers",
+      "provider/job identifiers and original streams",
+      "raw local resource/interpreter observations"
+    ],
+    "safeFields": "Fixed source/plan/review hashes, explicitly selected recorded status and timing fields, empty-retained-content identities, scoped closure and source-authentication metadata.",
+    "tokenAndPathScanPassed": true
+  },
+  "privateValidation": {
+    "bytes": 13620,
+    "sha256": "09f6c7f089943c349acd55f15272e9fa99bcdeac677cf321825026b76f812c29"
+  },
+  "projectionLineage": {
+    "additionalUnchangedProjectionHelpers": [
+      "copy_tree",
+      "pick",
+      "resolve"
+    ],
+    "immediateProjector": {
+      "bytes": 29310,
+      "sha256": "e6291a03cde07c7e20a621484dd90bfab894a889b068a281bcf63e3fcd91a7ac"
+    },
+    "method": "Exact original Num/token-span/typed-equality/original-token serializer and safe field-mapping helpers. Fixed saved-input identities and explicitly selected Libpsl failure fields are the new binding.",
+    "originalReader": {
+      "bytes": 24288,
+      "sha256": "569622b87b7cb94c58ddace4c4479490c469fcfebb6af3a7c8809befbd68a53d"
+    },
+    "unchangedContiguousHelperRegion": {
+      "bytes": 3347,
+      "sha256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1"
+    },
+    "unchangedHelperCount": 13
+  },
+  "reviewRole": "Saved-data diagnosis and authorship of an explicit safe projection. This is not a different-author peer or a new source/authenticator audit.",
+  "safePayloads": [
+    {
+      "bytes": 7967,
+      "path": "outcome.json",
+      "sha256": "382a579555a4d0063aa14d3caed82afe47df5a41c76cf439902ce6b3e2a993c5"
+    },
+    {
+      "bytes": 43553,
+      "path": "provenance.json",
+      "sha256": "e877b0a1af24eaede683ab7aab7aec4e5d79879ce9ea0ea091085de6af7bb46a"
+    }
+  ],
+  "savedRecordTotals": {
+    "JSONDocuments": 5,
+    "byteIdenticalPrivateRetention": true,
+    "bytes": 14713,
+    "files": 6,
+    "originalRawJSONReserialized": false,
+    "providerEmbeddedJSONStringsComparedToOuter": 1,
+    "sourceOfCopies": "Exact original receipt, outer, stdout, stderr, provider terminal and root closeout. Each copy is checked against its fixed saved identity before parsing.",
+    "sourceRecipeAPIOrArchiveBodiesReopened": false,
+    "zeroByteStderrTexts": 1
+  },
+  "schema": 1,
+  "scope": {
+    "GitCalls": 0,
+    "actualAuthorization": false,
+    "archivePayloadReadsHashesOrParses": 0,
+    "canonicalEdits": 0,
+    "futureOutputProbes": 0,
+    "networkOrAPIQueries": 0,
+    "newSourcePolicy": false,
+    "newTargetExecutions": 0,
+    "newTargetImports": 0,
+    "newTests": 0,
+    "priorOpenSSLFailureCohorts": "Reused only as projection-helper lineage; their outcomes and pending labels remain unchanged.",
+    "processOrResourceProbes": 0,
+    "recipeOrLedgerBodyReads": 0,
+    "rootOwnsCanonicalIntakeAndAnyLaterOperation": true,
+    "targetValidators": 0
+  },
+  "state": "CLOSED_SAVED_RESULT_AND_SAFE_PROJECTION_PENDING_ROOT_INTAKE",
+  "subject": {
+    "operation": "Original Libpsl GCP archive attempt",
+    "recordedCollectorSHA256": "193ac79b3882d6a6cc66353e0300fc0478726bcb3878a68a50d19e11ce59260c",
+    "recordedOutcome": "FAILED",
+    "recordedPlanSHA256": "02b6fd0c405aa8d5123cfed2e30b3522d08bdbbf14338b94c401d5c342a3bab8",
+    "recordedRootSourceReviewSHA256": "fee3d5576d18a3a287afc4534dc59544ba72b448d8b29d929eb1d74ae735ab03",
+    "sourceAndPeerBindingsFromSavedActualOnly": true,
+    "sourceCohortCommit": null,
+    "sourceCommit": "98ad302242fcceb6c65487ebb9a3b10ee7aac415"
+  }
+}

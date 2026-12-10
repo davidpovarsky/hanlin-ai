@@ -1,0 +1,113 @@
+{
+  "schema": "Remaining28RootDecisionProjectionDifferentAuthorPeerV1",
+  "status": "CLOSED_NO_BLOCKING_SAVED_DATA_FINDINGS",
+  "scope": "Different-author review of the exact root work-queue decision's single-field safe projection. The original derivation, ledger, source profiles and target operations were not rerun.",
+  "sourceCommit": null,
+  "authorFreeze": {
+    "bytes": 1132,
+    "sha256": "f5aa1a955bf1312551c3c668a2e60dfe825690d1db6077851c2903bec578326a"
+  },
+  "reviewedPublicFiles": [
+    {
+      "bytes": 2841,
+      "path": "root-intake.safe.json",
+      "sha256": "44266ee4ad9771dfe8de47ea5facf16d7ad2693974963118faade1d5a9f868ee"
+    },
+    {
+      "bytes": 16683,
+      "path": "root-intake.provenance.json",
+      "sha256": "9e1ddb272a35a59f91ce4a635673002ac713413f38f286506415a80d141cc905"
+    },
+    {
+      "bytes": 482,
+      "path": "manifest.json",
+      "sha256": "7f81d1a8ece66e800fb0a8a4d22c893b05dd65491732410d58fae283c355c934"
+    }
+  ],
+  "reviewedPublicFileCount": 3,
+  "reviewedPublicBytes": 20006,
+  "original": {
+    "bytes": 2900,
+    "sha256": "af3e850a0412d64bdfe9d12e7f4caae04dcad8de783b4bc3cdd014232ad67f22"
+  },
+  "projection": {
+    "bytes": 2841,
+    "sha256": "44266ee4ad9771dfe8de47ea5facf16d7ad2693974963118faade1d5a9f868ee"
+  },
+  "exactCorrespondence": {
+    "directTypedMappings": 46,
+    "types": {
+      "string": 30,
+      "number": 13,
+      "boolean": 3
+    },
+    "originalLeaves": 47,
+    "projectedLeaves": 46,
+    "uniqueDestinationMappings": 46,
+    "allProjectedLeafPathsMapped": true,
+    "allTypesAndValuesEqual": true,
+    "exactOriginalNumericTokens": 13,
+    "numericSourceAndDestinationOffsetsIndependentlyRecomputed": true,
+    "numericRawSlicesEqual": true,
+    "numberParsing": "Original numeric lexemes preserved as tokens; no floating-point reserialization."
+  },
+  "soleOmission": {
+    "pointer": "/conversation",
+    "type": "string",
+    "wholePropertyLineBytes": 59,
+    "originalStartByte": 421,
+    "originalEndByteExclusive": 480,
+    "onlyLeafOmitted": true,
+    "exactRemovalProducesOriginalSafe2841Bytes": true,
+    "reinsertingExactPrivateLineRestoresOriginal2900Bytes": true,
+    "allOtherRawBytesUnchanged": true,
+    "originalRetainedByteIdenticallyAndUnmodified": true
+  },
+  "privacy": {
+    "omittedValueAbsentFromAllThreePublicFiles": true,
+    "operationalPathsArgvEnvironmentPIDsAbsentFromFixedPublicChecks": true,
+    "originalDecisionAndOmittedLineRetainedPrivately": true,
+    "publicReportDoesNotIncludeTheOmittedValue": true
+  },
+  "decisionPreserved": {
+    "state": "ROOT_ACCEPTED_DERIVED_WORK_QUEUE_NO_NEW_CUSTODY",
+    "workQueueAccepted": true,
+    "currentAcceptedCustody": 238,
+    "totalLiteralRows": 266,
+    "unresolved": 28,
+    "newCustodyRows": 0,
+    "sourceCustodyAccepted": false,
+    "productDistributionOrMergeAcceptance": false,
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "observedCanonicalHead": "83d60a59e859e9cf61c9ccf7482815f19d69758b",
+    "observedHeadIsHistoricalNotReplacedWithCurrentHead": true,
+    "authorOriginalsAndPendingPeerIntakeLabelsUnchanged": true,
+    "noNewRootDecisionCreated": true
+  },
+  "limits": [
+    "This is correspondence and privacy review of one saved root decision, not a reconstruction of the accepted 238-set or a new qualification of the remaining 28 rows.",
+    "Root work-queue acceptance adds no source-custody, legal, product, distribution or merge acceptance.",
+    "No original source/authenticator, archive, execution, process/resource or API result was replayed."
+  ],
+  "method": {
+    "reusedClosedNumberPreservingComparisonMethod": true,
+    "authorProjectorNotExecuted": true,
+    "exactOriginalAndProjectionCopiesUsed": true,
+    "reviewerOnlyStopCount": 1,
+    "reviewerOnlyStop": "An assumed provenance basename was absent. The exact existing manifest supplied root-intake.provenance.json; the stop and correction remain private. No frozen source change or target operation resulted."
+  },
+  "findings": [],
+  "requestedCorrections": [],
+  "actions": {
+    "Git": 0,
+    "networkAPI": 0,
+    "targetImportsValidatorsTests": 0,
+    "archivePayloadReadsHashesParses": 0,
+    "resourceProcessProbes": 0,
+    "canonicalMutations": 0,
+    "originalFilesChanged": 0
+  },
+  "rootOwnsCanonicalIntake": true
+}
