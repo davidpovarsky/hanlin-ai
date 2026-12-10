@@ -363,10 +363,10 @@ public struct HanlinPackageVersion:
             return nil
         }
         let prerelease = prereleaseSplit.count == 2
-            ? prereleaseSplit[1].split(separator: ".").map(String.init)
+            ? prereleaseSplit[1].split(separator: ".", omittingEmptySubsequences: false).map(String.init)
             : []
         let build = buildSplit.count == 2
-            ? buildSplit[1].split(separator: ".").map(String.init)
+            ? buildSplit[1].split(separator: ".", omittingEmptySubsequences: false).map(String.init)
             : []
         guard
             validateIdentifiers(prerelease, allowLeadingZeroes: false),
