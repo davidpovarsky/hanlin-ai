@@ -23,7 +23,7 @@ import sys
 import time
 
 import run_original_native as native
-from original_native import gauge, local_allocated_blocks
+from original_native import gauge, local_allocated_blocks, gauge_continuation
 
 EXECUTION_SHA256 = "ad83da07639d77cf67f1669d43a05fa6f38c86ce04093481d1b42b415d551bdf"
 SAMPLER_SHA256 = "82504e43d5a46b8730875ec452120db9886353cb39084d35d47d9b98e8ce1454"
@@ -155,7 +155,16 @@ def build_context(request, admission, baseline, request_reference):
                        "Shared observation path is aliased")
         if path.exists():
             directory(path)
+    continuation = None
     roots = [workspace, session, *additional]
+    if "testOnlyContinuation" in request:
+        continuation = gauge_continuation.load_context(request, gauge.load_contract())
+        retained = directory(continuation["priorSession"])
+        device = directory(Path.home() / "Library/Developer/CoreSimulator/Devices"
+                           / continuation["ready"]["owner"]["udid"])
+        native.require(retained.stat().st_uid == device.stat().st_uid == os.getuid(),
+                       "Continuation products/device ownership differs")
+        roots.extend((retained, device))
     native.require(len(roots) == len(set(roots)) and not any(x != y and x.is_relative_to(y) for x in roots for y in roots),
                    "Allocation roots overlap")
     rows = baseline["allocatedRoots"]
@@ -174,7 +183,8 @@ def build_context(request, admission, baseline, request_reference):
                    "npm_config_cache": str(temporary / "npm-cache"), "TMPDIR": str(temporary / "tmp")}
     return {**request, "workspace": workspace, "sessionRoot": session, "proofRoot": proof,
             "temporaryRoot": temporary, "environment": environment, "allocationRoots": roots,
-            "baseline": baseline, "admission": admission, "requestReference": request_reference}
+            "baseline": baseline, "admission": admission, "requestReference": request_reference,
+            "continuationData": continuation}
 
 
 class LocalGaugeRunner(gauge.GaugeRunner):
@@ -184,10 +194,11 @@ class LocalGaugeRunner(gauge.GaugeRunner):
         self.execution = execution
         self.closed = True
         self.active_groups = set()
-        self.phase_admission = "preparation"
-        self.current_budget = context["admission"]["resources"]["preparation"]
+        self.test_only = context.get("continuationData") is not None
+        self.phase_admission = "test" if self.test_only else "preparation"
+        self.current_budget = context["admission"]["resources"][self.phase_admission]
         self.utility_index = 0
-        self.stage = "build"
+        self.stage = "test" if self.test_only else "build"
         self.stage_baseline = {row["path"]: row["allocatedBytes"] for row in context["baseline"]["allocatedRoots"]}
         self.original_baseline = dict(self.stage_baseline)
         remaining = timestamp(context["admission"]["expiresAt"]) - time.time()
@@ -217,7 +228,20 @@ class LocalGaugeRunner(gauge.GaugeRunner):
         self.save()
 
     def execution_source_paths(self):
-        return SOURCE_FILES
+        return SOURCE_FILES + ((gauge_continuation.SELF,) if self.test_only else ())
+
+    def source_snapshot(self):
+        if self.test_only and not self.prepared:
+            gauge_continuation.adopt_prepared_source(self)
+        snapshot = super().source_snapshot()
+        if self.test_only:
+            gauge_continuation.verify_compiled_snapshot(self, snapshot)
+        return snapshot
+
+    def run_ios(self):
+        if self.test_only:
+            return gauge_continuation.run_test_only(self)
+        return super().run_ios()
 
     def require_phase_admission(self, phase):
         """A fresh, immutable root/A join must arrive before compiler or boot."""
@@ -345,7 +369,7 @@ class LocalGaugeRunner(gauge.GaugeRunner):
         roots = [directory(path) for path in self.execution_binding["allocationRoots"] if path.exists()]
         if self.owner:
             device = Path.home() / "Library/Developer/CoreSimulator/Devices" / self.owner["udid"]
-            if device.exists():
+            if device.exists() and device not in roots:
                 roots.append(directory(device))
         return roots
 
@@ -547,7 +571,7 @@ class LocalGaugeRunner(gauge.GaugeRunner):
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             self.data["canonicalWorkspaceLock"] = str(path)
-            self.disk_admission("build", "before-original-preparation")
+            self.disk_admission(self.stage, "before-original-continuation" if self.test_only else "before-original-preparation")
             self.observe(allocation=True)
             self.lease["status"] = "RUNNING"
             self.save()
@@ -592,7 +616,8 @@ def main():
     admission, baseline = document(request["admission"]), document(request["stagingBaseline"])
     identity = {"nodeName": os.uname().nodename, "uid": os.getuid(), "system": os.uname().sysname,
                 "architecture": os.uname().machine}
-    validate_request(request, admission, baseline, identity, os.environ)
+    validate_request(request, admission, baseline, identity, os.environ,
+                     phase="test" if "testOnlyContinuation" in request else "preparation")
     native.require(0 <= time.time() - timestamp(admission["observedAt"]) <= 300
                    and time.time() < timestamp(admission["expiresAt"]),
                    "Actual local reservation is not current")

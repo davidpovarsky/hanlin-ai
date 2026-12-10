@@ -680,6 +680,11 @@ class Runner:
                                          "selectedByOriginalArgv": target["BlueprintName"] in targets}
                                         for config in original["TestConfigurations"] for target in config["TestTargets"]]}
         self.save()
+        self.run_ios_test_phases(derived_data, original_path, original_bytes, derived_path, products)
+
+    def run_ios_test_phases(self, derived_data, original_path, original_bytes, derived_path, products):
+        """Original same-products readiness, native execution and reconciliation."""
+        spec = self.contract["ios"]
         tests = spec["testPhases"]
         observed = self.original_phase(tests[0], interval=10)
         device = owned_device(json.loads(Path(observed["log"]).read_text()), self.owner, self.contract["simulator"])
