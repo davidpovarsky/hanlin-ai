@@ -112,7 +112,8 @@ enum HanlinFileService {
     /// follow symlinks, including dangling links and paths replaced during a write.
     nonisolated private static func openPublicationDirectory(fileURL: URL, virtualPath: String,
                                                               create: Bool, strictBase: Bool) throws -> Int32 {
-        let parts = virtualPath.split(separator: "/", omittingEmptySubsequences: true).map(String.init)
+        let parts = virtualPath.utf8.split(separator: 0x2F, omittingEmptySubsequences: true)
+            .map { String(decoding: $0, as: UTF8.self) }
         guard !parts.isEmpty else { throw HanlinHostServiceError.pathOutOfScope(virtualPath) }
         var base = fileURL
         for _ in parts { base.deleteLastPathComponent() }
@@ -426,7 +427,8 @@ enum HanlinFileService {
         }
 
         // Reject path traversal
-        let components = path.split(separator: "/", omittingEmptySubsequences: true)
+        let components = path.utf8.split(separator: 0x2F, omittingEmptySubsequences: true)
+            .map { String(decoding: $0, as: UTF8.self) }
         for component in components {
             if component == ".." || component == "." {
                 throw HanlinHostServiceError.pathOutOfScope(path)
@@ -434,7 +436,7 @@ enum HanlinFileService {
         }
 
         // Reject absolute paths
-        if path.hasPrefix("/") || path.hasPrefix("\\") {
+        if path.utf8.first == 0x2F || path.utf8.first == 0x5C {
             throw HanlinHostServiceError.pathOutOfScope(path)
         }
 
@@ -533,13 +535,14 @@ enum HanlinFileService {
         let basePath = baseDirectory.standardizedFileURL.path(percentEncoded: false)
         let resolvedPath = resolved.path(percentEncoded: false)
         let basePrefix = basePath.hasSuffix("/") ? basePath : basePath + "/"
-        guard resolvedPath == basePath || resolvedPath.hasPrefix(basePrefix) else {
+        guard resolvedPath.utf8.elementsEqual(basePath.utf8)
+                || resolvedPath.utf8.starts(with: basePrefix.utf8) else {
             throw HanlinHostServiceError.pathOutOfScope(virtualPath)
         }
 
         var candidate = baseDirectory.standardizedFileURL
-        for component in virtualPath.split(separator: "/", omittingEmptySubsequences: true) {
-            candidate.append(path: String(component))
+        for component in virtualPath.utf8.split(separator: 0x2F, omittingEmptySubsequences: true) {
+            candidate.append(path: String(decoding: component, as: UTF8.self))
             guard fm.fileExists(atPath: candidate.path(percentEncoded: false)) else { continue }
             let values = try candidate.resourceValues(forKeys: [.isSymbolicLinkKey])
             if values.isSymbolicLink == true {
