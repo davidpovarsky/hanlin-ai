@@ -200,6 +200,25 @@ public struct HanlinToolProgressEvent: Codable, Hashable, Sendable {
     public let fractionCompleted: Double?
     public let message: String?
 
+    private enum CodingKeys: String, CodingKey {
+        case invocationID
+        case sequence
+        case timestamp
+        case fractionCompleted
+        case message
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        try self.init(
+            invocationID: container.decode(HanlinToolInvocationID.self, forKey: .invocationID),
+            sequence: container.decode(UInt64.self, forKey: .sequence),
+            timestamp: container.decode(Date.self, forKey: .timestamp),
+            fractionCompleted: container.decodeIfPresent(Double.self, forKey: .fractionCompleted),
+            message: container.decodeIfPresent(String.self, forKey: .message)
+        )
+    }
+
     public init(
         invocationID: HanlinToolInvocationID,
         sequence: UInt64,
