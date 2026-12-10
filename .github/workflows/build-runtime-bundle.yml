@@ -18,6 +18,11 @@ on:
         type: string
         required: false
         default: ''
+      retain_verified_release:
+        description: Verify the exact locked release and retain its unchanged bytes as a new Actions artifact; no native build or release write
+        type: boolean
+        required: false
+        default: false
   workflow_call:
     inputs:
       publish_release:
@@ -30,6 +35,10 @@ on:
         type: string
         required: false
         default: ''
+      retain_verified_release:
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   actions: read
@@ -46,6 +55,7 @@ jobs:
     timeout-minutes: 10
     outputs:
       dependency_hash: ${{ steps.plan.outputs.dependency_hash }}
+      artifact_dependency_hash: ${{ steps.plan.outputs.artifact_dependency_hash }}
       release_tag: ${{ steps.plan.outputs.release_tag }}
       node_version: ${{ steps.plan.outputs.node_version }}
       node_commit: ${{ steps.plan.outputs.node_commit }}
@@ -106,8 +116,28 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REUSE_ARTIFACTS_RUN_ID: ${{ inputs.reuse_artifacts_run_id }}
+          RETAIN_VERIFIED_RELEASE: ${{ inputs.retain_verified_release }}
+          FORCE_REBUILD: ${{ inputs.force_rebuild }}
         run: |
           set -euo pipefail
+          if [[ "$RETAIN_VERIFIED_RELEASE" == "true" ]]; then
+            if [[ "$FORCE_REBUILD" == "true" || -n "$REUSE_ARTIFACTS_RUN_ID" ]]; then
+              echo "Verified release retention cannot be combined with force_rebuild or reuse_artifacts_run_id." >&2
+              exit 1
+            fi
+            artifact_dependency_hash="$(node -p 'require("./RuntimeDependencies.lock.json").runtimeBundle.artifactDependencyHash || ""')"
+            [[ "$artifact_dependency_hash" =~ ^[a-f0-9]{64}$ ]] || {
+              echo "Verified release retention requires an explicit locked artifact dependency hash." >&2
+              exit 1
+            }
+            {
+              echo "artifact_dependency_hash=$artifact_dependency_hash"
+              echo "node_version=$(node -p 'require("./RuntimeDependencies.lock.json").node.version')"
+            } >> "$GITHUB_OUTPUT"
+            # The original stager performs all payload/native-input validation once.
+            # Do not select a current-Host release or start a native build here.
+            exit 0
+          fi
           python3 -m unittest discover -s Scripts/Runtime/Tests -p test_node_source_patches.py
           python3 -m unittest Scripts.Runtime.Tests.test_runtime_reuse.NativeReuseTests Scripts.Runtime.Tests.test_runtime_native_identity
           node --jitless --test Scripts/Runtime/Tests/node-fd-ownership-probe.test.mjs
@@ -174,11 +204,54 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  retain-verified-runtime-release:
+    name: Retain verified locked RuntimeCore release
+    needs: plan-runtime
+    if: ${{ inputs.retain_verified_release && needs.plan-runtime.result == 'success' }}
+    runs-on: macos-26
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Checkout requested maintenance revision
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up pinned host Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: ${{ needs.plan-runtime.outputs.node_version }}
+      - name: Verify and retain the exact locked release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNTIME_CORE_ARTIFACT_RUN_ID: ''
+        run: bash Scripts/Runtime/prepare-runtime-core.sh --retain-verified-release
+      - name: Upload verified release bytes and separate retention evidence
+        if: ${{ success() }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: hanlin-runtime-bundle-${{ needs.plan-runtime.outputs.artifact_dependency_hash }}
+          path: |
+            build/verified-release-retention/hanlin-runtime-${{ needs.plan-runtime.outputs.artifact_dependency_hash }}.zip
+            build/verified-release-retention/runtime-bundle/RuntimeManifest.json
+            build/verified-release-retention/runtime-bundle/RuntimeProvenance.json
+            build/verified-release-retention/runtime-bundle/NodeMobile-smoke.json
+            build/verified-release-retention/runtime-bundle.sha256
+            build/verified-release-retention/runtime-dependency-hash.txt
+            build/verified-release-retention/runtime-bundle-name.txt
+            build/verified-release-retention/RuntimeRetention.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
   build-node:
     name: build-node-${{ matrix.artifact_suffix }}
     needs: plan-runtime
     if: >-
-      ${{ (needs.plan-runtime.outputs.release_exists != 'true' || inputs.force_rebuild) &&
+      ${{ !inputs.retain_verified_release &&
+          (needs.plan-runtime.outputs.release_exists != 'true' || inputs.force_rebuild) &&
           inputs.reuse_artifacts_run_id == '' }}
     runs-on: macos-26
     # A cold host + target V8 build exceeded three hours while still making progress.
@@ -508,7 +581,8 @@ jobs:
     name: prepare-python-runtime
     needs: plan-runtime
     if: >-
-      ${{ (needs.plan-runtime.outputs.release_exists != 'true' || inputs.force_rebuild) &&
+      ${{ !inputs.retain_verified_release &&
+          (needs.plan-runtime.outputs.release_exists != 'true' || inputs.force_rebuild) &&
           inputs.reuse_artifacts_run_id == '' }}
     runs-on: macos-26
     timeout-minutes: 30
@@ -623,7 +697,8 @@ jobs:
     name: prepare-runtime-host
     needs: plan-runtime
     if: >-
-      ${{ needs.plan-runtime.outputs.release_exists != 'true' || inputs.force_rebuild }}
+      ${{ !inputs.retain_verified_release &&
+          (needs.plan-runtime.outputs.release_exists != 'true' || inputs.force_rebuild) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -720,7 +795,7 @@ jobs:
       - prepare-python-runtime
       - prepare-runtime-host
     if: >-
-      ${{ always() &&
+      ${{ always() && !inputs.retain_verified_release &&
           needs.plan-runtime.result == 'success' &&
           (needs.plan-runtime.outputs.release_exists != 'true' || inputs.force_rebuild) &&
           needs.prepare-runtime-host.result == 'success' &&
@@ -969,7 +1044,7 @@ jobs:
     needs:
       - plan-runtime
       - assemble-runtime-bundle
-    if: always()
+    if: ${{ always() && !inputs.retain_verified_release }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
